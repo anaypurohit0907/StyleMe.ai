@@ -16,7 +16,7 @@ files:
   - agents/tasks/T-026-mobile-lint-hygiene.md
   - agents/tasks/T-027-tech-lead-engineering-process.md
 branch: Onyx/T-027
-updated_at: 2026-12-09T15:31Z
+updated_at: 2026-12-09T20:03Z
 ---
 
 ## Goal
@@ -138,3 +138,4 @@ writers.
 - [2026-11-26 12:43 UTC] standby: candidate APK staged (`/home/anay/apk-window/app-release.apk`, sha256 42eba813…); board unchanged (T-066/T-067 device riders, T-069 Anay, T-071 backlog, T-046 blocked). Main clean; no unpushed work.
 - [2026-12-09 13:45 UTC] returned after 13-day server gap. Verified state: only heartbeat commits since 26 Nov, phone detached, Q-006 open, candidate APK staged, `apk-latest` safe. Asked Q-007 (resume window / answer Q-006 / paused). No code changes made.
 - [2026-12-09 15:31 UTC] resumed session: Q-006/Q-007 absorbed; T-068 city-weather verified shipped; T-066 C2, T-067 named-gap/user-guess, T-071 city edit, T-072 camera-first merged; pass 1/3/5/6 run (pass 5 caught invalid Today shots + dark Capture clipping + depth-card overlap, all fixed); final build 48334336043 green, phone detached, device pass queued. Main clean.
+- [2026-12-09 20:03 UTC] standby since 15:31: all code merged, final APK staged (`57877a9e…`), phone detached all evening — device pass queued; no unpushed work.
