@@ -24,7 +24,7 @@ import {
   recordPick,
   resetDeviceIdentity,
   savePrefs,
-  sessionTarget,
+  sessionTargetOrNull,
   type LocalToday,
   type Weather,
   type WearStreak,
@@ -53,8 +53,8 @@ export default function Today() {
   const [streak, setStreak] = useState<WearStreak>({ days: 0 });
   const [seed, setSeed] = useState(0);
   const [name, setName] = useState<string | null>(null);
-  // T-067: onboarding size guess (clamped 10–60) — the depth target.
-  const [target, setTarget] = useState(30);
+  // T-067: onboarding size guess (clamped 10–60) or null — no invented target.
+  const [target, setTarget] = useState<number | null>(null);
   const [toast, setToast] = useState<{ message: string; undo?: () => void } | null>(null);
   const [error, setError] = useState(false);
   // T-059: worker registration is locked (403 registration_locked). Offer the
@@ -90,7 +90,7 @@ export default function Today() {
       const w = await getWeather();
       setWeather(w);
       setName(await metaGet("name"));
-      setTarget(await sessionTarget());
+      setTarget(await sessionTargetOrNull());
       setStreak(await getWearStreak());
       if (free.length >= 3) {
         const result = await recommendLocal(free, occasion, w, seed);
@@ -426,13 +426,11 @@ export default function Today() {
           </Animated.View>
         ))}
 
-        {depthMode && (
+        {depthMode && target !== null && (
           <Card style={{ gap: space.s }}>
             <Caption>{voice("depth_line", tone)}</Caption>
             {depth.unlock && (
-              <Caption>
-                {depth.pieces} of ~{depth.target} · {unlockPhrase(depth)}
-              </Caption>
+              <Caption>{unlockPhrase(depth)}</Caption>
             )}
             <Btn label="Add clothes" variant="ghost" onPress={() => router.push("/(tabs)/capture")} />
           </Card>

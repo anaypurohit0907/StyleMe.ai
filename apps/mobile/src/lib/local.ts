@@ -84,6 +84,19 @@ export async function sessionTarget(): Promise<number> {
   return Math.max(10, Math.min(60, Math.round(n)));
 }
 
+/**
+ * Depth target for T-067 — the user's own onboarding guess ONLY (Anay's
+ * Q-006 #2: "no fixed targets — ever"). Null when the guess is absent or
+ * invalid: the depth meter/card stay hidden rather than inventing a 30.
+ * Capture keeps `sessionTarget()`'s 30 pacing fallback — different surface.
+ */
+export async function sessionTargetOrNull(): Promise<number | null> {
+  const raw = await metaGet("wardrobeSizeGuess");
+  const n = raw === null ? NaN : Number(raw);
+  if (!Number.isFinite(n)) return null;
+  return Math.max(10, Math.min(60, Math.round(n)));
+}
+
 /** Alias used by the capture screen — same value, friendlier name there. */
 export const loadSessionTarget = sessionTarget;
 

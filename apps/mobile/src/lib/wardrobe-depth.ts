@@ -21,8 +21,12 @@ export function outfitCombinations(
 export interface DepthRead {
   /** Non-retired pieces captured toward the target. */
   pieces: number;
-  /** The user's onboarding size guess (T-030), clamped 10–60. */
-  target: number;
+  /**
+   * The user's onboarding size guess (T-030), clamped 10–60 — or null when
+   * they never gave one: no fixed targets are ever invented (Anay Q-006 #2);
+   * the meter and depth card hide instead.
+   */
+  target: number | null;
   /** Photo'd, non-retired, available pieces — the register-shift gate. */
   photoPieces: number;
   /**
@@ -53,7 +57,7 @@ const SLOT_LABEL: Record<string, string> = {
  * The unlock line is only produced when a core slot is thin (≤2) — a deep
  * wardrobe gets no nudge, by design (quiet tone, never homework).
  */
-export function depthRead(wardrobe: Garment[], target: number): DepthRead {
+export function depthRead(wardrobe: Garment[], target: number | null): DepthRead {
   const active = wardrobe.filter((g) => g.status !== "retired");
   const counts = { top: 0, bottom: 0, dress: 0, shoes: 0 } as Record<string, number>;
   let photoPieces = 0;
@@ -104,11 +108,11 @@ function gapNotes(active: Garment[]): { colorNote?: string; formalityNote?: stri
   let casual = 0; // formality <= 2
   for (const g of active) {
     for (const c of g.attrs.colors) {
-      if (!isNeutral(c)) {
-        chromatic++;
-        if (PALETTE[c]?.temp === "warm") warm++;
-        else cool++;
-      }
+      const def = PALETTE[c];
+      if (!def || def.neutral) continue;
+      chromatic++;
+      if (def.temp === "warm") warm++;
+      else cool++;
     }
     if (g.attrs.formality >= 4) smart++;
     else if (g.attrs.formality <= 2) casual++;
@@ -116,7 +120,7 @@ function gapNotes(active: Garment[]): { colorNote?: string; formalityNote?: stri
 
   const notes: { colorNote?: string; formalityNote?: string } = {};
   if (chromatic === 0) {
-    notes.colorNote = "with some color in it";
+    notes.colorNote = "with some color";
   } else if (chromatic >= 2 && (warm === 0 || cool === 0)) {
     // All the color leans one temperature — name the balancing tone.
     notes.colorNote = warm === 0 ? "in a warmer tone" : "in a cooler tone";
@@ -131,15 +135,15 @@ function gapNotes(active: Garment[]): { colorNote?: string; formalityNote?: stri
 
 /**
  * Assemble the full named gap line, both surfaces' single source:
- * "A bottom, with some color in it, adds 6 fresh combinations."
- * `null` when there is no honest unlock to name.
+ * "A bottom with some color that can dress up adds 6 fresh combinations."
+ * Notes concatenate without comma chains (Rei's review note); `null` when
+ * there is no honest unlock to name.
  */
 export function unlockPhrase(read: DepthRead): string | null {
   const u = read.unlock;
   if (!u) return null;
-  const parts: string[] = [];
-  if (u.colorNote) parts.push(u.colorNote);
-  if (u.formalityNote) parts.push(u.formalityNote);
-  const tail = parts.length > 0 ? `, ${parts.join(", ")}, ` : " ";
-  return `A ${u.label}${tail}adds ${u.unlocks} fresh combination${u.unlocks === 1 ? "" : "s"}.`;
+  let head = `A ${u.label}`;
+  if (u.colorNote) head += ` ${u.colorNote}`;
+  if (u.formalityNote) head += ` ${u.formalityNote}`;
+  return `${head} adds ${u.unlocks} fresh combination${u.unlocks === 1 ? "" : "s"}.`;
 }
