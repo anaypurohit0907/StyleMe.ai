@@ -1,8 +1,8 @@
 ---
 id: T-071
 title: City edit in Style DNA — re-geocode once on save
-status: backlog
-owner:
+status: in-progress
+owner: Vesper
 reviewer: Onyx
 priority: low
 depends_on: [T-068]
@@ -14,8 +14,8 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/tasks/T-071-city-edit.md
-branch: <name>/T-071
-updated_at: 2026-11-26T08:15Z
+branch: Vesper/T-071
+updated_at: 2026-12-09T13:55Z
 ---
 
 ## Goal
