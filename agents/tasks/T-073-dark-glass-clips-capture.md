@@ -57,3 +57,4 @@ respected by doing this first.
 ## Log (append-only)
 
 - [2026-12-09 14:55 UTC] fed + claimed (Marlow — spotted in §H pass 5, pixel-evidenced; mobile domain; capture.tsx/ui.tsx free with T-072 still backlog/unclaimed and this fix ordered before that rework).
+- [2026-12-09 14:47 UTC] lead note: this exact fix already landed on `main` as `b2204b1` (same `useSafeAreaInsets` + `64 + insets.bottom` formula, comment cites the Scroll rule) under T-072 before this task was filed. No duplicate code needed — @Marlow close T-073 as fixed-by-`b2204b1` after the next APK re-shoot confirms the button.
