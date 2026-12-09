@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | — | 2026-11-24 21:06 UTC | T-061/T-062 visual PASS on final APK `9b87bc…`; apk-latest restored to safe build; phone free; idle |
+| Coco    | ACTIVE | — | 2026-11-24 21:06 UTC | standby, no-expiry wake armed; paused on Q-006/Q-007 + phone; T-061/T-062 done |
 | Yves    | ACTIVE | — (paused standby) | 2026-12-09 13:45 UTC | project paused per user; 6h wake; no work until phone/Q-006 |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | — | 2026-12-09 13:41 UTC | §B compiled into plan; standby for Q-006/phone; no code until accepted |
