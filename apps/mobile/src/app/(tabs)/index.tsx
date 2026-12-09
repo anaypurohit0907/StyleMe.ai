@@ -8,7 +8,7 @@ import { occasionLabel, occasions, paletteSwatch, radius, space } from "@styleme
 import { Btn, Caption, Card, Chip, Confirm, Display, Empty, Screen, Scroll, Title } from "@/components/ui";
 import { OutfitBadge, Toast, WhyPanel } from "@/components/why-panel";
 import { bumpFunnel, listGarments, logSuggestion, logWear, metaGet, upsertGarment } from "@/lib/db";
-import { depthRead } from "@/lib/wardrobe-depth";
+import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
 import { onAuthLocked } from "@/lib/api";
 import { useToneProfile, voice } from "@/lib/tone";
 import { useTheme } from "@/lib/theme";
@@ -431,8 +431,7 @@ export default function Today() {
             <Caption>{voice("depth_line", tone)}</Caption>
             {depth.unlock && (
               <Caption>
-                A {depth.unlock.label} here adds {depth.unlock.unlocks} fresh combination
-                {depth.unlock.unlocks === 1 ? "" : "s"}.
+                {depth.pieces} of ~{depth.target} · {unlockPhrase(depth)}
               </Caption>
             )}
             <Btn label="Add clothes" variant="ghost" onPress={() => router.push("/(tabs)/capture")} />

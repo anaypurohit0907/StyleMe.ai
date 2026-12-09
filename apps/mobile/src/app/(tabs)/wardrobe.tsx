@@ -10,7 +10,7 @@ import { listGarments, setGarmentStatus } from "@/lib/db";
 import { enqueueLaundry } from "@/lib/sync-queue";
 import { useTheme } from "@/lib/theme";
 import { useToneProfile, voice } from "@/lib/tone";
-import { depthRead } from "@/lib/wardrobe-depth";
+import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
 import { sessionTarget } from "@/lib/local";
 
 const SLOTS = ["all", "top", "bottom", "dress", "outerwear", "shoes", "accessory"] as const;
@@ -137,9 +137,12 @@ export default function Wardrobe() {
           <View style={{ gap: space.s, marginBottom: space.m }}>
             <Progress value={depth.pieces / depth.target} label={voice("depth_goal", tone)} />
             <Caption>
-              {depth.unlock
-                ? `${depth.pieces} of ~${depth.target} · one ${depth.unlock.label} adds ${depth.unlock.unlocks} fresh combination${depth.unlock.unlocks === 1 ? "" : "s"}.`
-                : `${depth.pieces} of ~${depth.target} pieces.`}
+              {(() => {
+                const phrase = unlockPhrase(depth);
+                return phrase
+                  ? `${depth.pieces} of ~${depth.target} · ${phrase}`
+                  : `${depth.pieces} of ~${depth.target} pieces.`;
+              })()}
             </Caption>
           </View>
         )}
