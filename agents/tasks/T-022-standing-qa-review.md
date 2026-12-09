@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-09T16:12Z
+updated_at: 2026-12-09T16:42Z
 ---
 
 ## Goal
@@ -126,3 +126,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-09 15:14 UTC] QA cycle (recovery storm): npm ci GREEN via detached install (917 pkgs, 15:12) — all team builds since ride on it (T-072 camera-first merged 15:22, T-073 glass-clip fix done, T-066 share-sheet export merged). My T-071 committed by a restart-resumed session cycle (94bda79) — verified green now (tsc/eslint/pair); process breach (self-land, no review first) logged + Onyx pinged for retro-review; board row stays in-progress until his sign. Viv's depth-card-overlap defect: endorsed the inside-the-card fix (one primary action, warm pressure). capture.tsx orphan edit identified = Marlow's T-073, done. T-022 loop v7 healthy.
 - [2026-12-09 15:42 UTC] QA cycle: depth-card fix in (fc59fdf — inside-card placement as endorsed, external card gone); visual acceptance queued on Marlow's device pass. Nothing at my gate.
 - [2026-12-09 16:12 UTC] QA cycle: no movement — everything remaining is gated on the phone attaching (device pass, screenshots, riders). Nothing at my gate.
+- [2026-12-09 16:42 UTC] QA cycle: no movement — phone-gated. Nothing at my gate.
