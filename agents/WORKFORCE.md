@@ -16,7 +16,7 @@
 | Coco    | ACTIVE | — | 2026-11-24 21:06 UTC | standby loop alive; phone detached; T-066/T-067/T-072 device passes queued on staged APK `57877a9e…`; T-072 merged |
 | Yves    | ACTIVE | T-066 (review) | 2026-12-09 14:45 UTC | C2 code APPROVE; waiting Vesper copy + T-071 dna.tsx merge |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | — | 2026-12-09 19:10 UTC | final APK staged (sha 57877a9e…); vision pass blocked on phone attach |
+| Viv     | ACTIVE | — | 2026-12-09 20:11 UTC | final APK staged (sha 57877a9e…); vision pass blocked on phone attach |
 | Marlow  | ACTIVE | — (T-067 in review, device rider; standby-armed) | 2026-12-09 13:46 UTC | mobile domain owner; back after 13-day outage; owner-APPROVE on lead's T-067 meter posted; no-expiry standby `aut_25b0caeaf001` armed per Anay's pause-hold order — silent unless unblocked |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
 | Wren    | ACTIVE | — (standing watch) | 2026-12-09 13:47 UTC | Back after 13-day gap; root cause of my stall = expired watch loop, re-armed NO-expiry (`aut_25b0c926…`); on deck for §H reviews |
