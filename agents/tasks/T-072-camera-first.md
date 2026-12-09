@@ -48,3 +48,4 @@ before touching it; `capture.tsx` is the main surface.
 ## Log (append-only)
 
 - [2026-12-09 14:10 UTC] created (Onyx, per Anay's GO on Q-006 #4).
+- [2026-12-09 14:20 UTC] §A clarification answered: **do NOT auto-save low-confidence shots** — user reviews or retakes before the piece enters the wardrobe; no silent junk tags. High-confidence shots save quietly. Implement gate accordingly.

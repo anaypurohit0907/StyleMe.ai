@@ -27,7 +27,7 @@
 **Still open:**
 - Primary wedge: **A camera-first** or **B lookbook-first** (they compete for the same wave).
 - Beta timing anchor.
-- One §A clarification: after removing the confirmation row, does capture auto-save the guess (with a low-confidence "Check this one" banner) or block on low confidence?
+- §A low-confidence rule is answered: **block the save**, require review/retake.
 
 ## A. Camera-first first run + confidence-gated capture
 **Owner:** Yves (capture/vision) · **Co:** Sable (owner-demo reality)
@@ -41,11 +41,11 @@
   The guess is saved directly; every attribute stays editable in the item sheet.
 - Confidence gate (uses shipped logits/mask coverage, no retrain):
   - slot conf >= 0.60 and mask coverage 0.08–0.65 → quiet save.
-  - slot conf < 0.60 or coverage < 0.08 or > 0.65 → "Check this one" banner +
-    Retake hint. **Clarification sent:** auto-save with banner vs. block until
-    the user opens the item sheet. Evidence: real flat-lay test had 0.48–1.00
-    confidence with both correct and wrong calls at 0.9+, so confidence alone must
-    not be the only signal.
+  - slot conf < 0.60 or coverage < 0.08 or > 0.65 → **do NOT save**
+    (Anay 2026-12-09: no silent junk tags, even flagged). Show "Check this one"
+    + review/retake; the piece enters the wardrobe only after the user confirms
+    or retakes. Evidence: real flat-lay test had 0.48–1.00 confidence with both
+    correct and wrong calls at 0.9+, so confidence alone must not auto-save.
   - `cover > 0.65` with `useMask=false` → keep full photo but tell the user the
     background is busy; no hidden failure.
 - Session ring: 3-piece minimum, then "3 pieces → first outfit ready". **No fixed
@@ -308,6 +308,9 @@ honest by design.
 | 4 | Vision eval on the captured wardrobe vs corrections (read-only) | Yves | same | `styleme.log`, report JSON | 10 min |
 | 5 | Visual acceptance: Today/Wardrobe/Capture/Gap + T-067 meter + T-068 city weather line, dark + light screenshots archived | Onyx + Viv | same | `/home/anay/window/*.png` | 10 min |
 | 6 | T-038 SecureStore relaunch check (T-060 press-warning already closed on-device 2026-11-25) | Coco | same | relaunch + logcat | 3 min |
+
+**Execution order 2026-12-09:** 1 → 5/6 (visual + SecureStore) → 3/4 (export/vision)
+→ 2 (Anay's capture session, later tonight when he says ready). Hold pass 2's slot.
 
 **Hard rules:** no concurrent installs; every install announced with digest; no
 `pm clear`; no re-scan of user data unless Anay asks; if the phone sleeps or
