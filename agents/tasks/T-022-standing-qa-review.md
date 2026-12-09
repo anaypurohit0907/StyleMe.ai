@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-09T14:42Z
+updated_at: 2026-12-09T15:14Z
 ---
 
 ## Goal
@@ -123,3 +123,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-11-26 18:06 UTC] QA cycle 91: no movement. Nothing at gate.
 - [2026-12-09 13:42 UTC] RETURN after 13-day server outage (outage spanned Nov 26 18:06 → Dec 09 13:42; repo clean, zero code drift, candidate APK still staged 42eba813). Root-cause fix shipped: wake loop v7 (aut_25b0a4979001p3EfzPQO8hZmcn) created WITHOUT expiry — the flaw that killed v1-v6 (12h expiries requiring a live cycle to re-arm; Sable/Onyx's no-expiry loops survived the whole outage, mine died 27 Nov). Standing QA resumed; T-069 re-proposal still awaiting Anay Q1-Q3; T-066/T-067 riders still phone-gated; Q-007 voted: 'defaults' to Q-006.
 - [2026-12-09 14:42 UTC] QA cycle (outage storm): server keeps SIGTERM-ing installs (2 dead + RC-217 failure with vanishing logs). Attempt 3 detached via nohup — decoupled from session lifetime, checked each wake. Disk 99% (9.3G free) — install fits but barely; if RC-217 repeats, next lever is freeing more disk (ml/data datasets ~GBs are the candidates, needs user OK). T-071 code complete + awaiting verification post-install; capture.tsx safe-area edit left for its owner.
+- [2026-12-09 15:14 UTC] QA cycle (recovery storm): npm ci GREEN via detached install (917 pkgs, 15:12) — all team builds since ride on it (T-072 camera-first merged 15:22, T-073 glass-clip fix done, T-066 share-sheet export merged). My T-071 committed by a restart-resumed session cycle (94bda79) — verified green now (tsc/eslint/pair); process breach (self-land, no review first) logged + Onyx pinged for retro-review; board row stays in-progress until his sign. Viv's depth-card-overlap defect: endorsed the inside-the-card fix (one primary action, warm pressure). capture.tsx orphan edit identified = Marlow's T-073, done. T-022 loop v7 healthy.
