@@ -11,7 +11,7 @@ import type { ColorName, Fit, GarmentAttrs, Pattern, Slot } from "@styleme/schem
 import { paletteSwatch } from "@styleme/design";
 import { decodePngRgba } from "./png";
 import { errorText, log, logError, logWarn } from "./pipeline-log";
-import { mockTagger, type VisionTagger } from "./vision";
+import { mockTagger, type TaggedGarment, type VisionTagger } from "./vision";
 
 type OrtModule = typeof import("onnxruntime-react-native");
 let ortModule: OrtModule | null = null;
@@ -294,6 +294,8 @@ class OnnxTagger implements VisionTagger {
   private session: Promise<import("onnxruntime-react-native").InferenceSession> | null = null;
   private subtypeSession: Promise<import("onnxruntime-react-native").InferenceSession> | null = null;
   private slotSession: Promise<import("onnxruntime-react-native").InferenceSession> | null = null;
+  /** Confidence of the last tag() call — read by tagWithConfidence(). */
+  private lastSlotConfidence = 0;
 
   private load(): Promise<import("onnxruntime-react-native").InferenceSession> {
     if (!this.session) {
@@ -372,8 +374,14 @@ class OnnxTagger implements VisionTagger {
     return label ? { label, confidence } : undefined;
   }
 
+  async tagWithConfidence(uri: string): Promise<TaggedGarment> {
+    const attrs = await this.tag(uri);
+    return { attrs, slotConfidence: this.lastSlotConfidence };
+  }
+
   async tag(uri: string): Promise<GarmentAttrs> {
     const start = Date.now();
+    this.lastSlotConfidence = 0;
     log("tag", `start ${uri.split("/").pop() ?? uri}`);
     try {
       const loadStart = Date.now();
@@ -404,6 +412,7 @@ class OnnxTagger implements VisionTagger {
       } catch (err) {
         logWarn("tag", `slot model unavailable: ${errorText(err)}`);
       }
+      this.lastSlotConfidence = slotConfidence;
       log("tag", `slot clip=${clipSlot} final=${slot} conf=${slotConfidence.toFixed(2)}`);
       const color = dominantColor(img);
       let subtype: string | undefined;
@@ -451,6 +460,7 @@ class OnnxTagger implements VisionTagger {
         subtype,
       };
     } catch (e) {
+      this.lastSlotConfidence = 0;
       logError("tag", `FAILED, mock fallback: ${errorText(e)}`);
       return mockTagger.tag(uri);
     }

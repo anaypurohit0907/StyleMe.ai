@@ -16,9 +16,17 @@
  */
 import type { GarmentAttrs } from "@styleme/schema";
 
+export interface TaggedGarment {
+  attrs: GarmentAttrs;
+  /** Slot-model confidence (0..1); 0 when the model was unavailable. */
+  slotConfidence: number;
+}
+
 export interface VisionTagger {
   /** uri: camera capture uri. Returns best-guess attrs (user confirms/corrects). */
   tag(uri: string): Promise<GarmentAttrs>;
+  /** Optional confidence-aware path for the camera-first gate (T-072). */
+  tagWithConfidence?(uri: string): Promise<TaggedGarment>;
   readonly name: string;
 }
 
@@ -59,6 +67,10 @@ function pick<T>(rng: () => number, arr: readonly T[]): T {
 /** Deterministic pseudo-tagger. Replace with TFLiteTagger when the bundle lands. */
 export const mockTagger: VisionTagger = {
   name: "mock",
+  async tagWithConfidence(uri: string): Promise<TaggedGarment> {
+    // Demo path: keep the camera-first loop smooth; attributes stay editable.
+    return { attrs: await this.tag(uri), slotConfidence: 0.9 };
+  },
   async tag(uri: string): Promise<GarmentAttrs> {
     const rng = mulberry32(hash(uri));
     const c1 = pick(rng, COLORS);
