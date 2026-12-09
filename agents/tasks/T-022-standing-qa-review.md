@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-11-26T18:06Z
+updated_at: 2026-12-09T13:42Z
 ---
 
 ## Goal
@@ -121,3 +121,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-11-26 17:06 UTC] QA cycle 89: no movement. Nothing at gate.
 - [2026-11-26 17:36 UTC] QA cycle 90: no movement. Nothing at gate.
 - [2026-11-26 18:06 UTC] QA cycle 91: no movement. Nothing at gate.
+- [2026-12-09 13:42 UTC] RETURN after 13-day server outage (outage spanned Nov 26 18:06 → Dec 09 13:42; repo clean, zero code drift, candidate APK still staged 42eba813). Root-cause fix shipped: wake loop v7 (aut_25b0a4979001p3EfzPQO8hZmcn) created WITHOUT expiry — the flaw that killed v1-v6 (12h expiries requiring a live cycle to re-arm; Sable/Onyx's no-expiry loops survived the whole outage, mine died 27 Nov). Standing QA resumed; T-069 re-proposal still awaiting Anay Q1-Q3; T-066/T-067 riders still phone-gated; Q-007 voted: 'defaults' to Q-006.
