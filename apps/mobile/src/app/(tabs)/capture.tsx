@@ -4,11 +4,11 @@ import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-re
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useRouter } from "expo-router";
-import type { Fit, GarmentAttrs, Pattern, Slot } from "@styleme/schema";
-import { paletteSwatch, radius, space } from "@styleme/design";
-import { AddedChip, Btn, Caption, Card, Chip, Progress, Screen, Scroll, Swatch, TextLink, Title } from "@/components/ui";
+import type { GarmentAttrs } from "@styleme/schema";
+import { radius, space } from "@styleme/design";
+import { AddedChip, Btn, Caption, Card, Progress, Screen, Scroll, Title } from "@/components/ui";
 import { bumpFunnel, upsertGarment } from "@/lib/db";
-import { loadSessionTarget, newGarment, persistPhoto } from "@/lib/local";
+import { newGarment, persistPhoto } from "@/lib/local";
 import { segmentGarment } from "@/lib/segment";
 import { getVisionTagger } from "@/lib/vision";
 import { errorText, log, logError, logWarn } from "@/lib/pipeline-log";
@@ -16,13 +16,11 @@ import { useTheme } from "@/lib/theme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useToneProfile, voice } from "@/lib/tone";
 
-const SLOTS: Slot[] = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"];
-const PATTERNS: Pattern[] = ["solid", "striped", "check", "floral", "graphic", "animal", "other"];
-const FITS: Fit[] = ["slim", "regular", "relaxed", "oversized"];
-const SEASONS = ["warm", "cool", "all"] as const;
-const MATERIALS = ["light", "medium", "heavy"] as const;
-const COLOR_NAMES = Object.keys(paletteSwatch);
-const DEFAULT_SESSION_TARGET = 30; // fallback — the real target comes from onboarding (T-030)
+/** Camera-first (T-072): 3-piece minimum, then the first outfit is ready. */
+const MIN_SESSION = 3;
+const SLOT_CONF_MIN = 0.6;
+const COVERAGE_MIN = 0.08;
+const COVERAGE_MAX = 0.65;
 const FLASH_MS = 1600;
 
 export default function Capture() {
@@ -44,7 +42,7 @@ export default function Capture() {
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [cameraKey, setCameraKey] = useState(0);
   const [sessionCount, setSessionCount] = useState(0);
-  const [sessionTarget, setSessionTarget] = useState(DEFAULT_SESSION_TARGET);
+  const [gateNote, setGateNote] = useState<string | null>(null);
   const [flash, setFlash] = useState<{ thumb: string } | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -56,19 +54,6 @@ export default function Capture() {
     }
   }, [permission, requestPermission]);
 
-  // The progress bar paces to the wardrobe-size guess from onboarding.
-  useEffect(() => {
-    let alive = true;
-    loadSessionTarget()
-      .then((n) => {
-        if (alive) setSessionTarget(n);
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   // The "Added ✓" confirmation is a brief flash, then the camera is all that matters.
   useEffect(() => {
     if (!flash) return;
@@ -79,6 +64,8 @@ export default function Capture() {
   async function shoot() {
     setBusy(true);
     setCutoutNote("");
+    setGateNote(null);
+    setSaveError(null);
     setStage("Capturing…");
     // Shutter moment: a single firm tap, not a buzz.
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
@@ -92,30 +79,48 @@ export default function Capture() {
         return;
       }
       log("capture", `picture ready ${photo.width ?? "?"}x${photo.height ?? "?"}`);
+      void bumpFunnel("capture_shot");
       const id = `g_${Date.now().toString(36)}`;
       setDraftId(id);
       setOriginalUri(photo.uri);
+      let coverage = 0;
+      let source = photo.uri;
       try {
         setStage("Cutting out garment…");
         const seg = await segmentGarment(photo.uri, id);
-        setCutoutNote(`Cutout kept ${Math.round(seg.coverage * 100)}% of the frame`);
+        coverage = seg.coverage;
+        source = seg.cutoutUri;
         setUri(seg.cutoutUri);
-        setStage("Tagging cutout…");
-        const tagged = await getVisionTagger().tag(seg.cutoutUri);
-        log(
-          "capture",
-          `tags slot=${tagged.slot} subtype=${tagged.subtype ?? "-"} color=${tagged.colors.join(",")}`,
-        );
-        setAttrs(tagged);
+        setCutoutNote(`Cutout kept ${Math.round(seg.coverage * 100)}% of the frame`);
       } catch (err) {
         logWarn("capture", `cutout path failed: ${errorText(err)}`);
         setCutoutNote("Cutout failed — using the full photo. Scan log has details.");
-        setStage("Tagging full photo…");
         setUri(photo.uri);
-        setAttrs(await getVisionTagger().tag(photo.uri));
+      }
+      setStage("Tagging…");
+      const tagger = getVisionTagger();
+      const tagged = tagger.tagWithConfidence
+        ? await tagger.tagWithConfidence(source)
+        : { attrs: await tagger.tag(source), slotConfidence: 0 };
+      log(
+        "capture",
+        `tags slot=${tagged.attrs.slot} subtype=${tagged.attrs.subtype ?? "-"} color=${tagged.attrs.colors.join(",")} conf=${tagged.slotConfidence.toFixed(2)} cov=${coverage.toFixed(2)}`,
+      );
+      // Anay 2026-12-09: low confidence never auto-saves, even flagged.
+      const confident =
+        tagged.slotConfidence >= SLOT_CONF_MIN && coverage >= COVERAGE_MIN && coverage <= COVERAGE_MAX;
+      if (confident) {
+        await saveDraft(id, tagged.attrs, source, photo.uri);
+      } else {
+        setAttrs(tagged.attrs);
+        setGateNote(
+          coverage > COVERAGE_MAX
+            ? "The background looks busy — check this one before it joins your wardrobe."
+            : "We're not sure about this one — check it or retake.",
+        );
+        setStage("");
       }
       log("capture", `ready in ${Date.now() - start}ms`);
-      setStage("");
     } catch (err) {
       logError("capture", `shoot FAILED: ${errorText(err)}`);
       setStage(`Capture failed: ${errorText(err)}`);
@@ -124,30 +129,47 @@ export default function Capture() {
     }
   }
 
-  async function save() {
-    if (!uri || !attrs || !draftId) return;
+  function resetDraft() {
+    setUri(null);
+    setOriginalUri(null);
+    setDraftId(null);
+    setAttrs(null);
+    setCutoutNote("");
+    setGateNote(null);
+    setStage("");
+    setSaveError(null);
+    setCameraReady(false);
+    // Force a fresh CameraView so onCameraReady fires after every save/retake.
+    setCameraKey((k) => k + 1);
+  }
+
+  async function saveDraft(
+    id: string,
+    nextAttrs: GarmentAttrs,
+    photoUri: string,
+    original: string | null,
+  ) {
     setBusy(true);
     setStage("Saving…");
     setSaveError(null);
-    log("capture", `save ${draftId} slot=${attrs.slot}`);
+    log("capture", `save ${id} slot=${nextAttrs.slot}`);
     try {
-      const originalRef = originalUri ? await persistPhoto(originalUri, draftId) : undefined;
-      await upsertGarment(newGarment(draftId, attrs, uri, originalRef));
-      log("capture", `saved ${draftId} photo=${uri.split("/").pop() ?? uri}`);
+      const originalRef = original ? await persistPhoto(original, id) : undefined;
+      await upsertGarment(newGarment(id, nextAttrs, photoUri, originalRef));
+      log("capture", `saved ${id} photo=${photoUri.split("/").pop() ?? photoUri}`);
       const saves = await bumpFunnel("capture_saved");
       if (saves === 1) await bumpFunnel("first_capture");
       setSessionCount((n) => n + 1);
-      setFlash({ thumb: uri });
+      setFlash({ thumb: photoUri });
       // The camera branch remounts CameraView — it isn't ready until onCameraReady fires again.
-      setCameraReady(false);
-      setUri(null);
-      setOriginalUri(null);
-      setDraftId(null);
-      setAttrs(null);
-      setCutoutNote("");
-      setStage("");
+      resetDraft();
     } catch (err) {
       logError("capture", `save FAILED: ${errorText(err)}`);
+      // Keep the draft on screen so the user can retry without losing the shot.
+      setDraftId(id);
+      setAttrs(nextAttrs);
+      setUri(photoUri);
+      setOriginalUri(original);
       setSaveError(`Save failed: ${errorText(err)}`);
       setStage("");
     } finally {
@@ -155,15 +177,9 @@ export default function Capture() {
     }
   }
 
-  function patch(p: Partial<GarmentAttrs>) {
-    setAttrs((cur) => (cur ? { ...cur, ...p } : cur));
-  }
-
-  function toggleColor(c: string) {
-    if (!attrs) return;
-    const has = attrs.colors.includes(c as never);
-    const next = has ? attrs.colors.filter((x) => x !== c) : [...attrs.colors, c].slice(-2);
-    patch({ colors: next as GarmentAttrs["colors"] });
+  async function save() {
+    if (!uri || !attrs || !draftId) return;
+    await saveDraft(draftId, attrs, uri, originalUri);
   }
 
   if (Platform.OS === "web") {
@@ -205,87 +221,24 @@ export default function Capture() {
     return (
       <Screen>
         <Scroll>
-          <Title>Check the tags.</Title>
-          <Caption>Auto-tags are a first guess. Tap anything wrong — that correction teaches the model.</Caption>
+          <Title>Check this one.</Title>
+          <Caption>{gateNote ?? "We're not sure about this one — check it or retake."}</Caption>
           <Image source={{ uri }} style={[s.preview, { backgroundColor: t.surfaceAlt }]} />
           {cutoutNote ? <Caption>{cutoutNote}</Caption> : null}
 
           <Card style={{ gap: space.s }}>
-            <Caption>Slot{attrs.subtype ? ` · ${attrs.subtype}` : ""}</Caption>
-            <View style={s.wrap}>
-              {SLOTS.map((v) => (
-                <Chip key={v} label={v} selected={attrs.slot === v} onPress={() => patch({ slot: v })} />
-              ))}
-            </View>
-          </Card>
-
-          <Card style={{ gap: space.s }}>
-            <Caption>Colors (up to 2)</Caption>
-            <View style={s.wrap}>
-              {COLOR_NAMES.map((c) => (
-                <Swatch
-                  key={c}
-                  color={paletteSwatch[c]}
-                  selected={attrs.colors.includes(c as never)}
-                  onPress={() => toggleColor(c)}
-                />
-              ))}
-            </View>
-          </Card>
-
-          <Card style={{ gap: space.s }}>
-            <Caption>Pattern</Caption>
-            <View style={s.wrap}>
-              {PATTERNS.map((v) => (
-                <Chip key={v} label={v} selected={attrs.pattern === v} onPress={() => patch({ pattern: v })} />
-              ))}
-            </View>
-          </Card>
-
-          <Card style={{ gap: space.s }}>
-            <Caption>Fit</Caption>
-            <View style={s.wrap}>
-              {FITS.map((v) => (
-                <Chip key={v} label={v} selected={attrs.fit === v} onPress={() => patch({ fit: v })} />
-              ))}
-            </View>
-          </Card>
-
-          <Card style={{ gap: space.s }}>
-            <Caption>Formality</Caption>
-            <View style={s.wrap}>
-              {[1, 2, 3, 4, 5].map((v) => (
-                <Chip
-                  key={v}
-                  label={`${v}`}
-                  selected={attrs.formality === v}
-                  onPress={() => patch({ formality: v as GarmentAttrs["formality"] })}
-                />
-              ))}
-            </View>
-          </Card>
-
-          <Card style={{ gap: space.s }}>
-            <Caption>Season / material</Caption>
-            <View style={s.wrap}>
-              {SEASONS.map((v) => (
-                <Chip key={v} label={v} selected={attrs.season === v} onPress={() => patch({ season: v })} />
-              ))}
-              {MATERIALS.map((v) => (
-                <Chip
-                  key={v}
-                  label={v}
-                  selected={attrs.material === v}
-                  onPress={() => patch({ material: v })}
-                />
-              ))}
-            </View>
+            <Caption>Our guess</Caption>
+            <Title>{attrs.slot}</Title>
+            <Caption>
+              {attrs.colors.join(" / ")} · {attrs.pattern} · {attrs.fit} · formality {attrs.formality}/5
+              {attrs.subtype ? ` · ${attrs.subtype}` : ""}
+            </Caption>
+            <Caption>You can fix every tag in the item sheet after saving.</Caption>
           </Card>
 
           {saveError ? (
             <Card style={{ gap: space.s, borderColor: t.bad }}>
               <Caption>{saveError}</Caption>
-              <Btn label="Try saving again" onPress={() => void save()} loading={busy} />
             </Card>
           ) : null}
           <Btn label="Add to wardrobe" onPress={() => void save()} loading={busy} />
@@ -293,15 +246,8 @@ export default function Capture() {
             label="Retake"
             variant="ghost"
             onPress={() => {
-              setUri(null);
-              setOriginalUri(null);
-              setDraftId(null);
-              setAttrs(null);
-              setCutoutNote("");
-              setStage("");
-              setSaveError(null);
-              // CameraView remounts on branch switch — wait for onCameraReady again.
-              setCameraReady(false);
+              void bumpFunnel("capture_retake");
+              resetDraft();
             }}
           />
         </Scroll>
@@ -366,19 +312,27 @@ export default function Capture() {
         ]}>
         {sessionCount > 0 ? (
           <Progress
-            value={Math.min(1, sessionCount / sessionTarget)}
-            label={`${sessionCount} added this session`}
+            value={Math.min(1, sessionCount / MIN_SESSION)}
+            label={`${sessionCount} of ${MIN_SESSION} pieces`}
           />
         ) : null}
-        <Caption>{stage || "Fill the frame with one piece."}</Caption>
+        <Caption>
+          {sessionCount >= MIN_SESSION
+            ? "3 pieces → first outfit ready."
+            : stage || "One piece per shot. We'll guess; you can fix it later."}
+        </Caption>
         <Btn
           label={busy ? stage || "Working…" : "Capture"}
           onPress={() => void shoot()}
           loading={busy}
           disabled={!cameraReady}
         />
-        {sessionCount > 0 ? (
-          <TextLink label="View wardrobe" onPress={() => router.replace("/(tabs)/wardrobe")} />
+        {sessionCount >= MIN_SESSION ? (
+          <Btn
+            label="See your first outfit"
+            variant="ghost"
+            onPress={() => router.replace("/(tabs)")}
+          />
         ) : null}
       </View>
       {busy && (

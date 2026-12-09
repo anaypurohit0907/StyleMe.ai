@@ -75,6 +75,8 @@ export type FunnelEvent =
   | "onboarding_step_2"
   | "onboarding_complete"
   | "first_capture"
+  | "capture_shot"
+  | "capture_retake"
   | "capture_saved"
   | "first_wear"
   | "wear_logged"

@@ -70,7 +70,8 @@ export default function Onboarding() {
     await bumpFunnel("onboarding_complete");
 
     setSaving(false);
-    router.replace("/(tabs)");
+    // Camera-first first run (T-072): land in Add with the camera armed.
+    router.replace("/(tabs)/capture");
     void deviceId;
   }
 
