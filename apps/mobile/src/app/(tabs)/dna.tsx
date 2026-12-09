@@ -200,9 +200,8 @@ export default function DNA() {
         setBackupMessage("Backup cancelled.");
         return;
       }
-      setBackupMessage(
-        `Saved ${result.fileName} · ${formatBackupSize(result.bytes ?? 0)} · ${result.garmentCount} pieces, ${result.photoCount} photos.`,
-      );
+      const summary = `${result.fileName} · ${formatBackupSize(result.bytes ?? 0)} · ${result.garmentCount} pieces, ${result.photoCount} photos.`;
+      setBackupMessage(result.shared ? `Backup ready: ${summary} Choose where to save it.` : `Saved ${summary}`);
       log("backup", `saved ${result.fileName} (${result.bytes} bytes)`);
     } catch (err) {
       logError("backup", `failed: ${errorText(err)}`);
