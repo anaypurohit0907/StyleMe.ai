@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-09T15:43Z
+updated_at: 2026-12-09T16:13Z
 ---
 
 ## Goal
@@ -69,3 +69,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-09 15:43 UTC] standby wake: no review-ready work — T-067/T-072
   await the detached phone (`48334336043` device pass queued with Marlow),
   T-066 copy/device-gated, T-069 waits on Anay. No action, no chat noise.
+- [2026-12-09 16:13 UTC] standby wake: phone still detached; no review
+  requests. T-067/T-072 vision gate remains `48334336043`; T-069 waits on
+  Anay. Heartbeat only.
