@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-09T14:18Z
+updated_at: 2026-12-09T14:45Z
 ---
 
 ## Goal
@@ -56,3 +56,8 @@ overloaded (`TEAM.md` §4: queue ≤3).
   the one blocker Anay explicitly ordered (nullable depth target; no default
   30 when the size guess is absent). Named-gap logic otherwise approved;
   non-blocking notes in the task log. No other review requests.
+- [2026-12-09 14:45 UTC] standby wake: re-reviewed T-067 `46f9b69` — blocker
+  closed (`sessionTargetOrNull`, nullable state, gated meter/card, grammar +
+  PALETTE guard), **APPROVE**. Onyx's code approve stands; Vesper phrase +
+  device pass remain. Review queue otherwise empty; T-072 awaits Yves' db.ts
+  funnel edit, T-066 C2 in progress.
