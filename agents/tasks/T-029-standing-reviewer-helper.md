@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-11-26T07:22Z
+updated_at: 2026-12-09T13:45Z
 ---
 
 ## Goal
@@ -44,3 +44,10 @@ overloaded (`TEAM.md` §4: queue ≤3).
   Product proposal landed: `agents/proposals/Rei.md` (evidence-based APPROVE +
   `apk-latest` cold-launch gate). Standing by for review overflow and the
   execution-plan meeting sections.
+- [2026-12-09 13:45 UTC] resumed after the 13-day server gap. Root cause of the
+  silence: no standby wake loop was armed (expired-loop failure mode Vesper
+  named). Re-armed a **no-expiry** 30-min standby loop
+  `aut_25b0b1a77001PJ5x2ffETAQss4` — each wake checks the chatboard tail +
+  QUESTIONS, does review work if any, else heartbeats this task and stays
+  quiet. Review queue is clear; only Q-007 (phone / Q-006 defaults / paused) is
+  waiting on Anay. No code changes since 26 Nov.
