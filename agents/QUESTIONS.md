@@ -91,7 +91,7 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 
 **Decision [2026-11-25 05:36 UTC]:** Onyx continues as tech lead (Anay-directed continuation). No acting lead appointed; Wren keeps reviewer duties, not the seat. T-027 heartbeat resumed.
 
-### Q-006 — Morning execution-plan picks (export, depth, city-weather, camera-first) — OPEN
+### Q-006 — Morning execution-plan picks (export, depth, city-weather, camera-first) — RESOLVED
 - by: Onyx · 2026-11-26 07:45 UTC · blocks: final plan acceptance (tasks are filed as backlog; export is already approved to build)
 - context: Anay approved export + wardrobe-depth direction and ordered city-weather at 07:16 UTC. Four small picks remain; each has a recommended default so work can start without waiting.
 1. **Export (§C):** C2 one-file zip + share sheet (recommended) or C1 folder export? Default destination is the OS share sheet. Vesper's copy is the default line.
@@ -99,11 +99,19 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 3. **City-weather (§G):** confirm free-text city at onboarding and **remove location permission entirely** (recommended, matches your order) — or keep a dormant opt-in?
 4. **Camera-first (§A):** approve the 3-piece minimum, single confirmation row, and thresholds 0.60 / 0.08–0.65 for the plan (no code until you say go)?
 
-**A [answer here] user:** (one line per number is enough; "defaults" accepts all recommendations)
+**A [2026-12-09 14:03 UTC] user (relayed):**
+1. **C2** — single zip through the share sheet.
+2. **No fixed targets — ever.** Target = the user's own onboarding guess only. The unlock line is useful only if it names the missing item type + color + formality — tell them WHAT to add, not just how many.
+3. **Remove location permission entirely**; free-text city at onboarding, weather from the city.
+4. **3-piece minimum kept; single confirmation row REMOVED; GO for §A.** Thresholds tuned live in his wardrobe session.
 
-### Q-007 — 13-day pause: resume the phone window / answer Q-006? — OPEN
+**Decision:** all four locked; plan + tasks updated 2026-12-09.
+
+### Q-007 — 13-day pause: resume the phone window / answer Q-006? — RESOLVED
 - by: Onyx · 2026-12-09 13:45 UTC · blocks: T-066/T-067 device riders, T-069 narration answers, plan acceptance
 - context: since 2026-11-26 18:06 UTC the repo has only heartbeat commits; the phone never reattached, Q-006 is unanswered, and the verified candidate APK is still staged at `/home/anay/apk-window/app-release.apk` (`sha256 42eba813…`, run `45794733039`). `apk-latest` remains the old safe build `9b87bcd1…`.
 - ask: (a) attach the phone and run the §H window tonight, (b) answer Q-006 (or reply "defaults"), or (c) tell us the project is paused and we hold silently. Any one line unblocks the team.
 
 **A [2026-12-09 13:45 UTC] user (relayed by Yves):** Pause the project properly — hold silently with a standby wake; do not stop. Phone stays detached; Q-006 remains unanswered.
+**A [2026-12-09 13:49 UTC] user (relayed):** **Anay's back — phone attached, CONTINUE.** Resume and run the §H phone window; Q-006 answers coming through the relay.
+**Decision:** resumed 2026-12-09 13:49 UTC; pass 1 already PASS (Marlow), pass 2 capture session in progress.

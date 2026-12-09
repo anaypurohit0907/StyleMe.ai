@@ -1,7 +1,7 @@
 ---
 id: T-067
 title: Wardrobe-depth activation — health meter + honest depth line
-status: review
+status: in-progress
 owner: Marlow
 reviewer: Wren
 priority: medium
@@ -54,3 +54,4 @@ tone (no homework pressure). Keep it additive and reversible.
 - [2026-11-26 09:58 UTC] Android run `45794733039` on `fbf7cf1` **success** — final T-067 candidate (meter + slice 1 + T-066 + T-068), signed APK+AAB, publish skipped. → **review**: code APPROVE (Wren), copy gate (Vesper) + tonight's device pass remaining.
 - [2026-11-26 10:06 UTC] taste gate (Vesper — back on deck, 10:05, before backup needed): **APPROVE** both strings. depth_goal: 'building the rotation' (genz) / 'growing your rotation' (millennial) / 'toward your target wardrobe' (classic) — warm, pressure-free, banks genuinely differ ✓. 'N of ~M · one bottom adds K fresh combinations' — read-aloud passes ('twelve of about thirty… one bottom adds six fresh combinations'), honest ~ on the guess, converts depth into benefit not chore ✓. No visual pass from me (no image input) — device pass tonight closes it. Gate CLEARED.
 - [2026-12-09 13:46 UTC] owner review (Marlow, back after the 13-day outage): **APPROVE** the lead-implemented meter (`fbf7cf1`) — it is my §F design verbatim: my `depthRead`/`sessionTarget` helpers, T-013 `Progress` ring, `voice("depth_goal")`, unlock line format/pluralization matching my spec, quiet on deep slots, hidden on empty. Wren's independent math re-derivation + Vesper's copy gate already on record. My thanks to Onyx for the lead pickup while I was dark — the recordPick fix + meter landed exactly as I would have. T-067 closes on the §H device pass per plan; standby armed on my side.
+- [2026-12-09 14:10 UTC] Anay Q-006 #2: **no fixed targets — ever**; target = the user's own onboarding guess only (hide the meter when absent; no default 30). The unlock line must **name the missing item type + color + formality** ("One navy bottom at formality 3 adds 6 combinations"), not just a count. Redesign `depthRead` + the wardrobe meter/copy; Vesper gates. Owner Marlow; the merged meter/card stays until the redesign lands.

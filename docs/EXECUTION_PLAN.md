@@ -18,42 +18,46 @@
 7. **Camera-first (A): plan only** — no code until Anay approves §A.
 8. **Narration (E): re-proposal only** — concrete screen/moment/copy examples before any build (T-069).
 
+**Answered 2026-12-09 (Q-006):**
+- **Export = C2** single zip through the share sheet.
+- **Depth = no fixed targets, ever.** Target is the user's onboarding guess only; the unlock line must name item type + color + formality.
+- **City-weather = remove location permission entirely**, free-text city (already shipped in T-068).
+- **Camera-first = GO**, with the 3-piece minimum kept, **no single confirmation row**, thresholds tuned live in Anay's wardrobe session.
+
 **Still open:**
 - Primary wedge: **A camera-first** or **B lookbook-first** (they compete for the same wave).
 - Beta timing anchor.
-- Q-006 defaults (export C2/destination, depth meter placement, city permission removal, §A thresholds) — defaults proceed unless Anay overrides.
+- One §A clarification: after removing the confirmation row, does capture auto-save the guess (with a low-confidence "Check this one" banner) or block on low confidence?
 
 ## A. Camera-first first run + confidence-gated capture
 **Owner:** Yves (capture/vision) · **Co:** Sable (owner-demo reality)
 
 **What's needed:**
 - Flow: after onboarding vibes, land in **Add** with the camera armed and a 3-piece
-  goal ("top + bottom + shoes", or dress + shoes), not the full 30-piece grid.
-  Keep the T-013 loop: capture → cutout → one compact confirmation → "Added ✓" →
-  camera re-arms; no bounce to Wardrobe.
-- Review surface: a **single slot row** (6 chips, current guess preselected) plus
-  Retake. Do not show six attribute cards at capture; color/pattern/formality move
-  to the item sheet. This is the "we guess, you confirm" promise, not auto-tagging.
+  goal ("top + bottom + shoes", or dress + shoes). Keep the T-013 loop:
+  capture → cutout → **save with the guess** → "Added ✓" → camera re-arms; no
+  bounce to Wardrobe.
+- **No confirmation row** (Anay 2026-12-09: the single slot row is a bad idea).
+  The guess is saved directly; every attribute stays editable in the item sheet.
 - Confidence gate (uses shipped logits/mask coverage, no retrain):
-  - slot conf >= 0.60 and mask coverage 0.08–0.65 → quiet confirmation row.
-  - slot conf < 0.60 or coverage < 0.08 or > 0.65 → "Check this one" banner + Retake
-    hint; still one tap to accept. Evidence: real flat-lay test had 0.48–1.00
+  - slot conf >= 0.60 and mask coverage 0.08–0.65 → quiet save.
+  - slot conf < 0.60 or coverage < 0.08 or > 0.65 → "Check this one" banner +
+    Retake hint. **Clarification sent:** auto-save with banner vs. block until
+    the user opens the item sheet. Evidence: real flat-lay test had 0.48–1.00
     confidence with both correct and wrong calls at 0.9+, so confidence alone must
-    not auto-save.
+    not be the only signal.
   - `cover > 0.65` with `useMask=false` → keep full photo but tell the user the
     background is busy; no hidden failure.
-- Session ring: 3-piece minimum, then "3 pieces → first outfit ready"; 30-piece
-  target remains a later goal, not a gate.
-- Copy: "One piece per shot. We'll guess; you confirm." Replace any "automatic"
-  claim on Capture/Onboarding.
-- Metrics emitted locally: shots taken, time to first outfit, confirmation taps,
-  retakes, corrections. Reuse T-058 funnel counters; no network.
+- Session ring: 3-piece minimum, then "3 pieces → first outfit ready". **No fixed
+  piece target** — the user decides wardrobe size.
+- Copy: "One piece per shot. We'll guess; you can fix it later." Replace any
+  "automatic" claim on Capture/Onboarding.
+- Metrics emitted locally: shots taken, time to first outfit, retakes, corrections.
+  Reuse T-058 funnel counters; no network.
 
-**Needed from Anay:**
-- Approve the 3-piece minimum and the one-row confirmation (vs. full editor now).
-- Confirm the default thresholds (0.60 / 0.08 / 0.65) are acceptable to tune on his
-  own wardrobe session.
-- Confirm time budget for first outfit (target ≤ 90s after onboarding).
+**Answered 2026-12-09:** 3-piece minimum kept; single confirmation row removed;
+thresholds tuned live in his wardrobe session; GO for §A. Remaining: the low-confidence
+auto-save vs. block clarification.
 
 **Practicality / Effort:reward:**
 - Effort: ~4–6h mobile (one focused session) + copy; no model work, no new deps.
@@ -128,7 +132,7 @@ for A is accepted.
 5. **Honest scope line:** export is insurance, not sync. Restore = copy files back to the same phone after reinstall; no cross-device import in beta. The copy must not imply otherwise (Vesper gate).
 6. **Tie-in:** the wardrobe-session end screen (section I) points at this surface — "this taught the model, and here's where your data lives."
 
-**Needed from Anay:** (1) pick C1 or C2 (or "C2 if the dependency is clean"); (2) where backups should land by default (Downloads? Drive?); (3) pick one of Vesper's 2–3 copy drafts for the promise line. Nothing else — no accounts, no cloud, no cost.
+**Answered 2026-12-09: C2** — one zip through the share sheet. Current T-066 code uses C1 (SAF folder picker); swap the write path to `expo-sharing` and keep the dependency-free ZIP writer. Destination = the OS share sheet (user picks Drive/Downloads/WhatsApp). Vesper's copy stays.
 
 **Practicality:** high — everything is local, structured, and already proven writable externally (T-036 `Directory.createFile` evidence, T-024 `styleme.log` pull works). **Effort:reward: best-in-class for its size** — one session of work retires the single biggest data-safety fear of the only real user; no infra, no server, no maintenance.
 
@@ -209,11 +213,11 @@ background job).
 
 ## F. Wardrobe-depth-first activation
 **Owner:** Marlow (engine/utility) · **Co:** Sable
-**What's needed:** mobile-only surface work; **zero engine/worker/schema changes** (engine sophistication is deferred per the kill list — the "unlock" math is arithmetic on the local garment list, not engine work). All inputs already shipped: T-030 wardrobe-size guess (`metaGet("wardrobeSize")`, clamped 10–60, default 30), T-052 `gapAnalysis()` (pure, exported), T-013 `Progress` ring (in `ui.tsx`), T-017 wardrobe header.
-1. **Wardrobe health meter** — `apps/mobile/src/app/(tabs)/wardrobe.tsx`: header caption ("N pieces · M in wash") gains the `Progress` ring toward the size-guess target + one gap line: "18 of ~30 · 3 more bottoms → 6 fresh combinations." Math, honestly: pair-shape combos = tops × bottoms × shoes + dresses × shoes; delta from +k of the gap slot (gap slot + k from `gapAnalysis`) — computed in a small mobile helper, labeled **combinations**, never "looks" (cooldowns mean new ≠ immediate; taste gates final copy).
+**What's needed:** mobile-only surface work; **zero engine/worker/schema changes** (engine sophistication is deferred per the kill list — the "unlock" math is arithmetic on the local garment list, not engine work). All inputs already shipped: T-030 wardrobe-size guess (`metaGet("wardrobeSizeGuess")`), T-052 `gapAnalysis()` (pure, exported), T-013 `Progress` kit (in `ui.tsx`), T-017 wardrobe header.
+1. **Wardrobe health meter** — `apps/mobile/src/app/(tabs)/wardrobe.tsx`: header caption ("N pieces · M in wash") gains the `Progress` bar toward **the user's own onboarding guess** (no fixed target, no default 30; hide the meter if they gave no guess) + one gap line that **names the missing item type + color + formality**: "One navy bottom at formality 3 adds 6 combinations." Math, honestly: pair-shape combos = tops × bottoms × shoes + dresses × shoes; delta from +1 of the gap slot (gap slot from `gapAnalysis`) — computed in a small mobile helper, labeled **combinations**, never "looks" (cooldowns mean new ≠ immediate; taste gates final copy).
 2. **Today depth line + register shift** — `apps/mobile/src/app/(tabs)/index.tsx` (co-owned with B): below 15 photo'd pieces → 1 strong option + honest depth line instead of 3 near-twins; badges (`OutfitBadge`) hidden when photo coverage <60% — all gates on data the screen already holds (`listGarments` + `photoRef`), no new fetch. If B wins the wedge, this line rides B's layout wave rather than racing it.
 3. **Copy keys** — 2 new tone-bank keys (`depth_line`, `depth_goal`), Vesper gates; files: `apps/mobile/src/lib/tone.ts` + `docs/TONE_KEYS.md`.
-**Needed from Anay:** (1) goal framing — his size-guess as the visible target vs a fixed 30; (2) meter on Today too, or Wardrobe-only; (3) pressure ceiling — Sable's lens says status confusion is the #1 pain, the meter must never read as homework (his call on "nudge vs quiet").
+**Answered 2026-12-09:** target = the user's onboarding guess only, no fixed targets ever; the unlock line must name item type + color + formality; meter stays quiet/Wardrobe-only.
 **Practicality / Effort:reward:** Practicality: high — every input shipped, additive UI only, no deps. Effort: **small — ≈1 focused session** (helper + meter + gates + copy; `wardrobe.tsx`/`index.tsx`/`local.ts`/`tone.ts`). Reward: high — it attacks the activation cliff (my proposal §2: at ~8 real pieces the engine's 3 options are near-twins and the setup promise is the product's most expensive assumption). Risk: low, taste-gated. Anay pre-approved the direction this morning ("wardrobe-depth activation — add to the todo list"). Sequences cleanly: F has no dependencies; its Today-side piece shares B's files, so F+B should be one wave if both are picked.
 
 ## G. City-weather (honest weather source)

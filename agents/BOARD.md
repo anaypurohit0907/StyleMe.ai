@@ -76,9 +76,10 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-063 | Fix wardrobe grid regression — animated tile wrapper shrinks cards | done | Viv | high | 2026-11-25 12:46 UTC |
 | T-064 | Update TESTING scan-log legend — mask cleanup + corrections | done | Yves | low | 2026-11-25 12:57 UTC |
 | T-065 | Product review — pivot proposals only (all agents, overnight) | done | Onyx | high | 2026-11-26 02:33 UTC |
-| T-066 | Export / backup button — one-file closet backup (C2) | review | Yves | high | 2026-11-26 08:05 UTC |
-| T-067 | Wardrobe-depth activation — health meter + honest depth line | review | Marlow | medium | 2026-11-26 09:58 UTC |
+| T-066 | Export / backup button — C2 zip through the share sheet | in-progress | Yves | high | 2026-12-09 14:10 UTC |
+| T-067 | Wardrobe-depth activation — user-guess target + named gap line | in-progress | Marlow | medium | 2026-12-09 14:10 UTC |
 | T-068 | City-weather — onboarding city + stored coords, no location permission | done | Wren | high | 2026-11-26 08:48 UTC |
 | T-069 | Narration layer — concrete re-proposal (screen, moment, exact copy) | review | Vesper | high | 2026-11-26 09:38 UTC |
 | T-070 | Release safety — publish gate, PR artifacts, pre-push gate | done | Onyx | critical | 2026-11-26 09:05 UTC |
 | T-071 | City edit in Style DNA — re-geocode once on save | backlog | — | low | 2026-11-26 08:15 UTC |
+| T-072 | Camera-first first run — 3-piece ring, no confirmation row, live thresholds | backlog | — | high | 2026-12-09 14:10 UTC |

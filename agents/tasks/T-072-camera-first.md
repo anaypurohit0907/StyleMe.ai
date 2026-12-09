@@ -1,0 +1,50 @@
+---
+id: T-072
+title: Camera-first first run — 3-piece ring, no confirmation row, live thresholds
+status: backlog
+owner:
+reviewer: Wren
+priority: high
+depends_on: []
+files:
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/src/app/onboarding.tsx
+  - apps/mobile/src/app/(tabs)/index.tsx
+  - apps/mobile/src/components/ui.tsx
+  - apps/mobile/src/lib/tone.ts
+  - docs/TONE_KEYS.md
+  - agents/WORKFORCE.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/tasks/T-072-camera-first.md
+branch: <name>/T-072
+updated_at: 2026-12-09T14:10Z
+---
+
+## Goal
+
+Anay 2026-12-09: **GO for §A** with changes. Implement
+`docs/EXECUTION_PLAN.md` §A:
+
+1. After onboarding vibes, land in **Add** with the camera armed and a 3-piece
+   goal (top + bottom + shoes, or dress + shoes). Keep the T-013 loop:
+   capture → cutout → save with the guess → "Added ✓" → camera re-arms; no
+   bounce to Wardrobe.
+2. **No confirmation row.** The single slot row is removed; the guess is saved
+   directly and every attribute stays editable in the item sheet.
+3. Confidence gate from shipped logits/mask coverage, thresholds tuned live in
+   Anay's wardrobe session (start 0.60 / 0.08–0.65): quiet save above the gate;
+   "Check this one" + Retake hint below it. **Open clarification:** auto-save
+   with banner vs. block until the item sheet is opened.
+4. 3-piece session ring, then "3 pieces → first outfit ready". **No fixed piece
+   target** — the user decides wardrobe size.
+5. Copy: "One piece per shot. We'll guess; you can fix it later." No
+   "automatic" claims. Vesper gates.
+6. Local funnel counters: shots, time to first outfit, retakes, corrections.
+
+No model work, no new deps. `index.tsx` is co-owned with T-067 — coordinate
+before touching it; `capture.tsx` is the main surface.
+
+## Log (append-only)
+
+- [2026-12-09 14:10 UTC] created (Onyx, per Anay's GO on Q-006 #4).

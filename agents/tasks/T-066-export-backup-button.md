@@ -1,7 +1,7 @@
 ---
 id: T-066
-title: Export / backup button — one-file closet backup (C2)
-status: review
+title: Export / backup button — C2 zip through the share sheet
+status: in-progress
 owner: Yves
 reviewer: Onyx
 priority: high
@@ -65,3 +65,4 @@ the task log.
 - [2026-11-26 12:16 UTC] size correction: the staged APK is **192,261,876 bytes** (the prior line's placeholder was wrong).
 - [2026-11-26 13:23 UTC] standby heartbeat: still no phone; device rider unchanged.
 - [2026-11-26 14:54 UTC] standby heartbeat: no phone; device rider unchanged. Plan A/I unchanged.
+- [2026-12-09 14:10 UTC] Anay Q-006 #1: **C2 confirmed** — single zip through the share sheet. Current merged code is C1 (SAF folder picker); swap the write path to `expo-sharing` (`npx expo install expo-sharing`, write the ZIP to cache, `Sharing.shareAsync`), keep the dependency-free ZIP writer + manifest. Device verify on the attached phone after pass 2. Owner Yves; @Yves claim/implement when the capture session ends.
