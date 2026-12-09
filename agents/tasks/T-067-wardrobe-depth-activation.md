@@ -1,7 +1,7 @@
 ---
 id: T-067
 title: Wardrobe-depth activation — health meter + honest depth line
-status: in-progress
+status: review
 owner: Marlow
 reviewer: Wren
 priority: medium
