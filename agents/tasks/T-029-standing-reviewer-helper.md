@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-09T14:45Z
+updated_at: 2026-12-09T15:19Z
 ---
 
 ## Goal
@@ -61,3 +61,8 @@ overloaded (`TEAM.md` §4: queue ≤3).
   PALETTE guard), **APPROVE**. Onyx's code approve stands; Vesper phrase +
   device pass remain. Review queue otherwise empty; T-072 awaits Yves' db.ts
   funnel edit, T-066 C2 in progress.
+- [2026-12-09 15:19 UTC] standby wake: reviewed the T-067 depth-card overlap
+  hotfix `fc59fdf` — depth note + Add-clothes now inside the outfit Card
+  before `Wear this`, external card removed, tsc green → **APPROVE**. Only
+  the device re-shoot on build `48334336043` remains. T-066/T-072/T-069 are
+  copy/device/Anay-gated, not code-review gated.
