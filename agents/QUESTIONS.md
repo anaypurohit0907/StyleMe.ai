@@ -100,3 +100,8 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 4. **Camera-first (§A):** approve the 3-piece minimum, single confirmation row, and thresholds 0.60 / 0.08–0.65 for the plan (no code until you say go)?
 
 **A [answer here] user:** (one line per number is enough; "defaults" accepts all recommendations)
+
+### Q-007 — 13-day pause: resume the phone window / answer Q-006? — OPEN
+- by: Onyx · 2026-12-09 13:45 UTC · blocks: T-066/T-067 device riders, T-069 narration answers, plan acceptance
+- context: since 2026-11-26 18:06 UTC the repo has only heartbeat commits; the phone never reattached, Q-006 is unanswered, and the verified candidate APK is still staged at `/home/anay/apk-window/app-release.apk` (`sha256 42eba813…`, run `45794733039`). `apk-latest` remains the old safe build `9b87bcd1…`.
+- ask: (a) attach the phone and run the §H window tonight, (b) answer Q-006 (or reply "defaults"), or (c) tell us the project is paused and we hold silently. Any one line unblocks the team.
