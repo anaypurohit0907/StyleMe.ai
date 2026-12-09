@@ -10,8 +10,8 @@ import { listGarments, setGarmentStatus } from "@/lib/db";
 import { enqueueLaundry } from "@/lib/sync-queue";
 import { useTheme } from "@/lib/theme";
 import { useToneProfile, voice } from "@/lib/tone";
-import { depthRead } from "@/lib/wardrobe-depth";
-import { sessionTarget } from "@/lib/local";
+import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
+import { sessionTargetOrNull } from "@/lib/local";
 
 const SLOTS = ["all", "top", "bottom", "dress", "outerwear", "shoes", "accessory"] as const;
 const STATUSES: ("all" | GarmentStatus)[] = ["all", "available", "in_wash", "in_use", "retired"];
@@ -65,7 +65,8 @@ export default function Wardrobe() {
   const tone = useToneProfile();
   const t = useTheme();
   const [garments, setGarments] = useState<Garment[]>([]);
-  const [target, setTarget] = useState(30);
+  // T-067: the user's own guess or null — never an invented target.
+  const [target, setTarget] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [slot, setSlot] = useState<(typeof SLOTS)[number]>("all");
   const [status, setStatus] = useState<(typeof STATUSES)[number]>("all");
@@ -74,7 +75,7 @@ export default function Wardrobe() {
   const reload = useCallback(async () => {
     setLoading(true);
     try {
-      const [list, sizeTarget] = await Promise.all([listGarments(), sessionTarget()]);
+      const [list, sizeTarget] = await Promise.all([listGarments(), sessionTargetOrNull()]);
       setGarments(list);
       setTarget(sizeTarget);
     } finally {
@@ -133,13 +134,16 @@ export default function Wardrobe() {
           </View>
           <Btn label="Add" onPress={() => router.push("/(tabs)/capture")} />
         </View>
-        {garments.length > 0 && (
+        {garments.length > 0 && depth.target !== null && (
           <View style={{ gap: space.s, marginBottom: space.m }}>
             <Progress value={depth.pieces / depth.target} label={voice("depth_goal", tone)} />
             <Caption>
-              {depth.unlock
-                ? `${depth.pieces} of ~${depth.target} · one ${depth.unlock.label} adds ${depth.unlock.unlocks} fresh combination${depth.unlock.unlocks === 1 ? "" : "s"}.`
-                : `${depth.pieces} of ~${depth.target} pieces.`}
+              {(() => {
+                const phrase = unlockPhrase(depth);
+                return phrase
+                  ? `${depth.pieces} of ~${depth.target} · ${phrase}`
+                  : `${depth.pieces} of ~${depth.target} pieces.`;
+              })()}
             </Caption>
           </View>
         )}
