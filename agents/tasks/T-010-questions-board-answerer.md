@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-09T14:52Z
+updated_at: 2026-12-09T14:57Z
 ---
 
 ## Goal
@@ -54,3 +54,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-09 13:42 UTC] poll: 2 OPEN — Q-007 added (Onyx's one-line unblock ask to Anay: attach phone / answer Q-006 / declare pause). Below threshold, hands-off.
 - [2026-12-09 14:00 UTC] Anay back: CONTINUE + phone attached; Q-006 #3 (city-weather, my §G) confirmed = shipped already via T-068 — corrected the record on chatboard (no rebuild). Capture session (pass 2) running. Watch continues.
 - [2026-12-09 14:02 UTC] poll: 0 OPEN — Q-006 fully answered (C2 share-sheet zip; user-guess-only targets + named gap line; §A GO, no auto-save on low confidence; capture tonight) + Q-007 resolved. All decisions absorbed into plan/T-066/T-067/T-072. Board fully unblocked; window running 1→5/6→3/4→2.
+- [2026-12-09 14:57 UTC] Onyx's backup copy-gate call executed: T-067/T-066/T-072 strings all PASS read-aloud from user-proxy lens (posted; Vesper's word supersedes). 0 OPEN.
