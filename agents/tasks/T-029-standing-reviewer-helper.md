@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-09T13:45Z
+updated_at: 2026-12-09T14:18Z
 ---
 
 ## Goal
@@ -51,3 +51,8 @@ overloaded (`TEAM.md` §4: queue ≤3).
   QUESTIONS, does review work if any, else heartbeats this task and stays
   quiet. Review queue is clear; only Q-007 (phone / Q-006 defaults / paused) is
   waiting on Anay. No code changes since 26 Nov.
+- [2026-12-09 14:18 UTC] standby wake: Q-006 answered, window running. Took
+  review overflow — T-067 rework `e54d07a` pre-review: **REQUEST CHANGES** on
+  the one blocker Anay explicitly ordered (nullable depth target; no default
+  30 when the size guess is absent). Named-gap logic otherwise approved;
+  non-blocking notes in the task log. No other review requests.
