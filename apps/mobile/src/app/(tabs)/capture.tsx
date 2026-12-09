@@ -79,6 +79,7 @@ export default function Capture() {
         return;
       }
       log("capture", `picture ready ${photo.width ?? "?"}x${photo.height ?? "?"}`);
+      void bumpFunnel("capture_shot");
       const id = `g_${Date.now().toString(36)}`;
       setDraftId(id);
       setOriginalUri(photo.uri);
@@ -241,7 +242,14 @@ export default function Capture() {
             </Card>
           ) : null}
           <Btn label="Add to wardrobe" onPress={() => void save()} loading={busy} />
-          <Btn label="Retake" variant="ghost" onPress={resetDraft} />
+          <Btn
+            label="Retake"
+            variant="ghost"
+            onPress={() => {
+              void bumpFunnel("capture_retake");
+              resetDraft();
+            }}
+          />
         </Scroll>
       </Screen>
     );
