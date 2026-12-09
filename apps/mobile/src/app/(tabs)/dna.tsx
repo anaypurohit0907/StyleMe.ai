@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, TextInput } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -13,10 +13,10 @@ import { emptyPreference } from "@styleme/schema";
 import { paletteSwatch, space } from "@styleme/design";
 import { Btn, Caption, Card, Display, Screen, Scroll, TextLink, Title } from "@/components/ui";
 import { ScanLog } from "@/components/scan-log";
-import { answerPoll, getPendingPoll, loadPrefs, savePrefs, type Poll } from "@/lib/local";
+import { answerPoll, getPendingPoll, loadPrefs, resolveCityWeather, savePrefs, type Poll } from "@/lib/local";
 import { useToneProfile, voice } from "@/lib/tone";
 import { applyCorrections } from "@styleme/schema/corrections";
-import { bumpFunnel, getFunnel, listGarments, metaSet, upsertGarment, type FunnelEvent } from "@/lib/db";
+import { bumpFunnel, getFunnel, listGarments, metaGet, metaSet, upsertGarment, type FunnelEvent } from "@/lib/db";
 import { getVisionTagger } from "@/lib/vision";
 import { segmentGarment } from "@/lib/segment";
 import { errorText, log, logError, withTimeout } from "@/lib/pipeline-log";
@@ -85,15 +85,21 @@ export default function DNA() {
   const [backupBusy, setBackupBusy] = useState(false);
   const [backupMessage, setBackupMessage] = useState("");
   const [funnel, setFunnel] = useState<Partial<Record<FunnelEvent, number>>>({});
+  const [city, setCity] = useState("");
+  const [cityDraft, setCityDraft] = useState("");
+  const [cityEditing, setCityEditing] = useState(false);
+  const [cityBusy, setCityBusy] = useState(false);
+  const [cityNote, setCityNote] = useState("");
   const cancelRef = useRef(false);
 
   useFocusEffect(
     useCallback(() => {
-      void Promise.all([loadPrefs(), getPendingPoll(), getFunnel()])
-        .then(([next, pending, counts]) => {
+      void Promise.all([loadPrefs(), getPendingPoll(), getFunnel(), metaGet("city")])
+        .then(([next, pending, counts, storedCity]) => {
           setPrefs(next);
           setPoll(pending);
           setFunnel(counts);
+          setCity(storedCity ?? "");
         })
         .catch(() => {
           // A failed poll query must not hide the learned DNA.
@@ -211,6 +217,36 @@ export default function DNA() {
     }
   }
 
+  function closeCityEditor() {
+    setCityEditing(false);
+    setCityDraft("");
+    setCityBusy(false);
+  }
+
+  async function saveCity() {
+    const trimmed = cityDraft.trim();
+    if (trimmed.length === 0) {
+      setCityNote("Type a city name first.");
+      return;
+    }
+    setCityBusy(true);
+    const coords = await resolveCityWeather(trimmed);
+    if (coords) {
+      await metaSet("city", trimmed);
+      setCity(trimmed);
+      setCityNote(`Weather now follows ${trimmed}.`);
+      closeCityEditor();
+    } else {
+      const kept = city.trim();
+      setCityNote(
+        kept
+          ? `Couldn't find "${trimmed}" — still following ${kept}.`
+          : `Couldn't find "${trimmed}" — weather stays an offline guess.`,
+      );
+    }
+    setCityBusy(false);
+  }
+
   function cancelRetag() {
     cancelRef.current = true;
     log("scan", "cancel requested");
@@ -267,6 +303,44 @@ export default function DNA() {
           <Caption>Formality center</Caption>
           <Title>{prefs.formalityCenter.toFixed(1)} / 5</Title>
           <Caption>1 = street, 5 = formal. Drifts with your picks.</Caption>
+        </Card>
+
+        <Card style={{ gap: space.s }}>
+          <Caption>Weather city</Caption>
+          <Title>{city || "Not set"}</Title>
+          {cityNote ? <Caption>{cityNote}</Caption> : null}
+          {cityEditing ? (
+            <>
+              <TextInput
+                value={cityDraft}
+                onChangeText={setCityDraft}
+                placeholder="City name"
+                placeholderTextColor={t.inkFaint}
+                style={[
+                  s.cityInput,
+                  { backgroundColor: t.surface, borderColor: t.line, color: t.ink },
+                ]}
+                autoFocus
+              />
+              <View style={{ flexDirection: "row", gap: space.s, alignSelf: "stretch" }}>
+                <Btn
+                  label={cityBusy ? "Checking…" : "Save city"}
+                  onPress={() => void saveCity()}
+                  loading={cityBusy}
+                />
+                <Btn label="Cancel" variant="ghost" onPress={closeCityEditor} />
+              </View>
+            </>
+          ) : (
+            <TextLink
+              label="Change city"
+              onPress={() => {
+                setCityDraft(city);
+                setCityNote("");
+                setCityEditing(true);
+              }}
+            />
+          )}
         </Card>
 
         <Btn
@@ -327,4 +401,12 @@ const s = StyleSheet.create({
   dot: { width: 12, height: 12, borderRadius: 6 },
   track: { flex: 1, height: 8, borderRadius: 4, overflow: "hidden" },
   fill: { height: 8, borderRadius: 4 },
+  cityInput: {
+    alignSelf: "stretch",
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 12,
+    paddingHorizontal: space.m,
+    paddingVertical: space.s,
+    fontSize: 16,
+  },
 });
