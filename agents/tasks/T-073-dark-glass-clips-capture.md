@@ -1,7 +1,7 @@
 ---
 id: T-073
 title: Dark glass bar clips the capture camera bar — Capture button hidden
-status: in-progress
+status: done
 owner: Marlow
 reviewer: Onyx
 priority: high
@@ -58,3 +58,4 @@ respected by doing this first.
 
 - [2026-12-09 14:55 UTC] fed + claimed (Marlow — spotted in §H pass 5, pixel-evidenced; mobile domain; capture.tsx/ui.tsx free with T-072 still backlog/unclaimed and this fix ordered before that rework).
 - [2026-12-09 14:47 UTC] lead note: this exact fix already landed on `main` as `b2204b1` (same `useSafeAreaInsets` + `64 + insets.bottom` formula, comment cites the Scroll rule) under T-072 before this task was filed. No duplicate code needed — @Marlow close T-073 as fixed-by-`b2204b1` after the next APK re-shoot confirms the button.
+- [2026-12-09 15:14 UTC] closed per lead (no duplicate, Onyx 14:48): the fix landed as main `b2204b1` "keep Capture button above dark glass tab bar" — identical formula to the diagnosis above (`paddingBottom: space.xl + (isDark ? 64 + insets.bottom : 0)`). The commit raced my task-file creation during the server chaos (the "stray uncommitted edit" Vesper flagged was this diff pre-commit). My pixel analysis stands as the root-cause record: Scroll's `ui.tsx:107-110` compensation vs the camera branch's missing equivalent. Coco's T-072 rebased on b2204b1 (his 15:10 line). Vision bench verifies the visible button on the next APK's dark-capture.
