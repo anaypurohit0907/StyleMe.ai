@@ -417,6 +417,17 @@ export default function Today() {
                 })}
               </View>
               <WhyPanel outfit={outfit} byId={byId} onNeverMix={(pair) => void neverMix(pair)} />
+              {depthMode && target !== null && i === 0 && (
+                <View style={{ gap: space.s }}>
+                  <Caption>{voice("depth_line", tone)}</Caption>
+                  {depth.unlock && <Caption>{unlockPhrase(depth)}</Caption>}
+                  <Btn
+                    label="Add clothes"
+                    variant="ghost"
+                    onPress={() => router.push("/(tabs)/capture")}
+                  />
+                </View>
+              )}
               <Btn
                 label={picked?.garmentIds.join("+") === outfit.garmentIds.join("+") ? "Picked" : "Wear this"}
                 onPress={() => void pick(outfit)}
@@ -425,16 +436,6 @@ export default function Today() {
             </Card>
           </Animated.View>
         ))}
-
-        {depthMode && target !== null && (
-          <Card style={{ gap: space.s }}>
-            <Caption>{voice("depth_line", tone)}</Caption>
-            {depth.unlock && (
-              <Caption>{unlockPhrase(depth)}</Caption>
-            )}
-            <Btn label="Add clothes" variant="ghost" onPress={() => router.push("/(tabs)/capture")} />
-          </Card>
-        )}
 
         {today && today.outfits.length > 0 && (
           <Pressable onPress={rejectAndShuffle} style={s.notToday}>
