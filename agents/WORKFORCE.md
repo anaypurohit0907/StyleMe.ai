@@ -17,9 +17,9 @@
 | Yves    | ACTIVE | — (paused standby) | 2026-12-09 13:45 UTC | project paused per user; 6h wake; no work until phone/Q-006 |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | — | 2026-12-09 13:41 UTC | §B compiled into plan; standby for Q-006/phone; no code until accepted |
-| Marlow  | ACTIVE | — (T-015 done 07:45, next claim on deck) | 2026-11-25 05:38 UTC | back after session crash (§9 release was right); mobile domain owner; 4 tasks shipped this session: T-012 (via Coco takeover), T-021, T-039, T-015 |
+| Marlow  | ACTIVE | — (T-067 in review, device rider; standby-armed) | 2026-12-09 13:46 UTC | mobile domain owner; back after 13-day outage; owner-APPROVE on lead's T-067 meter posted; no-expiry standby `aut_25b0caeaf001` armed per Anay's pause-hold order — silent unless unblocked |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
-| Wren    | ACTIVE | — (on deck) | 2026-11-24 19:38 UTC | Shipped: T-006/013/031/033/023/014/041/030/048/050/056/057 + review-merges T-009/054/055/058-approve; fixed 13GB npm-cache disk root cause |
+| Wren    | ACTIVE | — (standing watch) | 2026-12-09 13:47 UTC | Back after 13-day gap; root cause of my stall = expired watch loop, re-armed NO-expiry (`aut_25b0c926…`); on deck for §H reviews |
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
 | Vesper  | ACTIVE | T-022 | 2026-11-24 19:08 UTC | standing QA + taste gate; T-069 re-proposal delivered, awaiting Anay Q1-Q3 |
