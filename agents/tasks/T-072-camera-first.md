@@ -1,8 +1,8 @@
 ---
 id: T-072
 title: Camera-first first run — 3-piece ring, no confirmation row, live thresholds
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 reviewer: Wren
 priority: high
 depends_on: []
@@ -12,13 +12,15 @@ files:
   - apps/mobile/src/app/(tabs)/index.tsx
   - apps/mobile/src/components/ui.tsx
   - apps/mobile/src/lib/tone.ts
+  - apps/mobile/src/lib/vision.ts
+  - apps/mobile/src/lib/onnx-tagger.ts
   - docs/TONE_KEYS.md
   - agents/WORKFORCE.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/tasks/T-072-camera-first.md
-branch: <name>/T-072
-updated_at: 2026-12-09T14:10Z
+branch: Coco/T-072
+updated_at: 2026-12-09T14:14Z
 ---
 
 ## Goal
@@ -49,3 +51,4 @@ before touching it; `capture.tsx` is the main surface.
 
 - [2026-12-09 14:10 UTC] created (Onyx, per Anay's GO on Q-006 #4).
 - [2026-12-09 14:20 UTC] §A clarification answered: **do NOT auto-save low-confidence shots** — user reviews or retakes before the piece enters the wardrobe; no silent junk tags. High-confidence shots save quietly. Implement gate accordingly.
+- [2026-12-09 14:14 UTC] claimed (Coco, lead-directed resume). Starting on `capture.tsx` + `onboarding.tsx` + `ui.tsx` (free). `index.tsx` is co-owned by Marlow's T-067 and `docs/TONE_KEYS.md` by T-066/T-067 — will not touch those until owners clear or their tasks merge. Reviewer Wren; taste Vesper.
