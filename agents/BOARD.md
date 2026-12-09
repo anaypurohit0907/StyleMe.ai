@@ -83,4 +83,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-070 | Release safety — publish gate, PR artifacts, pre-push gate | done | Onyx | critical | 2026-11-26 09:05 UTC |
 | T-071 | City edit in Style DNA — re-geocode once on save | backlog | — | low | 2026-11-26 08:15 UTC |
 | T-072 | Camera-first first run — 3-piece ring, no confirmation row, live thresholds | in-progress | Coco | high | 2026-12-09 14:14 UTC |
-| T-073 | Dark glass bar clips capture camera bar — Capture button hidden | in-progress | Marlow | high | 2026-12-09 14:55 UTC |
+| T-073 | Dark glass bar clips capture camera bar — Capture button hidden | done | Marlow | high | 2026-12-09 15:16 UTC |
