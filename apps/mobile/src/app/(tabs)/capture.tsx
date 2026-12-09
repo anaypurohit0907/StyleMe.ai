@@ -13,6 +13,7 @@ import { segmentGarment } from "@/lib/segment";
 import { getVisionTagger } from "@/lib/vision";
 import { errorText, log, logError, logWarn } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useToneProfile, voice } from "@/lib/tone";
 
 const SLOTS: Slot[] = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"];
@@ -27,6 +28,7 @@ const FLASH_MS = 1600;
 export default function Capture() {
   const router = useRouter();
   const t = useTheme();
+  const insets = useSafeAreaInsets();
   const tone = useToneProfile();
   const reduce = useReducedMotion();
   const cameraRef = useRef<CameraView>(null);
@@ -352,7 +354,16 @@ export default function Capture() {
           )}
         </View>
       )}
-      <View style={[s.camBar, { backgroundColor: t.overlaySoft }]}>
+      <View
+        style={[
+          s.camBar,
+          {
+            backgroundColor: t.overlaySoft,
+            // Dark mode's glass tab bar is an absolute overlay; keep the
+            // primary Capture button above it (same 64+inset rule as Scroll).
+            paddingBottom: space.xl + (t.isDark ? 64 + insets.bottom : 0),
+          },
+        ]}>
         {sessionCount > 0 ? (
           <Progress
             value={Math.min(1, sessionCount / sessionTarget)}
