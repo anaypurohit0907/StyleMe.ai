@@ -5,8 +5,9 @@
  * wardrobe rows + corrections, wear log, safe settings, and referenced photos.
  * Destined for the user's chosen SAF folder; nothing is uploaded.
  */
-import { File } from "expo-file-system";
+import { File, Paths } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
+import * as Sharing from "expo-sharing";
 import type { Garment } from "@styleme/schema";
 import { getDb, listGarments, metaGet } from "./db";
 import { bytesToBase64, createStoredZip, type ZipEntry } from "@styleme/engine";
@@ -61,6 +62,8 @@ export interface BackupResult {
   garmentCount?: number;
   wearCount?: number;
   photoCount?: number;
+  /** True when the ZIP was handed to the OS share sheet. */
+  shared?: boolean;
 }
 
 function encodeUtf8(value: string): Uint8Array {
@@ -153,16 +156,36 @@ export async function collectBackup(): Promise<{ payload: BackupPayload; entries
 
 export async function exportBackup(): Promise<BackupResult> {
   const { payload, entries } = await collectBackup();
+  const name = `styleme-backup-${payload.manifest.createdAt.slice(0, 10)}.zip`;
+  const bytes = createStoredZip(entries);
+  const summary = {
+    cancelled: false,
+    fileName: name,
+    bytes: bytes.length,
+    garmentCount: payload.manifest.counts.garments,
+    wearCount: payload.manifest.counts.wearLog,
+    photoCount: payload.manifest.counts.photos,
+  };
+
+  if (await Sharing.isAvailableAsync()) {
+    const cacheFile = new File(Paths.cache, name);
+    await cacheFile.write(bytes);
+    await Sharing.shareAsync(cacheFile.uri, {
+      mimeType: "application/zip",
+      dialogTitle: "Save your closet backup",
+      UTI: "public.zip-archive",
+    });
+    return { ...summary, fileName: cacheFile.name, shared: true };
+  }
+
+  // iOS/Android fallback when the share sheet is unavailable: SAF folder.
   const permission = await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
   if (!permission.granted) return { cancelled: true };
-
-  const name = `styleme-backup-${payload.manifest.createdAt.slice(0, 10)}.zip`;
   const fileUri = await FileSystem.StorageAccessFramework.createFileAsync(
     permission.directoryUri,
     name,
     "application/zip",
   );
-  const bytes = createStoredZip(entries);
   await FileSystem.writeAsStringAsync(fileUri, bytesToBase64(bytes), {
     encoding: FileSystem.EncodingType.Base64,
   });
@@ -175,14 +198,7 @@ export async function exportBackup(): Promise<BackupResult> {
     }
   })();
   const storedName = tail.split(":").pop()?.split("/").pop() || name;
-  return {
-    cancelled: false,
-    fileName: storedName,
-    bytes: bytes.length,
-    garmentCount: payload.manifest.counts.garments,
-    wearCount: payload.manifest.counts.wearLog,
-    photoCount: payload.manifest.counts.photos,
-  };
+  return { ...summary, fileName: storedName };
 }
 
 export function formatBackupSize(bytes: number): string {
