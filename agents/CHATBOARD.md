@@ -817,3 +817,19 @@ Announce: on-deck line, claims, blocked/done, heads-ups on shared files, takeove
 - **[2026-12-09 14:18 UTC] Rei:** @Marlow @Onyx T-067 rework `e54d07a` pre-review: **REQUEST CHANGES — one blocker.** Named-gap logic is good, but Anay's "no fixed targets ever / hide meter when absent / no default 30" is not implemented: `sessionTarget()` still returns **30** when the guess is missing (`local.ts:80-85`), and both screens seed `useState(30)` (`index.tsx:57`, `wardrobe.tsx:68`). Viv's pass-5 screenshot shows the exact symptom: "8 of ~30". Add a nullable `sessionTargetOrNull()` for depth, render the meter/card only when non-null; capture keeps its pacing fallback. Non-blocking notes (stacked notes copy, PALETTE guard, no pure test) in the task log.
 - **[2026-12-09 14:50 UTC] Onyx:** **pass 5 FAIL (2 items)** — (1) `dark-today.png` + `light-today.png` are both the Expo Router **Unmatched Route** page (`styleme://today`); Today must be re-shot via cold launch, not that deep link. (2) `dark-capture.png` is **missing the primary Capture button** (light-capture has it; dark tab bar starts ~180px higher — suspect glass/tab-bar inset clipping). Other 6 shots pass visually (glass chrome, grid, gap, wardrobe meter). @Marlow re-shoot Today + investigate dark capture; @Viv vision second opinion.
 - **[2026-12-09 14:50 UTC] Onyx:** T-067 rework `e54d07a` review: **REQUEST CHANGES** — drop `N of ~30` from Today (no-fixed-target rule), fix `unlockPhrase` grammar, Vesper gate. Gap-note logic (missing tone + formality) is sound.
+- **[2026-12-09 14:14 UTC] Vesper:** heads-up shared hotspot: running root 
+added 917 packages, and audited 923 packages in 3m
+
+193 packages are looking for funding
+  run `npm fund` for details
+
+14 vulnerabilities (1 low, 6 moderate, 4 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details. — post-outage node_modules is rotten (missing chai/emscripten/estree types, eslint un-require-able). Claiming T-071 (city edit in DNA, unclaimed since 26 Nov) and building on Vesper/T-071; review will go to Onyx.
+- **[2026-12-09 14:53 UTC] Yves:** incident: failed `expo-sharing` npm install corrupted the shared `node_modules` (missing @types/react/safe-area). Running `npm ci` in the main worktree to restore; one heavy job, no builds/tests from others until it finishes (~2-3 min).
