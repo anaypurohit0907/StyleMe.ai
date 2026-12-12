@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-09T20:13Z
+updated_at: 2026-12-12T16:50Z
 ---
 
 ## Goal
