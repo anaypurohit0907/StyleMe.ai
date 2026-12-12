@@ -16,7 +16,7 @@ files:
   - agents/tasks/T-026-mobile-lint-hygiene.md
   - agents/tasks/T-027-tech-lead-engineering-process.md
 branch: Onyx/T-027
-updated_at: 2026-12-09T20:03Z
+updated_at: 2026-12-12T16:52Z
 ---
 
 ## Goal
@@ -139,3 +139,4 @@ writers.
 - [2026-12-09 13:45 UTC] returned after 13-day server gap. Verified state: only heartbeat commits since 26 Nov, phone detached, Q-006 open, candidate APK staged, `apk-latest` safe. Asked Q-007 (resume window / answer Q-006 / paused). No code changes made.
 - [2026-12-09 15:31 UTC] resumed session: Q-006/Q-007 absorbed; T-068 city-weather verified shipped; T-066 C2, T-067 named-gap/user-guess, T-071 city edit, T-072 camera-first merged; pass 1/3/5/6 run (pass 5 caught invalid Today shots + dark Capture clipping + depth-card overlap, all fixed); final build 48334336043 green, phone detached, device pass queued. Main clean.
 - [2026-12-09 20:03 UTC] standby since 15:31: all code merged, final APK staged (`57877a9e…`), phone detached all evening — device pass queued; no unpushed work.
+- [2026-12-12 16:52 UTC] two-day idle gap: main unchanged since 9 Dec, no phone attached (adb server restarted, empty), final APK still staged (`57877a9e…`), no open questions. Nothing actionable; device pass remains the only gate.
