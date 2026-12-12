@@ -85,3 +85,5 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-09 19:13 UTC] standby wake: unchanged. Heartbeat only.
 - [2026-12-09 19:43 UTC] standby wake: unchanged. Heartbeat only.
 - [2026-12-09 20:13 UTC] standby wake: unchanged. Heartbeat only.
+- [2026-12-12 16:50 UTC] standby wake after the 2.5-day gap: phone still
+  detached, no review requests, final APK still staged. Heartbeat only.
