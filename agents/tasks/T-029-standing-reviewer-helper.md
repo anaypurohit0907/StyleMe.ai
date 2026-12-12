@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-12T17:43Z
+updated_at: 2026-12-12T18:13Z
 ---
 
 ## Goal
@@ -89,3 +89,4 @@ overloaded (`TEAM.md` §4: queue ≤3).
   detached, no review requests, final APK still staged. Heartbeat only.
 - [2026-12-12 17:43 UTC] standby wake: unchanged; Onyx confirms nothing
   actionable without the phone / T-069 answers. Heartbeat only.
+- [2026-12-12 18:13 UTC] standby wake: unchanged. Heartbeat only.
