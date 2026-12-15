@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 import type { GarmentAttrs } from "@styleme/schema";
 import { radius, space } from "@styleme/design";
 import { AddedChip, Btn, Caption, Card, Progress, Screen, Scroll, Title } from "@/components/ui";
-import { bumpFunnel, upsertGarment } from "@/lib/db";
+import { bumpFunnel, metaGet, metaSet, upsertGarment } from "@/lib/db";
 import { newGarment, persistPhoto } from "@/lib/local";
 import { segmentGarment } from "@/lib/segment";
 import { getVisionTagger } from "@/lib/vision";
@@ -42,6 +42,7 @@ export default function Capture() {
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [cameraKey, setCameraKey] = useState(0);
   const [sessionCount, setSessionCount] = useState(0);
+  const sessionCountRef = useRef(0);
   const [gateNote, setGateNote] = useState<string | null>(null);
   const [flash, setFlash] = useState<{ thumb: string } | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -53,6 +54,24 @@ export default function Capture() {
       void requestPermission();
     }
   }, [permission, requestPermission]);
+
+  // T-074: the 3-piece ring must survive tab switches and restarts — keep the
+  // counter in meta instead of component-local state (Rei#2).
+  useEffect(() => {
+    metaGet("captureSessionCount")
+      .then((v) => {
+        const n = Number.parseInt(v ?? "0", 10);
+        if (Number.isFinite(n) && n > 0) {
+          sessionCountRef.current = n;
+          setSessionCount(n);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    sessionCountRef.current = sessionCount;
+  }, [sessionCount]);
 
   // The "Added ✓" confirmation is a brief flash, then the camera is all that matters.
   useEffect(() => {
@@ -159,7 +178,10 @@ export default function Capture() {
       log("capture", `saved ${id} photo=${photoUri.split("/").pop() ?? photoUri}`);
       const saves = await bumpFunnel("capture_saved");
       if (saves === 1) await bumpFunnel("first_capture");
-      setSessionCount((n) => n + 1);
+      const next = sessionCountRef.current + 1;
+      sessionCountRef.current = next;
+      setSessionCount(next);
+      void metaSet("captureSessionCount", String(next));
       setFlash({ thumb: photoUri });
       // The camera branch remounts CameraView — it isn't ready until onCameraReady fires again.
       resetDraft();

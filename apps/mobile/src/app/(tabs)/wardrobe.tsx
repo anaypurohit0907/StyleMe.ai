@@ -68,16 +68,21 @@ export default function Wardrobe() {
   // T-067: the user's own guess or null — never an invented target.
   const [target, setTarget] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [slot, setSlot] = useState<(typeof SLOTS)[number]>("all");
   const [status, setStatus] = useState<(typeof STATUSES)[number]>("all");
   const [color, setColor] = useState<(typeof COLORS)[number]>("all");
 
   const reload = useCallback(async () => {
     setLoading(true);
+    setError(false);
     try {
       const [list, sizeTarget] = await Promise.all([listGarments(), sessionTargetOrNull()]);
       setGarments(list);
       setTarget(sizeTarget);
+    } catch {
+      // T-074 (Rei#5): a local DB failure must not look like an empty closet.
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -191,6 +196,12 @@ export default function Wardrobe() {
               </View>
             ))}
           </View>
+        ) : error ? (
+          <Empty
+            title="Couldn't load your wardrobe."
+            body="Your pieces are safe on this phone — the list just failed to load. Try again."
+            action={<Btn label="Try again" onPress={() => void reload()} />}
+          />
         ) : garments.length === 0 ? (
           <Empty
             title={voice("wardrobe_empty", tone)}
