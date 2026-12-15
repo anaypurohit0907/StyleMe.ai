@@ -16,7 +16,7 @@ files:
   - agents/tasks/T-026-mobile-lint-hygiene.md
   - agents/tasks/T-027-tech-lead-engineering-process.md
 branch: Onyx/T-027
-updated_at: 2026-12-13T17:03Z
+updated_at: 2026-12-15T20:10Z
 ---
 
 ## Goal
@@ -142,3 +142,4 @@ writers.
 - [2026-12-12 16:52 UTC] two-day idle gap: main unchanged since 9 Dec, no phone attached (adb server restarted, empty), final APK still staged (`57877a9e…`), no open questions. Nothing actionable; device pass remains the only gate.
 - [2026-12-13 11:23 UTC] overnight standby: no phone, no new work, main clean. Final APK staged (`57877a9e…`); device pass + T-069 answers still the only gates.
 - [2026-12-13 17:03 UTC] standby continues: phone detached since 9 Dec, main clean, final APK staged; no open questions, no review queue. Device pass remains the only gate.
+- [2026-12-15 20:10 UTC] back after another 3-day gap: main unchanged except heartbeats, phone still detached, T-071 code reviewed/APPROVE → review (device check pending). Nothing else actionable; final APK still staged.

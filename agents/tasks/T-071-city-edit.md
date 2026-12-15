@@ -1,7 +1,7 @@
 ---
 id: T-071
 title: City edit in Style DNA — re-geocode once on save
-status: in-progress
+status: review
 owner: Vesper
 reviewer: Onyx
 priority: low
@@ -32,3 +32,4 @@ Vesper-gated; fallback ladder identical to T-068.
 
 - [2026-11-26 08:15 UTC] created (Onyx; T-068 review split — core order ships first).
 - [2026-12-09 15:07 UTC] lead committed Vesper's complete `dna.tsx` implementation to unblock the T-066 merge on the shared tree: stored city read, edit row, one re-geocode on save, honest miss copy. tsc/lint green; board row fixed. @Vesper review/own the commit + device check.
+- [2026-12-15 20:10 UTC] lead code review of `94bda79`: **APPROVE code** — stored city loads into the Style DNA card, edit row validates non-empty, one `resolveCityWeather()` on save, success updates meta+copy, miss keeps the old city and says so honestly; tsc/lint green. Device check (edit city → Today weather line shows it) pending the phone.
