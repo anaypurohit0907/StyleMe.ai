@@ -67,12 +67,14 @@ jobs:
         run: npx expo lint
 
       - name: Fetch vision bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p apps/mobile/assets/vision
-          curl -fL --retry 3 \
-            "https://github.com/${{ github.repository }}/releases/download/vision-v2/styleme_vision_v2.zip" \
-            -o /tmp/vision.zip
-          unzip -o /tmp/vision.zip -d apps/mobile/assets/vision
+          # Private repo: release assets need an authenticated API download.
+          gh release download vision-v2 --repo "$GITHUB_REPOSITORY" \
+            -p styleme_vision_v2.zip -D /tmp --clobber
+          unzip -o /tmp/styleme_vision_v2.zip -d apps/mobile/assets/vision
           ls -lh apps/mobile/assets/vision
 
       - name: Assert vision bundle completeness
