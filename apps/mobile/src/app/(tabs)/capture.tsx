@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Image, Platform, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Image, Linking, Platform, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
@@ -170,7 +170,8 @@ export default function Capture() {
       setAttrs(nextAttrs);
       setUri(photoUri);
       setOriginalUri(original);
-      setSaveError(`Save failed: ${errorText(err)}`);
+      // Strangers read this, not the log — keep it human; details stay in the log.
+      setSaveError("Couldn't save this one — try again.");
       setStage("");
     } finally {
       setBusy(false);
@@ -206,12 +207,23 @@ export default function Capture() {
   }
 
   if (!permission.granted) {
+    const blocked = permission.status === "denied" && !permission.canAskAgain;
     return (
       <Screen>
         <Scroll>
           <Title>Camera</Title>
           <Caption>StyleMe photographs your clothes to tag them. Photos stay on your phone.</Caption>
-          <Btn label="Allow camera" onPress={() => void requestPermission()} />
+          {blocked ? (
+            <>
+              <Caption>
+                Camera access is off. Enable it in your system settings for StyleMe, then come back.
+              </Caption>
+              <Btn label="Open Settings" onPress={() => void Linking.openSettings()} />
+            </>
+          ) : (
+            <Btn label="Allow camera" onPress={() => void requestPermission()} />
+          )}
+          <Btn label="Go to wardrobe" variant="ghost" onPress={() => router.replace("/(tabs)/wardrobe")} />
         </Scroll>
       </Screen>
     );
