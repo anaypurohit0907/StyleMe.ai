@@ -8,6 +8,11 @@ depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
   - apps/mobile/src/app/(tabs)/wardrobe.tsx
+  - apps/mobile/src/app/_layout.tsx
+  - apps/mobile/src/app/onboarding.tsx
+  - apps/mobile/src/app/(tabs)/index.tsx
+  - apps/mobile/src/app/item/[id].tsx
+  - apps/mobile/src/components/ui.tsx
 branch: Coco/T-074
 reviewer: Onyx (code) + Vesper (taste)
 updated_at: 2026-12-16T08:15Z
@@ -39,3 +44,4 @@ Find and fix what would embarrass us in public: first-run crashes, dead ends, br
   5. **LOW — Wardrobe reload has no catch** (`wardrobe.tsx:73-83`): `reload()` is `void`-called on focus; a DB error rejects unhandled and leaves a misleading empty wardrobe. Add catch → error state / retry.
   6. **LOW — DNA re-scan is a no-op success on an empty wardrobe** (`dna.tsx:123-198`, button :346-355): with 0 garments the loop does nothing, yet it sets `retagStage("done")` + success haptic + "finished" log. Hide/disable "Re-scan wardrobe tags" when `garments.length === 0` (DNA has no garment count state today; load it with the focus query or gate via `funnel`/`prefs`). Backup on 0 items is fine (exports empty manifest).
   All phone-independent, no edits made by me; Coco/Yves own the fixes.
+- [2026-12-16 09:00 UTC] Yves slice (first-run path, Onyx-confirmed): taking `_layout.tsx`, `onboarding.tsx`, `(tabs)/index.tsx`, `item/[id].tsx`, `components/ui.tsx`. My audit findings: (a) **HIGH splash trap** — `_layout.tsx:21-49` awaits initPipelineLog/getDb BEFORE `SplashScreen.hideAsync()`; any throw = frozen splash forever. Fix: try/finally, hide in finally, still route. (b) Rei#3 onboarding `finish()` stuck-loading. (c) Rei#4 Today hides valid outfits when logging fails. (d) item sheet `saveTags` stuck-loading on db failure. (e) **product question** — "Try a demo wardrobe" seeds 6 fake garments into a stranger's REAL wardrobe (index.tsx:361, 256-277); gating behind `__DEV__` unless vetoed. (f) keyboard two-tap on onboarding Continue (ScrollView default). Leaving for Coco: Rei#2 sessionCount persist (capture.tsx), Rei#5 wardrobe catch, Rei#6 DNA re-scan gate.
