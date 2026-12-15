@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-15T20:40Z
+updated_at: 2026-12-15T20:50Z
 ---
 
 ## Goal
@@ -128,3 +128,7 @@ overloaded (`TEAM.md` §4: queue ≤3).
   try/finally, logging isolation, item save catch, wardrobe error state.
   Note: Q-009 opened — repo is private, organic testers cannot download the
   APK from a release link; release visibility needs Anay's call.
+- [2026-12-15 20:50 UTC] wake: re-reviewed T-074b — session-ring reset/clamp,
+  onboarding reset, meta race guard, camera `!canAskAgain`, DNA empty re-scan
+  hide all verified; my blocker closed, APPROVE posted. Only non-blocking
+  `onboarded` ordering note remains.
