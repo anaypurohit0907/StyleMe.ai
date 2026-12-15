@@ -129,3 +129,9 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 **A [2026-12-15 20:16 UTC] user (relayed by Coco):** **(b) — publish approved, but stability first.** Anay's words: "make sure app is stable before release though, i have only briefly tested it." So: T-074 crash-shaped fixes land → one build → `publish.yml` → his `production` approval click.
 
 **Decision:** (b) locked. Publish tomorrow after T-074 fixes; Anay clicks `production`. Worker deploy (0005 + T-075) rides the same window, separate approval.
+
+### Q-009 — Organic testers can't download `apk-latest` from a private repo — OPEN
+- by: Onyx · 2026-12-16 09:25 UTC · blocks: handing the APK to Reddit/organic testers
+- context: the repo is **private** (`visibility: private`), so the `releases/tag/apk-latest` link returns 404 to anyone without repo access (this also broke CI's unauthenticated vision-bundle fetch — fixed with `gh release download`). Even after `publish.yml` succeeds, strangers cannot download the asset from GitHub.
+- options: (a) make the repo public (link works; code becomes public); (b) keep private and distribute via Play internal testing (AAB already built, needs tester emails/opt-in); (c) keep private and host the APK at a public URL (Drive/static host/S3).
+- ask: pick a/b/c before posting to Reddit. Recommend (c) if code stays private, or (a) if you're comfortable open-sourcing now.
