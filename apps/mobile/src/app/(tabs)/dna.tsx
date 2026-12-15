@@ -90,16 +90,18 @@ export default function DNA() {
   const [cityEditing, setCityEditing] = useState(false);
   const [cityBusy, setCityBusy] = useState(false);
   const [cityNote, setCityNote] = useState("");
+  const [hasGarments, setHasGarments] = useState(false);
   const cancelRef = useRef(false);
 
   useFocusEffect(
     useCallback(() => {
-      void Promise.all([loadPrefs(), getPendingPoll(), getFunnel(), metaGet("city")])
-        .then(([next, pending, counts, storedCity]) => {
+      void Promise.all([loadPrefs(), getPendingPoll(), getFunnel(), metaGet("city"), listGarments()])
+        .then(([next, pending, counts, storedCity, garments]) => {
           setPrefs(next);
           setPoll(pending);
           setFunnel(counts);
           setCity(storedCity ?? "");
+          setHasGarments(garments.length > 0);
         })
         .catch(() => {
           // A failed poll query must not hide the learned DNA.
@@ -343,23 +345,27 @@ export default function DNA() {
           )}
         </Card>
 
-        <Btn
-          label={
-            retagging
-              ? `Re-scanning ${retagProgress} · ${retagStage}…`
-              : "Re-scan wardrobe tags"
-          }
-          variant="ghost"
-          onPress={() => void retagAll()}
-          loading={retagging}
-        />
-        {retagging && <Btn label="Cancel scan" variant="ghost" onPress={cancelRetag} />}
-        <Caption>Applies the latest on-device model to clothes you already added.</Caption>
-        {retagging && (
-          <Caption>
-            Working on {retagProgress} · {retagStage}. Each item has a 2-minute timeout, so the scan
-            always moves on.
-          </Caption>
+        {hasGarments && (
+          <>
+            <Btn
+              label={
+                retagging
+                  ? `Re-scanning ${retagProgress} · ${retagStage}…`
+                  : "Re-scan wardrobe tags"
+              }
+              variant="ghost"
+              onPress={() => void retagAll()}
+              loading={retagging}
+            />
+            {retagging && <Btn label="Cancel scan" variant="ghost" onPress={cancelRetag} />}
+            <Caption>Applies the latest on-device model to clothes you already added.</Caption>
+            {retagging && (
+              <Caption>
+                Working on {retagProgress} · {retagStage}. Each item has a 2-minute timeout, so the scan
+                always moves on.
+              </Caption>
+            )}
+          </>
         )}
         <Btn label="Reset what I've learned" variant="danger" onPress={() => void reset()} />
 

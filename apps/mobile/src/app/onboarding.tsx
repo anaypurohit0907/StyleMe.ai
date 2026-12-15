@@ -57,6 +57,7 @@ export default function Onboarding() {
       await metaSet("vibes", JSON.stringify(vibes));
       await metaSet("laundry", laundry);
       await metaSet("wardrobeSizeGuess", String(sizeGuess));
+      await metaSet("captureSessionCount", "0");
       await metaSet("onboarded", "1");
       // The optional free-text answer is the only honest signal for voice.
       await detectAndSaveTone([words, name]);
