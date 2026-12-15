@@ -52,7 +52,7 @@ jobs:
         run: |
           gh release view apk-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
             || gh release create apk-latest --repo "$GITHUB_REPOSITORY" --title "APK latest" --notes "Manually published signed release APK."
-          gh release upload apk-latest dist/apk/*.apk --clobber
+          gh release upload apk-latest dist/apk/*.apk --repo "$GITHUB_REPOSITORY" --clobber
 
       - name: Publish to aab-latest release
         env:
@@ -60,4 +60,4 @@ jobs:
         run: |
           gh release view aab-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
             || gh release create aab-latest --repo "$GITHUB_REPOSITORY" --title "AAB latest" --notes "Manually published signed release AAB for Play internal testing."
-          gh release upload aab-latest dist/aab/*.aab --clobber
+          gh release upload aab-latest dist/aab/*.aab --repo "$GITHUB_REPOSITORY" --clobber
