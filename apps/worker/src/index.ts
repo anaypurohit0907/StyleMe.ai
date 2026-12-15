@@ -29,6 +29,7 @@ import {
   type SignatureState,
 } from "@styleme/engine";
 import { mintToken, verifyToken, generateRegistrationSecret, hashRegistrationSecret, verifyRegistrationSecret } from "./auth";
+import { d1RateLimit } from "./rate-limit";
 import {
   ensureUser,
   getUser,
@@ -111,8 +112,18 @@ app.post("/v1/auth/device", async (c) => {
     return c.json({ error: "deviceId must be 8-128 chars" }, 400);
   }
   // Unauthenticated surface: throttle hard per IP and per device id so a
-  // spam loop cannot burn the D1 budget.
+  // spam loop cannot burn the D1 budget. Two layers: memory buckets guard
+  // warm isolates for free, the D1 counter (T-075) holds across cold
+  // isolates — live probes showed memory alone never accumulates at low
+  // traffic.
   if (!rateLimit(`auth:ip:${clientIp(c)}`, 10) || !rateLimit(`auth:dev:${deviceId}`, 10)) {
+    return c.json({ error: "rate limited" }, 429);
+  }
+  const nowMs = Date.now();
+  if (
+    !(await d1RateLimit(c.env.DB, `auth:ip:${clientIp(c)}`, 10, nowMs)) ||
+    !(await d1RateLimit(c.env.DB, `auth:dev:${deviceId}`, 10, nowMs))
+  ) {
     return c.json({ error: "rate limited" }, 429);
   }
   const registrationSecret = typeof body?.registrationSecret === "string" ? body.registrationSecret : undefined;

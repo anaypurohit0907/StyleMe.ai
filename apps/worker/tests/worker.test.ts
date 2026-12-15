@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import app from "../src/index";
-import { gkey, makeEnv, type MockEnv } from "./mockdb";
+import { gkey, makeEnv, MockD1, type MockEnv } from "./mockdb";
 import { updatePreference } from "@styleme/engine";
 
 /**
@@ -842,5 +842,31 @@ describe("worker API", () => {
       env as never,
     );
     expect(ok.status).toBe(200);
+  });
+
+  it("T-075: D1 auth counter holds across isolates and resets per window", async () => {
+    const { d1RateLimit } = await import("../src/rate-limit");
+    const db = new MockD1();
+    const key = "auth:ip:198.51.100.99";
+    const t0 = 1_700_000_000_000;
+
+    // Ten calls inside one window: all allowed.
+    for (let i = 0; i < 10; i++) {
+      expect(await d1RateLimit(db, key, 10, t0)).toBe(true);
+    }
+    // Eleventh in the same window: blocked — this is the case the live
+    // probe showed the memory layer cannot catch on a cold isolate.
+    expect(await d1RateLimit(db, key, 10, t0)).toBe(false);
+    expect(db.rateLimit.get(key)?.n).toBe(11);
+
+    // Two windows later: fresh window, allowed again.
+    expect(await d1RateLimit(db, key, 10, t0 + 120_000)).toBe(true);
+    expect(db.rateLimit.get(key)?.n).toBe(1);
+
+    // Counter is shared across "isolates" (fresh Stmt objects, same D1):
+    // the limit binds on state, not on process memory.
+    const otherIsolate = db.prepare("INSERT INTO rate_limit");
+    expect(otherIsolate).toBeTruthy();
+    expect(await d1RateLimit(db, key, 10, t0 + 120_000)).toBe(true);
   });
 });
