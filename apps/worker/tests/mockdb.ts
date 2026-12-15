@@ -29,6 +29,27 @@ class Stmt {
   async all(): Promise<{ results: Row[] }> {
     const sql = this.key();
     const [p0] = this.params;
+    if (sql.startsWith("INSERT INTO rate_limit") && sql.includes("RETURNING n")) {
+      // Faithful model of the fixed-window upsert (T-075): insert or reset
+      // when the stored window is older, increment otherwise.
+      const key = p0 as string;
+      const windowStart = this.params[1] as number;
+      const olderThan = this.params[2] as number;
+      const current = this.db.rateLimit.get(key);
+      let n: number;
+      if (!current) {
+        this.db.rateLimit.set(key, { window_start: windowStart, n: 1 });
+        n = 1;
+      } else if (current.window_start < olderThan) {
+        current.window_start = windowStart;
+        current.n = 1;
+        n = 1;
+      } else {
+        current.n += 1;
+        n = current.n;
+      }
+      return { results: [{ n }] };
+    }
     if (sql.startsWith("SELECT * FROM users")) {
       // Test hook: model a stale-read race window — one missed read.
       if (this.db.suppressUserGetOnce === p0) {
@@ -195,6 +216,8 @@ export class MockD1 {
   failNextUsersPrefsUpdate = false;
   /** Test hook: next `SELECT * FROM users` for this id misses once (race window). */
   suppressUserGetOnce: string | null = null;
+  /** D1-backed auth rate-limit counters (T-075). */
+  rateLimit = new Map<string, { window_start: number; n: number }>();
 
   /** Row lookup with the same tenant scoping the real schema enforces. */
   garment(userId: string, id: string): Row | undefined {

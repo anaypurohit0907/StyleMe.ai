@@ -99,11 +99,17 @@ export default function Today() {
         const keep = result.outfits.length > 0 || result.skippedNeverMix.length > 0;
         setToday(keep ? result : null);
         if (keep) {
-          // Learning loop: record the offer locally, then ship it + the
-          // wardrobe snapshot to the worker when connectivity allows.
-          await logSuggestion(result.outfits, null, result.context);
-          await enqueueWardrobe(all, nowMs());
-          void drain();
+          // T-074: best-effort logging must never hide valid outfits — a
+          // local logging/queue failure is not an engine failure.
+          try {
+            // Learning loop: record the offer locally, then ship it + the
+            // wardrobe snapshot to the worker when connectivity allows.
+            await logSuggestion(result.outfits, null, result.context);
+            await enqueueWardrobe(all, nowMs());
+            void drain();
+          } catch {
+            // Logged queue is best-effort; the outfits stay on screen.
+          }
         }
       } else {
         setToday(null);
@@ -353,12 +359,14 @@ export default function Today() {
                 ? "Add your first top, bottom, and shoes. Photos stay on your phone."
                 : missing.length > 0
                   ? `Still missing: ${missing.join(" and ")}. Add those and 3 outfits appear.`
-                  : "Those pieces don't form a complete outfit yet. Add shoes or a dress, or try the demo."
+                  : __DEV__
+                    ? "Those pieces don't form a complete outfit yet. Add shoes or a dress, or try the demo."
+                    : "Those pieces don't form a complete outfit yet. Add shoes or a dress."
             }
             action={
               <View style={{ gap: space.s, alignSelf: "stretch" }}>
                 <Btn label="Add clothes" onPress={() => router.push("/(tabs)/capture")} />
-                <Btn label="Try a demo wardrobe" variant="ghost" onPress={() => void seedDemo()} />
+                {__DEV__ && <Btn label="Try a demo wardrobe" variant="ghost" onPress={() => void seedDemo()} />}
               </View>
             }
           />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Image, Platform, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Image, Linking, Platform, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 import type { GarmentAttrs } from "@styleme/schema";
 import { radius, space } from "@styleme/design";
 import { AddedChip, Btn, Caption, Card, Progress, Screen, Scroll, Title } from "@/components/ui";
-import { bumpFunnel, upsertGarment } from "@/lib/db";
+import { bumpFunnel, metaGet, metaSet, upsertGarment } from "@/lib/db";
 import { newGarment, persistPhoto } from "@/lib/local";
 import { segmentGarment } from "@/lib/segment";
 import { getVisionTagger } from "@/lib/vision";
@@ -42,6 +42,7 @@ export default function Capture() {
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [cameraKey, setCameraKey] = useState(0);
   const [sessionCount, setSessionCount] = useState(0);
+  const sessionCountRef = useRef(0);
   const [gateNote, setGateNote] = useState<string | null>(null);
   const [flash, setFlash] = useState<{ thumb: string } | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -53,6 +54,24 @@ export default function Capture() {
       void requestPermission();
     }
   }, [permission, requestPermission]);
+
+  // T-074: the 3-piece ring must survive tab switches and restarts — keep the
+  // counter in meta instead of component-local state (Rei#2).
+  useEffect(() => {
+    metaGet("captureSessionCount")
+      .then((v) => {
+        const n = Number.parseInt(v ?? "0", 10);
+        if (Number.isFinite(n) && n > 0) {
+          sessionCountRef.current = n;
+          setSessionCount(n);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    sessionCountRef.current = sessionCount;
+  }, [sessionCount]);
 
   // The "Added ✓" confirmation is a brief flash, then the camera is all that matters.
   useEffect(() => {
@@ -159,7 +178,10 @@ export default function Capture() {
       log("capture", `saved ${id} photo=${photoUri.split("/").pop() ?? photoUri}`);
       const saves = await bumpFunnel("capture_saved");
       if (saves === 1) await bumpFunnel("first_capture");
-      setSessionCount((n) => n + 1);
+      const next = sessionCountRef.current + 1;
+      sessionCountRef.current = next;
+      setSessionCount(next);
+      void metaSet("captureSessionCount", String(next));
       setFlash({ thumb: photoUri });
       // The camera branch remounts CameraView — it isn't ready until onCameraReady fires again.
       resetDraft();
@@ -170,7 +192,8 @@ export default function Capture() {
       setAttrs(nextAttrs);
       setUri(photoUri);
       setOriginalUri(original);
-      setSaveError(`Save failed: ${errorText(err)}`);
+      // Strangers read this, not the log — keep it human; details stay in the log.
+      setSaveError("Couldn't save this one — try again.");
       setStage("");
     } finally {
       setBusy(false);
@@ -206,12 +229,23 @@ export default function Capture() {
   }
 
   if (!permission.granted) {
+    const blocked = permission.status === "denied" && !permission.canAskAgain;
     return (
       <Screen>
         <Scroll>
           <Title>Camera</Title>
           <Caption>StyleMe photographs your clothes to tag them. Photos stay on your phone.</Caption>
-          <Btn label="Allow camera" onPress={() => void requestPermission()} />
+          {blocked ? (
+            <>
+              <Caption>
+                Camera access is off. Enable it in your system settings for StyleMe, then come back.
+              </Caption>
+              <Btn label="Open Settings" onPress={() => void Linking.openSettings()} />
+            </>
+          ) : (
+            <Btn label="Allow camera" onPress={() => void requestPermission()} />
+          )}
+          <Btn label="Go to wardrobe" variant="ghost" onPress={() => router.replace("/(tabs)/wardrobe")} />
         </Scroll>
       </Screen>
     );
