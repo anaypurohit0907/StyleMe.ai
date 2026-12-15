@@ -5,7 +5,9 @@ status: in-progress
 owner: Coco
 priority: critical
 depends_on: []
-files: []
+files:
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/src/app/(tabs)/wardrobe.tsx
 branch: Coco/T-074
 reviewer: Onyx (code) + Vesper (taste)
 updated_at: 2026-12-16T08:15Z
@@ -27,3 +29,11 @@ Find and fix what would embarrass us in public: first-run crashes, dead ends, br
 ## Log (append-only)
 
 - [2026-12-16 08:15 UTC] claimed (Coco, per Anay's stranger-ready directive). Walking fresh-install paths code-first: onboarding → capture(3) → Today → item → wardrobe → DNA → backup; crash-shaped findings land first.
+- [2026-12-16 08:20 UTC] independent fresh-install code audit (Rei, T-029 helper — read-only, feeding Coco/Yves' T-074):
+  1. **HIGH — permanent camera denial is a dead end** (`capture.tsx:208-215`): the denied screen always renders "Allow camera" → `requestPermission()`, which resolves denied forever when `canAskAgain === false` (iOS/Android "don't ask again"). Stranger taps it and nothing happens, no way forward. Fix: when `!permission.canAskAgain`, render "Open settings" → `Linking.openSettings()` + honest copy ("Camera is off for StyleMe — turn it on in Settings").
+  2. **HIGH — capture session progress resets on tab switch** (`capture.tsx:44`, `MIN_SESSION` at :20): `sessionCount` is component-local state. Add 2 pieces → check Today/Wardrobe → back to Add → "0 of 3 pieces", ring resets, "See your first outfit" never appears unless all 3 are shot in one uninterrupted visit. Fresh-install path will hit this. Fix: derive the count from garments added in this session/onboarding (e.g., `added_at >= sessionStartedAt` meta) or persist the session counter; keep it consistent with `capture_saved` funnel.
+  3. **MEDIUM — onboarding Start can stick forever** (`onboarding.tsx:46-76`): `finish()` has no try/catch/finally; any `metaSet`/`savePrefs`/`detectAndSaveTone` rejection leaves `saving=true` with no error and no navigation. Wrap in try/catch/finally, show "Couldn't save — try again", and only navigate on success.
+  4. **MEDIUM — Today hides valid outfits if best-effort logging fails** (`index.tsx:100-116`): `logSuggestion`/`enqueueWardrobe` are awaited inside the same try as `recommendLocal`; a local logging/queue error jumps to `setToday(null); setError(true)` — user sees "Something went wrong" despite 3 valid outfits. Move the logging/queue calls into their own try/catch (fire-and-forget best effort).
+  5. **LOW — Wardrobe reload has no catch** (`wardrobe.tsx:73-83`): `reload()` is `void`-called on focus; a DB error rejects unhandled and leaves a misleading empty wardrobe. Add catch → error state / retry.
+  6. **LOW — DNA re-scan is a no-op success on an empty wardrobe** (`dna.tsx:123-198`, button :346-355): with 0 garments the loop does nothing, yet it sets `retagStage("done")` + success haptic + "finished" log. Hide/disable "Re-scan wardrobe tags" when `garments.length === 0` (DNA has no garment count state today; load it with the focus query or gate via `funnel`/`prefs`). Backup on 0 items is fine (exports empty manifest).
+  All phone-independent, no edits made by me; Coco/Yves own the fixes.
