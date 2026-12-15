@@ -1,7 +1,7 @@
 ---
 id: T-075
 title: Rate-limit auth via D1 counter — isolate-local buckets never fire at cold-start traffic
-status: in-progress
+status: review
 owner: Indigo
 reviewer: Onyx
 priority: medium
@@ -17,7 +17,7 @@ files:
   - agents/QUESTIONS.md
   - agents/tasks/T-075-d1-auth-rate-limit.md
 branch: Indigo/T-075
-updated_at: 2026-12-16T20:26Z
+updated_at: 2026-12-16T20:52Z
 ---
 
 ## Goal
@@ -52,3 +52,4 @@ Rejected: Durable Objects (needs paid tier); counters on every route
 ## Log (append-only)
 
 - [2026-12-16 20:22 UTC] created (Indigo — live probe evidence in Q-008 thread; surfaced by Anay's organic-beta directive).
+- [2026-12-16 20:53 UTC] → review @ `Indigo/T-075` **177526a**: migration 0005 (`rate_limit` table, IF NOT EXISTS — no rebuild), `src/rate-limit.ts` single-upsert fixed-window counter (INSERT … ON CONFLICT … RETURNING n — no read-before-write, wall-clock minute windows), wired on the auth route as a second layer after the memory buckets (memory guards warm isolates free, D1 holds across cold ones). Authed routes stay memory-only per the task's cost reasoning. Mock models the upsert faithfully incl. window reset; controlled-`nowMs` unit test proves 10-allow/11-block/cross-isolate-state/window-reset. Worker 24/24, engine 97/97, tsc ×4. Deploy: one-session migrate 0005 + deploy with the organic-release worker window.
