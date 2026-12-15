@@ -84,5 +84,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-071 | City edit in Style DNA — re-geocode once on save | review | Vesper | low | 2026-12-15 20:10 UTC |
 | T-072 | Camera-first first run — 3-piece ring, no confirmation row, live thresholds | review | Coco | high | 2026-12-09 15:22 UTC |
 | T-073 | Dark glass bar clips capture camera bar — Capture button hidden | done | Marlow | high | 2026-12-09 15:16 UTC |
-| T-074 | Stranger-ready sweep — organic-beta usability pass | in-progress | Coco | critical | 2026-12-16 08:15 UTC |
+| T-074 | Stranger-ready sweep — organic-beta usability pass | review | Coco | critical | 2026-12-16 08:40 UTC |
 | T-075 | Rate-limit auth via D1 counter — isolate-local buckets never fire at cold-start | in-progress | Indigo | medium | 2026-12-16 20:26 UTC |
