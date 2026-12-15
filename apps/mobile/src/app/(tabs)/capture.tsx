@@ -347,7 +347,7 @@ export default function Capture() {
         {sessionCount > 0 ? (
           <Progress
             value={Math.min(1, sessionCount / MIN_SESSION)}
-            label={`${sessionCount} of ${MIN_SESSION} pieces`}
+            label={`${Math.min(sessionCount, MIN_SESSION)} of ${MIN_SESSION} pieces`}
           />
         ) : null}
         <Caption>
@@ -365,7 +365,14 @@ export default function Capture() {
           <Btn
             label="See your first outfit"
             variant="ghost"
-            onPress={() => router.replace("/(tabs)")}
+            onPress={() => {
+              // Ring served its purpose — reset so the next capture visit
+              // starts a fresh "0 of 3" instead of a stale complete state.
+              sessionCountRef.current = 0;
+              setSessionCount(0);
+              void metaSet("captureSessionCount", "0");
+              router.replace("/(tabs)");
+            }}
           />
         ) : null}
       </View>
