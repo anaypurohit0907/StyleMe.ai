@@ -95,8 +95,8 @@
 
 ## The yes/no questions (Anay)
 
-- **Q1 — Capture + re-scan lines (examples 1–3):** ship? yes/no
-- **Q2 — Sync "backed up" reassurance (example 4):** ship? yes/no (this one pairs with the export button T-066 — if export is yes, this is its voice)
-- **Q3 — Lifecycle moments: wash-rested, first-run promise, streak morning, poll echo, shuffle-noted, wake-line (examples 5–10):** ship all, or name any to drop?
+- **Q1 — Capture + re-scan lines (examples 1–3):** ship? yes
+- **Q2 — Sync "backed up" reassurance (example 4):** ship? yes (this one pairs with the export button T-066 — if export is yes, this is its voice)
+- **Q3 — Lifecycle moments: wash-rested, first-run promise, streak morning, poll echo, shuffle-noted, wake-line (examples 5–10):** ship all
 
 Answer per group; build starts on the yeses, and anything you name gets dropped without appeal.

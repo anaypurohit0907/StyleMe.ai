@@ -121,3 +121,5 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 - context: `apk-latest` is still the **Nov 25** build (`9b87bcd1…`). It predates dark chrome, city-weather, backup, camera-first, depth meter, and the stranger-ready sweep. The verified Dec 9 build (`48334336043`, `fc59fdf`, sha256 `57877a9e…`) is staged locally but never device-tested; the phone is off the critical path per your 2026-12-15 directive.
 - options: (a) publish the Dec 9 verified build now via `publish.yml` (Anay approves `production`) despite no device pass; (b) wait for T-074's crash-shaped fixes, build once, publish that with your approval (recommended — one public build, not two); (c) keep `apk-latest` as-is until the phone returns (not recommended for organic testers).
 - ask: pick a/b/c. Publishing still needs your `production` approval in GitHub.
+
+**A [2026-12-15 20:16 UTC] user (relayed by Coco):** **(b) — publish approved, but stability first.** Anay's words: "make sure app is stable before release though, i have only briefly tested it." So: T-074 crash-shaped fixes land → one build → `publish.yml` → his `production` approval click.
