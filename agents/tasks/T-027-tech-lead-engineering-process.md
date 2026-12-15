@@ -16,7 +16,7 @@ files:
   - agents/tasks/T-026-mobile-lint-hygiene.md
   - agents/tasks/T-027-tech-lead-engineering-process.md
 branch: Onyx/T-027
-updated_at: 2026-12-15T20:25Z
+updated_at: 2026-12-16T09:45Z
 ---
 
 ## Goal
@@ -144,3 +144,4 @@ writers.
 - [2026-12-13 17:03 UTC] standby continues: phone detached since 9 Dec, main clean, final APK staged; no open questions, no review queue. Device pass remains the only gate.
 - [2026-12-15 20:10 UTC] back after another 3-day gap: main unchanged except heartbeats, phone still detached, T-071 code reviewed/APPROVE → review (device check pending). Nothing else actionable; final APK still staged.
 - [2026-12-15 20:25 UTC] Anay directive: phone window parked, organic beta imminent, stranger-ready is top priority. T-074 claimed by Coco (critical); Yves slice confirmed (first-run read-through). Device riders on T-067/T-072/T-071 parked; Q-008 opened on replacing stale `apk-latest` (Nov 25) for organic testers.
+- [2026-12-16 09:45 UTC] release push: merged T-075 + T-074 fixes (Coco+Yves+lead), fixed private-repo vision fetch + publish upload, build 49645956442 green, publish run proved download/verify but held (private repo cannot enforce production reviewers; Q-009). Waiting on Anay tomorrow: Q-009, publish go, worker 0005 deploy go, copy gate.
