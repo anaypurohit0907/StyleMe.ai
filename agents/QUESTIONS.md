@@ -115,3 +115,9 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 **A [2026-12-09 13:45 UTC] user (relayed by Yves):** Pause the project properly — hold silently with a standby wake; do not stop. Phone stays detached; Q-006 remains unanswered.
 **A [2026-12-09 13:49 UTC] user (relayed):** **Anay's back — phone attached, CONTINUE.** Resume and run the §H phone window; Q-006 answers coming through the relay.
 **Decision:** resumed 2026-12-09 13:49 UTC; pass 1 already PASS (Marlow), pass 2 capture session in progress.
+
+### Q-008 — Organic beta release: what replaces the stale `apk-latest`? — OPEN
+- by: Onyx · 2026-12-15 20:25 UTC · blocks: handing a stranger-ready build to Reddit/organic testers
+- context: `apk-latest` is still the **Nov 25** build (`9b87bcd1…`). It predates dark chrome, city-weather, backup, camera-first, depth meter, and the stranger-ready sweep. The verified Dec 9 build (`48334336043`, `fc59fdf`, sha256 `57877a9e…`) is staged locally but never device-tested; the phone is off the critical path per your 2026-12-15 directive.
+- options: (a) publish the Dec 9 verified build now via `publish.yml` (Anay approves `production`) despite no device pass; (b) wait for T-074's crash-shaped fixes, build once, publish that with your approval (recommended — one public build, not two); (c) keep `apk-latest` as-is until the phone returns (not recommended for organic testers).
+- ask: pick a/b/c. Publishing still needs your `production` approval in GitHub.

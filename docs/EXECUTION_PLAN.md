@@ -309,6 +309,8 @@ honest by design.
 | 5 | Visual acceptance: Today/Wardrobe/Capture/Gap + T-067 meter + T-068 city weather line, dark + light screenshots archived | Onyx + Viv | same | `/home/anay/window/*.png` | 10 min |
 | 6 | T-038 SecureStore relaunch check (T-060 press-warning already closed on-device 2026-11-25) | Coco | same | relaunch + logcat | 3 min |
 
+**2026-12-15 directive (Anay):** phone window PARKED; device passes / visual acceptance are off the critical path until the phone returns. Stranger-ready organic-beta work (T-074) is the priority.
+
 **Execution order 2026-12-09:** 1 → 5/6 (visual + SecureStore) → 3/4 (export/vision)
 → 2 (Anay's capture session, later tonight when he says ready). Hold pass 2's slot.
 
