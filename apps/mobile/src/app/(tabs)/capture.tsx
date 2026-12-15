@@ -61,7 +61,9 @@ export default function Capture() {
     metaGet("captureSessionCount")
       .then((v) => {
         const n = Number.parseInt(v ?? "0", 10);
-        if (Number.isFinite(n) && n > 0) {
+        // Ignore the read if a save already landed first (metaGet races the
+        // first capture) — the local count is newer than the stored one.
+        if (Number.isFinite(n) && n > 0 && sessionCountRef.current === 0) {
           sessionCountRef.current = n;
           setSessionCount(n);
         }
@@ -229,7 +231,9 @@ export default function Capture() {
   }
 
   if (!permission.granted) {
-    const blocked = permission.status === "denied" && !permission.canAskAgain;
+    // Blocked covers "denied forever" AND any no-ask state (Rei T-074 review):
+    // once canAskAgain is false, the request button can never succeed.
+    const blocked = !permission.canAskAgain;
     return (
       <Screen>
         <Scroll>
