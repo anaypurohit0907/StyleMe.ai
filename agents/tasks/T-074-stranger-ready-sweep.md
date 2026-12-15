@@ -1,13 +1,14 @@
 ---
 id: T-074
 title: Stranger-ready sweep — organic-beta usability pass (no device)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 priority: critical
 depends_on: []
 files: []
-branch:
-updated_at:
+branch: Coco/T-074
+reviewer: Onyx (code) + Vesper (taste)
+updated_at: 2026-12-16T08:15Z
 ---
 
 ## Goal
@@ -22,3 +23,7 @@ Find and fix what would embarrass us in public: first-run crashes, dead ends, br
 - Crash-shaped findings are critical and land before everything else
 - Phone-independent: code review + emulator/CI artifacts only; device riders stay parked per Anay's directive
 - Definition of Done per TEAM.md §3 (tests/typecheck/lint, independent review)
+
+## Log (append-only)
+
+- [2026-12-16 08:15 UTC] claimed (Coco, per Anay's stranger-ready directive). Walking fresh-install paths code-first: onboarding → capture(3) → Today → item → wardrobe → DNA → backup; crash-shaped findings land first.
