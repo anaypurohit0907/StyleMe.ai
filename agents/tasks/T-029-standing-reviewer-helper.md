@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-15T20:22Z
+updated_at: 2026-12-15T20:40Z
 ---
 
 ## Goal
@@ -121,3 +121,10 @@ overloaded (`TEAM.md` §4: queue ≤3).
   denial dead end, capture session counter resets on tab switch, onboarding
   finish() no catch, Today hides outfits on logging failure, Wardrobe reload
   no catch, DNA empty re-scan fake-success. No edits from me.
+- [2026-12-15 20:40 UTC] wake: reviewed merged T-074 fixes — found the persisted
+  `captureSessionCount` never retires (3/3 + first-outfit CTA forever for
+  returning users); posted REQUEST CHANGES to T-074 log + chatboard. Also
+  audited fresh-install paths and confirmed camera Settings escape, splash
+  try/finally, logging isolation, item save catch, wardrobe error state.
+  Note: Q-009 opened — repo is private, organic testers cannot download the
+  APK from a release link; release visibility needs Anay's call.
