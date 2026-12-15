@@ -102,7 +102,15 @@ export function Screen({ children, style }: { children: ReactNode; style?: Style
   );
 }
 
-export function Scroll({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+export function Scroll({
+  children,
+  style,
+  keyboardShouldPersistTaps,
+}: {
+  children: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  keyboardShouldPersistTaps?: "always" | "never" | "handled";
+}) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   // The dark tab bar is an absolute glass overlay; keep the last card clear
@@ -111,6 +119,7 @@ export function Scroll({ children, style }: { children: ReactNode; style?: Style
   return (
     <ScrollView
       style={{ flex: 1 }}
+      keyboardShouldPersistTaps={keyboardShouldPersistTaps}
       contentContainerStyle={[
         s.scroll,
         { paddingBottom: space.xxl + tabBarSpace },
