@@ -3,7 +3,7 @@ import { TextInput, View, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import { radius, space } from "@styleme/design";
 import { emptyPreference } from "@styleme/schema";
-import { Btn, Caption, Chip, Screen, Scroll, Title } from "@/components/ui";
+import { Btn, Caption, Card, Chip, Screen, Scroll, Title } from "@/components/ui";
 import { getDeviceId, resolveCityWeather, savePrefs } from "@/lib/local";
 import { bumpFunnel, metaSet } from "@/lib/db";
 import { detectAndSaveTone } from "@/lib/tone";
@@ -25,6 +25,7 @@ export default function Onboarding() {
   const [laundry, setLaundry] = useState(LAUNDRY[1]);
   const [sizeGuess, setSizeGuess] = useState(SIZES[1]);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const funnelStarted = useRef(false);
 
   useEffect(() => {
@@ -45,39 +46,45 @@ export default function Onboarding() {
 
   async function finish() {
     setSaving(true);
-    const deviceId = await getDeviceId();
-    await metaSet("name", name.trim());
-    await metaSet("city", city.trim());
-    // One geocode, stored coords — the app never asks for location (T-068).
-    // Best-effort: a bad/offline city just means the offline-guess weather.
-    await resolveCityWeather(city.trim());
-    await metaSet("vibes", JSON.stringify(vibes));
-    await metaSet("laundry", laundry);
-    await metaSet("wardrobeSizeGuess", String(sizeGuess));
-    await metaSet("onboarded", "1");
-    // The optional free-text answer is the only honest signal for voice.
-    await detectAndSaveTone([words, name]);
+    setSaveError("");
+    try {
+      const deviceId = await getDeviceId();
+      await metaSet("name", name.trim());
+      await metaSet("city", city.trim());
+      // One geocode, stored coords — the app never asks for location (T-068).
+      // Best-effort: a bad/offline city just means the offline-guess weather.
+      await resolveCityWeather(city.trim());
+      await metaSet("vibes", JSON.stringify(vibes));
+      await metaSet("laundry", laundry);
+      await metaSet("wardrobeSizeGuess", String(sizeGuess));
+      await metaSet("onboarded", "1");
+      // The optional free-text answer is the only honest signal for voice.
+      await detectAndSaveTone([words, name]);
 
-    // Seed the formality center from vibe words; everything else learns.
-    const center =
-      vibes.reduce((sum, v) => {
-        const map: Record<string, number> = { minimal: 3, street: 2, classic: 4, bold: 3, cozy: 2 };
-        return sum + (map[v] ?? 3);
-      }, 0) / Math.max(1, vibes.length);
-    const prefs = emptyPreference();
-    prefs.formalityCenter = Math.max(1, Math.min(5, center));
-    await savePrefs(prefs);
-    await bumpFunnel("onboarding_complete");
-
-    setSaving(false);
-    // Camera-first first run (T-072): land in Add with the camera armed.
-    router.replace("/(tabs)/capture");
-    void deviceId;
+      // Seed the formality center from vibe words; everything else learns.
+      const center =
+        vibes.reduce((sum, v) => {
+          const map: Record<string, number> = { minimal: 3, street: 2, classic: 4, bold: 3, cozy: 2 };
+          return sum + (map[v] ?? 3);
+        }, 0) / Math.max(1, vibes.length);
+      const prefs = emptyPreference();
+      prefs.formalityCenter = Math.max(1, Math.min(5, center));
+      await savePrefs(prefs);
+      await bumpFunnel("onboarding_complete");
+      // Camera-first first run (T-072): land in Add with the camera armed.
+      router.replace("/(tabs)/capture");
+      void deviceId;
+    } catch {
+      // T-074: a local write failure must never leave Start spinning forever.
+      setSaveError("Couldn't save — try again. Nothing leaves this phone.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
     <Screen>
-      <Scroll style={{ paddingTop: space.xl }}>
+      <Scroll keyboardShouldPersistTaps="handled" style={{ paddingTop: space.xl }}>
         <View style={s.dots}>
           {[0, 1, 2].map((i) => (
             <View
@@ -159,6 +166,11 @@ export default function Onboarding() {
         )}
 
         <View style={{ height: space.l }} />
+        {saveError ? (
+          <Card style={{ gap: space.s, borderColor: t.bad }}>
+            <Caption>{saveError}</Caption>
+          </Card>
+        ) : null}
         {step < 2 ? (
           <Btn
             label="Continue"

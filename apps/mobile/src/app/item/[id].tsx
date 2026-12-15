@@ -33,6 +33,7 @@ export default function ItemDetail() {
   const [draft, setDraft] = useState<GarmentAttrs | null>(null);
   const [wear, setWear] = useState<WearEntry[]>([]);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const load = useCallback(async () => {
@@ -78,11 +79,18 @@ export default function ItemDetail() {
   async function saveTags() {
     if (!g || !draft) return;
     setSaving(true);
-    const corrections = [...g.corrections, ...diffCorrections(g.attrs, draft)];
-    await upsertGarment({ ...g, attrs: draft, corrections });
-    setG({ ...g, attrs: draft, corrections });
-    setSaving(false);
-    router.back();
+    setSaveError("");
+    try {
+      const corrections = [...g.corrections, ...diffCorrections(g.attrs, draft)];
+      await upsertGarment({ ...g, attrs: draft, corrections });
+      setG({ ...g, attrs: draft, corrections });
+      router.back();
+    } catch {
+      // T-074: a local write failure must never leave Save spinning forever.
+      setSaveError("Couldn't save these tags — try again. Nothing leaves this phone.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   function patch(p: Partial<GarmentAttrs>) {
@@ -205,6 +213,11 @@ export default function ItemDetail() {
           </View>
         </Card>
 
+        {saveError ? (
+          <Card style={{ gap: space.s, borderColor: t.bad }}>
+            <Caption>{saveError}</Caption>
+          </Card>
+        ) : null}
         <Btn label="Save tags" onPress={() => void saveTags()} loading={saving} />
 
         {g.status === "in_wash" ? (
