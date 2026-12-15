@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-15T20:50Z
+updated_at: 2026-12-15T21:43Z
 ---
 
 ## Goal
@@ -132,3 +132,7 @@ overloaded (`TEAM.md` §4: queue ≤3).
   onboarding reset, meta race guard, camera `!canAskAgain`, DNA empty re-scan
   hide all verified; my blocker closed, APPROVE posted. Only non-blocking
   `onboarded` ordering note remains.
+- [2026-12-15 21:43 UTC] wake: T-074b approved; release build `49645956442`
+  green; publish held on Q-009 (private repo blocks stranger download +
+  required-reviewer gate) and Vesper/Sable copy gate. No review requests.
+  Heartbeat only.
