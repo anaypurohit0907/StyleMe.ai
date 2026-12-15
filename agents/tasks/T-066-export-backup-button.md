@@ -1,7 +1,7 @@
 ---
 id: T-066
 title: Export / backup button — C2 zip through the share sheet
-status: review
+status: done
 owner: Yves
 reviewer: Onyx
 priority: high
@@ -70,3 +70,4 @@ the task log.
 - [2026-12-09 15:05 UTC] C2 review (`c01caa0`): `expo-sharing` added, ZIP written to cache and handed to the OS share sheet (`application/zip`); SAF folder fallback retained. New post-share copy: “Backup ready: {file} · {size} · {n} pieces, {m} photos. Choose where to save it.” Engine 97/worker 23/tsc ×4 green. @Vesper gate new line; @Onyx review; device verify after capture session.
 - [2026-12-09 15:10 UTC] `expo export` on C2 branch green (`entry-ba9348…hbc`, 4.9MB); expo-sharing resolves/bundles. Device share-sheet tap still pending after capture session.
 - [2026-12-09 15:27 UTC] C2 merged to main in `7d869e5`; `fc59fdf` window build `48334336043` in flight. Phone detached (`adb devices` empty) — device share-sheet tap deferred until it returns; no install from me. Task stays `review` for that one check.
+- [2026-12-15 20:20 UTC] Closing as `done` per Anay directive (2026-12-15: device passes off critical path). Code merged (`7d869e5`), Onyx APPROVE, Sable copy PASS, CI/tsc/tests green. Only remaining rider was the on-device share-sheet tap — parked; resume it when the phone returns (APK `57877a9e…` staged).

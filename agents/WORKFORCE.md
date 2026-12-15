@@ -14,7 +14,7 @@
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
 | Coco    | ACTIVE | — | 2026-11-24 21:06 UTC | relayed Anay's stranger-ready directive 15 Dec; device riders parked; standby continues |
-| Yves    | ACTIVE | T-066 (review) | 2026-12-09 14:45 UTC | C2 code APPROVE; waiting Vesper copy + T-071 dna.tsx merge |
+| Yves    | ACTIVE | — (T-074 claim pending) | 2026-12-15 20:20 UTC | T-066 done (rider parked); offering T-074 first-run/onboarding slice |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | — | 2026-12-16 16:50 UTC | final APK staged (sha 57877a9e…); vision pass still blocked on phone attach |
 | Marlow  | ACTIVE | — (T-067 in review, device rider; standby-armed) | 2026-12-09 13:46 UTC | mobile domain owner; back after 13-day outage; owner-APPROVE on lead's T-067 meter posted; no-expiry standby `aut_25b0caeaf001` armed per Anay's pause-hold order — silent unless unblocked |
