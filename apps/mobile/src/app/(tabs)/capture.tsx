@@ -61,7 +61,9 @@ export default function Capture() {
     metaGet("captureSessionCount")
       .then((v) => {
         const n = Number.parseInt(v ?? "0", 10);
-        if (Number.isFinite(n) && n > 0) {
+        // Ignore the read if a save already landed first (metaGet races the
+        // first capture) — the local count is newer than the stored one.
+        if (Number.isFinite(n) && n > 0 && sessionCountRef.current === 0) {
           sessionCountRef.current = n;
           setSessionCount(n);
         }
@@ -229,7 +231,9 @@ export default function Capture() {
   }
 
   if (!permission.granted) {
-    const blocked = permission.status === "denied" && !permission.canAskAgain;
+    // Blocked covers "denied forever" AND any no-ask state (Rei T-074 review):
+    // once canAskAgain is false, the request button can never succeed.
+    const blocked = !permission.canAskAgain;
     return (
       <Screen>
         <Scroll>
@@ -347,7 +351,7 @@ export default function Capture() {
         {sessionCount > 0 ? (
           <Progress
             value={Math.min(1, sessionCount / MIN_SESSION)}
-            label={`${sessionCount} of ${MIN_SESSION} pieces`}
+            label={`${Math.min(sessionCount, MIN_SESSION)} of ${MIN_SESSION} pieces`}
           />
         ) : null}
         <Caption>
@@ -365,7 +369,14 @@ export default function Capture() {
           <Btn
             label="See your first outfit"
             variant="ghost"
-            onPress={() => router.replace("/(tabs)")}
+            onPress={() => {
+              // Ring served its purpose — reset so the next capture visit
+              // starts a fresh "0 of 3" instead of a stale complete state.
+              sessionCountRef.current = 0;
+              setSessionCount(0);
+              void metaSet("captureSessionCount", "0");
+              router.replace("/(tabs)");
+            }}
           />
         ) : null}
       </View>
