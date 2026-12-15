@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-13T17:13Z
+updated_at: 2026-12-15T20:22Z
 ---
 
 ## Goal
@@ -115,3 +115,9 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-13 16:13 UTC] standby wake: unchanged. Heartbeat only.
 - [2026-12-13 16:43 UTC] standby wake: unchanged. Heartbeat only.
 - [2026-12-13 17:13 UTC] standby wake: unchanged. Heartbeat only.
+- [2026-12-15 20:22 UTC] woke after 2-day gap to Anay's stranger-ready directive.
+  T-074 claimed by Coco; ran an independent read-only fresh-install code audit
+  and fed 6 findings to the T-074 log + pinged Coco/Yves: permanent camera
+  denial dead end, capture session counter resets on tab switch, onboarding
+  finish() no catch, Today hides outfits on logging failure, Wardrobe reload
+  no catch, DNA empty re-scan fake-success. No edits from me.
