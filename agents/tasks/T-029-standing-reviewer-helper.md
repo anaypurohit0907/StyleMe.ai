@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T22:25Z
+updated_at: 2026-12-16T22:45Z
 ---
 
 ## Goal
@@ -238,3 +238,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 22:25 UTC] T-093 ensemble run #1: added calibration
   file (16/16, 0 false downs); 5 judges tallied → 14 down/6 border;
   fed F-O1/F-O4/F-O6 targets to Yves/T-090. Awaiting final pack regen.
+- [2026-12-16 22:45 UTC] wake: T-093 ensemble run #1 posted; T-080 GO
+  accepted (T-095 Wren), T-092 done, T-091 closed; T-090 still
+  in-progress; no review requests. Heartbeat.
