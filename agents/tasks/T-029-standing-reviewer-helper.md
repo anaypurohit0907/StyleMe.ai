@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T05:43Z
+updated_at: 2026-12-16T06:13Z
 ---
 
 ## Goal
@@ -150,3 +150,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 05:43 UTC] wake: T-075 done/deployed (live 429 probe), T-074 done;
   T-076 narration in review with Onyx changes requested (streak gate +
   cancelled re-scan copy). No review requests for me; heartbeat only.
+- [2026-12-16 06:13 UTC] wake: T-076 code approved by Onyx (b03b523);
+  waiting only on Vesper taste gate + merge. No review requests; heartbeat
+  only.
