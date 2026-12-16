@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T15:50Z
+updated_at: 2026-12-16T16:20Z
 ---
 
 ## Goal
@@ -201,3 +201,5 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 15:50 UTC] T-085 review fixes (2-color navy+black
   exception + constants) pushed `a5ecc2a`; 120/120, A/B 42.2%,
   uniqueness green. Awaiting Onyx merge.
+- [2026-12-16 16:20 UTC] reviewed T-077 verdict dataset + harness
+  (reproduced 6/16 cleared / 10 flagged) → APPROVE, done. Claiming T-086.
