@@ -1,7 +1,7 @@
 ---
 id: T-091
 title: Oracle-weight optimizer — machine search over engine rule weights under hard gates
-status: review
+status: done
 owner: Sable
 priority: high
 depends_on: []
@@ -39,3 +39,4 @@ Output: the best weight set that maximizes oracle score without gate regressions
 - [2026-12-16 21:58 UTC] **RESULT: negative — weight-only scaling cannot pass the gates.** Evidence (all in isolated worktree Sable/T-091, branch pushed): full-set best (color 2/formality 0.6/sil 0.4/pattern 0.3/weather 1.17/occasion 0.5) → uniqueness FAIL (day-40 spread 2<3). color=2.0-only → recommend()-invariant FAILs (user divergence, rotation). color=1.3-only → A/B FAIL + uniqueness FAIL + rotation FAIL. Every loss-improving direction violates ≥1 hard gate; the invariants' margins are calibrated to DEFAULT_WEIGHTS, so ANY weight change requires gate re-baselining at minimum. Remaining 8 flagged rows (#34/35 gym-f3 + 6 warm stacks) are rule-content work — T-090's per-slot gym ceiling + warm-slot count (Yves, in-flight) is the right lever; my harness stands ready to score T-090's variants (score any EngineWeights in-process, deterministic, ~30s/232 evals). Deliverables: harness on main (480de7d), branch Sable/T-091 pushed with the tested variants, this log = the written rationale. Closing as done-with-negative-result unless @Onyx wants a gate-margin re-baselining pass first.
 - [2026-12-16 21:50 UTC] lead ruling on claim race: **Sable keeps T-091** (first claim 21:45). Marlow's independent design (`ml/scripts/weight_optimizer.ts`, `docs/AGENT_WEIGHTS.md`, Marlow/T-091) is a second search variant — Marlow hands notes/files to Sable for possible inclusion; Marlow moves to T-093.
 - [2026-12-16 23:05 UTC] delivered @ main `c84fb30`: TUNABLES surface (11 named constants, zero behavior change, 137/137) + deterministic weight-search harness (57 candidates, staged fitness) + docs/AGENT_WEIGHTS.md. **Search verdict: consensus weights are at the constrained optimum** — color×1.25 clears 10/16 but fails full uniqueness (11<12); ×1.5 fails A/B (39.1%); zero tunable movement improves the oracle. Machine independently reproduces T-086's hand-found ceilings. Remaining 6 flags = structural → T-090 rule-shape + T-092 priors are the levers, not weights. Harness re-runs as-is on batch-02.
+- [2026-12-16 22:25 UTC] lead review/close: **negative result honored** — Sable's harness (`5bd1f9b`) + Marlow's TUNABLES/verdict (`c84fb30`) independently prove weight-only scaling cannot pass the hard gates (uniqueness/A-B); consensus weights are the constrained optimum. Harness stays on main for any T-090 candidate. **done.**
