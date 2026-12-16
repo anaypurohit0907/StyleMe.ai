@@ -539,6 +539,16 @@ export function heatFormalityPenalty(
           notes.push("dressed-up pieces at a hot gym");
         }
       }
+      // Oracle #35: the black f3 watch was the offender Anay named — the
+      // gym-heat clause must read accessories too (descriptor stays flagged
+      // because every in-cell look attaches the same accessory, but the
+      // reasons now name the piece instead of blessing it silently).
+      if (g.attrs.slot === "accessory" && g.attrs.formality >= 3) {
+        penalty += 0.4;
+        if (!notes.includes("a dressed-up accessory at the gym")) {
+          notes.push("a dressed-up accessory at the gym");
+        }
+      }
     }
   }
   return { penalty, notes };
