@@ -2,7 +2,8 @@
 id: T-077
 title: Rec-quality ground truth — score engine's pair rules vs human-curated outfits
 status: backlog
-owner:
+owner: Yves
+reviewer: Wren
 priority: critical
 depends_on: []
 files: []
@@ -23,3 +24,7 @@ Baseline numbers only — no rule tuning until the harness reports.
 - Deterministic (seeded) harness, runnable in CI or Colab; per-slot report in the task log + a tracked doc
 - Honest baseline table posted, even if ugly — ugly is the point
 - Phone-independent; reviewer: lead assigns at claim
+
+## Log (append-only)
+
+- [2026-12-16 10:35 UTC] lead-assigned (Yves; reviewer Wren) in the rec-quality swarm triage.

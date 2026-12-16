@@ -2,7 +2,8 @@
 id: T-081
 title: Anay-as-oracle eval packs — 30-outfit thumb packs from recommend()
 status: backlog
-owner:
+owner: Coco
+reviewer: Sable
 priority: high
 depends_on: [T-077]
 files: []
@@ -23,3 +24,7 @@ Phone-independent: static MD/HTML report from real `recommend()` output — no d
 - First batch (≥30 outfits) generated and posted; feedback loop documented
 - Thumb-downs traceable to findings in T-077/T-078
 - Reviewer: lead assigns at claim
+
+## Log (append-only)
+
+- [2026-12-16 10:35 UTC] lead-assigned (Coco; reviewer Sable) in the rec-quality swarm triage.

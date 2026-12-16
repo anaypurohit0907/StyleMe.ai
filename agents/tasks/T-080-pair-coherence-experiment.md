@@ -2,7 +2,8 @@
 id: T-080
 title: Bounded experiment — supervised pair-coherence head on MobileCLIP embeddings
 status: backlog
-owner:
+owner: Wren
+reviewer: Marlow
 priority: medium
 depends_on: [T-077]
 files: []
@@ -21,3 +22,7 @@ Integrate only if it clearly beats random on held-out FITB pairs AND improves th
 - Held-out numbers in the task log + a go/no-go decision with evidence
 - Integration (if go) behind the T-077 harness so the effect is measurable
 - Phone-independent
+
+## Log (append-only)
+
+- [2026-12-16 10:35 UTC] lead-assigned (Wren; reviewer Marlow) in the rec-quality swarm triage.

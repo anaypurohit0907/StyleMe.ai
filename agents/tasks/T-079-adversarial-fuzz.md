@@ -2,7 +2,8 @@
 id: T-079
 title: Adversarial wardrobe fuzz — absurdity property tests
 status: backlog
-owner:
+owner: Wren
+reviewer: Marlow
 priority: high
 depends_on: []
 files: []
@@ -21,3 +22,7 @@ Assert hard invariants: footwear never mismatches formality class; every emitted
 - Fuzz harness + property tests land in `packages/engine/tests/`
 - Red combos found are listed with fixes; engine suite stays green
 - Phone-independent
+
+## Log (append-only)
+
+- [2026-12-16 10:35 UTC] lead-assigned (Wren; reviewer Marlow) in the rec-quality swarm triage.
