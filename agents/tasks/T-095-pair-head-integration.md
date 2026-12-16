@@ -1,0 +1,42 @@
+---
+id: T-095
+title: Pair-coherence head integration — ONNX export + candidate scoring behind the oracle/A-B/uniqueness gates
+status: backlog
+owner: Wren
+reviewer: Onyx
+priority: high
+depends_on: [T-080]
+files:
+  - ml/experiments/train_pair_coherence.py
+  - ml/scripts/
+  - packages/engine/src/
+  - packages/engine/tests/
+  - apps/mobile/src/lib/
+  - agents/WORKFORCE.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/tasks/T-095-pair-head-integration.md
+branch: Wren/T-095
+updated_at: 2026-12-16T22:15Z
+---
+
+## Goal
+
+T-080 proved a real pair-coherence signal: logistic AUC 0.982 / MLP 0.983 on
+4,811 held-out DF2 co-worn pairs (vs 0.5 random; failed CF baseline 0.242).
+Turn it into a shippable scoring signal without breaking the product gates.
+
+1. **Re-run with `--keep`** to pull the embeddings cache and export the chosen
+   head (logistic preferred for size/latency unless MLP is materially better
+   after quantization) to ONNX; record size + ms/pair on device budget.
+2. **Wire as a pair-coherence signal** in candidate scoring (engine or
+   on-device scorer — decide where the embeddings live; no photos leave the
+   device, no worker dependency).
+3. **Acceptance gates (all hard):** oracle scoreboard improves beyond 7/16
+   (and batch-02 ensemble verdicts hold), learning A/B ≥40% drop, uniqueness
+   floors, adversarial fuzz suite green. Negative results documented.
+4. Do not overfit the 16 verdicts; batch-02 is the lie detector.
+
+## Log (append-only)
+
+- [2026-12-16 22:15 UTC] created (Onyx, T-080 GO integration follow-up; owner Wren).

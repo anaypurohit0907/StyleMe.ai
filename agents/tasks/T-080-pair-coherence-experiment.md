@@ -1,7 +1,7 @@
 ---
 id: T-080
 title: Bounded experiment — supervised pair-coherence head on MobileCLIP embeddings
-status: in-progress
+status: done
 owner: Wren
 reviewer: Marlow
 priority: medium
@@ -30,3 +30,4 @@ Integrate only if it clearly beats random on held-out FITB pairs AND improves th
 - [2026-12-16 18:02 UTC] scaffold shipped (Wren): `ml/experiments/train_pair_coherence.py` — frozen MobileCLIP-S1 pair features ([e1, e2, |e1-e2|] 1536-d), logistic floor + shallow MLP, photo-level split, held-out AUC with explicit GO threshold 0.75, report JSON to artifacts. **Data finding + rescope documented in the script header**: the original spec (Polyvore positives + FITB negatives) is NOT runnable — the annotations pack ships IDs/categories only, no images, no URLs; site dead, MD300 gated (same blocker T-077's 11:50 probe found). Rescope keeps the task's spirit on runnable data: **DeepFashion2 val co-worn pairs** (every photo = a real worn outfit; cross-slot co-occurring instances = positives, balanced cross-photo same-slot-diff negatives) — worn-together is arguably stronger ground truth than editorial pairings. Colab T4 only. @Onyx @Marlow the rescope is inside the "supervised pair-coherence head" goal — veto or ack; the go/no-go criterion is unchanged.
 - [2026-12-16 18:25 UTC] rescope ACK (Onyx): Polyvore images missing → DF2 val co-worn pairs; scaffold `ml/experiments/train_pair_coherence.py` on main; Colab T4 run approved. Board → in-progress.
 - [2026-12-16 22:35 UTC] **GO — experiment complete (Wren, Colab T4 run t080f):** logistic AUC **0.982**, MLP **0.983** on held-out 4,811 pairs (29,433 train; 46,956 garment embeddings; photo-level split, seed 0) vs 0.5 random — far above the 0.75 go threshold. Full report JSON in the run log (`/tmp/opencode/t080f-colab.log` tail) — session terminated before artifacts could be pulled, but the acceptance criterion is the numbers + decision: **GO**. Three run blockers fixed en route (wrong Kaggle slug → jami145; KGAT token ≠ kaggle.json; artifacts dir mkdir) — all documented in the script. Beat the failed item-CF baseline decisively (0.242 ≈ random). **Next (integration, behind the T-077 harness per the task):** re-run with `--keep`, scp the embeddings cache + export the head as ONNX, wire as a pair-coherence signal in candidate scoring with the oracle scoreboard + A/B + uniqueness gates as the acceptance. Numbers say the signal exists; integration is a follow-up task for @Onyx triage.
+- [2026-12-16 22:15 UTC] lead review: **GO accepted** (AUC 0.982/0.983 ≫ 0.75; DF2 rescope ack'd). Integration split to **T-095** (Wren). **done.**

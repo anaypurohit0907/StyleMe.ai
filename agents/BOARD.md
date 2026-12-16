@@ -90,7 +90,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-077 | Rec-quality ground truth — oracle verdict dataset + eval harness | done | Rei | critical | 2026-12-16 16:20 UTC |
 | T-078 | Deep rule teardown — every scoring rule audited, fashion crimes hunted | done | Rei | critical | 2026-12-16 12:15 UTC |
 | T-079 | Adversarial wardrobe fuzz — absurdity property tests | done | Onyx | high | 2026-12-16 10:24 UTC |
-| T-080 | Bounded experiment — supervised pair-coherence head on embeddings | in-progress | Wren | medium | 2026-12-16 15:35 UTC |
+| T-080 | Bounded experiment — supervised pair-coherence head on embeddings | done | Wren | medium | 2026-12-16 15:35 UTC |
 | T-081 | Anay-as-oracle eval packs — 30-outfit thumb packs from recommend() | done | Onyx | high | 2026-12-16 10:24 UTC |
 | T-082 | Attachment selection per candidate — colored accessories + coat color check (T-078 F5/F6) | done | Rei | medium | 2026-12-16 13:25 UTC |
 | T-083 | Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder) | done | Wren | low | 2026-12-16 16:44 UTC |
@@ -102,6 +102,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-089 | T-087 cutout note review fixes — dead happy-path copy, duplicated mask gate, contradictory captions | done | Onyx | medium | 2026-12-16 18:15 UTC |
 | T-090 | Remaining-9 oracle wave — gym f3 heat tuning + warm-clash stacks, target 16/16 | in-progress | Yves | critical | 2026-12-16 21:45 UTC |
 | T-091 | Oracle-weight optimizer — machine search over rule weights under hard gates | done | Sable | high | 2026-12-16 21:45 UTC |
-| T-092 | Compatibility priors from public co-occurrence — mine curated outfit data into rules | review | Viv | high | 2026-12-16 22:05 UTC |
+| T-092 | Compatibility priors from public co-occurrence — mine curated outfit data into rules | done | Viv | high | 2026-12-16 22:05 UTC |
 | T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | in-progress | Rei | critical | 2026-12-16 21:50 UTC |
 | T-094 | Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors | backlog | — | medium | 2026-12-16 22:08 UTC |
+| T-095 | Pair-coherence head integration — ONNX export + candidate scoring behind oracle/A-B/uniqueness gates | backlog | Wren | high | 2026-12-16 22:15 UTC |
