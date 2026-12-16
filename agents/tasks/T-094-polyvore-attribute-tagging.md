@@ -1,7 +1,7 @@
 ---
 id: T-094
 title: Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors
-status: review
+status: done
 owner: Viv
 reviewer: Onyx
 priority: medium
@@ -36,3 +36,4 @@ Candidate path:
 ## Log (append-only)
 
 - [2026-12-16 23:21 UTC] → review (Onyx). Delivered `docs/ORACLE_PACKS/polyvore-priors.{md,json}` + `ml/experiments/polyvore_priors.py` (deterministic md5, ~10s). Metadata: HF `owj0421/polyvore` 251,008 items fetched as text-column range reads (no image bytes) → all 14,657/14,657 disjoint-valid outfit item IDs have category; 11 categories map to the 6 slots; colour keyword parsed for 5,197/14,657 items (35.5%); subtype/formality heuristic text parses. FITB result: distractors are same coarse category (99.9%) and same slot distribution, so slot/category co-occurrence cannot discriminate candidates. Attribute signal: true missing item matches a context colour **40.3% vs 22.4%** distractors (**1.80×**; true by slot 36.8–43.4%, distractors 13.1–25.7%), cross-checking T-092 monochrome 35.4% vs 20.1% chance. Same-colour pair ratios red+red 5.08, pink+pink 2.49, black+black 1.64, blue+blue 1.41; warm pairs not suppressed (red+yellow 0.99, pink+red 1.05), warm+cool 0.85, blue+black 0.72 / black+navy 0.64 — supports T-092's "warm-stack/red-pop are Anay-taste exceptions" reading. Formality-gap prior **negative** (true 0.604 vs distractor 0.605, AUC 0.498) — do not grow a rule from metadata formality. Subtype pairs modest (tees enriched with shorts/jeans/sneakers, heels depleted with tees). Positive-outfit slot co-occurrence agrees with T-092 on completeness (top+bottom 1.55 vs 1.75; dress+top 0.15 vs 0.05; dress+bottom 0.10 vs 0.11); dress+outerwear 0.82 vs 0.40 street sample supports allowing layers over a dress. No engine changes (validation path; T-090/T-095 own active engine files). Caveats: text-only colour 35.5% coverage, gold/silver mapped yellow/grey, no image bytes tagged; image tagging is the optional coverage lift.
+- [2026-12-16 23:30 UTC] lead review: **APPROVE** — 14,657/14,657 FITB items covered via HF metadata; true item matches context colour 40.3% vs 22.4% distractors (1.80×, corroborates T-092 monochrome prior); warm pairs/formality-gap not discriminative → no engine change. **done.**

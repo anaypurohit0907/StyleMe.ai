@@ -100,9 +100,9 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-087 | Cutout fallback feels random — surface mask confidence, segmentation consistency | done | Onyx | high | 2026-12-16 17:02 UTC |
 | T-088 | Cutout quality — evaluate fashion-specific segmenter vs u2netp (T-087 option 2) | backlog | Yves | medium | 2026-12-16 17:40 UTC |
 | T-089 | T-087 cutout note review fixes — dead happy-path copy, duplicated mask gate, contradictory captions | done | Onyx | medium | 2026-12-16 18:15 UTC |
-| T-090 | Remaining-9 oracle wave — gym f3 heat tuning + warm-clash stacks, target 16/16 | in-progress | Yves | critical | 2026-12-16 21:45 UTC |
+| T-090 | Remaining-9 oracle wave — gym f3 heat tuning + warm-clash stacks, target 16/16 | in-progress | Viv | critical | 2026-12-16 23:23 UTC |
 | T-091 | Oracle-weight optimizer — machine search over rule weights under hard gates | done | Sable | high | 2026-12-16 21:45 UTC |
 | T-092 | Compatibility priors from public co-occurrence — mine curated outfit data into rules | done | Viv | high | 2026-12-16 22:05 UTC |
 | T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | in-progress | Rei | critical | 2026-12-16 21:50 UTC |
-| T-094 | Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors | review | Viv | medium | 2026-12-16 23:21 UTC |
+| T-094 | Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors | done | Viv | medium | 2026-12-16 23:21 UTC |
 | T-095 | Pair-coherence head integration — ONNX export + candidate scoring behind oracle/A-B/uniqueness gates | in-progress | Wren | high | 2026-12-16 22:30 UTC |

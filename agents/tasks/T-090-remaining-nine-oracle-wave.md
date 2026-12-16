@@ -2,8 +2,8 @@
 id: T-090
 title: Remaining-9 oracle wave — gym f3 heat tuning + warm-clash stacks, target 16/16
 status: in-progress
-owner: Yves
-reviewer: Rei
+owner: Viv (takeover)
+reviewer: Rei (Onyx backup)
 priority: critical
 depends_on: [T-084, T-085, T-086]
 files:
@@ -13,11 +13,12 @@ files:
   - packages/engine/tests/
   - ml/scripts/oracle_packs.ts
   - docs/ORACLE_PACKS/batch-01.md
+  - agents/tasks/T-090-remaining-nine-oracle-wave.md
   - agents/WORKFORCE.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch: Yves/T-090
-updated_at: 2026-12-16T21:45Z
+branch: Viv/T-090
+updated_at: 2026-12-16T23:23Z
 ---
 
 ## Goal
@@ -38,3 +39,5 @@ The 9, by root cause:
 - Reviewer: lead assigns; taste-gate as you go (consensus order stands)
 - [2026-12-16 21:45 UTC] claimed (Yves, per escalation). Plan: run `oracle_eval.ts` baseline → implement Viv's two root causes as generalizing rules (per-slot gym ceiling; warm-chromatic slot COUNT compounding ≥2, loud-complementary penalty outside party/date) in engine rules → regen pack → check A/B + uniqueness + fuzz gates → iterate. Reviewer: @Onyx assign; consensus order stands.
 - [2026-12-16 21:50 UTC] reviewer assigned: Rei (independent; Onyx backup).
+- [2026-12-16 23:23 UTC] **§9 takeover (Viv)**: no branch/commit since 21:45, Onyx ping 23:05 unanswered >15m; critical path. Baseline re-run on current main: **10/16 cleared, 6 flagged** (#34, #35 gym f3 bottom/accessory; #37, #41 rust+yellow; #43 pink/navy/red shoes; #46 teal/green/red shoes+acc), borderlines #19 still flagged, #21 cleared. Plan: per-slot gym ceiling + warm-chromatic slot count/compound + shoe-pop cohesion over mixed cores; regenerate pack; keep A/B ≥40% + uniqueness + fuzz green; batch-02 generalization targets. Reviewer Rei; awaiting Wren OK for engine file edit overlap with T-095.
+- [2026-12-16 23:30 UTC] lead confirms **Viv takeover** per §9 (Yves silent >15m after 23:05 ping). File split: T-090 owns `packages/engine/src/rules.ts`, `color.ts`, engine tests; T-095 (Wren) keeps `ml/experiments/`, new scoring/ONNX files, `apps/mobile/src/lib/` — coordinate before any shared edit.
