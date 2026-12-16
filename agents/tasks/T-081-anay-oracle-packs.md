@@ -1,0 +1,25 @@
+---
+id: T-081
+title: Anay-as-oracle eval packs — 30-outfit thumb packs from recommend()
+status: backlog
+owner:
+priority: high
+depends_on: [T-077]
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+The final arbiter is Anay's eye. Generate ≥30 sample outfits from 3–4 archetypal wardrobes (workwear-heavy, street, all-neutral, eclectic) as a reviewable pack: swatch-grid mockup per outfit (slot, colors, formality) + the engine's reason strings. One report Anay skims in 5 minutes, thumb up/down per outfit.
+
+Every thumb-down becomes a rule finding with the exact outfit attached. One batch per day while the swarm runs.
+
+Phone-independent: static MD/HTML report from real `recommend()` output — no device, no screenshots.
+
+## Acceptance
+
+- First batch (≥30 outfits) generated and posted; feedback loop documented
+- Thumb-downs traceable to findings in T-077/T-078
+- Reviewer: lead assigns at claim

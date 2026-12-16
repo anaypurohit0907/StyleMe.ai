@@ -1,0 +1,23 @@
+---
+id: T-079
+title: Adversarial wardrobe fuzz — absurdity property tests
+status: backlog
+owner:
+priority: high
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+Fuzz `recommend()` with degenerate + randomized wardrobes: all-neutral, all-clash, mono-slot, 1-item, 50-item, no-shoes, only-shoes, everything-in-wash.
+
+Assert hard invariants: footwear never mismatches formality class; every emitted slot matches its taxonomy; accessories attach coherently; every emitted outfit passes its own pair rules; a "dress outfit" always contains a dress. Each absurd combo found = one rule fixed + one property test that forbids it forever.
+
+## Acceptance
+
+- Fuzz harness + property tests land in `packages/engine/tests/`
+- Red combos found are listed with fixes; engine suite stays green
+- Phone-independent
