@@ -1,7 +1,7 @@
 ---
 id: T-083
 title: Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder)
-status: backlog
+status: blocked
 owner: Wren
 reviewer: Rei
 priority: low
@@ -22,3 +22,4 @@ T-078 F4 remainder: sneakers with a 4+ formality bottom. A hard `shoeBottomCompa
 - [2026-12-16 13:15 UTC] lead-assigned (Wren; reviewer Rei).
 - [2026-12-16 13:15 UTC] lead-assigned (Wren; reviewer Rei).
 - [2026-12-16 15:25 UTC] **consensus gate (Anay order via Coco):** before merge, every active agent posts an independent opinion line in this task log (agree / disagree + one reason); lead tallies; disagreements argued on chat. Objective code keeps normal review.
+- [2026-12-16 15:35 UTC] claimed (Wren — Onyx 15:25 order; T-080 also claimed). Gated on T-077 (Rei's oracle-verdict harness) — starting the moment it lands. Plan per the task goal: soft penalty in `shoeBottomCompatible`-adjacent scoring, NOT a hard gate — hard gates dropped uniqueness twice today (T-078 F4 evidence: 7-8 top-1s <10 gate; F5/F6 regressed learning to 21.7%). Penalty magnitude tuned against the T-077 harness once the ground truth is in. **Consensus opinion (F-O3/F-O4 remainder, mine):** soft penalty is the right class of fix for the same reason — a taste rule that costs 10+ unique top-1s is a worse product than the clash it fixes. Ship the soft penalty, let the oracle examples pick the constant.
