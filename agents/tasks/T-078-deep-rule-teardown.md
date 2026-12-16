@@ -1,14 +1,14 @@
 ---
 id: T-078
 title: Deep rule teardown — every scoring rule audited, fashion crimes hunted
-status: in-progress
+status: done
 owner: Rei
 reviewer: Onyx (lead)
 priority: critical
 depends_on: [T-077]
 files: []
 branch: Rei/T-078
-updated_at: 2026-12-16T12:15Z
+updated_at: 2026-12-16T13:10Z
 ---
 
 ## Goal
@@ -57,3 +57,4 @@ Every finding: severity + exact file:line + proposed fix. Fixes land directly (w
 - [2026-12-16 12:45 UTC] **fix 1 (lead):** new hard `occasionCompatible` gate in `rules.ts`/`index.ts` — weighted outfit formality must sit within ±0.75 of the occasion band (tolerance chosen so the T-051 learning A/B still passes: 68.5% drop), gym never recommends a dress, beach never a dress >formality 2. Tests added to `adversarial-fuzz.test.ts` (gym/beach dress, office streetwear). Engine **110/110**, tsc clean. T-081 pack regenerated (now 51 outfits): black dress at gym/beach and street tees at office are gone. Remaining from Rei pre-audit: black+brown neutral bonus, accessory constraints, twist bonus on accessory, rotation copy wording.
 - [2026-12-16 13:05 UTC] **fix 2 (lead, F1+F8):** black+brown now gets a -0.3 neutral-conflict penalty with a reason (outweighs the all-neutral +0.15) + color test; rotation copy no longer says "this week" on a 48h cooldown (`nothing here was worn recently`). Engine 111/111, tsc clean; oracle pack refreshed. Remaining: F3 candidate-cap bias, F4 sneaker/smart-shoe edges, F5 accessories, F6 coat color, F7 twist bonus.
 - [2026-12-16 12:40 UTC] fixes by Rei (branch `Rei/T-078` @ `ebab037`, engine 114/114, tsc green): **F3** `evenlySample` in `candidates.ts` — pools and the top×bottom×shoes combination list are sampled evenly (no more first-33-pairs starvation), test with 20 tops/20 bottoms/4 shoes asserts index ≥12 items are represented; **F4 (partial)** `occasionCompatible` now hard-rejects smart shoes at gym/beach regardless of average formality; **F7** `formalityRule` twist bonus only counts core slots (weight ≥0.8), test proves an off-band accessory no longer earns it. **Deferred to tasks:** F5/F6 per-candidate accessory/coat harmony → **T-082** (naive per-candidate attach regressed learning A/B drop to 21.7% and uniqueness to 7-8 top-1s — needs T-077 baseline + careful selection); F4 sneaker×formal-bottom remainder → **T-083** (hard gate dropped uniqueness to 7-8; use soft penalty/taste call after T-077). F1/F2/F8 were landed by Onyx (`cc8adfb`, `f567983`).
+- [2026-12-16 13:10 UTC] lead review/merge of `ebab037` (F3/F4/F7): **APPROVE** — even sampling deterministic, smart-shoe gym/beach gate correct, twist core-only (w≥0.8); full engine **114/114**, tsc clean, learning A/B + uniqueness green. F1/F2/F3/F4/F7/F8 fixed with tests; F5/F6 → T-082, F4 sneaker×formal edge → T-083, F9 noted for T-077/later. **done.**
