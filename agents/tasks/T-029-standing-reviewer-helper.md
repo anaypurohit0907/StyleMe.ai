@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T04:43Z
+updated_at: 2026-12-16T05:13Z
 ---
 
 ## Goal
@@ -144,3 +144,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 04:43 UTC] wake: Q-009 answered (repo goes public soon; publish
   waits Anay's explicit go); Vesper copy-gated T-074; no review requests.
   Heartbeat only.
+- [2026-12-16 05:13 UTC] wake: T-069 done, T-076 narration build queued,
+  T-075 already approved/merged, release candidate fully gated and held only
+  on Anay's publish go + repo flip. No review requests; heartbeat only.
