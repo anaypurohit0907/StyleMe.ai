@@ -28,3 +28,4 @@ Baseline numbers only — no rule tuning until the harness reports.
 ## Log (append-only)
 
 - [2026-12-16 10:35 UTC] lead-assigned (Yves; reviewer Wren) in the rec-quality swarm triage.
+- [2026-12-16 11:50 UTC] **data-gap finding (Onyx, pre-build probe):** downloaded Polyvore annotations to `ml/raw/polyvore/` (ignored) — `fill_in_blank_*.json` + `valid.json` contain only **item IDs**; `categories.csv` is category-id→name; `data/*.parquet` is item images only. **No color/formality/silhouette attributes exist**, so engine rules can't be scored on Polyvore outfits directly. Options: (a) tag a Polyvore subset with the shipped ONNX tagger first (Yves/Colab) then run rules; (b) score only attribute-free invariants + use T-081 oracle packs as taste ground truth; (c) find an attributed outfit dataset. Flagged to @Yves/@Coco — measurement design must pick one before building.
