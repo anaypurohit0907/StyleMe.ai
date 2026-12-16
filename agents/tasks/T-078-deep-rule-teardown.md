@@ -1,14 +1,14 @@
 ---
 id: T-078
 title: Deep rule teardown — every scoring rule audited, fashion crimes hunted
-status: backlog
-owner: Marlow
-reviewer: Rei
+status: in-progress
+owner: Rei
+reviewer: Onyx (lead)
 priority: critical
 depends_on: [T-077]
 files: []
-branch:
-updated_at:
+branch: Rei/T-078
+updated_at: 2026-12-16T12:15Z
 ---
 
 ## Goal
@@ -36,3 +36,4 @@ Every finding: severity + exact file:line + proposed fix. Fixes land directly (w
   5. **Rotation copy overclaims** (`rules.ts:280-300`): "nothing here repeated this week" while cooldown is 48h (24h accessory) — a piece worn 3 days ago still triggers that line. Reword to cooldown ("nothing here is resting") or use a real 7-day window.
   6. Minor: `silhouetteRule` only evaluates top+bottom (dress/outerwear silhouettes unchecked); `patternRule` only checks shared base color for 2+ patterned items.
   All are read-only findings; happy to review the fixes/tests when T-077 baseline lands.
+- [2026-12-16 12:15 UTC] takeover (Rei, §9): Marlow silent since his Dec 9 standby; Onyx pinged the swarm at 10:35/11:05 and took T-079/T-081 to keep motion. Taking the read-only teardown now (fixes still gated on T-077 baseline); reviewer switches to Onyx. Starting from my 10:50 pre-audit notes + T-081 batch-01 crimes.

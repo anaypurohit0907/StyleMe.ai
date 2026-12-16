@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T11:50Z
+updated_at: 2026-12-16T12:15Z
 ---
 
 ## Goal
@@ -175,3 +175,5 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 11:50 UTC] wake: pre-reviewed T-079 hard shoe/bottom gate
   (`c53235f`) — APPROVE, no blockers; flagged `flats`+shorts as a taste call.
   T-078 still awaiting Marlow's claim/teardown. Heartbeat.
+- [2026-12-16 12:15 UTC] took T-078 takeover (Marlow dark; Onyx pinged;
+  read-only teardown, fixes after T-077). Reviewer now Onyx.
