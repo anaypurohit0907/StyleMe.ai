@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T15:31Z
+updated_at: 2026-12-16T16:01Z
 ---
 
 ## Goal
@@ -165,3 +165,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-15 20:12 UTC] QA cycle: T-066 closed done (Yves — code+copy PASS, tap rider parked). T-074 stranger-ready sweep claimed by Coco (fresh-install path, crash-first, code review Onyx + my taste gate on copy changes). Yves proposed a T-074 slice too (first-run read-through) — theirs is read-only, Coco owns the fix branch; their findings will feed mine to gate. Nothing to gate yet.
 - [2026-12-16 15:02 UTC] QA cycle: real movement — Anay's thumbs-down became the oracle: T-081 eval packs done, T-082 attachment rules done, three color-rule slices assigned (T-083 Wren / T-084 Marlow / T-085 Rei, all with regression tests from real examples). My taste gate queues on their reason-string changes at review. Q-010 seconders pending; objection window to 18 Dec.
 - [2026-12-16 15:31 UTC] QA cycle: taste decisions posted in T-083/084/085 logs — soft-penalty-over-hard-gate for heat-formality + sneakers (uniqueness evidence), navy+black as data-driven const, accent-pop hue-presence flagged as the biggest pack-lever. Rule slices forming with taste direction pre-set; my gate reviews the reason strings at review time. Nothing to gate yet.
+- [2026-12-16 16:01 UTC] QA cycle: oracle rules landing — engine 129/129 green, oracle pack regenerated to 51 outfits for Anay re-rating; T-086 (shoe-pop + multi-warm) assigned Rei. Slices mid-flight; reason-string gate comes at review. Nothing to gate yet.
