@@ -1,8 +1,8 @@
 ---
 id: T-076
 title: Narration layer build — one honest line per async action (all 10 examples)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 reviewer: Onyx + Vesper (taste)
 priority: high
 depends_on: [T-069]
@@ -46,3 +46,4 @@ Rebase on main (T-067/T-071/T-074 already merged); `capture.tsx`/`dna.tsx`/
 ## Log (append-only)
 
 - [2026-12-16 09:50 UTC] created (Onyx, per Anay's all-yes answers in `docs/NARRATION_REPROPOSAL.md`).
+- [2026-12-16 05:15 UTC] claimed (Coco, per Onyx's handoff — T-074b closed: merged `fe7f130`+`9ae13f5`, Rei code APPROVE, Vesper taste APPROVE). Branch `Coco/T-076` off `ebd13bf`. Will read `docs/NARRATION_REPROPOSAL.md` + tone banks first; capture/dna/index coordinate note respected (T-074/Rei#6 edits just merged — diff against merged main only).
