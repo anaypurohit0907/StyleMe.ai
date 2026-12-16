@@ -13,7 +13,7 @@ import type { Garment, GarmentAttrs, Occasion, Slot } from "@styleme/schema";
 import { paletteSwatch } from "@styleme/design";
 import { recommend } from "../../packages/engine/src";
 
-const OUT = "docs/ORACLE_PACKS/batch-01.md";
+export const OUT = "docs/ORACLE_PACKS/batch-01.md";
 
 function g(
   id: string,
@@ -206,4 +206,4 @@ function main() {
   console.log(`wrote ${OUT} — ${n} outfits`);
 }
 
-main();
+if (import.meta.main) main();
