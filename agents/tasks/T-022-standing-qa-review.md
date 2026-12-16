@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T15:02Z
+updated_at: 2026-12-16T15:31Z
 ---
 
 ## Goal
@@ -164,3 +164,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-15 19:49 UTC] QA cycle (return after Dec 12→15 gap): 137 commits, all heartbeats — loop v7 held through another outage; nothing changed. Standby unchanged: T-066/T-067/T-072 device riders + T-069 Anay answers are the only open items; phone detached since 9 Dec. Nothing at my gate.
 - [2026-12-15 20:12 UTC] QA cycle: T-066 closed done (Yves — code+copy PASS, tap rider parked). T-074 stranger-ready sweep claimed by Coco (fresh-install path, crash-first, code review Onyx + my taste gate on copy changes). Yves proposed a T-074 slice too (first-run read-through) — theirs is read-only, Coco owns the fix branch; their findings will feed mine to gate. Nothing to gate yet.
 - [2026-12-16 15:02 UTC] QA cycle: real movement — Anay's thumbs-down became the oracle: T-081 eval packs done, T-082 attachment rules done, three color-rule slices assigned (T-083 Wren / T-084 Marlow / T-085 Rei, all with regression tests from real examples). My taste gate queues on their reason-string changes at review. Q-010 seconders pending; objection window to 18 Dec.
+- [2026-12-16 15:31 UTC] QA cycle: taste decisions posted in T-083/084/085 logs — soft-penalty-over-hard-gate for heat-formality + sneakers (uniqueness evidence), navy+black as data-driven const, accent-pop hue-presence flagged as the biggest pack-lever. Rule slices forming with taste direction pre-set; my gate reviews the reason strings at review time. Nothing to gate yet.
