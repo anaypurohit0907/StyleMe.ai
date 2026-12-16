@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T13:13Z
+updated_at: 2026-12-16T13:25Z
 ---
 
 ## Goal
@@ -186,3 +186,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
   -> T-083 with regression evidence. Awaiting Onyx review.
 - [2026-12-16 13:13 UTC] wake: T-078 done (F3/F4/F7 merged, engine 114/114;
   F5/F6 -> T-082, F4 edge -> T-083); no review requests. Heartbeat only.
+- [2026-12-16 13:25 UTC] T-082 (assigned to me) → review `Rei/T-082`
+  `c2905de`: per-candidate colored accessory + color-safe global coat;
+  engine 117/117, A/B 63.0%, uniqueness green. Awaiting Onyx.
