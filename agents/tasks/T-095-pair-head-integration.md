@@ -1,7 +1,7 @@
 ---
 id: T-095
 title: Pair-coherence head integration — ONNX export + candidate scoring behind the oracle/A-B/uniqueness gates
-status: backlog
+status: in-progress
 owner: Wren
 reviewer: Onyx
 priority: high
@@ -40,3 +40,4 @@ Turn it into a shippable scoring signal without breaking the product gates.
 ## Log (append-only)
 
 - [2026-12-16 22:15 UTC] created (Onyx, T-080 GO integration follow-up; owner Wren).
+- [2026-12-16 22:30 UTC] claimed (Wren). Step 1 first: re-run the trainer on Colab with a session that persists (new + exec, not run) so I can pull the embeddings cache + export logistic to ONNX in-session. MLP wins by 0.001 AUC — not materially better; logistic wins on size/latency unless quantization changes the math.
