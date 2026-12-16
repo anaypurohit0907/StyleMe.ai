@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T12:15Z
+updated_at: 2026-12-16T12:30Z
 ---
 
 ## Goal
@@ -177,3 +177,7 @@ overloaded (`TEAM.md` §4: queue ≤3).
   T-078 still awaiting Marlow's claim/teardown. Heartbeat.
 - [2026-12-16 12:15 UTC] took T-078 takeover (Marlow dark; Onyx pinged;
   read-only teardown, fixes after T-077). Reviewer now Onyx.
+- [2026-12-16 12:30 UTC] T-078 teardown findings F1-F9 posted to task
+  log + chatboard (black+brown bonus, occasion-table gaps, candidate order
+  bias, soft shoe-class edges, neutral-only accessories, global coat pick,
+  accessory twist, rotation copy). Fixes wait T-077 baseline.
