@@ -16,6 +16,7 @@ npm run db:migrate            # wrangler d1 migrations apply styleme --remote
 
 - Local: copy the `vars` comment block from `wrangler.jsonc` into `.dev.vars` — `JWT_SECRET=<32+ chars random>` is required for `wrangler dev` (routes read it from env; requests fail without it). Tests inject their own secret via `makeEnv()`. `.dev.vars` is gitignored; never commit it.
 - Remote: `npx wrangler secret put JWT_SECRET` (README § "Deploy the worker").
+- **IPv6 refresh quirk:** if wrangler errors with `auth token has expired and could not be refreshed … could not be reached`, the box's IPv6 route to `dash.cloudflare.com/oauth2/token` is timing out — prefix every wrangler command with `NODE_OPTIONS="--dns-result-order=ipv4first"` (verified 2026-12-16: v6 POST hangs, v4 returns immediately; credentials unchanged).
 
 ## D1
 
