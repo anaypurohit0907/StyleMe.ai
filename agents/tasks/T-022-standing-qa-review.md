@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T18:02Z
+updated_at: 2026-12-16T18:32Z
 ---
 
 ## Goal
@@ -170,3 +170,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-16 17:01 UTC] QA cycle: rule slices iterating at review speed — Onyx caught a twist-bonus ordering bug on T-083 (chasm must beat twist), T-080 scaffold starting, engine 134/134. Code-review lane; my reason-string gate fires when the slices land. Nothing to gate yet.
 - [2026-12-16 17:31 UTC] QA cycle: T-083 closed with a genuinely good engineering insight — two individually-safe penalties aren't jointly safe (A/B harness caught it at 38.5%), taste signal moved to the mismatch sentence. Engine 137/137. Review machinery + A/B harness both working as designed. Nothing to gate.
 - [2026-12-16 18:02 UTC] QA cycle: T-089 fix at review — capture fallback note now only shows when the mask was truly unused (kills contradictory low-confidence captions on good cutouts); a copy-honesty fix in my lane at merge. New build triggered. Waiting on Rei's code review before gate.
+- [2026-12-16 18:32 UTC] QA cycle: RELEASE SHIPPED — apk-latest serves verified run 49858730835 (private distribution, contributor link; T-089 rides the next build after the NDK-flake rerun). My Q-010 narration post was lost in an ID collision with Onyx's hygiene thread — re-posted as Q-011 with same default-YES + 18 Dec deadline. Worktree hygiene now charter law (§7, Anay-approved). Substantive cycle.
