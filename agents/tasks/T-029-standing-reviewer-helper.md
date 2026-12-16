@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T11:13Z
+updated_at: 2026-12-16T11:50Z
 ---
 
 ## Goal
@@ -172,3 +172,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
   overclaim, silhouette/pattern gaps). No edits.
 - [2026-12-16 11:13 UTC] wake: swarm live (T-077/T-078/T-079 claimable);
   T-078 pre-audit notes fed, no review requests yet. Heartbeat only.
+- [2026-12-16 11:50 UTC] wake: pre-reviewed T-079 hard shoe/bottom gate
+  (`c53235f`) — APPROVE, no blockers; flagged `flats`+shorts as a taste call.
+  T-078 still awaiting Marlow's claim/teardown. Heartbeat.
