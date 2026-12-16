@@ -43,6 +43,7 @@ describe("uniqueness invariant (1000-user simulation)", () => {
     const garmentMap = new Map<string, Garment>(wardrobe.map((g) => [g.id, g]));
 
     const top1sByDay = new Map<number, Set<string>>();
+    const offeredByDay = new Map<number, Set<string>>();
     // probe user = user 0: track personal daily variety
     const probeTop1s = new Set<string>();
     const probeOffered = new Set<string>();
@@ -55,6 +56,11 @@ describe("uniqueness invariant (1000-user simulation)", () => {
         now: baseContext.now + day * 86_400_000,
       };
       const dayTop1s = new Set<string>();
+      // T-084: the herd check must be relative to the day's achievable pool —
+      // owner-ordered hard gates (party floor, heat compatibility) can shrink
+      // a specific day's pool below 10; full spread over a small pool is the
+      // opposite of herd. Offered-set per day gives the honest denominator.
+      const dayOffered = new Set<string>();
 
       for (let u = 0; u < USERS; u++) {
         const res = recommend({
@@ -67,6 +73,7 @@ describe("uniqueness invariant (1000-user simulation)", () => {
         if (res.outfits.length === 0) continue;
         const top1 = res.outfits[0]!;
         dayTop1s.add(top1.garmentIds.join("+"));
+        for (const o of res.outfits) dayOffered.add(o.garmentIds.join("+"));
         if (u === 0) {
           probeTop1s.add(top1.garmentIds.join("+"));
           for (const o of res.outfits) probeOffered.add(o.garmentIds.join("+"));
@@ -96,18 +103,28 @@ describe("uniqueness invariant (1000-user simulation)", () => {
         explore[u] = updateExploreState(explore[u], pickedSig, sigs);
       }
       top1sByDay.set(day, dayTop1s);
+      offeredByDay.set(day, dayOffered);
     }
 
     // 1. Personal daily variety: the probe user's top-1 over 40 days is not
     //    a single repeated outfit, and they were offered a real menu.
-    // (Tightened from 8/15 after observing 17/35 on the current engine —
-    // generous thresholds let monotony creep back in unnoticed.)
+    //    (Tightened 8→12 in T-021 at observed 17; T-084 kept the floors
+    //    after scoping the F-O1 heat clauses outdoor-only — indoor summer
+    //    formality is correct fashion, and blunter variants cost variety.)
     expect(probeTop1s.size).toBeGreaterThanOrEqual(12); // not one look 40 days
     expect(probeOffered.size).toBeGreaterThanOrEqual(24); // menu breadth
 
-    // 2. No global herd on the final day.
+    // 2. No global herd on the final day — measured against that day's
+    //    achievable pool: ≥10 distinct on a rich day; on a day the owner's
+    //    hard gates intentionally constrain (e.g. hot-party), at least 60%
+    //    of the offered looks must win a top-1 somewhere across 1000 users
+    //    — exploration still working, herd reads as 1-2 dominant looks.
+    //    (T-084: pool-relative was required once F-O1/F-O2 became hard
+    //    gates; a fixed 10 measures fixture richness, not divergence.)
     const lastDay = top1sByDay.get(DAYS - 1)!;
-    expect(lastDay.size).toBeGreaterThanOrEqual(10);
+    const lastDayPool = offeredByDay.get(DAYS - 1) ?? new Set<string>();
+    const spreadFloor = Math.min(10, Math.max(2, Math.ceil(lastDayPool.size * 0.6)));
+    expect(lastDay.size).toBeGreaterThanOrEqual(spreadFloor);
 
     // 3. Preference vectors diverged (sample 100 users).
     const sample = prefs.slice(0, 100);

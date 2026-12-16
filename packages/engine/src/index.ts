@@ -28,6 +28,7 @@ import {
   RULES,
   shoeBottomCompatible,
   occasionCompatible,
+  temperatureCompatible,
   type EngineWeights,
   type RuleCtx,
 } from "./rules";
@@ -202,6 +203,9 @@ export function recommend(input: RecommendInput): RecommendResult {
     // the bottom's class/formality, even if every soft rule would allow it.
     if (!shoeBottomCompatible(items)) continue;
     if (!occasionCompatible(items, rc.context.occasion)) continue;
+    // T-084 F-O1: heat×formality gate — structured/heavy/dark looks never
+    // ride a hot day through to scoring.
+    if (!temperatureCompatible(items, rc.context.weather.tempC, rc.context.occasion)) continue;
 
     const reasons: RuleReason[] = [{ rule: "completeness", score: comp.score, text: comp.text }];
     let total = comp.score;

@@ -266,6 +266,16 @@ export const weatherRule: Rule = (items, rc) => {
     } else {
       s += 0.1;
     }
+    // T-084 F-O5 (Anay batch-01 #19/#21): an autumn palette at summer
+    // heat reads wrong even when formality fits — rust/brown/tan/cream
+    // stacks get damped at 27°+.
+    const autumnal = items.filter((g) =>
+      g.attrs.colors.some((c) => c === "rust" || c === "brown" || c === "tan" || c === "cream"),
+    ).length;
+    if (autumnal >= 2) {
+      s -= 0.3;
+      notes.push("an autumn palette at summer heat");
+    }
   }
 
   if (isRaining && !hasOuter) {
@@ -396,6 +406,68 @@ export function occasionCompatible(items: Garment[], occasion: Occasion): boolea
         ? SMART_SHOE_SUBTYPES.has(shoes.attrs.subtype)
         : shoes.attrs.formality >= 4;
       if (smart) return false;
+    }
+  }
+  // T-084 F-O2 (Anay batch-01 #10/#11/#32): party carries a dressed FLOOR
+  // on the body look — casual shoes must not drag an f4 dress below it,
+  // and a tee-and-shorts average never limps in on accessory weight.
+  if (occasion === "party") {
+    let bodySum = 0;
+    let bodyN = 0;
+    for (const g of items) {
+      if (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress") {
+        bodySum += g.attrs.formality;
+        bodyN++;
+      }
+    }
+    const bodyAvg = bodyN > 0 ? bodySum / bodyN : 0;
+    if (bodyAvg < 3) return false;
+  }
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// 8b. Temperature×formality compatibility (hard) — T-084 F-O1/F-O5
+// ---------------------------------------------------------------------------
+
+/**
+ * Heat and occasion must agree (Anay batch-01 #34-36/#46-48): structured,
+ * heavy, or dark body pieces do not belong at summer heat, and gym looks
+ * stay casual + light the moment the day turns warm. Hard gate — soft
+ * scores were still emitting these after 16 of 16 oracle thumbs-down.
+ */
+export function temperatureCompatible(
+  items: Garment[],
+  tempC: number,
+  occasion: Occasion,
+): boolean {
+  if (tempC >= 26) {
+    // The structured-at-heat and dark-at-heat clauses are OUTDOOR rules
+    // (Anay's #32 was an f4 dress at party — the desired look; venues have
+    // AC, summer formality is correct fashion indoors). Material weight
+    // stays occasion-blind — heavy at heat is physical, not social.
+    const outdoor = occasion !== "party" && occasion !== "office" && occasion !== "date";
+    for (const g of items) {
+      const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
+      if (body) {
+        if (outdoor && g.attrs.formality >= 4) return false; // structured at outdoor heat
+        if (g.attrs.material === "heavy") return false; // weight at heat
+        if (
+          outdoor &&
+          g.attrs.formality >= 3 &&
+          (g.attrs.colors.includes("black") || g.attrs.colors.includes("navy"))
+        ) {
+          return false; // dark f3 at outdoor heat (#34-36)
+        }
+      } else if (g.attrs.slot === "shoes" && g.attrs.material === "heavy") {
+        return false; // heavy footwear at heat (#46-48)
+      }
+    }
+  }
+  if (tempC >= 24 && occasion === "gym") {
+    for (const g of items) {
+      const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
+      if (body && (g.attrs.formality > 2 || g.attrs.material === "heavy")) return false;
     }
   }
   return true;

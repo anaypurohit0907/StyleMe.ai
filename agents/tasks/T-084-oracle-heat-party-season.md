@@ -1,7 +1,7 @@
 ---
 id: T-084
 title: Oracle F-O1/F-O2/F-O5 — heat×formality, party floor, season weight
-status: backlog
+status: in-progress
 owner: Marlow
 reviewer: Onyx
 priority: critical
@@ -16,7 +16,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-084-oracle-heat-party-season.md
 branch: Marlow/T-084
-updated_at: 2026-12-16T14:45Z
+updated_at: 2026-12-16T15:04Z
 ---
 
 ## Goal
