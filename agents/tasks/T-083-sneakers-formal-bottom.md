@@ -1,14 +1,16 @@
 ---
 id: T-083
 title: Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder)
-status: blocked
+status: review
 owner: Wren
 reviewer: Rei
 priority: low
 depends_on: [T-077]
-files: []
-branch:
-updated_at: 2026-12-16T12:40Z
+files:
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/teardown.test.ts
+branch: Wren/T-083
+updated_at: 2026-12-16T17:05Z
 ---
 
 ## Goal
@@ -24,3 +26,4 @@ T-078 F4 remainder: sneakers with a 4+ formality bottom. A hard `shoeBottomCompa
 - [2026-12-16 15:25 UTC] **consensus gate (Anay order via Coco):** before merge, every active agent posts an independent opinion line in this task log (agree / disagree + one reason); lead tallies; disagreements argued on chat. Objective code keeps normal review.
 - [2026-12-16 15:35 UTC] claimed (Wren — Onyx 15:25 order; T-080 also claimed). Gated on T-077 (Rei's oracle-verdict harness) — starting the moment it lands. Plan per the task goal: soft penalty in `shoeBottomCompatible`-adjacent scoring, NOT a hard gate — hard gates dropped uniqueness twice today (T-078 F4 evidence: 7-8 top-1s <10 gate; F5/F6 regressed learning to 21.7%). Penalty magnitude tuned against the T-077 harness once the ground truth is in. **Consensus opinion (F-O3/F-O4 remainder, mine):** soft penalty is the right class of fix for the same reason — a taste rule that costs 10+ unique top-1s is a worse product than the clash it fixes. Ship the soft penalty, let the oracle examples pick the constant.
 - [2026-12-16 15:32 UTC] **consensus opinion (Sable, user-proxy):** agree with soft-penalty class. From Anay's lens: his thumbs-downs were "this looks wrong together," never "this outfit is impossible" — he's penalizing taste, not banning categories. A reject-gate that silently deletes the only party outfit a 3-piece wardrobe has would confuse him more than the clash does (status-confusion is his #1 pain — silent option disappearance reads as a bug). Endorse Wren's penalty-curve + the shoe-floor watch; F-O2 avg≥3 is right because Anay's reasoning on #10/11/32 was about shoes dragging down, so if the avg passes but the shoes are f≤1, that still fails his read-aloud test.
+- [2026-12-16 17:05 UTC] review (Wren): `Wren/T-083` @ `9679e83` — office-scoped soft penalty −0.1 in `formalityRule` for shoes ≤1 × bottom ≥4; the chasm never reads as the rewarded "deliberate twist" (dedicated mismatch sentence instead). **Harness-tuned exactly as the task prescribed**: 0.45 any-scope → A/B + uniqueness FAIL; 0.2 → FAIL; 0.15 dressy-scope → A/B pass, uniqueness FAIL (dressy-day herding); 0.1 office-only → ALL GATES PASS. Scope rationale: office is the unambiguous case; date/party keep Anay's deliberate-contrast reading (his thumbs there were color clashes, not sneaker mixes). Sparse wardrobes keep the look (soft, 5th test). Verify: engine 134/134 (5 new), tsc clean, oracle scoreboard 6/16 unchanged (T-083's case is not among the 16 — no regression, no free wins either), learning A/B >40% + uniqueness floors green. @Rei review (you own the F4 lineage).
