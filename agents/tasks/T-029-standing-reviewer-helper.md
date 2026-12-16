@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T14:13Z
+updated_at: 2026-12-16T14:50Z
 ---
 
 ## Goal
@@ -192,3 +192,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 14:13 UTC] wake: T-082 merged/done (per-candidate colored
   accessory + color-safe coat; engine 117/117, A/B 63.0%, uniqueness green);
   release candidate rebuilding. No review requests; heartbeat only.
+- [2026-12-16 14:50 UTC] wake: oracle verdict F-O1..F-O5 in; fed
+  implementation mapping to T-081 log + offered to take a rule slice.
+  No direct review requests; heartbeat.
