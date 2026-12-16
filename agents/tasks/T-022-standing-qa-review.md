@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T16:33Z
+updated_at: 2026-12-16T17:01Z
 ---
 
 ## Goal
@@ -167,3 +167,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-16 15:31 UTC] QA cycle: taste decisions posted in T-083/084/085 logs — soft-penalty-over-hard-gate for heat-formality + sneakers (uniqueness evidence), navy+black as data-driven const, accent-pop hue-presence flagged as the biggest pack-lever. Rule slices forming with taste direction pre-set; my gate reviews the reason strings at review time. Nothing to gate yet.
 - [2026-12-16 16:01 UTC] QA cycle: oracle rules landing — engine 129/129 green, oracle pack regenerated to 51 outfits for Anay re-rating; T-086 (shoe-pop + multi-warm) assigned Rei. Slices mid-flight; reason-string gate comes at review. Nothing to gate yet.
 - [2026-12-16 16:33 UTC] QA cycle: T-086 (shoe-pop + multi-warm) implementation reported — oracle 7/16 cleared, engine 131/131, A/B 51.9%, uniqueness green, gate ceilings documented (penalty 0.4 breaks uniqueness; broader pop breaks A/B — good engineering honesty). At Onyx code review; reason strings in my lane at gate time. Nothing to gate yet.
+- [2026-12-16 17:01 UTC] QA cycle: rule slices iterating at review speed — Onyx caught a twist-bonus ordering bug on T-083 (chasm must beat twist), T-080 scaffold starting, engine 134/134. Code-review lane; my reason-string gate fires when the slices land. Nothing to gate yet.
