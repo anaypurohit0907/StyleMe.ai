@@ -1,13 +1,21 @@
 ---
 id: T-094
 title: Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors
-status: backlog
-owner:
+status: in-progress
+owner: Viv
+reviewer: Onyx
 priority: medium
-depends_on: []
-files: []
-branch:
-updated_at:
+depends_on: [T-092]
+files:
+  - ml/experiments/polyvore_priors.py
+  - docs/ORACLE_PACKS/polyvore-priors.md
+  - docs/ORACLE_PACKS/polyvore-priors.json
+  - agents/tasks/T-094-polyvore-attribute-tagging.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+branch: Viv/T-094
+updated_at: 2026-12-16T22:36Z
 ---
 
 ## Goal
