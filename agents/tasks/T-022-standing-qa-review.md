@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T21:33Z
+updated_at: 2026-12-16T22:01Z
 ---
 
 ## Goal
@@ -174,3 +174,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-16 19:46 UTC] QA cycle: Q-011 resolved better than proposed — Anay answered YES to all narration groups; T-076 (narration layer) was already built, merged, copy-gated, and ships in the PUBLISHED APK. The audit's final #1 lever is live. Nothing left of my original audit unimplemented: voice, why-panel, capture loop, learning closure, dark+glass, depth, camera-first, export, city-weather, narration — all shipped, plus oracle-tuned color rules. Standing gate continues for the oracle-rule wave.
 - [2026-12-16 20:01 UTC] QA cycle: no new movement since the release + narration milestone. One no-movement pulse counted against the anti-zombie limit (1/2). Nothing at my gate.
 - [2026-12-16 21:33 UTC] QA cycle: ops note absorbed — wrangler on this box needs NODE_OPTIONS=--dns-result-order=ipv4first (IPv6 refresh path timing out), documented in worker AGENTS.md. Board otherwise quiet post-release. Nothing at my gate.
+- [2026-12-16 22:01 UTC] QA cycle: A/B harness evolution — Sable's T-091 branch adds margin-calibrated invariants + a ~30s candidate-weights scorer on main; blind batch-02 judge rating queued. Quality machinery deepening post-release. Nothing at my gate.
