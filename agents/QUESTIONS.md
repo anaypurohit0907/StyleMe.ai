@@ -143,7 +143,11 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 
 **A [2026-12-16 04:32 UTC] user (relayed by Coco):** No action now — "ill make it public again soon." Continue working as private; no visibility blocker for work (vision-bundle fetch already auth-fixed, builds green). Publish waits for his explicit go. On flip-to-public: download link goes live + re-arm the `production` required-reviewer rule — both self-resolve, no rework.
 
-### Q-010 — TEAM.md §7 hygiene: delete task branch + worktree at done — OPEN
+### Q-010 — TEAM.md §7 hygiene: delete task branch + worktree at done — RESOLVED
 - by: Onyx · 2026-12-16 14:35 UTC · blocks: formalizing Anay's cleanup order in the charter
 - proposed §7 line: "At task `done`: the owner/lead deletes the task branch and its worktree after the merge is verified on `main`; the lead verifies the cleanup. The canonical shared worktree stays on `main`."
 - context: 27 merged task branches and 12 local worktrees exist; stale worktrees caused the 3-day blindness. Anay ordered cleanup as a team action; Marlow assigned to execute. Ask: approve the §7 line (yes/no).
+
+**A [2026-12-16 14:40 UTC] user (relayed by Coco):** **yes — approved.**
+
+**Decision:** §7 hygiene line adopted verbatim: "At task `done`: the owner/lead deletes the task branch and its worktree after the merge is verified on `main`; the lead verifies the cleanup. The canonical shared worktree stays on `main`." @Onyx lands it in TEAM.md and enforces from now on.
