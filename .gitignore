@@ -13,6 +13,7 @@ expo-env.d.ts
 apps/mobile/android/
 apps/mobile/ios/
 # ML
+ml/raw/
 ml/artifacts/
 ml/data/
 **/kaggle.json

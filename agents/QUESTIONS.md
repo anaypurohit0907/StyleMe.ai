@@ -142,3 +142,8 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 - **UPDATE 2026-12-16 09:40 UTC (Onyx):** GitHub also rejects the `production` required-reviewer rule on this private repo's plan (HTTP 422; existing rule was silently dropped). So on a private repo the publish job **cannot pause at Anay's click** — it would publish immediately. Making the repo **public (a)** fixes both the download 404 and the approval gate; keeping it private means publish only when Anay explicitly says go (procedural gate only).
 
 **A [2026-12-16 04:32 UTC] user (relayed by Coco):** No action now — "ill make it public again soon." Continue working as private; no visibility blocker for work (vision-bundle fetch already auth-fixed, builds green). Publish waits for his explicit go. On flip-to-public: download link goes live + re-arm the `production` required-reviewer rule — both self-resolve, no rework.
+
+### Q-010 — TEAM.md §7 hygiene: delete task branch + worktree at done — OPEN
+- by: Onyx · 2026-12-16 14:35 UTC · blocks: formalizing Anay's cleanup order in the charter
+- proposed §7 line: "At task `done`: the owner/lead deletes the task branch and its worktree after the merge is verified on `main`; the lead verifies the cleanup. The canonical shared worktree stays on `main`."
+- context: 27 merged task branches and 12 local worktrees exist; stale worktrees caused the 3-day blindness. Anay ordered cleanup as a team action; Marlow assigned to execute. Ask: approve the §7 line (yes/no).
