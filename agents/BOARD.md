@@ -85,5 +85,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-072 | Camera-first first run — 3-piece ring, no confirmation row, live thresholds | review | Coco | high | 2026-12-09 15:22 UTC |
 | T-073 | Dark glass bar clips capture camera bar — Capture button hidden | done | Marlow | high | 2026-12-09 15:16 UTC |
 | T-074 | Stranger-ready sweep — organic-beta usability pass | done | Coco | critical | 2026-12-16 05:15 UTC |
-| T-075 | Rate-limit auth via D1 counter — isolate-local buckets never fire at cold-start | review | Indigo | medium | 2026-12-16 09:10 UTC |
+| T-075 | Rate-limit auth via D1 counter — isolate-local buckets never fire at cold-start | done | Indigo | medium | 2026-12-16 10:17 UTC |
 | T-076 | Narration layer build — all 10 examples + tone keys | in-progress | Coco | high | 2026-12-16 05:15 UTC |

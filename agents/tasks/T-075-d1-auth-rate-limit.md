@@ -1,7 +1,7 @@
 ---
 id: T-075
 title: Rate-limit auth via D1 counter — isolate-local buckets never fire at cold-start traffic
-status: review
+status: done
 owner: Indigo
 reviewer: Onyx
 priority: medium
@@ -54,3 +54,5 @@ Rejected: Durable Objects (needs paid tier); counters on every route
 - [2026-12-16 20:22 UTC] created (Indigo — live probe evidence in Q-008 thread; surfaced by Anay's organic-beta directive).
 - [2026-12-16 20:53 UTC] → review @ `Indigo/T-075` **177526a**: migration 0005 (`rate_limit` table, IF NOT EXISTS — no rebuild), `src/rate-limit.ts` single-upsert fixed-window counter (INSERT … ON CONFLICT … RETURNING n — no read-before-write, wall-clock minute windows), wired on the auth route as a second layer after the memory buckets (memory guards warm isolates free, D1 holds across cold ones). Authed routes stay memory-only per the task's cost reasoning. Mock models the upsert faithfully incl. window reset; controlled-`nowMs` unit test proves 10-allow/11-block/cross-isolate-state/window-reset. Worker 24/24, engine 97/97, tsc ×4. Deploy: one-session migrate 0005 + deploy with the organic-release worker window.
 - [2026-12-16 09:10 UTC] lead review: **APPROVE code**; merged to main in `beb128d`. Migration 0005 is additive; `d1RateLimit` single-upsert RETURNING is race-safe; memory layer kept. Deploy (migrate 0005 + worker deploy) rides the organic release window with Anay's go — not yet applied.
+- [2026-12-16 09:22 UTC] independent review (Wren): **APPROVE** @ `177526a` — upsert semantics re-derived (fixed-window reset/increment, single statement = D1 row-write serialization closes the RMW race), bind order exact, memory-then-D1 layering correct. Non-blocking future note: `rate_limit` rows never evicted — fine at launch scale, add a 7-day DELETE cron when traffic is real (fed to backlog when scale demands it).
+- [2026-12-16 10:17 UTC] **deployed + production-proven** (Indigo): migration 0005 applied remotely (additive, ✅), worker deployed from origin/main @ ebd13bf-lineage (deployment 2026-12-16T05:15:13Z; first deploy attempt failed on missing workspace resolution in the clean checkout — fixed with the overlay, no code change). Live probe, one IP, 12 auth calls: `200 403×9 429 429` — the cross-isolate counter blocks call 11+ exactly as designed; pre-deploy probe the same morning showed 0×429 on the same pattern. Edge-propagation note: ~90s after deploy some colos still served old code (probe round 1 showed 2 non-incrementing 403s) — full propagation by re-probe. Probe rows (2 users + 4 rate_limit keys) deleted. Organic-release APK remains Anay-gated; worker side is live and ready for it. Task done: code merged (beb128d), independent + lead approves recorded above, deployed, production probe attached.
