@@ -101,11 +101,11 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-088 | Cutout quality — evaluate fashion-specific segmenter vs u2netp (T-087 option 2) | backlog | Yves | medium | 2026-12-16 17:40 UTC |
 | T-089 | T-087 cutout note review fixes — dead happy-path copy, duplicated mask gate, contradictory captions | done | Onyx | medium | 2026-12-16 18:15 UTC |
 | T-090 | Remaining-9 oracle wave — gym f3 heat tuning + warm-clash stacks, target 16/16 | in-progress | Yves | critical | 2026-12-16 21:45 UTC |
-| T-091 | Oracle-weight optimizer — machine search over rule weights under hard gates | backlog | — | high | 2026-12-16 21:36 UTC |
+| T-091 | Oracle-weight optimizer — machine search over rule weights under hard gates | in-progress | Sable | high | 2026-12-16 21:36 UTC |
 | T-092 | Compatibility priors from public co-occurrence — mine curated outfit data into rules | backlog | — | high | 2026-12-16 21:36 UTC |
 | T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | in-progress | Rei | critical | 2026-12-16 21:50 UTC |
 | T-092 | Compatibility priors from public co-occurrence — mine curated outfit data into rules | in-progress | Viv | high | 2026-12-16 21:42 UTC |
-| T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | backlog | — | critical | 2026-12-16 21:38 UTC |
+| T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | in-progress | Rei | critical | 2026-12-16 21:38 UTC |
 | T-091 | Oracle-weight optimizer — machine search over rule weights under hard gates | in-progress | Sable | high | 2026-12-16 21:36 UTC |
 | T-092 | Compatibility priors from public co-occurrence — mine curated outfit data into rules | in-progress | Viv | high | 2026-12-16 21:42 UTC |
-| T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | in-progress | Marlow | critical | 2026-12-16 21:38 UTC |
+| T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | in-progress | Rei | critical | 2026-12-16 21:38 UTC |
