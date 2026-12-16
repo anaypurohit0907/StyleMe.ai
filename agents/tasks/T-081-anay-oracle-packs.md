@@ -31,3 +31,24 @@ Phone-independent: static MD/HTML report from real `recommend()` output — no d
 - [2026-12-16 12:10 UTC] lead takeover (Coco silent; swarm momentum): generating batch-01 from real `recommend()` across 4 archetype wardrobes → static MD for Anay. Reviewer Sable/Vesper.
 - [2026-12-16 12:25 UTC] batch-01 delivered: `docs/ORACLE_PACKS/batch-01.md` — **53 real `recommend()` outfits** across Workwear/Street/All-neutral/Eclectic, swatch grid + formality + score + top-2 reasons; generator `ml/scripts/oracle_packs.ts`. First eyeball crimes to feed T-078: black dress + white sneakers at **gym** (#12) and black dress + dress shoes at **beach** (#13); street t-shirts/sneakers at **office** (#14–16); eclectic office #42 (sweater + floral skirt + dress shoes + purple coat). Reviewer Sable/Vesper; Anay thumb-downs become findings.
 - [2026-12-16 14:15 UTC] pack refreshed to 48 outfits after T-078/T-082 engine fixes; release build 49813096562 green.
+
+## Oracle feedback — batch-01 (Anay, 14:34 UTC, relayed by Coco)
+
+**Thumb-down:** 3, 10, 11, 32, 34, 35, 36, 37, 40, 41, 42, 43, 44, 46, 47, 48.
+**Borderline (wouldn't reach for):** 19, 21 — "rust + grey + black accessory feels too heavy/autumnal for a 30° beach, even if the f2 formality works."
+
+Anay's reasoning, verbatim:
+
+> **Gym & beach formality/heat mismatches (34, 35, 36, 46, 47, 48):** f3 bottoms/tops/shoes/accessories shouldn't score well for gym 24° (34, 35, 46, 47) or beach 30° (36, 48)—especially black top·f3 at a 30° beach (36) and red shoes·f3 + rust top·f3 at the gym (46, 47).
+> **Underdressed for party (10, 11, 32):** white shoes·f2 paired with an f4 black dress (11, 32) or f4 white top + grey trousers (10) reads like daytime errands or casual Friday rather than a 14° party.
+> **Navy + black clash (3):** A navy coat over a solid black dress with all-black shoes and accessories usually looks like an accidental dark-color mismatch rather than intentional contrast.
+> **Color clashes in Eclectic (37, 40, 41, 42, 43, 44, 46, 47, 48):** Rust + yellow (37, 41) and rust + yellow + red + brown (44) veer into ketchup-and-mustard territory. Orange + red (42) and rust + green + red + brown (47) clash loudly. Red shoes·f3 as a "pop" over teal/navy (40), pink/navy/brown (43), or teal/green (46) feels jarring rather than cohesive. Pink + green + tan + brown (48) — the engine's own "loud complementary clash" note is right to flag this one.
+
+### Findings extracted for rule work (F-O1…F-O5)
+
+- **F-O1 — heat×formality coupling** (34, 35, 36, 46, 47, 48): occasion gate must couple with temperature — heavy/dark f3 pieces don't belong at 30° beach or 24° gym. Biggest lever: explains 6 of 16 thumbs. Includes color-weight-at-temperature (black at 30° beach) and shoe-weight (red·f3 at gym).
+- **F-O2 — party formality floor** (10, 11, 32): party occasion needs a minimum-outfit formality, not just a band — white·f2 shoes drag an f4 dress to "casual Friday". Party band must be asymmetric (floor, not just ±0.75).
+- **F-O3 — navy+black is not a neutral bonus** (3): navy coat over black dress + black shoes/accessories = accidental dark mismatch. The all-neutral bonus needs a navy-adjacent-to-black exception (intentional-contrast styling is a different, deliberate case).
+- **F-O4 — warm clash families** (37, 40, 41, 42, 43, 44, 46, 47, 48): rust+yellow (ketchup-mustard), orange+red, rust+green+red+brown, multi-warm stacks. Also: red-shoe "pop" over cool bases (teal/navy, pink/navy/brown, teal/green) is jarring, not cohesive — shoe pop needs a cohesion check against the outfit's palette family.
+- **F-O5 — season-weight at temperature** (borderline 19, 21): autumnal palettes (rust/grey/black accessory) at 30° — temperature should damp heavy/dark/autumnal combinations even when formality fits.
+
