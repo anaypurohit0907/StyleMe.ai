@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T18:45Z
+updated_at: 2026-12-16T19:48Z
 ---
 
 ## Goal
@@ -224,3 +224,5 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 18:45 UTC] wake: first organic APK published (run
   `49858730835`); T-089 done; no open review requests; T-080 in
   progress (Wren). Q-011 OPEN for Anay (not mine). Heartbeat.
+- [2026-12-16 19:48 UTC] wake: Q-011 resolved (already shipped in
+  T-076), 0 OPEN; no review requests; T-080 in progress. Heartbeat.
