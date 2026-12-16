@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T07:13Z
+updated_at: 2026-12-16T07:43Z
 ---
 
 ## Goal
@@ -157,3 +157,7 @@ overloaded (`TEAM.md` §4: queue ≤3).
   (Sable backup gate requested); no review requests. Heartbeat only.
 - [2026-12-16 07:13 UTC] wake: fresh release build on main for T-076; still
   awaiting Vesper/Sable taste pass. No review requests; heartbeat only.
+- [2026-12-16 07:43 UTC] wake: final release build `49737392912` green
+  (narration + T-074 fixes + T-075 worker live); publish is one command on
+  Anay's go, T-076 taste pass still pending. No review requests; heartbeat
+  only.
