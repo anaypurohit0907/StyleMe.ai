@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T20:16Z
+updated_at: 2026-12-16T21:50Z
 ---
 
 ## Goal
@@ -228,3 +228,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
   T-076), 0 OPEN; no review requests; T-080 in progress. Heartbeat.
 - [2026-12-16 20:16 UTC] wake: no new chat/tasks; organic wave live
   (Indigo ops report); 0 OPEN; no review requests. Heartbeat.
+- [2026-12-16 21:50 UTC] Anay all-hands escalation (99% rec quality,
+  no more manual scoring). Claimed T-093 automated oracle: batch-02 pack +
+  judge protocol + calibration/tally harness tonight.

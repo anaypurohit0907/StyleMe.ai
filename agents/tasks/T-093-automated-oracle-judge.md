@@ -1,13 +1,21 @@
 ---
 id: T-093
 title: Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore)
-status: backlog
-owner:
+status: in-progress
+owner: Rei
 priority: critical
 depends_on: [T-081]
-files: []
-branch:
-updated_at:
+files:
+  - ml/scripts/judge_kit.ts
+  - ml/scripts/oracle_batch02.ts
+  - docs/ORACLE_PACKS/JUDGE_PROTOCOL.md
+  - docs/ORACLE_PACKS/batch-02.md
+  - docs/ORACLE_PACKS/judges/
+  - agents/tasks/T-093-automated-oracle-judge.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+branch: Rei/T-093
+updated_at: 2026-12-16T21:50Z
 ---
 
 ## Goal
@@ -27,3 +35,4 @@ Descriptor-only prompts (slot, colors, formality, context, temperature — never
 - Ensemble judge run on batch-02 tonight; verdicts posted to chat + findings fed
 - Calibration score vs Anay's 16 documented before ratings are trusted
 - Gemini pipeline spec + the single ask (API key) queued for Anay's morning
+- [2026-12-16 21:50 UTC] claimed (Rei) per Anay all-hands: building Tier 1 tonight — blind batch-02 pack (fresh wardrobes/contexts, not the 16), `JUDGE_PROTOCOL.md` rubric + JSON schema, `judge_kit.ts` calibration/tally (gate ≥14/16 on Anay's batch-01 verdicts), then my own blind rating as judge #1. Tier 2 Gemini spec queued in protocol.
