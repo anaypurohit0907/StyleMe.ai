@@ -13,7 +13,7 @@ import type { Garment, GarmentAttrs, Occasion, Slot } from "@styleme/schema";
 import { paletteSwatch } from "@styleme/design";
 import { recommend } from "../../packages/engine/src";
 
-const OUT = "docs/ORACLE_PACKS/batch-01.md";
+export const OUT = "docs/ORACLE_PACKS/batch-01.md";
 
 function g(
   id: string,
@@ -42,7 +42,7 @@ function g(
   };
 }
 
-const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = [
+export const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = [
   {
     name: "Workwear-heavy",
     blurb: "Office week, tailored pieces, neutral core + one accent.",
@@ -123,7 +123,7 @@ const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = 
   },
 ];
 
-const CASES: Array<{ occasion: Occasion; tempC: number; seed: number }> = [
+export const CASES: Array<{ occasion: Occasion; tempC: number; seed: number }> = [
   { occasion: "office", tempC: 16, seed: 1 },
   { occasion: "casual", tempC: 22, seed: 2 },
   { occasion: "date", tempC: 18, seed: 3 },
@@ -206,4 +206,4 @@ function main() {
   console.log(`wrote ${OUT} — ${n} outfits`);
 }
 
-main();
+if (import.meta.main) main();
