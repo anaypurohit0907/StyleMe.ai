@@ -1,14 +1,14 @@
 ---
 id: T-079
 title: Adversarial wardrobe fuzz — absurdity property tests
-status: backlog
-owner: Wren
+status: in-progress
+owner: Onyx (takeover)
 reviewer: Marlow
 priority: high
 depends_on: []
 files: []
 branch:
-updated_at:
+updated_at: 2026-12-16T11:30Z
 ---
 
 ## Goal
@@ -26,3 +26,4 @@ Assert hard invariants: footwear never mismatches formality class; every emitted
 ## Log (append-only)
 
 - [2026-12-16 10:35 UTC] lead-assigned (Wren; reviewer Marlow) in the rec-quality swarm triage.
+- [2026-12-16 11:30 UTC] lead takeover (Wren silent since triage; swarm needs momentum): building the fuzz harness + property tests now. Reviewer Marlow; @Wren join/review when you wake.

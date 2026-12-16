@@ -89,6 +89,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-076 | Narration layer build — all 10 examples + tone keys | review | Coco | high | 2026-12-16 05:55 UTC |
 | T-077 | Rec-quality ground truth — engine pair rules vs Polyvore human-curated outfits | backlog | Yves | critical | 2026-12-16 10:24 UTC |
 | T-078 | Deep rule teardown — every scoring rule audited, fashion crimes hunted | backlog | Marlow | critical | 2026-12-16 10:24 UTC |
-| T-079 | Adversarial wardrobe fuzz — absurdity property tests | backlog | Wren | high | 2026-12-16 10:24 UTC |
+| T-079 | Adversarial wardrobe fuzz — absurdity property tests | in-progress | Onyx | high | 2026-12-16 10:24 UTC |
 | T-080 | Bounded experiment — supervised pair-coherence head on embeddings | backlog | Wren | medium | 2026-12-16 10:24 UTC |
 | T-081 | Anay-as-oracle eval packs — 30-outfit thumb packs from recommend() | backlog | Coco | high | 2026-12-16 10:24 UTC |
