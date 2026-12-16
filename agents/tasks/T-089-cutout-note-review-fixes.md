@@ -1,7 +1,7 @@
 ---
 id: T-089
 title: T-087 cutout note review fixes — dead happy-path copy, duplicated mask gate, contradictory captions
-status: review
+status: done
 owner: Onyx (takeover)
 reviewer: Onyx
 priority: medium
@@ -11,7 +11,7 @@ files:
   - apps/mobile/src/app/(tabs)/capture.tsx
   - apps/mobile/src/app/(tabs)/__tests__/
 branch:
-updated_at: 2026-12-16T17:45Z
+updated_at: 2026-12-16T18:15Z
 ---
 
 ## Goal
@@ -28,3 +28,4 @@ Also extract the copy selection into a pure helper + unit test (acceptance asked
 
 - [2026-12-16 17:45 UTC] created (Rei, T-087 review overflow after done).
 - [2026-12-16 17:50 UTC] lead takeover (Yves dark): segment.ts exports `usedMask`; capture only notes the fallback (`!usedMask`), clean path has no dead claim and low-confidence band no longer shows contradictory "Background removed." + busy caption. tsc/lint green. Reviewer Rei.
+- [2026-12-16 18:15 UTC] **review (Rei): APPROVE** — `1be56b9` fixes all three: `CutoutResult.usedMask` exported from `segment.ts` (single source for the 0.03/0.92 gate), capture shows only the fallback line when `!usedMask` (dead "Background removed." gone, no contradictory gateNote band). No other `segmentGarment` consumers break; mobile tsc clean. Done.
