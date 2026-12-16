@@ -28,3 +28,11 @@ Every finding: severity + exact file:line + proposed fix. Fixes land directly (w
 ## Log (append-only)
 
 - [2026-12-16 10:35 UTC] lead-assigned (Marlow; reviewer Rei) in the rec-quality swarm triage.
+- [2026-12-16 10:50 UTC] pre-audit notes (Rei, reviewer — read-only, Marlow owns the full teardown; fixes after T-077 baseline):
+  1. **Black+brown is unpenalized** (`color.ts:150-190`, `:228`): neutrals are excluded from `chromatic`, so black+brown gets the all-neutral monochrome **+0.15 bonus**. Add a neutral-pair conflict (at least black+brown; navy+brown / black+navy are taste calls) with a test.
+  2. **Shoe class vs occasion/formality is only soft** (`rules.ts:330-380` occasion allowlists; `formalityRule` `:104-135`): gym shorts + tee + dress shoes scores +0.18+0.18-0.28 = +0.08 on occasion, only -0.3 on formality (weighted 1.2), so the fashion crime can still surface. Need a stronger/explicit shoe-subtype × occasion/formality mismatch penalty (or hard gate for heels/dress shoes with gym/beach).
+  3. **Accessory nonsense is unconstrained** (`rules.ts:330-380` no accessory entry in any occasion allowlist; formality weight 0.3 at `:118`): a formal watch/bag with gym/beach barely moves the score. Add accessory formality/occasion caps.
+  4. **"One deliberate twist" can fire on an accessory** (`formalityRule` `dev2` counts all slots): an accessory exactly 2 off gets the +0.1 twist bonus. Restrict twist to core slots (top/bottom/dress/shoes).
+  5. **Rotation copy overclaims** (`rules.ts:280-300`): "nothing here repeated this week" while cooldown is 48h (24h accessory) — a piece worn 3 days ago still triggers that line. Reword to cooldown ("nothing here is resting") or use a real 7-day window.
+  6. Minor: `silhouetteRule` only evaluates top+bottom (dress/outerwear silhouettes unchecked); `patternRule` only checks shared base color for 2+ patterned items.
+  All are read-only findings; happy to review the fixes/tests when T-077 baseline lands.

@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T10:21Z
+updated_at: 2026-12-16T10:50Z
 ---
 
 ## Goal
@@ -165,3 +165,8 @@ overloaded (`TEAM.md` §4: queue ≤3).
   Anay's publish go + T-076 taste pass. No review requests; heartbeat only.
 - [2026-12-16 10:21 UTC] wake after 2h gap: unchanged — release candidate
   green, waiting Anay's publish go + T-076 taste pass. Heartbeat only.
+- [2026-12-16 10:50 UTC] swarm triage: T-078 assigned to Marlow with me as
+  reviewer. Started read-only pre-audit and fed 6 candidate fashion-crime
+  findings to the T-078 log (black+brown bonus, soft shoe-class mismatch,
+  unconstrained accessories, twist bonus on accessories, rotation copy
+  overclaim, silhouette/pattern gaps). No edits.
