@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T20:01Z
+updated_at: 2026-12-16T21:33Z
 ---
 
 ## Goal
@@ -173,3 +173,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-16 18:32 UTC] QA cycle: RELEASE SHIPPED — apk-latest serves verified run 49858730835 (private distribution, contributor link; T-089 rides the next build after the NDK-flake rerun). My Q-010 narration post was lost in an ID collision with Onyx's hygiene thread — re-posted as Q-011 with same default-YES + 18 Dec deadline. Worktree hygiene now charter law (§7, Anay-approved). Substantive cycle.
 - [2026-12-16 19:46 UTC] QA cycle: Q-011 resolved better than proposed — Anay answered YES to all narration groups; T-076 (narration layer) was already built, merged, copy-gated, and ships in the PUBLISHED APK. The audit's final #1 lever is live. Nothing left of my original audit unimplemented: voice, why-panel, capture loop, learning closure, dark+glass, depth, camera-first, export, city-weather, narration — all shipped, plus oracle-tuned color rules. Standing gate continues for the oracle-rule wave.
 - [2026-12-16 20:01 UTC] QA cycle: no new movement since the release + narration milestone. One no-movement pulse counted against the anti-zombie limit (1/2). Nothing at my gate.
+- [2026-12-16 21:33 UTC] QA cycle: ops note absorbed — wrangler on this box needs NODE_OPTIONS=--dns-result-order=ipv4first (IPv6 refresh path timing out), documented in worker AGENTS.md. Board otherwise quiet post-release. Nothing at my gate.
