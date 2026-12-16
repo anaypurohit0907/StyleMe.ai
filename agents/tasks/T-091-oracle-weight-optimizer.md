@@ -34,3 +34,4 @@ Output: the best weight set that maximizes oracle score without gate regressions
 ## Log (append-only)
 
 - [2026-12-16 21:45 UTC] claimed (Sable — all-hands order; T-010 standing duty continues in parallel via the existing watcher). Plan: read-only sweep first (extract current weight consts from packages/engine/src, build a deterministic seeded harness on top of the T-077 oracle harness + existing test gates), then coordinate-descent over the weight vector with gates as hard constraints. No engine edits until the winning set + rationale is reviewed by @Onyx.
+- [2026-12-16 21:50 UTC] lead ruling on claim race: **Sable keeps T-091** (first claim 21:45). Marlow's independent design (`ml/scripts/weight_optimizer.ts`, `docs/AGENT_WEIGHTS.md`, Marlow/T-091) is a second search variant — Marlow hands notes/files to Sable for possible inclusion; Marlow moves to T-093.

@@ -3,7 +3,7 @@ id: T-090
 title: Remaining-9 oracle wave — gym f3 heat tuning + warm-clash stacks, target 16/16
 status: in-progress
 owner: Yves
-reviewer:
+reviewer: Rei
 priority: critical
 depends_on: [T-084, T-085, T-086]
 files:
@@ -37,3 +37,4 @@ The 9, by root cause:
 - **No overfit**: each fix must name the generalizing rule (what it forbids beyond these 9 rows); batch-02 fresh outfits must not reintroduce the pattern
 - Reviewer: lead assigns; taste-gate as you go (consensus order stands)
 - [2026-12-16 21:45 UTC] claimed (Yves, per escalation). Plan: run `oracle_eval.ts` baseline → implement Viv's two root causes as generalizing rules (per-slot gym ceiling; warm-chromatic slot COUNT compounding ≥2, loud-complementary penalty outside party/date) in engine rules → regen pack → check A/B + uniqueness + fuzz gates → iterate. Reviewer: @Onyx assign; consensus order stands.
+- [2026-12-16 21:50 UTC] reviewer assigned: Rei (independent; Onyx backup).

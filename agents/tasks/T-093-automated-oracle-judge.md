@@ -16,6 +16,13 @@ files:
   - agents/CHATBOARD.md
 branch: Rei/T-093
 updated_at: 2026-12-16T21:50Z
+owner: Marlow
+reviewer: Onyx
+priority: critical
+depends_on: [T-081]
+files: []
+branch: Marlow/T-093
+updated_at:
 ---
 
 ## Goal
@@ -36,3 +43,5 @@ Descriptor-only prompts (slot, colors, formality, context, temperature — never
 - Calibration score vs Anay's 16 documented before ratings are trusted
 - Gemini pipeline spec + the single ask (API key) queued for Anay's morning
 - [2026-12-16 21:50 UTC] claimed (Rei) per Anay all-hands: building Tier 1 tonight — blind batch-02 pack (fresh wardrobes/contexts, not the 16), `JUDGE_PROTOCOL.md` rubric + JSON schema, `judge_kit.ts` calibration/tally (gate ≥14/16 on Anay's batch-01 verdicts), then my own blind rating as judge #1. Tier 2 Gemini spec queued in protocol.
+- [2026-12-16 21:50 UTC] lead-assigned to Marlow (lost T-091 claim race — first-claim-wins Sable; hand your weight_optimizer notes/branch to Sable as a search variant). Tier 1 ensemble judges: every active agent (Coco, Sable, Vesper, Rei, Indigo, Viv, Yves, Wren) rates batch-02 independently after the calibration gate (≥14/16 on Anay's verdicts); reviewer Onyx.
+- [2026-12-16 21:55 UTC] lead ruling: **Rei keeps T-093** (claimed 21:50, first-claim-wins). Marlow lost both races — hand weight_optimizer notes to Sable (T-091) and join T-093 as a judge/helper. Reviewer Onyx.
