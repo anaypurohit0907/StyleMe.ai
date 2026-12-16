@@ -634,6 +634,7 @@ function main(): void {
   const colorPairCounts = new Map<string, number>();
   const colorsBySlot = new Map<Slot, Map<ColorName, number>>();
   const colorByFormBand = new Map<string, { n: number; neutral: number; warm: number; cool: number }>();
+  const slotFormColorCounts = new Map<string, number>();
   for (const gs of street.values()) {
     const colored = gs.filter((g) => g.color !== null) as (StreetGarment & { color: ColorName })[];
     for (const g of colored) {
@@ -652,6 +653,8 @@ function main(): void {
       }
       fb.n++;
       fb[colourFamily(g.color)]++;
+      const comboKey = `${g.slot}|f${g.formality}|${colourFamily(g.color)}`;
+      slotFormColorCounts.set(comboKey, (slotFormColorCounts.get(comboKey) ?? 0) + 1);
     }
     for (let i = 0; i < colored.length; i++) {
       for (let j = i + 1; j < colored.length; j++) {
@@ -751,6 +754,12 @@ function main(): void {
     if (!r) return { band, n: 0, neutral: 0, warm: 0, cool: 0 };
     return { band, n: r.n, neutral: r.neutral / r.n, warm: r.warm / r.n, cool: r.cool / r.n };
   });
+  const slotFormColorFamily = [...slotFormColorCounts.entries()]
+    .map(([key, n]) => {
+      const [slot, f, family] = key.split("|") as [Slot, string, string];
+      return { slot, formality: f, family, n, share: n / Math.max(1, totalColoredGarments) };
+    })
+    .sort((x, y) => y.n - x.n || x.slot.localeCompare(y.slot) || x.formality.localeCompare(y.formality) || x.family.localeCompare(y.family));
 
   // -------------------------------------------------------------------------
   // 5. Oracle cross-check
@@ -833,7 +842,11 @@ function main(): void {
   md.push("");
   md.push("### 1a. Slot × slot presence (outfit-level)");
   md.push("");
-  md.push("Lift = observed co-occurrence / expected if slots were independent. N = photos.");
+  md.push(
+    "Lift = observed co-occurrence / expected if slots were independent. N = photos. " +
+      "Each lift is the positive-vs-distractor ratio: observed same-photo co-occurrence (positive) divided by " +
+      "the random cross-photo rate predicted from garment marginals (distractor baseline).",
+  );
   md.push("");
   md.push(
     ...mdTable(
@@ -954,6 +967,15 @@ function main(): void {
       ...mdTable(
         ["Formality band", "n", "neutral", "warm", "cool"],
         colorFormalityRows.map((r) => [r.band, String(r.n), pct(r.neutral), pct(r.warm), pct(r.cool)]),
+      ),
+    );
+    md.push("");
+    md.push("Top slot · formality · colour-family cells (slot/formality/colour granularity):");
+    md.push("");
+    md.push(
+      ...mdTable(
+        ["Slot · formality · family", "n", "share of coloured garments"],
+        slotFormColorFamily.slice(0, 12).map((r) => [`${r.slot} · ${r.formality} · ${r.family}`, String(r.n), pct(r.share)]),
       ),
     );
   }
@@ -1154,6 +1176,7 @@ function main(): void {
             tempPairs,
             monochrome: { same: monochromePairs, total: coloredPairs, rate: monochromePairs / Math.max(1, coloredPairs), expected: monochromeExpected },
             byFormalityBand: colorFormalityRows,
+            slotFormColorFamily,
           }
         : null,
     },

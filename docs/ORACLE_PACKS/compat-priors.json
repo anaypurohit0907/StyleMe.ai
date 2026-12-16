@@ -2790,6 +2790,288 @@
           "warm": 0.08038585209003216,
           "cool": 0.01607717041800643
         }
+      ],
+      "slotFormColorFamily": [
+        {
+          "slot": "shoes",
+          "formality": "f2",
+          "family": "neutral",
+          "n": 1478,
+          "share": 0.3156096519325219
+        },
+        {
+          "slot": "accessory",
+          "formality": "f3",
+          "family": "neutral",
+          "n": 452,
+          "share": 0.0965193252188768
+        },
+        {
+          "slot": "accessory",
+          "formality": "f2",
+          "family": "neutral",
+          "n": 436,
+          "share": 0.09310271193679265
+        },
+        {
+          "slot": "top",
+          "formality": "f2",
+          "family": "neutral",
+          "n": 423,
+          "share": 0.0903267136450993
+        },
+        {
+          "slot": "dress",
+          "formality": "f3",
+          "family": "neutral",
+          "n": 368,
+          "share": 0.07858210548793508
+        },
+        {
+          "slot": "bottom",
+          "formality": "f2",
+          "family": "neutral",
+          "n": 291,
+          "share": 0.06213965406790519
+        },
+        {
+          "slot": "bottom",
+          "formality": "f3",
+          "family": "neutral",
+          "n": 249,
+          "share": 0.053171044202434334
+        },
+        {
+          "slot": "outerwear",
+          "formality": "f3",
+          "family": "neutral",
+          "n": 194,
+          "share": 0.041426436045270125
+        },
+        {
+          "slot": "outerwear",
+          "formality": "f4",
+          "family": "neutral",
+          "n": 103,
+          "share": 0.021994448003416614
+        },
+        {
+          "slot": "top",
+          "formality": "f4",
+          "family": "neutral",
+          "n": 95,
+          "share": 0.020286141362374548
+        },
+        {
+          "slot": "accessory",
+          "formality": "f1",
+          "family": "neutral",
+          "n": 94,
+          "share": 0.02007260303224429
+        },
+        {
+          "slot": "dress",
+          "formality": "f5",
+          "family": "neutral",
+          "n": 81,
+          "share": 0.01729660474055093
+        },
+        {
+          "slot": "shoes",
+          "formality": "f2",
+          "family": "warm",
+          "n": 62,
+          "share": 0.01323937646807602
+        },
+        {
+          "slot": "accessory",
+          "formality": "f3",
+          "family": "warm",
+          "n": 49,
+          "share": 0.01046337817638266
+        },
+        {
+          "slot": "top",
+          "formality": "f2",
+          "family": "warm",
+          "n": 41,
+          "share": 0.008755071535340594
+        },
+        {
+          "slot": "dress",
+          "formality": "f3",
+          "family": "warm",
+          "n": 37,
+          "share": 0.00790091821481956
+        },
+        {
+          "slot": "dress",
+          "formality": "f3",
+          "family": "cool",
+          "n": 27,
+          "share": 0.005765534913516977
+        },
+        {
+          "slot": "accessory",
+          "formality": "f2",
+          "family": "warm",
+          "n": 25,
+          "share": 0.005338458253256459
+        },
+        {
+          "slot": "bottom",
+          "formality": "f3",
+          "family": "warm",
+          "n": 21,
+          "share": 0.004484304932735426
+        },
+        {
+          "slot": "shoes",
+          "formality": "f2",
+          "family": "cool",
+          "n": 21,
+          "share": 0.004484304932735426
+        },
+        {
+          "slot": "top",
+          "formality": "f3",
+          "family": "neutral",
+          "n": 20,
+          "share": 0.004270766602605168
+        },
+        {
+          "slot": "outerwear",
+          "formality": "f3",
+          "family": "warm",
+          "n": 18,
+          "share": 0.003843689942344651
+        },
+        {
+          "slot": "dress",
+          "formality": "f5",
+          "family": "warm",
+          "n": 14,
+          "share": 0.0029895366218236174
+        },
+        {
+          "slot": "top",
+          "formality": "f2",
+          "family": "cool",
+          "n": 13,
+          "share": 0.002775998291693359
+        },
+        {
+          "slot": "accessory",
+          "formality": "f2",
+          "family": "cool",
+          "n": 10,
+          "share": 0.002135383301302584
+        },
+        {
+          "slot": "accessory",
+          "formality": "f3",
+          "family": "cool",
+          "n": 9,
+          "share": 0.0019218449711723255
+        },
+        {
+          "slot": "bottom",
+          "formality": "f2",
+          "family": "cool",
+          "n": 7,
+          "share": 0.0014947683109118087
+        },
+        {
+          "slot": "bottom",
+          "formality": "f2",
+          "family": "warm",
+          "n": 7,
+          "share": 0.0014947683109118087
+        },
+        {
+          "slot": "bottom",
+          "formality": "f3",
+          "family": "cool",
+          "n": 7,
+          "share": 0.0014947683109118087
+        },
+        {
+          "slot": "accessory",
+          "formality": "f1",
+          "family": "warm",
+          "n": 6,
+          "share": 0.0012812299807815502
+        },
+        {
+          "slot": "outerwear",
+          "formality": "f3",
+          "family": "cool",
+          "n": 5,
+          "share": 0.001067691650651292
+        },
+        {
+          "slot": "outerwear",
+          "formality": "f4",
+          "family": "warm",
+          "n": 5,
+          "share": 0.001067691650651292
+        },
+        {
+          "slot": "top",
+          "formality": "f4",
+          "family": "warm",
+          "n": 5,
+          "share": 0.001067691650651292
+        },
+        {
+          "slot": "accessory",
+          "formality": "f4",
+          "family": "neutral",
+          "n": 2,
+          "share": 0.00042707666026051675
+        },
+        {
+          "slot": "dress",
+          "formality": "f5",
+          "family": "cool",
+          "n": 2,
+          "share": 0.00042707666026051675
+        },
+        {
+          "slot": "top",
+          "formality": "f4",
+          "family": "cool",
+          "n": 2,
+          "share": 0.00042707666026051675
+        },
+        {
+          "slot": "accessory",
+          "formality": "f1",
+          "family": "cool",
+          "n": 1,
+          "share": 0.00021353833013025838
+        },
+        {
+          "slot": "accessory",
+          "formality": "f4",
+          "family": "warm",
+          "n": 1,
+          "share": 0.00021353833013025838
+        },
+        {
+          "slot": "outerwear",
+          "formality": "f4",
+          "family": "cool",
+          "n": 1,
+          "share": 0.00021353833013025838
+        },
+        {
+          "slot": "top",
+          "formality": "f3",
+          "family": "cool",
+          "n": 1,
+          "share": 0.00021353833013025838
+        }
       ]
     }
   },
