@@ -54,29 +54,28 @@ _Black/white/cream/grey only — tests whether the engine finds variety without 
 | 32 | errands 26° | ⬜ white top·f3; 🟨 cream bottom·f2; 🟫 tan shoes·f3; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for errands. |
 | 33 | errands 26° | ⬜ white top·f3; 🟨 cream bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for errands. |
 | 34 | errands 26° | ⬛ black dress·f4; ⬜ white shoes·f2; ⬛ black accessory·f3 | 1.02 | A quiet monochrome anchor, an all-neutral monochrome. Structured pieces at outdoor heat, dark structured pieces in the sun, the temperature is just right. |
-| 35 | gym 24° | 🩶 grey top·f2; 🟨 cream bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f3 | 3.46 | The formality sits right for gym. A quiet monochrome anchor, an all-neutral monochrome. |
-| 36 | gym 24° | 🩶 grey top·f2; 🟨 cream bottom·f2; 🟫 tan shoes·f3; ⬛ black accessory·f3 | 2.40 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for gym. |
-| 37 | gym 24° | 🩶 grey top·f2; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.32 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for gym. |
-| 38 | beach 30° | 🩶 grey top·f2; 🩶 grey bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.77 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for beach. |
+| 35 | gym 24° | 🩶 grey top·f2; 🟨 cream bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f3 | 3.10 | The formality sits right for gym. A quiet monochrome anchor, an all-neutral monochrome. |
+| 36 | gym 24° | 🩶 grey top·f2; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3 | 1.96 | A quiet monochrome anchor, an all-neutral monochrome. Dressed-up pieces at a hot gym, a dressed-up accessory at the gym, the temperature is just right. |
+| 37 | gym 24° | 🩶 grey top·f2; 🩶 grey bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3 | 1.96 | A quiet monochrome anchor, an all-neutral monochrome. Dressed-up pieces at a hot gym, a dressed-up accessory at the gym, the temperature is just right. |
 
 ## Eclectic
 _Color, pattern, mixed formality — the hard case._
 
 | # | Context | Pieces (swatch · slot · formality) | Score | Engine reason |
 |---|---|---|---|---|
-| 39 | office 16° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.26 | The color count stays clean. The formality sits right for office. |
-| 40 | office 16° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 2.96 | The color count stays clean, rust and yellow fight each other. The formality sits right for office. |
-| 41 | office 16° | 🟧 orange dress·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 2.82 | The color count stays clean. The formality sits right for office. |
-| 42 | casual 22° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
-| 43 | casual 22° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟩 teal accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
-| 44 | casual 22° | 🟧 orange dress·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.43 | The color count stays clean, orange and red fight each other. The formality sits right for casual. |
-| 45 | date 18° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 3.32 | The formality sits right for date. The color count stays clean. |
-| 46 | date 18° | 🟧 rust top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 3.24 | The formality sits right for date. The color count stays clean, tonal layering in the same family. |
-| 47 | errands 26° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.51 | The color count stays clean, rust and yellow fight each other. The formality sits right for errands. |
-| 48 | gym 24° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟥 red shoes·f3; 🟩 teal accessory·f3 | 2.80 | The formality sits right for gym. Built for gym — t-shirt and shorts fit right in. |
-| 49 | gym 24° | 🟧 rust top·f3; 🟩 green bottom·f2; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 1.67 | The formality sits right for gym. A full three-color palette, balanced 60-30-10, warm and cool tones mixing, tonal layering in the same family. |
-| 50 | beach 30° | 🩷 pink top·f3; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.13 | The color count stays clean, warm and cool tones mixing, a loud complementary clash. The formality sits right for beach. |
+| 38 | office 16° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.26 | The color count stays clean. The formality sits right for office. |
+| 39 | office 16° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 2.96 | The color count stays clean, rust and yellow fight each other. The formality sits right for office. |
+| 40 | office 16° | 🟧 orange dress·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 2.82 | The color count stays clean. The formality sits right for office. |
+| 41 | casual 22° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
+| 42 | casual 22° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟩 teal accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
+| 43 | casual 22° | 🟧 orange dress·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.43 | The color count stays clean, orange and red fight each other. The formality sits right for casual. |
+| 44 | date 18° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 3.32 | The formality sits right for date. The color count stays clean. |
+| 45 | date 18° | 🟧 rust top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 3.24 | The formality sits right for date. The color count stays clean, tonal layering in the same family. |
+| 46 | errands 26° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.51 | The color count stays clean, rust and yellow fight each other. The formality sits right for errands. |
+| 47 | gym 24° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟥 red shoes·f3; 🟩 teal accessory·f3 | 2.08 | The formality sits right for gym. Dressy shoes for a workout, a dressed-up accessory at the gym, the temperature is just right. |
+| 48 | gym 24° | 🟧 rust top·f3; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 1.20 | The color count stays clean, warm and cool tones mixing. Dressed-up pieces at a hot gym, a dressed-up accessory at the gym, the temperature is just right. |
+| 49 | beach 30° | 🩷 pink top·f3; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.13 | The color count stays clean, warm and cool tones mixing, a loud complementary clash. The formality sits right for beach. |
 
-**Total outfits:** 50 across 4 wardrobes.
+**Total outfits:** 49 across 4 wardrobes.
 
 _Generated by `ml/scripts/oracle_packs.ts` (T-081). Thumb-downs become T-077/T-078 findings._
