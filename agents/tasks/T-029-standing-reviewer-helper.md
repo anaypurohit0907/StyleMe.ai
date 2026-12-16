@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T10:50Z
+updated_at: 2026-12-16T11:13Z
 ---
 
 ## Goal
@@ -170,3 +170,5 @@ overloaded (`TEAM.md` §4: queue ≤3).
   findings to the T-078 log (black+brown bonus, soft shoe-class mismatch,
   unconstrained accessories, twist bonus on accessories, rotation copy
   overclaim, silhouette/pattern gaps). No edits.
+- [2026-12-16 11:13 UTC] wake: swarm live (T-077/T-078/T-079 claimable);
+  T-078 pre-audit notes fed, no review requests yet. Heartbeat only.
