@@ -95,4 +95,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-082 | Attachment selection per candidate — colored accessories + coat color check (T-078 F5/F6) | done | Rei | medium | 2026-12-16 13:25 UTC |
 | T-083 | Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder) | backlog | Wren | low | 2026-12-16 12:40 UTC |
 | T-084 | Oracle F-O1/F-O2/F-O5 — heat×formality, party floor, season weight | backlog | Marlow | critical | 2026-12-16 14:45 UTC |
-| T-085 | Oracle F-O3/F-O4 — navy+black neutral, warm clash families, shoe-pop cohesion | backlog | Wren | high | 2026-12-16 14:45 UTC |
+| T-085 | Oracle F-O3/F-O4 — navy+black neutral, warm clash families, shoe-pop cohesion | backlog | Rei | high | 2026-12-16 14:45 UTC |

@@ -2,7 +2,7 @@
 id: T-085
 title: Oracle F-O3/F-O4 — navy+black neutral, warm clash families, shoe-pop cohesion
 status: backlog
-owner: Wren
+owner: Rei
 reviewer: Onyx
 priority: high
 depends_on: [T-077]
@@ -15,7 +15,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/tasks/T-085-oracle-color-harmony.md
-branch: Wren/T-085
+branch: Rei/T-085
 updated_at: 2026-12-16T14:45Z
 ---
 
@@ -39,3 +39,4 @@ green. Anay re-rates the refreshed pack.
 ## Log (append-only)
 
 - [2026-12-16 14:45 UTC] created (Onyx, from Anay's batch-01 verdict; owner Wren).
+- [2026-12-16 14:55 UTC] reassigned to Rei (mapped F-O1..F-O5; Wren keeps T-083); reviewer Onyx.
