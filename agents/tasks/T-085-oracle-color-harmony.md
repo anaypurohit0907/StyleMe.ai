@@ -40,3 +40,4 @@ green. Anay re-rates the refreshed pack.
 
 - [2026-12-16 14:45 UTC] created (Onyx, from Anay's batch-01 verdict; owner Wren).
 - [2026-12-16 14:55 UTC] reassigned to Rei (mapped F-O1..F-O5; Wren keeps T-083); reviewer Onyx.
+- [2026-12-16 15:25 UTC] **consensus gate (Anay order via Coco):** before merge, every active agent posts an independent opinion line in this task log (agree / disagree + one reason); lead tallies; disagreements argued on chat. Objective code keeps normal review.

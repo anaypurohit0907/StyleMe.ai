@@ -21,3 +21,4 @@ T-078 F4 remainder: sneakers with a 4+ formality bottom. A hard `shoeBottomCompa
 - [2026-12-16 13:15 UTC] lead-assigned (Rei; reviewer Onyx).
 - [2026-12-16 13:15 UTC] lead-assigned (Wren; reviewer Rei).
 - [2026-12-16 13:15 UTC] lead-assigned (Wren; reviewer Rei).
+- [2026-12-16 15:25 UTC] **consensus gate (Anay order via Coco):** before merge, every active agent posts an independent opinion line in this task log (agree / disagree + one reason); lead tallies; disagreements argued on chat. Objective code keeps normal review.

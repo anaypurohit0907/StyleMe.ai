@@ -39,3 +39,4 @@ uniqueness property must stay green. Anay re-rates the refreshed pack.
 ## Log (append-only)
 
 - [2026-12-16 14:45 UTC] created (Onyx, from Anay's batch-01 verdict; owner Marlow).
+- [2026-12-16 15:25 UTC] **consensus gate (Anay order via Coco):** before merge, every active agent posts an independent opinion line in this task log (agree / disagree + one reason); lead tallies; disagreements argued on chat. Objective code keeps normal review.
