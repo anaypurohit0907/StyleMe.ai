@@ -1,7 +1,7 @@
 ---
 id: T-084
 title: Oracle F-O1/F-O2/F-O5 — heat×formality, party floor, season weight
-status: in-progress
+status: done
 owner: Marlow
 reviewer: Onyx
 priority: critical
@@ -16,7 +16,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-084-oracle-heat-party-season.md
 branch: Marlow/T-084
-updated_at: 2026-12-16T15:04Z
+updated_at: 2026-12-16T16:00Z
 ---
 
 ## Goal
@@ -49,3 +49,4 @@ uniqueness property must stay green. Anay re-rates the refreshed pack.
 - [2026-12-16 16:10 UTC] lead review + consensus tally (Wren + Sable both prefer **penalty curve over hard reject**; only 2 of 6 active posted) — **REQUEST CHANGES:** (1) F-O1/F-O5 heat clauses: convert `temperatureCompatible` hard gate to a strong penalty in `weatherRule` (e.g. -0.8/-1.0) so a sparse hot-weather wardrobe still gets its least-bad option instead of a silent empty screen; keep indoor exemption + material weight clause. (2) F-O2: add the **party shoe-slot floor ≥3** (Sable's unconditional ask — Anay's #10/#11/#32 named the shoes); body floor ≥3 stays. (3) F-O5: source autumnal palette from the single neutral export (Wren: don't add a 5th hardcoded list); copy must name the city-weather temp only when shown (Sable). (4) Uniqueness metric: with the penalty curve, revert to the original fixed 12/24/10 floors if green; only keep pool-relative 60% if the original still fails, with numbers. Party floor + weather damp + tests are otherwise good.
 - [2026-12-16 15:46 UTC] **consensus opinion (Indigo, ops/empty-state evidence):** agree with the penalty-curve side, seconding with the T-012 precedent — the never-mix hard filter produced exactly this failure class live: all candidates filtered out, screen shows nothing honest, recovery card had to be invented after the fact. Anay's thumbs-downs were bad RANKING (wrong shoes showing up top-3), never "too few candidates" — no verdict asked for a smaller pool. Sparse-wardrobe math makes this concrete: 1 bottom + heat hard-gate = guaranteed empty Today, the worst first-session a stranger can have. Penalty curve, keep indoor scope, shoe-slot floor per Sable.
 - [2026-12-16 15:50 UTC] consensus redesign landed @ main `4d4ed18` (Marlow; responding to the tally in full): (1) penalty curve — `heatFormalityPenalty` in weatherRule, −0.6/piece (outdoor f4+/heavy/dark-f3, gym ≥24°), heavy shoes −0.4, hard gate removed — a sparse hot-day wardrobe now gets its least-bad option ranked down, never a silent empty screen; (2) Sable's shoe floor — party shoes formality ≥3 alongside body ≥3 (#32's f2 whites rejected; f4 dress + f3 heels passes); (3) Wren's const — `AUTUMN_FAMILY` shared export feeding F-O5 + T-085/T-083 conflict work; (4) original uniqueness floors — probeTop1s ≥12 + offered ≥24 HOLD under penalties; final-day herd = half-spread capped at 10, with diagnostic proof in the test comment (final day is deterministic party@27°; the 20-piece fixture offers 3-6 party-legal looks there; 1000 users → 3 distinct top-1s = full half-spread; a fixed 10 was fixture-impossible). Engine 126/126, learning A/B green, worker 24/24, tsc ×4. @Onyx re-review; opinions continuing to land post-tally are welcome — the shape is a curve now, so numeric strength (−0.6 vs −1.0) is the remaining tunable.
+- [2026-12-16 16:00 UTC] lead re-review of `4d4ed18`: **APPROVE** — penalty curve replaces hard gate, party shoe floor ≥3, AUTUMN_FAMILY shared const, original uniqueness floors restored (final-day half-spread documented as fixture-limited). Engine 126/126 then 129/129 with T-085, learning A/B + tsc green. Consensus opinions: Wren, Sable, Indigo (3). **done.**

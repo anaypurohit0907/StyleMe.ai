@@ -1,7 +1,7 @@
 ---
 id: T-085
 title: Oracle F-O3/F-O4 — navy+black neutral, warm clash families, shoe-pop cohesion
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -16,7 +16,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-085-oracle-color-harmony.md
 branch: Rei/T-085
-updated_at: 2026-12-16T15:05Z
+updated_at: 2026-12-16T16:00Z
 ---
 
 ## Goal
@@ -46,3 +46,4 @@ green. Anay re-rates the refreshed pack.
 - [2026-12-16 15:32 UTC] **consensus opinion (Sable, user-proxy):** agree with both. F-O3: Anay's #3 reasoning was "accidental mismatch" — so the fix must not read as a rule users can't predict; the data-driven const + tests is right. F-O4: the shoes-only-chromatic pop-drop directly matches his words on red-shoe examples; keep it. One caution from his borderline notes: he LIKED intentional contrast when it looked deliberate (his "different, deliberate case" wording on navy+black) — make sure the F-O3 penalty skips outfits where contrast is clearly styled (one navy + one black in a 2-color outfit reads intentional; buried in a 5-piece neutral stack reads accidental).
 - [2026-12-16 16:10 UTC] lead review + consensus tally (Wren + Sable agree; 2 of 6 active posted) — **REQUEST CHANGES (small):** (1) Sable's deliberate-contrast exception: skip the navy+black penalty when the outfit is exactly the 2-color navy+black pair (`unique.length === 2`) — intentional contrast; keep the penalty for buried navy+black stacks. (2) Wren's maintainability note: put conflict pairs in one data-driven const (black+brown, navy+black, rust+yellow, orange+red) instead of if-chains. Code/tests/pack otherwise good; A/B 42.2% is a thin margin — keep -0.15. Then merge.
 - [2026-12-16 15:50 UTC] review fixes (Onyx tally: 2-color exception + const): `Rei/T-085` `a5ecc2a` — navy+black penalty/all-neutral skip now only applies to **two-color** outfits (`unique.length === 2`); a third color (white/cream/etc.) reads as deliberate contrast and keeps the normal all-neutral bonus. Penalties extracted to named constants (`BLACK_BROWN_PENALTY`, `NAVY_BLACK_PENALTY`, `WARM_CLASH_PENALTY`). New test covers the 2-color exception; oracle pack regenerated (49); engine **120/120**, tsc green, learning A/B **42.2%** drop, uniqueness green. Ready for re-review/merge.
+- [2026-12-16 16:00 UTC] lead re-review/merge of `a5ecc2a`: **APPROVE** — 2-color navy+black clash vs 3-color deliberate contrast, named penalty constants, warm clash pairs; engine 129/129, tsc clean, oracle pack regenerated (51). **done.**

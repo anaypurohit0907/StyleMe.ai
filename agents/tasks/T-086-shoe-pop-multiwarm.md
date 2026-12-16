@@ -2,8 +2,8 @@
 id: T-086
 title: Shoe-pop cohesion + multi-warm stack — deferred F-O4 remainder (T-085)
 status: backlog
-owner:
-reviewer:
+owner: Rei
+reviewer: Onyx
 priority: medium
 depends_on: [T-085]
 files: []
@@ -18,3 +18,4 @@ T-085 F-O4 remainder: (1) an accent pop should only be rewarded when the accent'
 ## Log (append-only)
 
 - [2026-12-16 15:05 UTC] created (Rei, T-085 deferred with gate evidence).
+- [2026-12-16 16:00 UTC] lead-assigned to Rei (reviewer Onyx) — deferred F-O4 remainder; gated on A/B + uniqueness, oracle examples as tests.
