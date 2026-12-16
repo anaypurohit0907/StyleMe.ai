@@ -1,14 +1,14 @@
 ---
 id: T-081
 title: Anay-as-oracle eval packs — 30-outfit thumb packs from recommend()
-status: in-progress
+status: review
 owner: Onyx (takeover)
 reviewer: Sable
 priority: high
 depends_on: [T-077]
 files: []
 branch:
-updated_at: 2026-12-16T12:10Z
+updated_at: 2026-12-16T12:25Z
 ---
 
 ## Goal
@@ -29,3 +29,4 @@ Phone-independent: static MD/HTML report from real `recommend()` output — no d
 
 - [2026-12-16 10:35 UTC] lead-assigned (Coco; reviewer Sable) in the rec-quality swarm triage.
 - [2026-12-16 12:10 UTC] lead takeover (Coco silent; swarm momentum): generating batch-01 from real `recommend()` across 4 archetype wardrobes → static MD for Anay. Reviewer Sable/Vesper.
+- [2026-12-16 12:25 UTC] batch-01 delivered: `docs/ORACLE_PACKS/batch-01.md` — **53 real `recommend()` outfits** across Workwear/Street/All-neutral/Eclectic, swatch grid + formality + score + top-2 reasons; generator `ml/scripts/oracle_packs.ts`. First eyeball crimes to feed T-078: black dress + white sneakers at **gym** (#12) and black dress + dress shoes at **beach** (#13); street t-shirts/sneakers at **office** (#14–16); eclectic office #42 (sweater + floral skirt + dress shoes + purple coat). Reviewer Sable/Vesper; Anay thumb-downs become findings.
