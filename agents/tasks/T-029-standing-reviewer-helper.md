@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T16:45Z
+updated_at: 2026-12-16T17:15Z
 ---
 
 ## Goal
@@ -209,3 +209,7 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 16:45 UTC] wake: T-086 merged/done (oracle 7/16); deleted merged
   branches Rei/T-085 + Rei/T-086 per Q-010 hygiene. No open review
   requests (T-083/T-080 with Wren, active worktree). Heartbeat.
+- [2026-12-16 17:15 UTC] wake: reviewed T-084 follow-up `6fd6923` (gym
+  accessory clause) — APPROVE; verified main engine 137/137, tsc clean,
+  oracle 7/16. T-087 (cutout confidence) backlog unowned; no review
+  requests. Heartbeat.
