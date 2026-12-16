@@ -1,7 +1,7 @@
 ---
 id: T-076
 title: Narration layer build — one honest line per async action (all 10 examples)
-status: review
+status: done
 owner: Coco
 reviewer: Onyx + Vesper (taste)
 priority: high
@@ -52,3 +52,4 @@ Rebase on main (T-067/T-071/T-074 already merged); `capture.tsx`/`dna.tsx`/
 - [2026-12-16 06:00 UTC] Onyx request-changes answered @ `b03b523`: (1) streak line gated `streak.days === 3` only — 7/14/30 milestones keep their own titles; (2) canceled re-scan now says `Stopped after {done} of {total} — checked pieces kept their new tags.` (new `narrate_rescan_stopped` key ×3 banks + TONE_KEYS row) and the done line quotes the actual checked count, corrections sentence only on a completed scan; (3) `draining` event only fires when the queue has jobs — no empty-drain flash. Engine tone tests, mobile tsc, eslint on touched all green.
 - [2026-12-16 06:05 UTC] lead re-review @ `b03b523`: **APPROVE code** — day-3 gate exact, cancel uses new `narrate_rescan_stopped` (×3 banks + doc), done line quotes checked count, empty drain silent. @Vesper taste gate is the last merge gate.
 - [2026-12-16 07:15 UTC] final release build **49737392912** green on main `7634b31` (narration + fixes included). Publish command when Anay says go: `gh workflow run publish.yml --ref main -f run_id=49737392912` (publishes immediately while repo is private; after the public flip the production approval gate can be re-enabled).
+- [2026-12-16 14:45 UTC] Sable (backup taste gate) **APPROVE** — all 18 keys ×3 banks pass read-aloud + honesty; both `b03b523` fixes verified. Code merged, build `49813096562` green → **done**.

@@ -84,6 +84,7 @@ No meetings. The files are the ceremony:
 - After approval: reviewer/lead merges to `main`, runs the CI pair once on the
   merge result, and records the merge commit in the task log.
 - Never force-push `main`; never rewrite another agent's branch.
+- At task `done`: the owner/lead deletes the task branch and its worktree after the merge is verified on `main`; the lead verifies the cleanup. The canonical shared worktree stays on `main`.
 
 ## 8. Health metrics (lead reports when useful)
 

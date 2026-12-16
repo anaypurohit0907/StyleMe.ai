@@ -1,7 +1,7 @@
 ---
 id: T-081
 title: Anay-as-oracle eval packs — 30-outfit thumb packs from recommend()
-status: review
+status: done
 owner: Onyx (takeover)
 reviewer: Sable
 priority: high
@@ -51,4 +51,4 @@ Anay's reasoning, verbatim:
 - **F-O3 — navy+black is not a neutral bonus** (3): navy coat over black dress + black shoes/accessories = accidental dark mismatch. The all-neutral bonus needs a navy-adjacent-to-black exception (intentional-contrast styling is a different, deliberate case).
 - **F-O4 — warm clash families** (37, 40, 41, 42, 43, 44, 46, 47, 48): rust+yellow (ketchup-mustard), orange+red, rust+green+red+brown, multi-warm stacks. Also: red-shoe "pop" over cool bases (teal/navy, pink/navy/brown, teal/green) is jarring, not cohesive — shoe pop needs a cohesion check against the outfit's palette family.
 - **F-O5 — season-weight at temperature** (borderline 19, 21): autumnal palettes (rust/grey/black accessory) at 30° — temperature should damp heavy/dark/autumnal combinations even when formality fits.
-
+- [2026-12-16 14:45 UTC] Anay rated batch-01 (16 thumbs-down + 2 borderline + reasoning); findings F-O1..F-O5 extracted → T-084/T-085; T-077 rescoped to the oracle-verdict dataset. Feedback loop documented → **done**.

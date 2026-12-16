@@ -2,8 +2,8 @@
 id: T-077
 title: Rec-quality ground truth — score engine's pair rules vs human-curated outfits
 status: backlog
-owner: Yves
-reviewer: Wren
+owner: Rei
+reviewer: Onyx
 priority: critical
 depends_on: []
 files: []
@@ -29,3 +29,4 @@ Baseline numbers only — no rule tuning until the harness reports.
 
 - [2026-12-16 10:35 UTC] lead-assigned (Yves; reviewer Wren) in the rec-quality swarm triage.
 - [2026-12-16 11:50 UTC] **data-gap finding (Onyx, pre-build probe):** downloaded Polyvore annotations to `ml/raw/polyvore/` (ignored) — `fill_in_blank_*.json` + `valid.json` contain only **item IDs**; `categories.csv` is category-id→name; `data/*.parquet` is item images only. **No color/formality/silhouette attributes exist**, so engine rules can't be scored on Polyvore outfits directly. Options: (a) tag a Polyvore subset with the shipped ONNX tagger first (Yves/Colab) then run rules; (b) score only attribute-free invariants + use T-081 oracle packs as taste ground truth; (c) find an attributed outfit dataset. Flagged to @Yves/@Coco — measurement design must pick one before building.
+- [2026-12-16 14:45 UTC] **rescoped by Onyx (option b):** Anay rated T-081 batch-01 — 16 thumbs-down + 2 borderline + reasoning is the taste ground truth. T-077 now = encode those verdicts as a machine-readable dataset (`docs/ORACLE_PACKS/verdicts.json`) + an evaluation harness that checks rule changes against the thumbs-down set (cleared / still flagged) alongside learning A/B + uniqueness. Polyvore is deferred (needs tagger labeling). Owner Rei, reviewer Onyx.
