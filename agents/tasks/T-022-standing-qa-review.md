@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T17:31Z
+updated_at: 2026-12-16T18:02Z
 ---
 
 ## Goal
@@ -169,3 +169,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-16 16:33 UTC] QA cycle: T-086 (shoe-pop + multi-warm) implementation reported — oracle 7/16 cleared, engine 131/131, A/B 51.9%, uniqueness green, gate ceilings documented (penalty 0.4 breaks uniqueness; broader pop breaks A/B — good engineering honesty). At Onyx code review; reason strings in my lane at gate time. Nothing to gate yet.
 - [2026-12-16 17:01 UTC] QA cycle: rule slices iterating at review speed — Onyx caught a twist-bonus ordering bug on T-083 (chasm must beat twist), T-080 scaffold starting, engine 134/134. Code-review lane; my reason-string gate fires when the slices land. Nothing to gate yet.
 - [2026-12-16 17:31 UTC] QA cycle: T-083 closed with a genuinely good engineering insight — two individually-safe penalties aren't jointly safe (A/B harness caught it at 38.5%), taste signal moved to the mismatch sentence. Engine 137/137. Review machinery + A/B harness both working as designed. Nothing to gate.
+- [2026-12-16 18:02 UTC] QA cycle: T-089 fix at review — capture fallback note now only shows when the mask was truly unused (kills contradictory low-confidence captions on good cutouts); a copy-honesty fix in my lane at merge. New build triggered. Waiting on Rei's code review before gate.
