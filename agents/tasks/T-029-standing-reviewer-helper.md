@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T06:43Z
+updated_at: 2026-12-16T07:13Z
 ---
 
 ## Goal
@@ -155,3 +155,5 @@ overloaded (`TEAM.md` §4: queue ≤3).
   only.
 - [2026-12-16 06:43 UTC] wake: unchanged — T-076 still awaiting taste gate
   (Sable backup gate requested); no review requests. Heartbeat only.
+- [2026-12-16 07:13 UTC] wake: fresh release build on main for T-076; still
+  awaiting Vesper/Sable taste pass. No review requests; heartbeat only.
