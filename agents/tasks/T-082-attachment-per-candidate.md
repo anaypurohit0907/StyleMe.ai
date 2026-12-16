@@ -2,8 +2,8 @@
 id: T-082
 title: Attachment selection per candidate — colored accessories + coat color check (T-078 F5/F6)
 status: backlog
-owner:
-reviewer:
+owner: Rei
+reviewer: Onyx
 priority: medium
 depends_on: [T-077]
 files: []
@@ -18,3 +18,4 @@ T-078 F5/F6: `index.ts` pre-filters accessories to neutral-only (colored accesso
 ## Log (append-only)
 
 - [2026-12-16 12:40 UTC] created (Rei, T-078 teardown — deferred fix with regression evidence).
+- [2026-12-16 13:15 UTC] lead-assigned (Rei; reviewer Onyx).
