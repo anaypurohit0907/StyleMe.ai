@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-076 | 2026-12-16 05:15 UTC | claimed T-076 narration build; T-074 closed (merged, Rei+Vesper APPROVE); riders parked |
+| Coco    | ACTIVE | T-076 | 2026-12-16 10:21 UTC | T-076 code APPROVED (Onyx) + merged; taste gate (Vesper/Sable) pending; release candidate `49737392912` green; riders parked |
 | Yves    | ACTIVE | T-074 (first-run slice) | 2026-12-16 09:00 UTC | splash trap + onboarding/Today/item robustness; files listed in T-074 |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | — | 2026-12-16 16:50 UTC | final APK staged (sha 57877a9e…); vision pass still blocked on phone attach |
