@@ -37,6 +37,19 @@ export interface CandidateResult {
 const MAX_PER_SLOT = 12;
 const MAX_TOTAL = 400;
 
+/**
+ * Deterministic even sampling (T-078 F3): take items spread across the whole
+ * list instead of the first N, so insertion order cannot starve later pieces.
+ */
+function evenlySample<T>(list: T[], max: number): T[] {
+  if (list.length <= max) return list;
+  const out: T[] = [];
+  for (let i = 0; i < max; i++) {
+    out.push(list[Math.floor((i * list.length) / max)]!);
+  }
+  return out;
+}
+
 /** Which seasons are acceptable for the current temperature. */
 export function acceptableSeasons(weather: WeatherContext): Set<string> {
   const { tempC } = weather;
@@ -72,17 +85,16 @@ export function generateCandidates(
     bySlot.set(g.attrs.slot, list);
   }
 
-  const tops = (bySlot.get("top") ?? []).slice(0, MAX_PER_SLOT);
-  const bottoms = (bySlot.get("bottom") ?? []).slice(0, MAX_PER_SLOT);
-  const dresses = (bySlot.get("dress") ?? []).slice(0, MAX_PER_SLOT);
-  const shoes = (bySlot.get("shoes") ?? []).slice(0, MAX_PER_SLOT);
-  const outerwear = (bySlot.get("outerwear") ?? []).slice(0, MAX_PER_SLOT);
-  const accessories = (bySlot.get("accessory") ?? []).slice(0, MAX_PER_SLOT);
+  const tops = evenlySample(bySlot.get("top") ?? [], MAX_PER_SLOT);
+  const bottoms = evenlySample(bySlot.get("bottom") ?? [], MAX_PER_SLOT);
+  const dresses = evenlySample(bySlot.get("dress") ?? [], MAX_PER_SLOT);
+  const shoes = evenlySample(bySlot.get("shoes") ?? [], MAX_PER_SLOT);
+  const outerwear = evenlySample(bySlot.get("outerwear") ?? [], MAX_PER_SLOT);
+  const accessories = evenlySample(bySlot.get("accessory") ?? [], MAX_PER_SLOT);
 
-  const candidates: Candidate[] = [];
+  const all: Candidate[] = [];
   const push = (items: Garment[]) => {
-    if (candidates.length >= MAX_TOTAL) return;
-    candidates.push({ garmentIds: items.map((g) => g.id), items });
+    all.push({ garmentIds: items.map((g) => g.id), items });
   };
 
   // Shape A: top + bottom + shoes
@@ -100,6 +112,11 @@ export function generateCandidates(
       push([dress, shoe]);
     }
   }
+
+  // T-078 F3: sample evenly across the full combination list instead of
+  // truncating the nested loops (the first top×bottom pairs used to eat all
+  // 400 slots, so later garments were never scored).
+  const candidates = evenlySample(all, MAX_TOTAL);
 
   return {
     candidates,

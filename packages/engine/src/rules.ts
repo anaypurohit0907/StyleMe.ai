@@ -117,7 +117,9 @@ export const formalityRule: Rule = (items, rc) => {
     dev += d * w;
     wSum += w;
     if (d > 2) over2++;
-    if (d === 2) dev2++;
+    // T-078 F7: the "deliberate twist" bonus belongs to core pieces only —
+    // an off-band accessory (weight 0.3) must not earn it.
+    if (d === 2 && w >= 0.8) dev2++;
   }
   const avgDev = wSum > 0 ? dev / wSum : 0;
   let score: number;
@@ -385,6 +387,17 @@ export function occasionCompatible(items: Garment[], occasion: Occasion): boolea
   if (avg < band.min - 0.75 || avg > band.max + 0.75) return false;
   if (occasion === "gym" && dressFormality !== null) return false;
   if (occasion === "beach" && dressFormality !== null && dressFormality > 2) return false;
+  // T-078 F4: smart shoes never belong at gym/beach, regardless of the
+  // outfit's average formality (dress shoes + shorts + tee averaged in-band).
+  if (occasion === "gym" || occasion === "beach") {
+    const shoes = items.find((g) => g.attrs.slot === "shoes");
+    if (shoes) {
+      const smart = shoes.attrs.subtype
+        ? SMART_SHOE_SUBTYPES.has(shoes.attrs.subtype)
+        : shoes.attrs.formality >= 4;
+      if (smart) return false;
+    }
+  }
   return true;
 }
 
