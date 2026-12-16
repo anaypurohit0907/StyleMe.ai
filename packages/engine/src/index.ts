@@ -128,9 +128,10 @@ export function recommend(input: RecommendInput): RecommendResult {
 
   const wantOuter = context.weather.tempC < 19 || context.weather.isRaining;
 
-  // Attachment pools pre-sorted by formality once, picked once: the best
-  // coat for the occasion/user center (sort hoisted out of the scoring
-  // loop — it used to re-sort per candidate for an identical answer).
+  // Attachment pools pre-sorted by formality once. The coat is picked once
+  // globally and only attached when color-safe; the accessory is picked per
+  // candidate from the full pool (T-082: colored accessories can match the
+  // outfit, one fixed accessory no longer rides every card).
   const outerByFormality = [...options.outerwear].sort(
     (a, b) => a.attrs.formality - b.attrs.formality,
   );
@@ -165,16 +166,16 @@ export function recommend(input: RecommendInput): RecommendResult {
     );
     return a.attrs.colors.every((c) => isNeutral(c as ColorName) || chromatic.has(c));
   };
-  const accessory = options.accessories.length > 0
-    ? closestByFormality(
-        accessoryByFormality.filter((a) => a.attrs.colors.every((c) => isNeutral(c as ColorName))),
-        occasionCenter,
-      )
-    : null;
   const attach = (cand: Candidate): Garment[] => {
     const extra: Garment[] = [];
-    if (coat) extra.push(coat);
-    if (accessory && wornSafeAccessory(accessory, cand)) extra.push(accessory);
+    if (coat && wornSafeAccessory(coat, cand)) extra.push(coat);
+    if (accessoryByFormality.length > 0) {
+      const accessory = closestByFormality(
+        accessoryByFormality.filter((a) => wornSafeAccessory(a, cand)),
+        occasionCenter,
+      );
+      if (accessory) extra.push(accessory);
+    }
     return extra;
   };
 
