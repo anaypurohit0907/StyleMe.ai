@@ -37,6 +37,8 @@ export interface CutoutResult {
   cutoutUri: string;
   /** Fraction of pixels the mask kept. */
   coverage: number;
+  /** True when the mask was applied; false = full photo fallback (T-089). */
+  usedMask: boolean;
 }
 
 let sessionPromise: Promise<InferenceSession> | null = null;
@@ -239,5 +241,5 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
   log("cutout", `png written (${Date.now() - writePngStart}ms) ${shortUri(cutoutUri)}`);
 
   log("cutout", `done ${id} total=${Date.now() - start}ms cov=${coverage.toFixed(3)}`);
-  return { cutoutUri, coverage };
+  return { cutoutUri, coverage, usedMask: useMask };
 }

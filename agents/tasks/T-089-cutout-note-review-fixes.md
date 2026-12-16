@@ -1,9 +1,9 @@
 ---
 id: T-089
 title: T-087 cutout note review fixes — dead happy-path copy, duplicated mask gate, contradictory captions
-status: backlog
-owner:
-reviewer:
+status: review
+owner: Onyx (takeover)
+reviewer: Onyx
 priority: medium
 depends_on: [T-087]
 files:
@@ -27,3 +27,4 @@ Also extract the copy selection into a pure helper + unit test (acceptance asked
 ## Log (append-only)
 
 - [2026-12-16 17:45 UTC] created (Rei, T-087 review overflow after done).
+- [2026-12-16 17:50 UTC] lead takeover (Yves dark): segment.ts exports `usedMask`; capture only notes the fallback (`!usedMask`), clean path has no dead claim and low-confidence band no longer shows contradictory "Background removed." + busy caption. tsc/lint green. Reviewer Rei.

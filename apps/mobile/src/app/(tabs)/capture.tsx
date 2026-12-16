@@ -112,12 +112,12 @@ export default function Capture() {
         coverage = seg.coverage;
         source = seg.cutoutUri;
         setUri(seg.cutoutUri);
-        // T-087: the mask gate is binary; tell the user when we fall back
-        // instead of letting two similar shots land on opposite branches.
-        const cleanCutout = seg.coverage > 0.03 && seg.coverage < 0.92;
+        // T-087/T-089: segment.ts owns the mask gate via usedMask; only the
+        // fallback gets a note (no dead "Background removed." on auto-save,
+        // no contradictory captions in the low-confidence band).
         setCutoutNote(
-          cleanCutout
-            ? "Background removed."
+          seg.usedMask
+            ? ""
             : "Couldn't separate the background — using the full photo. A plain surface helps.",
         );
       } catch (err) {
