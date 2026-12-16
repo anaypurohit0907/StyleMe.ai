@@ -1,0 +1,17 @@
+{
+  "batch": 1,
+  "ratedAt": "2026-12-16T14:34:00Z",
+  "rater": "Anay",
+  "source": "agents/tasks/T-081-anay-oracle-packs.md",
+  "ratedPack": "docs/ORACLE_PACKS/batch-01-rated.md",
+  "thumbsDown": [3, 10, 11, 32, 34, 35, 36, 37, 40, 41, 42, 43, 44, 46, 47, 48],
+  "borderline": [19, 21],
+  "findings": ["F-O1", "F-O2", "F-O3", "F-O4", "F-O5"],
+  "reasoning": {
+    "F-O1": "Gym & beach formality/heat mismatches (34,35,36,46,47,48): f3 bottoms/tops/shoes/accessories shouldn't score well for gym 24 or beach 30 — especially black top f3 at 30 beach and red shoes f3 + rust top f3 at the gym.",
+    "F-O2": "Underdressed for party (10,11,32): white shoes f2 paired with an f4 black dress or f4 white top + grey trousers reads like daytime errands or casual Friday rather than a 14 party.",
+    "F-O3": "Navy + black clash (3): a navy coat over a solid black dress with all-black shoes and accessories usually looks like an accidental dark-color mismatch rather than intentional contrast.",
+    "F-O4": "Color clashes in Eclectic (37,40,41,42,43,44,46,47,48): rust+yellow (37,41), rust+yellow+red+brown (44) ketchup-and-mustard; orange+red (42), rust+green+red+brown (47) clash loudly; red shoes f3 as a pop over teal/navy (40), pink/navy/brown (43), teal/green (46) feels jarring; pink+green+tan+brown (48) is a loud complementary clash.",
+    "F-O5": "Borderline 19,21: rust + grey + black accessory feels too heavy/autumnal for a 30 beach, even if the f2 formality works."
+  }
+}
