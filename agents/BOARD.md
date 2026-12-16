@@ -104,5 +104,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-091 | Oracle-weight optimizer — machine search over rule weights under hard gates | done | Sable | high | 2026-12-16 21:45 UTC |
 | T-092 | Compatibility priors from public co-occurrence — mine curated outfit data into rules | done | Viv | high | 2026-12-16 22:05 UTC |
 | T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | in-progress | Rei | critical | 2026-12-16 21:50 UTC |
-| T-094 | Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors | in-progress | Viv | medium | 2026-12-16 22:36 UTC |
+| T-094 | Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors | review | Viv | medium | 2026-12-16 23:21 UTC |
 | T-095 | Pair-coherence head integration — ONNX export + candidate scoring behind oracle/A-B/uniqueness gates | in-progress | Wren | high | 2026-12-16 22:30 UTC |
