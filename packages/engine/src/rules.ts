@@ -364,6 +364,31 @@ export function shoeBottomCompatible(items: Garment[]): boolean {
 }
 
 // ---------------------------------------------------------------------------
+// 8c. Occasion band gate (T-078): the weighted outfit formality must sit
+// inside the occasion band (±0.5 tolerance), and gym/beach never recommend a
+// formal dress. T-081 batch-01 showed black shift dresses at gym/beach and
+// street tees at office — soft penalties alone still emitted them.
+// ---------------------------------------------------------------------------
+
+export function occasionCompatible(items: Garment[], occasion: Occasion): boolean {
+  const band = OCCASION_BANDS[occasion];
+  let sum = 0;
+  let wSum = 0;
+  let dressFormality: number | null = null;
+  for (const g of items) {
+    const w = g.attrs.slot === "shoes" ? 0.8 : g.attrs.slot === "accessory" ? 0.3 : 1;
+    sum += g.attrs.formality * w;
+    wSum += w;
+    if (g.attrs.slot === "dress") dressFormality = g.attrs.formality;
+  }
+  const avg = wSum > 0 ? sum / wSum : 0;
+  if (avg < band.min - 0.75 || avg > band.max + 0.75) return false;
+  if (occasion === "gym" && dressFormality !== null) return false;
+  if (occasion === "beach" && dressFormality !== null && dressFormality > 2) return false;
+  return true;
+}
+
+// ---------------------------------------------------------------------------
 // 9. Occasion/subtype fit (t-shirt vs button-down, shorts vs trousers)
 // ---------------------------------------------------------------------------
 

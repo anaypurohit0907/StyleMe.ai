@@ -139,6 +139,33 @@ describe("adversarial wardrobe fuzz (T-079)", () => {
     }
   });
 
+  it("never recommends a formal dress at gym or beach", () => {
+    const wardrobe = [
+      item("dress", "dress", { formality: 4, subtype: "shift dress" }),
+      item("sneakers", "shoes", { formality: 2, subtype: "sneakers" }),
+      item("sandals", "shoes", { formality: 1, subtype: "sandals" }),
+      item("tee", "top", { formality: 1, subtype: "t-shirt" }),
+      item("shorts", "bottom", { formality: 1, subtype: "shorts" }),
+    ];
+    for (const occasion of ["gym", "beach"] as Occasion[]) {
+      const res = rec(wardrobe, occasion, 26);
+      for (const o of res.outfits) {
+        expect(o.garmentIds.includes("dress"), `${occasion}: ${o.garmentIds.join("+")}`).toBe(false);
+      }
+    }
+  });
+
+  it("never recommends street-level formality at office", () => {
+    const wardrobe = [
+      item("tee", "top", { formality: 2, subtype: "t-shirt" }),
+      item("jeans", "bottom", { formality: 2, subtype: "jeans" }),
+      item("sneakers", "shoes", { formality: 2, subtype: "sneakers" }),
+      item("blazer", "outerwear", { formality: 2, subtype: "bomber jacket" }),
+    ];
+    const res = rec(wardrobe, "office", 18);
+    expect(res.outfits.length).toBe(0);
+  });
+
   it("allows flats with shorts when the formality gap is small", () => {
     const wardrobe = [
       item("tee", "top", { subtype: "t-shirt", formality: 2 }),

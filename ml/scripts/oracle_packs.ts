@@ -11,7 +11,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { emptyPreference } from "@styleme/schema";
 import type { Garment, GarmentAttrs, Occasion, Slot } from "@styleme/schema";
 import { paletteSwatch } from "@styleme/design";
-import { recommend } from "@styleme/engine";
+import { recommend } from "../../packages/engine/src";
 
 const OUT = "docs/ORACLE_PACKS/batch-01.md";
 
