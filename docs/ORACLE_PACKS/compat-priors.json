@@ -1,0 +1,4608 @@
+{
+  "meta": {
+    "task": "T-092",
+    "generator": "ml/scripts/oracle_priors.ts",
+    "colors": {
+      "annotations": 4683,
+      "images": 1158,
+      "method": "median RGB inside segmentation mask -> nearest StyleMe PALETTE anchor in Lab/D65",
+      "paletteAnchorsRgb": {
+        "black": [
+          15.3,
+          15.3,
+          15.3
+        ],
+        "blue": [
+          34.4,
+          101.4,
+          195.1
+        ],
+        "brown": [
+          107.1,
+          71.4,
+          45.9
+        ],
+        "cream": [
+          245.8,
+          240.2,
+          223.4
+        ],
+        "green": [
+          53.3,
+          140.5,
+          67.8
+        ],
+        "grey": [
+          127.5,
+          127.5,
+          127.5
+        ],
+        "navy": [
+          20.4,
+          40.8,
+          81.6
+        ],
+        "orange": [
+          232.1,
+          134.1,
+          48.5
+        ],
+        "pink": [
+          224.4,
+          132.6,
+          163.2
+        ],
+        "purple": [
+          107.1,
+          58.9,
+          155.3
+        ],
+        "red": [
+          200.8,
+          28.7,
+          28.7
+        ],
+        "rust": [
+          171.4,
+          81.4,
+          42.8
+        ],
+        "tan": [
+          205.9,
+          172.4,
+          125.6
+        ],
+        "teal": [
+          40.2,
+          130.2,
+          138.3
+        ],
+        "white": [
+          247.3,
+          247.3,
+          247.3
+        ],
+        "yellow": [
+          237.8,
+          198.8,
+          42.7
+        ]
+      },
+      "source": "fashionpedia test annotations + HF sandrocaseiro/fashionpedia val images"
+    },
+    "fashionpedia": {
+      "images": 1158,
+      "garmentAnnotations": 4683,
+      "coloredGarments": 4683
+    },
+    "fpi": {
+      "rawRows": 44446,
+      "mappedRows": 37470,
+      "unmappedColors": 335
+    },
+    "polyvore": "blocked: item IDs only, no attributes; item-ID baseline 0.2423 vs 0.25 random",
+    "caveats": [
+      "Fashionpedia formality is a derived vocabulary bridge, not ground truth; shoes default f2.",
+      "Street colours are median-RGB heuristics, dark-biased; directional evidence only.",
+      "FPI usage is product-level, not outfit-level; Party n is tiny.",
+      "No engine weights changed; validation report path."
+    ]
+  },
+  "street": {
+    "slotPairs": [
+      {
+        "pair": "top+bottom",
+        "a": "top",
+        "b": "bottom",
+        "n": 494,
+        "obs": 0.4265975820379965,
+        "expected": 282.48704663212436,
+        "lift": 1.7487527512839325
+      },
+      {
+        "pair": "bottom+shoes",
+        "a": "bottom",
+        "b": "shoes",
+        "n": 430,
+        "obs": 0.37132987910189985,
+        "expected": 402.1934369602763,
+        "lift": 1.0691372868982696
+      },
+      {
+        "pair": "shoes+accessory",
+        "a": "shoes",
+        "b": "accessory",
+        "n": 422,
+        "obs": 0.3644214162348877,
+        "expected": 418.83592400690844,
+        "lift": 1.007554452260975
+      },
+      {
+        "pair": "dress+shoes",
+        "a": "dress",
+        "b": "shoes",
+        "n": 383,
+        "obs": 0.33074265975820377,
+        "expected": 365.4412780656304,
+        "lift": 1.0480479983742181
+      },
+      {
+        "pair": "top+shoes",
+        "a": "top",
+        "b": "shoes",
+        "n": 376,
+        "obs": 0.32469775474956825,
+        "expected": 391.0984455958549,
+        "lift": 0.9613947696139478
+      },
+      {
+        "pair": "bottom+accessory",
+        "a": "bottom",
+        "b": "accessory",
+        "n": 333,
+        "obs": 0.28756476683937826,
+        "expected": 302.5215889464594,
+        "lift": 1.1007478876455812
+      },
+      {
+        "pair": "top+accessory",
+        "a": "top",
+        "b": "accessory",
+        "n": 312,
+        "obs": 0.2694300518134715,
+        "expected": 294.1761658031088,
+        "lift": 1.0605889812596871
+      },
+      {
+        "pair": "dress+accessory",
+        "a": "dress",
+        "b": "accessory",
+        "n": 247,
+        "obs": 0.21329879101899826,
+        "expected": 274.87737478411054,
+        "lift": 0.8985825049951619
+      },
+      {
+        "pair": "bottom+outerwear",
+        "a": "bottom",
+        "b": "outerwear",
+        "n": 223,
+        "obs": 0.192573402417962,
+        "expected": 158.27288428324698,
+        "lift": 1.4089589698821474
+      },
+      {
+        "pair": "outerwear+shoes",
+        "a": "outerwear",
+        "b": "shoes",
+        "n": 221,
+        "obs": 0.19084628670120898,
+        "expected": 219.12607944732298,
+        "lift": 1.008551791541214
+      },
+      {
+        "pair": "outerwear+accessory",
+        "a": "outerwear",
+        "b": "accessory",
+        "n": 202,
+        "obs": 0.17443868739205526,
+        "expected": 164.82210708117444,
+        "lift": 1.2255637522005198
+      },
+      {
+        "pair": "top+outerwear",
+        "a": "top",
+        "b": "outerwear",
+        "n": 183,
+        "obs": 0.15803108808290156,
+        "expected": 153.90673575129534,
+        "lift": 1.1890317802316186
+      },
+      {
+        "pair": "dress+outerwear",
+        "a": "dress",
+        "b": "outerwear",
+        "n": 57,
+        "obs": 0.04922279792746114,
+        "expected": 143.81001727115716,
+        "lift": 0.3963562558547306
+      },
+      {
+        "pair": "bottom+dress",
+        "a": "bottom",
+        "b": "dress",
+        "n": 28,
+        "obs": 0.024179620034542316,
+        "expected": 263.95509499136443,
+        "lift": 0.10607864947981417
+      },
+      {
+        "pair": "top+dress",
+        "a": "top",
+        "b": "dress",
+        "n": 14,
+        "obs": 0.012089810017271158,
+        "expected": 256.6735751295337,
+        "lift": 0.05454398643465622
+      }
+    ],
+    "categoryPairs": [
+      {
+        "pair": "dress + shoe",
+        "n": 366,
+        "lift": 1.0430943251345006
+      },
+      {
+        "pair": "shoe + top, t-shirt, sweatshirt",
+        "n": 305,
+        "lift": 0.9499743133874321
+      },
+      {
+        "pair": "pants + shoe",
+        "n": 247,
+        "lift": 1.1380088247347209
+      },
+      {
+        "pair": "pants + top, t-shirt, sweatshirt",
+        "n": 198,
+        "lift": 1.5821527887992601
+      },
+      {
+        "pair": "bag, wallet + shoe",
+        "n": 154,
+        "lift": 1.0833277647844972
+      },
+      {
+        "pair": "skirt + top, t-shirt, sweatshirt",
+        "n": 124,
+        "lift": 1.9144068474522038
+      },
+      {
+        "pair": "jacket + shoe",
+        "n": 121,
+        "lift": 0.974822070865539
+      },
+      {
+        "pair": "shoe + skirt",
+        "n": 121,
+        "lift": 1.0771182141045155
+      },
+      {
+        "pair": "belt + shoe",
+        "n": 106,
+        "lift": 0.9613947696139478
+      },
+      {
+        "pair": "jacket + pants",
+        "n": 94,
+        "lift": 1.9428489835257998
+      },
+      {
+        "pair": "bag, wallet + top, t-shirt, sweatshirt",
+        "n": 85,
+        "lift": 1.037033134910183
+      },
+      {
+        "pair": "jacket + top, t-shirt, sweatshirt",
+        "n": 85,
+        "lift": 1.1876636461261867
+      },
+      {
+        "pair": "glasses + shoe",
+        "n": 83,
+        "lift": 0.9207203755148962
+      },
+      {
+        "pair": "shorts + top, t-shirt, sweatshirt",
+        "n": 83,
+        "lift": 1.958392762541261
+      },
+      {
+        "pair": "belt + dress",
+        "n": 76,
+        "lift": 1.0938921619807591
+      },
+      {
+        "pair": "bag, wallet + dress",
+        "n": 74,
+        "lift": 0.8261062373469584
+      },
+      {
+        "pair": "coat + shoe",
+        "n": 74,
+        "lift": 1.036066208030565
+      },
+      {
+        "pair": "glasses + top, t-shirt, sweatshirt",
+        "n": 73,
+        "lift": 1.4044525668715735
+      },
+      {
+        "pair": "shirt, blouse + shoe",
+        "n": 72,
+        "lift": 1.0179474031206508
+      },
+      {
+        "pair": "bag, wallet + pants",
+        "n": 69,
+        "lift": 1.2452583183978805
+      },
+      {
+        "pair": "headband, head covering, hair accessory + shoe",
+        "n": 69,
+        "lift": 0.9476605586194627
+      },
+      {
+        "pair": "dress + headband, head covering, hair accessory",
+        "n": 64,
+        "lift": 1.394918125352908
+      },
+      {
+        "pair": "shoe + shorts",
+        "n": 63,
+        "lift": 0.8570925068728118
+      },
+      {
+        "pair": "bag, wallet + glasses",
+        "n": 58,
+        "lift": 2.5202251407129452
+      },
+      {
+        "pair": "pants + shirt, blouse",
+        "n": 55,
+        "lift": 1.99492576583349
+      },
+      {
+        "pair": "shoe + tights, stockings",
+        "n": 52,
+        "lift": 1.2094966456433536
+      },
+      {
+        "pair": "belt + top, t-shirt, sweatshirt",
+        "n": 50,
+        "lift": 0.7865031174864502
+      },
+      {
+        "pair": "shoe + sock",
+        "n": 50,
+        "lift": 1.4138158376675702
+      },
+      {
+        "pair": "shoe + watch",
+        "n": 50,
+        "lift": 0.879324484403001
+      },
+      {
+        "pair": "glasses + pants",
+        "n": 49,
+        "lift": 1.3944949619071023
+      },
+      {
+        "pair": "bag, wallet + jacket",
+        "n": 47,
+        "lift": 1.48319934595994
+      },
+      {
+        "pair": "coat + pants",
+        "n": 44,
+        "lift": 1.5804460436117747
+      },
+      {
+        "pair": "hat + shoe",
+        "n": 43,
+        "lift": 0.8379724681094545
+      },
+      {
+        "pair": "bag, wallet + belt",
+        "n": 41,
+        "lift": 1.4566037735849058
+      },
+      {
+        "pair": "belt + pants",
+        "n": 41,
+        "lift": 0.9540056664054494
+      },
+      {
+        "pair": "hat + top, t-shirt, sweatshirt",
+        "n": 39,
+        "lift": 1.3181367112252642
+      },
+      {
+        "pair": "top, t-shirt, sweatshirt + watch",
+        "n": 39,
+        "lift": 1.189538007691092
+      },
+      {
+        "pair": "coat + top, t-shirt, sweatshirt",
+        "n": 36,
+        "lift": 0.874163853299503
+      },
+      {
+        "pair": "bag, wallet + coat",
+        "n": 35,
+        "lift": 1.9194885152735022
+      },
+      {
+        "pair": "bag, wallet + watch",
+        "n": 35,
+        "lift": 2.411064842355741
+      },
+      {
+        "pair": "scarf + shoe",
+        "n": 34,
+        "lift": 1.0214819427148194
+      },
+      {
+        "pair": "headband, head covering, hair accessory + top, t-shirt, sweatshirt",
+        "n": 33,
+        "lift": 0.7860536871336008
+      },
+      {
+        "pair": "bag, wallet + skirt",
+        "n": 32,
+        "lift": 1.1158084914182476
+      },
+      {
+        "pair": "jacket + skirt",
+        "n": 30,
+        "lift": 1.1980136561142145
+      },
+      {
+        "pair": "dress + tights, stockings",
+        "n": 29,
+        "lift": 1.070444982787199
+      },
+      {
+        "pair": "jacket + shirt, blouse",
+        "n": 29,
+        "lift": 1.8393033190930002
+      },
+      {
+        "pair": "sock + top, t-shirt, sweatshirt",
+        "n": 28,
+        "lift": 1.3731419133528142
+      },
+      {
+        "pair": "belt + jacket",
+        "n": 27,
+        "lift": 1.0985559186254874
+      },
+      {
+        "pair": "dress + jacket",
+        "n": 27,
+        "lift": 0.3451984013072184
+      },
+      {
+        "pair": "glasses + jacket",
+        "n": 27,
+        "lift": 1.343618392780404
+      },
+      {
+        "pair": "pants + scarf",
+        "n": 26,
+        "lift": 2.003993610223642
+      },
+      {
+        "pair": "dress + glasses",
+        "n": 25,
+        "lift": 0.44010337488598356
+      },
+      {
+        "pair": "dress + watch",
+        "n": 25,
+        "lift": 0.6977248626241204
+      },
+      {
+        "pair": "glasses + watch",
+        "n": 25,
+        "lift": 2.7157598499061915
+      },
+      {
+        "pair": "headband, head covering, hair accessory + pants",
+        "n": 25,
+        "lift": 0.8808763121862163
+      },
+      {
+        "pair": "pants + sock",
+        "n": 25,
+        "lift": 1.8135688780304455
+      },
+      {
+        "pair": "belt + coat",
+        "n": 23,
+        "lift": 1.6263051840996519
+      },
+      {
+        "pair": "belt + skirt",
+        "n": 23,
+        "lift": 1.0340088516189145
+      },
+      {
+        "pair": "dress + pants",
+        "n": 23,
+        "lift": 0.16816729596282312
+      },
+      {
+        "pair": "bag, wallet + hat",
+        "n": 22,
+        "lift": 1.6793671720500989
+      },
+      {
+        "pair": "belt + glasses",
+        "n": 22,
+        "lift": 1.232510885341074
+      },
+      {
+        "pair": "glasses + shirt, blouse",
+        "n": 22,
+        "lift": 1.921266968325792
+      },
+      {
+        "pair": "pants + watch",
+        "n": 22,
+        "lift": 0.9925972103171511
+      },
+      {
+        "pair": "glasses + shorts",
+        "n": 21,
+        "lift": 1.7647314949201742
+      },
+      {
+        "pair": "hat + pants",
+        "n": 21,
+        "lift": 1.0499093342543822
+      },
+      {
+        "pair": "bag, wallet + scarf",
+        "n": 20,
+        "lift": 2.3536585365853657
+      },
+      {
+        "pair": "bag, wallet + tights, stockings",
+        "n": 20,
+        "lift": 1.822187254130606
+      },
+      {
+        "pair": "tights, stockings + top, t-shirt, sweatshirt",
+        "n": 20,
+        "lift": 0.8067999721312618
+      },
+      {
+        "pair": "bag, wallet + shorts",
+        "n": 19,
+        "lift": 1.012517257248044
+      },
+      {
+        "pair": "hat + jacket",
+        "n": 19,
+        "lift": 1.6610297448286275
+      },
+      {
+        "pair": "bag, wallet + shirt, blouse",
+        "n": 18,
+        "lift": 0.9968436154949785
+      },
+      {
+        "pair": "belt + headband, head covering, hair accessory",
+        "n": 18,
+        "lift": 1.2485175202156336
+      },
+      {
+        "pair": "shirt, blouse + shorts",
+        "n": 18,
+        "lift": 1.927857935627081
+      },
+      {
+        "pair": "shirt, blouse + skirt",
+        "n": 18,
+        "lift": 1.2614379084967322
+      },
+      {
+        "pair": "shirt, blouse + top, t-shirt, sweatshirt",
+        "n": 18,
+        "lift": 0.44136704357769024
+      },
+      {
+        "pair": "belt + shorts",
+        "n": 17,
+        "lift": 1.1680313278746886
+      },
+      {
+        "pair": "coat + dress",
+        "n": 17,
+        "lift": 0.3777197897079703
+      },
+      {
+        "pair": "jumpsuit + shoe",
+        "n": 17,
+        "lift": 1.1674079345312223
+      },
+      {
+        "pair": "skirt + tights, stockings",
+        "n": 17,
+        "lift": 1.9599761051373954
+      },
+      {
+        "pair": "belt + hat",
+        "n": 16,
+        "lift": 1.5747067822539522
+      },
+      {
+        "pair": "coat + glasses",
+        "n": 16,
+        "lift": 1.3837191934279311
+      },
+      {
+        "pair": "glasses + skirt",
+        "n": 16,
+        "lift": 0.8797720797720797
+      },
+      {
+        "pair": "headband, head covering, hair accessory + jacket",
+        "n": 16,
+        "lift": 0.9857940941739823
+      },
+      {
+        "pair": "jacket + tights, stockings",
+        "n": 16,
+        "lift": 1.6694899981978732
+      },
+      {
+        "pair": "scarf + top, t-shirt, sweatshirt",
+        "n": 16,
+        "lift": 0.8336933045356372
+      },
+      {
+        "pair": "shoe + vest",
+        "n": 16,
+        "lift": 1.0987368795587975
+      },
+      {
+        "pair": "shorts + watch",
+        "n": 16,
+        "lift": 2.1316152784169353
+      },
+      {
+        "pair": "dress + hat",
+        "n": 15,
+        "lift": 0.4638927465014422
+      },
+      {
+        "pair": "jacket + scarf",
+        "n": 15,
+        "lift": 2.021648044692737
+      },
+      {
+        "pair": "belt + shirt, blouse",
+        "n": 14,
+        "lift": 0.9996300406955236
+      },
+      {
+        "pair": "belt + watch",
+        "n": 14,
+        "lift": 1.2434422457432122
+      },
+      {
+        "pair": "coat + hat",
+        "n": 14,
+        "lift": 2.127000787194962
+      },
+      {
+        "pair": "coat + skirt",
+        "n": 14,
+        "lift": 0.9715929521754765
+      },
+      {
+        "pair": "hat + shorts",
+        "n": 14,
+        "lift": 2.066802651708312
+      },
+      {
+        "pair": "coat + tights, stockings",
+        "n": 13,
+        "lift": 2.357344190416536
+      },
+      {
+        "pair": "glove + shoe",
+        "n": 13,
+        "lift": 1.04151100041511
+      },
+      {
+        "pair": "shirt, blouse + watch",
+        "n": 13,
+        "lift": 1.7998565279770447
+      },
+      {
+        "pair": "hat + skirt",
+        "n": 12,
+        "lift": 1.1591591591591592
+      },
+      {
+        "pair": "jacket + sock",
+        "n": 12,
+        "lift": 1.5221820571804139
+      },
+      {
+        "pair": "jacket + watch",
+        "n": 12,
+        "lift": 0.9467229867829403
+      },
+      {
+        "pair": "shirt, blouse + sock",
+        "n": 12,
+        "lift": 2.6712802768166095
+      },
+      {
+        "pair": "shoe + sweater",
+        "n": 12,
+        "lift": 0.8240526596690981
+      },
+      {
+        "pair": "dress + scarf",
+        "n": 11,
+        "lift": 0.5244565217391305
+      },
+      {
+        "pair": "dress + top, t-shirt, sweatshirt",
+        "n": 11,
+        "lift": 0.054371302469715464
+      },
+      {
+        "pair": "jacket + shorts",
+        "n": 11,
+        "lift": 0.671339728048909
+      },
+      {
+        "pair": "pants + sweater",
+        "n": 11,
+        "lift": 1.937927886809676
+      },
+      {
+        "pair": "bag, wallet + headband, head covering, hair accessory",
+        "n": 10,
+        "lift": 0.537979094076655
+      },
+      {
+        "pair": "belt + tights, stockings",
+        "n": 10,
+        "lift": 1.1746804625684724
+      },
+      {
+        "pair": "coat + scarf",
+        "n": 10,
+        "lift": 2.342233009708738
+      },
+      {
+        "pair": "coat + shirt, blouse",
+        "n": 10,
+        "lift": 1.102227298686465
+      },
+      {
+        "pair": "dress + sock",
+        "n": 10,
+        "lift": 0.4487328528249245
+      },
+      {
+        "pair": "glasses + tights, stockings",
+        "n": 10,
+        "lift": 1.4367245657568237
+      },
+      {
+        "pair": "hat + shirt, blouse",
+        "n": 10,
+        "lift": 1.5341812400635932
+      },
+      {
+        "pair": "headband, head covering, hair accessory + skirt",
+        "n": 10,
+        "lift": 0.6807760141093475
+      },
+      {
+        "pair": "pants + vest",
+        "n": 10,
+        "lift": 1.7617526243724329
+      },
+      {
+        "pair": "cardigan + shoe",
+        "n": 9,
+        "lift": 1.0815691158156913
+      },
+      {
+        "pair": "glasses + hat",
+        "n": 9,
+        "lift": 1.0833679833679835
+      },
+      {
+        "pair": "glasses + sock",
+        "n": 9,
+        "lift": 1.571945701357466
+      },
+      {
+        "pair": "hat + tights, stockings",
+        "n": 9,
+        "lift": 2.2715780296425456
+      },
+      {
+        "pair": "shorts + tights, stockings",
+        "n": 9,
+        "lift": 1.5858186244674377
+      },
+      {
+        "pair": "skirt + watch",
+        "n": 9,
+        "lift": 0.7845528455284553
+      },
+      {
+        "pair": "belt + scarf",
+        "n": 8,
+        "lift": 1.2138364779874213
+      },
+      {
+        "pair": "belt + sock",
+        "n": 8,
+        "lift": 1.1424343322234556
+      },
+      {
+        "pair": "coat + shorts",
+        "n": 8,
+        "lift": 0.8485070525737314
+      },
+      {
+        "pair": "glasses + headband, head covering, hair accessory",
+        "n": 8,
+        "lift": 0.6786813186813186
+      },
+      {
+        "pair": "headband, head covering, hair accessory + scarf",
+        "n": 8,
+        "lift": 1.838095238095238
+      },
+      {
+        "pair": "headband, head covering, hair accessory + shirt, blouse",
+        "n": 8,
+        "lift": 0.8649859943977591
+      },
+      {
+        "pair": "headband, head covering, hair accessory + shorts",
+        "n": 8,
+        "lift": 0.8323450134770889
+      },
+      {
+        "pair": "scarf + shirt, blouse",
+        "n": 8,
+        "lift": 1.892156862745098
+      },
+      {
+        "pair": "skirt + sock",
+        "n": 8,
+        "lift": 1.121278140885984
+      },
+      {
+        "pair": "bag, wallet + sock",
+        "n": 7,
+        "lift": 0.7753228120516499
+      },
+      {
+        "pair": "bag, wallet + sweater",
+        "n": 7,
+        "lift": 1.8829268292682928
+      },
+      {
+        "pair": "coat + headband, head covering, hair accessory",
+        "n": 7,
+        "lift": 0.7495145631067962
+      },
+      {
+        "pair": "glasses + scarf",
+        "n": 7,
+        "lift": 1.2990384615384614
+      },
+      {
+        "pair": "glove + pants",
+        "n": 7,
+        "lift": 1.4387646432374868
+      },
+      {
+        "pair": "glove + top, t-shirt, sweatshirt",
+        "n": 7,
+        "lift": 0.9726421886249099
+      },
+      {
+        "pair": "hat + sock",
+        "n": 7,
+        "lift": 2.1478537360890306
+      },
+      {
+        "pair": "hat + watch",
+        "n": 7,
+        "lift": 1.335860250494397
+      },
+      {
+        "pair": "shirt, blouse + tights, stockings",
+        "n": 7,
+        "lift": 1.2817836812144214
+      },
+      {
+        "pair": "shirt, blouse + vest",
+        "n": 7,
+        "lift": 3.784313725490197
+      },
+      {
+        "pair": "shorts + sock",
+        "n": 7,
+        "lift": 1.4994450610432852
+      },
+      {
+        "pair": "bag, wallet + glove",
+        "n": 6,
+        "lift": 1.8829268292682928
+      },
+      {
+        "pair": "cardigan + top, t-shirt, sweatshirt",
+        "n": 6,
+        "lift": 1.2505399568034556
+      },
+      {
+        "pair": "top, t-shirt, sweatshirt + vest",
+        "n": 6,
+        "lift": 0.7145942610305461
+      },
+      {
+        "pair": "cardigan + pants",
+        "n": 5,
+        "lift": 1.5415335463258786
+      },
+      {
+        "pair": "coat + glove",
+        "n": 5,
+        "lift": 3.1229773462783172
+      },
+      {
+        "pair": "coat + sweater",
+        "n": 5,
+        "lift": 2.676837725381415
+      },
+      {
+        "pair": "dress + glove",
+        "n": 5,
+        "lift": 0.6357048748353097
+      },
+      {
+        "pair": "glasses + sweater",
+        "n": 5,
+        "lift": 2.120879120879121
+      },
+      {
+        "pair": "glove + headband, head covering, hair accessory",
+        "n": 5,
+        "lift": 3.0634920634920633
+      },
+      {
+        "pair": "headband, head covering, hair accessory + tights, stockings",
+        "n": 5,
+        "lift": 0.8894009216589861
+      },
+      {
+        "pair": "jacket + sweater",
+        "n": 5,
+        "lift": 1.5403032721468473
+      },
+      {
+        "pair": "scarf + shorts",
+        "n": 5,
+        "lift": 1.1379716981132078
+      },
+      {
+        "pair": "skirt + sweater",
+        "n": 5,
+        "lift": 1.7019400352733687
+      }
+    ],
+    "patternStats": {
+      "outfitsWithPatternPairs": 632,
+      "pairs": 1026,
+      "observed": {
+        "plainPlain": 694,
+        "plainPattern": 303,
+        "patternPattern": 29
+      },
+      "expected": {
+        "plainPlain": 696.7546296296297,
+        "plainPattern": 297.49074074074076,
+        "patternPattern": 31.75462962962963
+      },
+      "lift": {
+        "plainPlain": 0.9960464853587067,
+        "plainPattern": 1.0185190948986895,
+        "patternPattern": 0.9132526607377168
+      },
+      "sameColor": {
+        "patternPattern": {
+          "n": 29,
+          "same": 12,
+          "rate": 0.41379310344827586
+        },
+        "plainPattern": {
+          "n": 303,
+          "same": 87,
+          "rate": 0.2871287128712871
+        }
+      }
+    },
+    "colors": {
+      "colorCounts": {
+        "black": 1699,
+        "white": 265,
+        "cream": 270,
+        "grey": 916,
+        "navy": 228,
+        "tan": 302,
+        "brown": 606,
+        "red": 85,
+        "orange": 12,
+        "yellow": 23,
+        "green": 8,
+        "teal": 65,
+        "blue": 17,
+        "purple": 16,
+        "pink": 70,
+        "rust": 101
+      },
+      "bySlot": [
+        {
+          "slot": "top",
+          "n": 600,
+          "top": [
+            {
+              "color": "black",
+              "share": 0.27166666666666667
+            },
+            {
+              "color": "grey",
+              "share": 0.21
+            },
+            {
+              "color": "white",
+              "share": 0.14
+            },
+            {
+              "color": "cream",
+              "share": 0.10333333333333333
+            },
+            {
+              "color": "brown",
+              "share": 0.07333333333333333
+            },
+            {
+              "color": "navy",
+              "share": 0.051666666666666666
+            }
+          ]
+        },
+        {
+          "slot": "bottom",
+          "n": 582,
+          "top": [
+            {
+              "color": "black",
+              "share": 0.4209621993127148
+            },
+            {
+              "color": "grey",
+              "share": 0.19759450171821305
+            },
+            {
+              "color": "navy",
+              "share": 0.09621993127147767
+            },
+            {
+              "color": "brown",
+              "share": 0.07903780068728522
+            },
+            {
+              "color": "white",
+              "share": 0.061855670103092786
+            },
+            {
+              "color": "cream",
+              "share": 0.044673539518900345
+            }
+          ]
+        },
+        {
+          "slot": "dress",
+          "n": 529,
+          "top": [
+            {
+              "color": "black",
+              "share": 0.2646502835538752
+            },
+            {
+              "color": "grey",
+              "share": 0.1833648393194707
+            },
+            {
+              "color": "cream",
+              "share": 0.11531190926275993
+            },
+            {
+              "color": "white",
+              "share": 0.07939508506616257
+            },
+            {
+              "color": "brown",
+              "share": 0.07750472589792061
+            },
+            {
+              "color": "tan",
+              "share": 0.07183364839319471
+            }
+          ]
+        },
+        {
+          "slot": "outerwear",
+          "n": 326,
+          "top": [
+            {
+              "color": "black",
+              "share": 0.37423312883435583
+            },
+            {
+              "color": "grey",
+              "share": 0.17484662576687116
+            },
+            {
+              "color": "brown",
+              "share": 0.1411042944785276
+            },
+            {
+              "color": "navy",
+              "share": 0.06748466257668712
+            },
+            {
+              "color": "tan",
+              "share": 0.06134969325153374
+            },
+            {
+              "color": "cream",
+              "share": 0.05214723926380368
+            }
+          ]
+        },
+        {
+          "slot": "shoes",
+          "n": 1561,
+          "top": [
+            {
+              "color": "black",
+              "share": 0.395900064061499
+            },
+            {
+              "color": "grey",
+              "share": 0.19474695707879563
+            },
+            {
+              "color": "brown",
+              "share": 0.16591928251121077
+            },
+            {
+              "color": "tan",
+              "share": 0.0877642536835362
+            },
+            {
+              "color": "cream",
+              "share": 0.04356181934657271
+            },
+            {
+              "color": "white",
+              "share": 0.03010890454836643
+            }
+          ]
+        },
+        {
+          "slot": "accessory",
+          "n": 1085,
+          "top": [
+            {
+              "color": "black",
+              "share": 0.37880184331797234
+            },
+            {
+              "color": "grey",
+              "share": 0.2
+            },
+            {
+              "color": "brown",
+              "share": 0.15668202764976957
+            },
+            {
+              "color": "tan",
+              "share": 0.05806451612903226
+            },
+            {
+              "color": "navy",
+              "share": 0.04055299539170507
+            },
+            {
+              "color": "white",
+              "share": 0.03963133640552995
+            }
+          ]
+        }
+      ],
+      "pairs": [
+        {
+          "pair": "black + white",
+          "a": "black",
+          "b": "white",
+          "n": 243,
+          "expected": 372.2106036942451,
+          "lift": 0.652856199120039,
+          "pmi": -0.6151628422623917
+        },
+        {
+          "pair": "black + cream",
+          "a": "black",
+          "b": "cream",
+          "n": 216,
+          "expected": 379.2334452733818,
+          "lift": 0.5695700173392932,
+          "pmi": -0.8120548913049735
+        },
+        {
+          "pair": "black + grey",
+          "a": "black",
+          "b": "grey",
+          "n": 1058,
+          "expected": 1286.5845772978435,
+          "lift": 0.822332257566829,
+          "pmi": -0.2822066724005292
+        },
+        {
+          "pair": "black + navy",
+          "a": "black",
+          "b": "navy",
+          "n": 254,
+          "expected": 320.24157600863344,
+          "lift": 0.7931512302860775,
+          "pmi": -0.3343321238101865
+        },
+        {
+          "pair": "black + tan",
+          "a": "black",
+          "b": "tan",
+          "n": 210,
+          "expected": 424.1796313798566,
+          "lift": 0.4950732766608097,
+          "pmi": -1.014286018076567
+        },
+        {
+          "pair": "black + brown",
+          "a": "black",
+          "b": "brown",
+          "n": 764,
+          "expected": 851.168399391368,
+          "lift": 0.8975897137937708,
+          "pmi": -0.1558719518548132
+        },
+        {
+          "pair": "black + red",
+          "a": "black",
+          "b": "red",
+          "n": 74,
+          "expected": 119.3883068453239,
+          "lift": 0.6198261953398192,
+          "pmi": -0.690064366926363
+        },
+        {
+          "pair": "black + orange",
+          "a": "black",
+          "b": "orange",
+          "n": 11,
+          "expected": 16.854819789928076,
+          "lift": 0.652632311534607,
+          "pmi": -0.6156576785014698
+        },
+        {
+          "pair": "black + yellow",
+          "a": "black",
+          "b": "yellow",
+          "n": 28,
+          "expected": 32.30507126402882,
+          "lift": 0.8667369829076202,
+          "pmi": -0.2063338304170198
+        },
+        {
+          "pair": "black + green",
+          "a": "black",
+          "b": "green",
+          "n": 1,
+          "expected": 11.236546526618719,
+          "lift": 0.08899531520926458,
+          "pmi": -3.490126796417611
+        },
+        {
+          "pair": "black + teal",
+          "a": "black",
+          "b": "teal",
+          "n": 60,
+          "expected": 91.2969405287771,
+          "lift": 0.6571961738530308,
+          "pmi": -0.605604013837547
+        },
+        {
+          "pair": "black + blue",
+          "a": "black",
+          "b": "blue",
+          "n": 10,
+          "expected": 23.877661369064775,
+          "lift": 0.4188014833377157,
+          "pmi": -1.255661542780588
+        },
+        {
+          "pair": "black + purple",
+          "a": "black",
+          "b": "purple",
+          "n": 6,
+          "expected": 22.473093053237438,
+          "lift": 0.26698594562779376,
+          "pmi": -1.9051642956964547
+        },
+        {
+          "pair": "black + pink",
+          "a": "black",
+          "b": "pink",
+          "n": 84,
+          "expected": 98.31978210791378,
+          "lift": 0.8543550260089401,
+          "pmi": -0.22709239058381697
+        },
+        {
+          "pair": "black + rust",
+          "a": "black",
+          "b": "rust",
+          "n": 119,
+          "expected": 141.86139989856133,
+          "lift": 0.8388469314774245,
+          "pmi": -0.25352051586146235
+        },
+        {
+          "pair": "white + cream",
+          "a": "white",
+          "b": "cream",
+          "n": 68,
+          "expected": 59.15059623157514,
+          "lift": 1.149608023117457,
+          "pmi": 0.20114203551555662
+        },
+        {
+          "pair": "white + grey",
+          "a": "white",
+          "b": "grey",
+          "n": 260,
+          "expected": 200.67387462267715,
+          "lift": 1.2956345238704965,
+          "pmi": 0.3736588162475587
+        },
+        {
+          "pair": "white + navy",
+          "a": "white",
+          "b": "navy",
+          "n": 40,
+          "expected": 49.94939237333012,
+          "lift": 0.8008105424192812,
+          "pmi": -0.32046712796133126
+        },
+        {
+          "pair": "white + tan",
+          "a": "white",
+          "b": "tan",
+          "n": 43,
+          "expected": 66.16103726642848,
+          "lift": 0.6499293508177677,
+          "pmi": -0.6216451933069327
+        },
+        {
+          "pair": "white + brown",
+          "a": "white",
+          "b": "brown",
+          "n": 77,
+          "expected": 132.76022709753533,
+          "lift": 0.5799929819601031,
+          "pmi": -0.7858926514620017
+        },
+        {
+          "pair": "white + red",
+          "a": "white",
+          "b": "red",
+          "n": 12,
+          "expected": 18.621483998829213,
+          "lift": 0.6444169541350451,
+          "pmi": -0.6339336441004976
+        },
+        {
+          "pair": "white + orange",
+          "a": "white",
+          "b": "orange",
+          "n": 3,
+          "expected": 2.628915388070006,
+          "lift": 1.1411550229474758,
+          "pmi": 0.19049479131604824
+        },
+        {
+          "pair": "white + yellow",
+          "a": "white",
+          "b": "yellow",
+          "n": 1,
+          "expected": 5.0387544938008455,
+          "lift": 0.1984617431213001,
+          "pmi": -2.333067164740965
+        },
+        {
+          "pair": "white + green",
+          "a": "white",
+          "b": "green",
+          "n": 6,
+          "expected": 1.7526102587133376,
+          "lift": 3.423465068842427,
+          "pmi": 1.7754572920372043
+        },
+        {
+          "pair": "white + teal",
+          "a": "white",
+          "b": "teal",
+          "n": 25,
+          "expected": 14.239958352045868,
+          "lift": 1.7556231122268857,
+          "pmi": 0.8119831680623183
+        },
+        {
+          "pair": "white + blue",
+          "a": "white",
+          "b": "blue",
+          "n": 5,
+          "expected": 3.7242967997658423,
+          "lift": 1.3425353211146773,
+          "pmi": 0.42496004495307105
+        },
+        {
+          "pair": "white + purple",
+          "a": "white",
+          "b": "purple",
+          "n": 2,
+          "expected": 3.5052205174266753,
+          "lift": 0.5705775114737378,
+          "pmi": -0.809505208683952
+        },
+        {
+          "pair": "white + pink",
+          "a": "white",
+          "b": "pink",
+          "n": 15,
+          "expected": 15.335339763741702,
+          "lift": 0.9781328768121221,
+          "pmi": -0.0318976300203997
+        },
+        {
+          "pair": "white + rust",
+          "a": "white",
+          "b": "rust",
+          "n": 11,
+          "expected": 22.126704516255884,
+          "lift": 0.4971368416800885,
+          "pmi": -1.0082850727984491
+        },
+        {
+          "pair": "cream + grey",
+          "a": "cream",
+          "b": "grey",
+          "n": 203,
+          "expected": 204.46017414385975,
+          "lift": 0.9928583933278256,
+          "pmi": -0.010340127195989037
+        },
+        {
+          "pair": "cream + navy",
+          "a": "cream",
+          "b": "navy",
+          "n": 29,
+          "expected": 50.891833738864655,
+          "lift": 0.569836020230757,
+          "pmi": -0.811381275321391
+        },
+        {
+          "pair": "cream + tan",
+          "a": "cream",
+          "b": "tan",
+          "n": 89,
+          "expected": 67.40935872428562,
+          "lift": 1.320291450390788,
+          "pmi": 0.40085643535709764
+        },
+        {
+          "pair": "cream + brown",
+          "a": "cream",
+          "b": "brown",
+          "n": 128,
+          "expected": 135.26513704277184,
+          "lift": 0.9462896559926262,
+          "pmi": -0.07964623975717232
+        },
+        {
+          "pair": "cream + red",
+          "a": "cream",
+          "b": "red",
+          "n": 5,
+          "expected": 18.972832753524106,
+          "lift": 0.2635347111817699,
+          "pmi": -1.923935097534561
+        },
+        {
+          "pair": "cream + orange",
+          "a": "cream",
+          "b": "orange",
+          "n": 2,
+          "expected": 2.6785175652034026,
+          "lift": 0.7466816816816817,
+          "pmi": -0.42143475700537736
+        },
+        {
+          "pair": "cream + yellow",
+          "a": "cream",
+          "b": "yellow",
+          "n": 4,
+          "expected": 5.133825333306522,
+          "lift": 0.7791461026243635,
+          "pmi": -0.3600342123412341
+        },
+        {
+          "pair": "cream + green",
+          "a": "cream",
+          "b": "green",
+          "n": 1,
+          "expected": 1.7856783768022686,
+          "lift": 0.5600112612612612,
+          "pmi": -0.8364722562842213
+        },
+        {
+          "pair": "cream + teal",
+          "a": "cream",
+          "b": "teal",
+          "n": 2,
+          "expected": 14.508636811518432,
+          "lift": 0.13784892584892583,
+          "pmi": -2.858840069312676
+        },
+        {
+          "pair": "cream + blue",
+          "a": "cream",
+          "b": "blue",
+          "n": 5,
+          "expected": 3.7945665507048205,
+          "lift": 1.31767355590885,
+          "pmi": 0.39799299735280164
+        },
+        {
+          "pair": "cream + purple",
+          "a": "cream",
+          "b": "purple",
+          "n": 0,
+          "expected": 3.571356753604537,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "cream + pink",
+          "a": "cream",
+          "b": "pink",
+          "n": 13,
+          "expected": 15.624685797019849,
+          "lift": 0.8320167310167309,
+          "pmi": -0.2653155550880957
+        },
+        {
+          "pair": "cream + rust",
+          "a": "cream",
+          "b": "rust",
+          "n": 16,
+          "expected": 22.54418950712864,
+          "lift": 0.7097172419944696,
+          "pmi": -0.49468373903601615
+        },
+        {
+          "pair": "grey + navy",
+          "a": "grey",
+          "b": "navy",
+          "n": 171,
+          "expected": 172.655258165926,
+          "lift": 0.9904129293048506,
+          "pmi": -0.013897946609178227
+        },
+        {
+          "pair": "grey + tan",
+          "a": "grey",
+          "b": "tan",
+          "n": 176,
+          "expected": 228.69249107942827,
+          "lift": 0.7695923865680077,
+          "pmi": -0.3778335680181158
+        },
+        {
+          "pair": "grey + brown",
+          "a": "grey",
+          "b": "brown",
+          "n": 347,
+          "expected": 458.8995019673297,
+          "lift": 0.7561568459159145,
+          "pmi": -0.4032425782250245
+        },
+        {
+          "pair": "grey + red",
+          "a": "grey",
+          "b": "red",
+          "n": 26,
+          "expected": 64.367091860104,
+          "lift": 0.40393311626550765,
+          "pmi": -1.307811665326944
+        },
+        {
+          "pair": "grey + orange",
+          "a": "grey",
+          "b": "orange",
+          "n": 10,
+          "expected": 9.08711885083821,
+          "lift": 1.100458810338723,
+          "pmi": 0.13810514683587186
+        },
+        {
+          "pair": "grey + yellow",
+          "a": "grey",
+          "b": "yellow",
+          "n": 7,
+          "expected": 17.416977797439902,
+          "lift": 0.4019066959497945,
+          "pmi": -1.315067481329743
+        },
+        {
+          "pair": "grey + green",
+          "a": "grey",
+          "b": "green",
+          "n": 6,
+          "expected": 6.0580792338921405,
+          "lift": 0.9904129293048506,
+          "pmi": -0.013897946609178227
+        },
+        {
+          "pair": "grey + teal",
+          "a": "grey",
+          "b": "teal",
+          "n": 56,
+          "expected": 49.221893775373644,
+          "lift": 1.1377051085348027,
+          "pmi": 0.18612666169881512
+        },
+        {
+          "pair": "grey + blue",
+          "a": "grey",
+          "b": "blue",
+          "n": 12,
+          "expected": 12.873418372020797,
+          "lift": 0.9321533452280948,
+          "pmi": -0.10136078785951745
+        },
+        {
+          "pair": "grey + purple",
+          "a": "grey",
+          "b": "purple",
+          "n": 0,
+          "expected": 12.116158467784281,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "grey + pink",
+          "a": "grey",
+          "b": "pink",
+          "n": 55,
+          "expected": 53.00819329655623,
+          "lift": 1.0375754497479388,
+          "pmi": 0.053216249249358874
+        },
+        {
+          "pair": "grey + rust",
+          "a": "grey",
+          "b": "rust",
+          "n": 50,
+          "expected": 76.48325032788827,
+          "lift": 0.6537379071319146,
+          "pmi": -0.6132157403074044
+        },
+        {
+          "pair": "navy + tan",
+          "a": "navy",
+          "b": "tan",
+          "n": 33,
+          "expected": 56.92345847828563,
+          "lift": 0.57972584382919,
+          "pmi": -0.7865572933647573
+        },
+        {
+          "pair": "navy + brown",
+          "a": "navy",
+          "b": "brown",
+          "n": 74,
+          "expected": 114.2238935027851,
+          "lift": 0.6478504429390307,
+          "pmi": -0.6262672912421332
+        },
+        {
+          "pair": "navy + red",
+          "a": "navy",
+          "b": "red",
+          "n": 14,
+          "expected": 16.02150321408702,
+          "lift": 0.8738256212869215,
+          "pmi": -0.1945826874782297
+        },
+        {
+          "pair": "navy + orange",
+          "a": "navy",
+          "b": "orange",
+          "n": 0,
+          "expected": 2.261859277282873,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "navy + yellow",
+          "a": "navy",
+          "b": "yellow",
+          "n": 3,
+          "expected": 4.3352302814588395,
+          "lift": 0.6920047621992703,
+          "pmi": -0.5311461287339885
+        },
+        {
+          "pair": "navy + green",
+          "a": "navy",
+          "b": "green",
+          "n": 0,
+          "expected": 1.5079061848552486,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "navy + teal",
+          "a": "navy",
+          "b": "teal",
+          "n": 16,
+          "expected": 12.251737751948896,
+          "lift": 1.3059371922529817,
+          "pmi": 0.3850855135734135
+        },
+        {
+          "pair": "navy + blue",
+          "a": "navy",
+          "b": "blue",
+          "n": 8,
+          "expected": 3.2043006428174032,
+          "lift": 2.4966446322483478,
+          "pmi": 1.3199904853515287
+        },
+        {
+          "pair": "navy + purple",
+          "a": "navy",
+          "b": "purple",
+          "n": 8,
+          "expected": 3.0158123697104973,
+          "lift": 2.6526849217638695,
+          "pmi": 1.4074533266018683
+        },
+        {
+          "pair": "navy + pink",
+          "a": "navy",
+          "b": "pink",
+          "n": 35,
+          "expected": 13.194179117483426,
+          "lift": 2.6526849217638695,
+          "pmi": 1.4074533266018683
+        },
+        {
+          "pair": "navy + rust",
+          "a": "navy",
+          "b": "rust",
+          "n": 18,
+          "expected": 19.037315583797515,
+          "lift": 0.9455114572623693,
+          "pmi": -0.08083315470761421
+        },
+        {
+          "pair": "tan + brown",
+          "a": "tan",
+          "b": "brown",
+          "n": 164,
+          "expected": 151.2965606922855,
+          "lift": 1.0839638340064541,
+          "pmi": 0.11631662258666352
+        },
+        {
+          "pair": "tan + red",
+          "a": "tan",
+          "b": "red",
+          "n": 7,
+          "expected": 21.2214647835714,
+          "lift": 0.32985470472420225,
+          "pmi": -1.6000974126385665
+        },
+        {
+          "pair": "tan + orange",
+          "a": "tan",
+          "b": "orange",
+          "n": 5,
+          "expected": 2.995971498857138,
+          "lift": 1.6689077322355472,
+          "pmi": 0.7389041956077373
+        },
+        {
+          "pair": "tan + yellow",
+          "a": "tan",
+          "b": "yellow",
+          "n": 2,
+          "expected": 5.742278706142848,
+          "lift": 0.3482937875969838,
+          "pmi": -1.5216233546154816
+        },
+        {
+          "pair": "tan + green",
+          "a": "tan",
+          "b": "green",
+          "n": 2,
+          "expected": 1.9973143325714255,
+          "lift": 1.0013446393413283,
+          "pmi": 0.0019386014415311561
+        },
+        {
+          "pair": "tan + teal",
+          "a": "tan",
+          "b": "teal",
+          "n": 8,
+          "expected": 16.228178952142834,
+          "lift": 0.49296966859880775,
+          "pmi": -1.0204292115869236
+        },
+        {
+          "pair": "tan + blue",
+          "a": "tan",
+          "b": "blue",
+          "n": 2,
+          "expected": 4.244292956714279,
+          "lift": 0.4712210067488604,
+          "pmi": -1.085524239808808
+        },
+        {
+          "pair": "tan + purple",
+          "a": "tan",
+          "b": "purple",
+          "n": 0,
+          "expected": 3.994628665142851,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "tan + pink",
+          "a": "tan",
+          "b": "pink",
+          "n": 11,
+          "expected": 17.476500409999975,
+          "lift": 0.6294166304431206,
+          "pmi": -0.6679127968661382
+        },
+        {
+          "pair": "tan + rust",
+          "a": "tan",
+          "b": "rust",
+          "n": 30,
+          "expected": 25.216093448714247,
+          "lift": 1.1897164031778158,
+          "pmi": 0.2506177142982549
+        },
+        {
+          "pair": "brown + red",
+          "a": "brown",
+          "b": "red",
+          "n": 39,
+          "expected": 42.583469069020765,
+          "lift": 0.9158483527208046,
+          "pmi": -0.1268193599817948
+        },
+        {
+          "pair": "brown + orange",
+          "a": "brown",
+          "b": "orange",
+          "n": 10,
+          "expected": 6.011783868567637,
+          "lift": 1.6633997859245384,
+          "pmi": 0.734134951459865
+        },
+        {
+          "pair": "brown + yellow",
+          "a": "brown",
+          "b": "yellow",
+          "n": 16,
+          "expected": 11.52258574808797,
+          "lift": 1.3885772125978757,
+          "pmi": 0.4736074012366461
+        },
+        {
+          "pair": "brown + green",
+          "a": "brown",
+          "b": "green",
+          "n": 4,
+          "expected": 4.0078559123784245,
+          "lift": 0.998039871554723,
+          "pmi": -0.002830642706341339
+        },
+        {
+          "pair": "brown + teal",
+          "a": "brown",
+          "b": "teal",
+          "n": 18,
+          "expected": 32.5638292880747,
+          "lift": 0.5527605442456928,
+          "pmi": -0.8552734542924834
+        },
+        {
+          "pair": "brown + blue",
+          "a": "brown",
+          "b": "blue",
+          "n": 7,
+          "expected": 8.516693813804153,
+          "lift": 0.8219151883391835,
+          "pmi": -0.2829385618990768
+        },
+        {
+          "pair": "brown + purple",
+          "a": "brown",
+          "b": "purple",
+          "n": 4,
+          "expected": 8.015711824756849,
+          "lift": 0.4990199357773615,
+          "pmi": -1.0028306427063414
+        },
+        {
+          "pair": "brown + pink",
+          "a": "brown",
+          "b": "pink",
+          "n": 34,
+          "expected": 35.06873923331121,
+          "lift": 0.9695244466531595,
+          "pmi": -0.04465081840096829
+        },
+        {
+          "pair": "brown + rust",
+          "a": "brown",
+          "b": "rust",
+          "n": 67,
+          "expected": 50.59918089377761,
+          "lift": 1.3241321068151772,
+          "pmi": 0.4050470649996366
+        },
+        {
+          "pair": "red + orange",
+          "a": "red",
+          "b": "orange",
+          "n": 1,
+          "expected": 0.8432370112677378,
+          "lift": 1.185906200317965,
+          "pmi": 0.24598990390775174
+        },
+        {
+          "pair": "red + yellow",
+          "a": "red",
+          "b": "yellow",
+          "n": 0,
+          "expected": 1.6162042715964973,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "red + green",
+          "a": "red",
+          "b": "green",
+          "n": 0,
+          "expected": 0.5621580075118252,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "red + teal",
+          "a": "red",
+          "b": "teal",
+          "n": 7,
+          "expected": 4.56753381103358,
+          "lift": 1.5325557050262932,
+          "pmi": 0.6159395136580575
+        },
+        {
+          "pair": "red + blue",
+          "a": "red",
+          "b": "blue",
+          "n": 3,
+          "expected": 1.1945857659626284,
+          "lift": 2.511330777143926,
+          "pmi": 1.3284520640997248
+        },
+        {
+          "pair": "red + purple",
+          "a": "red",
+          "b": "purple",
+          "n": 2,
+          "expected": 1.1243160150236504,
+          "lift": 1.7788593004769475,
+          "pmi": 0.830952404628908
+        },
+        {
+          "pair": "red + pink",
+          "a": "red",
+          "b": "pink",
+          "n": 6,
+          "expected": 4.91888256572847,
+          "lift": 1.2197892346127641,
+          "pmi": 0.2866318884050978
+        },
+        {
+          "pair": "red + rust",
+          "a": "red",
+          "b": "rust",
+          "n": 25,
+          "expected": 7.097244844836793,
+          "lift": 3.522493664310787,
+          "pmi": 1.8165971116518378
+        },
+        {
+          "pair": "orange + yellow",
+          "a": "orange",
+          "b": "yellow",
+          "n": 0,
+          "expected": 0.22817001481362315,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "orange + green",
+          "a": "orange",
+          "b": "green",
+          "n": 0,
+          "expected": 0.07936348341343415,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "orange + teal",
+          "a": "orange",
+          "b": "teal",
+          "n": 0,
+          "expected": 0.6448283027341525,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "orange + blue",
+          "a": "orange",
+          "b": "blue",
+          "n": 1,
+          "expected": 0.16864740225354755,
+          "lift": 5.929531001589826,
+          "pmi": 2.567917998795114
+        },
+        {
+          "pair": "orange + purple",
+          "a": "orange",
+          "b": "purple",
+          "n": 0,
+          "expected": 0.1587269668268683,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "orange + pink",
+          "a": "orange",
+          "b": "pink",
+          "n": 1,
+          "expected": 0.6944304798675487,
+          "lift": 1.4400289575289578,
+          "pmi": 0.5260978231004872
+        },
+        {
+          "pair": "orange + rust",
+          "a": "orange",
+          "b": "rust",
+          "n": 3,
+          "expected": 1.001963978094606,
+          "lift": 2.9941196146641698,
+          "pmi": 1.5821318580148154
+        },
+        {
+          "pair": "yellow + green",
+          "a": "yellow",
+          "b": "green",
+          "n": 0,
+          "expected": 0.1521133432090821,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "yellow + teal",
+          "a": "yellow",
+          "b": "teal",
+          "n": 0,
+          "expected": 1.235920913573792,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "yellow + blue",
+          "a": "yellow",
+          "b": "blue",
+          "n": 0,
+          "expected": 0.32324085431929944,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "yellow + purple",
+          "a": "yellow",
+          "b": "purple",
+          "n": 12,
+          "expected": 0.3042266864181642,
+          "lift": 39.4442714453584,
+          "pmi": 5.301743885430753
+        },
+        {
+          "pair": "yellow + pink",
+          "a": "yellow",
+          "b": "pink",
+          "n": 3,
+          "expected": 1.3309917530794684,
+          "lift": 2.253958368306195,
+          "pmi": 1.172460868485787
+        },
+        {
+          "pair": "yellow + rust",
+          "a": "yellow",
+          "b": "rust",
+          "n": 1,
+          "expected": 1.9204309580146615,
+          "lift": 0.5207164547242034,
+          "pmi": -0.9414300980421978
+        },
+        {
+          "pair": "green + teal",
+          "a": "green",
+          "b": "teal",
+          "n": 1,
+          "expected": 0.4298855351561016,
+          "lift": 2.3262006237006236,
+          "pmi": 1.2179755277381552
+        },
+        {
+          "pair": "green + blue",
+          "a": "green",
+          "b": "blue",
+          "n": 0,
+          "expected": 0.11243160150236503,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "green + purple",
+          "a": "green",
+          "b": "purple",
+          "n": 0,
+          "expected": 0.10581797788457886,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "green + pink",
+          "a": "green",
+          "b": "pink",
+          "n": 3,
+          "expected": 0.46295365324503246,
+          "lift": 6.48013030888031,
+          "pmi": 2.6960228245427995
+        },
+        {
+          "pair": "green + rust",
+          "a": "green",
+          "b": "rust",
+          "n": 1,
+          "expected": 0.667975985396404,
+          "lift": 1.4970598073320847,
+          "pmi": 0.582131858014815
+        },
+        {
+          "pair": "teal + blue",
+          "a": "teal",
+          "b": "blue",
+          "n": 2,
+          "expected": 0.913506762206716,
+          "lift": 2.1893652928947045,
+          "pmi": 1.1305126864878157
+        },
+        {
+          "pair": "teal + purple",
+          "a": "teal",
+          "b": "purple",
+          "n": 1,
+          "expected": 0.8597710703122032,
+          "lift": 1.1631003118503118,
+          "pmi": 0.21797552773815515
+        },
+        {
+          "pair": "teal + pink",
+          "a": "teal",
+          "b": "pink",
+          "n": 2,
+          "expected": 3.7614984326158893,
+          "lift": 0.5317029997029997,
+          "pmi": -0.9113074892068113
+        },
+        {
+          "pair": "teal + rust",
+          "a": "teal",
+          "b": "rust",
+          "n": 6,
+          "expected": 5.427304881345783,
+          "lift": 1.1055210884913855,
+          "pmi": 0.14472654570751664
+        },
+        {
+          "pair": "blue + purple",
+          "a": "blue",
+          "b": "purple",
+          "n": 0,
+          "expected": 0.22486320300473006,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "blue + pink",
+          "a": "blue",
+          "b": "pink",
+          "n": 3,
+          "expected": 0.9837765131456939,
+          "lift": 3.049473086531911,
+          "pmi": 1.6085599832924604
+        },
+        {
+          "pair": "blue + rust",
+          "a": "blue",
+          "b": "rust",
+          "n": 2,
+          "expected": 1.4194489689673584,
+          "lift": 1.4089974657243152,
+          "pmi": 0.49466901676447583
+        },
+        {
+          "pair": "purple + pink",
+          "a": "purple",
+          "b": "pink",
+          "n": 6,
+          "expected": 0.9259073064900649,
+          "lift": 6.48013030888031,
+          "pmi": 2.6960228245427995
+        },
+        {
+          "pair": "purple + rust",
+          "a": "purple",
+          "b": "rust",
+          "n": 0,
+          "expected": 1.335951970792808,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "pink + rust",
+          "a": "pink",
+          "b": "rust",
+          "n": 5,
+          "expected": 5.844789872218535,
+          "lift": 0.8554627470469055,
+          "pmi": -0.22522306404278908
+        }
+      ],
+      "selectedPairs": [
+        {
+          "pair": "black + navy",
+          "a": "black",
+          "b": "navy",
+          "n": 254,
+          "expected": 320.24157600863344,
+          "lift": 0.7931512302860775,
+          "pmi": -0.3343321238101865
+        },
+        {
+          "pair": "black + brown",
+          "a": "black",
+          "b": "brown",
+          "n": 764,
+          "expected": 851.168399391368,
+          "lift": 0.8975897137937708,
+          "pmi": -0.1558719518548132
+        },
+        {
+          "pair": "black + white",
+          "a": "black",
+          "b": "white",
+          "n": 243,
+          "expected": 372.2106036942451,
+          "lift": 0.652856199120039,
+          "pmi": -0.6151628422623917
+        },
+        {
+          "pair": "black + cream",
+          "a": "black",
+          "b": "cream",
+          "n": 216,
+          "expected": 379.2334452733818,
+          "lift": 0.5695700173392932,
+          "pmi": -0.8120548913049735
+        },
+        {
+          "pair": "red + teal",
+          "a": "red",
+          "b": "teal",
+          "n": 7,
+          "expected": 4.56753381103358,
+          "lift": 1.5325557050262932,
+          "pmi": 0.6159395136580575
+        },
+        {
+          "pair": "navy + red",
+          "a": "navy",
+          "b": "red",
+          "n": 14,
+          "expected": 16.02150321408702,
+          "lift": 0.8738256212869215,
+          "pmi": -0.1945826874782297
+        },
+        {
+          "pair": "red + green",
+          "a": "red",
+          "b": "green",
+          "n": 0,
+          "expected": 0.5621580075118252,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "red + pink",
+          "a": "red",
+          "b": "pink",
+          "n": 6,
+          "expected": 4.91888256572847,
+          "lift": 1.2197892346127641,
+          "pmi": 0.2866318884050978
+        },
+        {
+          "pair": "red + rust",
+          "a": "red",
+          "b": "rust",
+          "n": 25,
+          "expected": 7.097244844836793,
+          "lift": 3.522493664310787,
+          "pmi": 1.8165971116518378
+        },
+        {
+          "pair": "yellow + rust",
+          "a": "yellow",
+          "b": "rust",
+          "n": 1,
+          "expected": 1.9204309580146615,
+          "lift": 0.5207164547242034,
+          "pmi": -0.9414300980421978
+        },
+        {
+          "pair": "red + orange",
+          "a": "red",
+          "b": "orange",
+          "n": 1,
+          "expected": 0.8432370112677378,
+          "lift": 1.185906200317965,
+          "pmi": 0.24598990390775174
+        },
+        {
+          "pair": "green + pink",
+          "a": "green",
+          "b": "pink",
+          "n": 3,
+          "expected": 0.46295365324503246,
+          "lift": 6.48013030888031,
+          "pmi": 2.6960228245427995
+        },
+        {
+          "pair": "brown + rust",
+          "a": "brown",
+          "b": "rust",
+          "n": 67,
+          "expected": 50.59918089377761,
+          "lift": 1.3241321068151772,
+          "pmi": 0.4050470649996366
+        },
+        {
+          "pair": "brown + yellow",
+          "a": "brown",
+          "b": "yellow",
+          "n": 16,
+          "expected": 11.52258574808797,
+          "lift": 1.3885772125978757,
+          "pmi": 0.4736074012366461
+        },
+        {
+          "pair": "red + yellow",
+          "a": "red",
+          "b": "yellow",
+          "n": 0,
+          "expected": 1.6162042715964973,
+          "lift": 0,
+          "pmi": null
+        },
+        {
+          "pair": "navy + teal",
+          "a": "navy",
+          "b": "teal",
+          "n": 16,
+          "expected": 12.251737751948896,
+          "lift": 1.3059371922529817,
+          "pmi": 0.3850855135734135
+        },
+        {
+          "pair": "green + teal",
+          "a": "green",
+          "b": "teal",
+          "n": 1,
+          "expected": 0.4298855351561016,
+          "lift": 2.3262006237006236,
+          "pmi": 1.2179755277381552
+        },
+        {
+          "pair": "white + blue",
+          "a": "white",
+          "b": "blue",
+          "n": 5,
+          "expected": 3.7242967997658423,
+          "lift": 1.3425353211146773,
+          "pmi": 0.42496004495307105
+        },
+        {
+          "pair": "white + cream",
+          "a": "white",
+          "b": "cream",
+          "n": 68,
+          "expected": 59.15059623157514,
+          "lift": 1.149608023117457,
+          "pmi": 0.20114203551555662
+        },
+        {
+          "pair": "white + grey",
+          "a": "white",
+          "b": "grey",
+          "n": 260,
+          "expected": 200.67387462267715,
+          "lift": 1.2956345238704965,
+          "pmi": 0.3736588162475587
+        },
+        {
+          "pair": "tan + brown",
+          "a": "tan",
+          "b": "brown",
+          "n": 164,
+          "expected": 151.2965606922855,
+          "lift": 1.0839638340064541,
+          "pmi": 0.11631662258666352
+        }
+      ],
+      "topAffinities": [
+        {
+          "pair": "yellow + purple",
+          "a": "yellow",
+          "b": "purple",
+          "n": 12,
+          "expected": 0.3042266864181642,
+          "lift": 39.4442714453584,
+          "pmi": 5.301743885430753
+        },
+        {
+          "pair": "red + rust",
+          "a": "red",
+          "b": "rust",
+          "n": 25,
+          "expected": 7.097244844836793,
+          "lift": 3.522493664310787,
+          "pmi": 1.8165971116518378
+        },
+        {
+          "pair": "navy + pink",
+          "a": "navy",
+          "b": "pink",
+          "n": 35,
+          "expected": 13.194179117483426,
+          "lift": 2.6526849217638695,
+          "pmi": 1.4074533266018683
+        },
+        {
+          "pair": "white + teal",
+          "a": "white",
+          "b": "teal",
+          "n": 25,
+          "expected": 14.239958352045868,
+          "lift": 1.7556231122268857,
+          "pmi": 0.8119831680623183
+        },
+        {
+          "pair": "brown + orange",
+          "a": "brown",
+          "b": "orange",
+          "n": 10,
+          "expected": 6.011783868567637,
+          "lift": 1.6633997859245384,
+          "pmi": 0.734134951459865
+        },
+        {
+          "pair": "brown + yellow",
+          "a": "brown",
+          "b": "yellow",
+          "n": 16,
+          "expected": 11.52258574808797,
+          "lift": 1.3885772125978757,
+          "pmi": 0.4736074012366461
+        },
+        {
+          "pair": "brown + rust",
+          "a": "brown",
+          "b": "rust",
+          "n": 67,
+          "expected": 50.59918089377761,
+          "lift": 1.3241321068151772,
+          "pmi": 0.4050470649996366
+        },
+        {
+          "pair": "cream + tan",
+          "a": "cream",
+          "b": "tan",
+          "n": 89,
+          "expected": 67.40935872428562,
+          "lift": 1.320291450390788,
+          "pmi": 0.40085643535709764
+        },
+        {
+          "pair": "navy + teal",
+          "a": "navy",
+          "b": "teal",
+          "n": 16,
+          "expected": 12.251737751948896,
+          "lift": 1.3059371922529817,
+          "pmi": 0.3850855135734135
+        },
+        {
+          "pair": "white + grey",
+          "a": "white",
+          "b": "grey",
+          "n": 260,
+          "expected": 200.67387462267715,
+          "lift": 1.2956345238704965,
+          "pmi": 0.3736588162475587
+        },
+        {
+          "pair": "tan + rust",
+          "a": "tan",
+          "b": "rust",
+          "n": 30,
+          "expected": 25.216093448714247,
+          "lift": 1.1897164031778158,
+          "pmi": 0.2506177142982549
+        },
+        {
+          "pair": "white + cream",
+          "a": "white",
+          "b": "cream",
+          "n": 68,
+          "expected": 59.15059623157514,
+          "lift": 1.149608023117457,
+          "pmi": 0.20114203551555662
+        }
+      ],
+      "topAvoidances": [
+        {
+          "pair": "grey + red",
+          "a": "grey",
+          "b": "red",
+          "n": 26,
+          "expected": 64.367091860104,
+          "lift": 0.40393311626550765,
+          "pmi": -1.307811665326944
+        },
+        {
+          "pair": "black + blue",
+          "a": "black",
+          "b": "blue",
+          "n": 10,
+          "expected": 23.877661369064775,
+          "lift": 0.4188014833377157,
+          "pmi": -1.255661542780588
+        },
+        {
+          "pair": "tan + teal",
+          "a": "tan",
+          "b": "teal",
+          "n": 8,
+          "expected": 16.228178952142834,
+          "lift": 0.49296966859880775,
+          "pmi": -1.0204292115869236
+        },
+        {
+          "pair": "black + tan",
+          "a": "black",
+          "b": "tan",
+          "n": 210,
+          "expected": 424.1796313798566,
+          "lift": 0.4950732766608097,
+          "pmi": -1.014286018076567
+        },
+        {
+          "pair": "white + rust",
+          "a": "white",
+          "b": "rust",
+          "n": 11,
+          "expected": 22.126704516255884,
+          "lift": 0.4971368416800885,
+          "pmi": -1.0082850727984491
+        },
+        {
+          "pair": "brown + teal",
+          "a": "brown",
+          "b": "teal",
+          "n": 18,
+          "expected": 32.5638292880747,
+          "lift": 0.5527605442456928,
+          "pmi": -0.8552734542924834
+        },
+        {
+          "pair": "black + cream",
+          "a": "black",
+          "b": "cream",
+          "n": 216,
+          "expected": 379.2334452733818,
+          "lift": 0.5695700173392932,
+          "pmi": -0.8120548913049735
+        },
+        {
+          "pair": "cream + navy",
+          "a": "cream",
+          "b": "navy",
+          "n": 29,
+          "expected": 50.891833738864655,
+          "lift": 0.569836020230757,
+          "pmi": -0.811381275321391
+        },
+        {
+          "pair": "navy + tan",
+          "a": "navy",
+          "b": "tan",
+          "n": 33,
+          "expected": 56.92345847828563,
+          "lift": 0.57972584382919,
+          "pmi": -0.7865572933647573
+        },
+        {
+          "pair": "white + brown",
+          "a": "white",
+          "b": "brown",
+          "n": 77,
+          "expected": 132.76022709753533,
+          "lift": 0.5799929819601031,
+          "pmi": -0.7858926514620017
+        },
+        {
+          "pair": "black + red",
+          "a": "black",
+          "b": "red",
+          "n": 74,
+          "expected": 119.3883068453239,
+          "lift": 0.6198261953398192,
+          "pmi": -0.690064366926363
+        },
+        {
+          "pair": "tan + pink",
+          "a": "tan",
+          "b": "pink",
+          "n": 11,
+          "expected": 17.476500409999975,
+          "lift": 0.6294166304431206,
+          "pmi": -0.6679127968661382
+        }
+      ],
+      "tempPairs": {
+        "chromaticPairs": 191,
+        "warmWarm": {
+          "n": 103,
+          "expected": 102.62149369642596,
+          "lift": 1.0036883725810282
+        },
+        "warmCool": {
+          "n": 48,
+          "expected": 74.7620503905234,
+          "lift": 0.642036965937525
+        },
+        "coolCool": {
+          "n": 40,
+          "expected": 13.616455913050654,
+          "lift": 2.937621966789619
+        },
+        "pWarmChrom": 0.7329974811083123
+      },
+      "monochrome": {
+        "same": 3210,
+        "total": 9065,
+        "rate": 0.3541092112520684,
+        "expected": 0.20095488978836726
+      },
+      "byFormalityBand": [
+        {
+          "band": "low (1-2)",
+          "n": 2915,
+          "neutral": 0.9337907375643225,
+          "warm": 0.0483704974271012,
+          "cool": 0.01783876500857633
+        },
+        {
+          "band": "mid (3)",
+          "n": 1457,
+          "neutral": 0.880576527110501,
+          "warm": 0.08579272477693892,
+          "cool": 0.033630748112560054
+        },
+        {
+          "band": "high (4-5)",
+          "n": 311,
+          "neutral": 0.9035369774919614,
+          "warm": 0.08038585209003216,
+          "cool": 0.01607717041800643
+        }
+      ]
+    }
+  },
+  "catalogue": {
+    "usageCounts": {
+      "Casual": 28474,
+      "Ethnic": 2606,
+      "Formal": 2350,
+      "Sports": 3929,
+      "Smart Casual": 67,
+      "Party": 27,
+      "Travel": 17
+    },
+    "usageColorFamily": {
+      "Casual": {
+        "n": 28474,
+        "neutral": 17552,
+        "warm": 4542,
+        "cool": 6380
+      },
+      "Ethnic": {
+        "n": 2606,
+        "neutral": 1003,
+        "warm": 715,
+        "cool": 888
+      },
+      "Formal": {
+        "n": 2350,
+        "neutral": 1652,
+        "warm": 198,
+        "cool": 500
+      },
+      "Sports": {
+        "n": 3929,
+        "neutral": 3085,
+        "warm": 315,
+        "cool": 529
+      },
+      "Smart Casual": {
+        "n": 67,
+        "neutral": 60,
+        "warm": 3,
+        "cool": 4
+      },
+      "Party": {
+        "n": 27,
+        "neutral": 20,
+        "warm": 3,
+        "cool": 4
+      },
+      "Travel": {
+        "n": 17,
+        "neutral": 7,
+        "warm": 2,
+        "cool": 8
+      }
+    },
+    "footwear": {
+      "Formal Shoes": {
+        "n": 637,
+        "warm": 0.0031397174254317113,
+        "topColors": [
+          [
+            "black",
+            397
+          ],
+          [
+            "brown",
+            221
+          ],
+          [
+            "tan",
+            15
+          ],
+          [
+            "red",
+            2
+          ],
+          [
+            "blue",
+            1
+          ]
+        ]
+      },
+      "Sports Shoes": {
+        "n": 2035,
+        "warm": 0.03488943488943489,
+        "topColors": [
+          [
+            "white",
+            898
+          ],
+          [
+            "black",
+            561
+          ],
+          [
+            "grey",
+            292
+          ],
+          [
+            "blue",
+            102
+          ],
+          [
+            "red",
+            38
+          ]
+        ]
+      },
+      "Casual Shoes": {
+        "n": 2844,
+        "warm": 0.07278481012658228,
+        "topColors": [
+          [
+            "black",
+            889
+          ],
+          [
+            "brown",
+            520
+          ],
+          [
+            "white",
+            439
+          ],
+          [
+            "grey",
+            195
+          ],
+          [
+            "blue",
+            180
+          ]
+        ]
+      },
+      "Heels": {
+        "n": 1286,
+        "warm": 0.19595645412130638,
+        "topColors": [
+          [
+            "black",
+            338
+          ],
+          [
+            "brown",
+            245
+          ],
+          [
+            "yellow",
+            136
+          ],
+          [
+            "grey",
+            111
+          ],
+          [
+            "blue",
+            99
+          ]
+        ]
+      }
+    },
+    "usageBySlotFormality": {
+      "top|4": {
+        "Casual": 0.7187840997661731,
+        "Sports": 0.0001558846453624318,
+        "Ethnic": 0.004208885424785659,
+        "Formal": 0.2701480904130943,
+        "Smart Casual": 0.005767731878409977,
+        "Party": 0.000779423226812159,
+        "Travel": 0.0001558846453624318
+      },
+      "bottom|2": {
+        "Casual": 0.821254468638284,
+        "Sports": 0.1563210919727007,
+        "Ethnic": 0.021124471888202795,
+        "Formal": 0.00032499187520311994,
+        "Smart Casual": 0.00032499187520311994,
+        "Party": 0.00032499187520311994,
+        "Travel": 0.00032499187520311994
+      },
+      "accessory|3": {
+        "Casual": 0.955739110106756,
+        "Sports": 0.008649575313644511,
+        "Ethnic": 0.0007013169173225278,
+        "Formal": 0.029221538221771995,
+        "Smart Casual": 0.004285825605859893,
+        "Party": 0.0005454687134730772,
+        "Travel": 0.0008571651211719785
+      },
+      "bottom|1": {
+        "Casual": 0.4656679151061174,
+        "Sports": 0.5230961298377028,
+        "Ethnic": 0.006242197253433208,
+        "Formal": 0.0012484394506866417,
+        "Smart Casual": 0.0012484394506866417,
+        "Party": 0.0012484394506866417,
+        "Travel": 0.0012484394506866417
+      },
+      "top|2": {
+        "Casual": 0.8842549460185236,
+        "Sports": 0.1097714692826218,
+        "Ethnic": 0.005096728229297967,
+        "Formal": 0.0006028388228201897,
+        "Smart Casual": 0.000054803529347289963,
+        "Party": 0.0001644105880418699,
+        "Travel": 0.000054803529347289963
+      },
+      "accessory|2": {
+        "Casual": 0.8709217329292209,
+        "Sports": 0.1089320734533785,
+        "Ethnic": 0.00017828489926903192,
+        "Formal": 0.015510786236405777,
+        "Smart Casual": 0.00017828489926903192,
+        "Party": 0.00017828489926903192,
+        "Travel": 0.004100552683187734
+      },
+      "shoes|2": {
+        "Casual": 0.9827687949958692,
+        "Sports": 0.0060191195562374605,
+        "Ethnic": 0.0031865927062433613,
+        "Formal": 0.005783075652071285,
+        "Smart Casual": 0.0020063731854124867,
+        "Party": 0.00011802195208308746,
+        "Travel": 0.00011802195208308746
+      },
+      "shoes|1": {
+        "Casual": 0.3338862166196716,
+        "Sports": 0.6652844584508211,
+        "Ethnic": 0.0001658649859014762,
+        "Formal": 0.0001658649859014762,
+        "Smart Casual": 0.0001658649859014762,
+        "Party": 0.0001658649859014762,
+        "Travel": 0.0001658649859014762
+      },
+      "shoes|5": {
+        "Casual": 0.03356752537080406,
+        "Sports": 0.00078064012490242,
+        "Ethnic": 0.00078064012490242,
+        "Formal": 0.9484777517564403,
+        "Smart Casual": 0.01483216237314598,
+        "Party": 0.00078064012490242,
+        "Travel": 0.00078064012490242
+      },
+      "top|3": {
+        "Casual": 0.1885622875424915,
+        "Sports": 0.0033993201359728054,
+        "Ethnic": 0.8072385522895421,
+        "Formal": 0.0001999600079984003,
+        "Smart Casual": 0.0001999600079984003,
+        "Party": 0.0001999600079984003,
+        "Travel": 0.0001999600079984003
+      },
+      "dress|4": {
+        "Casual": 0.0011001100110011,
+        "Sports": 0.0011001100110011,
+        "Ethnic": 0.9933993399339934,
+        "Formal": 0.0011001100110011,
+        "Smart Casual": 0.0011001100110011,
+        "Party": 0.0011001100110011,
+        "Travel": 0.0011001100110011
+      },
+      "shoes|4": {
+        "Casual": 0.9705312136487011,
+        "Sports": 0.00038774718883288094,
+        "Ethnic": 0.007367196587824738,
+        "Formal": 0.018224117875145406,
+        "Smart Casual": 0.0011632415664986429,
+        "Party": 0.0019387359441644049,
+        "Travel": 0.00038774718883288094
+      },
+      "dress|3": {
+        "Casual": 0.9451152579582875,
+        "Sports": 0.0010976948408342481,
+        "Ethnic": 0.0010976948408342481,
+        "Formal": 0.005488474204171241,
+        "Smart Casual": 0.003293084522502744,
+        "Party": 0.042810098792535674,
+        "Travel": 0.0010976948408342481
+      },
+      "bottom|3": {
+        "Casual": 0.7547892720306514,
+        "Sports": 0.0421455938697318,
+        "Ethnic": 0.08812260536398467,
+        "Formal": 0.10344827586206896,
+        "Smart Casual": 0.0038314176245210726,
+        "Party": 0.0038314176245210726,
+        "Travel": 0.0038314176245210726
+      },
+      "bottom|4": {
+        "Casual": 0.5388940955951266,
+        "Sports": 0.0009372071227741331,
+        "Ethnic": 0.010309278350515464,
+        "Formal": 0.44329896907216493,
+        "Smart Casual": 0.004686035613870665,
+        "Party": 0.0009372071227741331,
+        "Travel": 0.0009372071227741331
+      },
+      "outerwear|3": {
+        "Casual": 0.6902485659655831,
+        "Sports": 0.2925430210325048,
+        "Ethnic": 0.0057361376673040155,
+        "Formal": 0.0019120458891013384,
+        "Smart Casual": 0.0019120458891013384,
+        "Party": 0.0019120458891013384,
+        "Travel": 0.0057361376673040155
+      },
+      "accessory|4": {
+        "Casual": 0.3307766059443912,
+        "Sports": 0.0009587727708533077,
+        "Ethnic": 0.0028763183125599234,
+        "Formal": 0.660594439117929,
+        "Smart Casual": 0.0028763183125599234,
+        "Party": 0.0009587727708533077,
+        "Travel": 0.0009587727708533077
+      }
+    }
+  },
+  "oracleCrossCheck": {
+    "lowFitThreshold": 0.4,
+    "means": {
+      "flagged": 0.35446476122328,
+      "accepted": 0.44401239174848894,
+      "borderline": 0.4371385843788005
+    },
+    "auc": {
+      "combined": 0.6979166666666666,
+      "slotFormality": 0.671875,
+      "colorOnly": 0.64375
+    },
+    "lowBand": {
+      "flagged": 13,
+      "flaggedTotal": 16,
+      "accepted": 16,
+      "acceptedTotal": 30
+    },
+    "rows": [
+      {
+        "n": 1,
+        "context": "office 16°",
+        "verdict": "accepted",
+        "fit": 0.43017308077647504,
+        "fitSlotFormality": 0.42970761419057313,
+        "fitColor": 0.29677472651632464,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 4
+          },
+          {
+            "color": "grey",
+            "slot": "bottom",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "shoes",
+            "formality": 5
+          },
+          {
+            "color": "navy",
+            "slot": "outerwear",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 4
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "context": "office 16°",
+        "verdict": "accepted",
+        "fit": 0.435136152963278,
+        "fitSlotFormality": 0.42970761419057313,
+        "fitColor": 0.29870799539816056,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "shoes",
+            "formality": 5
+          },
+          {
+            "color": "navy",
+            "slot": "outerwear",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 4
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "context": "office 16°",
+        "verdict": "down",
+        "fit": 0.3351765753669004,
+        "fitSlotFormality": 0.32900238828032274,
+        "fitColor": 0.31029651012308646,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "shoes",
+            "formality": 5
+          },
+          {
+            "color": "navy",
+            "slot": "outerwear",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 4
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.5613492846671992,
+        "fitSlotFormality": 0.5787589479732855,
+        "fitColor": 0.618541296068325,
+        "pieces": [
+          {
+            "color": "cream",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "navy",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.658799061045276,
+        "fitSlotFormality": 0.6400376116702552,
+        "fitColor": 0.6094082953881123,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 4
+          },
+          {
+            "color": "grey",
+            "slot": "bottom",
+            "formality": 4
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.5135536921899009,
+        "fitSlotFormality": 0.5181404494210491,
+        "fitColor": 0.6170260156203035,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.342758376547527,
+        "fitSlotFormality": 0.32919581779688867,
+        "fitColor": 0.3677933863289752,
+        "pieces": [
+          {
+            "color": "cream",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "navy",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "tan",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.3430113914301861,
+        "fitSlotFormality": 0.3286925381457723,
+        "fitColor": 0.3867219370692968,
+        "pieces": [
+          {
+            "color": "cream",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "navy",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "shoes",
+            "formality": 4
+          },
+          {
+            "color": "tan",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.32485214080687613,
+        "fitSlotFormality": 0.29823328166866897,
+        "fitColor": 0.3945528311562956,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "brown",
+            "slot": "shoes",
+            "formality": 4
+          },
+          {
+            "color": "tan",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "context": "party 14°",
+        "verdict": "down",
+        "fit": 0.23529089346595627,
+        "fitSlotFormality": 0.23118226395430766,
+        "fitColor": 0.18580854424766338,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 4
+          },
+          {
+            "color": "grey",
+            "slot": "bottom",
+            "formality": 4
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "tan",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "context": "party 14°",
+        "verdict": "down",
+        "fit": 0.15054503876469,
+        "fitSlotFormality": 0.13673167532284244,
+        "fitColor": 0.19738238715895925,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "tan",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 12,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.7026387030967814,
+        "fitSlotFormality": 0.7261611849699302,
+        "fitColor": 0.5943464014617295,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "blue",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 13,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.7107215028749467,
+        "fitSlotFormality": 0.7261611849699302,
+        "fitColor": 0.5331721374434524,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 14,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.7032794339421607,
+        "fitSlotFormality": 0.7261611849699302,
+        "fitColor": 0.6088052710818048,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "blue",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 15,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.3816956592739048,
+        "fitSlotFormality": 0.3931959045560009,
+        "fitColor": 0.3506905864941655,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "blue",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 16,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.3871006739066131,
+        "fitSlotFormality": 0.3931959045560009,
+        "fitColor": 0.30887281477139766,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 17,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.3810269396562675,
+        "fitSlotFormality": 0.3931959045560009,
+        "fitColor": 0.33994513400348014,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "blue",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 18,
+        "context": "errands 26°",
+        "verdict": "accepted",
+        "fit": 0.710150052277494,
+        "fitSlotFormality": 0.7261866089268126,
+        "fitColor": 0.5186404572237061,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 19,
+        "context": "beach 30°",
+        "verdict": "borderline",
+        "fit": 0.43757418347697535,
+        "fitSlotFormality": 0.4480979424490786,
+        "fitColor": 0.3495856959829574,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "grey",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 20,
+        "context": "beach 30°",
+        "verdict": "accepted",
+        "fit": 0.4481138287059567,
+        "fitSlotFormality": 0.4480979424490786,
+        "fitColor": 0.3867137269685621,
+        "pieces": [
+          {
+            "color": "white",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "blue",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "cream",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 21,
+        "context": "beach 30°",
+        "verdict": "borderline",
+        "fit": 0.43670298528062557,
+        "fitSlotFormality": 0.4480979424490786,
+        "fitColor": 0.3306292585145536,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "grey",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "cream",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 2
+          }
+        ]
+      },
+      {
+        "n": 22,
+        "context": "office 16°",
+        "verdict": "accepted",
+        "fit": 0.28163851150903596,
+        "fitSlotFormality": 0.25641002049573636,
+        "fitColor": 0.31989651520002754,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "tan",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 23,
+        "context": "office 16°",
+        "verdict": "accepted",
+        "fit": 0.2802928915488458,
+        "fitSlotFormality": 0.25641002049573636,
+        "fitColor": 0.31796324631819156,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "grey",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "tan",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 24,
+        "context": "office 16°",
+        "verdict": "accepted",
+        "fit": 0.2340552846907882,
+        "fitSlotFormality": 0.22389187478682349,
+        "fitColor": 0.3221474719779817,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "tan",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 25,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.6128410408579983,
+        "fitSlotFormality": 0.5787589479732855,
+        "fitColor": 0.6069478241483717,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 26,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.5896899648508331,
+        "fitSlotFormality": 0.5378805801653417,
+        "fitColor": 0.6384999101058944,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "tan",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 27,
+        "context": "casual 22°",
+        "verdict": "accepted",
+        "fit": 0.48217526201896943,
+        "fitSlotFormality": 0.4636359590104573,
+        "fitColor": 0.6441976488850435,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "tan",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 28,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.34226569297567144,
+        "fitSlotFormality": 0.32919581779688867,
+        "fitColor": 0.3500386428481797,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 29,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.2920241290762781,
+        "fitSlotFormality": 0.29823328166866897,
+        "fitColor": 0.360784095338865,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "shoes",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 30,
+        "context": "date 18°",
+        "verdict": "accepted",
+        "fit": 0.3423543173247176,
+        "fitSlotFormality": 0.3286925381457723,
+        "fitColor": 0.360784095338865,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "shoes",
+            "formality": 4
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 31,
+        "context": "errands 26°",
+        "verdict": "accepted",
+        "fit": 0.5129167927909037,
+        "fitSlotFormality": 0.5180518325590822,
+        "fitColor": 0.6020311201421187,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "context": "party 14°",
+        "verdict": "down",
+        "fit": 0.1352729785927705,
+        "fitSlotFormality": 0.13673167532284244,
+        "fitColor": 0.18355077477117226,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "dress",
+            "formality": 4
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "outerwear",
+            "formality": 3
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 33,
+        "context": "gym 24°",
+        "verdict": "accepted",
+        "fit": 0.3531229832429034,
+        "fitSlotFormality": 0.3644752195992961,
+        "fitColor": 0.342282827811261,
+        "pieces": [
+          {
+            "color": "grey",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "cream",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 34,
+        "context": "gym 24°",
+        "verdict": "down",
+        "fit": 0.34426108563959373,
+        "fitSlotFormality": 0.34010599645439576,
+        "fitColor": 0.36249671211523565,
+        "pieces": [
+          {
+            "color": "grey",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 35,
+        "context": "gym 24°",
+        "verdict": "down",
+        "fit": 0.3513355633241222,
+        "fitSlotFormality": 0.34010599645439576,
+        "fitColor": 0.3676617168576186,
+        "pieces": [
+          {
+            "color": "grey",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "grey",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 36,
+        "context": "beach 30°",
+        "verdict": "down",
+        "fit": 0.3677619255039973,
+        "fitSlotFormality": 0.35350391450365776,
+        "fitColor": 0.3906027306157943,
+        "pieces": [
+          {
+            "color": "black",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "cream",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "white",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "black",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 37,
+        "context": "office 16°",
+        "verdict": "down",
+        "fit": 0.25570444979529455,
+        "fitSlotFormality": 0.2721043360568349,
+        "fitColor": 0.28300716967068396,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "yellow",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "shoes",
+            "formality": 4
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 38,
+        "context": "office 16°",
+        "verdict": "accepted",
+        "fit": 0.2701655864606356,
+        "fitSlotFormality": 0.2721043360568349,
+        "fitColor": 0.3253382046804786,
+        "pieces": [
+          {
+            "color": "pink",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "navy",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "shoes",
+            "formality": 4
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 39,
+        "context": "office 16°",
+        "verdict": "accepted",
+        "fit": 0.34655591034409516,
+        "fitSlotFormality": 0.34499098014496515,
+        "fitColor": 0.3263396171062352,
+        "pieces": [
+          {
+            "color": "orange",
+            "slot": "dress",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "shoes",
+            "formality": 4
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 40,
+        "context": "casual 22°",
+        "verdict": "down",
+        "fit": 0.7063781139025177,
+        "fitSlotFormality": 0.6810062529975643,
+        "fitColor": 0.6410608713030962,
+        "pieces": [
+          {
+            "color": "teal",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "navy",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "red",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "teal",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 41,
+        "context": "casual 22°",
+        "verdict": "down",
+        "fit": 0.5527983696017618,
+        "fitSlotFormality": 0.5787589479732855,
+        "fitColor": 0.5766534901494986,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "yellow",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "tan",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 42,
+        "context": "casual 22°",
+        "verdict": "down",
+        "fit": 0.7107069672623038,
+        "fitSlotFormality": 0.7154097606130837,
+        "fitColor": 0.6380175247046962,
+        "pieces": [
+          {
+            "color": "orange",
+            "slot": "dress",
+            "formality": 3
+          },
+          {
+            "color": "red",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 43,
+        "context": "date 18°",
+        "verdict": "down",
+        "fit": 0.3075667508165004,
+        "fitSlotFormality": 0.31205502865982415,
+        "fitColor": 0.3731775955564808,
+        "pieces": [
+          {
+            "color": "pink",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "navy",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "red",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 44,
+        "context": "date 18°",
+        "verdict": "down",
+        "fit": 0.2956040979940706,
+        "fitSlotFormality": 0.31205502865982415,
+        "fitColor": 0.32509130029993316,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "yellow",
+            "slot": "bottom",
+            "formality": 3
+          },
+          {
+            "color": "red",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 45,
+        "context": "gym 24°",
+        "verdict": "accepted",
+        "fit": 0.3459134106021503,
+        "fitSlotFormality": 0.3644752195992961,
+        "fitColor": 0.29720168352164017,
+        "pieces": [
+          {
+            "color": "teal",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "green",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "tan",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "teal",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 46,
+        "context": "gym 24°",
+        "verdict": "down",
+        "fit": 0.33826880728641306,
+        "fitSlotFormality": 0.3610322024431982,
+        "fitColor": 0.29855448718741456,
+        "pieces": [
+          {
+            "color": "teal",
+            "slot": "top",
+            "formality": 2
+          },
+          {
+            "color": "green",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "red",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "teal",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 47,
+        "context": "gym 24°",
+        "verdict": "down",
+        "fit": 0.24895765553125276,
+        "fitSlotFormality": 0.282873620590215,
+        "fitColor": 0.25725117656215707,
+        "pieces": [
+          {
+            "color": "rust",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "green",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "red",
+            "slot": "shoes",
+            "formality": 3
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      },
+      {
+        "n": 48,
+        "context": "beach 30°",
+        "verdict": "down",
+        "fit": 0.3358069067243356,
+        "fitSlotFormality": 0.35350391450365776,
+        "fitColor": 0.3785068569741396,
+        "pieces": [
+          {
+            "color": "pink",
+            "slot": "top",
+            "formality": 3
+          },
+          {
+            "color": "green",
+            "slot": "bottom",
+            "formality": 2
+          },
+          {
+            "color": "tan",
+            "slot": "shoes",
+            "formality": 2
+          },
+          {
+            "color": "brown",
+            "slot": "accessory",
+            "formality": 3
+          }
+        ]
+      }
+    ]
+  }
+}
