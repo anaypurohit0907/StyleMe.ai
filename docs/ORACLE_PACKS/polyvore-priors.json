@@ -1,0 +1,4784 @@
+{
+  "meta": {
+    "task": "T-094",
+    "generator": "ml/experiments/polyvore_priors.py",
+    "sources": {
+      "items": "HF owj0421/polyvore metadata text columns (251,008 items; images not downloaded)",
+      "outfits": "local Kaggle nguynmcch/polyvore-outfits-data disjoint valid.json + fill_in_blank_valid.json"
+    },
+    "counts": {
+      "itemsLoaded": 251008,
+      "itemsMapped": 251008,
+      "validOutfits": 3000,
+      "validItemIds": 14657,
+      "validItemIdsMatched": 14657,
+      "colorParsedValidItems": 5197,
+      "colorCoverage": 0.3545746059903118,
+      "fitbQuestions": 3000,
+      "candidates": 12000
+    },
+    "caveats": [
+      "Colour parsed from metadata text only (35.5% validation coverage); no image bytes tagged.",
+      "Polyvore FITB distractors are same coarse category (99.97%), so slot/category co-occurrence cannot discriminate candidates.",
+      "Subtype/formality are text heuristics; formality-gap result is negative.",
+      "Gold/silver mapped to yellow/grey; metallic terms may inflate those colours.",
+      "No engine weights changed; validation report path."
+    ]
+  },
+  "categories": {
+    "tops": {
+      "slot": "top",
+      "items": 1797,
+      "itemsAll": 32998
+    },
+    "bottoms": {
+      "slot": "bottom",
+      "items": 1640,
+      "itemsAll": 27670
+    },
+    "all-body": {
+      "slot": "dress",
+      "items": 1096,
+      "itemsAll": 18478
+    },
+    "outerwear": {
+      "slot": "outerwear",
+      "items": 862,
+      "itemsAll": 17065
+    },
+    "shoes": {
+      "slot": "shoes",
+      "items": 2736,
+      "itemsAll": 44850
+    },
+    "bags": {
+      "slot": "accessory",
+      "items": 2478,
+      "itemsAll": 40717
+    },
+    "jewellery": {
+      "slot": "accessory",
+      "items": 2378,
+      "itemsAll": 41414
+    },
+    "sunglasses": {
+      "slot": "accessory",
+      "items": 712,
+      "itemsAll": 9874
+    },
+    "hats": {
+      "slot": "accessory",
+      "items": 362,
+      "itemsAll": 6071
+    },
+    "scarves": {
+      "slot": "accessory",
+      "items": 257,
+      "itemsAll": 4898
+    },
+    "accessories": {
+      "slot": "accessory",
+      "items": 339,
+      "itemsAll": 6973
+    }
+  },
+  "validOutfits": {
+    "slotPairs": [
+      {
+        "pair": "accessory + shoes",
+        "n": 2733,
+        "obs": 0.911,
+        "expected": 2731.0499999999997,
+        "lift": 1.000714011094634
+      },
+      {
+        "pair": "accessory + top",
+        "n": 1637,
+        "obs": 0.5456666666666666,
+        "expected": 1654.0433333333335,
+        "lift": 0.9896959571796787
+      },
+      {
+        "pair": "shoes + top",
+        "n": 1628,
+        "obs": 0.5426666666666666,
+        "expected": 1622.565,
+        "lift": 1.0033496346833564
+      },
+      {
+        "pair": "accessory + bottom",
+        "n": 1608,
+        "obs": 0.536,
+        "expected": 1627.07,
+        "lift": 0.9882795454405773
+      },
+      {
+        "pair": "bottom + shoes",
+        "n": 1602,
+        "obs": 0.534,
+        "expected": 1596.1049999999998,
+        "lift": 1.0036933660379488
+      },
+      {
+        "pair": "bottom + top",
+        "n": 1500,
+        "obs": 0.5,
+        "expected": 966.6709999999999,
+        "lift": 1.5517171819574602
+      },
+      {
+        "pair": "accessory + dress",
+        "n": 1073,
+        "obs": 0.3576666666666667,
+        "expected": 1052.9233333333334,
+        "lift": 1.0190675484444893
+      },
+      {
+        "pair": "dress + shoes",
+        "n": 1050,
+        "obs": 0.35,
+        "expected": 1032.885,
+        "lift": 1.0165700925078784
+      },
+      {
+        "pair": "accessory + outerwear",
+        "n": 838,
+        "obs": 0.2793333333333333,
+        "expected": 836.1733333333333,
+        "lift": 1.0021845550364359
+      },
+      {
+        "pair": "outerwear + shoes",
+        "n": 830,
+        "obs": 0.27666666666666667,
+        "expected": 820.26,
+        "lift": 1.0118742837636847
+      },
+      {
+        "pair": "bottom + outerwear",
+        "n": 548,
+        "obs": 0.18266666666666667,
+        "expected": 488.6839999999999,
+        "lift": 1.121379050674874
+      },
+      {
+        "pair": "outerwear + top",
+        "n": 510,
+        "obs": 0.17,
+        "expected": 496.78533333333337,
+        "lift": 1.0266003558881234
+      },
+      {
+        "pair": "dress + outerwear",
+        "n": 259,
+        "obs": 0.08633333333333333,
+        "expected": 316.24133333333333,
+        "lift": 0.8189947761414279
+      },
+      {
+        "pair": "dress + top",
+        "n": 96,
+        "obs": 0.032,
+        "expected": 625.5603333333333,
+        "lift": 0.15346241582879563
+      },
+      {
+        "pair": "bottom + dress",
+        "n": 64,
+        "obs": 0.021333333333333333,
+        "expected": 615.3589999999999,
+        "lift": 0.10400432918020214
+      }
+    ],
+    "categoryPairs": [
+      {
+        "pair": "bags + shoes",
+        "n": 2395,
+        "lift": 1.0109260208980992
+      },
+      {
+        "pair": "shoes + tops",
+        "n": 1628,
+        "lift": 1.0033496346833564
+      },
+      {
+        "pair": "bottoms + shoes",
+        "n": 1602,
+        "lift": 1.0036933660379488
+      },
+      {
+        "pair": "jewellery + shoes",
+        "n": 1561,
+        "lift": 1.0041652594844086
+      },
+      {
+        "pair": "bottoms + tops",
+        "n": 1500,
+        "lift": 1.5517171819574602
+      },
+      {
+        "pair": "bags + jewellery",
+        "n": 1405,
+        "lift": 1.0220622378919573
+      },
+      {
+        "pair": "bags + tops",
+        "n": 1398,
+        "lift": 0.974324889726355
+      },
+      {
+        "pair": "bags + bottoms",
+        "n": 1367,
+        "lift": 0.9685137387960249
+      },
+      {
+        "pair": "all-body + shoes",
+        "n": 1050,
+        "lift": 1.0165700925078784
+      },
+      {
+        "pair": "all-body + bags",
+        "n": 965,
+        "lift": 1.0565111192777332
+      },
+      {
+        "pair": "jewellery + tops",
+        "n": 873,
+        "lift": 0.9272552501093128
+      },
+      {
+        "pair": "bottoms + jewellery",
+        "n": 865,
+        "lift": 0.9339891052600324
+      },
+      {
+        "pair": "outerwear + shoes",
+        "n": 830,
+        "lift": 1.0118742837636847
+      },
+      {
+        "pair": "shoes + sunglasses",
+        "n": 745,
+        "lift": 0.9991885784027735
+      },
+      {
+        "pair": "bags + outerwear",
+        "n": 743,
+        "lift": 1.0243208417353071
+      },
+      {
+        "pair": "bags + sunglasses",
+        "n": 680,
+        "lift": 1.031332800478053
+      },
+      {
+        "pair": "all-body + jewellery",
+        "n": 665,
+        "lift": 1.109575441396897
+      },
+      {
+        "pair": "bottoms + outerwear",
+        "n": 548,
+        "lift": 1.121379050674874
+      },
+      {
+        "pair": "outerwear + tops",
+        "n": 510,
+        "lift": 1.0266003558881234
+      },
+      {
+        "pair": "sunglasses + tops",
+        "n": 483,
+        "lift": 1.0695992435298103
+      },
+      {
+        "pair": "bottoms + sunglasses",
+        "n": 464,
+        "lift": 1.0445580551409592
+      },
+      {
+        "pair": "jewellery + outerwear",
+        "n": 427,
+        "lift": 0.8971467790959898
+      },
+      {
+        "pair": "jewellery + sunglasses",
+        "n": 407,
+        "lift": 0.940746818912016
+      },
+      {
+        "pair": "hats + shoes",
+        "n": 361,
+        "lift": 0.9948192239858906
+      },
+      {
+        "pair": "bags + hats",
+        "n": 305,
+        "lift": 0.9504637016354208
+      },
+      {
+        "pair": "accessories + shoes",
+        "n": 289,
+        "lift": 0.9438892154941537
+      },
+      {
+        "pair": "all-body + sunglasses",
+        "n": 273,
+        "lift": 0.9497006529626834
+      },
+      {
+        "pair": "all-body + outerwear",
+        "n": 259,
+        "lift": 0.8189947761414279
+      },
+      {
+        "pair": "scarves + shoes",
+        "n": 244,
+        "lift": 1.0046733782142343
+      },
+      {
+        "pair": "accessories + bags",
+        "n": 233,
+        "lift": 0.8605534134054277
+      },
+      {
+        "pair": "hats + tops",
+        "n": 218,
+        "lift": 0.991919044845661
+      },
+      {
+        "pair": "outerwear + sunglasses",
+        "n": 214,
+        "lift": 0.9374288167370467
+      },
+      {
+        "pair": "bottoms + hats",
+        "n": 213,
+        "lift": 0.9852353463587923
+      },
+      {
+        "pair": "bags + scarves",
+        "n": 209,
+        "lift": 0.9731506645206651
+      },
+      {
+        "pair": "accessories + tops",
+        "n": 204,
+        "lift": 1.1001100110011002
+      },
+      {
+        "pair": "accessories + bottoms",
+        "n": 196,
+        "lift": 1.0744907133302635
+      },
+      {
+        "pair": "hats + jewellery",
+        "n": 162,
+        "lift": 0.7693768996960486
+      },
+      {
+        "pair": "accessories + jewellery",
+        "n": 161,
+        "lift": 0.9062253743104807
+      },
+      {
+        "pair": "bottoms + scarves",
+        "n": 161,
+        "lift": 1.1127160638878717
+      },
+      {
+        "pair": "scarves + tops",
+        "n": 155,
+        "lift": 1.0537789874203716
+      },
+      {
+        "pair": "all-body + hats",
+        "n": 152,
+        "lift": 1.086459286367795
+      },
+      {
+        "pair": "hats + sunglasses",
+        "n": 152,
+        "lift": 1.5050697084917617
+      },
+      {
+        "pair": "jewellery + scarves",
+        "n": 127,
+        "lift": 0.9012098920203895
+      },
+      {
+        "pair": "accessories + outerwear",
+        "n": 119,
+        "lift": 1.2694145758661888
+      },
+      {
+        "pair": "outerwear + scarves",
+        "n": 114,
+        "lift": 1.5331097921784504
+      },
+      {
+        "pair": "hats + outerwear",
+        "n": 104,
+        "lift": 0.9360599078341014
+      },
+      {
+        "pair": "all-body + tops",
+        "n": 96,
+        "lift": 0.15346241582879563
+      },
+      {
+        "pair": "accessories + all-body",
+        "n": 89,
+        "lift": 0.7539561519433432
+      },
+      {
+        "pair": "accessories + sunglasses",
+        "n": 77,
+        "lift": 0.9036285969112331
+      },
+      {
+        "pair": "all-body + scarves",
+        "n": 75,
+        "lift": 0.8009939444857797
+      },
+      {
+        "pair": "scarves + sunglasses",
+        "n": 75,
+        "lift": 1.1096151854536844
+      },
+      {
+        "pair": "all-body + bottoms",
+        "n": 64,
+        "lift": 0.10400432918020214
+      },
+      {
+        "pair": "accessories + scarves",
+        "n": 56,
+        "lift": 2.017581784118749
+      },
+      {
+        "pair": "accessories + hats",
+        "n": 49,
+        "lift": 1.181520061728395
+      },
+      {
+        "pair": "hats + scarves",
+        "n": 42,
+        "lift": 1.2767509727626458
+      }
+    ],
+    "slotCompareFashionpedia": [
+      {
+        "pair": "accessory + shoes",
+        "polyvoreLift": 1.000714011094634,
+        "polyvoreN": 2733,
+        "fashionpediaLift": 1.007554452260975
+      },
+      {
+        "pair": "accessory + top",
+        "polyvoreLift": 0.9896959571796787,
+        "polyvoreN": 1637,
+        "fashionpediaLift": 1.0605889812596871
+      },
+      {
+        "pair": "shoes + top",
+        "polyvoreLift": 1.0033496346833564,
+        "polyvoreN": 1628,
+        "fashionpediaLift": 0.9613947696139478
+      },
+      {
+        "pair": "accessory + bottom",
+        "polyvoreLift": 0.9882795454405773,
+        "polyvoreN": 1608,
+        "fashionpediaLift": 1.1007478876455812
+      },
+      {
+        "pair": "bottom + shoes",
+        "polyvoreLift": 1.0036933660379488,
+        "polyvoreN": 1602,
+        "fashionpediaLift": 1.0691372868982696
+      },
+      {
+        "pair": "bottom + top",
+        "polyvoreLift": 1.5517171819574602,
+        "polyvoreN": 1500,
+        "fashionpediaLift": 1.7487527512839325
+      },
+      {
+        "pair": "accessory + dress",
+        "polyvoreLift": 1.0190675484444893,
+        "polyvoreN": 1073,
+        "fashionpediaLift": 0.8985825049951619
+      },
+      {
+        "pair": "dress + shoes",
+        "polyvoreLift": 1.0165700925078784,
+        "polyvoreN": 1050,
+        "fashionpediaLift": 1.0480479983742181
+      },
+      {
+        "pair": "accessory + outerwear",
+        "polyvoreLift": 1.0021845550364359,
+        "polyvoreN": 838,
+        "fashionpediaLift": 1.2255637522005198
+      },
+      {
+        "pair": "outerwear + shoes",
+        "polyvoreLift": 1.0118742837636847,
+        "polyvoreN": 830,
+        "fashionpediaLift": 1.008551791541214
+      },
+      {
+        "pair": "bottom + outerwear",
+        "polyvoreLift": 1.121379050674874,
+        "polyvoreN": 548,
+        "fashionpediaLift": 1.4089589698821474
+      },
+      {
+        "pair": "outerwear + top",
+        "polyvoreLift": 1.0266003558881234,
+        "polyvoreN": 510,
+        "fashionpediaLift": 1.1890317802316186
+      },
+      {
+        "pair": "dress + outerwear",
+        "polyvoreLift": 0.8189947761414279,
+        "polyvoreN": 259,
+        "fashionpediaLift": 0.3963562558547306
+      },
+      {
+        "pair": "dress + top",
+        "polyvoreLift": 0.15346241582879563,
+        "polyvoreN": 96,
+        "fashionpediaLift": 0.05454398643465622
+      },
+      {
+        "pair": "bottom + dress",
+        "polyvoreLift": 0.10400432918020214,
+        "polyvoreN": 64,
+        "fashionpediaLift": 0.10607864947981417
+      }
+    ]
+  },
+  "fitb": {
+    "distractorCategorySameRate": 0.9986666666666667,
+    "trueSlotCounts": {
+      "shoes": 579,
+      "accessory": 1275,
+      "top": 342,
+      "bottom": 364,
+      "dress": 283,
+      "outerwear": 157
+    },
+    "distractorSlotCounts": {
+      "shoes": 1739,
+      "accessory": 3823,
+      "top": 1026,
+      "bottom": 1088,
+      "dress": 851,
+      "outerwear": 473
+    },
+    "colorMatch": {
+      "trueParsed": 1055,
+      "trueMatch": 425,
+      "trueRate": 0.4028436018957346,
+      "negParsed": 3137,
+      "negMatch": 703,
+      "negRate": 0.22409945808096907,
+      "lift": 1.7976107811478228,
+      "bySlot": {
+        "shoes": {
+          "trueParsed": 289,
+          "trueMatch": 112,
+          "negParsed": 847,
+          "negMatch": 174
+        },
+        "accessory": {
+          "trueParsed": 302,
+          "trueMatch": 131,
+          "negParsed": 879,
+          "negMatch": 194
+        },
+        "top": {
+          "trueParsed": 161,
+          "trueMatch": 64,
+          "negParsed": 494,
+          "negMatch": 120
+        },
+        "bottom": {
+          "trueParsed": 220,
+          "trueMatch": 87,
+          "negParsed": 647,
+          "negMatch": 166
+        },
+        "dress": {
+          "trueParsed": 45,
+          "trueMatch": 17,
+          "negParsed": 160,
+          "negMatch": 21
+        },
+        "outerwear": {
+          "trueParsed": 38,
+          "trueMatch": 14,
+          "negParsed": 110,
+          "negMatch": 28
+        }
+      }
+    },
+    "colorPairs": [
+      {
+        "pair": "black + black",
+        "a": "black",
+        "b": "black",
+        "trueCount": 129,
+        "trueRate": 0.1489607390300231,
+        "negCount": 225,
+        "negRate": 0.09083568833266048,
+        "ratio": 1.6398922247882988
+      },
+      {
+        "pair": "blue + white",
+        "a": "blue",
+        "b": "white",
+        "trueCount": 107,
+        "trueRate": 0.1235565819861432,
+        "negCount": 270,
+        "negRate": 0.10900282599919257,
+        "ratio": 1.133517235480284
+      },
+      {
+        "pair": "black + white",
+        "a": "black",
+        "b": "white",
+        "trueCount": 95,
+        "trueRate": 0.10969976905311778,
+        "negCount": 309,
+        "negRate": 0.12474767864352039,
+        "ratio": 0.8793732295940865
+      },
+      {
+        "pair": "black + blue",
+        "a": "black",
+        "b": "blue",
+        "trueCount": 91,
+        "trueRate": 0.10508083140877598,
+        "negCount": 364,
+        "negRate": 0.1469519580137263,
+        "ratio": 0.7150692840646651
+      },
+      {
+        "pair": "black + yellow",
+        "a": "black",
+        "b": "yellow",
+        "trueCount": 84,
+        "trueRate": 0.09699769053117784,
+        "negCount": 272,
+        "negRate": 0.10981025433992733,
+        "ratio": 0.8833208803151746
+      },
+      {
+        "pair": "blue + blue",
+        "a": "blue",
+        "b": "blue",
+        "trueCount": 73,
+        "trueRate": 0.08429561200923788,
+        "negCount": 148,
+        "negRate": 0.059749697214372226,
+        "ratio": 1.4108123712627176
+      },
+      {
+        "pair": "white + yellow",
+        "a": "white",
+        "b": "yellow",
+        "trueCount": 68,
+        "trueRate": 0.07852193995381063,
+        "negCount": 204,
+        "negRate": 0.08235769075494549,
+        "ratio": 0.9534257120862203
+      },
+      {
+        "pair": "blue + yellow",
+        "a": "blue",
+        "b": "yellow",
+        "trueCount": 66,
+        "trueRate": 0.07621247113163972,
+        "negCount": 253,
+        "negRate": 0.10213968510294712,
+        "ratio": 0.7461592529370418
+      },
+      {
+        "pair": "black + red",
+        "a": "black",
+        "b": "red",
+        "trueCount": 61,
+        "trueRate": 0.07043879907621248,
+        "negCount": 152,
+        "negRate": 0.06136455389584174,
+        "ratio": 1.147874377051173
+      },
+      {
+        "pair": "blue + grey",
+        "a": "blue",
+        "b": "grey",
+        "trueCount": 60,
+        "trueRate": 0.06928406466512702,
+        "negCount": 164,
+        "negRate": 0.0662091239402503,
+        "ratio": 1.046442854728778
+      },
+      {
+        "pair": "yellow + yellow",
+        "a": "yellow",
+        "b": "yellow",
+        "trueCount": 57,
+        "trueRate": 0.06581986143187067,
+        "negCount": 99,
+        "negRate": 0.03996770286637061,
+        "ratio": 1.6468262299671077
+      },
+      {
+        "pair": "white + white",
+        "a": "white",
+        "b": "white",
+        "trueCount": 53,
+        "trueRate": 0.061200923787528866,
+        "negCount": 120,
+        "negRate": 0.04844570044408559,
+        "ratio": 1.2632890685142417
+      },
+      {
+        "pair": "black + grey",
+        "a": "black",
+        "b": "grey",
+        "trueCount": 52,
+        "trueRate": 0.06004618937644342,
+        "negCount": 174,
+        "negRate": 0.0702462656439241,
+        "ratio": 0.8547954660083353
+      },
+      {
+        "pair": "blue + pink",
+        "a": "blue",
+        "b": "pink",
+        "trueCount": 52,
+        "trueRate": 0.06004618937644342,
+        "negCount": 147,
+        "negRate": 0.059345983044004846,
+        "ratio": 1.0117987148670091
+      },
+      {
+        "pair": "pink + pink",
+        "a": "pink",
+        "b": "pink",
+        "trueCount": 47,
+        "trueRate": 0.054272517321016164,
+        "negCount": 54,
+        "negRate": 0.021800565199838515,
+        "ratio": 2.4895004704473527
+      },
+      {
+        "pair": "red + white",
+        "a": "red",
+        "b": "white",
+        "trueCount": 45,
+        "trueRate": 0.05196304849884527,
+        "negCount": 90,
+        "negRate": 0.036334275333064193,
+        "ratio": 1.4301385681293302
+      },
+      {
+        "pair": "black + pink",
+        "a": "black",
+        "b": "pink",
+        "trueCount": 44,
+        "trueRate": 0.050808314087759814,
+        "negCount": 164,
+        "negRate": 0.0662091239402503,
+        "ratio": 0.7673914268011041
+      },
+      {
+        "pair": "grey + white",
+        "a": "grey",
+        "b": "white",
+        "trueCount": 44,
+        "trueRate": 0.050808314087759814,
+        "negCount": 124,
+        "negRate": 0.05006055712555511,
+        "ratio": 1.0149370483498472
+      },
+      {
+        "pair": "pink + white",
+        "a": "pink",
+        "b": "white",
+        "trueCount": 41,
+        "trueRate": 0.04734411085450346,
+        "negCount": 138,
+        "negRate": 0.055712555510698425,
+        "ratio": 0.849792482511631
+      },
+      {
+        "pair": "pink + yellow",
+        "a": "pink",
+        "b": "yellow",
+        "trueCount": 41,
+        "trueRate": 0.04734411085450346,
+        "negCount": 147,
+        "negRate": 0.059345983044004846,
+        "ratio": 0.7977643713374495
+      },
+      {
+        "pair": "blue + red",
+        "a": "blue",
+        "b": "red",
+        "trueCount": 39,
+        "trueRate": 0.04503464203233257,
+        "negCount": 122,
+        "negRate": 0.04925312878482035,
+        "ratio": 0.9143508878203915
+      },
+      {
+        "pair": "red + yellow",
+        "a": "red",
+        "b": "yellow",
+        "trueCount": 36,
+        "trueRate": 0.04157043879907621,
+        "negCount": 104,
+        "negRate": 0.04198627371820751,
+        "ratio": 0.9900959317818439
+      },
+      {
+        "pair": "grey + yellow",
+        "a": "grey",
+        "b": "yellow",
+        "trueCount": 35,
+        "trueRate": 0.04041570438799076,
+        "negCount": 86,
+        "negRate": 0.03471941865159467,
+        "ratio": 1.1640662763843386
+      },
+      {
+        "pair": "red + red",
+        "a": "red",
+        "b": "red",
+        "trueCount": 32,
+        "trueRate": 0.03695150115473441,
+        "negCount": 18,
+        "negRate": 0.0072668550666128385,
+        "ratio": 5.084937131126507
+      },
+      {
+        "pair": "cream + white",
+        "a": "cream",
+        "b": "white",
+        "trueCount": 28,
+        "trueRate": 0.03233256351039261,
+        "negCount": 52,
+        "negRate": 0.020993136859103756,
+        "ratio": 1.5401492272162018
+      },
+      {
+        "pair": "cream + yellow",
+        "a": "cream",
+        "b": "yellow",
+        "trueCount": 28,
+        "trueRate": 0.03233256351039261,
+        "negCount": 61,
+        "negRate": 0.024626564392410174,
+        "ratio": 1.3129140953318443
+      },
+      {
+        "pair": "pink + red",
+        "a": "pink",
+        "b": "red",
+        "trueCount": 28,
+        "trueRate": 0.03233256351039261,
+        "negCount": 76,
+        "negRate": 0.03068227694792087,
+        "ratio": 1.053786313358454
+      },
+      {
+        "pair": "black + green",
+        "a": "black",
+        "b": "green",
+        "trueCount": 21,
+        "trueRate": 0.02424942263279446,
+        "negCount": 88,
+        "negRate": 0.03552684699232943,
+        "ratio": 0.6825661347889986
+      },
+      {
+        "pair": "grey + pink",
+        "a": "grey",
+        "b": "pink",
+        "trueCount": 21,
+        "trueRate": 0.02424942263279446,
+        "negCount": 82,
+        "negRate": 0.03310456197012515,
+        "ratio": 0.7325099983101448
+      },
+      {
+        "pair": "black + orange",
+        "a": "black",
+        "b": "orange",
+        "trueCount": 20,
+        "trueRate": 0.023094688221709007,
+        "negCount": 48,
+        "negRate": 0.019378280177634235,
+        "ratio": 1.1917821401077753
+      },
+      {
+        "pair": "green + yellow",
+        "a": "green",
+        "b": "yellow",
+        "trueCount": 20,
+        "trueRate": 0.023094688221709007,
+        "negCount": 66,
+        "negRate": 0.026645135244247074,
+        "ratio": 0.8667506473511092
+      },
+      {
+        "pair": "grey + grey",
+        "a": "grey",
+        "b": "grey",
+        "trueCount": 20,
+        "trueRate": 0.023094688221709007,
+        "negCount": 44,
+        "negRate": 0.017763423496164714,
+        "ratio": 1.300125971026664
+      },
+      {
+        "pair": "orange + yellow",
+        "a": "orange",
+        "b": "yellow",
+        "trueCount": 20,
+        "trueRate": 0.023094688221709007,
+        "negCount": 53,
+        "negRate": 0.021396851029471135,
+        "ratio": 1.0793498627391171
+      },
+      {
+        "pair": "tan + yellow",
+        "a": "tan",
+        "b": "yellow",
+        "trueCount": 20,
+        "trueRate": 0.023094688221709007,
+        "negCount": 48,
+        "negRate": 0.019378280177634235,
+        "ratio": 1.1917821401077753
+      },
+      {
+        "pair": "blue + cream",
+        "a": "blue",
+        "b": "cream",
+        "trueCount": 19,
+        "trueRate": 0.021939953810623556,
+        "negCount": 74,
+        "negRate": 0.029874848607186113,
+        "ratio": 0.7343954809312777
+      },
+      {
+        "pair": "blue + green",
+        "a": "blue",
+        "b": "green",
+        "trueCount": 18,
+        "trueRate": 0.020785219399538105,
+        "negCount": 83,
+        "negRate": 0.03350827614049253,
+        "ratio": 0.6203010656946493
+      },
+      {
+        "pair": "green + green",
+        "a": "green",
+        "b": "green",
+        "trueCount": 17,
+        "trueRate": 0.019630484988452657,
+        "negCount": 12,
+        "negRate": 0.004844570044408559,
+        "ratio": 4.052059276366436
+      },
+      {
+        "pair": "black + brown",
+        "a": "black",
+        "b": "brown",
+        "trueCount": 16,
+        "trueRate": 0.018475750577367205,
+        "negCount": 52,
+        "negRate": 0.020993136859103756,
+        "ratio": 0.8800852726949724
+      },
+      {
+        "pair": "black + tan",
+        "a": "black",
+        "b": "tan",
+        "trueCount": 16,
+        "trueRate": 0.018475750577367205,
+        "negCount": 42,
+        "negRate": 0.016955995155429955,
+        "ratio": 1.0896293852413945
+      },
+      {
+        "pair": "blue + navy",
+        "a": "blue",
+        "b": "navy",
+        "trueCount": 16,
+        "trueRate": 0.018475750577367205,
+        "negCount": 38,
+        "negRate": 0.015341138473960436,
+        "ratio": 1.2043272152668045
+      },
+      {
+        "pair": "brown + white",
+        "a": "brown",
+        "b": "white",
+        "trueCount": 16,
+        "trueRate": 0.018475750577367205,
+        "negCount": 42,
+        "negRate": 0.016955995155429955,
+        "ratio": 1.0896293852413945
+      },
+      {
+        "pair": "cream + pink",
+        "a": "cream",
+        "b": "pink",
+        "trueCount": 16,
+        "trueRate": 0.018475750577367205,
+        "negCount": 39,
+        "negRate": 0.015744852644327817,
+        "ratio": 1.173447030259963
+      },
+      {
+        "pair": "blue + brown",
+        "a": "blue",
+        "b": "brown",
+        "trueCount": 15,
+        "trueRate": 0.017321016166281754,
+        "negCount": 52,
+        "negRate": 0.020993136859103756,
+        "ratio": 0.8250799431515365
+      },
+      {
+        "pair": "brown + yellow",
+        "a": "brown",
+        "b": "yellow",
+        "trueCount": 15,
+        "trueRate": 0.017321016166281754,
+        "negCount": 37,
+        "negRate": 0.014937424303593056,
+        "ratio": 1.1595718119967542
+      },
+      {
+        "pair": "blue + tan",
+        "a": "blue",
+        "b": "tan",
+        "trueCount": 14,
+        "trueRate": 0.016166281755196306,
+        "negCount": 58,
+        "negRate": 0.023415421881308032,
+        "ratio": 0.690411722545194
+      },
+      {
+        "pair": "grey + red",
+        "a": "grey",
+        "b": "red",
+        "trueCount": 14,
+        "trueRate": 0.016166281755196306,
+        "negCount": 71,
+        "negRate": 0.02866370609608397,
+        "ratio": 0.5639983085580458
+      },
+      {
+        "pair": "black + cream",
+        "a": "black",
+        "b": "cream",
+        "trueCount": 12,
+        "trueRate": 0.013856812933025405,
+        "negCount": 63,
+        "negRate": 0.025433992733144933,
+        "ratio": 0.5448146926206973
+      },
+      {
+        "pair": "green + pink",
+        "a": "green",
+        "b": "pink",
+        "trueCount": 12,
+        "trueRate": 0.013856812933025405,
+        "negCount": 36,
+        "negRate": 0.014533710133225677,
+        "ratio": 0.9534257120862202
+      },
+      {
+        "pair": "green + white",
+        "a": "green",
+        "b": "white",
+        "trueCount": 12,
+        "trueRate": 0.013856812933025405,
+        "negCount": 59,
+        "negRate": 0.023819136051675415,
+        "ratio": 0.581751281950914
+      },
+      {
+        "pair": "blue + orange",
+        "a": "blue",
+        "b": "orange",
+        "trueCount": 11,
+        "trueRate": 0.012702078521939953,
+        "negCount": 41,
+        "negRate": 0.016552280985062576,
+        "ratio": 0.7673914268011041
+      },
+      {
+        "pair": "orange + pink",
+        "a": "orange",
+        "b": "pink",
+        "trueCount": 11,
+        "trueRate": 0.012702078521939953,
+        "negCount": 33,
+        "negRate": 0.013322567622123537,
+        "ratio": 0.9534257120862201
+      },
+      {
+        "pair": "orange + white",
+        "a": "orange",
+        "b": "white",
+        "trueCount": 11,
+        "trueRate": 0.012702078521939953,
+        "negCount": 44,
+        "negRate": 0.017763423496164714,
+        "ratio": 0.7150692840646652
+      },
+      {
+        "pair": "black + navy",
+        "a": "black",
+        "b": "navy",
+        "trueCount": 10,
+        "trueRate": 0.011547344110854504,
+        "negCount": 45,
+        "negRate": 0.018167137666532097,
+        "ratio": 0.6356171413908134
+      },
+      {
+        "pair": "black + purple",
+        "a": "black",
+        "b": "purple",
+        "trueCount": 10,
+        "trueRate": 0.011547344110854504,
+        "negCount": 35,
+        "negRate": 0.014129995962858296,
+        "ratio": 0.817222038931046
+      },
+      {
+        "pair": "tan + white",
+        "a": "tan",
+        "b": "white",
+        "trueCount": 10,
+        "trueRate": 0.011547344110854504,
+        "negCount": 38,
+        "negRate": 0.015341138473960436,
+        "ratio": 0.7527045095417528
+      },
+      {
+        "pair": "cream + grey",
+        "a": "cream",
+        "b": "grey",
+        "trueCount": 9,
+        "trueRate": 0.010392609699769052,
+        "negCount": 28,
+        "negRate": 0.011303996770286637,
+        "ratio": 0.9193747937974266
+      },
+      {
+        "pair": "orange + red",
+        "a": "orange",
+        "b": "red",
+        "trueCount": 9,
+        "trueRate": 0.010392609699769052,
+        "negCount": 16,
+        "negRate": 0.006459426725878078,
+        "ratio": 1.6089058891454966
+      },
+      {
+        "pair": "pink + purple",
+        "a": "pink",
+        "b": "purple",
+        "trueCount": 9,
+        "trueRate": 0.010392609699769052,
+        "negCount": 26,
+        "negRate": 0.010496568429551878,
+        "ratio": 0.9900959317818439
+      },
+      {
+        "pair": "brown + grey",
+        "a": "brown",
+        "b": "grey",
+        "trueCount": 8,
+        "trueRate": 0.009237875288683603,
+        "negCount": 23,
+        "negRate": 0.009285425918449738,
+        "ratio": 0.9948790039160558
+      },
+      {
+        "pair": "brown + tan",
+        "a": "brown",
+        "b": "tan",
+        "trueCount": 8,
+        "trueRate": 0.009237875288683603,
+        "negCount": 12,
+        "negRate": 0.004844570044408559,
+        "ratio": 1.9068514241724404
+      },
+      {
+        "pair": "navy + yellow",
+        "a": "navy",
+        "b": "yellow",
+        "trueCount": 8,
+        "trueRate": 0.009237875288683603,
+        "negCount": 30,
+        "negRate": 0.012111425111021397,
+        "ratio": 0.7627405696689761
+      },
+      {
+        "pair": "blue + teal",
+        "a": "blue",
+        "b": "teal",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 16,
+        "negRate": 0.006459426725878078,
+        "ratio": 1.2513712471131642
+      },
+      {
+        "pair": "brown + cream",
+        "a": "brown",
+        "b": "cream",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 12,
+        "negRate": 0.004844570044408559,
+        "ratio": 1.6684949961508855
+      },
+      {
+        "pair": "brown + red",
+        "a": "brown",
+        "b": "red",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 19,
+        "negRate": 0.007670569236980218,
+        "ratio": 1.053786313358454
+      },
+      {
+        "pair": "cream + cream",
+        "a": "cream",
+        "b": "cream",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 6,
+        "negRate": 0.0024222850222042794,
+        "ratio": 3.336989992301771
+      },
+      {
+        "pair": "green + red",
+        "a": "green",
+        "b": "red",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 38,
+        "negRate": 0.015341138473960436,
+        "ratio": 0.526893156679227
+      },
+      {
+        "pair": "grey + orange",
+        "a": "grey",
+        "b": "orange",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 19,
+        "negRate": 0.007670569236980218,
+        "ratio": 1.053786313358454
+      },
+      {
+        "pair": "navy + white",
+        "a": "navy",
+        "b": "white",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 25,
+        "negRate": 0.010092854259184497,
+        "ratio": 0.800877598152425
+      },
+      {
+        "pair": "pink + tan",
+        "a": "pink",
+        "b": "tan",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 16,
+        "negRate": 0.006459426725878078,
+        "ratio": 1.2513712471131642
+      },
+      {
+        "pair": "purple + white",
+        "a": "purple",
+        "b": "white",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 19,
+        "negRate": 0.007670569236980218,
+        "ratio": 1.053786313358454
+      },
+      {
+        "pair": "teal + yellow",
+        "a": "teal",
+        "b": "yellow",
+        "trueCount": 7,
+        "trueRate": 0.008083140877598153,
+        "negCount": 17,
+        "negRate": 0.006863140896245458,
+        "ratio": 1.1777611737535663
+      },
+      {
+        "pair": "black + teal",
+        "a": "black",
+        "b": "teal",
+        "trueCount": 6,
+        "trueRate": 0.006928406466512702,
+        "negCount": 22,
+        "negRate": 0.008881711748082357,
+        "ratio": 0.7800755826159984
+      },
+      {
+        "pair": "brown + pink",
+        "a": "brown",
+        "b": "pink",
+        "trueCount": 6,
+        "trueRate": 0.006928406466512702,
+        "negCount": 21,
+        "negRate": 0.008477997577714978,
+        "ratio": 0.817222038931046
+      },
+      {
+        "pair": "cream + green",
+        "a": "cream",
+        "b": "green",
+        "trueCount": 6,
+        "trueRate": 0.006928406466512702,
+        "negCount": 17,
+        "negRate": 0.006863140896245458,
+        "ratio": 1.0095095775030567
+      },
+      {
+        "pair": "cream + tan",
+        "a": "cream",
+        "b": "tan",
+        "trueCount": 6,
+        "trueRate": 0.006928406466512702,
+        "negCount": 5,
+        "negRate": 0.0020185708518368995,
+        "ratio": 3.4323325635103927
+      },
+      {
+        "pair": "grey + purple",
+        "a": "grey",
+        "b": "purple",
+        "trueCount": 6,
+        "trueRate": 0.006928406466512702,
+        "negCount": 8,
+        "negRate": 0.003229713362939039,
+        "ratio": 2.1452078521939955
+      },
+      {
+        "pair": "grey + tan",
+        "a": "grey",
+        "b": "tan",
+        "trueCount": 6,
+        "trueRate": 0.006928406466512702,
+        "negCount": 22,
+        "negRate": 0.008881711748082357,
+        "ratio": 0.7800755826159984
+      },
+      {
+        "pair": "purple + yellow",
+        "a": "purple",
+        "b": "yellow",
+        "trueCount": 6,
+        "trueRate": 0.006928406466512702,
+        "negCount": 23,
+        "negRate": 0.009285425918449738,
+        "ratio": 0.7461592529370419
+      },
+      {
+        "pair": "brown + orange",
+        "a": "brown",
+        "b": "orange",
+        "trueCount": 5,
+        "trueRate": 0.005773672055427252,
+        "negCount": 6,
+        "negRate": 0.0024222850222042794,
+        "ratio": 2.3835642802155506
+      },
+      {
+        "pair": "cream + red",
+        "a": "cream",
+        "b": "red",
+        "trueCount": 5,
+        "trueRate": 0.005773672055427252,
+        "negCount": 30,
+        "negRate": 0.012111425111021397,
+        "ratio": 0.4767128560431101
+      },
+      {
+        "pair": "green + tan",
+        "a": "green",
+        "b": "tan",
+        "trueCount": 5,
+        "trueRate": 0.005773672055427252,
+        "negCount": 11,
+        "negRate": 0.0044408558740411785,
+        "ratio": 1.300125971026664
+      },
+      {
+        "pair": "orange + orange",
+        "a": "orange",
+        "b": "orange",
+        "trueCount": 5,
+        "trueRate": 0.005773672055427252,
+        "negCount": 2,
+        "negRate": 0.0008074283407347598,
+        "ratio": 7.150692840646652
+      },
+      {
+        "pair": "red + tan",
+        "a": "red",
+        "b": "tan",
+        "trueCount": 5,
+        "trueRate": 0.005773672055427252,
+        "negCount": 22,
+        "negRate": 0.008881711748082357,
+        "ratio": 0.650062985513332
+      },
+      {
+        "pair": "blue + purple",
+        "a": "blue",
+        "b": "purple",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 31,
+        "negRate": 0.012515139281388777,
+        "ratio": 0.36906801758176266
+      },
+      {
+        "pair": "brown + brown",
+        "a": "brown",
+        "b": "brown",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 5,
+        "negRate": 0.0020185708518368995,
+        "ratio": 2.2882217090069283
+      },
+      {
+        "pair": "brown + navy",
+        "a": "brown",
+        "b": "navy",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 7,
+        "negRate": 0.002825999192571659,
+        "ratio": 1.6344440778620917
+      },
+      {
+        "pair": "cream + navy",
+        "a": "cream",
+        "b": "navy",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 3,
+        "negRate": 0.0012111425111021397,
+        "ratio": 3.8137028483448807
+      },
+      {
+        "pair": "green + grey",
+        "a": "green",
+        "b": "grey",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 35,
+        "negRate": 0.014129995962858296,
+        "ratio": 0.32688881557241833
+      },
+      {
+        "pair": "green + orange",
+        "a": "green",
+        "b": "orange",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 14,
+        "negRate": 0.005651998385143318,
+        "ratio": 0.8172220389310458
+      },
+      {
+        "pair": "green + teal",
+        "a": "green",
+        "b": "teal",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 8,
+        "negRate": 0.003229713362939039,
+        "ratio": 1.4301385681293304
+      },
+      {
+        "pair": "grey + teal",
+        "a": "grey",
+        "b": "teal",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 6,
+        "negRate": 0.0024222850222042794,
+        "ratio": 1.9068514241724404
+      },
+      {
+        "pair": "orange + tan",
+        "a": "orange",
+        "b": "tan",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 8,
+        "negRate": 0.003229713362939039,
+        "ratio": 1.4301385681293304
+      },
+      {
+        "pair": "purple + purple",
+        "a": "purple",
+        "b": "purple",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 6,
+        "negRate": 0.0024222850222042794,
+        "ratio": 1.9068514241724404
+      },
+      {
+        "pair": "purple + red",
+        "a": "purple",
+        "b": "red",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 12,
+        "negRate": 0.004844570044408559,
+        "ratio": 0.9534257120862202
+      },
+      {
+        "pair": "teal + teal",
+        "a": "teal",
+        "b": "teal",
+        "trueCount": 4,
+        "trueRate": 0.004618937644341801,
+        "negCount": 1,
+        "negRate": 0.0004037141703673799,
+        "ratio": 11.441108545034643
+      },
+      {
+        "pair": "brown + green",
+        "a": "brown",
+        "b": "green",
+        "trueCount": 3,
+        "trueRate": 0.003464203233256351,
+        "negCount": 17,
+        "negRate": 0.006863140896245458,
+        "ratio": 0.5047547887515283
+      },
+      {
+        "pair": "cream + purple",
+        "a": "cream",
+        "b": "purple",
+        "trueCount": 3,
+        "trueRate": 0.003464203233256351,
+        "negCount": 5,
+        "negRate": 0.0020185708518368995,
+        "ratio": 1.7161662817551964
+      },
+      {
+        "pair": "green + navy",
+        "a": "green",
+        "b": "navy",
+        "trueCount": 3,
+        "trueRate": 0.003464203233256351,
+        "negCount": 9,
+        "negRate": 0.0036334275333064193,
+        "ratio": 0.9534257120862202
+      },
+      {
+        "pair": "navy + red",
+        "a": "navy",
+        "b": "red",
+        "trueCount": 3,
+        "trueRate": 0.003464203233256351,
+        "negCount": 11,
+        "negRate": 0.0044408558740411785,
+        "ratio": 0.7800755826159984
+      },
+      {
+        "pair": "navy + tan",
+        "a": "navy",
+        "b": "tan",
+        "trueCount": 3,
+        "trueRate": 0.003464203233256351,
+        "negCount": 6,
+        "negRate": 0.0024222850222042794,
+        "ratio": 1.4301385681293304
+      },
+      {
+        "pair": "purple + tan",
+        "a": "purple",
+        "b": "tan",
+        "trueCount": 3,
+        "trueRate": 0.003464203233256351,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "tan + tan",
+        "a": "tan",
+        "b": "tan",
+        "trueCount": 3,
+        "trueRate": 0.003464203233256351,
+        "negCount": 7,
+        "negRate": 0.002825999192571659,
+        "ratio": 1.2258330583965689
+      },
+      {
+        "pair": "teal + white",
+        "a": "teal",
+        "b": "white",
+        "trueCount": 3,
+        "trueRate": 0.003464203233256351,
+        "negCount": 9,
+        "negRate": 0.0036334275333064193,
+        "ratio": 0.9534257120862202
+      },
+      {
+        "pair": "blue + rust",
+        "a": "blue",
+        "b": "rust",
+        "trueCount": 2,
+        "trueRate": 0.0023094688221709007,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "brown + teal",
+        "a": "brown",
+        "b": "teal",
+        "trueCount": 2,
+        "trueRate": 0.0023094688221709007,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "cream + orange",
+        "a": "cream",
+        "b": "orange",
+        "trueCount": 2,
+        "trueRate": 0.0023094688221709007,
+        "negCount": 14,
+        "negRate": 0.005651998385143318,
+        "ratio": 0.4086110194655229
+      },
+      {
+        "pair": "cream + teal",
+        "a": "cream",
+        "b": "teal",
+        "trueCount": 2,
+        "trueRate": 0.0023094688221709007,
+        "negCount": 4,
+        "negRate": 0.0016148566814695195,
+        "ratio": 1.4301385681293304
+      },
+      {
+        "pair": "grey + navy",
+        "a": "grey",
+        "b": "navy",
+        "trueCount": 2,
+        "trueRate": 0.0023094688221709007,
+        "negCount": 15,
+        "negRate": 0.006055712555510699,
+        "ratio": 0.38137028483448804
+      },
+      {
+        "pair": "navy + pink",
+        "a": "navy",
+        "b": "pink",
+        "trueCount": 2,
+        "trueRate": 0.0023094688221709007,
+        "negCount": 11,
+        "negRate": 0.0044408558740411785,
+        "ratio": 0.5200503884106655
+      },
+      {
+        "pair": "purple + teal",
+        "a": "purple",
+        "b": "teal",
+        "trueCount": 2,
+        "trueRate": 0.0023094688221709007,
+        "negCount": 5,
+        "negRate": 0.0020185708518368995,
+        "ratio": 1.1441108545034642
+      },
+      {
+        "pair": "red + teal",
+        "a": "red",
+        "b": "teal",
+        "trueCount": 2,
+        "trueRate": 0.0023094688221709007,
+        "negCount": 6,
+        "negRate": 0.0024222850222042794,
+        "ratio": 0.9534257120862202
+      },
+      {
+        "pair": "brown + rust",
+        "a": "brown",
+        "b": "rust",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "green + purple",
+        "a": "green",
+        "b": "purple",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 10,
+        "negRate": 0.004037141703673799,
+        "ratio": 0.28602771362586604
+      },
+      {
+        "pair": "grey + rust",
+        "a": "grey",
+        "b": "rust",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "navy + navy",
+        "a": "navy",
+        "b": "navy",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 2,
+        "negRate": 0.0008074283407347598,
+        "ratio": 1.4301385681293304
+      },
+      {
+        "pair": "navy + orange",
+        "a": "navy",
+        "b": "orange",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 1,
+        "negRate": 0.0004037141703673799,
+        "ratio": 2.8602771362586608
+      },
+      {
+        "pair": "navy + purple",
+        "a": "navy",
+        "b": "purple",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 1,
+        "negRate": 0.0004037141703673799,
+        "ratio": 2.8602771362586608
+      },
+      {
+        "pair": "orange + purple",
+        "a": "orange",
+        "b": "purple",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 4,
+        "negRate": 0.0016148566814695195,
+        "ratio": 0.7150692840646652
+      },
+      {
+        "pair": "orange + teal",
+        "a": "orange",
+        "b": "teal",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 2,
+        "negRate": 0.0008074283407347598,
+        "ratio": 1.4301385681293304
+      },
+      {
+        "pair": "red + rust",
+        "a": "red",
+        "b": "rust",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "rust + yellow",
+        "a": "rust",
+        "b": "yellow",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 2,
+        "negRate": 0.0008074283407347598,
+        "ratio": 1.4301385681293304
+      },
+      {
+        "pair": "tan + teal",
+        "a": "tan",
+        "b": "teal",
+        "trueCount": 1,
+        "trueRate": 0.0011547344110854503,
+        "negCount": 1,
+        "negRate": 0.0004037141703673799,
+        "ratio": 2.8602771362586608
+      }
+    ],
+    "familyPairs": [
+      {
+        "pair": "neutral + neutral",
+        "a": "neutral",
+        "b": "neutral",
+        "trueCount": 594,
+        "trueRate": 0.2595019659239843,
+        "negCount": 1520,
+        "negRate": 0.23712948517940718,
+        "ratio": 1.0943471062978547
+      },
+      {
+        "pair": "neutral + warm",
+        "a": "neutral",
+        "b": "warm",
+        "trueCount": 594,
+        "trueRate": 0.2595019659239843,
+        "negCount": 1759,
+        "negRate": 0.27441497659906394,
+        "ratio": 0.9456552595638086
+      },
+      {
+        "pair": "cool + neutral",
+        "a": "cool",
+        "b": "neutral",
+        "trueCount": 426,
+        "trueRate": 0.18610747051114024,
+        "negCount": 1385,
+        "negRate": 0.21606864274570983,
+        "ratio": 0.8613349357230389
+      },
+      {
+        "pair": "warm + warm",
+        "a": "warm",
+        "b": "warm",
+        "trueCount": 293,
+        "trueRate": 0.12800349497597205,
+        "negCount": 608,
+        "negRate": 0.09485179407176288,
+        "ratio": 1.3495105309144422
+      },
+      {
+        "pair": "cool + warm",
+        "a": "cool",
+        "b": "warm",
+        "trueCount": 247,
+        "trueRate": 0.10790738313674093,
+        "negCount": 818,
+        "negRate": 0.12761310452418095,
+        "ratio": 0.8455823055091802
+      },
+      {
+        "pair": "cool + cool",
+        "a": "cool",
+        "b": "cool",
+        "trueCount": 135,
+        "trueRate": 0.05897771952817824,
+        "negCount": 320,
+        "negRate": 0.0499219968798752,
+        "ratio": 1.1813974442988204
+      }
+    ],
+    "formalityGap": {
+      "trueMean": 0.6039311241065627,
+      "negMean": 0.6051007147498375,
+      "trueN": 2565,
+      "negN": 7695,
+      "aucTrueCloser": 0.4984694752548109,
+      "note": "no separation; text-derived formality heuristic too coarse"
+    },
+    "subtypePairs": [
+      {
+        "pair": "accessory:accessory + accessory:accessory",
+        "trueCount": 684,
+        "trueRate": 0.0556640625,
+        "negCount": 2013,
+        "negRate": 0.054606119791666664,
+        "ratio": 1.0193740685543964
+      },
+      {
+        "pair": "accessory:accessory + dress:dress",
+        "trueCount": 564,
+        "trueRate": 0.0458984375,
+        "negCount": 1719,
+        "negRate": 0.046630859375,
+        "ratio": 0.9842931937172775
+      },
+      {
+        "pair": "accessory:accessory + accessory:jewellery",
+        "trueCount": 471,
+        "trueRate": 0.038330078125,
+        "negCount": 1400,
+        "negRate": 0.03797743055555555,
+        "ratio": 1.0092857142857143
+      },
+      {
+        "pair": "accessory:accessory + shoes:sandals",
+        "trueCount": 447,
+        "trueRate": 0.036376953125,
+        "negCount": 1292,
+        "negRate": 0.03504774305555555,
+        "ratio": 1.0379256965944272
+      },
+      {
+        "pair": "accessory:accessory + accessory:bag",
+        "trueCount": 356,
+        "trueRate": 0.028971354166666668,
+        "negCount": 1121,
+        "negRate": 0.030409071180555556,
+        "ratio": 0.952720785013381
+      },
+      {
+        "pair": "accessory:accessory + top:top",
+        "trueCount": 262,
+        "trueRate": 0.021321614583333332,
+        "negCount": 700,
+        "negRate": 0.018988715277777776,
+        "ratio": 1.122857142857143
+      },
+      {
+        "pair": "accessory:accessory + shoes:heels",
+        "trueCount": 249,
+        "trueRate": 0.020263671875,
+        "negCount": 811,
+        "negRate": 0.021999782986111112,
+        "ratio": 0.9210850801479654
+      },
+      {
+        "pair": "accessory:accessory + top:t-shirt",
+        "trueCount": 247,
+        "trueRate": 0.020100911458333332,
+        "negCount": 810,
+        "negRate": 0.02197265625,
+        "ratio": 0.9148148148148147
+      },
+      {
+        "pair": "accessory:bag + dress:dress",
+        "trueCount": 230,
+        "trueRate": 0.018717447916666668,
+        "negCount": 687,
+        "negRate": 0.018636067708333332,
+        "ratio": 1.0043668122270744
+      },
+      {
+        "pair": "accessory:accessory + shoes:shoes",
+        "trueCount": 229,
+        "trueRate": 0.018636067708333332,
+        "negCount": 620,
+        "negRate": 0.016818576388888888,
+        "ratio": 1.1080645161290323
+      },
+      {
+        "pair": "accessory:accessory + bottom:skirt",
+        "trueCount": 224,
+        "trueRate": 0.018229166666666668,
+        "negCount": 644,
+        "negRate": 0.017469618055555556,
+        "ratio": 1.0434782608695652
+      },
+      {
+        "pair": "dress:dress + shoes:sandals",
+        "trueCount": 215,
+        "trueRate": 0.017496744791666668,
+        "negCount": 639,
+        "negRate": 0.017333984375,
+        "ratio": 1.0093896713615025
+      },
+      {
+        "pair": "accessory:jewellery + dress:dress",
+        "trueCount": 184,
+        "trueRate": 0.014973958333333334,
+        "negCount": 564,
+        "negRate": 0.015299479166666666,
+        "ratio": 0.9787234042553192
+      },
+      {
+        "pair": "accessory:bag + shoes:sandals",
+        "trueCount": 168,
+        "trueRate": 0.013671875,
+        "negCount": 516,
+        "negRate": 0.013997395833333334,
+        "ratio": 0.9767441860465116
+      },
+      {
+        "pair": "accessory:bag + accessory:jewellery",
+        "trueCount": 159,
+        "trueRate": 0.012939453125,
+        "negCount": 481,
+        "negRate": 0.013047960069444444,
+        "ratio": 0.9916839916839917
+      },
+      {
+        "pair": "accessory:accessory + top:shirt",
+        "trueCount": 156,
+        "trueRate": 0.0126953125,
+        "negCount": 449,
+        "negRate": 0.012179904513888888,
+        "ratio": 1.0423162583518932
+      },
+      {
+        "pair": "accessory:accessory + bottom:jeans",
+        "trueCount": 154,
+        "trueRate": 0.012532552083333334,
+        "negCount": 503,
+        "negRate": 0.013644748263888888,
+        "ratio": 0.9184890656063619
+      },
+      {
+        "pair": "accessory:jewellery + shoes:sandals",
+        "trueCount": 149,
+        "trueRate": 0.012125651041666666,
+        "negCount": 441,
+        "negRate": 0.011962890625,
+        "ratio": 1.0136054421768708
+      },
+      {
+        "pair": "accessory:accessory + shoes:boots",
+        "trueCount": 141,
+        "trueRate": 0.011474609375,
+        "negCount": 469,
+        "negRate": 0.012722439236111112,
+        "ratio": 0.9019189765458422
+      },
+      {
+        "pair": "accessory:accessory + bottom:trousers",
+        "trueCount": 133,
+        "trueRate": 0.010823567708333334,
+        "negCount": 410,
+        "negRate": 0.011121961805555556,
+        "ratio": 0.973170731707317
+      },
+      {
+        "pair": "accessory:accessory + shoes:sneakers",
+        "trueCount": 127,
+        "trueRate": 0.010335286458333334,
+        "negCount": 384,
+        "negRate": 0.010416666666666666,
+        "ratio": 0.9921875000000001
+      },
+      {
+        "pair": "accessory:accessory + bottom:shorts",
+        "trueCount": 121,
+        "trueRate": 0.009847005208333334,
+        "negCount": 349,
+        "negRate": 0.009467230902777778,
+        "ratio": 1.040114613180516
+      },
+      {
+        "pair": "accessory:accessory + outerwear:outerwear",
+        "trueCount": 119,
+        "trueRate": 0.009684244791666666,
+        "negCount": 316,
+        "negRate": 0.008572048611111112,
+        "ratio": 1.1297468354430378
+      },
+      {
+        "pair": "accessory:accessory + accessory:sunglasses",
+        "trueCount": 118,
+        "trueRate": 0.009602864583333334,
+        "negCount": 406,
+        "negRate": 0.011013454861111112,
+        "ratio": 0.8719211822660099
+      },
+      {
+        "pair": "dress:dress + shoes:heels",
+        "trueCount": 111,
+        "trueRate": 0.009033203125,
+        "negCount": 340,
+        "negRate": 0.009223090277777778,
+        "ratio": 0.9794117647058823
+      },
+      {
+        "pair": "accessory:accessory + outerwear:jacket",
+        "trueCount": 99,
+        "trueRate": 0.008056640625,
+        "negCount": 339,
+        "negRate": 0.009195963541666666,
+        "ratio": 0.8761061946902655
+      },
+      {
+        "pair": "accessory:bag + shoes:heels",
+        "trueCount": 94,
+        "trueRate": 0.007649739583333333,
+        "negCount": 286,
+        "negRate": 0.007758246527777778,
+        "ratio": 0.9860139860139859
+      },
+      {
+        "pair": "accessory:jewellery + top:t-shirt",
+        "trueCount": 92,
+        "trueRate": 0.007486979166666667,
+        "negCount": 218,
+        "negRate": 0.005913628472222222,
+        "ratio": 1.2660550458715598
+      },
+      {
+        "pair": "accessory:jewellery + shoes:heels",
+        "trueCount": 88,
+        "trueRate": 0.007161458333333333,
+        "negCount": 235,
+        "negRate": 0.006374782986111111,
+        "ratio": 1.123404255319149
+      },
+      {
+        "pair": "accessory:accessory + accessory:hats",
+        "trueCount": 80,
+        "trueRate": 0.006510416666666667,
+        "negCount": 241,
+        "negRate": 0.006537543402777778,
+        "ratio": 0.995850622406639
+      },
+      {
+        "pair": "accessory:accessory + bottom:bottom",
+        "trueCount": 80,
+        "trueRate": 0.006510416666666667,
+        "negCount": 233,
+        "negRate": 0.006320529513888889,
+        "ratio": 1.0300429184549356
+      },
+      {
+        "pair": "accessory:accessory + top:sweater",
+        "trueCount": 80,
+        "trueRate": 0.006510416666666667,
+        "negCount": 265,
+        "negRate": 0.007188585069444444,
+        "ratio": 0.9056603773584907
+      },
+      {
+        "pair": "accessory:jewellery + top:top",
+        "trueCount": 78,
+        "trueRate": 0.00634765625,
+        "negCount": 246,
+        "negRate": 0.006673177083333333,
+        "ratio": 0.951219512195122
+      },
+      {
+        "pair": "accessory:accessory + outerwear:coat",
+        "trueCount": 77,
+        "trueRate": 0.006266276041666667,
+        "negCount": 204,
+        "negRate": 0.005533854166666667,
+        "ratio": 1.1323529411764706
+      },
+      {
+        "pair": "accessory:bag + top:t-shirt",
+        "trueCount": 75,
+        "trueRate": 0.006103515625,
+        "negCount": 233,
+        "negRate": 0.006320529513888889,
+        "ratio": 0.9656652360515021
+      },
+      {
+        "pair": "shoes:sandals + top:t-shirt",
+        "trueCount": 75,
+        "trueRate": 0.006103515625,
+        "negCount": 217,
+        "negRate": 0.005886501736111111,
+        "ratio": 1.0368663594470047
+      },
+      {
+        "pair": "accessory:bag + top:top",
+        "trueCount": 73,
+        "trueRate": 0.005940755208333333,
+        "negCount": 214,
+        "negRate": 0.005805121527777778,
+        "ratio": 1.0233644859813082
+      },
+      {
+        "pair": "shoes:sandals + top:top",
+        "trueCount": 73,
+        "trueRate": 0.005940755208333333,
+        "negCount": 203,
+        "negRate": 0.005506727430555556,
+        "ratio": 1.0788177339901477
+      },
+      {
+        "pair": "accessory:jewellery + accessory:jewellery",
+        "trueCount": 72,
+        "trueRate": 0.005859375,
+        "negCount": 211,
+        "negRate": 0.005723741319444444,
+        "ratio": 1.023696682464455
+      },
+      {
+        "pair": "dress:dress + shoes:shoes",
+        "trueCount": 69,
+        "trueRate": 0.005615234375,
+        "negCount": 224,
+        "negRate": 0.006076388888888889,
+        "ratio": 0.9241071428571428
+      },
+      {
+        "pair": "accessory:bag + shoes:shoes",
+        "trueCount": 67,
+        "trueRate": 0.005452473958333333,
+        "negCount": 211,
+        "negRate": 0.005723741319444444,
+        "ratio": 0.9526066350710901
+      },
+      {
+        "pair": "bottom:jeans + top:t-shirt",
+        "trueCount": 66,
+        "trueRate": 0.00537109375,
+        "negCount": 218,
+        "negRate": 0.005913628472222222,
+        "ratio": 0.908256880733945
+      },
+      {
+        "pair": "accessory:bag + bottom:skirt",
+        "trueCount": 65,
+        "trueRate": 0.005289713541666667,
+        "negCount": 202,
+        "negRate": 0.005479600694444444,
+        "ratio": 0.9653465346534654
+      },
+      {
+        "pair": "accessory:jewellery + shoes:shoes",
+        "trueCount": 65,
+        "trueRate": 0.005289713541666667,
+        "negCount": 177,
+        "negRate": 0.004801432291666667,
+        "ratio": 1.1016949152542372
+      },
+      {
+        "pair": "accessory:jewellery + bottom:skirt",
+        "trueCount": 63,
+        "trueRate": 0.005126953125,
+        "negCount": 209,
+        "negRate": 0.005669487847222222,
+        "ratio": 0.9043062200956938
+      },
+      {
+        "pair": "accessory:sunglasses + shoes:sandals",
+        "trueCount": 63,
+        "trueRate": 0.005126953125,
+        "negCount": 196,
+        "negRate": 0.005316840277777778,
+        "ratio": 0.9642857142857143
+      },
+      {
+        "pair": "accessory:bag + accessory:sunglasses",
+        "trueCount": 60,
+        "trueRate": 0.0048828125,
+        "negCount": 192,
+        "negRate": 0.005208333333333333,
+        "ratio": 0.9375
+      },
+      {
+        "pair": "bottom:skirt + top:t-shirt",
+        "trueCount": 58,
+        "trueRate": 0.004720052083333333,
+        "negCount": 163,
+        "negRate": 0.004421657986111111,
+        "ratio": 1.0674846625766872
+      },
+      {
+        "pair": "accessory:accessory + shoes:flats",
+        "trueCount": 57,
+        "trueRate": 0.004638671875,
+        "negCount": 182,
+        "negRate": 0.004937065972222222,
+        "ratio": 0.9395604395604396
+      },
+      {
+        "pair": "accessory:bag + shoes:boots",
+        "trueCount": 55,
+        "trueRate": 0.004475911458333333,
+        "negCount": 168,
+        "negRate": 0.004557291666666667,
+        "ratio": 0.982142857142857
+      },
+      {
+        "pair": "bottom:shorts + top:t-shirt",
+        "trueCount": 55,
+        "trueRate": 0.004475911458333333,
+        "negCount": 136,
+        "negRate": 0.003689236111111111,
+        "ratio": 1.213235294117647
+      },
+      {
+        "pair": "bottom:skirt + top:top",
+        "trueCount": 55,
+        "trueRate": 0.004475911458333333,
+        "negCount": 149,
+        "negRate": 0.004041883680555556,
+        "ratio": 1.1073825503355703
+      },
+      {
+        "pair": "accessory:bag + bottom:jeans",
+        "trueCount": 53,
+        "trueRate": 0.004313151041666667,
+        "negCount": 144,
+        "negRate": 0.00390625,
+        "ratio": 1.1041666666666667
+      },
+      {
+        "pair": "shoes:sneakers + top:t-shirt",
+        "trueCount": 53,
+        "trueRate": 0.004313151041666667,
+        "negCount": 137,
+        "negRate": 0.003716362847222222,
+        "ratio": 1.1605839416058397
+      },
+      {
+        "pair": "accessory:bag + shoes:sneakers",
+        "trueCount": 52,
+        "trueRate": 0.004231770833333333,
+        "negCount": 162,
+        "negRate": 0.00439453125,
+        "ratio": 0.9629629629629629
+      },
+      {
+        "pair": "accessory:sunglasses + dress:dress",
+        "trueCount": 49,
+        "trueRate": 0.003987630208333333,
+        "negCount": 161,
+        "negRate": 0.004367404513888889,
+        "ratio": 0.9130434782608695
+      },
+      {
+        "pair": "accessory:bag + outerwear:jacket",
+        "trueCount": 47,
+        "trueRate": 0.0038248697916666665,
+        "negCount": 126,
+        "negRate": 0.00341796875,
+        "ratio": 1.119047619047619
+      },
+      {
+        "pair": "accessory:bag + top:shirt",
+        "trueCount": 47,
+        "trueRate": 0.0038248697916666665,
+        "negCount": 150,
+        "negRate": 0.004069010416666667,
+        "ratio": 0.94
+      },
+      {
+        "pair": "accessory:jewellery + accessory:sunglasses",
+        "trueCount": 47,
+        "trueRate": 0.0038248697916666665,
+        "negCount": 123,
+        "negRate": 0.0033365885416666665,
+        "ratio": 1.146341463414634
+      },
+      {
+        "pair": "bottom:skirt + shoes:heels",
+        "trueCount": 47,
+        "trueRate": 0.0038248697916666665,
+        "negCount": 131,
+        "negRate": 0.0035536024305555555,
+        "ratio": 1.0763358778625953
+      },
+      {
+        "pair": "dress:dress + outerwear:outerwear",
+        "trueCount": 47,
+        "trueRate": 0.0038248697916666665,
+        "negCount": 135,
+        "negRate": 0.003662109375,
+        "ratio": 1.0444444444444445
+      },
+      {
+        "pair": "accessory:jewellery + bottom:trousers",
+        "trueCount": 46,
+        "trueRate": 0.0037434895833333335,
+        "negCount": 121,
+        "negRate": 0.0032823350694444445,
+        "ratio": 1.140495867768595
+      },
+      {
+        "pair": "accessory:jewellery + bottom:jeans",
+        "trueCount": 45,
+        "trueRate": 0.003662109375,
+        "negCount": 117,
+        "negRate": 0.003173828125,
+        "ratio": 1.1538461538461537
+      },
+      {
+        "pair": "accessory:jewellery + top:shirt",
+        "trueCount": 45,
+        "trueRate": 0.003662109375,
+        "negCount": 161,
+        "negRate": 0.004367404513888889,
+        "ratio": 0.8385093167701864
+      },
+      {
+        "pair": "bottom:skirt + shoes:sandals",
+        "trueCount": 44,
+        "trueRate": 0.0035807291666666665,
+        "negCount": 135,
+        "negRate": 0.003662109375,
+        "ratio": 0.9777777777777777
+      },
+      {
+        "pair": "shoes:heels + top:top",
+        "trueCount": 44,
+        "trueRate": 0.0035807291666666665,
+        "negCount": 128,
+        "negRate": 0.003472222222222222,
+        "ratio": 1.03125
+      },
+      {
+        "pair": "accessory:jewellery + outerwear:outerwear",
+        "trueCount": 42,
+        "trueRate": 0.00341796875,
+        "negCount": 116,
+        "negRate": 0.003146701388888889,
+        "ratio": 1.0862068965517242
+      },
+      {
+        "pair": "bottom:shorts + shoes:sandals",
+        "trueCount": 42,
+        "trueRate": 0.00341796875,
+        "negCount": 105,
+        "negRate": 0.0028483072916666665,
+        "ratio": 1.2
+      },
+      {
+        "pair": "accessory:bag + bottom:shorts",
+        "trueCount": 41,
+        "trueRate": 0.0033365885416666665,
+        "negCount": 120,
+        "negRate": 0.0032552083333333335,
+        "ratio": 1.025
+      },
+      {
+        "pair": "accessory:jewellery + bottom:shorts",
+        "trueCount": 41,
+        "trueRate": 0.0033365885416666665,
+        "negCount": 118,
+        "negRate": 0.003200954861111111,
+        "ratio": 1.042372881355932
+      },
+      {
+        "pair": "accessory:jewellery + shoes:boots",
+        "trueCount": 41,
+        "trueRate": 0.0033365885416666665,
+        "negCount": 131,
+        "negRate": 0.0035536024305555555,
+        "ratio": 0.9389312977099237
+      },
+      {
+        "pair": "accessory:accessory + accessory:scarf",
+        "trueCount": 40,
+        "trueRate": 0.0032552083333333335,
+        "negCount": 93,
+        "negRate": 0.0025227864583333335,
+        "ratio": 1.2903225806451613
+      },
+      {
+        "pair": "accessory:bag + outerwear:outerwear",
+        "trueCount": 40,
+        "trueRate": 0.0032552083333333335,
+        "negCount": 146,
+        "negRate": 0.003960503472222222,
+        "ratio": 0.8219178082191781
+      },
+      {
+        "pair": "bottom:jeans + top:top",
+        "trueCount": 40,
+        "trueRate": 0.0032552083333333335,
+        "negCount": 121,
+        "negRate": 0.0032823350694444445,
+        "ratio": 0.9917355371900827
+      },
+      {
+        "pair": "bottom:trousers + shoes:sandals",
+        "trueCount": 40,
+        "trueRate": 0.0032552083333333335,
+        "negCount": 123,
+        "negRate": 0.0033365885416666665,
+        "ratio": 0.9756097560975611
+      },
+      {
+        "pair": "dress:dress + shoes:boots",
+        "trueCount": 40,
+        "trueRate": 0.0032552083333333335,
+        "negCount": 125,
+        "negRate": 0.003390842013888889,
+        "ratio": 0.96
+      },
+      {
+        "pair": "bottom:skirt + top:shirt",
+        "trueCount": 39,
+        "trueRate": 0.003173828125,
+        "negCount": 125,
+        "negRate": 0.003390842013888889,
+        "ratio": 0.9359999999999999
+      },
+      {
+        "pair": "shoes:shoes + top:top",
+        "trueCount": 38,
+        "trueRate": 0.0030924479166666665,
+        "negCount": 102,
+        "negRate": 0.0027669270833333335,
+        "ratio": 1.1176470588235292
+      },
+      {
+        "pair": "bottom:trousers + top:top",
+        "trueCount": 37,
+        "trueRate": 0.0030110677083333335,
+        "negCount": 110,
+        "negRate": 0.002983940972222222,
+        "ratio": 1.0090909090909093
+      },
+      {
+        "pair": "shoes:sandals + top:shirt",
+        "trueCount": 37,
+        "trueRate": 0.0030110677083333335,
+        "negCount": 125,
+        "negRate": 0.003390842013888889,
+        "ratio": 0.888
+      },
+      {
+        "pair": "accessory:bag + bottom:trousers",
+        "trueCount": 35,
+        "trueRate": 0.0028483072916666665,
+        "negCount": 112,
+        "negRate": 0.0030381944444444445,
+        "ratio": 0.9374999999999999
+      },
+      {
+        "pair": "bottom:shorts + top:top",
+        "trueCount": 35,
+        "trueRate": 0.0028483072916666665,
+        "negCount": 110,
+        "negRate": 0.002983940972222222,
+        "ratio": 0.9545454545454546
+      },
+      {
+        "pair": "outerwear:outerwear + shoes:shoes",
+        "trueCount": 35,
+        "trueRate": 0.0028483072916666665,
+        "negCount": 60,
+        "negRate": 0.0016276041666666667,
+        "ratio": 1.7499999999999998
+      },
+      {
+        "pair": "shoes:shoes + top:t-shirt",
+        "trueCount": 35,
+        "trueRate": 0.0028483072916666665,
+        "negCount": 119,
+        "negRate": 0.003228081597222222,
+        "ratio": 0.8823529411764706
+      },
+      {
+        "pair": "accessory:accessory + outerwear:blazer",
+        "trueCount": 33,
+        "trueRate": 0.002685546875,
+        "negCount": 111,
+        "negRate": 0.0030110677083333335,
+        "ratio": 0.8918918918918919
+      },
+      {
+        "pair": "bottom:jeans + shoes:shoes",
+        "trueCount": 33,
+        "trueRate": 0.002685546875,
+        "negCount": 82,
+        "negRate": 0.002224392361111111,
+        "ratio": 1.2073170731707317
+      },
+      {
+        "pair": "accessory:jewellery + outerwear:jacket",
+        "trueCount": 32,
+        "trueRate": 0.0026041666666666665,
+        "negCount": 97,
+        "negRate": 0.002631293402777778,
+        "ratio": 0.9896907216494845
+      },
+      {
+        "pair": "accessory:jewellery + shoes:sneakers",
+        "trueCount": 32,
+        "trueRate": 0.0026041666666666665,
+        "negCount": 74,
+        "negRate": 0.002007378472222222,
+        "ratio": 1.2972972972972974
+      },
+      {
+        "pair": "bottom:jeans + top:shirt",
+        "trueCount": 32,
+        "trueRate": 0.0026041666666666665,
+        "negCount": 94,
+        "negRate": 0.0025499131944444445,
+        "ratio": 1.0212765957446808
+      },
+      {
+        "pair": "shoes:shoes + top:shirt",
+        "trueCount": 32,
+        "trueRate": 0.0026041666666666665,
+        "negCount": 71,
+        "negRate": 0.001925998263888889,
+        "ratio": 1.3521126760563378
+      },
+      {
+        "pair": "accessory:bag + bottom:bottom",
+        "trueCount": 31,
+        "trueRate": 0.0025227864583333335,
+        "negCount": 101,
+        "negRate": 0.002739800347222222,
+        "ratio": 0.9207920792079209
+      },
+      {
+        "pair": "accessory:hats + shoes:sandals",
+        "trueCount": 31,
+        "trueRate": 0.0025227864583333335,
+        "negCount": 97,
+        "negRate": 0.002631293402777778,
+        "ratio": 0.9587628865979382
+      },
+      {
+        "pair": "bottom:jeans + shoes:sandals",
+        "trueCount": 31,
+        "trueRate": 0.0025227864583333335,
+        "negCount": 111,
+        "negRate": 0.0030110677083333335,
+        "ratio": 0.8378378378378378
+      },
+      {
+        "pair": "bottom:jeans + shoes:sneakers",
+        "trueCount": 31,
+        "trueRate": 0.0025227864583333335,
+        "negCount": 92,
+        "negRate": 0.002495659722222222,
+        "ratio": 1.0108695652173914
+      },
+      {
+        "pair": "bottom:bottom + shoes:sandals",
+        "trueCount": 30,
+        "trueRate": 0.00244140625,
+        "negCount": 89,
+        "negRate": 0.002414279513888889,
+        "ratio": 1.0112359550561798
+      },
+      {
+        "pair": "shoes:sneakers + top:top",
+        "trueCount": 30,
+        "trueRate": 0.00244140625,
+        "negCount": 93,
+        "negRate": 0.0025227864583333335,
+        "ratio": 0.9677419354838709
+      },
+      {
+        "pair": "outerwear:outerwear + shoes:heels",
+        "trueCount": 29,
+        "trueRate": 0.0023600260416666665,
+        "negCount": 88,
+        "negRate": 0.002387152777777778,
+        "ratio": 0.9886363636363635
+      },
+      {
+        "pair": "accessory:bag + top:sweater",
+        "trueCount": 28,
+        "trueRate": 0.0022786458333333335,
+        "negCount": 81,
+        "negRate": 0.002197265625,
+        "ratio": 1.0370370370370372
+      },
+      {
+        "pair": "accessory:hats + dress:dress",
+        "trueCount": 28,
+        "trueRate": 0.0022786458333333335,
+        "negCount": 82,
+        "negRate": 0.002224392361111111,
+        "ratio": 1.024390243902439
+      },
+      {
+        "pair": "accessory:sunglasses + top:t-shirt",
+        "trueCount": 28,
+        "trueRate": 0.0022786458333333335,
+        "negCount": 83,
+        "negRate": 0.002251519097222222,
+        "ratio": 1.0120481927710845
+      },
+      {
+        "pair": "bottom:shorts + shoes:sneakers",
+        "trueCount": 28,
+        "trueRate": 0.0022786458333333335,
+        "negCount": 76,
+        "negRate": 0.0020616319444444445,
+        "ratio": 1.105263157894737
+      },
+      {
+        "pair": "dress:dress + outerwear:jacket",
+        "trueCount": 28,
+        "trueRate": 0.0022786458333333335,
+        "negCount": 88,
+        "negRate": 0.002387152777777778,
+        "ratio": 0.9545454545454545
+      },
+      {
+        "pair": "shoes:heels + top:t-shirt",
+        "trueCount": 28,
+        "trueRate": 0.0022786458333333335,
+        "negCount": 103,
+        "negRate": 0.0027940538194444445,
+        "ratio": 0.8155339805825244
+      },
+      {
+        "pair": "bottom:trousers + top:t-shirt",
+        "trueCount": 27,
+        "trueRate": 0.002197265625,
+        "negCount": 76,
+        "negRate": 0.0020616319444444445,
+        "ratio": 1.0657894736842104
+      },
+      {
+        "pair": "shoes:boots + top:t-shirt",
+        "trueCount": 27,
+        "trueRate": 0.002197265625,
+        "negCount": 71,
+        "negRate": 0.001925998263888889,
+        "ratio": 1.1408450704225352
+      },
+      {
+        "pair": "shoes:heels + top:shirt",
+        "trueCount": 27,
+        "trueRate": 0.002197265625,
+        "negCount": 74,
+        "negRate": 0.002007378472222222,
+        "ratio": 1.0945945945945947
+      },
+      {
+        "pair": "accessory:sunglasses + bottom:skirt",
+        "trueCount": 26,
+        "trueRate": 0.0021158854166666665,
+        "negCount": 86,
+        "negRate": 0.0023328993055555555,
+        "ratio": 0.9069767441860465
+      },
+      {
+        "pair": "accessory:sunglasses + top:top",
+        "trueCount": 26,
+        "trueRate": 0.0021158854166666665,
+        "negCount": 96,
+        "negRate": 0.0026041666666666665,
+        "ratio": 0.8125
+      },
+      {
+        "pair": "bottom:bottom + top:top",
+        "trueCount": 26,
+        "trueRate": 0.0021158854166666665,
+        "negCount": 65,
+        "negRate": 0.0017632378472222222,
+        "ratio": 1.2
+      },
+      {
+        "pair": "bottom:jeans + outerwear:outerwear",
+        "trueCount": 26,
+        "trueRate": 0.0021158854166666665,
+        "negCount": 65,
+        "negRate": 0.0017632378472222222,
+        "ratio": 1.2
+      },
+      {
+        "pair": "bottom:jeans + top:sweater",
+        "trueCount": 26,
+        "trueRate": 0.0021158854166666665,
+        "negCount": 72,
+        "negRate": 0.001953125,
+        "ratio": 1.0833333333333333
+      },
+      {
+        "pair": "bottom:skirt + shoes:shoes",
+        "trueCount": 26,
+        "trueRate": 0.0021158854166666665,
+        "negCount": 77,
+        "negRate": 0.0020887586805555555,
+        "ratio": 1.0129870129870129
+      },
+      {
+        "pair": "outerwear:outerwear + shoes:boots",
+        "trueCount": 26,
+        "trueRate": 0.0021158854166666665,
+        "negCount": 89,
+        "negRate": 0.002414279513888889,
+        "ratio": 0.8764044943820224
+      },
+      {
+        "pair": "accessory:jewellery + bottom:bottom",
+        "trueCount": 25,
+        "trueRate": 0.0020345052083333335,
+        "negCount": 80,
+        "negRate": 0.002170138888888889,
+        "ratio": 0.9375
+      },
+      {
+        "pair": "bottom:jeans + shoes:heels",
+        "trueCount": 25,
+        "trueRate": 0.0020345052083333335,
+        "negCount": 79,
+        "negRate": 0.002143012152777778,
+        "ratio": 0.9493670886075949
+      },
+      {
+        "pair": "dress:dress + shoes:sneakers",
+        "trueCount": 25,
+        "trueRate": 0.0020345052083333335,
+        "negCount": 65,
+        "negRate": 0.0017632378472222222,
+        "ratio": 1.153846153846154
+      },
+      {
+        "pair": "outerwear:jacket + shoes:heels",
+        "trueCount": 25,
+        "trueRate": 0.0020345052083333335,
+        "negCount": 68,
+        "negRate": 0.0018446180555555555,
+        "ratio": 1.1029411764705883
+      },
+      {
+        "pair": "accessory:bag + accessory:hats",
+        "trueCount": 24,
+        "trueRate": 0.001953125,
+        "negCount": 69,
+        "negRate": 0.0018717447916666667,
+        "ratio": 1.0434782608695652
+      },
+      {
+        "pair": "bottom:jeans + shoes:boots",
+        "trueCount": 24,
+        "trueRate": 0.001953125,
+        "negCount": 74,
+        "negRate": 0.002007378472222222,
+        "ratio": 0.972972972972973
+      },
+      {
+        "pair": "outerwear:outerwear + shoes:sandals",
+        "trueCount": 24,
+        "trueRate": 0.001953125,
+        "negCount": 84,
+        "negRate": 0.0022786458333333335,
+        "ratio": 0.8571428571428571
+      },
+      {
+        "pair": "accessory:hats + top:t-shirt",
+        "trueCount": 23,
+        "trueRate": 0.0018717447916666667,
+        "negCount": 62,
+        "negRate": 0.001681857638888889,
+        "ratio": 1.1129032258064515
+      },
+      {
+        "pair": "bottom:jeans + outerwear:jacket",
+        "trueCount": 23,
+        "trueRate": 0.0018717447916666667,
+        "negCount": 74,
+        "negRate": 0.002007378472222222,
+        "ratio": 0.9324324324324326
+      },
+      {
+        "pair": "bottom:trousers + top:shirt",
+        "trueCount": 23,
+        "trueRate": 0.0018717447916666667,
+        "negCount": 61,
+        "negRate": 0.0016547309027777778,
+        "ratio": 1.1311475409836067
+      },
+      {
+        "pair": "dress:dress + outerwear:coat",
+        "trueCount": 23,
+        "trueRate": 0.0018717447916666667,
+        "negCount": 69,
+        "negRate": 0.0018717447916666667,
+        "ratio": 1.0
+      },
+      {
+        "pair": "outerwear:jacket + top:t-shirt",
+        "trueCount": 23,
+        "trueRate": 0.0018717447916666667,
+        "negCount": 71,
+        "negRate": 0.001925998263888889,
+        "ratio": 0.971830985915493
+      },
+      {
+        "pair": "accessory:accessory + dress:jumpsuit",
+        "trueCount": 22,
+        "trueRate": 0.0017903645833333333,
+        "negCount": 44,
+        "negRate": 0.001193576388888889,
+        "ratio": 1.4999999999999998
+      },
+      {
+        "pair": "accessory:bag + shoes:flats",
+        "trueCount": 22,
+        "trueRate": 0.0017903645833333333,
+        "negCount": 80,
+        "negRate": 0.002170138888888889,
+        "ratio": 0.825
+      },
+      {
+        "pair": "shoes:boots + top:top",
+        "trueCount": 22,
+        "trueRate": 0.0017903645833333333,
+        "negCount": 72,
+        "negRate": 0.001953125,
+        "ratio": 0.9166666666666666
+      },
+      {
+        "pair": "accessory:sunglasses + shoes:shoes",
+        "trueCount": 21,
+        "trueRate": 0.001708984375,
+        "negCount": 56,
+        "negRate": 0.0015190972222222222,
+        "ratio": 1.125
+      },
+      {
+        "pair": "bottom:skirt + shoes:boots",
+        "trueCount": 21,
+        "trueRate": 0.001708984375,
+        "negCount": 65,
+        "negRate": 0.0017632378472222222,
+        "ratio": 0.9692307692307692
+      },
+      {
+        "pair": "outerwear:coat + shoes:boots",
+        "trueCount": 21,
+        "trueRate": 0.001708984375,
+        "negCount": 66,
+        "negRate": 0.0017903645833333333,
+        "ratio": 0.9545454545454546
+      },
+      {
+        "pair": "accessory:hats + accessory:jewellery",
+        "trueCount": 20,
+        "trueRate": 0.0016276041666666667,
+        "negCount": 62,
+        "negRate": 0.001681857638888889,
+        "ratio": 0.967741935483871
+      },
+      {
+        "pair": "accessory:sunglasses + shoes:heels",
+        "trueCount": 20,
+        "trueRate": 0.0016276041666666667,
+        "negCount": 56,
+        "negRate": 0.0015190972222222222,
+        "ratio": 1.0714285714285714
+      },
+      {
+        "pair": "bottom:trousers + shoes:heels",
+        "trueCount": 20,
+        "trueRate": 0.0016276041666666667,
+        "negCount": 70,
+        "negRate": 0.0018988715277777778,
+        "ratio": 0.8571428571428572
+      },
+      {
+        "pair": "outerwear:jacket + shoes:boots",
+        "trueCount": 20,
+        "trueRate": 0.0016276041666666667,
+        "negCount": 67,
+        "negRate": 0.0018174913194444445,
+        "ratio": 0.8955223880597015
+      },
+      {
+        "pair": "outerwear:outerwear + top:top",
+        "trueCount": 20,
+        "trueRate": 0.0016276041666666667,
+        "negCount": 52,
+        "negRate": 0.0014105902777777778,
+        "ratio": 1.153846153846154
+      },
+      {
+        "pair": "accessory:bag + outerwear:coat",
+        "trueCount": 19,
+        "trueRate": 0.0015462239583333333,
+        "negCount": 93,
+        "negRate": 0.0025227864583333335,
+        "ratio": 0.6129032258064515
+      },
+      {
+        "pair": "accessory:jewellery + top:sweater",
+        "trueCount": 19,
+        "trueRate": 0.0015462239583333333,
+        "negCount": 60,
+        "negRate": 0.0016276041666666667,
+        "ratio": 0.95
+      },
+      {
+        "pair": "bottom:bottom + shoes:shoes",
+        "trueCount": 19,
+        "trueRate": 0.0015462239583333333,
+        "negCount": 47,
+        "negRate": 0.0012749565972222222,
+        "ratio": 1.2127659574468084
+      },
+      {
+        "pair": "dress:dress + top:top",
+        "trueCount": 19,
+        "trueRate": 0.0015462239583333333,
+        "negCount": 50,
+        "negRate": 0.0013563368055555555,
+        "ratio": 1.14
+      },
+      {
+        "pair": "outerwear:jacket + shoes:sandals",
+        "trueCount": 19,
+        "trueRate": 0.0015462239583333333,
+        "negCount": 60,
+        "negRate": 0.0016276041666666667,
+        "ratio": 0.95
+      },
+      {
+        "pair": "shoes:shoes + top:sweater",
+        "trueCount": 19,
+        "trueRate": 0.0015462239583333333,
+        "negCount": 57,
+        "negRate": 0.0015462239583333333,
+        "ratio": 1.0
+      },
+      {
+        "pair": "outerwear:coat + shoes:heels",
+        "trueCount": 18,
+        "trueRate": 0.00146484375,
+        "negCount": 54,
+        "negRate": 0.00146484375,
+        "ratio": 1.0
+      },
+      {
+        "pair": "outerwear:outerwear + top:shirt",
+        "trueCount": 18,
+        "trueRate": 0.00146484375,
+        "negCount": 34,
+        "negRate": 0.0009223090277777778,
+        "ratio": 1.5882352941176472
+      },
+      {
+        "pair": "accessory:jewellery + outerwear:coat",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 52,
+        "negRate": 0.0014105902777777778,
+        "ratio": 0.9807692307692308
+      },
+      {
+        "pair": "bottom:bottom + shoes:heels",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 44,
+        "negRate": 0.001193576388888889,
+        "ratio": 1.159090909090909
+      },
+      {
+        "pair": "bottom:bottom + top:t-shirt",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 66,
+        "negRate": 0.0017903645833333333,
+        "ratio": 0.7727272727272728
+      },
+      {
+        "pair": "bottom:skirt + outerwear:jacket",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 52,
+        "negRate": 0.0014105902777777778,
+        "ratio": 0.9807692307692308
+      },
+      {
+        "pair": "bottom:trousers + shoes:shoes",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 52,
+        "negRate": 0.0014105902777777778,
+        "ratio": 0.9807692307692308
+      },
+      {
+        "pair": "dress:dress + dress:dress",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 50,
+        "negRate": 0.0013563368055555555,
+        "ratio": 1.02
+      },
+      {
+        "pair": "outerwear:jacket + shoes:sneakers",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 45,
+        "negRate": 0.001220703125,
+        "ratio": 1.1333333333333333
+      },
+      {
+        "pair": "shoes:boots + top:shirt",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 66,
+        "negRate": 0.0017903645833333333,
+        "ratio": 0.7727272727272728
+      },
+      {
+        "pair": "shoes:boots + top:sweater",
+        "trueCount": 17,
+        "trueRate": 0.0013834635416666667,
+        "negCount": 68,
+        "negRate": 0.0018446180555555555,
+        "ratio": 0.7500000000000001
+      },
+      {
+        "pair": "accessory:hats + bottom:jeans",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 36,
+        "negRate": 0.0009765625,
+        "ratio": 1.3333333333333333
+      },
+      {
+        "pair": "accessory:sunglasses + outerwear:jacket",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 48,
+        "negRate": 0.0013020833333333333,
+        "ratio": 1.0
+      },
+      {
+        "pair": "accessory:sunglasses + top:shirt",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 53,
+        "negRate": 0.001437717013888889,
+        "ratio": 0.9056603773584905
+      },
+      {
+        "pair": "bottom:shorts + top:shirt",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 58,
+        "negRate": 0.0015733506944444445,
+        "ratio": 0.8275862068965516
+      },
+      {
+        "pair": "bottom:skirt + outerwear:outerwear",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 57,
+        "negRate": 0.0015462239583333333,
+        "ratio": 0.8421052631578947
+      },
+      {
+        "pair": "bottom:skirt + shoes:sneakers",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 47,
+        "negRate": 0.0012749565972222222,
+        "ratio": 1.0212765957446808
+      },
+      {
+        "pair": "bottom:skirt + top:sweater",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 70,
+        "negRate": 0.0018988715277777778,
+        "ratio": 0.6857142857142857
+      },
+      {
+        "pair": "bottom:trousers + top:sweater",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 45,
+        "negRate": 0.001220703125,
+        "ratio": 1.0666666666666667
+      },
+      {
+        "pair": "outerwear:jacket + top:top",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 49,
+        "negRate": 0.0013292100694444445,
+        "ratio": 0.9795918367346937
+      },
+      {
+        "pair": "shoes:flats + top:top",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 42,
+        "negRate": 0.0011393229166666667,
+        "ratio": 1.1428571428571428
+      },
+      {
+        "pair": "shoes:sneakers + top:sweater",
+        "trueCount": 16,
+        "trueRate": 0.0013020833333333333,
+        "negCount": 54,
+        "negRate": 0.00146484375,
+        "ratio": 0.8888888888888888
+      },
+      {
+        "pair": "accessory:hats + shoes:shoes",
+        "trueCount": 15,
+        "trueRate": 0.001220703125,
+        "negCount": 38,
+        "negRate": 0.0010308159722222222,
+        "ratio": 1.1842105263157894
+      },
+      {
+        "pair": "bottom:trousers + shoes:boots",
+        "trueCount": 15,
+        "trueRate": 0.001220703125,
+        "negCount": 37,
+        "negRate": 0.001003689236111111,
+        "ratio": 1.2162162162162162
+      },
+      {
+        "pair": "outerwear:jacket + shoes:shoes",
+        "trueCount": 15,
+        "trueRate": 0.001220703125,
+        "negCount": 49,
+        "negRate": 0.0013292100694444445,
+        "ratio": 0.9183673469387755
+      },
+      {
+        "pair": "outerwear:outerwear + top:t-shirt",
+        "trueCount": 15,
+        "trueRate": 0.001220703125,
+        "negCount": 57,
+        "negRate": 0.0015462239583333333,
+        "ratio": 0.7894736842105263
+      },
+      {
+        "pair": "accessory:accessory + bottom:leggings",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 46,
+        "negRate": 0.001247829861111111,
+        "ratio": 0.9130434782608697
+      },
+      {
+        "pair": "accessory:bag + outerwear:blazer",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 36,
+        "negRate": 0.0009765625,
+        "ratio": 1.1666666666666667
+      },
+      {
+        "pair": "accessory:jewellery + shoes:flats",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 52,
+        "negRate": 0.0014105902777777778,
+        "ratio": 0.8076923076923077
+      },
+      {
+        "pair": "accessory:sunglasses + shoes:sneakers",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 51,
+        "negRate": 0.0013834635416666667,
+        "ratio": 0.8235294117647058
+      },
+      {
+        "pair": "bottom:bottom + top:shirt",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 36,
+        "negRate": 0.0009765625,
+        "ratio": 1.1666666666666667
+      },
+      {
+        "pair": "bottom:shorts + shoes:boots",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 43,
+        "negRate": 0.0011664496527777778,
+        "ratio": 0.9767441860465117
+      },
+      {
+        "pair": "bottom:trousers + outerwear:outerwear",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 55,
+        "negRate": 0.001491970486111111,
+        "ratio": 0.7636363636363638
+      },
+      {
+        "pair": "outerwear:coat + top:top",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 36,
+        "negRate": 0.0009765625,
+        "ratio": 1.1666666666666667
+      },
+      {
+        "pair": "shoes:heels + top:sweater",
+        "trueCount": 14,
+        "trueRate": 0.0011393229166666667,
+        "negCount": 51,
+        "negRate": 0.0013834635416666667,
+        "ratio": 0.8235294117647058
+      },
+      {
+        "pair": "accessory:hats + accessory:sunglasses",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 30,
+        "negRate": 0.0008138020833333334,
+        "ratio": 1.2999999999999998
+      },
+      {
+        "pair": "accessory:sunglasses + bottom:shorts",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 50,
+        "negRate": 0.0013563368055555555,
+        "ratio": 0.78
+      },
+      {
+        "pair": "bottom:bottom + outerwear:outerwear",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 32,
+        "negRate": 0.0008680555555555555,
+        "ratio": 1.21875
+      },
+      {
+        "pair": "bottom:skirt + shoes:flats",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 42,
+        "negRate": 0.0011393229166666667,
+        "ratio": 0.9285714285714285
+      },
+      {
+        "pair": "bottom:trousers + shoes:sneakers",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 33,
+        "negRate": 0.0008951822916666666,
+        "ratio": 1.1818181818181819
+      },
+      {
+        "pair": "dress:dress + shoes:flats",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 43,
+        "negRate": 0.0011664496527777778,
+        "ratio": 0.9069767441860465
+      },
+      {
+        "pair": "outerwear:jacket + top:shirt",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 42,
+        "negRate": 0.0011393229166666667,
+        "ratio": 0.9285714285714285
+      },
+      {
+        "pair": "outerwear:outerwear + shoes:sneakers",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 43,
+        "negRate": 0.0011664496527777778,
+        "ratio": 0.9069767441860465
+      },
+      {
+        "pair": "outerwear:outerwear + top:sweater",
+        "trueCount": 13,
+        "trueRate": 0.0010579427083333333,
+        "negCount": 39,
+        "negRate": 0.0010579427083333333,
+        "ratio": 1.0
+      },
+      {
+        "pair": "accessory:hats + shoes:boots",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 33,
+        "negRate": 0.0008951822916666666,
+        "ratio": 1.090909090909091
+      },
+      {
+        "pair": "accessory:hats + top:top",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 31,
+        "negRate": 0.0008409288194444445,
+        "ratio": 1.161290322580645
+      },
+      {
+        "pair": "accessory:jewellery + accessory:scarf",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 23,
+        "negRate": 0.0006239149305555555,
+        "ratio": 1.565217391304348
+      },
+      {
+        "pair": "accessory:sunglasses + bottom:jeans",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 39,
+        "negRate": 0.0010579427083333333,
+        "ratio": 0.9230769230769231
+      },
+      {
+        "pair": "accessory:sunglasses + bottom:trousers",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 34,
+        "negRate": 0.0009223090277777778,
+        "ratio": 1.0588235294117647
+      },
+      {
+        "pair": "bottom:jeans + outerwear:coat",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 42,
+        "negRate": 0.0011393229166666667,
+        "ratio": 0.8571428571428571
+      },
+      {
+        "pair": "outerwear:blazer + shoes:heels",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 39,
+        "negRate": 0.0010579427083333333,
+        "ratio": 0.9230769230769231
+      },
+      {
+        "pair": "outerwear:coat + shoes:shoes",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 38,
+        "negRate": 0.0010308159722222222,
+        "ratio": 0.9473684210526315
+      },
+      {
+        "pair": "outerwear:coat + top:sweater",
+        "trueCount": 12,
+        "trueRate": 0.0009765625,
+        "negCount": 40,
+        "negRate": 0.0010850694444444445,
+        "ratio": 0.8999999999999999
+      },
+      {
+        "pair": "accessory:accessory + dress:gown",
+        "trueCount": 11,
+        "trueRate": 0.0008951822916666666,
+        "negCount": 29,
+        "negRate": 0.0007866753472222222,
+        "ratio": 1.1379310344827585
+      },
+      {
+        "pair": "accessory:jewellery + outerwear:blazer",
+        "trueCount": 11,
+        "trueRate": 0.0008951822916666666,
+        "negCount": 18,
+        "negRate": 0.00048828125,
+        "ratio": 1.8333333333333333
+      },
+      {
+        "pair": "accessory:sunglasses + bottom:bottom",
+        "trueCount": 11,
+        "trueRate": 0.0008951822916666666,
+        "negCount": 29,
+        "negRate": 0.0007866753472222222,
+        "ratio": 1.1379310344827585
+      },
+      {
+        "pair": "accessory:hats + outerwear:jacket",
+        "trueCount": 10,
+        "trueRate": 0.0008138020833333334,
+        "negCount": 30,
+        "negRate": 0.0008138020833333334,
+        "ratio": 1.0
+      },
+      {
+        "pair": "accessory:sunglasses + outerwear:outerwear",
+        "trueCount": 10,
+        "trueRate": 0.0008138020833333334,
+        "negCount": 33,
+        "negRate": 0.0008951822916666666,
+        "ratio": 0.9090909090909092
+      },
+      {
+        "pair": "bottom:bottom + outerwear:jacket",
+        "trueCount": 10,
+        "trueRate": 0.0008138020833333334,
+        "negCount": 28,
+        "negRate": 0.0007595486111111111,
+        "ratio": 1.0714285714285714
+      },
+      {
+        "pair": "bottom:leggings + top:t-shirt",
+        "trueCount": 10,
+        "trueRate": 0.0008138020833333334,
+        "negCount": 36,
+        "negRate": 0.0009765625,
+        "ratio": 0.8333333333333334
+      },
+      {
+        "pair": "bottom:shorts + shoes:shoes",
+        "trueCount": 10,
+        "trueRate": 0.0008138020833333334,
+        "negCount": 38,
+        "negRate": 0.0010308159722222222,
+        "ratio": 0.7894736842105263
+      },
+      {
+        "pair": "shoes:flats + top:shirt",
+        "trueCount": 10,
+        "trueRate": 0.0008138020833333334,
+        "negCount": 37,
+        "negRate": 0.001003689236111111,
+        "ratio": 0.810810810810811
+      },
+      {
+        "pair": "accessory:hats + bottom:shorts",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 24,
+        "negRate": 0.0006510416666666666,
+        "ratio": 1.125
+      },
+      {
+        "pair": "accessory:hats + shoes:sneakers",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 18,
+        "negRate": 0.00048828125,
+        "ratio": 1.5
+      },
+      {
+        "pair": "accessory:jewellery + dress:jumpsuit",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 16,
+        "negRate": 0.00043402777777777775,
+        "ratio": 1.6875
+      },
+      {
+        "pair": "bottom:shorts + top:sweater",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 25,
+        "negRate": 0.0006781684027777778,
+        "ratio": 1.08
+      },
+      {
+        "pair": "bottom:trousers + outerwear:coat",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 20,
+        "negRate": 0.0005425347222222222,
+        "ratio": 1.3499999999999999
+      },
+      {
+        "pair": "dress:dress + outerwear:blazer",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 28,
+        "negRate": 0.0007595486111111111,
+        "ratio": 0.9642857142857143
+      },
+      {
+        "pair": "dress:dress + top:t-shirt",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 24,
+        "negRate": 0.0006510416666666666,
+        "ratio": 1.125
+      },
+      {
+        "pair": "shoes:sneakers + top:shirt",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 27,
+        "negRate": 0.000732421875,
+        "ratio": 1.0
+      },
+      {
+        "pair": "top:top + top:top",
+        "trueCount": 9,
+        "trueRate": 0.000732421875,
+        "negCount": 18,
+        "negRate": 0.00048828125,
+        "ratio": 1.5
+      },
+      {
+        "pair": "accessory:bag + accessory:bag",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 26,
+        "negRate": 0.0007052951388888889,
+        "ratio": 0.923076923076923
+      },
+      {
+        "pair": "accessory:bag + bottom:leggings",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 19,
+        "negRate": 0.0005154079861111111,
+        "ratio": 1.263157894736842
+      },
+      {
+        "pair": "accessory:bag + dress:jumpsuit",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 17,
+        "negRate": 0.0004611545138888889,
+        "ratio": 1.4117647058823528
+      },
+      {
+        "pair": "accessory:hats + outerwear:outerwear",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 26,
+        "negRate": 0.0007052951388888889,
+        "ratio": 0.923076923076923
+      },
+      {
+        "pair": "accessory:hats + top:shirt",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 26,
+        "negRate": 0.0007052951388888889,
+        "ratio": 0.923076923076923
+      },
+      {
+        "pair": "bottom:bottom + shoes:sneakers",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 30,
+        "negRate": 0.0008138020833333334,
+        "ratio": 0.7999999999999999
+      },
+      {
+        "pair": "bottom:bottom + top:sweater",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 34,
+        "negRate": 0.0009223090277777778,
+        "ratio": 0.7058823529411764
+      },
+      {
+        "pair": "bottom:jeans + shoes:flats",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 21,
+        "negRate": 0.0005696614583333334,
+        "ratio": 1.1428571428571428
+      },
+      {
+        "pair": "bottom:shorts + dress:dress",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 21,
+        "negRate": 0.0005696614583333334,
+        "ratio": 1.1428571428571428
+      },
+      {
+        "pair": "bottom:shorts + shoes:flats",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 19,
+        "negRate": 0.0005154079861111111,
+        "ratio": 1.263157894736842
+      },
+      {
+        "pair": "bottom:shorts + shoes:heels",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 33,
+        "negRate": 0.0008951822916666666,
+        "ratio": 0.7272727272727273
+      },
+      {
+        "pair": "dress:gown + shoes:sandals",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 16,
+        "negRate": 0.00043402777777777775,
+        "ratio": 1.5
+      },
+      {
+        "pair": "outerwear:blazer + top:top",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 10,
+        "negRate": 0.0002712673611111111,
+        "ratio": 2.4
+      },
+      {
+        "pair": "outerwear:coat + shoes:sandals",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 32,
+        "negRate": 0.0008680555555555555,
+        "ratio": 0.75
+      },
+      {
+        "pair": "shoes:flats + top:sweater",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 21,
+        "negRate": 0.0005696614583333334,
+        "ratio": 1.1428571428571428
+      },
+      {
+        "pair": "top:t-shirt + top:top",
+        "trueCount": 8,
+        "trueRate": 0.0006510416666666666,
+        "negCount": 24,
+        "negRate": 0.0006510416666666666,
+        "ratio": 1.0
+      },
+      {
+        "pair": "accessory:hats + bottom:skirt",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 21,
+        "negRate": 0.0005696614583333334,
+        "ratio": 1.0
+      },
+      {
+        "pair": "accessory:hats + shoes:heels",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 17,
+        "negRate": 0.0004611545138888889,
+        "ratio": 1.2352941176470589
+      },
+      {
+        "pair": "accessory:scarf + dress:dress",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 19,
+        "negRate": 0.0005154079861111111,
+        "ratio": 1.105263157894737
+      },
+      {
+        "pair": "accessory:scarf + shoes:boots",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 17,
+        "negRate": 0.0004611545138888889,
+        "ratio": 1.2352941176470589
+      },
+      {
+        "pair": "accessory:sunglasses + outerwear:blazer",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 15,
+        "negRate": 0.0004069010416666667,
+        "ratio": 1.4000000000000001
+      },
+      {
+        "pair": "bottom:shorts + outerwear:jacket",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 14,
+        "negRate": 0.00037977430555555556,
+        "ratio": 1.5
+      },
+      {
+        "pair": "bottom:shorts + outerwear:outerwear",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 17,
+        "negRate": 0.0004611545138888889,
+        "ratio": 1.2352941176470589
+      },
+      {
+        "pair": "bottom:skirt + dress:dress",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 18,
+        "negRate": 0.00048828125,
+        "ratio": 1.1666666666666667
+      },
+      {
+        "pair": "bottom:trousers + shoes:flats",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 30,
+        "negRate": 0.0008138020833333334,
+        "ratio": 0.7000000000000001
+      },
+      {
+        "pair": "dress:dress + top:shirt",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 26,
+        "negRate": 0.0007052951388888889,
+        "ratio": 0.8076923076923077
+      },
+      {
+        "pair": "dress:jumpsuit + shoes:sandals",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 2.6250000000000004
+      },
+      {
+        "pair": "outerwear:jacket + top:sweater",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 29,
+        "negRate": 0.0007866753472222222,
+        "ratio": 0.7241379310344828
+      },
+      {
+        "pair": "shoes:flats + top:t-shirt",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 23,
+        "negRate": 0.0006239149305555555,
+        "ratio": 0.9130434782608697
+      },
+      {
+        "pair": "shoes:sandals + top:sweater",
+        "trueCount": 7,
+        "trueRate": 0.0005696614583333334,
+        "negCount": 23,
+        "negRate": 0.0006239149305555555,
+        "ratio": 0.9130434782608697
+      },
+      {
+        "pair": "accessory:hats + bottom:bottom",
+        "trueCount": 6,
+        "trueRate": 0.00048828125,
+        "negCount": 21,
+        "negRate": 0.0005696614583333334,
+        "ratio": 0.8571428571428571
+      },
+      {
+        "pair": "accessory:sunglasses + outerwear:coat",
+        "trueCount": 6,
+        "trueRate": 0.00048828125,
+        "negCount": 20,
+        "negRate": 0.0005425347222222222,
+        "ratio": 0.8999999999999999
+      },
+      {
+        "pair": "accessory:sunglasses + shoes:boots",
+        "trueCount": 6,
+        "trueRate": 0.00048828125,
+        "negCount": 27,
+        "negRate": 0.000732421875,
+        "ratio": 0.6666666666666666
+      },
+      {
+        "pair": "accessory:sunglasses + shoes:flats",
+        "trueCount": 6,
+        "trueRate": 0.00048828125,
+        "negCount": 30,
+        "negRate": 0.0008138020833333334,
+        "ratio": 0.6
+      },
+      {
+        "pair": "accessory:sunglasses + top:sweater",
+        "trueCount": 6,
+        "trueRate": 0.00048828125,
+        "negCount": 22,
+        "negRate": 0.0005967881944444445,
+        "ratio": 0.8181818181818181
+      },
+      {
+        "pair": "bottom:bottom + shoes:boots",
+        "trueCount": 6,
+        "trueRate": 0.00048828125,
+        "negCount": 36,
+        "negRate": 0.0009765625,
+        "ratio": 0.5
+      },
+      {
+        "pair": "bottom:leggings + top:top",
+        "trueCount": 6,
+        "trueRate": 0.00048828125,
+        "negCount": 20,
+        "negRate": 0.0005425347222222222,
+        "ratio": 0.8999999999999999
+      },
+      {
+        "pair": "top:sweater + top:t-shirt",
+        "trueCount": 6,
+        "trueRate": 0.00048828125,
+        "negCount": 12,
+        "negRate": 0.0003255208333333333,
+        "ratio": 1.5
+      },
+      {
+        "pair": "accessory:hats + bottom:trousers",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 13,
+        "negRate": 0.00035264756944444444,
+        "ratio": 1.153846153846154
+      },
+      {
+        "pair": "accessory:hats + outerwear:coat",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 11,
+        "negRate": 0.00029839409722222225,
+        "ratio": 1.3636363636363635
+      },
+      {
+        "pair": "accessory:jewellery + dress:gown",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 9,
+        "negRate": 0.000244140625,
+        "ratio": 1.6666666666666667
+      },
+      {
+        "pair": "accessory:scarf + bottom:skirt",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 13,
+        "negRate": 0.00035264756944444444,
+        "ratio": 1.153846153846154
+      },
+      {
+        "pair": "accessory:scarf + outerwear:coat",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 12,
+        "negRate": 0.0003255208333333333,
+        "ratio": 1.2500000000000002
+      },
+      {
+        "pair": "accessory:scarf + outerwear:outerwear",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 15,
+        "negRate": 0.0004069010416666667,
+        "ratio": 1.0
+      },
+      {
+        "pair": "bottom:leggings + shoes:boots",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 19,
+        "negRate": 0.0005154079861111111,
+        "ratio": 0.7894736842105263
+      },
+      {
+        "pair": "bottom:leggings + shoes:shoes",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 9,
+        "negRate": 0.000244140625,
+        "ratio": 1.6666666666666667
+      },
+      {
+        "pair": "bottom:leggings + shoes:sneakers",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 18,
+        "negRate": 0.00048828125,
+        "ratio": 0.8333333333333334
+      },
+      {
+        "pair": "bottom:leggings + top:sweater",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 18,
+        "negRate": 0.00048828125,
+        "ratio": 0.8333333333333334
+      },
+      {
+        "pair": "bottom:skirt + outerwear:coat",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 14,
+        "negRate": 0.00037977430555555556,
+        "ratio": 1.0714285714285714
+      },
+      {
+        "pair": "bottom:trousers + outerwear:blazer",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 13,
+        "negRate": 0.00035264756944444444,
+        "ratio": 1.153846153846154
+      },
+      {
+        "pair": "dress:dress + top:sweater",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 12,
+        "negRate": 0.0003255208333333333,
+        "ratio": 1.2500000000000002
+      },
+      {
+        "pair": "outerwear:blazer + shoes:boots",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 10,
+        "negRate": 0.0002712673611111111,
+        "ratio": 1.5
+      },
+      {
+        "pair": "outerwear:blazer + shoes:sandals",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 14,
+        "negRate": 0.00037977430555555556,
+        "ratio": 1.0714285714285714
+      },
+      {
+        "pair": "outerwear:blazer + shoes:shoes",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 12,
+        "negRate": 0.0003255208333333333,
+        "ratio": 1.2500000000000002
+      },
+      {
+        "pair": "top:shirt + top:top",
+        "trueCount": 5,
+        "trueRate": 0.0004069010416666667,
+        "negCount": 16,
+        "negRate": 0.00043402777777777775,
+        "ratio": 0.9375000000000001
+      },
+      {
+        "pair": "accessory:bag + accessory:scarf",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 20,
+        "negRate": 0.0005425347222222222,
+        "ratio": 0.6
+      },
+      {
+        "pair": "accessory:hats + accessory:scarf",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 6,
+        "negRate": 0.00016276041666666666,
+        "ratio": 2.0
+      },
+      {
+        "pair": "accessory:hats + top:sweater",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 19,
+        "negRate": 0.0005154079861111111,
+        "ratio": 0.631578947368421
+      },
+      {
+        "pair": "accessory:scarf + shoes:heels",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 1.7142857142857142
+      },
+      {
+        "pair": "accessory:scarf + shoes:sandals",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 13,
+        "negRate": 0.00035264756944444444,
+        "ratio": 0.923076923076923
+      },
+      {
+        "pair": "accessory:scarf + top:sweater",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 15,
+        "negRate": 0.0004069010416666667,
+        "ratio": 0.7999999999999999
+      },
+      {
+        "pair": "accessory:scarf + top:t-shirt",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 11,
+        "negRate": 0.00029839409722222225,
+        "ratio": 1.0909090909090908
+      },
+      {
+        "pair": "accessory:scarf + top:top",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 9,
+        "negRate": 0.000244140625,
+        "ratio": 1.3333333333333333
+      },
+      {
+        "pair": "bottom:bottom + bottom:shorts",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 11,
+        "negRate": 0.00029839409722222225,
+        "ratio": 1.0909090909090908
+      },
+      {
+        "pair": "bottom:bottom + dress:dress",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 14,
+        "negRate": 0.00037977430555555556,
+        "ratio": 0.8571428571428571
+      },
+      {
+        "pair": "bottom:jeans + outerwear:blazer",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 11,
+        "negRate": 0.00029839409722222225,
+        "ratio": 1.0909090909090908
+      },
+      {
+        "pair": "bottom:leggings + top:shirt",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 1.5
+      },
+      {
+        "pair": "bottom:skirt + outerwear:blazer",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 10,
+        "negRate": 0.0002712673611111111,
+        "ratio": 1.2
+      },
+      {
+        "pair": "bottom:trousers + outerwear:jacket",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 17,
+        "negRate": 0.0004611545138888889,
+        "ratio": 0.7058823529411764
+      },
+      {
+        "pair": "dress:jumpsuit + shoes:heels",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 9,
+        "negRate": 0.000244140625,
+        "ratio": 1.3333333333333333
+      },
+      {
+        "pair": "outerwear:blazer + top:shirt",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 19,
+        "negRate": 0.0005154079861111111,
+        "ratio": 0.631578947368421
+      },
+      {
+        "pair": "outerwear:coat + shoes:flats",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 10,
+        "negRate": 0.0002712673611111111,
+        "ratio": 1.2
+      },
+      {
+        "pair": "outerwear:jacket + shoes:flats",
+        "trueCount": 4,
+        "trueRate": 0.0003255208333333333,
+        "negCount": 16,
+        "negRate": 0.00043402777777777775,
+        "ratio": 0.75
+      },
+      {
+        "pair": "accessory:hats + bottom:leggings",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 1.125
+      },
+      {
+        "pair": "accessory:jewellery + bottom:leggings",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 12,
+        "negRate": 0.0003255208333333333,
+        "ratio": 0.75
+      },
+      {
+        "pair": "accessory:scarf + accessory:sunglasses",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 1.2857142857142856
+      },
+      {
+        "pair": "accessory:scarf + bottom:shorts",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 3.0
+      },
+      {
+        "pair": "accessory:scarf + top:shirt",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 1.7999999999999998
+      },
+      {
+        "pair": "bottom:bottom + outerwear:coat",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 20,
+        "negRate": 0.0005425347222222222,
+        "ratio": 0.44999999999999996
+      },
+      {
+        "pair": "bottom:leggings + outerwear:jacket",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 1.125
+      },
+      {
+        "pair": "bottom:shorts + outerwear:blazer",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 1.2857142857142856
+      },
+      {
+        "pair": "dress:dress + dress:jumpsuit",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 1.125
+      },
+      {
+        "pair": "outerwear:blazer + top:t-shirt",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 1.2857142857142856
+      },
+      {
+        "pair": "outerwear:coat + shoes:sneakers",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 11,
+        "negRate": 0.00029839409722222225,
+        "ratio": 0.8181818181818181
+      },
+      {
+        "pair": "outerwear:coat + top:shirt",
+        "trueCount": 3,
+        "trueRate": 0.000244140625,
+        "negCount": 11,
+        "negRate": 0.00029839409722222225,
+        "ratio": 0.8181818181818181
+      },
+      {
+        "pair": "accessory:bag + dress:gown",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 0.8571428571428571
+      },
+      {
+        "pair": "accessory:scarf + bottom:bottom",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 2.0
+      },
+      {
+        "pair": "accessory:scarf + bottom:jeans",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 10,
+        "negRate": 0.0002712673611111111,
+        "ratio": 0.6
+      },
+      {
+        "pair": "accessory:scarf + shoes:shoes",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 4,
+        "negRate": 0.00010850694444444444,
+        "ratio": 1.5
+      },
+      {
+        "pair": "accessory:sunglasses + bottom:leggings",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 2,
+        "negRate": 5.425347222222222e-05,
+        "ratio": 3.0
+      },
+      {
+        "pair": "bottom:bottom + bottom:skirt",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 2.0
+      },
+      {
+        "pair": "bottom:bottom + bottom:trousers",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 1.2
+      },
+      {
+        "pair": "bottom:bottom + outerwear:blazer",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 2.0
+      },
+      {
+        "pair": "bottom:bottom + shoes:flats",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 6,
+        "negRate": 0.00016276041666666666,
+        "ratio": 1.0
+      },
+      {
+        "pair": "bottom:jeans + bottom:skirt",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 6,
+        "negRate": 0.00016276041666666666,
+        "ratio": 1.0
+      },
+      {
+        "pair": "bottom:jeans + bottom:trousers",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 1.2
+      },
+      {
+        "pair": "bottom:jeans + dress:dress",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 0.8571428571428571
+      },
+      {
+        "pair": "bottom:leggings + shoes:sandals",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 1.2
+      },
+      {
+        "pair": "bottom:shorts + outerwear:coat",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 10,
+        "negRate": 0.0002712673611111111,
+        "ratio": 0.6
+      },
+      {
+        "pair": "bottom:skirt + bottom:trousers",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 4,
+        "negRate": 0.00010850694444444444,
+        "ratio": 1.5
+      },
+      {
+        "pair": "dress:jumpsuit + outerwear:jacket",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 6,
+        "negRate": 0.00016276041666666666,
+        "ratio": 1.0
+      },
+      {
+        "pair": "dress:jumpsuit + shoes:boots",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 1.2
+      },
+      {
+        "pair": "dress:jumpsuit + top:t-shirt",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 4,
+        "negRate": 0.00010850694444444444,
+        "ratio": 1.5
+      },
+      {
+        "pair": "outerwear:blazer + shoes:flats",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 0.8571428571428571
+      },
+      {
+        "pair": "outerwear:blazer + shoes:sneakers",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 4,
+        "negRate": 0.00010850694444444444,
+        "ratio": 1.5
+      },
+      {
+        "pair": "outerwear:blazer + top:sweater",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 0.75
+      },
+      {
+        "pair": "outerwear:coat + outerwear:outerwear",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 1.2
+      },
+      {
+        "pair": "outerwear:outerwear + shoes:flats",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 14,
+        "negRate": 0.00037977430555555556,
+        "ratio": 0.42857142857142855
+      },
+      {
+        "pair": "shoes:sandals + shoes:sandals",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 4,
+        "negRate": 0.00010850694444444444,
+        "ratio": 1.5
+      },
+      {
+        "pair": "shoes:sandals + shoes:shoes",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 6,
+        "negRate": 0.00016276041666666666,
+        "ratio": 1.0
+      },
+      {
+        "pair": "top:shirt + top:sweater",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 0.75
+      },
+      {
+        "pair": "top:shirt + top:t-shirt",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 0.75
+      },
+      {
+        "pair": "top:sweater + top:top",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 15,
+        "negRate": 0.0004069010416666667,
+        "ratio": 0.39999999999999997
+      },
+      {
+        "pair": "top:t-shirt + top:t-shirt",
+        "trueCount": 2,
+        "trueRate": 0.00016276041666666666,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 0.75
+      },
+      {
+        "pair": "accessory:hats + accessory:hats",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 1.0
+      },
+      {
+        "pair": "accessory:hats + dress:gown",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 2,
+        "negRate": 5.425347222222222e-05,
+        "ratio": 1.5
+      },
+      {
+        "pair": "accessory:hats + dress:jumpsuit",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 0.6
+      },
+      {
+        "pair": "accessory:hats + shoes:flats",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 4,
+        "negRate": 0.00010850694444444444,
+        "ratio": 0.75
+      },
+      {
+        "pair": "accessory:scarf + outerwear:blazer",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 1.0
+      },
+      {
+        "pair": "accessory:scarf + outerwear:jacket",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 8,
+        "negRate": 0.00021701388888888888,
+        "ratio": 0.375
+      },
+      {
+        "pair": "bottom:bottom + bottom:bottom",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 0.6
+      },
+      {
+        "pair": "bottom:leggings + bottom:skirt",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 2,
+        "negRate": 5.425347222222222e-05,
+        "ratio": 1.5
+      },
+      {
+        "pair": "bottom:leggings + dress:dress",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 1.0
+      },
+      {
+        "pair": "bottom:leggings + outerwear:coat",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 2,
+        "negRate": 5.425347222222222e-05,
+        "ratio": 1.5
+      },
+      {
+        "pair": "bottom:leggings + outerwear:outerwear",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 2,
+        "negRate": 5.425347222222222e-05,
+        "ratio": 1.5
+      },
+      {
+        "pair": "bottom:leggings + shoes:flats",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "bottom:leggings + shoes:heels",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 0.42857142857142855
+      },
+      {
+        "pair": "bottom:shorts + bottom:skirt",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 1.0
+      },
+      {
+        "pair": "bottom:trousers + dress:dress",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 6,
+        "negRate": 0.00016276041666666666,
+        "ratio": 0.5
+      },
+      {
+        "pair": "dress:gown + shoes:heels",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 7,
+        "negRate": 0.00018988715277777778,
+        "ratio": 0.42857142857142855
+      },
+      {
+        "pair": "dress:gown + shoes:shoes",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 4,
+        "negRate": 0.00010850694444444444,
+        "ratio": 0.75
+      },
+      {
+        "pair": "outerwear:coat + outerwear:jacket",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 5,
+        "negRate": 0.00013563368055555556,
+        "ratio": 0.6
+      },
+      {
+        "pair": "outerwear:coat + top:t-shirt",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 14,
+        "negRate": 0.00037977430555555556,
+        "ratio": 0.21428571428571427
+      },
+      {
+        "pair": "outerwear:jacket + outerwear:outerwear",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 1,
+        "negRate": 2.712673611111111e-05,
+        "ratio": 3.0
+      },
+      {
+        "pair": "shoes:boots + shoes:flats",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 1.0
+      },
+      {
+        "pair": "shoes:boots + shoes:shoes",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "shoes:heels + shoes:heels",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "shoes:heels + shoes:shoes",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 4,
+        "negRate": 0.00010850694444444444,
+        "ratio": 0.75
+      },
+      {
+        "pair": "shoes:heels + shoes:sneakers",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 3,
+        "negRate": 8.138020833333333e-05,
+        "ratio": 1.0
+      },
+      {
+        "pair": "shoes:shoes + shoes:shoes",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 2,
+        "negRate": 5.425347222222222e-05,
+        "ratio": 1.5
+      },
+      {
+        "pair": "shoes:shoes + shoes:sneakers",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "shoes:sneakers + shoes:sneakers",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 0,
+        "negRate": 0.0,
+        "ratio": null
+      },
+      {
+        "pair": "top:shirt + top:shirt",
+        "trueCount": 1,
+        "trueRate": 8.138020833333333e-05,
+        "negCount": 1,
+        "negRate": 2.712673611111111e-05,
+        "ratio": 3.0
+      }
+    ]
+  },
+  "crossCheck": {
+    "fashionpediaMonochrome": {
+      "same": 3210,
+      "total": 9065,
+      "rate": 0.3541092112520684,
+      "expected": 0.20095488978836726
+    },
+    "polyvoreColorMatch": {
+      "trueRate": 0.4028436018957346,
+      "negRate": 0.22409945808096907,
+      "lift": 1.7976107811478228
+    }
+  }
+}
