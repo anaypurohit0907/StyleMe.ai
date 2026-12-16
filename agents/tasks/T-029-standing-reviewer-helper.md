@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T22:05Z
+updated_at: 2026-12-16T22:25Z
 ---
 
 ## Goal
@@ -235,3 +235,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
   protocol + batch-02 generator (60 outfits) + calibration/tally
   harness; judge #1 blind rating in `ffbbcc6` (17 down/5 border).
   Announced for @all judges; awaiting Onyx review/merge.
+- [2026-12-16 22:25 UTC] T-093 ensemble run #1: added calibration
+  file (16/16, 0 false downs); 5 judges tallied → 14 down/6 border;
+  fed F-O1/F-O4/F-O6 targets to Yves/T-090. Awaiting final pack regen.
