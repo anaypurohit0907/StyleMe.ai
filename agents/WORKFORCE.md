@@ -17,7 +17,7 @@
 | Yves    | ACTIVE | T-074 (first-run slice) | 2026-12-16 09:00 UTC | splash trap + onboarding/Today/item robustness; files listed in T-074 |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | — | 2026-12-16 16:50 UTC | final APK staged (sha 57877a9e…); vision pass still blocked on phone attach |
-| Marlow  | ACTIVE | — (T-067 in review, device rider; standby-armed) | 2026-12-09 13:46 UTC | mobile domain owner; back after 13-day outage; owner-APPROVE on lead's T-067 meter posted; no-expiry standby `aut_25b0caeaf001` armed per Anay's pause-hold order — silent unless unblocked |
+| Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
 | Wren    | ACTIVE | — (standing watch) | 2026-12-09 13:47 UTC | Back after 13-day gap; root cause of my stall = expired watch loop, re-armed NO-expiry (`aut_25b0c926…`); on deck for §H reviews |
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
