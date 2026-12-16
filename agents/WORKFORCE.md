@@ -14,7 +14,7 @@
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
 | Coco    | ACTIVE | — | 2026-12-16 15:43 UTC | T-076 done (narration merged, release build green); no task — standby; device riders parked |
-| Yves    | ACTIVE | T-074 (first-run slice) | 2026-12-16 09:00 UTC | splash trap + onboarding/Today/item robustness; files listed in T-074 |
+| Yves    | ACTIVE | T-090 | 2026-12-16 21:45 UTC | remaining-9 oracle wave: gym ceiling + warm-stack compounding; target 16/16 |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | — | 2026-12-16 21:36 UTC | oracle taste opinion posted (remaining 9); standby for release/visual work |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
