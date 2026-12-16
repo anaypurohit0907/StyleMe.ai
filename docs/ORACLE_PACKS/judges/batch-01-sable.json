@@ -1,0 +1,11 @@
+{
+  "judge": "Sable",
+  "batch": 1,
+  "thumbsDown": [3, 10, 11, 32, 34, 35, 36, 37, 40, 41, 42, 43, 44, 46, 47, 48],
+  "borderline": [19, 21, 31],
+  "reasons": {
+    "31": "Black dress f4 at errands 26° reads overdressed for the band (f4 vs errands center 2) — Anay did not flag it; I hold a soft borderline, not a down.",
+    "19": "Rust + grey + black at 30° beach — autumnal weight at heat (F-O5), hesitate rather than down.",
+    "21": "Same family as 19 — rust top at 30° beach, borderline on the same season-weight read."
+  }
+}

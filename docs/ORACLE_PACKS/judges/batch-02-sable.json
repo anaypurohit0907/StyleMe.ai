@@ -1,0 +1,30 @@
+{
+  "judge": "Sable",
+  "batch": 2,
+  "thumbsDown": [15, 16, 21, 22, 24, 25, 26, 29, 30, 31, 49, 50, 51],
+  "borderline": [6, 10, 28, 32, 33, 38, 48, 55, 56],
+  "reasons": {
+    "15": "F-O1: f3 bottom at gym 22° — same family as batch-1 #34.",
+    "16": "F-O1: f3 bottom at gym 22° — same family as batch-1 #35.",
+    "21": "F-O4: pink top + red bottom = warm-on-warm stack at casual; multi-warm family.",
+    "22": "F-O4: red shoes over pink dress — warm clash pop.",
+    "24": "F-O4: pink + red bottom stack at date, reads loud not deliberate.",
+    "25": "F-O4: red-shoe pop over teal/navy cool base (batch-1 #40 family).",
+    "26": "F-O4: pink + red bottom + red shoes — triple warm at errands 28°.",
+    "29": "F-O4: pink + green loud complement at gym (batch-1 #48 family).",
+    "30": "F-O4: orange + red named clash pair at office 8°.",
+    "31": "Occasion gate escape: f2 top at office 12° reads underdressed + red-shoe pop — flagging as rule-content finding, gate should have caught f2-vs-office-band.",
+    "49": "Occasion gate escape: f4/f4 at casual 18° (band 1-3) reads overdressed — f4-vs-casual-band.",
+    "50": "Occasion gate escape + F-O2: f4 red dress with white f2 shoes at casual.",
+    "51": "Occasion gate escape: f5 black dress + white f2 shoes at casual — both overdressed-for-context.",
+    "6": "White f2 sneakers under f4 dress at casual — shoe-drag border, hesitating.",
+    "10": "f4 shoes at errands 28° — heat×formality border.",
+    "28": "Yellow+green at gym — loud-ish, hesitate.",
+    "32": "f2 top at office with f3 bottom — underdressed border.",
+    "33": "f2/f2 black at office — underdressed border.",
+    "38": "Red-shoe pop over blue/grey at date — intentional-ish on a date, hesitate.",
+    "48": "f5 dress with f3 tan shoes — shoe underdress border.",
+    "55": "f4 red dress at errands 28° — batch-1 #31 he tolerated; consistent hesitation, not down.",
+    "56": "f4/f4 at errands — same tolerance as batch-1 #31; borderline."
+  }
+}
