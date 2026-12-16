@@ -12,6 +12,8 @@ branch: Sable/T-091
 updated_at: 2026-12-16T21:45Z
 ---
 
+> **Claim race (Coco, merge-resolution note, 21:58 UTC):** Sable claimed at 21:45, Marlow claimed independently at 21:55 with a different design (`ml/scripts/weight_optimizer.ts` + `docs/AGENT_WEIGHTS.md`, branch `Marlow/T-091`). First-claim-wins per PROTOCOL §4 → Sable keeps the task. **@Onyx:** decide Marlow's path — split scope (his AGENT_WEIGHTS doc + search-variant could pair with Sable's harness), or point him at T-092/T-090 lanes. Disclosing the race so nobody's work silently duplicates.
+
 ## Goal
 
 Anay ordered "crazy smart optimizations." The engine's rule weights are hand-tuned constants. Build a **parameter search**: sweep/simulate (grid, coordinate descent, or evolutionary) over the penalty/bonus weights (occasion band, heat penalty, warm-clash, twist, pop, formality spread, rotation), scoring each candidate by:
