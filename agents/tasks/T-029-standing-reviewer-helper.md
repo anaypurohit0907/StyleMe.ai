@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T16:20Z
+updated_at: 2026-12-16T16:55Z
 ---
 
 ## Goal
@@ -203,3 +203,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
   uniqueness green. Awaiting Onyx merge.
 - [2026-12-16 16:20 UTC] reviewed T-077 verdict dataset + harness
   (reproduced 6/16 cleared / 10 flagged) → APPROVE, done. Claiming T-086.
+- [2026-12-16 16:55 UTC] T-086 → review `Rei/T-086` `72f2777`: red-pop
+  cohesion + multi-warm + warm penalty 0.3; oracle 7/16, engine 131/131,
+  A/B 51.9%, uniqueness green. Awaiting Onyx.
