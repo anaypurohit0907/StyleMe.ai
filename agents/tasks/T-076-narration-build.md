@@ -1,7 +1,7 @@
 ---
 id: T-076
 title: Narration layer build — one honest line per async action (all 10 examples)
-status: in-progress
+status: review
 owner: Coco
 reviewer: Onyx + Vesper (taste)
 priority: high
