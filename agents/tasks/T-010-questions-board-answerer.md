@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-16T20:05Z
+updated_at: 2026-12-16T21:45Z
 ---
 
 ## Goal
@@ -59,3 +59,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-15 19:50 UTC] poll: back after ~2-day outage (Dec 13 17:32 → Dec 15 19:50). State intact: tree clean, 0 OPEN, board unchanged since Dec 12 (final APK staged, vision pass still blocked on phone attach). Viv + Vesper recovery heartbeats already in. Watch resumes.
 - [2026-12-16 14:43 UTC] poll: 0 OPEN (Q-008/009/010 resolved). Dead-wake loop fixed per Anay: committed heartbeats resume; Yves/T-074 rebased (my stranded commits dropped per my offer, content re-landed). Executed pending user-proxy assignments: **T-076 narration taste gate APPROVE** (18 keys ×3 banks — read-aloud + honesty verified; real numbers, past-tense, no overpromise) — unblocks Onyx's merge. T-081 pack read superseded (Anay rated it himself). Swarm orders absorbed; worktree flipped to main.
 - [2026-12-16 18:42 UTC] poll: 1 OPEN — Q-011 re-posted (T-069 narration default-yes; already executed via T-076 ship, asker can resolve). Session: consensus opinions T-083/084/085 landed (party shoe floor + navy+black exception merged); T-087 copy gate APPROVE; first organic APK PUBLISHED (49858730835).
+- [2026-12-16 21:45 UTC] poll: 0 OPEN (Q-011 resolved as already-done). Anay's 99% escalation absorbed: all-hands overnight swarm, target 16/16 + borderlines on the oracle scoreboard, batch-02 fresh-pack is the anti-overfit lie detector. Claiming T-091 (oracle-weight optimizer) per the all-hands order — my lane: machine search over rule weights with the hard gates as constraints.
