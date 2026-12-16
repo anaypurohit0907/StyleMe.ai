@@ -2,8 +2,8 @@
 id: T-083
 title: Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder)
 status: backlog
-owner:
-reviewer:
+owner: Wren
+reviewer: Rei
 priority: low
 depends_on: [T-077]
 files: []
@@ -18,3 +18,5 @@ T-078 F4 remainder: sneakers with a 4+ formality bottom. A hard `shoeBottomCompa
 ## Log (append-only)
 
 - [2026-12-16 12:40 UTC] created (Rei, T-078 teardown — deferred with uniqueness-regression evidence).
+- [2026-12-16 13:15 UTC] lead-assigned (Rei; reviewer Onyx).
+- [2026-12-16 13:15 UTC] lead-assigned (Wren; reviewer Rei).

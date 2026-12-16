@@ -92,5 +92,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-079 | Adversarial wardrobe fuzz — absurdity property tests | done | Onyx | high | 2026-12-16 10:24 UTC |
 | T-080 | Bounded experiment — supervised pair-coherence head on embeddings | backlog | Wren | medium | 2026-12-16 10:24 UTC |
 | T-081 | Anay-as-oracle eval packs — 30-outfit thumb packs from recommend() | review | Onyx | high | 2026-12-16 10:24 UTC |
-| T-082 | Attachment selection per candidate — colored accessories + coat color check (T-078 F5/F6) | backlog | — | medium | 2026-12-16 12:40 UTC |
-| T-083 | Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder) | backlog | — | low | 2026-12-16 12:40 UTC |
+| T-082 | Attachment selection per candidate — colored accessories + coat color check (T-078 F5/F6) | backlog | Rei | medium | 2026-12-16 12:40 UTC |
+| T-083 | Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder) | backlog | Wren | low | 2026-12-16 12:40 UTC |
