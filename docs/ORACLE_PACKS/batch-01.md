@@ -10,7 +10,7 @@ _Office week, tailored pieces, neutral core + one accent._
 |---|---|---|---|---|
 | 1 | office 16° | ⬜ white top·f4; 🩶 grey bottom·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
 | 2 | office 16° | ⬜ white top·f4; ⬛ black bottom·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
-| 3 | office 16° | ⬛ black dress·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 2.79 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
+| 3 | office 16° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 2.33 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
 | 4 | casual 22° | 🟨 cream top·f3; 🟦 navy bottom·f3; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
 | 5 | casual 22° | ⬜ white top·f4; 🩶 grey bottom·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 2.18 | A quiet monochrome anchor, an all-neutral monochrome. The regular top and regular bottom match cuts. |
 | 6 | casual 22° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 1.80 | A quiet monochrome anchor, an all-neutral monochrome, black and brown together. One piece carries the whole silhouette. |
@@ -62,19 +62,20 @@ _Color, pattern, mixed formality — the hard case._
 
 | # | Context | Pieces (swatch · slot · formality) | Score | Engine reason |
 |---|---|---|---|---|
-| 37 | office 16° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.26 | The color count stays clean. The formality sits right for office. |
-| 38 | office 16° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.26 | The color count stays clean. The formality sits right for office. |
+| 37 | office 16° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.26 | The color count stays clean. The formality sits right for office. |
+| 38 | office 16° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.11 | The color count stays clean, rust and yellow fight each other. The formality sits right for office. |
 | 39 | office 16° | 🟧 orange dress·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 2.82 | The color count stays clean. The formality sits right for office. |
 | 40 | casual 22° | 🟩 teal top·f2; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟩 teal accessory·f3 | 2.91 | The color count stays clean, a warm and cool mix held as an accent, a deliberate complementary pop. The formality sits right for casual. |
-| 41 | casual 22° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
-| 42 | casual 22° | 🟧 orange dress·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.73 | The color count stays clean. The formality sits right for casual. |
+| 41 | casual 22° | 🟧 orange dress·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.73 | The color count stays clean. The formality sits right for casual. |
+| 42 | casual 22° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.66 | The color count stays clean, rust and yellow fight each other. The formality sits right for casual. |
 | 43 | date 18° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 3.32 | The formality sits right for date. The color count stays clean. |
-| 44 | date 18° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.97 | The formality sits right for date. A full three-color palette, balanced 60-30-10, tonal layering in the same family. |
-| 45 | gym 24° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟩 teal accessory·f3 | 3.49 | The formality sits right for gym. The color count stays clean. |
-| 46 | gym 24° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟥 red shoes·f3; 🟩 teal accessory·f3 | 3.00 | A full three-color palette, balanced 60-30-10, a warm and cool mix held as an accent, a deliberate complementary pop. The formality sits right for gym. |
-| 47 | gym 24° | 🟧 rust top·f3; 🟩 green bottom·f2; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.21 | The formality sits right for gym. A full three-color palette, balanced 60-30-10, warm and cool tones mixing, tonal layering in the same family. |
-| 48 | beach 30° | 🩷 pink top·f3; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.40 | The color count stays clean, warm and cool tones mixing, a loud complementary clash. The formality sits right for beach. |
+| 44 | date 18° | 🟧 orange dress·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 3.09 | The formality sits right for date. The color count stays clean, orange and red fight each other. |
+| 45 | date 18° | 🟧 rust top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 3.24 | The formality sits right for date. The color count stays clean, tonal layering in the same family. |
+| 46 | gym 24° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟩 teal accessory·f3 | 3.49 | The formality sits right for gym. The color count stays clean. |
+| 47 | gym 24° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟥 red shoes·f3; 🟩 teal accessory·f3 | 3.00 | A full three-color palette, balanced 60-30-10, a warm and cool mix held as an accent, a deliberate complementary pop. The formality sits right for gym. |
+| 48 | gym 24° | 🟧 rust top·f3; 🟩 green bottom·f2; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.21 | The formality sits right for gym. A full three-color palette, balanced 60-30-10, warm and cool tones mixing, tonal layering in the same family. |
+| 49 | beach 30° | 🩷 pink top·f3; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.40 | The color count stays clean, warm and cool tones mixing, a loud complementary clash. The formality sits right for beach. |
 
-**Total outfits:** 48 across 4 wardrobes.
+**Total outfits:** 49 across 4 wardrobes.
 
 _Generated by `ml/scripts/oracle_packs.ts` (T-081). Thumb-downs become T-077/T-078 findings._
