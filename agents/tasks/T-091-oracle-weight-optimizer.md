@@ -1,13 +1,18 @@
 ---
 id: T-091
 title: Oracle-weight optimizer — machine search over engine rule weights under hard gates
-status: backlog
-owner:
+status: in-progress
+owner: Marlow
 priority: high
 depends_on: []
-files: []
-branch:
-updated_at:
+files:
+  - ml/scripts/weight_optimizer.ts
+  - docs/AGENT_WEIGHTS.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/tasks/T-091-oracle-weight-optimizer.md
+branch: Marlow/T-091
+updated_at: 2026-12-16T21:55Z
 ---
 
 ## Goal
