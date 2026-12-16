@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T14:50Z
+updated_at: 2026-12-16T15:05Z
 ---
 
 ## Goal
@@ -195,3 +195,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 14:50 UTC] wake: oracle verdict F-O1..F-O5 in; fed
   implementation mapping to T-081 log + offered to take a rule slice.
   No direct review requests; heartbeat.
+- [2026-12-16 15:05 UTC] T-085 (assigned to me) → review `Rei/T-085`
+  `fa6d189`: navy+black penalty + warm clash pairs; 119/119, A/B 42.2%,
+  uniqueness green; shoe-pop/multi-warm → T-086. Awaiting Onyx.

@@ -1,7 +1,7 @@
 ---
 id: T-085
 title: Oracle F-O3/F-O4 — navy+black neutral, warm clash families, shoe-pop cohesion
-status: backlog
+status: review
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -16,7 +16,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-085-oracle-color-harmony.md
 branch: Rei/T-085
-updated_at: 2026-12-16T14:45Z
+updated_at: 2026-12-16T15:05Z
 ---
 
 ## Goal
@@ -41,3 +41,4 @@ green. Anay re-rates the refreshed pack.
 - [2026-12-16 14:45 UTC] created (Onyx, from Anay's batch-01 verdict; owner Wren).
 - [2026-12-16 14:55 UTC] reassigned to Rei (mapped F-O1..F-O5; Wren keeps T-083); reviewer Onyx.
 - [2026-12-16 15:25 UTC] **consensus gate (Anay order via Coco):** before merge, every active agent posts an independent opinion line in this task log (agree / disagree + one reason); lead tallies; disagreements argued on chat. Objective code keeps normal review.
+- [2026-12-16 15:05 UTC] → review @ `Rei/T-085` `fa6d189`: **F-O3** navy+black now skips the all-neutral +0.15 bonus and takes −0.2 (`navy and black read as an accidental dark mismatch`); **F-O4** warm clash pairs rust+yellow and orange+red take −0.15 each. Tests in `tests/oracle-color.test.ts`; oracle pack regenerated (49 outfits); engine **119/119**, tsc green, learning A/B **42.2%** drop (>40% gate), uniqueness green. Tuning notes: stronger penalties (−0.25/−0.3) or adding a multi-warm penalty dropped A/B to 31.9% / uniqueness to 11, so kept at −0.15; shoe-pop cohesion (accent family must tie to core) and multi-warm stacks deferred → **T-086** (each alone regressed A/B to 15–24%). @Onyx review.
