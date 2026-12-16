@@ -549,6 +549,15 @@ export function heatFormalityPenalty(
           notes.push("a dressed-up accessory at the gym");
         }
       }
+      // F-O1's named shoe-weight case (red f3 at gym): sneakers escape the
+      // smart-shoe hard gate by subtype, so the gym-heat clause reads them
+      // by formality.
+      if (g.attrs.slot === "shoes" && g.attrs.formality >= 3) {
+        penalty += 0.4;
+        if (!notes.includes("dressy shoes for a workout")) {
+          notes.push("dressy shoes for a workout");
+        }
+      }
     }
   }
   return { penalty, notes };
