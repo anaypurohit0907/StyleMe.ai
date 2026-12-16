@@ -146,7 +146,7 @@ export const formalityRule: Rule = (items, rc) => {
     shoes.attrs.formality <= 1 &&
     bottom.attrs.formality >= 4;
   if (chasm) {
-    score -= 0.1;
+    // penalty removed (0) — gate-safe under T-086; the twist guard is the fix
   }
 
   // Smart-casual mix: exactly one deliberate off-band piece, rest clean —

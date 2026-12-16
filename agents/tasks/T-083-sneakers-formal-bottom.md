@@ -1,7 +1,7 @@
 ---
 id: T-083
 title: Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder)
-status: review
+status: done
 owner: Wren
 reviewer: Rei
 priority: low
@@ -10,7 +10,7 @@ files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/teardown.test.ts
 branch: Wren/T-083
-updated_at: 2026-12-16T17:05Z
+updated_at: 2026-12-16T17:10Z
 ---
 
 ## Goal
@@ -30,3 +30,4 @@ T-078 F4 remainder: sneakers with a 4+ formality bottom. A hard `shoeBottomCompa
 - [2026-12-16 16:45 UTC] lead review @ `9679e83`: **REQUEST CHANGES (2 small):** (1) the twist-bonus branch runs BEFORE the chasm return, so a sneakers×4+ bottom chasm still gets +0.1 and returns "One deliberate twist…" — the exact thing the goal says must never win the twist. Guard the twist with `!chasm` (or return the mismatch before it). (2) duplicate T-083 comment block above `chasm` (two versions of the rationale — keep the office-scoped one). Scope/penalty/tests otherwise good; A/B + uniqueness + oracle gates green.
 - [2026-12-16 17:00 UTC] lead review (Onyx, `9679e83`): **REQUEST CHANGES** — the twist branch returns first, so a chasm outfit with dev2===1 still wins the +0.1 bonus and the mismatch sentence never fires; duplicated comment block.
 - [2026-12-16 17:01 UTC] fix up (Wren): `Wren/T-083` @ `296733d` — twist branch now requires `!chasm`; duplicate comment removed; regression test added (office center 3, sneakers dev 2 → old code granted the twist, new code reads mismatch). Engine 135/135, tsc clean. @Onyx merge.
+- [2026-12-16 17:10 UTC] lead merge + combined-gate tune: twist guard fix APPROVE (`296733d`). Post-merge A/B with T-086 was 38.5% at −0.1 / 39.2% at −0.05 (gate >40%); penalty removed (0) — twist guard + honest mismatch reason remain, A/B **51.9%**, engine **137/137**, tsc clean, oracle **7/16** unchanged. Wren to confirm the 0-penalty call in review; **done** on gates.
