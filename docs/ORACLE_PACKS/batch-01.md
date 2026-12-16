@@ -12,13 +12,13 @@ _Office week, tailored pieces, neutral core + one accent._
 | 2 | office 16° | ⬜ white top·f4; ⬛ black bottom·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
 | 3 | office 16° | ⬛ black dress·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 2.79 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
 | 4 | casual 22° | 🟨 cream top·f3; 🟦 navy bottom·f3; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
-| 5 | casual 22° | ⬜ white top·f4; ⬛ black bottom·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 2.18 | A quiet monochrome anchor, an all-neutral monochrome. The regular top and regular bottom match cuts. |
-| 6 | casual 22° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 2.10 | A quiet monochrome anchor, an all-neutral monochrome. One piece carries the whole silhouette. |
+| 5 | casual 22° | ⬜ white top·f4; 🩶 grey bottom·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 2.18 | A quiet monochrome anchor, an all-neutral monochrome. The regular top and regular bottom match cuts. |
+| 6 | casual 22° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 1.80 | A quiet monochrome anchor, an all-neutral monochrome, black and brown together. One piece carries the whole silhouette. |
 | 7 | date 18° | 🟨 cream top·f3; 🟦 navy bottom·f3; ⬜ white shoes·f2; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 3.29 | The formality sits right for date. A quiet monochrome anchor, an all-neutral monochrome. |
-| 8 | date 18° | ⬛ black dress·f4; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.61 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for date. |
-| 9 | date 18° | 🟨 cream top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 3.29 | The formality sits right for date. A quiet monochrome anchor, an all-neutral monochrome. |
-| 10 | party 14° | ⬜ white top·f4; ⬛ black bottom·f4; ⬜ white shoes·f2; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.69 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for party. |
-| 11 | party 14° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.61 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for party. |
+| 8 | date 18° | 🟨 cream top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 3.29 | The formality sits right for date. A quiet monochrome anchor, an all-neutral monochrome. |
+| 9 | date 18° | ⬛ black dress·f4; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.31 | A quiet monochrome anchor, an all-neutral monochrome, black and brown together. The formality sits right for date. |
+| 10 | party 14° | ⬜ white top·f4; 🩶 grey bottom·f4; ⬜ white shoes·f2; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.69 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for party. |
+| 11 | party 14° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.31 | A quiet monochrome anchor, an all-neutral monochrome, black and brown together. The formality sits right for party. |
 
 ## Street
 _Relaxed fits, sneakers, hoodies, denim._

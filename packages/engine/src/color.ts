@@ -206,6 +206,14 @@ export function colorHarmony(
     notes.push("an all-neutral monochrome");
   }
 
+  // --- neutral conflict (T-078 F1) ------------------------------------------
+  // Black + brown is a classic clash; both are neutral so the all-neutral
+  // bonus used to reward it. Penalise enough to outweigh the bonus.
+  if (unique.includes("black") && unique.includes("brown")) {
+    score -= 0.3;
+    notes.push("black and brown together");
+  }
+
   return {
     score,
     text: reasonSentence(notes, "A balanced palette."),

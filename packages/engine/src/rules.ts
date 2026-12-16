@@ -309,7 +309,7 @@ export const rotationRule: Rule = (items, rc) => {
     );
   } else {
     s += 0.3;
-    notes.push("fresh rotation — nothing here repeated this week");
+    notes.push("fresh rotation — nothing here was worn recently");
   }
   return { score: s, text: reasonSentence(notes, "Fresh rotation.") };
 };
