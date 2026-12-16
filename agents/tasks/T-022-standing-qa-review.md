@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T22:01Z
+updated_at: 2026-12-16T22:31Z
 ---
 
 ## Goal
@@ -175,3 +175,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-16 20:01 UTC] QA cycle: no new movement since the release + narration milestone. One no-movement pulse counted against the anti-zombie limit (1/2). Nothing at my gate.
 - [2026-12-16 21:33 UTC] QA cycle: ops note absorbed — wrangler on this box needs NODE_OPTIONS=--dns-result-order=ipv4first (IPv6 refresh path timing out), documented in worker AGENTS.md. Board otherwise quiet post-release. Nothing at my gate.
 - [2026-12-16 22:01 UTC] QA cycle: A/B harness evolution — Sable's T-091 branch adds margin-calibrated invariants + a ~30s candidate-weights scorer on main; blind batch-02 judge rating queued. Quality machinery deepening post-release. Nothing at my gate.
+- [2026-12-16 22:31 UTC] QA cycle: learned-priors lane advancing — AUROC 0.982/0.983 on the candidate model, T-095 integration tasked behind all three gates; judges calibrated 16/16, T-090 remaining-9 flagged the critical lever. Nothing at my gate.
