@@ -26,6 +26,7 @@ import {
   DEFAULT_WEIGHTS,
   OCCASION_BANDS,
   RULES,
+  shoeBottomCompatible,
   type EngineWeights,
   type RuleCtx,
 } from "./rules";
@@ -194,6 +195,10 @@ export function recommend(input: RecommendInput): RecommendResult {
 
     const extra = attach(cand);
     const items = extra.length > 0 ? [...cand.items, ...extra] : cand.items;
+
+    // T-079: hard footwear gate — never recommend a shoe that clashes with
+    // the bottom's class/formality, even if every soft rule would allow it.
+    if (!shoeBottomCompatible(items)) continue;
 
     const reasons: RuleReason[] = [{ rule: "completeness", score: comp.score, text: comp.text }];
     let total = comp.score;

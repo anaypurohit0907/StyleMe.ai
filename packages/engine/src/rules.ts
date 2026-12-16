@@ -340,6 +340,30 @@ export const preferenceRule: Rule = (items, rc) => {
 };
 
 // ---------------------------------------------------------------------------
+// 8b. Footwear compatibility (T-079): a smart shoe never pairs with athletic
+// bottoms, and a formality chasm (4+ vs 1) is never recommended — Anay:
+// "if a shoe doesn't go with an outfit we should not recommend it."
+// ---------------------------------------------------------------------------
+
+const SMART_SHOE_SUBTYPES = new Set(["dress shoes", "heels", "loafers", "oxfords", "flats"]);
+const ATHLETIC_BOTTOM_SUBTYPES = new Set(["shorts", "joggers", "sweatpants"]);
+
+export function shoeBottomCompatible(items: Garment[]): boolean {
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const bottom = items.find((g) => g.attrs.slot === "bottom");
+  if (!shoes || !bottom) return true;
+  const smartShoe = shoes.attrs.subtype
+    ? SMART_SHOE_SUBTYPES.has(shoes.attrs.subtype)
+    : shoes.attrs.formality >= 4;
+  const athleticBottom = bottom.attrs.subtype
+    ? ATHLETIC_BOTTOM_SUBTYPES.has(bottom.attrs.subtype)
+    : bottom.attrs.formality <= 1;
+  if (smartShoe && athleticBottom) return false;
+  if (shoes.attrs.formality >= 4 && bottom.attrs.formality <= 1) return false;
+  return true;
+}
+
+// ---------------------------------------------------------------------------
 // 9. Occasion/subtype fit (t-shirt vs button-down, shorts vs trousers)
 // ---------------------------------------------------------------------------
 

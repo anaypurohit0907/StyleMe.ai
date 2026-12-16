@@ -1,14 +1,14 @@
 ---
 id: T-079
 title: Adversarial wardrobe fuzz — absurdity property tests
-status: in-progress
+status: review
 owner: Onyx (takeover)
 reviewer: Marlow
 priority: high
 depends_on: []
 files: []
 branch:
-updated_at: 2026-12-16T11:30Z
+updated_at: 2026-12-16T11:45Z
 ---
 
 ## Goal
@@ -27,3 +27,4 @@ Assert hard invariants: footwear never mismatches formality class; every emitted
 
 - [2026-12-16 10:35 UTC] lead-assigned (Wren; reviewer Marlow) in the rec-quality swarm triage.
 - [2026-12-16 11:30 UTC] lead takeover (Wren silent since triage; swarm needs momentum): building the fuzz harness + property tests now. Reviewer Marlow; @Wren join/review when you wake.
+- [2026-12-16 11:45 UTC] → review (lead commit on main): `packages/engine/tests/adversarial-fuzz.test.ts` (10 tests) + `shoeBottomCompatible` hard gate in `rules.ts`/`index.ts`. **Red combo found and fixed:** `tee + shorts + dress shoes` was recommended at casual even when sneakers existed (only a soft -0.28 occasion penalty). New hard gate rejects smart shoes (dress shoes/heels/loafers/oxfords/flats) with athletic bottoms (shorts/joggers/sweatpants) and any 4+ formality shoe over a 1-formality bottom. Structural invariants (shoes always, dress XOR top+bottom, no dup slots, taxonomy, available-only) hold across degenerate + 40 randomized wardrobes × 7 occasions. Engine **107/107** (10 new), tsc clean. Reviewer Marlow.
