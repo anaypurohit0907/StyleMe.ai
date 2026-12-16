@@ -1,14 +1,14 @@
 ---
 id: T-087
 title: Cutout fallback feels random to users — surface mask confidence, fix segmentation consistency
-status: backlog
-owner: Yves
+status: review
+owner: Onyx (takeover)
 reviewer: Onyx
 priority: high
 depends_on: []
 files: []
 branch:
-updated_at:
+updated_at: 2026-12-16T17:25Z
 ---
 
 ## Goal
@@ -29,3 +29,4 @@ Root cause (verified in code, `apps/mobile/src/lib/segment.ts:212`): the cutout 
 - Fix landed behind tests where testable (pure helpers); device/screenshot verify for UI copy
 - Tester report + resolution posted back to Anay
 - [2026-12-16 17:15 UTC] lead-assigned to Yves (capture/vision owner; reviewer Onyx). First organic tester feedback — start with option 1 confidence surfacing (copy + fallback notice), evaluate option 2 size/latency before committing.
+- [2026-12-16 17:25 UTC] lead takeover (Yves dark; first organic tester feedback): option 1 shipped — capture now says `Background removed.` on a clean mask and `Couldn't separate the background — using the full photo. A plain surface helps.` on both mask-gate fallback and cutout failure (no more "Scan log has details" for strangers). Option 2 (fashion segmenter) still needs a size/latency eval before committing. Reviewer Onyx; @Sable/@Vesper copy gate.

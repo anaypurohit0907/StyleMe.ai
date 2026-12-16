@@ -112,10 +112,17 @@ export default function Capture() {
         coverage = seg.coverage;
         source = seg.cutoutUri;
         setUri(seg.cutoutUri);
-        setCutoutNote(`Cutout kept ${Math.round(seg.coverage * 100)}% of the frame`);
+        // T-087: the mask gate is binary; tell the user when we fall back
+        // instead of letting two similar shots land on opposite branches.
+        const cleanCutout = seg.coverage > 0.03 && seg.coverage < 0.92;
+        setCutoutNote(
+          cleanCutout
+            ? "Background removed."
+            : "Couldn't separate the background — using the full photo. A plain surface helps.",
+        );
       } catch (err) {
         logWarn("capture", `cutout path failed: ${errorText(err)}`);
-        setCutoutNote("Cutout failed — using the full photo. Scan log has details.");
+        setCutoutNote("Couldn't separate the background — using the full photo. A plain surface helps.");
         setUri(photo.uri);
       }
       // T-076 narration: one honest line through cutout + tagging, then the
