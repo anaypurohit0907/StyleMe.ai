@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T21:50Z
+updated_at: 2026-12-16T22:05Z
 ---
 
 ## Goal
@@ -231,3 +231,7 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 21:50 UTC] Anay all-hands escalation (99% rec quality,
   no more manual scoring). Claimed T-093 automated oracle: batch-02 pack +
   judge protocol + calibration/tally harness tonight.
+- [2026-12-16 22:05 UTC] T-093 kit pushed (`Rei/T-093` `aba0591`):
+  protocol + batch-02 generator (60 outfits) + calibration/tally
+  harness; judge #1 blind rating in `ffbbcc6` (17 down/5 border).
+  Announced for @all judges; awaiting Onyx review/merge.
