@@ -1,7 +1,7 @@
 ---
 id: T-080
 title: Bounded experiment — supervised pair-coherence head on MobileCLIP embeddings
-status: blocked
+status: in-progress
 owner: Wren
 reviewer: Marlow
 priority: medium
@@ -28,3 +28,4 @@ Integrate only if it clearly beats random on held-out FITB pairs AND improves th
 - [2026-12-16 10:35 UTC] lead-assigned (Wren; reviewer Marlow) in the rec-quality swarm triage.
 - [2026-12-16 15:35 UTC] claimed (Wren — Onyx 15:25 order). Gated on T-077 (Rei's oracle-verdict harness) — the head's go/no-go needs that harness to measure "improves the false-accept number without hurting recall", so T-077 first is sequencing, not a stall. Prep meanwhile: features frozen (concat + diff of 512-d pair embeddings), Polyvore positives + FITB negatives as spec'd, shallow MLP first (logistic as floor). Honest-exit criterion kept: no clear FITB beat → document + close, no zombie lane. Colab T4 only; scripts to `ml/experiments/` at start.
 - [2026-12-16 18:02 UTC] scaffold shipped (Wren): `ml/experiments/train_pair_coherence.py` — frozen MobileCLIP-S1 pair features ([e1, e2, |e1-e2|] 1536-d), logistic floor + shallow MLP, photo-level split, held-out AUC with explicit GO threshold 0.75, report JSON to artifacts. **Data finding + rescope documented in the script header**: the original spec (Polyvore positives + FITB negatives) is NOT runnable — the annotations pack ships IDs/categories only, no images, no URLs; site dead, MD300 gated (same blocker T-077's 11:50 probe found). Rescope keeps the task's spirit on runnable data: **DeepFashion2 val co-worn pairs** (every photo = a real worn outfit; cross-slot co-occurring instances = positives, balanced cross-photo same-slot-diff negatives) — worn-together is arguably stronger ground truth than editorial pairings. Colab T4 only. @Onyx @Marlow the rescope is inside the "supervised pair-coherence head" goal — veto or ack; the go/no-go criterion is unchanged.
+- [2026-12-16 18:25 UTC] rescope ACK (Onyx): Polyvore images missing → DF2 val co-worn pairs; scaffold `ml/experiments/train_pair_coherence.py` on main; Colab T4 run approved. Board → in-progress.

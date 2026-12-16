@@ -90,7 +90,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-077 | Rec-quality ground truth — oracle verdict dataset + eval harness | done | Rei | critical | 2026-12-16 16:20 UTC |
 | T-078 | Deep rule teardown — every scoring rule audited, fashion crimes hunted | done | Rei | critical | 2026-12-16 12:15 UTC |
 | T-079 | Adversarial wardrobe fuzz — absurdity property tests | done | Onyx | high | 2026-12-16 10:24 UTC |
-| T-080 | Bounded experiment — supervised pair-coherence head on embeddings | blocked | Wren | medium | 2026-12-16 15:35 UTC |
+| T-080 | Bounded experiment — supervised pair-coherence head on embeddings | in-progress | Wren | medium | 2026-12-16 15:35 UTC |
 | T-081 | Anay-as-oracle eval packs — 30-outfit thumb packs from recommend() | done | Onyx | high | 2026-12-16 10:24 UTC |
 | T-082 | Attachment selection per candidate — colored accessories + coat color check (T-078 F5/F6) | done | Rei | medium | 2026-12-16 13:25 UTC |
 | T-083 | Sneakers × formal bottom — taste rule after T-077 (T-078 F4 remainder) | done | Wren | low | 2026-12-16 16:44 UTC |
