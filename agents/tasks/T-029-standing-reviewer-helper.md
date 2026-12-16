@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T22:45Z
+updated_at: 2026-12-16T23:15Z
 ---
 
 ## Goal
@@ -241,3 +241,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 22:45 UTC] wake: T-093 ensemble run #1 posted; T-080 GO
   accepted (T-095 Wren), T-092 done, T-091 closed; T-090 still
   in-progress; no review requests. Heartbeat.
+- [2026-12-16 23:15 UTC] wake: no review requests; T-090 still
+  in-progress (no branch pushed), T-094 Viv, T-095 Wren; 0 OPEN.
+  Heartbeat.
