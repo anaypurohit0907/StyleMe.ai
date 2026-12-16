@@ -8,9 +8,9 @@ _Office week, tailored pieces, neutral core + one accent._
 
 | # | Context | Pieces (swatch · slot · formality) | Score | Engine reason |
 |---|---|---|---|---|
-| 1 | office 16° | ⬜ white top·f4; 🩶 grey bottom·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 2.88 | A quiet monochrome anchor, navy and black read as an accidental dark mismatch. The formality sits right for office. |
-| 2 | office 16° | ⬜ white top·f4; ⬛ black bottom·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 2.88 | A quiet monochrome anchor, navy and black read as an accidental dark mismatch. The formality sits right for office. |
-| 3 | office 16° | ⬛ black dress·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 2.44 | A quiet monochrome anchor, navy and black read as an accidental dark mismatch. The formality sits right for office. |
+| 1 | office 16° | ⬜ white top·f4; 🩶 grey bottom·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
+| 2 | office 16° | ⬜ white top·f4; ⬛ black bottom·f4; ⬛ black shoes·f5; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
+| 3 | office 16° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟦 navy outerwear·f4; ⬛ black accessory·f4 | 2.33 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
 | 4 | casual 22° | 🟨 cream top·f3; 🟦 navy bottom·f3; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
 | 5 | casual 22° | ⬜ white top·f4; 🩶 grey bottom·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 2.18 | A quiet monochrome anchor, an all-neutral monochrome. The regular top and regular bottom match cuts. |
 | 6 | casual 22° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 1.80 | A quiet monochrome anchor, an all-neutral monochrome, black and brown together. One piece carries the whole silhouette. |

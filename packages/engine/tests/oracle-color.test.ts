@@ -6,12 +6,23 @@ function mass(primary: string, extra: Record<string, number> = {}): Record<strin
 }
 
 describe("T-085 oracle color fixes (F-O3/F-O4)", () => {
-  it("F-O3: navy+black loses the all-neutral bonus and is penalised", () => {
+  it("F-O3: two-color navy+black loses the all-neutral bonus and is penalised", () => {
     const clash = colorHarmony(["navy", "black"], { navy: 1, black: 1 });
     const clean = colorHarmony(["navy", "grey"], { navy: 1, grey: 1 });
     expect(clash.text).toContain("navy and black");
     expect(clash.text).not.toContain("all-neutral");
     expect(clash.score).toBeLessThan(clean.score - 0.2);
+  });
+
+  it("F-O3: navy+black with a third color reads as deliberate contrast (2-color exception)", () => {
+    const contrast = colorHarmony(
+      ["navy", "black", "white"],
+      { navy: 1, black: 1, white: 1 },
+    );
+    const twoColor = colorHarmony(["navy", "black"], { navy: 1, black: 1 });
+    expect(contrast.text).not.toContain("navy and black");
+    expect(contrast.text).toContain("all-neutral");
+    expect(contrast.score).toBeGreaterThan(twoColor.score);
   });
 
   it("F-O4: warm clash families are penalised (rust+yellow, orange+red)", () => {
