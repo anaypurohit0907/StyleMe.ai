@@ -139,6 +139,20 @@ describe("adversarial wardrobe fuzz (T-079)", () => {
     }
   });
 
+  it("allows flats with shorts when the formality gap is small", () => {
+    const wardrobe = [
+      item("tee", "top", { subtype: "t-shirt", formality: 2 }),
+      item("shorts", "bottom", { subtype: "shorts", formality: 2 }),
+      item("flats", "shoes", { subtype: "flats", formality: 3 }),
+      item("sneakers", "shoes", { subtype: "sneakers", formality: 1 }),
+    ];
+    const res = rec(wardrobe, "casual", 24);
+    const hasFlatsShorts = res.outfits.some(
+      (o) => o.garmentIds.includes("shorts") && o.garmentIds.includes("flats"),
+    );
+    expect(hasFlatsShorts).toBe(true);
+  });
+
   it("never attaches an accessory whose formality is wildly off the body", () => {
     const wardrobe = [
       item("tee", "top", { formality: 1 }),

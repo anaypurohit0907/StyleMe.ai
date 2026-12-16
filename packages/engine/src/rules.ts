@@ -345,7 +345,7 @@ export const preferenceRule: Rule = (items, rc) => {
 // "if a shoe doesn't go with an outfit we should not recommend it."
 // ---------------------------------------------------------------------------
 
-const SMART_SHOE_SUBTYPES = new Set(["dress shoes", "heels", "loafers", "oxfords", "flats"]);
+const SMART_SHOE_SUBTYPES = new Set(["dress shoes", "heels", "loafers", "oxfords"]);
 const ATHLETIC_BOTTOM_SUBTYPES = new Set(["shorts", "joggers", "sweatpants"]);
 
 export function shoeBottomCompatible(items: Garment[]): boolean {
