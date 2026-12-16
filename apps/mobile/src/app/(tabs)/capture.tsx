@@ -107,7 +107,7 @@ export default function Capture() {
       let coverage = 0;
       let source = photo.uri;
       try {
-        setStage("Cutting out garment…");
+        setStage(voice("narrate_capture_finding", tone));
         const seg = await segmentGarment(photo.uri, id);
         coverage = seg.coverage;
         source = seg.cutoutUri;
@@ -118,7 +118,9 @@ export default function Capture() {
         setCutoutNote("Cutout failed — using the full photo. Scan log has details.");
         setUri(photo.uri);
       }
-      setStage("Tagging…");
+      // T-076 narration: one honest line through cutout + tagging, then the
+      // success line. The review card keeps the promise visible.
+      const taggedLine = voice("narrate_capture_tagged", tone, id);
       const tagger = getVisionTagger();
       const tagged = tagger.tagWithConfidence
         ? await tagger.tagWithConfidence(source)
@@ -130,9 +132,13 @@ export default function Capture() {
       // Anay 2026-12-09: low confidence never auto-saves, even flagged.
       const confident =
         tagged.slotConfidence >= SLOT_CONF_MIN && coverage >= COVERAGE_MIN && coverage <= COVERAGE_MAX;
+      setStage(taggedLine);
       if (confident) {
         await saveDraft(id, tagged.attrs, source, photo.uri);
       } else {
+        // Let "Tagged — check me." breathe ~1.2s before the review card,
+        // so the narration line isn't a flash (skip when reduce-motion).
+        if (!reduce) await new Promise((r) => setTimeout(r, 1200));
         setAttrs(tagged.attrs);
         setGateNote(
           coverage > COVERAGE_MAX
@@ -320,6 +326,8 @@ export default function Capture() {
           accessibilityLabel={voice("save_confirmation", tone, flash.thumb)}>
           <Image source={{ uri: flash.thumb }} style={[s.flashThumb, { backgroundColor: t.surfaceAlt }]} />
           <AddedChip label={voice("new_item_added", tone, flash.thumb)} />
+          {/* T-076: the confirmation rendered as a sentence, not just a chip. */}
+          <Caption>{voice("save_confirmation", tone, flash.thumb)}</Caption>
         </Animated.View>
       ) : null}
       {!cameraReady && (

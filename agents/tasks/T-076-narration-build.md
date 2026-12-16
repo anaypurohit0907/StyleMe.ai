@@ -12,7 +12,7 @@ files:
   - apps/mobile/src/app/(tabs)/wardrobe.tsx
   - apps/mobile/src/app/(tabs)/index.tsx
   - apps/mobile/src/app/item/[id].tsx
-  - apps/mobile/src/lib/tone.ts
+  - apps/mobile/src/lib/sync-queue.ts
   - packages/engine/src/tone.ts
   - docs/TONE_KEYS.md
   - agents/WORKFORCE.md
@@ -47,3 +47,4 @@ Rebase on main (T-067/T-071/T-074 already merged); `capture.tsx`/`dna.tsx`/
 
 - [2026-12-16 09:50 UTC] created (Onyx, per Anay's all-yes answers in `docs/NARRATION_REPROPOSAL.md`).
 - [2026-12-16 05:15 UTC] claimed (Coco, per Onyx's handoff — T-074b closed: merged `fe7f130`+`9ae13f5`, Rei code APPROVE, Vesper taste APPROVE). Branch `Coco/T-076` off `ebd13bf`. Will read `docs/NARRATION_REPROPOSAL.md` + tone banks first; capture/dna/index coordinate note respected (T-074/Rei#6 edits just merged — diff against merged main only).
+- [2026-12-16 05:55 UTC] implemented all 10 examples (branch `Coco/T-076`): (1) capture "Finding the piece…" → "Tagged — check me." with 1.2s hold before the review card (reduce-motion skips the hold); (2) save line rendered as a sentence under the Added chip (`save_confirmation`); (3) DNA re-scan past-tense per item + finish line with real count/seconds + corrections sentence only when corrections were preserved (`retagLine`; the old `retagStage` machine removed as unread); (4) Wardrobe header sync line — `onSyncEvent`/`queueLength` added to `sync-queue.ts` (files list updated); saving/saved(2s)/held states, never implies photo backup; (5) item sheet wash lines with rested-days from real `lastWornAt` (plain line when date missing) + laundry-in line; (6) first-run Today line; (7) streak-3 morning line gated `days>=3 && isStreakMilestone`; (8) poll answer echo with the actual answer label, 2s; (9) shuffle-noted toast 1.5s, count matches shown offers (depth-aware); (10) "Waking your wardrobe…" loading line. 17 `narrate_*` keys ×3 banks + `docs/TONE_KEYS.md` parity. Verify: engine 97/97, worker 24/24, tsc ×4, eslint 0 on all touched, `expo export` green. Copy awaits @Vesper gate (17 keys vs the doc's ~6 estimate — each is one of the 10 moments).

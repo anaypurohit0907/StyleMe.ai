@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Image, StyleSheet, TextInput, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
@@ -16,6 +16,7 @@ import {
 import { diffCorrections } from "@styleme/schema/corrections";
 import { useTheme } from "@/lib/theme";
 import { enqueueLaundry } from "@/lib/sync-queue";
+import { useToneProfile, voice } from "@/lib/tone";
 
 /** React purity lint: keep the impure clock call out of the component body. */
 const nowMs = () => Date.now();
@@ -28,6 +29,10 @@ const COLOR_NAMES = Object.keys(paletteSwatch);
 export default function ItemDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const tone = useToneProfile();
+  // T-076: one short line after a status change — the wash promise kept visibly.
+  const [statusNote, setStatusNote] = useState<string | null>(null);
+  const statusNoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const t = useTheme();
   const [g, setG] = useState<Garment | null>(null);
   const [draft, setDraft] = useState<GarmentAttrs | null>(null);
@@ -61,6 +66,22 @@ export default function ItemDetail() {
         ts: nowMs(),
       });
     }
+    // T-076: say what happened — the rested-days number comes from the real
+    // lastWornAt, never invented; without a date the line stays plain.
+    if (laundry === "washed") {
+      const days = g?.lastWornAt
+        ? Math.max(1, Math.round((nowMs() - g.lastWornAt) / 86_400_000))
+        : null;
+      setStatusNote(
+        days !== null
+          ? voice("narrate_wash_back", tone, id).replace("{d}", String(days))
+          : voice("narrate_wash_back_plain", tone, id),
+      );
+    } else if (laundry === "in_wash") {
+      setStatusNote(voice("narrate_wash_sent", tone, id));
+    }
+    if (statusNoteTimer.current) clearTimeout(statusNoteTimer.current);
+    statusNoteTimer.current = setTimeout(() => setStatusNote(null), 3000);
     // "Washed it" / "back in the closet" is a small win — mark it with the
     // success haptic.
     if (status === "available") {
@@ -237,6 +258,7 @@ export default function ItemDetail() {
             />
           </>
         )}
+        {statusNote ? <Caption>{statusNote}</Caption> : null}
         <Btn label="Delete piece" variant="danger" onPress={() => setConfirmingDelete(true)} />
         <Btn label="Back" variant="ghost" onPress={() => router.back()} />
       </Scroll>

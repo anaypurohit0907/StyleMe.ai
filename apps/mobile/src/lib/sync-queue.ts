@@ -111,16 +111,40 @@ export function enqueueLaundry(ev: LaundryEvent): Promise<void> {
 
 let draining = false;
 
+/** Narration hook (T-076): surfaces subscribe to drain lifecycle so the
+ * Wardrobe header can show one honest line while the queue moves. */
+export type SyncEvent = "draining" | "saved" | "idle";
+
+const listeners = new Set<(e: SyncEvent) => void>();
+
+/** Subscribe to queue activity. Returns an unsubscribe function. */
+export function onSyncEvent(cb: (e: SyncEvent) => void): () => void {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
+  };
+}
+
+function emitSync(e: SyncEvent): void {
+  for (const cb of listeners) cb(e);
+}
+
+/** Pending job count — cheap, reads the same meta row the drain does. */
+export async function queueLength(): Promise<number> {
+  return (await readQueue()).length;
+}
+
 /** Best-effort flush of everything pending. Never throws; the drain holds no
  * lock across network awaits — delivered ids are removed from a fresh read. */
 export async function drain(): Promise<void> {
   if (draining) return;
   draining = true;
+  let delivered: string[] = [];
   try {
+    emitSync("draining");
     const snapshot = await readQueue();
     if (snapshot.length === 0) return;
     const deviceId = await getDeviceId();
-    const delivered: string[] = [];
     for (const job of snapshot) {
       try {
         if (job.kind === "learn") await sendLearn(deviceId, job.ev);
@@ -142,5 +166,6 @@ export async function drain(): Promise<void> {
     // Storage/network trouble — the queue survives for the next attempt.
   } finally {
     draining = false;
+    emitSync(delivered.length > 0 ? "saved" : "idle");
   }
 }
