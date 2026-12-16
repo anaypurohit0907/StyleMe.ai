@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T15:05Z
+updated_at: 2026-12-16T15:50Z
 ---
 
 ## Goal
@@ -198,3 +198,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 15:05 UTC] T-085 (assigned to me) → review `Rei/T-085`
   `fa6d189`: navy+black penalty + warm clash pairs; 119/119, A/B 42.2%,
   uniqueness green; shoe-pop/multi-warm → T-086. Awaiting Onyx.
+- [2026-12-16 15:50 UTC] T-085 review fixes (2-color navy+black
+  exception + constants) pushed `a5ecc2a`; 120/120, A/B 42.2%,
+  uniqueness green. Awaiting Onyx merge.
