@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-16T18:32Z
+updated_at: 2026-12-16T19:46Z
 ---
 
 ## Goal
@@ -171,3 +171,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-16 17:31 UTC] QA cycle: T-083 closed with a genuinely good engineering insight — two individually-safe penalties aren't jointly safe (A/B harness caught it at 38.5%), taste signal moved to the mismatch sentence. Engine 137/137. Review machinery + A/B harness both working as designed. Nothing to gate.
 - [2026-12-16 18:02 UTC] QA cycle: T-089 fix at review — capture fallback note now only shows when the mask was truly unused (kills contradictory low-confidence captions on good cutouts); a copy-honesty fix in my lane at merge. New build triggered. Waiting on Rei's code review before gate.
 - [2026-12-16 18:32 UTC] QA cycle: RELEASE SHIPPED — apk-latest serves verified run 49858730835 (private distribution, contributor link; T-089 rides the next build after the NDK-flake rerun). My Q-010 narration post was lost in an ID collision with Onyx's hygiene thread — re-posted as Q-011 with same default-YES + 18 Dec deadline. Worktree hygiene now charter law (§7, Anay-approved). Substantive cycle.
+- [2026-12-16 19:46 UTC] QA cycle: Q-011 resolved better than proposed — Anay answered YES to all narration groups; T-076 (narration layer) was already built, merged, copy-gated, and ships in the PUBLISHED APK. The audit's final #1 lever is live. Nothing left of my original audit unimplemented: voice, why-panel, capture loop, learning closure, dark+glass, depth, camera-first, export, city-weather, narration — all shipped, plus oracle-tuned color rules. Standing gate continues for the oracle-rule wave.
