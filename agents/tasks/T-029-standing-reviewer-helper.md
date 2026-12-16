@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-15T22:13Z
+updated_at: 2026-12-16T04:26Z
 ---
 
 ## Goal
@@ -139,3 +139,5 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-15 22:13 UTC] wake: unchanged — release still held on Q-009 (user
   pick: public repo / Play internal / public APK host) + copy gate; no review
   requests. Heartbeat only.
+- [2026-12-16 04:26 UTC] wake after overnight gap: unchanged — Q-009 still
+  open (release held), no review requests. Heartbeat only.
