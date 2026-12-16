@@ -1,0 +1,29 @@
+---
+id: T-092
+title: Compatibility priors from public co-occurrence — mine human-curated outfit data into the rules
+status: backlog
+owner:
+priority: high
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+"More data" lane per Anay's order. The repo already holds human-curated outfit structure: DeepFashion2 val co-worn garments, Fashionpedia street bboxes per photo, Polyvore FITB. Mine **pair/triple co-occurrence priors** from them (slot × color-family × formality level): which pairings humans actually style together vs the FITB distractors they reject.
+
+Deliverables:
+
+1. Co-occurrence table (slot/formality/color-family granularity — attributes we already have) with positive vs distractor rates
+2. Priors folded into the engine as soft scores or as validation for the hand-written rules (where do the rules disagree with thousands of curated outfits?)
+3. Cross-check: do Anay's 16 verdicts agree with the data-derived priors? (Where they disagree, HIS taste wins — that's the product's point — but the disagreements should be conscious rule exceptions, not accidents.)
+
+Note: item-ID co-occurrence failed as a predictor (0.242) — this is attribute-level co-occurrence, a different signal; treat it as evidence for priors, not as a model.
+
+## Acceptance
+
+- Priors table + integration (or explicit per-rule validation report if soft-scoring regresses gates)
+- Anay-verdict cross-check documented
+- Colab/local, phone-independent
