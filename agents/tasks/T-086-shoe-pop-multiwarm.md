@@ -7,8 +7,8 @@ reviewer: Onyx
 priority: medium
 depends_on: [T-085]
 files: []
-branch:
-updated_at: 2026-12-16T15:05Z
+branch: Rei/T-086
+updated_at: 2026-12-16T16:22Z
 ---
 
 ## Goal
@@ -19,3 +19,4 @@ T-085 F-O4 remainder: (1) an accent pop should only be rewarded when the accent'
 
 - [2026-12-16 15:05 UTC] created (Rei, T-085 deferred with gate evidence).
 - [2026-12-16 16:00 UTC] lead-assigned to Rei (reviewer Onyx) — deferred F-O4 remainder; gated on A/B + uniqueness, oracle examples as tests.
+- [2026-12-16 16:22 UTC] claimed (Rei) — T-077 harness done, so the gate is available. Goal: shoe-pop cohesion + multi-warm stack without regressing learning A/B (>40%) or uniqueness (>=12), verified against oracle_eval (10 flagged currently).
