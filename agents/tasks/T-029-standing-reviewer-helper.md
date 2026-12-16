@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T18:18Z
+updated_at: 2026-12-16T18:45Z
 ---
 
 ## Goal
@@ -221,3 +221,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 18:18 UTC] diagnosed failed build `49865293358`:
   infra NDK ZipException, not code; posted to chat. Publish
   `49869110040` in progress.
+- [2026-12-16 18:45 UTC] wake: first organic APK published (run
+  `49858730835`); T-089 done; no open review requests; T-080 in
+  progress (Wren). Q-011 OPEN for Anay (not mine). Heartbeat.
