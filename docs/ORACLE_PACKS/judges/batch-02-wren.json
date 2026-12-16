@@ -1,0 +1,28 @@
+{
+  "judge": "Wren",
+  "batch": 2,
+  "thumbsDown": [10, 22, 26, 30, 36, 38, 39, 46, 50, 51, 52, 55],
+  "borderline": [3, 19, 25, 47, 53, 56, 58, 59],
+  "reasons": {
+    "10": "black f4 shoes under f2 cream/navy at 28° errands — dressy shoes on a hot casual run (F-O1 shape)",
+    "22": "pink dress + red shoes — two loud warms stacked; red-shoe pop without a cool base to anchor (F-O4)",
+    "26": "pink + red bottom + red shoes — three red-family pieces in one casual outfit; multi-warm stack (F-O4)",
+    "30": "orange + red at office 8° — the ketchup clash family at the most formal context (F-O4)",
+    "36": "red f3 shoes on an otherwise f2 all-black casual outfit — pop reads jarring against black, and f3 shoes over f2 core (F-O4)",
+    "38": "red f3 shoes under f2 blue/grey — dressy red pop on relaxed cool base (F-O4)",
+    "39": "same red-pop-on-black pattern as 36 at date (F-O4)",
+    "46": "all-black office outfit reads fine but tan f3 shoes under f4/f4 black + black f4 accessory — chasm shoes under formal bottom, office context (T-083 family)",
+    "50": "white f2 shoes under f4 red dress at casual — party-floor shape in a dressy dress; shoes read daytime-errand under a night dress (F-O2 shape)",
+    "51": "same f2 white shoes under an f5 black dress — the harshest version of 50 (F-O2)",
+    "52": "tan f3 shoes under f4 white top + f4 black bottom at date — chasm again (T-083)",
+    "55": "f2 white shoes under f4 red dress at 28° errands — double violation: night dress + white sneakers at a hot errand run (F-O2 + F-O1 shape)",
+    "3": "navy outerwear over black dress + black accessory — two-color navy+black; lean down but the tan shoes give it a third tone (F-O3)",
+    "19": "pink dress + brown f4 shoes at office — fine colors, shoes slightly heavy; hesitate",
+    "25": "red f3 shoes over teal+navy at date — red pop over cool base; could read deliberate (F-O4 edge)",
+    "47": "red dress at office — loud for the context but color count is clean; hesitate",
+    "53": "red f4 top + navy f4 bottom at date — strong contrast, could be deliberate; hesitate",
+    "56": "f4 white top + f4 black bottom with f2 white shoes at 28° errands — formal pieces on a hot errand run (F-O1 edge)",
+    "58": "red f4 top at party under f3 tan shoes — party floor is met by average; red is loud but party-appropriate; hesitate",
+    "59": "red f4 dress + cream outerwear + tan f3 shoes at party — shoes below the floor's spirit; hesitate"
+  }
+}

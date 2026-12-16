@@ -42,6 +42,64 @@ MAX_NEGATIVE_PAIRS = 60_000
 EMBED_CACHE = ART / "t080_df2_garment_embeddings.npz"
 
 
+def ensure_env() -> None:
+    """Fresh Colab VM: install deps before anything else."""
+    import subprocess
+
+    subprocess.run(
+        ["pip", "install", "-q", "open-clip-torch", "scikit-learn", "pandas", "pyarrow", "kaggle"],
+        check=True,
+    )
+
+
+def ensure_data() -> None:
+    """Download the DF2 validation split from Kaggle (notebook 00's flow)."""
+    import subprocess
+
+    (DF2).mkdir(parents=True, exist_ok=True)
+    if (DF2 / "validation.csv").exists() and (DF2 / "images").is_dir():
+        return
+    # KAGGLE_API_TOKEN (KGAT_-style access token) rides the env — do NOT
+    # write it to ~/.kaggle/kaggle.json; that file expects the credential
+    # JSON and its presence with invalid content breaks kaggle auth.
+    dest = DF2 / "_dl"
+    dest.mkdir(exist_ok=True)
+
+    def run(cmd: list[str]) -> None:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            print(r.stdout[-800:], flush=True)
+            print(r.stderr[-800:], flush=True)
+            raise RuntimeError(f"kaggle download failed: {cmd[:4]}")
+
+    # Notebook 00's proven flow: whole-dataset zip, extract only the val
+    # members (per-file download 404s — the csv lives inside the zip).
+    import zipfile
+    import shutil as _shutil
+
+    run(["kaggle", "datasets", "download", "-d", "jami145/deepfashion2", "-p", str(dest)])
+    zips = [p for p in dest.iterdir() if p.suffix == ".zip"]
+    assert zips, "no dataset zip downloaded"
+    zpath = zips[0]
+    print("zip:", zpath, f"{zpath.stat().st_size / 1e9:.1f} GB", flush=True)
+
+    (DF2 / "images").mkdir(exist_ok=True)
+    n_img = 0
+    with zipfile.ZipFile(zpath) as zf:
+        for name in zf.namelist():
+            if name.endswith("input/validation.csv"):
+                with zf.open(name) as fsrc, open(DF2 / "validation.csv", "wb") as fdst:
+                    fdst.write(fsrc.read())
+            elif "/resized/validation/" in name and name.lower().endswith((".jpg", ".jpeg", ".png")):
+                out_name = os.path.basename(name)
+                with zf.open(name) as fsrc, open(DF2 / "images" / out_name, "wb") as fdst:
+                    _shutil.copyfileobj(fsrc, fdst)
+                n_img += 1
+    print(f"extracted {n_img} val images + validation.csv", flush=True)
+    _shutil.rmtree(dest, ignore_errors=True)
+    print("data ready:", DF2, flush=True)
+
+
 # --- labels -------------------------------------------------------------------
 
 # DF2 category_id -> our slot taxonomy (same mapping the ml pipeline uses).
@@ -104,7 +162,7 @@ def embed_garments(keys: list[str]) -> dict[str, np.ndarray]:
         return {str(k): v for k, v in zip(z["keys"], z["emb"])}
 
     csv = pd.read_csv(DF2 / "validation.csv")
-    rows = {r["path"] + "#" + str(r.Index): r for r in csv.itertuples(index=True)}
+    rows = {r.path + "#" + str(r.Index): r for r in csv.itertuples(index=True)}
 
     model, _, preprocess = open_clip.create_model_and_transforms(
         "MobileCLIP-S1", pretrained="datacompdr"
@@ -191,6 +249,9 @@ def main() -> None:
 
     random.seed(SEED)
     np.random.seed(SEED)
+    ART.mkdir(parents=True, exist_ok=True)
+    ensure_env()
+    ensure_data()
     positives, negatives = load_pairs()
     print(f"pairs: {len(positives)} positive / {len(negatives)} negative", flush=True)
     keys = sorted({k for pair in positives + negatives for k in pair})
