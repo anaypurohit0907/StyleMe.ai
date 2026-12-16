@@ -201,7 +201,10 @@ export function colorHarmony(
   }
 
   // --- all neutral -----------------------------------------------------------
-  if (chromatic.length === 0 && unique.length > 0) {
+  // T-085 F-O3: navy next to black is an accidental dark mismatch, not a
+  // monochrome win — don't pay the all-neutral bonus for it.
+  const navyBlack = unique.includes("navy") && unique.includes("black");
+  if (chromatic.length === 0 && unique.length > 0 && !navyBlack) {
     score += 0.15;
     notes.push("an all-neutral monochrome");
   }
@@ -212,6 +215,25 @@ export function colorHarmony(
   if (unique.includes("black") && unique.includes("brown")) {
     score -= 0.3;
     notes.push("black and brown together");
+  }
+  if (navyBlack) {
+    score -= 0.2;
+    notes.push("navy and black read as an accidental dark mismatch");
+  }
+
+  // --- warm clash families (T-085 F-O4) --------------------------------------
+  // Ketchup-mustard (rust+yellow) and orange+red. Kept to -0.15: stronger
+  // penalties or a multi-warm stack penalty regressed learning A/B or the
+  // uniqueness gate (see T-085 log).
+  const WARM_CLASH_PAIRS: [ColorName, ColorName][] = [
+    ["rust", "yellow"],
+    ["orange", "red"],
+  ];
+  for (const [a, b] of WARM_CLASH_PAIRS) {
+    if (unique.includes(a) && unique.includes(b)) {
+      score -= 0.15;
+      notes.push(`${a} and ${b} fight each other`);
+    }
   }
 
   return {
