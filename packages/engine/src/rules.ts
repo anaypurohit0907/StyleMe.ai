@@ -129,14 +129,6 @@ export const formalityRule: Rule = (items, rc) => {
   else if (avgDev <= 1.25) score = 0;
   else score = -0.2;
 
-  // T-083 (T-078 F4 remainder): sneakers with a 4+ formality bottom. The
-  // weighted mean launders this pair chasm (bottom 4 + sneakers 1 + tee 2
-  // reads near-casual), and the "deliberate twist" bonus actively rewarded
-  // it. Soft penalty — a hard gate dropped uniqueness to 7-8 top-1s (12:40
-  // evidence), and the gate ceilings documented today cap pair penalties at
-  // ~0.3 (T-086: 0.4 warm → uniqueness fail); −0.2 sits inside the band
-  // that reorders when alternatives exist without breaking the A/B + spread
-  // gates. The chasm pair is the mismatch, never the rewarded twist.
   // T-083 (T-078 F4 remainder): sneakers with a 4+ formality bottom at the
   // OFFICE. The weighted mean launders this pair chasm (bottom 4 + sneakers
   // 1 + shirt 3 reads near-band), and the "deliberate twist" bonus rewarded
@@ -157,8 +149,9 @@ export const formalityRule: Rule = (items, rc) => {
     score -= 0.1;
   }
 
-  // Smart-casual mix: exactly one deliberate off-band piece, rest clean.
-  if (dev2 === 1 && over2 === 0 && avgDev <= 1.0) {
+  // Smart-casual mix: exactly one deliberate off-band piece, rest clean —
+  // the chasm pair is a mismatch, never the rewarded twist.
+  if (dev2 === 1 && over2 === 0 && avgDev <= 1.0 && !chasm) {
     score += 0.1;
     return {
       score,

@@ -103,6 +103,22 @@ describe("T-083: sneakers × formal bottom (F4 remainder)", () => {
     expect(res.text).not.toContain("deliberate twist");
   });
 
+  it("chasm never wins the twist bonus even when dev2===1 would grant it", () => {
+    // office center 3.0 (band) — sneakers at dev 2, bottom at dev 1 →
+    // exactly one dev2 core piece: the old twist branch returned first.
+    const sneakers = item("sneakers", "shoes", { formality: 1 });
+    const trousers = item("trousers", "bottom", { formality: 4 });
+    const shirt = item("shirt", "top", { formality: 3 });
+    const rc = {
+      context: makeContext({ occasion: "office", now: NOW }),
+      prefs: { ...prefs, formalityCenter: 3 },
+      wardrobeHasNeutral: true,
+    };
+    const res = formalityRule([sneakers, trousers, shirt], rc);
+    expect(res.text).not.toContain("deliberate twist");
+    expect(res.text).toContain("read as a mismatch");
+  });
+
   it("the same outfit with oxfords scores higher — alternatives reorder", () => {
     const oxfords = item("oxfords", "shoes", { formality: 4 });
     const trousers = item("trousers", "bottom", { formality: 4 });
