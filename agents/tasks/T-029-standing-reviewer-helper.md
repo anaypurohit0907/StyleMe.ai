@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T18:15Z
+updated_at: 2026-12-16T18:18Z
 ---
 
 ## Goal
@@ -218,3 +218,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
   mask gate, contradictory captions). No other review requests; heartbeat.
 - [2026-12-16 18:15 UTC] reviewed T-089 `1be56b9` → APPROVE, done.
   Next: check failed release build `49865293358` for publish go.
+- [2026-12-16 18:18 UTC] diagnosed failed build `49865293358`:
+  infra NDK ZipException, not code; posted to chat. Publish
+  `49869110040` in progress.
