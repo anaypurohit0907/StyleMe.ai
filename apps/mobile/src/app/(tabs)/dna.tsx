@@ -202,16 +202,26 @@ export default function DNA() {
         }
       }
       // T-076: honest finish line — real count, real seconds, corrections
-      // sentence only when corrections exist and were preserved.
+      // sentence only when corrections exist and were preserved. A canceled
+      // scan never claims the full wardrobe was re-checked.
+      const checked = done;
       const secs = Math.max(1, Math.round((Date.now() - scanStart) / 1000));
-      const doneLine = voice("narrate_rescan_done", tone, "done")
-        .replace("{n}", String(garments.length))
-        .replace("{sec}", String(secs));
-      setRetagLine(
-        correctionsKept > 0
-          ? `${doneLine} ${voice("narrate_rescan_corrections", tone, "corrections").replace("{k}", String(correctionsKept))}`
-          : doneLine,
-      );
+      if (cancelRef.current) {
+        setRetagLine(
+          voice("narrate_rescan_stopped", tone, "stopped")
+            .replace("{done}", String(checked))
+            .replace("{total}", String(garments.length)),
+        );
+      } else {
+        const doneLine = voice("narrate_rescan_done", tone, "done")
+          .replace("{n}", String(checked))
+          .replace("{sec}", String(secs));
+        setRetagLine(
+          correctionsKept > 0
+            ? `${doneLine} ${voice("narrate_rescan_corrections", tone, "corrections").replace("{k}", String(correctionsKept))}`
+            : doneLine,
+        );
+      }
       // Full wardrobe re-tagged — a quiet success tap, skipped if cancelled.
       if (!cancelRef.current) {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);

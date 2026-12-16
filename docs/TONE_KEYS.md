@@ -47,6 +47,7 @@ Rules:
 | `narrate_capture_tagged` | capture success | tagged, clock it | tagged — take a look | Tagged — check me. |
 | `narrate_rescan_item` | DNA re-scan per item | clocked {done} of {total} — the {color} {slot} reads {new} now | checked {done} of {total} — that {color} {slot} reads {new} now | Checked {done} of {total} — the {color} {slot} came back {new}. |
 | `narrate_rescan_done` | DNA re-scan finish | re-scanned {n} pieces in {sec}s — locked in | re-checked {n} pieces in {sec} seconds | Re-checked {n} pieces in {sec} seconds. |
+| `narrate_rescan_stopped` | DNA re-scan canceled | stopped at {done} of {total} — nothing lost | stopped after {done} of {total} — nothing lost | Stopped after {done} of {total} — checked pieces kept their new tags. |
 | `narrate_rescan_corrections` | DNA re-scan finish | your {k} corrections stayed put | your {k} corrections stayed put | Your {k} corrections stayed put. |
 | `narrate_sync_saving` | wardrobe sync | saving your tags… | saving your tags… | Saving your tags… |
 | `narrate_sync_saved` | wardrobe sync | tags saved just now | tags saved just now | Tags saved just now. |

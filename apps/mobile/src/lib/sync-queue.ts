@@ -141,9 +141,11 @@ export async function drain(): Promise<void> {
   draining = true;
   let delivered: string[] = [];
   try {
-    emitSync("draining");
     const snapshot = await readQueue();
     if (snapshot.length === 0) return;
+    // T-076 review: only announce a drain that has something to send —
+    // an empty drain must not flash the "Saving…" line.
+    emitSync("draining");
     const deviceId = await getDeviceId();
     for (const job of snapshot) {
       try {

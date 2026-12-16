@@ -331,8 +331,8 @@ export default function Today() {
             <Title>
               {streak.days} days in a row
             </Title>
-            {/* T-076: 3rd morning onward — the streak was noticed. */}
-            {streak.days >= 3 && isStreakMilestone(streak.days) && (
+            {/* T-076: 3rd morning — the streak was noticed (day-3 line only). */}
+            {streak.days === 3 && (
               <Caption>{voice("narrate_streak_three", tone, "streak-three")}</Caption>
             )}
           </Card>
