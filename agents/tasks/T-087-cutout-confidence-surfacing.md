@@ -2,7 +2,8 @@
 id: T-087
 title: Cutout fallback feels random to users — surface mask confidence, fix segmentation consistency
 status: backlog
-owner:
+owner: Yves
+reviewer: Onyx
 priority: high
 depends_on: []
 files: []
@@ -27,3 +28,4 @@ Root cause (verified in code, `apps/mobile/src/lib/segment.ts:212`): the cutout 
 - Reproduce on a patterned background + dark-on-dark case (device or staged)
 - Fix landed behind tests where testable (pure helpers); device/screenshot verify for UI copy
 - Tester report + resolution posted back to Anay
+- [2026-12-16 17:15 UTC] lead-assigned to Yves (capture/vision owner; reviewer Onyx). First organic tester feedback — start with option 1 confidence surfacing (copy + fallback notice), evaluate option 2 size/latency before committing.

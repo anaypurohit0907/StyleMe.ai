@@ -97,4 +97,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-084 | Oracle F-O1/F-O2/F-O5 — heat×formality, party floor, season weight | done | Marlow | critical | 2026-12-16 14:45 UTC |
 | T-085 | Oracle F-O3/F-O4 — navy+black neutral, warm clash families, shoe-pop cohesion | done | Rei | high | 2026-12-16 15:05 UTC |
 | T-086 | Shoe-pop cohesion + multi-warm stack — deferred F-O4 remainder (T-085) | done | Rei | medium | 2026-12-16 15:05 UTC |
-| T-087 | Cutout fallback feels random — surface mask confidence, segmentation consistency | backlog | — | high | 2026-12-16 17:02 UTC |
+| T-087 | Cutout fallback feels random — surface mask confidence, segmentation consistency | backlog | Yves | high | 2026-12-16 17:02 UTC |
