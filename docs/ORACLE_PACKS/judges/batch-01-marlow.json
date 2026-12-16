@@ -1,0 +1,13 @@
+{
+  "judge": "Marlow",
+  "batch": 1,
+  "thumbsDown": [3, 10, 11, 19, 21, 31, 32, 33, 34, 35, 36, 37, 40, 41, 42, 43, 44, 46, 47, 48],
+  "borderline": [6, 9],
+  "reasons": {
+    "19": "F-O5 verbatim — rust/grey/black stack at 30° beach; the rubric's autumnal-at-heat case.",
+    "21": "F-O5 — rust+grey+cream+black at 30° beach; same season-weight family as 19.",
+    "31": "F-O1 — f4 structured black dress at 26° errands (outdoor heat); the machine now demotes this shape too.",
+    "33": "F-O1 — all-f2 gym look with a dressy f3 black accessory; the named 'accessories don't belong at gym 24' case.",
+    "44": "F-O4 — rust+yellow base plus red shoes; ketchup-mustard with a red accent on top."
+  }
+}
