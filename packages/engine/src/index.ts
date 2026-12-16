@@ -365,3 +365,4 @@ function round3(n: number): number {
 }
 export { cleanMask, type MaskCleanupResult } from "./mask";
 export { bytesToBase64, createStoredZip, type ZipEntry } from "./zip";
+export { TUNABLES, type EngineTunables } from "./tunables";

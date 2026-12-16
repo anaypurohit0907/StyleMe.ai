@@ -7,6 +7,7 @@
  * standard styling doctrine.
  */
 import type { ColorName } from "@styleme/schema";
+import { TUNABLES } from "./tunables";
 
 export interface ColorDef {
   name: ColorName;
@@ -114,7 +115,7 @@ export interface ColorHarmonyResult {
 /** T-085 conflict penalties — tuned against the learning A/B + uniqueness gates. */
 const BLACK_BROWN_PENALTY = 0.3;
 const NAVY_BLACK_PENALTY = 0.2;
-const WARM_CLASH_PENALTY = 0.3;
+const WARM_CLASH_PENALTY = TUNABLES.warmClash;
 
 export function colorHarmony(
   colors: ColorName[],
@@ -201,10 +202,10 @@ export function colorHarmony(
     const core = chromatic.filter((c) => (slotByColor[c] ?? 0) >= 0.75);
     const coreAllCool = core.length > 0 && core.every((c) => PALETTE[c]!.temp === "cool");
     if (redAccent && coreAllCool) {
-      score -= 0.1;
+      score -= TUNABLES.accentPop;
       notes.push("an isolated warm pop over a cool base");
     } else {
-      score += 0.1;
+      score += TUNABLES.accentPop;
       notes.push("a deliberate complementary pop");
     }
   }
@@ -213,7 +214,7 @@ export function colorHarmony(
   const hueFamilies = new Set(chromatic.map((c) => familyOf(c)));
   const sharedFamily = chromatic.length >= 2 && hueFamilies.size < chromatic.length;
   if (sharedFamily) {
-    score += 0.1;
+    score += TUNABLES.tonalLayering;
     notes.push("tonal layering in the same family");
   }
 
@@ -255,7 +256,7 @@ export function colorHarmony(
     }
   }
   if (warm.length >= 3) {
-    score -= 0.1;
+    score -= TUNABLES.warmStack;
     notes.push("too many warm tones stacked");
   }
 

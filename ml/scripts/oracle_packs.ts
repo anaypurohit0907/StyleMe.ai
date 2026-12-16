@@ -42,7 +42,7 @@ function g(
   };
 }
 
-const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = [
+export const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = [
   {
     name: "Workwear-heavy",
     blurb: "Office week, tailored pieces, neutral core + one accent.",
@@ -123,7 +123,7 @@ const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = 
   },
 ];
 
-const CASES: Array<{ occasion: Occasion; tempC: number; seed: number }> = [
+export const CASES: Array<{ occasion: Occasion; tempC: number; seed: number }> = [
   { occasion: "office", tempC: 16, seed: 1 },
   { occasion: "casual", tempC: 22, seed: 2 },
   { occasion: "date", tempC: 18, seed: 3 },

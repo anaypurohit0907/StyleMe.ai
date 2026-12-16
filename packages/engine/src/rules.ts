@@ -14,6 +14,7 @@ import type {
   RecommendContext,
 } from "@styleme/schema";
 import { colorHarmony, reasonSentence, SLOT_MASS } from "./color";
+import { TUNABLES } from "./tunables";
 
 export interface RuleScore {
   score: number;
@@ -152,7 +153,7 @@ export const formalityRule: Rule = (items, rc) => {
   // Smart-casual mix: exactly one deliberate off-band piece, rest clean —
   // the chasm pair is a mismatch, never the rewarded twist.
   if (dev2 === 1 && over2 === 0 && avgDev <= 1.0 && !chasm) {
-    score += 0.1;
+    score += TUNABLES.twistBonus;
     return {
       score,
       text: `One deliberate twist keeps the ${rc.context.occasion} look interesting.`,
@@ -310,7 +311,7 @@ export const weatherRule: Rule = (items, rc) => {
       g.attrs.colors.some((c) => (AUTUMN_FAMILY as readonly string[]).includes(c)),
     ).length;
     if (autumnal >= 2) {
-      s -= 0.3;
+      s -= TUNABLES.autumnDamp;
       notes.push("an autumn palette at summer heat");
     }
   }
@@ -503,13 +504,13 @@ export function heatFormalityPenalty(
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
       if (body) {
         if (outdoor && g.attrs.formality >= 4) {
-          penalty += 0.6;
+          penalty += TUNABLES.heatBody;
           if (!notes.includes("structured pieces at outdoor heat")) {
             notes.push("structured pieces at outdoor heat");
           }
         }
         if (g.attrs.material === "heavy") {
-          penalty += 0.6;
+          penalty += TUNABLES.heatBody;
           if (!notes.includes("heavy fabric in the heat")) notes.push("heavy fabric in the heat");
         }
         if (
@@ -517,13 +518,13 @@ export function heatFormalityPenalty(
           g.attrs.formality >= 3 &&
           (g.attrs.colors.includes("black") || g.attrs.colors.includes("navy"))
         ) {
-          penalty += 0.6;
+          penalty += TUNABLES.heatBody;
           if (!notes.includes("dark structured pieces in the sun")) {
             notes.push("dark structured pieces in the sun");
           }
         }
       } else if (g.attrs.slot === "shoes" && g.attrs.material === "heavy") {
-        penalty += 0.4;
+        penalty += TUNABLES.heatShoes;
         if (!notes.includes("heavy footwear in the heat")) {
           notes.push("heavy footwear in the heat");
         }
@@ -534,7 +535,7 @@ export function heatFormalityPenalty(
     for (const g of items) {
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
       if (body && (g.attrs.formality > 2 || g.attrs.material === "heavy")) {
-        penalty += 0.6;
+        penalty += TUNABLES.gymBody;
         if (!notes.includes("dressed-up pieces at a hot gym")) {
           notes.push("dressed-up pieces at a hot gym");
         }
@@ -544,7 +545,7 @@ export function heatFormalityPenalty(
       // because every in-cell look attaches the same accessory, but the
       // reasons now name the piece instead of blessing it silently).
       if (g.attrs.slot === "accessory" && g.attrs.formality >= 3) {
-        penalty += 0.4;
+        penalty += TUNABLES.gymAccessory;
         if (!notes.includes("a dressed-up accessory at the gym")) {
           notes.push("a dressed-up accessory at the gym");
         }
@@ -553,7 +554,7 @@ export function heatFormalityPenalty(
       // smart-shoe hard gate by subtype, so the gym-heat clause reads them
       // by formality.
       if (g.attrs.slot === "shoes" && g.attrs.formality >= 3) {
-        penalty += 0.4;
+        penalty += TUNABLES.gymShoes;
         if (!notes.includes("dressy shoes for a workout")) {
           notes.push("dressy shoes for a workout");
         }
