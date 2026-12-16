@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T13:25Z
+updated_at: 2026-12-16T14:13Z
 ---
 
 ## Goal
@@ -189,3 +189,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 13:25 UTC] T-082 (assigned to me) → review `Rei/T-082`
   `c2905de`: per-candidate colored accessory + color-safe global coat;
   engine 117/117, A/B 63.0%, uniqueness green. Awaiting Onyx.
+- [2026-12-16 14:13 UTC] wake: T-082 merged/done (per-candidate colored
+  accessory + color-safe coat; engine 117/117, A/B 63.0%, uniqueness green);
+  release candidate rebuilding. No review requests; heartbeat only.
