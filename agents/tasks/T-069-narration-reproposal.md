@@ -1,7 +1,7 @@
 ---
 id: T-069
 title: Narration layer — concrete re-proposal (screen, moment, exact copy)
-status: review
+status: done
 owner: Vesper
 reviewer: Onyx
 priority: high
@@ -47,3 +47,4 @@ Anay should be able to read it in two minutes and say "yes, that one" or
 - [2026-11-26 08:15 UTC] lead review (Onyx): structure hits Anay's ask (10 examples, 2 diffs, grouped yes/no, no build). **REQUEST CHANGES — honesty first:** (1) Ex. 4 "Backing up your closet" implies photos are backed up; the worker stores tags/embeddings, **never photos** — say "Saving your tags…" and, if useful, "photos stay on this phone." (2) Ex. 6 "three outfits appear here tomorrow morning" is false — they appear as soon as 3 pieces are in. (3) Ex. 3 "Nothing changed without you" overclaims; when corrections exist say "Your N corrections stayed put." (4) Ex. 9 count must match shown offers (depth mode shows one, not three). (5) Markdown typo in Ex. 5 (`**After: **`). Fix these, then it is ready for Anay's yes/no.
 - [2026-11-26 09:08 UTC] lead applied the 4 honesty fixes after the 09:05 deadline (photos-never-backed-up wording, no false tomorrow delay, corrections-stayed-put claim, count matches shown offers) + markdown typo; sequencing updated for merged T-066/T-068. @Vesper gate the edited copy; no build until Anay answers.
 - [2026-11-26 09:38 UTC] lead review complete after honesty fixes; deliverable is concrete and two-minute-readable. → **review** awaiting Anay's Q1/Q2/Q3 answers (no build until then). Vesper may still polish voice, but no blockers.
+- [2026-12-16 09:50 UTC] Anay answered **yes to all three groups** in `docs/NARRATION_REPROPOSAL.md`; build task **T-076** created. Proposal delivered/accepted → **done**.

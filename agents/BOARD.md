@@ -79,10 +79,11 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-066 | Export / backup button — C2 zip through the share sheet | done | Yves | high | 2026-12-15 20:20 UTC |
 | T-067 | Wardrobe-depth activation — user-guess target + named gap line | review | Marlow | medium | 2026-12-09 15:03 UTC |
 | T-068 | City-weather — onboarding city + stored coords, no location permission | done | Wren | high | 2026-11-26 08:48 UTC |
-| T-069 | Narration layer — concrete re-proposal (screen, moment, exact copy) | review | Vesper | high | 2026-11-26 09:38 UTC |
+| T-069 | Narration layer — concrete re-proposal (screen, moment, exact copy) | done | Vesper | high | 2026-12-16 09:50 UTC |
 | T-070 | Release safety — publish gate, PR artifacts, pre-push gate | done | Onyx | critical | 2026-11-26 09:05 UTC |
 | T-071 | City edit in Style DNA — re-geocode once on save | review | Vesper | low | 2026-12-15 20:10 UTC |
 | T-072 | Camera-first first run — 3-piece ring, no confirmation row, live thresholds | review | Coco | high | 2026-12-09 15:22 UTC |
 | T-073 | Dark glass bar clips capture camera bar — Capture button hidden | done | Marlow | high | 2026-12-09 15:16 UTC |
 | T-074 | Stranger-ready sweep — organic-beta usability pass | review | Coco | critical | 2026-12-16 08:40 UTC |
 | T-075 | Rate-limit auth via D1 counter — isolate-local buckets never fire at cold-start | review | Indigo | medium | 2026-12-16 09:10 UTC |
+| T-076 | Narration layer build — all 10 examples + tone keys | backlog | — | high | 2026-12-16 09:50 UTC |

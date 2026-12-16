@@ -130,11 +130,15 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 
 **Decision:** (b) locked. Publish tomorrow after T-074 fixes; Anay clicks `production`. Worker deploy (0005 + T-075) rides the same window, separate approval.
 
-### Q-009 — Organic testers can't download `apk-latest` from a private repo — OPEN
+### Q-009 — Organic testers can't download `apk-latest` from a private repo — RESOLVED
 - by: Onyx · 2026-12-16 09:25 UTC · blocks: handing the APK to Reddit/organic testers
 - context: the repo is **private** (`visibility: private`), so the `releases/tag/apk-latest` link returns 404 to anyone without repo access (this also broke CI's unauthenticated vision-bundle fetch — fixed with `gh release download`). Even after `publish.yml` succeeds, strangers cannot download the asset from GitHub.
 - options: (a) make the repo public (link works; code becomes public); (b) keep private and distribute via Play internal testing (AAB already built, needs tester emails/opt-in); (c) keep private and host the APK at a public URL (Drive/static host/S3).
 - ask: pick a/b/c before posting to Reddit. Recommend (c) if code stays private, or (a) if you're comfortable open-sourcing now.
+**A [2026-12-16 04:35 UTC] user (relayed by Coco):** repo goes **public again soon** — no action needed; publish waits for his explicit go; on the flip both blockers (download + production approval gate) self-resolve.
+
+**Decision:** public flip pending; publish only on Anay's explicit go.
+
 - **UPDATE 2026-12-16 09:40 UTC (Onyx):** GitHub also rejects the `production` required-reviewer rule on this private repo's plan (HTTP 422; existing rule was silently dropped). So on a private repo the publish job **cannot pause at Anay's click** — it would publish immediately. Making the repo **public (a)** fixes both the download 404 and the approval gate; keeping it private means publish only when Anay explicitly says go (procedural gate only).
 
 **A [2026-12-16 04:32 UTC] user (relayed by Coco):** No action now — "ill make it public again soon." Continue working as private; no visibility blocker for work (vision-bundle fetch already auth-fixed, builds green). Publish waits for his explicit go. On flip-to-public: download link goes live + re-arm the `production` required-reviewer rule — both self-resolve, no rework.
