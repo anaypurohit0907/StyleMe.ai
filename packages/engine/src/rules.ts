@@ -221,6 +221,13 @@ export const weatherRule: Rule = (items, rc) => {
   const hasOuter = items.some((g) => g.attrs.slot === "outerwear");
   const materials = items.map((g) => g.attrs.material);
 
+  // T-084 F-O1 (consensus redesign): heat×formality penalties — heavy
+  // enough to sink below clean alternatives, soft enough that "shouldn't
+  // recommend" stays a ranking statement, not existence.
+  const heat = heatFormalityPenalty(items, tempC, rc.context.occasion);
+  s -= heat.penalty;
+  notes.push(...heat.notes);
+
   if (tempC < 5) {
     if (hasOuter) {
       s += 0.5;
@@ -267,10 +274,10 @@ export const weatherRule: Rule = (items, rc) => {
       s += 0.1;
     }
     // T-084 F-O5 (Anay batch-01 #19/#21): an autumn palette at summer
-    // heat reads wrong even when formality fits — rust/brown/tan/cream
-    // stacks get damped at 27°+.
+    // heat reads wrong even when formality fits — damp via the shared
+    // AUTUMN_FAMILY const (Wren: single export for all conflict work).
     const autumnal = items.filter((g) =>
-      g.attrs.colors.some((c) => c === "rust" || c === "brown" || c === "tan" || c === "cream"),
+      g.attrs.colors.some((c) => (AUTUMN_FAMILY as readonly string[]).includes(c)),
     ).length;
     if (autumnal >= 2) {
       s -= 0.3;
@@ -422,55 +429,89 @@ export function occasionCompatible(items: Garment[], occasion: Occasion): boolea
     }
     const bodyAvg = bodyN > 0 ? bodySum / bodyN : 0;
     if (bodyAvg < 3) return false;
+    // Sable's consensus point: Anay's #10/#11/#32 reasoning NAMED the
+    // shoes — the floor is unconditional on the shoe slot too, not just
+    // the body average. #32's white f2 shoes are the exact offender:
+    // party shoes clear formality ≥ 3.
+    const shoes = items.find((g) => g.attrs.slot === "shoes");
+    if (shoes && shoes.attrs.formality < 3) return false;
   }
   return true;
 }
 
 // ---------------------------------------------------------------------------
-// 8b. Temperature×formality compatibility (hard) — T-084 F-O1/F-O5
+// 8b. Heat×formality scoring — T-084 F-O1/F-O5 (consensus redesign)
 // ---------------------------------------------------------------------------
 
 /**
- * Heat and occasion must agree (Anay batch-01 #34-36/#46-48): structured,
- * heavy, or dark body pieces do not belong at summer heat, and gym looks
- * stay casual + light the moment the day turns warm. Hard gate — soft
- * scores were still emitting these after 16 of 16 oracle thumbs-down.
+ * Autumn-weight palette family — the seasonal colors that read wrong at
+ * summer heat (Anay batch-01 #19/#21). Shared const so T-085/T-083's
+ * conflict work derives from the same export (Wren's consensus point).
  */
-export function temperatureCompatible(
+export const AUTUMN_FAMILY: readonly ColorName[] = ["rust", "brown", "tan", "cream"];
+
+/**
+ * Heat×formality penalties (Anay batch-01 #34-36/#46-48). The consensus
+ * call (Onyx tally, Wren + Sable concur): Anay said "shouldn't recommend,"
+ * never "must never exist" — so violations carry a heavy penalty through
+ * scoring (−0.6 per violated piece, enough to sink below clean alternatives
+ * and reorder top-1s) instead of candidate rejection. Outdoor-scoped: the
+ * structured/dark clauses are sun rules (#32's f4 dress at a summer party
+ * is the desired look); material weight stays occasion-blind. Gym at ≥24°
+ * stays casual+light.
+ */
+export function heatFormalityPenalty(
   items: Garment[],
   tempC: number,
   occasion: Occasion,
-): boolean {
+): { penalty: number; notes: string[] } {
+  const notes: string[] = [];
+  let penalty = 0;
   if (tempC >= 26) {
-    // The structured-at-heat and dark-at-heat clauses are OUTDOOR rules
-    // (Anay's #32 was an f4 dress at party — the desired look; venues have
-    // AC, summer formality is correct fashion indoors). Material weight
-    // stays occasion-blind — heavy at heat is physical, not social.
     const outdoor = occasion !== "party" && occasion !== "office" && occasion !== "date";
     for (const g of items) {
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
       if (body) {
-        if (outdoor && g.attrs.formality >= 4) return false; // structured at outdoor heat
-        if (g.attrs.material === "heavy") return false; // weight at heat
+        if (outdoor && g.attrs.formality >= 4) {
+          penalty += 0.6;
+          if (!notes.includes("structured pieces at outdoor heat")) {
+            notes.push("structured pieces at outdoor heat");
+          }
+        }
+        if (g.attrs.material === "heavy") {
+          penalty += 0.6;
+          if (!notes.includes("heavy fabric in the heat")) notes.push("heavy fabric in the heat");
+        }
         if (
           outdoor &&
           g.attrs.formality >= 3 &&
           (g.attrs.colors.includes("black") || g.attrs.colors.includes("navy"))
         ) {
-          return false; // dark f3 at outdoor heat (#34-36)
+          penalty += 0.6;
+          if (!notes.includes("dark structured pieces in the sun")) {
+            notes.push("dark structured pieces in the sun");
+          }
         }
       } else if (g.attrs.slot === "shoes" && g.attrs.material === "heavy") {
-        return false; // heavy footwear at heat (#46-48)
+        penalty += 0.4;
+        if (!notes.includes("heavy footwear in the heat")) {
+          notes.push("heavy footwear in the heat");
+        }
       }
     }
   }
   if (tempC >= 24 && occasion === "gym") {
     for (const g of items) {
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
-      if (body && (g.attrs.formality > 2 || g.attrs.material === "heavy")) return false;
+      if (body && (g.attrs.formality > 2 || g.attrs.material === "heavy")) {
+        penalty += 0.6;
+        if (!notes.includes("dressed-up pieces at a hot gym")) {
+          notes.push("dressed-up pieces at a hot gym");
+        }
+      }
     }
   }
-  return true;
+  return { penalty, notes };
 }
 
 // ---------------------------------------------------------------------------
