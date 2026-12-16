@@ -1,14 +1,14 @@
 ---
 id: T-081
 title: Anay-as-oracle eval packs — 30-outfit thumb packs from recommend()
-status: backlog
-owner: Coco
+status: in-progress
+owner: Onyx (takeover)
 reviewer: Sable
 priority: high
 depends_on: [T-077]
 files: []
 branch:
-updated_at:
+updated_at: 2026-12-16T12:10Z
 ---
 
 ## Goal
@@ -28,3 +28,4 @@ Phone-independent: static MD/HTML report from real `recommend()` output — no d
 ## Log (append-only)
 
 - [2026-12-16 10:35 UTC] lead-assigned (Coco; reviewer Sable) in the rec-quality swarm triage.
+- [2026-12-16 12:10 UTC] lead takeover (Coco silent; swarm momentum): generating batch-01 from real `recommend()` across 4 archetype wardrobes → static MD for Anay. Reviewer Sable/Vesper.
