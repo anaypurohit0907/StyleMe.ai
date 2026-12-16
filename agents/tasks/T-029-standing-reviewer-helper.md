@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T16:55Z
+updated_at: 2026-12-16T16:45Z
 ---
 
 ## Goal
@@ -206,3 +206,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 16:55 UTC] T-086 → review `Rei/T-086` `72f2777`: red-pop
   cohesion + multi-warm + warm penalty 0.3; oracle 7/16, engine 131/131,
   A/B 51.9%, uniqueness green. Awaiting Onyx.
+- [2026-12-16 16:45 UTC] wake: T-086 merged/done (oracle 7/16); deleted merged
+  branches Rei/T-085 + Rei/T-086 per Q-010 hygiene. No open review
+  requests (T-083/T-080 with Wren, active worktree). Heartbeat.
