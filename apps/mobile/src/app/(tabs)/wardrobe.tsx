@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Image, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -7,7 +7,7 @@ import { isNeutral } from "@styleme/engine";
 import { paletteSwatch, radius, space } from "@styleme/design";
 import { Btn, Caption, Chip, Empty, Progress, Screen, Scroll, TextLink, Title, usePressFeedback, AnimatedPressable } from "@/components/ui";
 import { listGarments, setGarmentStatus } from "@/lib/db";
-import { enqueueLaundry } from "@/lib/sync-queue";
+import { enqueueLaundry, onSyncEvent, queueLength } from "@/lib/sync-queue";
 import { useTheme } from "@/lib/theme";
 import { useToneProfile, voice } from "@/lib/tone";
 import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
@@ -72,6 +72,37 @@ export default function Wardrobe() {
   const [slot, setSlot] = useState<(typeof SLOTS)[number]>("all");
   const [status, setStatus] = useState<(typeof STATUSES)[number]>("all");
   const [color, setColor] = useState<(typeof COLORS)[number]>("all");
+  // T-076: one quiet sync line while the queue drains — reassurance, not a task.
+  const [syncNote, setSyncNote] = useState<string | null>(null);
+  const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const clearTimer = () => {
+      if (syncTimer.current) clearTimeout(syncTimer.current);
+      syncTimer.current = null;
+    };
+    const off = onSyncEvent((e) => {
+      if (e === "draining") {
+        clearTimer();
+        setSyncNote(voice("narrate_sync_saving", tone));
+      } else if (e === "saved") {
+        clearTimer();
+        setSyncNote(voice("narrate_sync_saved", tone));
+        syncTimer.current = setTimeout(() => setSyncNote(null), 2000);
+      } else {
+        void queueLength().then((n) =>
+          setSyncNote(n > 0 ? voice("narrate_sync_held", tone) : null),
+        );
+      }
+    });
+    void queueLength().then((n) =>
+      setSyncNote(n > 0 ? voice("narrate_sync_held", tone) : null),
+    );
+    return () => {
+      off();
+      clearTimer();
+    };
+  }, [tone]);
 
   const reload = useCallback(async () => {
     setLoading(true);
@@ -139,6 +170,7 @@ export default function Wardrobe() {
           </View>
           <Btn label="Add" onPress={() => router.push("/(tabs)/capture")} />
         </View>
+        {syncNote ? <Caption>{syncNote}</Caption> : null}
         {garments.length > 0 && depth.target !== null && (
           <View style={{ gap: space.s, marginBottom: space.m }}>
             <Progress value={depth.pieces / depth.target} label={voice("depth_goal", tone)} />

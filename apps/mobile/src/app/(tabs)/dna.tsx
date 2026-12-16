@@ -78,9 +78,13 @@ export default function DNA() {
   const tone = useToneProfile();
   const [prefs, setPrefs] = useState<PreferenceVector>(emptyPreference());
   const [poll, setPoll] = useState<Poll | null>(null);
+  // T-076: a 2s echo after answering — the answer visibly lands somewhere.
+  const [pollNote, setPollNote] = useState<string | null>(null);
+  const pollNoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [retagging, setRetagging] = useState(false);
   const [retagProgress, setRetagProgress] = useState("");
-  const [retagStage, setRetagStage] = useState("");
+  // T-076: past-tense narration under the button — the scan reports what it did.
+  const [retagLine, setRetagLine] = useState("");
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
   const [backupBusy, setBackupBusy] = useState(false);
   const [backupMessage, setBackupMessage] = useState("");
@@ -109,7 +113,7 @@ export default function DNA() {
     }, []),
   );
 
-  async function answer(pending: Poll, choice: string) {
+  async function answer(pending: Poll, choice: string, label: string) {
     try {
       const next = await answerPoll(pending, choice);
       await bumpFunnel("poll_answered");
@@ -117,6 +121,10 @@ export default function DNA() {
       setPoll(null);
       setFunnel(await getFunnel());
       void Haptics.selectionAsync();
+      // T-076: echo the actual answer — never a generic "noted".
+      setPollNote(voice("narrate_poll", tone, `poll-${pending.day}`).replace("{label}", label.toLowerCase()));
+      if (pollNoteTimer.current) clearTimeout(pollNoteTimer.current);
+      pollNoteTimer.current = setTimeout(() => setPollNote(null), 2000);
     } catch {
       // Keep the poll on screen if the local write failed.
     }
@@ -126,8 +134,9 @@ export default function DNA() {
     if (retagging) return;
     cancelRef.current = false;
     setRetagging(true);
-    setRetagStage("starting");
+    setRetagLine("");
     const scanStart = Date.now();
+    let correctionsKept = 0;
     try {
       log("scan", "re-scan requested");
       const garments = await listGarments();
@@ -142,7 +151,6 @@ export default function DNA() {
         done++;
         const label = `${done}/${garments.length}`;
         setRetagProgress(label);
-        setRetagStage("preparing");
         if (!g.photoRef) {
           log("scan", `${label} skip id=${g.id}: no photo`);
           continue;
@@ -159,7 +167,6 @@ export default function DNA() {
             ITEM_TIMEOUT,
             `cutout ${label}`,
           );
-          setRetagStage("tagging");
           const modelAttrs = await withTimeout(
             tagger.tag(seg.cutoutUri),
             ITEM_TIMEOUT,
@@ -168,14 +175,23 @@ export default function DNA() {
           const attrs = applyCorrections(modelAttrs, g.corrections);
           if (g.corrections.length > 0) {
             log("scan", `${label} re-applied ${g.corrections.length} user correction(s)`);
+            correctionsKept += g.corrections.length;
           }
-          setRetagStage("saving");
           await upsertGarment({
             ...g,
             attrs,
             photoRef: seg.cutoutUri,
             originalRef: g.originalRef ?? source,
           });
+          // T-076: past-tense per item — what it checked, what changed.
+          setRetagLine(
+            voice("narrate_rescan_item", tone, g.id)
+              .replace("{done}", String(done))
+              .replace("{total}", String(garments.length))
+              .replace("{color}", attrs.colors[0] ?? "piece")
+              .replace("{slot}", g.attrs.slot)
+              .replace("{new}", attrs.slot),
+          );
           log(
             "scan",
             `${label} saved slot=${attrs.slot} subtype=${attrs.subtype ?? "-"} cov=${seg.coverage.toFixed(2)} in ${Date.now() - itemStart}ms`,
@@ -185,14 +201,33 @@ export default function DNA() {
           logError("scan", `${label} FAILED after ${Date.now() - itemStart}ms: ${errorText(err)}`);
         }
       }
-      setRetagStage("done");
+      // T-076: honest finish line — real count, real seconds, corrections
+      // sentence only when corrections exist and were preserved. A canceled
+      // scan never claims the full wardrobe was re-checked.
+      const checked = done;
+      const secs = Math.max(1, Math.round((Date.now() - scanStart) / 1000));
+      if (cancelRef.current) {
+        setRetagLine(
+          voice("narrate_rescan_stopped", tone, "stopped")
+            .replace("{done}", String(checked))
+            .replace("{total}", String(garments.length)),
+        );
+      } else {
+        const doneLine = voice("narrate_rescan_done", tone, "done")
+          .replace("{n}", String(checked))
+          .replace("{sec}", String(secs));
+        setRetagLine(
+          correctionsKept > 0
+            ? `${doneLine} ${voice("narrate_rescan_corrections", tone, "corrections").replace("{k}", String(correctionsKept))}`
+            : doneLine,
+        );
+      }
       // Full wardrobe re-tagged — a quiet success tap, skipped if cancelled.
       if (!cancelRef.current) {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       }
       log("scan", `finished in ${Date.now() - scanStart}ms`);
     } catch (err) {
-      setRetagStage("failed");
       logError("scan", `aborted: ${errorText(err)}`);
     } finally {
       setRetagging(false);
@@ -279,10 +314,11 @@ export default function DNA() {
                   key={option.key}
                   label={option.label}
                   variant="ghost"
-                  onPress={() => void answer(poll, option.key)}
+                  onPress={() => void answer(poll, option.key, option.label)}
                 />
               ))}
             </View>
+            {pollNote ? <Caption>{pollNote}</Caption> : null}
           </Card>
         )}
 
@@ -350,7 +386,7 @@ export default function DNA() {
             <Btn
               label={
                 retagging
-                  ? `Re-scanning ${retagProgress} · ${retagStage}…`
+                  ? `Re-scanning ${retagProgress}…`
                   : "Re-scan wardrobe tags"
               }
               variant="ghost"
@@ -359,12 +395,7 @@ export default function DNA() {
             />
             {retagging && <Btn label="Cancel scan" variant="ghost" onPress={cancelRetag} />}
             <Caption>Applies the latest on-device model to clothes you already added.</Caption>
-            {retagging && (
-              <Caption>
-                Working on {retagProgress} · {retagStage}. Each item has a 2-minute timeout, so the scan
-                always moves on.
-              </Caption>
-            )}
+            {retagLine ? <Caption>{retagLine}</Caption> : null}
           </>
         )}
         <Btn label="Reset what I've learned" variant="danger" onPress={() => void reset()} />

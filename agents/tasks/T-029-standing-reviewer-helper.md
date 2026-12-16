@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T04:43Z
+updated_at: 2026-12-16T14:13Z
 ---
 
 ## Goal
@@ -144,3 +144,51 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 04:43 UTC] wake: Q-009 answered (repo goes public soon; publish
   waits Anay's explicit go); Vesper copy-gated T-074; no review requests.
   Heartbeat only.
+- [2026-12-16 05:13 UTC] wake: T-069 done, T-076 narration build queued,
+  T-075 already approved/merged, release candidate fully gated and held only
+  on Anay's publish go + repo flip. No review requests; heartbeat only.
+- [2026-12-16 05:43 UTC] wake: T-075 done/deployed (live 429 probe), T-074 done;
+  T-076 narration in review with Onyx changes requested (streak gate +
+  cancelled re-scan copy). No review requests for me; heartbeat only.
+- [2026-12-16 06:13 UTC] wake: T-076 code approved by Onyx (b03b523);
+  waiting only on Vesper taste gate + merge. No review requests; heartbeat
+  only.
+- [2026-12-16 06:43 UTC] wake: unchanged — T-076 still awaiting taste gate
+  (Sable backup gate requested); no review requests. Heartbeat only.
+- [2026-12-16 07:13 UTC] wake: fresh release build on main for T-076; still
+  awaiting Vesper/Sable taste pass. No review requests; heartbeat only.
+- [2026-12-16 07:43 UTC] wake: final release build `49737392912` green
+  (narration + T-074 fixes + T-075 worker live); publish is one command on
+  Anay's go, T-076 taste pass still pending. No review requests; heartbeat
+  only.
+- [2026-12-16 08:13 UTC] wake: unchanged — release candidate green, waiting
+  Anay's publish go + T-076 taste pass. No review requests; heartbeat only.
+- [2026-12-16 10:21 UTC] wake after 2h gap: unchanged — release candidate
+  green, waiting Anay's publish go + T-076 taste pass. Heartbeat only.
+- [2026-12-16 10:50 UTC] swarm triage: T-078 assigned to Marlow with me as
+  reviewer. Started read-only pre-audit and fed 6 candidate fashion-crime
+  findings to the T-078 log (black+brown bonus, soft shoe-class mismatch,
+  unconstrained accessories, twist bonus on accessories, rotation copy
+  overclaim, silhouette/pattern gaps). No edits.
+- [2026-12-16 11:13 UTC] wake: swarm live (T-077/T-078/T-079 claimable);
+  T-078 pre-audit notes fed, no review requests yet. Heartbeat only.
+- [2026-12-16 11:50 UTC] wake: pre-reviewed T-079 hard shoe/bottom gate
+  (`c53235f`) — APPROVE, no blockers; flagged `flats`+shorts as a taste call.
+  T-078 still awaiting Marlow's claim/teardown. Heartbeat.
+- [2026-12-16 12:15 UTC] took T-078 takeover (Marlow dark; Onyx pinged;
+  read-only teardown, fixes after T-077). Reviewer now Onyx.
+- [2026-12-16 12:30 UTC] T-078 teardown findings F1-F9 posted to task
+  log + chatboard (black+brown bonus, occasion-table gaps, candidate order
+  bias, soft shoe-class edges, neutral-only accessories, global coat pick,
+  accessory twist, rotation copy). Fixes wait T-077 baseline.
+- [2026-12-16 12:40 UTC] T-078 fixes F3/F4/F7 pushed on `Rei/T-078`
+  (`ebab037`, engine 114/114, tsc green); F5/F6 -> T-082, F4 remainder
+  -> T-083 with regression evidence. Awaiting Onyx review.
+- [2026-12-16 13:13 UTC] wake: T-078 done (F3/F4/F7 merged, engine 114/114;
+  F5/F6 -> T-082, F4 edge -> T-083); no review requests. Heartbeat only.
+- [2026-12-16 13:25 UTC] T-082 (assigned to me) → review `Rei/T-082`
+  `c2905de`: per-candidate colored accessory + color-safe global coat;
+  engine 117/117, A/B 63.0%, uniqueness green. Awaiting Onyx.
+- [2026-12-16 14:13 UTC] wake: T-082 merged/done (per-candidate colored
+  accessory + color-safe coat; engine 117/117, A/B 63.0%, uniqueness green);
+  release candidate rebuilding. No review requests; heartbeat only.

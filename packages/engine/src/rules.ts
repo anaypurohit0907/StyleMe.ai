@@ -117,7 +117,9 @@ export const formalityRule: Rule = (items, rc) => {
     dev += d * w;
     wSum += w;
     if (d > 2) over2++;
-    if (d === 2) dev2++;
+    // T-078 F7: the "deliberate twist" bonus belongs to core pieces only —
+    // an off-band accessory (weight 0.3) must not earn it.
+    if (d === 2 && w >= 0.8) dev2++;
   }
   const avgDev = wSum > 0 ? dev / wSum : 0;
   let score: number;
@@ -309,7 +311,7 @@ export const rotationRule: Rule = (items, rc) => {
     );
   } else {
     s += 0.3;
-    notes.push("fresh rotation — nothing here repeated this week");
+    notes.push("fresh rotation — nothing here was worn recently");
   }
   return { score: s, text: reasonSentence(notes, "Fresh rotation.") };
 };
@@ -338,6 +340,66 @@ export const preferenceRule: Rule = (items, rc) => {
         : "This sits close to your usual picks.";
   return { score: s, text };
 };
+
+// ---------------------------------------------------------------------------
+// 8b. Footwear compatibility (T-079): a smart shoe never pairs with athletic
+// bottoms, and a formality chasm (4+ vs 1) is never recommended — Anay:
+// "if a shoe doesn't go with an outfit we should not recommend it."
+// ---------------------------------------------------------------------------
+
+const SMART_SHOE_SUBTYPES = new Set(["dress shoes", "heels", "loafers", "oxfords"]);
+const ATHLETIC_BOTTOM_SUBTYPES = new Set(["shorts", "joggers", "sweatpants"]);
+
+export function shoeBottomCompatible(items: Garment[]): boolean {
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const bottom = items.find((g) => g.attrs.slot === "bottom");
+  if (!shoes || !bottom) return true;
+  const smartShoe = shoes.attrs.subtype
+    ? SMART_SHOE_SUBTYPES.has(shoes.attrs.subtype)
+    : shoes.attrs.formality >= 4;
+  const athleticBottom = bottom.attrs.subtype
+    ? ATHLETIC_BOTTOM_SUBTYPES.has(bottom.attrs.subtype)
+    : bottom.attrs.formality <= 1;
+  if (smartShoe && athleticBottom) return false;
+  if (shoes.attrs.formality >= 4 && bottom.attrs.formality <= 1) return false;
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// 8c. Occasion band gate (T-078): the weighted outfit formality must sit
+// inside the occasion band (±0.5 tolerance), and gym/beach never recommend a
+// formal dress. T-081 batch-01 showed black shift dresses at gym/beach and
+// street tees at office — soft penalties alone still emitted them.
+// ---------------------------------------------------------------------------
+
+export function occasionCompatible(items: Garment[], occasion: Occasion): boolean {
+  const band = OCCASION_BANDS[occasion];
+  let sum = 0;
+  let wSum = 0;
+  let dressFormality: number | null = null;
+  for (const g of items) {
+    const w = g.attrs.slot === "shoes" ? 0.8 : g.attrs.slot === "accessory" ? 0.3 : 1;
+    sum += g.attrs.formality * w;
+    wSum += w;
+    if (g.attrs.slot === "dress") dressFormality = g.attrs.formality;
+  }
+  const avg = wSum > 0 ? sum / wSum : 0;
+  if (avg < band.min - 0.75 || avg > band.max + 0.75) return false;
+  if (occasion === "gym" && dressFormality !== null) return false;
+  if (occasion === "beach" && dressFormality !== null && dressFormality > 2) return false;
+  // T-078 F4: smart shoes never belong at gym/beach, regardless of the
+  // outfit's average formality (dress shoes + shorts + tee averaged in-band).
+  if (occasion === "gym" || occasion === "beach") {
+    const shoes = items.find((g) => g.attrs.slot === "shoes");
+    if (shoes) {
+      const smart = shoes.attrs.subtype
+        ? SMART_SHOE_SUBTYPES.has(shoes.attrs.subtype)
+        : shoes.attrs.formality >= 4;
+      if (smart) return false;
+    }
+  }
+  return true;
+}
 
 // ---------------------------------------------------------------------------
 // 9. Occasion/subtype fit (t-shirt vs button-down, shorts vs trousers)

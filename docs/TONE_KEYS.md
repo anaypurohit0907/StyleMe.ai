@@ -43,6 +43,24 @@ Rules:
 | `fresh_rotation` | Today reasons | fresh rotation, nothing worn this week | fresh rotation, nothing repeated this week | nothing repeated this week |
 | `depth_line` | Today depth register (<15 photo'd) | a few more pieces unlock more combinations | a few more pieces mean more combinations | more pieces unlock more combinations |
 | `depth_goal` | Wardrobe health meter | building the rotation | growing your rotation | toward your target wardrobe |
+| `narrate_capture_finding` | capture stage | finding the piece… | finding the piece… | Finding the piece… |
+| `narrate_capture_tagged` | capture success | tagged, clock it | tagged — take a look | Tagged — check me. |
+| `narrate_rescan_item` | DNA re-scan per item | clocked {done} of {total} — the {color} {slot} reads {new} now | checked {done} of {total} — that {color} {slot} reads {new} now | Checked {done} of {total} — the {color} {slot} came back {new}. |
+| `narrate_rescan_done` | DNA re-scan finish | re-scanned {n} pieces in {sec}s — locked in | re-checked {n} pieces in {sec} seconds | Re-checked {n} pieces in {sec} seconds. |
+| `narrate_rescan_stopped` | DNA re-scan canceled | stopped at {done} of {total} — nothing lost | stopped after {done} of {total} — nothing lost | Stopped after {done} of {total} — checked pieces kept their new tags. |
+| `narrate_rescan_corrections` | DNA re-scan finish | your {k} corrections stayed put | your {k} corrections stayed put | Your {k} corrections stayed put. |
+| `narrate_sync_saving` | wardrobe sync | saving your tags… | saving your tags… | Saving your tags… |
+| `narrate_sync_saved` | wardrobe sync | tags saved just now | tags saved just now | Tags saved just now. |
+| `narrate_sync_held` | wardrobe sync offline | held on this phone until online, fr | held on this phone until you're online | Held on this phone until online. |
+| `narrate_wash_back` | item wash return | back in rotation — it rested {d} days | back in rotation — it rested {d} days | Back in rotation — it rested {d} days. |
+| `narrate_wash_back_plain` | item wash return (no date) | back in rotation | back in rotation | Back in rotation. |
+| `narrate_wash_sent` | item to laundry | in the wash — won't suggest it, fr | in the wash — I'll skip suggesting it | In the wash — I won't suggest it. |
+| `narrate_first_run` | Today empty | shoot three pieces and outfits appear | photograph three pieces and outfits appear here | Photograph three pieces and outfits appear here. |
+| `narrate_streak_three` | Today streak morning | three-day streak, iconic | three days in a row — honestly, it's becoming yours | Three days in a row — this is becoming yours. |
+| `narrate_poll` | DNA poll answer | noted — {label} is your lane | noted — you lean toward {label} | Noted — you lean toward {label}. |
+| `narrate_shuffle_one` | Today shuffle (1 shown) | noted — another one | noted — here's another | Noted — another one. |
+| `narrate_shuffle_three` | Today shuffle (3 shown) | noted — three new ones | noted — three new ones | Noted — three new ones. |
+| `narrate_wake` | Today loading | waking your wardrobe… | waking your wardrobe… | Waking your wardrobe… |
 
 ## Usage
 

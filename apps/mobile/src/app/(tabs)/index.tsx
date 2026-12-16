@@ -135,10 +135,10 @@ export default function Today() {
     };
   }, []);
 
-  function showToast(message: string, undo?: () => void) {
+  function showToast(message: string, undo?: () => void, ms = 6000) {
     if (toastTimer.current) clearTimeout(toastTimer.current);
     setToast({ message, undo });
-    toastTimer.current = setTimeout(() => setToast(null), 6000);
+    toastTimer.current = setTimeout(() => setToast(null), ms);
   }
 
   /**
@@ -230,6 +230,12 @@ export default function Today() {
         ts: nowMs(),
       });
     }
+    // T-076: acknowledge the rejection — the count matches what was offered.
+    showToast(
+      voice(depthMode ? "narrate_shuffle_one" : "narrate_shuffle_three", tone, "shuffle"),
+      undefined,
+      1500,
+    );
     setSeed((x) => x + 1);
   }
 
@@ -325,13 +331,17 @@ export default function Today() {
             <Title>
               {streak.days} days in a row
             </Title>
+            {/* T-076: 3rd morning — the streak was noticed (day-3 line only). */}
+            {streak.days === 3 && (
+              <Caption>{voice("narrate_streak_three", tone, "streak-three")}</Caption>
+            )}
           </Card>
         )}
 
         {loading && (
           <Card style={{ alignItems: "center", gap: space.s }}>
             <ActivityIndicator color={t.accent} />
-            <Caption>Styling three options…</Caption>
+            <Caption>{voice("narrate_wake", tone)}</Caption>
           </Card>
         )}
 
@@ -356,7 +366,7 @@ export default function Today() {
             title="Need a few more pieces."
             body={
               available.length === 0
-                ? "Add your first top, bottom, and shoes. Photos stay on your phone."
+                ? `Add your first top, bottom, and shoes. Photos stay on your phone.\n\n${voice("narrate_first_run", tone)}`
                 : missing.length > 0
                   ? `Still missing: ${missing.join(" and ")}. Add those and 3 outfits appear.`
                   : __DEV__

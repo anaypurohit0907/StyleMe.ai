@@ -33,6 +33,13 @@ describe("color palette", () => {
 });
 
 describe("colorHarmony", () => {
+  it("penalises black + brown instead of rewarding it as all-neutral (T-078 F1)", () => {
+    const clash = colorHarmony(["black", "brown"], mass("black", 1));
+    const clean = colorHarmony(["black", "grey"], mass("black", 1));
+    expect(clash.text).toContain("black and brown");
+    expect(clash.score).toBeLessThan(clean.score - 0.2);
+  });
+
   it("rewards clean two-color outfits with neutral anchor", () => {
     const res = colorHarmony(["navy", "white"], { navy: 1, white: 1 });
     expect(res.score).toBeGreaterThan(0.9);
