@@ -1,13 +1,20 @@
 ---
 id: T-092
 title: Compatibility priors from public co-occurrence — mine human-curated outfit data into the rules
-status: backlog
-owner:
+status: in-progress
+owner: Viv
+reviewer: Onyx (lead-assigned; taste consensus Vesper/Sable)
 priority: high
 depends_on: []
-files: []
-branch:
-updated_at:
+files:
+  - ml/scripts/oracle_priors.ts
+  - docs/ORACLE_PACKS/compat-priors.md
+  - agents/tasks/T-092-compatibility-priors.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+branch: Viv/T-092
+updated_at: 2026-12-16T21:42Z
 ---
 
 ## Goal
