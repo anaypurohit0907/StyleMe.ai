@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T17:15Z
+updated_at: 2026-12-16T17:45Z
 ---
 
 ## Goal
@@ -213,3 +213,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
   accessory clause) — APPROVE; verified main engine 137/137, tsc clean,
   oracle 7/16. T-087 (cutout confidence) backlog unowned; no review
   requests. Heartbeat.
+- [2026-12-16 17:45 UTC] wake: T-087 was closed done while reviewing;
+  filed T-089 for 3 real issues (dead happy-path copy, duplicated
+  mask gate, contradictory captions). No other review requests; heartbeat.
