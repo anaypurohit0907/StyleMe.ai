@@ -114,7 +114,7 @@ export interface ColorHarmonyResult {
 /** T-085 conflict penalties — tuned against the learning A/B + uniqueness gates. */
 const BLACK_BROWN_PENALTY = 0.3;
 const NAVY_BLACK_PENALTY = 0.2;
-const WARM_CLASH_PENALTY = 0.15;
+const WARM_CLASH_PENALTY = 0.3;
 
 export function colorHarmony(
   colors: ColorName[],
@@ -193,8 +193,20 @@ export function colorHarmony(
     score -= 0.25;
     notes.push("a loud complementary clash");
   } else if (accentPop) {
-    score += 0.1;
-    notes.push("a deliberate complementary pop");
+    // T-086: a warm accent pop over a fully cool core (red shoes over
+    // teal/navy/green) reads jarring, not deliberate.
+    const redAccent = chromatic.some(
+      (c) => (slotByColor[c] ?? 0) < 0.75 && c === "red",
+    );
+    const core = chromatic.filter((c) => (slotByColor[c] ?? 0) >= 0.75);
+    const coreAllCool = core.length > 0 && core.every((c) => PALETTE[c]!.temp === "cool");
+    if (redAccent && coreAllCool) {
+      score -= 0.1;
+      notes.push("an isolated warm pop over a cool base");
+    } else {
+      score += 0.1;
+      notes.push("a deliberate complementary pop");
+    }
   }
 
   // --- tonal layering bonus -------------------------------------------------
@@ -241,6 +253,10 @@ export function colorHarmony(
       score -= WARM_CLASH_PENALTY;
       notes.push(`${a} and ${b} fight each other`);
     }
+  }
+  if (warm.length >= 3) {
+    score -= 0.1;
+    notes.push("too many warm tones stacked");
   }
 
   return {

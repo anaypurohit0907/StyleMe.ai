@@ -35,3 +35,22 @@ describe("T-085 oracle color fixes (F-O3/F-O4)", () => {
     expect(orangeRed.text).toContain("orange and red");
   });
 });
+
+describe("T-086 shoe-pop cohesion + multi-warm", () => {
+  it("penalises a red accent pop over an all-cool core", () => {
+    const isolated = colorHarmony(["teal", "red"], { teal: 1, red: 0.4 });
+    expect(isolated.text).toContain("isolated warm pop");
+    expect(isolated.text).not.toContain("deliberate complementary pop");
+    // A non-red warm accent over a cool core keeps the normal pop.
+    const rustPop = colorHarmony(["teal", "rust"], { teal: 1, rust: 0.4 });
+    expect(rustPop.text).toContain("deliberate complementary pop");
+  });
+
+  it("penalises three or more stacked warm tones", () => {
+    const three = colorHarmony(
+      ["rust", "orange", "pink"],
+      { rust: 1, orange: 1, pink: 1 },
+    );
+    expect(three.text).toContain("too many warm tones");
+  });
+});
