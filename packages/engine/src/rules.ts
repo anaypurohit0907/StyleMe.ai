@@ -129,10 +129,47 @@ export const formalityRule: Rule = (items, rc) => {
   else if (avgDev <= 1.25) score = 0;
   else score = -0.2;
 
+  // T-083 (T-078 F4 remainder): sneakers with a 4+ formality bottom. The
+  // weighted mean launders this pair chasm (bottom 4 + sneakers 1 + tee 2
+  // reads near-casual), and the "deliberate twist" bonus actively rewarded
+  // it. Soft penalty — a hard gate dropped uniqueness to 7-8 top-1s (12:40
+  // evidence), and the gate ceilings documented today cap pair penalties at
+  // ~0.3 (T-086: 0.4 warm → uniqueness fail); −0.2 sits inside the band
+  // that reorders when alternatives exist without breaking the A/B + spread
+  // gates. The chasm pair is the mismatch, never the rewarded twist.
+  // T-083 (T-078 F4 remainder): sneakers with a 4+ formality bottom at the
+  // OFFICE. The weighted mean launders this pair chasm (bottom 4 + sneakers
+  // 1 + shirt 3 reads near-band), and the "deliberate twist" bonus rewarded
+  // it. Office-scoped — date/party keep the deliberate-contrast reading
+  // (Anay's own thumbs flagged color clashes, not sneaker mixes there), and
+  // the uniqueness sim showed broader scopes herd dressy-day top-1s. −0.1
+  // sits inside the demonstrated-safe penalty band (T-086 ceiling 0.4 →
+  // uniqueness fail); the hard gate already lost at 12:40 (7-8 top-1s).
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const bottom = items.find((g) => g.attrs.slot === "bottom");
+  const chasm =
+    rc.context.occasion === "office" &&
+    !!shoes &&
+    !!bottom &&
+    shoes.attrs.formality <= 1 &&
+    bottom.attrs.formality >= 4;
+  if (chasm) {
+    score -= 0.1;
+  }
+
   // Smart-casual mix: exactly one deliberate off-band piece, rest clean.
   if (dev2 === 1 && over2 === 0 && avgDev <= 1.0) {
     score += 0.1;
-    return { score, text: `One deliberate twist keeps the ${rc.context.occasion} look interesting.` };
+    return {
+      score,
+      text: `One deliberate twist keeps the ${rc.context.occasion} look interesting.`,
+    };
+  }
+  if (chasm) {
+    return {
+      score,
+      text: `Sneakers with dress trousers read as a mismatch for ${rc.context.occasion}.`,
+    };
   }
   if (avgDev <= 0.75) return { score, text: `The formality sits right for ${rc.context.occasion}.` };
   return { score, text: `The formality leans away from ${rc.context.occasion}.` };

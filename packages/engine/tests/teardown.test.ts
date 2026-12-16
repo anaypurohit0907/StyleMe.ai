@@ -81,3 +81,59 @@ describe("T-078 teardown fixes", () => {
     expect(res.text).not.toContain("deliberate twist");
   });
 });
+
+describe("T-083: sneakers × formal bottom (F4 remainder)", () => {
+  const office = {
+    context: makeContext({ occasion: "office", now: NOW }),
+    prefs,
+    wardrobeHasNeutral: true,
+  };
+  const casual = {
+    context: makeContext({ occasion: "casual", now: NOW }),
+    prefs,
+    wardrobeHasNeutral: true,
+  };
+
+  it("chasm pair at office is penalized and reads as a mismatch, not a twist", () => {
+    const sneakers = item("sneakers", "shoes", { formality: 1 });
+    const trousers = item("trousers", "bottom", { formality: 4 });
+    const shirt = item("shirt", "top", { formality: 3 });
+    const res = formalityRule([sneakers, trousers, shirt], office);
+    expect(res.text).toContain("read as a mismatch");
+    expect(res.text).not.toContain("deliberate twist");
+  });
+
+  it("the same outfit with oxfords scores higher — alternatives reorder", () => {
+    const oxfords = item("oxfords", "shoes", { formality: 4 });
+    const trousers = item("trousers", "bottom", { formality: 4 });
+    const shirt = item("shirt", "top", { formality: 3 });
+    const clean = formalityRule([oxfords, trousers, shirt], office);
+    const sneakers = item("sneakers", "shoes", { formality: 1 });
+    const penalized = formalityRule([sneakers, trousers, shirt], office);
+    expect(clean.score).toBeGreaterThan(penalized.score);
+  });
+
+  it("office-only scope: the chasm pair at casual keeps the deliberate reading", () => {
+    const sneakers = item("sneakers", "shoes", { formality: 1 });
+    const trousers = item("trousers", "bottom", { formality: 4 });
+    const shirt = item("shirt", "top", { formality: 3 });
+    const res = formalityRule([sneakers, trousers, shirt], casual);
+    expect(res.text).not.toContain("mismatch");
+  });
+
+  it("boundary: shoes 2 × bottom 4 is a chasm of 2 — no penalty", () => {
+    const shoes = item("shoes", "shoes", { formality: 2 });
+    const trousers = item("trousers", "bottom", { formality: 4 });
+    const shirt = item("shirt", "top", { formality: 3 });
+    const res = formalityRule([shoes, trousers, shirt], office);
+    expect(res.text).not.toContain("mismatch");
+  });
+
+  it("sparse wardrobe keeps the look: chasm outfit still recommended when it is all there is", () => {
+    const sneakers = item("sneakers", "shoes", { formality: 1 });
+    const trousers = item("trousers", "bottom", { formality: 4 });
+    const shirt = item("shirt", "top", { formality: 3 });
+    const out = rec([sneakers, trousers, shirt], "office");
+    expect(out.outfits.length).toBeGreaterThan(0); // soft penalty, no hard gate
+  });
+});
