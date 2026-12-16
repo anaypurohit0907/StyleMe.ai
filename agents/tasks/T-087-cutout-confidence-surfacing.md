@@ -1,0 +1,29 @@
+---
+id: T-087
+title: Cutout fallback feels random to users — surface mask confidence, fix segmentation consistency
+status: backlog
+owner:
+priority: high
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+**First organic tester feedback** (Anay's friend, relayed 2026-12-16 17:02 UTC): "sometimes it removes the background, sometimes it doesn't — it was weird."
+
+Root cause (verified in code, `apps/mobile/src/lib/segment.ts:212`): the cutout is a **binary hard gate** — `useMask = coverage > 0.03 && coverage < 0.92`. Outside the band the app silently keeps the full photo (graceful fallback, by design), but **the user is never told** — two similar shots land on opposite branches with zero explanation. u2netp is generic saliency (1.1M params, 320px), so busy/patterned backgrounds, dark-on-dark, and garment-fills-frame hit the fallback often.
+
+## Options (owner + lead pick the ladder)
+
+1. **Confidence surfacing (cheap, ships fast):** when the fallback fires, tell the user — "Cutout wasn't confident — try a plainer surface?" + keep the photo. Reuses the T-074 capture-error pattern. Kills the "weird" feeling.
+2. **Fashion-specific segmenter (real fix):** garment-mask model instead of generic saliency — handles patterned/dark backgrounds. Costs a bigger on-device model; evaluate size/latency vs u2netp first.
+3. **Soften the boundary:** near-threshold coverage → cutout with a visible "low-confidence cutout" tag instead of a binary flip.
+
+## Acceptance
+
+- Reproduce on a patterned background + dark-on-dark case (device or staged)
+- Fix landed behind tests where testable (pure helpers); device/screenshot verify for UI copy
+- Tester report + resolution posted back to Anay
