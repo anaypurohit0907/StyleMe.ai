@@ -80,7 +80,7 @@ export const colorRule: Rule = (items, rc) => {
   const neverMix = rc.prefs.neverMix.map(
     (p) => [p.colorA, p.colorB] as [ColorName, ColorName],
   );
-  const res = colorHarmony(colors, slotByColor, neverMix, rc.wardrobeHasNeutral);
+  const res = colorHarmony(colors, slotByColor, neverMix, rc.wardrobeHasNeutral, rc.context.occasion);
   return { score: res.score, text: res.text, neverMix: res.neverMixViolation ?? undefined };
 };
 
@@ -310,8 +310,19 @@ export const weatherRule: Rule = (items, rc) => {
     const autumnal = items.filter((g) =>
       g.attrs.colors.some((c) => (AUTUMN_FAMILY as readonly string[]).includes(c)),
     ).length;
-    if (autumnal >= 2) {
+    // T-090 F-O5 extension: rust/brown/tan anchored with 2+ dark neutrals
+    // (e.g. #19 rust top + grey bottom + black accessory) also reads heavy
+    // at 30° even when only one AUTUMN_FAMILY colour is present.
+    const heavyWarm = items.filter((g) =>
+      g.attrs.colors.some((c) => c === "rust" || c === "brown" || c === "tan"),
+    ).length;
+    const darkNeutral = items.filter((g) =>
+      g.attrs.colors.some((c) => c === "black" || c === "grey" || c === "navy"),
+    ).length;
+    const beachHeat = rc.context.occasion === "beach";
+    if (autumnal >= 2 || (beachHeat && heavyWarm >= 1 && darkNeutral >= 2)) {
       s -= TUNABLES.autumnDamp;
+      if (beachHeat && heavyWarm >= 1 && darkNeutral >= 2) s -= 0.5;
       notes.push("an autumn palette at summer heat");
     }
   }
@@ -509,6 +520,17 @@ export function heatFormalityPenalty(
             notes.push("structured pieces at outdoor heat");
           }
         }
+        // T-090 per-slot beach ceiling: tops above f2 take a nudge,
+        // bottoms/dresses above f2 are a primary beach violation.
+        if (occasion === "beach" && g.attrs.formality > 2) {
+          penalty += g.attrs.slot === "top" ? 1.0 : 1.9;
+          if (g.attrs.colors.includes("black") || g.attrs.colors.includes("navy")) {
+            penalty += 0.25;
+          }
+          if (!notes.includes("dressed-up pieces at the beach")) {
+            notes.push("dressed-up pieces at the beach");
+          }
+        }
         if (g.attrs.material === "heavy") {
           penalty += TUNABLES.heatBody;
           if (!notes.includes("heavy fabric in the heat")) notes.push("heavy fabric in the heat");
@@ -529,6 +551,12 @@ export function heatFormalityPenalty(
           notes.push("heavy footwear in the heat");
         }
       }
+      if (occasion === "beach" && g.attrs.slot === "shoes" && g.attrs.formality >= 3) {
+        penalty += 2.5;
+        if (!notes.includes("dressy shoes at the beach")) {
+          notes.push("dressy shoes at the beach");
+        }
+      }
     }
   }
   if (tempC >= 24 && occasion === "gym") {
@@ -536,6 +564,16 @@ export function heatFormalityPenalty(
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
       if (body && (g.attrs.formality > 2 || g.attrs.material === "heavy")) {
         penalty += TUNABLES.gymBody;
+        // T-090 per-slot gym ceiling: a bottom/dress above f2 is a primary
+        // violation (a sibling f2 piece must not launder it); a f3 top gets
+        // a smaller ceiling nudge.
+        if (g.attrs.formality > 2) {
+          penalty += g.attrs.slot === "top" ? 0.6 : 1.2;
+          // Dark structured f3+ at a hot gym reads heavy too (F-O1).
+          if (g.attrs.colors.includes("black") || g.attrs.colors.includes("navy")) {
+            penalty += 0.6;
+          }
+        }
         if (!notes.includes("dressed-up pieces at a hot gym")) {
           notes.push("dressed-up pieces at a hot gym");
         }
@@ -555,6 +593,9 @@ export function heatFormalityPenalty(
       // by formality.
       if (g.attrs.slot === "shoes" && g.attrs.formality >= 3) {
         penalty += TUNABLES.gymShoes;
+        // T-090 per-slot gym ceiling: f3+ gym shoes sink reliably (not just
+        // a nudge overwhelmed by a clean sibling pair).
+        penalty += 2.6;
         if (!notes.includes("dressy shoes for a workout")) {
           notes.push("dressy shoes for a workout");
         }

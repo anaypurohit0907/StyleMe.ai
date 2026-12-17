@@ -206,4 +206,4 @@ function main() {
   console.log(`wrote ${OUT} — ${n} outfits`);
 }
 
-if (import.meta.main) main();
+main();

@@ -6,7 +6,7 @@
  * grey, navy, tan, brown) — navy/tan/brown are "power neutrals" per
  * standard styling doctrine.
  */
-import type { ColorName } from "@styleme/schema";
+import type { ColorName, Occasion } from "@styleme/schema";
 import { TUNABLES } from "./tunables";
 
 export interface ColorDef {
@@ -116,12 +116,17 @@ export interface ColorHarmonyResult {
 const BLACK_BROWN_PENALTY = 0.3;
 const NAVY_BLACK_PENALTY = 0.2;
 const WARM_CLASH_PENALTY = TUNABLES.warmClash;
+/** T-090 F-O4: pink+green is a loud complementary pair outside party/date. */
+const LOUD_COMPLEMENT_PENALTY = 0.7;
+/** T-090 F-O4: warm chromatic stack grounded in brown/tan accessories reads ketchup-mustard. */
+const WARM_GROUNDED_STACK_PENALTY = 0.65;
 
 export function colorHarmony(
   colors: ColorName[],
   slotByColor: Record<string, number>,
   neverMix: [ColorName, ColorName][] = [],
   wardrobeHasNeutral: boolean = true,
+  occasion?: Occasion,
 ): ColorHarmonyResult {
   const unique = [...new Set(colors)] as ColorName[];
   let score = 0;
@@ -258,6 +263,22 @@ export function colorHarmony(
   if (warm.length >= 3) {
     score -= TUNABLES.warmStack;
     notes.push("too many warm tones stacked");
+  }
+  if (
+    (occasion !== "party" || (unique.includes("orange") && unique.includes("red"))) &&
+    warm.length >= 2 &&
+    (unique.includes("brown") || unique.includes("tan"))
+  ) {
+    score -= WARM_GROUNDED_STACK_PENALTY;
+    notes.push("warm tones stacked over earthy neutrals");
+  }
+  if (occasion !== "party" && occasion !== "date") {
+    for (const [a, b] of [["pink", "green"]] as [ColorName, ColorName][]) {
+      if (unique.includes(a) && unique.includes(b)) {
+        score -= LOUD_COMPLEMENT_PENALTY;
+        notes.push(`${a} and ${b} read as a loud complementary clash`);
+      }
+    }
   }
 
   return {

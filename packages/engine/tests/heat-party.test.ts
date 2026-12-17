@@ -129,3 +129,27 @@ describe("T-084 F-O5 — autumn palette at summer heat (#19/#21)", () => {
     expect(res.text.toLowerCase()).not.toContain("autumn");
   });
 });
+
+describe("T-090 per-slot gym/beach ceilings", () => {
+  const lightTop = item("t", { slot: "top", colors: ["white"], formality: 2, material: "light" });
+  const f3Bottom = item("b", { slot: "bottom", colors: ["grey"], formality: 3, material: "medium" });
+  const f2Bottom = item("b2", { slot: "bottom", colors: ["grey"], formality: 2, material: "light" });
+  const lightShoes = item("s", { slot: "shoes", colors: ["white"], formality: 2, material: "light" });
+
+  it("gym f3 bottom carries a primary ceiling penalty over f2", () => {
+    const f3 = heatFormalityPenalty([lightTop, f3Bottom, lightShoes], 24, "gym").penalty;
+    const f2 = heatFormalityPenalty([lightTop, f2Bottom, lightShoes], 24, "gym").penalty;
+    expect(f3).toBeGreaterThan(f2 + 1.0);
+  });
+
+  it("beach f3 bottom and f3 shoes carry primary ceiling penalties", () => {
+    const bottom = heatFormalityPenalty([lightTop, f3Bottom, lightShoes], 30, "beach").penalty;
+    const shoes = heatFormalityPenalty(
+      [lightTop, f2Bottom, item("hs", { slot: "shoes", colors: ["tan"], formality: 3, material: "medium" })],
+      30,
+      "beach",
+    ).penalty;
+    expect(bottom).toBeGreaterThanOrEqual(1.5);
+    expect(shoes).toBeGreaterThanOrEqual(1.5);
+  });
+});

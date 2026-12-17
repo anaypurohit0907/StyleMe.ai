@@ -54,3 +54,19 @@ describe("T-086 shoe-pop cohesion + multi-warm", () => {
     expect(three.text).toContain("too many warm tones");
   });
 });
+
+describe("T-090 equity / warm-stack generalisation rules", () => {
+  it("penalises a warm stack grounded in brown/tan neutrals", () => {
+    const grounded = colorHarmony(["rust", "yellow", "brown"], { rust: 1, yellow: 1, brown: 0.3 });
+    const clean = colorHarmony(["rust", "yellow", "black"], { rust: 1, yellow: 1, black: 0.3 });
+    expect(grounded.text).toContain("earthy neutrals");
+    expect(grounded.score).toBeLessThan(clean.score - 0.4);
+  });
+
+  it("penalises pink+green loud complements outside party/date only", () => {
+    const casual = colorHarmony(["pink", "green"], { pink: 1, green: 1 }, [], true, "casual");
+    const party = colorHarmony(["pink", "green"], { pink: 1, green: 1 }, [], true, "party");
+    expect(casual.text).toContain("loud complementary");
+    expect(casual.score).toBeLessThan(party.score - 0.5);
+  });
+});
