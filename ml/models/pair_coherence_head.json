@@ -1,0 +1,13 @@
+{
+ "task": "T-095",
+ "input": [
+  1,
+  1536
+ ],
+ "features": "concat(e1,e2,|e1-e2|) of frozen MobileCLIP-S1 512-d garment embeddings",
+ "heldout_auc": 0.9817642109199701,
+ "n_train": 29433,
+ "n_val": 4811,
+ "seed": 0,
+ "source": "DeepFashion2 val co-worn pairs"
+}
