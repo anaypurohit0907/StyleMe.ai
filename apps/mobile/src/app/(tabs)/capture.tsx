@@ -189,7 +189,10 @@ export default function Capture() {
     log("capture", `save ${id} slot=${nextAttrs.slot}`);
     try {
       const originalRef = original ? await persistPhoto(original, id) : undefined;
-      await upsertGarment(newGarment(id, nextAttrs, photoUri, originalRef));
+      // T-095: persist the tagger's MobileCLIP embedding for pair coherence.
+      const tagger = getVisionTagger();
+      const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
+      await upsertGarment(newGarment(id, nextAttrs, photoUri, originalRef, embedding));
       log("capture", `saved ${id} photo=${photoUri.split("/").pop() ?? photoUri}`);
       const saves = await bumpFunnel("capture_saved");
       if (saves === 1) await bumpFunnel("first_capture");

@@ -26,6 +26,7 @@ import {
   DEFAULT_WEIGHTS,
   OCCASION_BANDS,
   RULES,
+  coherenceAdjustment,
   shoeBottomCompatible,
   occasionCompatible,
   type EngineWeights,
@@ -220,6 +221,14 @@ export function recommend(input: RecommendInput): RecommendResult {
       }
     }
     if (disqualified) continue;
+
+    // T-095: pair-coherence nudge from garment embeddings (silent without
+    // data — old wardrobes score exactly as before).
+    const coh = coherenceAdjustment(items);
+    total += coh.score;
+    if (Math.abs(coh.score) >= 0.05) {
+      reasons.push({ rule: "coherence", score: round3(coh.score), text: coh.text ?? "" });
+    }
 
     // Personal never-mix is already inside colorRule (-Infinity → disqualified).
     const colors = items.flatMap((g) => g.attrs.colors);
