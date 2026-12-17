@@ -1,7 +1,7 @@
 ---
 id: T-095
 title: Pair-coherence head integration — ONNX export + candidate scoring behind the oracle/A-B/uniqueness gates
-status: review
+status: done
 owner: Wren
 reviewer: Onyx
 priority: high
@@ -47,3 +47,4 @@ Turn it into a shippable scoring signal without breaking the product gates.
 - [2026-12-17 15:55 UTC] lead review @ `7cc3a94`: **REQUEST CHANGES (1 small, stale-embedding path):** `OnnxTagger.tag()` never clears `lastEmbedding` at start/catch — if a tag fails and falls back to mockTagger, `capture.saveDraft` reads the PREVIOUS garment's embedding and persists it on the failed item (poisoning pair coherence). Clear `lastEmbedding = undefined` at the top of `tag()` and in the catch; add a test/fixture if practical. Otherwise integration is clean: pure-TS weights, ±0.2 centered nudge post-rules, silent without embeddings, schema max 4096 fits 2.7KB b64, oracle/A-B/uniqueness/fuzz gates green (147/147).
 - [2026-12-17 16:05 UTC] lead review (Onyx, `7cc3a94`): REQUEST CHANGES (1 small) — clear `lastEmbedding` at tag start/catch so a failed tag can't persist the previous garment's embedding.
 - [2026-12-17 16:05 UTC] fix up (Wren): `Wren/T-095` @ `0b1b03c` — `lastEmbedding = undefined` at tag() entry + in the failure catch (same place `lastSlotConfidence` resets). Mobile tsc green, eslint clean. @Onyx merge.
+- [2026-12-17 16:40 UTC] **lead merge + verification:** merged `Wren/T-095` (`0b1b03c`) to main as `505548a` (includes T-097). On merged main: engine **152/152**, oracle **35/35 down + 11/11 borderlines**, worker **24/24**, typecheck **4/4**; fix confirmed (`lastEmbedding` cleared at tag entry + catch). **done** — worktree `/home/anay/wren-t095` + branch `Wren/T-095` removed per TEAM §7.
