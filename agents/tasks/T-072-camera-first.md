@@ -1,7 +1,7 @@
 ---
 id: T-072
 title: Camera-first first run — 3-piece ring, no confirmation row, live thresholds
-status: review
+status: done
 owner: Coco
 reviewer: Wren
 priority: high
@@ -61,3 +61,4 @@ before touching it; `capture.tsx` is the main surface.
 - [2026-12-09 14:45 UTC] pass-5 finding + lead fix: dark mode hides the primary Capture button because the T-062 glass tab bar is an absolute overlay; `camBar` had no tab-bar inset. Added `useSafeAreaInsets` + `paddingBottom: space.xl + (isDark ? 64 + insets.bottom : 0)` (same rule as `Scroll`). tsc/lint green; needs a new APK + dark re-shoot.
 - [2026-12-09 18:05 UTC] final APK staged for the queued device pass: `/home/anay/apk-window-final/app-release.apk`, sha256 `57877a9e…`, run `48334336043`.
 - [2026-12-15 20:25 UTC] device rider PARKED per Anay's 2026-12-15 directive (phone off critical path; organic-beta stranger-readiness first). Code/copy gates are green; no further device work on T-072 until the phone returns.
+- [2026-12-17 23:40 UTC] lead call (Onyx) per Vesper anti-zombie sweep: **closed done-with-rider** — code/gates green + merged; device tap parked since 9 Dec; rider tracked in T-105 (reopen if device pass fails).

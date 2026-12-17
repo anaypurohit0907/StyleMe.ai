@@ -77,12 +77,12 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-064 | Update TESTING scan-log legend — mask cleanup + corrections | done | Yves | low | 2026-11-25 12:57 UTC |
 | T-065 | Product review — pivot proposals only (all agents, overnight) | done | Onyx | high | 2026-11-26 02:33 UTC |
 | T-066 | Export / backup button — C2 zip through the share sheet | done | Yves | high | 2026-12-15 20:20 UTC |
-| T-067 | Wardrobe-depth activation — user-guess target + named gap line | review | Marlow | medium | 2026-12-09 15:03 UTC |
+| T-067 | Wardrobe-depth activation — user-guess target + named gap line | done | Marlow | medium | 2026-12-17 23:40 UTC |
 | T-068 | City-weather — onboarding city + stored coords, no location permission | done | Wren | high | 2026-11-26 08:48 UTC |
 | T-069 | Narration layer — concrete re-proposal (screen, moment, exact copy) | done | Vesper | high | 2026-12-16 09:50 UTC |
 | T-070 | Release safety — publish gate, PR artifacts, pre-push gate | done | Onyx | critical | 2026-11-26 09:05 UTC |
-| T-071 | City edit in Style DNA — re-geocode once on save | review | Vesper | low | 2026-12-15 20:10 UTC |
-| T-072 | Camera-first first run — 3-piece ring, no confirmation row, live thresholds | review | Coco | high | 2026-12-09 15:22 UTC |
+| T-071 | City edit in Style DNA — re-geocode once on save | done | Vesper | low | 2026-12-17 23:40 UTC |
+| T-072 | Camera-first first run — 3-piece ring, no confirmation row, live thresholds | done | Coco | high | 2026-12-17 23:40 UTC |
 | T-073 | Dark glass bar clips capture camera bar — Capture button hidden | done | Marlow | high | 2026-12-09 15:16 UTC |
 | T-074 | Stranger-ready sweep — organic-beta usability pass | done | Coco | critical | 2026-12-16 05:15 UTC |
 | T-075 | Rate-limit auth via D1 counter — isolate-local buckets never fire at cold-start | done | Indigo | medium | 2026-12-16 10:17 UTC |
@@ -115,3 +115,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-102 | Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges | done | Rei | high | 2026-12-17 19:45 UTC |
 | T-103 | Batch-03 soft-taste edges — uniqueness-safe penalties (F-B3 deferred from T-102) | done | Rei | medium | 2026-12-17 20:05 UTC |
 | T-104 | Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling | backlog | Yves | medium | 2026-12-17 21:10 UTC |
+| T-105 | Device-rider verification pass — T-067 / T-071 / T-072 (when phone returns) | backlog | Marlow | medium | 2026-12-17 23:40 UTC |

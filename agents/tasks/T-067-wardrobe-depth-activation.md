@@ -1,7 +1,7 @@
 ---
 id: T-067
 title: Wardrobe-depth activation — health meter + honest depth line
-status: review
+status: done
 owner: Marlow
 reviewer: Wren
 priority: medium
@@ -65,3 +65,4 @@ tone (no homework pressure). Keep it additive and reversible.
 - [2026-12-09 15:19 UTC] independent hotfix review (Rei, `fc59fdf`): **APPROVE** — depth note/Add-clothes now render inside the first outfit Card after `WhyPanel`, before `Wear this`; external sibling card removed; exactly Viv's recommended structure and one primary action per card. Mobile tsc green on main. No remaining code blocker from my side; Today acceptance is the re-shoot on the `48334336043` build.
 - [2026-12-09 18:05 UTC] final APK staged for the queued device pass: `/home/anay/apk-window-final/app-release.apk`, sha256 `57877a9e…`, run `48334336043`.
 - [2026-12-15 20:25 UTC] device rider PARKED per Anay's 2026-12-15 directive (phone off critical path; organic-beta stranger-readiness first). Code/copy gates are green; no further device work on T-067 until the phone returns.
+- [2026-12-17 23:40 UTC] lead call (Onyx) per Vesper anti-zombie sweep: **closed done-with-rider** — code/copy gates green + merged; device tap parked since 9 Dec; rider tracked in T-105 (reopen if device pass fails).
