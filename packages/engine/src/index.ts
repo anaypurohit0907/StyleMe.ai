@@ -29,6 +29,7 @@ import {
   coherenceAdjustment,
   shoeBottomCompatible,
   occasionCompatible,
+  tasteCompatible,
   type EngineWeights,
   type RuleCtx,
 } from "./rules";
@@ -197,7 +198,7 @@ export function recommend(input: RecommendInput): RecommendResult {
   }
   const skippedNeverMix = new Map<string, [ColorName, ColorName]>();
 
-  const scorePass = (relaxOccasion: boolean): Scored[] => {
+  const scorePass = (relaxOccasion: boolean, relaxTaste: boolean): Scored[] => {
     const out: Scored[] = [];
     for (const cand of candidates) {
       const comp = completenessRule(cand.items, rc);
@@ -213,6 +214,9 @@ export function recommend(input: RecommendInput): RecommendResult {
       // candidate, retry without it so a sparse wardrobe gets its least-bad
       // option ranked down with honest reasons instead of a silent empty screen.
       if (!relaxOccasion && !occasionCompatible(items, rc.context.occasion, rc.context.weather.tempC)) {
+        continue;
+      }
+      if (!relaxTaste && !tasteCompatible(items, rc.context.occasion, rc.context.weather.tempC)) {
         continue;
       }
 
@@ -261,13 +265,15 @@ export function recommend(input: RecommendInput): RecommendResult {
     return out;
   };
 
-  let scored = scorePass(false);
+  let scored = scorePass(false, false);
   let leastBadFallback = false;
   if (scored.length === 0 && candidates.length > 0) {
-    // No candidate passed the occasion-band gate (e.g. sparse all-f2 office
-    // or all-f4 casual wardrobe). Don't fabricate when there are no wearable
-    // candidates, but when garments exist return the least-bad ranked look.
-    scored = scorePass(true);
+    // No candidate passed the occasion-band + taste preference pool (e.g.
+    // sparse all-f2 office, all-f4 casual, gym f3 pieces, or loud-only
+    // wardrobe). Don't fabricate when there are no wearable candidates, but
+    // when garments exist return the least-bad ranked look with honest
+    // mismatch reasons instead of a silent empty screen.
+    scored = scorePass(true, true);
     leastBadFallback = scored.length > 0;
   }
 

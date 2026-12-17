@@ -517,6 +517,72 @@ export function occasionCompatible(items: Garment[], occasion: Occasion, tempC?:
  * sparse-wardrobe fix (Rei review): taste wrongness ranks an outfit down,
  * it must never empty a 3-piece wardrobe.
  */
+const TASTE_LOUD_PAIRS: [ColorName, ColorName][] = [
+  ["pink", "green"],
+  ["orange", "green"],
+  ["yellow", "green"],
+  ["teal", "red"],
+];
+
+function hasTasteLoudPair(items: Garment[], occasion: Occasion): boolean {
+  if (occasion === "party") return false;
+  const colors = new Set(items.flatMap((g) => g.attrs.colors));
+  return TASTE_LOUD_PAIRS.some(
+    ([a, b]) =>
+      colors.has(a) &&
+      colors.has(b) &&
+      (occasion !== "date" || (a === "teal" && b === "red")),
+  );
+}
+
+/**
+ * T-097 preferred-pool taste filter: candidates that satisfy the occasion
+ * formality floors/ceilings and color-clash preferences are tried first.
+ * It never returns -Infinity and never empties a sparse wardrobe — when no
+ * candidate passes, `recommend()` falls back to the full pool ranked by
+ * `occasionTastePenalty` with honest mismatch reasons.
+ */
+export function tasteCompatible(
+  items: Garment[],
+  occasion: Occasion,
+  tempC?: number,
+): boolean {
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  const bodyAvg = body.length > 0 ? body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length : 0;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  if (occasion === "office") {
+    if (body.length > 0 && bodyAvg < 3) return false;
+    if (body.length > 0 && bodyAvg > 4) return false;
+    if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) return false;
+  }
+  if (occasion === "casual" && body.length > 0 && bodyAvg >= 4) return false;
+  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
+    for (const g of items) {
+      if (
+        g.attrs.formality > 2 &&
+        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+      ) {
+        return false;
+      }
+    }
+    if (hasTasteLoudPair(items, occasion)) return false;
+  }
+  if (occasion === "gym" || occasion === "beach") {
+    for (const g of items) {
+      if (
+        g.attrs.formality > 2 &&
+        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+      ) {
+        return false;
+      }
+    }
+    if (hasTasteLoudPair(items, occasion)) return false;
+  }
+  return true;
+}
+
 export function occasionTastePenalty(
   items: Garment[],
   occasion: Occasion,
@@ -532,14 +598,20 @@ export function occasionTastePenalty(
   const pushNote = (note: string) => {
     if (!notes.includes(note)) notes.push(note);
   };
+  const dressyBody = body.length > 0 && bodyAvg >= 4;
+  const sneakerDrag = !!shoes && dressyBody && shoes.attrs.formality <= 2 && bodyAvg - shoes.attrs.formality >= 2;
 
   if (occasion === "office") {
     if (body.length > 0 && bodyAvg < 3) {
-      penalty += 1.6;
+      penalty += (3 - bodyAvg) * 1.6;
       pushNote("too casual for the office");
+      if (shoes?.attrs.subtype === "running shoes") {
+        penalty += 0.6;
+        pushNote("running shoes read too athletic for the office");
+      }
     }
     if (body.length > 0 && bodyAvg > 4) {
-      penalty += 1.2;
+      penalty += (bodyAvg - 4) * 1.2;
       pushNote("too dressed up for the office");
     }
     if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) {
@@ -548,8 +620,12 @@ export function occasionTastePenalty(
     }
   }
   if (occasion === "casual" && body.length > 0 && bodyAvg >= 4) {
-    penalty += 1.6;
+    penalty += (bodyAvg - 3) * 1.6;
     pushNote("too dressy for casual");
+    if (sneakerDrag) {
+      penalty += 6.0;
+      pushNote("sneakers drag a dressy body down");
+    }
   }
   if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
     for (const g of items) {
@@ -557,9 +633,17 @@ export function occasionTastePenalty(
         g.attrs.formality > 2 &&
         (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
       ) {
-        penalty += 1.2;
+        penalty += (g.attrs.formality - 2) * 1.2;
         pushNote("overdressed for hot errands");
       }
+    }
+    if (sneakerDrag) {
+      penalty += 6.0;
+      pushNote("sneakers drag a dressy body down");
+    }
+    if (hasTasteLoudPair(items, occasion)) {
+      penalty += 3.5;
+      pushNote("loud complementary clash for hot errands");
     }
   }
   if (occasion === "gym" || occasion === "beach") {
@@ -568,9 +652,17 @@ export function occasionTastePenalty(
         g.attrs.formality > 2 &&
         (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
       ) {
-        penalty += 1.0;
+        penalty += (g.attrs.formality - 2) * 1.0;
         pushNote(`dressed-up pieces for ${occasion}`);
       }
+    }
+    if (sneakerDrag) {
+      penalty += 6.0;
+      pushNote("sneakers drag a dressy body down");
+    }
+    if (hasTasteLoudPair(items, occasion)) {
+      penalty += 3.5;
+      pushNote(`loud complementary clash for ${occasion}`);
     }
   }
   return { penalty, notes };
