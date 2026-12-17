@@ -232,7 +232,10 @@ function main() {
             return `${swatches(x.attrs.colors)} ${x.attrs.slot}·f${x.attrs.formality}`;
           })
           .join("; ");
-        lines.push(`| ${n} | ${c.occasion} ${c.tempC}° | ${pieces} |`);
+        const ctx = res.meta.leastBadFallback
+          ? `${c.occasion} ${c.tempC}° · least-bad`
+          : `${c.occasion} ${c.tempC}°`;
+        lines.push(`| ${n} | ${ctx} | ${pieces} |`);
       }
     }
     lines.push("");
@@ -270,7 +273,10 @@ function main() {
         return `${swatches(x.attrs.colors)} ${x.attrs.slot}·f${x.attrs.formality}`;
       })
       .join("; ");
-    lines.push(`| ${n} | ${sp.occasion} ${sp.tempC}° | ${pieces} |`);
+    const spCtx = res.meta.leastBadFallback
+      ? `${sp.occasion} ${sp.tempC}° · least-bad`
+      : `${sp.occasion} ${sp.tempC}°`;
+    lines.push(`| ${n} | ${spCtx} | ${pieces} |`);
   }
   lines.push("");
   lines.push(`**Total outfits:** ${n} across 4 fresh wardrobes + sparse probes.`);

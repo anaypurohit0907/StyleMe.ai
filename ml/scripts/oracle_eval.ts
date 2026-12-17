@@ -52,13 +52,18 @@ function report(
   current: Map<number, Row>,
   nums: number[],
 ): number {
-  const currentDescriptors = new Set([...current.values()].map((r) => r.descriptor));
+  // T-102: match on context + descriptor — the same pieces in a different
+  // context (e.g. rated beach 30° vs regenerated casual 22°) is not the
+  // flagged outfit.
+  const currentDescriptors = new Set(
+    [...current.values()].map((r) => `${r.context}|${r.descriptor}`),
+  );
   let still = 0;
   console.log(`\n${label}: ${nums.length} rated`);
   for (const n of nums) {
     const r = rated.get(n);
     if (!r) { console.log(`  #${n}: MISSING from rated pack`); continue; }
-    const flagged = currentDescriptors.has(r.descriptor);
+    const flagged = currentDescriptors.has(`${r.context}|${r.descriptor}`);
     if (flagged) still++;
     console.log(`  #${n} ${r.context} — ${flagged ? "STILL FLAGGED" : "cleared"}: ${r.descriptor}`);
   }

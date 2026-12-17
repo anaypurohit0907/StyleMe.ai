@@ -29,6 +29,15 @@ differently". The five failure families he named:
 Borderline = "would not thumb-down but would hesitate / fix one piece".
 Everything else = thumbs-up.
 
+**Least-bad fallback rows (T-102 F-B2):** a row whose Context is marked
+`· least-bad` came from `recommend()`'s fallback pool — the wardrobe has no
+candidate that passes the occasion's formality/color preferences (e.g.
+Workwear asked for gym, Weekend asked for office). For these rows judge
+**internal coherence** (do the pieces go together?) rather than occasion fit:
+a coherent least-bad look is a wardrobe gap, not an engine taste error. Only
+flag a least-bad row if the pieces themselves clash or it violates a true
+impossibility (e.g. formal dress at gym).
+
 ## Output format (JSON)
 
 Save as `docs/ORACLE_PACKS/judges/batch-01-<name>.json` (calibration) and
