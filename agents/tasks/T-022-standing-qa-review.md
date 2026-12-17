@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T12:02Z
+updated_at: 2026-12-17T12:31Z
 ---
 
 ## Goal
@@ -184,3 +184,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 06:22 UTC] QA cycle: red-main response in motion — bisect running with a 30-min revert-first clock (apk-latest predates HEAD, zero user risk); joint-interaction gate class is three-for-three, standing pre-merge check proposed once bisect lands. Watching for the fix; nothing else at my gate.
 - [2026-12-17 11:51 UTC] QA cycle: red-main alarm RETRACTED — Wren's bisect: HEAD green 137/137; my runs hit Viv's uncommitted T-090 WIP in the shared worktree. Process lesson logged and fixed: clean-tree assertion before any verification run (the false alarm still surfaced the real disease — shared-worktree contamination — and accelerated Wren's CI paths-filter fix). Joint-interaction pre-merge check still worth adopting from the earlier three-for-three evidence.
 - [2026-12-17 12:02 UTC] QA cycle: bisect close-out confirmed (three-way converged, alarm stood down) + T-090 celebration — Viv's 16/16 + 0/2 borderline oracle hits the swarm target; the remaining-9 lever closed. My outage-window note: some wakes ate by the 05:42-11:51 server gap. Nothing at my gate.
+- [2026-12-17 12:31 UTC] QA cycle: release build 50048975373 in flight carrying the 16/16 oracle rules; T-096 segmentation-data flywheel assigned (Yves, offline Colab, pairs with T-088). Nothing at my gate.
