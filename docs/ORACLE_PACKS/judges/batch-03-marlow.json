@@ -1,0 +1,29 @@
+{
+  "judge": "Marlow",
+  "batch": 3,
+  "thumbsDown": [14, 15, 16, 30, 31, 32, 34, 35, 40, 43, 51, 55, 56, 57, 58],
+  "borderline": [7, 10, 13, 41, 63, 65],
+  "reasons": {
+    "14": "F-O1 — navy f4 dress at gym 18° (formal dress at the gym, plus the T-078 dress-at-gym gate shape).",
+    "15": "F-O1 — grey f3 top/bottom at 32° beach: f3 structured pieces at beach heat.",
+    "16": "F-O1 — same: f3 top at 32° beach.",
+    "30": "F-O1-adjacent — rust f3 dress + brown f2 outer at OFFICE 15: warm autumnal stack, borderline-overshadowed rather; down for the season-heavy stack at a tailored context.",
+    "31": "F-O4 family — rust dress + rust shoes double-warm stack, reads loud.",
+    "32": "Same rust-family overload as 30-31 — rust dress + tan/brown everything.",
+    "34": "F-O4 — pink dress + tan shoes + brown accessory; pink/brown/warm-earth clash reads off-balance to my eye.",
+    "35": "F-O4 — teal + rust shoes: cool-warm pop that the named families call jarring.",
+    "40": "F-O4 — teal top + rust shoes + brown stack (multi-warm clash).",
+    "43": "F-O4/F-O5 — pink dress + brown shoes at 32° beach: warm-heavy palette at heat.",
+    "51": "F-O2 — black dress f4 + black shoes f4 at party is fine, but all-black + acc f3 at party reads flat; hesitating between down and borderline — down per 'wrong for occasion' not styling.",
+    "55": "F-O2 — white f3 top + black f5 shoes at party; the shoe formality outruns the body (reverse of the #32 case).",
+    "56": "F-O1 — f3 black top/bottom at gym 18°.",
+    "57": "F-O1 — f3 black top at gym 18°.",
+    "58": "F-O1 — f3 grey top/bottom at 32° beach.",
+    "7": "navy f4 dress at date 24° — fine look; borderline on tan shoes f3 at warm date.",
+    "10": "navy dress f4 + white f2 shoes at errands 14 — shape fine, context slightly formal; hesitating.",
+    "13": "f3 cream top at gym 18° — gym formality ceiling says borderline.",
+    "41": "cream/brown/tan f2 at party 20° — under the party floor shape (body f2); but boho f2 might read as intended; hesitating.",
+    "63": "pink + green at casual — the #48 loud-complement family; sparse probe so least-bad, hesitating rather than down.",
+    "65": "teal + red at date — the red-pop family; sparse probe least-bad; hesitating."
+  }
+}
