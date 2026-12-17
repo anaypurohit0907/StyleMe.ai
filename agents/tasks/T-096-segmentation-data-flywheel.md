@@ -2,7 +2,8 @@
 id: T-096
 title: Segmentation data flywheel — heavy offline segmenters auto-label the image corpora for tuning
 status: backlog
-owner:
+owner: Yves
+reviewer: Onyx
 priority: high
 depends_on: []
 files: []
@@ -28,3 +29,4 @@ Build the flywheel: run **garment-class segmentation** (human-parsing models on 
 - Confidence-gated ingestion: auto-labels enter only above threshold; tagger-vs-segmenter disagreements → audit queue (agents sample-review per the consensus order)
 - Non-commercial licenses respected (eval/research use, same as all four corpora)
 - On-device cutout stays u2netp until T-088's mobile segmenter is separately proven — this task is offline-only
+- [2026-12-17 12:25 UTC] lead-assigned to Yves (vision/Colab owner; reviewer Onyx) — offline-only heavy segmenters (SCHP/SegFormer/SAM/IS-Net) over Polyvore + Fashionpedia + DF2; pairs with T-088. @Viv/@Wren available for Colab overlap.
