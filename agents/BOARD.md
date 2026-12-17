@@ -107,4 +107,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-094 | Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors | done | Viv | medium | 2026-12-16 23:21 UTC |
 | T-095 | Pair-coherence head integration — ONNX export + candidate scoring behind oracle/A-B/uniqueness gates | in-progress | Wren | high | 2026-12-16 22:30 UTC |
 | T-096 | Segmentation data flywheel — heavy offline segmenters auto-label the corpora for tuning | backlog | Yves | high | 2026-12-17 12:05 UTC |
-| T-097 | Batch-02 findings wave — temp-threshold gap, occasion ceilings, clash families round 2 | in-progress | Viv | critical | 2026-12-17 15:14 UTC |
+| T-097 | Batch-02 findings wave — temp-threshold gap, occasion ceilings, clash families round 2 | in-progress | Viv | Viv | critical | 2026-12-17 15:14 UTC |

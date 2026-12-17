@@ -45,3 +45,4 @@ Anay rated all 62 batch-02 rows himself (2026-12-17 15:20 UTC): **19 thumbs-down
 - `oracle_eval.ts` covers both verdict sets; new score reported in the task log
 - Every fix names its generalizing rule; batch-03 fresh rows are the lie detector
 - His standing warning is the deadline pressure: "if it's not good enough, be ready to continue swarming"
+- [2026-12-17 15:35 UTC] lead-assigned to Viv (owner of the 16/16 rule work; reviewer Rei, Onyx backup) — critical: batch-01 16/16 must hold, batch-02 wired as second regression set, batch-03 is the lie detector. T-095 learned scorer may help F-N4.
