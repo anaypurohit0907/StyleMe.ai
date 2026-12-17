@@ -503,6 +503,7 @@ export function occasionCompatible(items: Garment[], occasion: Occasion, tempC?:
   // never recommended at office). The T-097 sparse-wardrobe fix targets the
   // NEW T-097 gates only; these two pre-existing band rejections stay.
   if (avg < band.min - 0.75 || avg > band.max + 0.75) return false;
+  // T-102 F-B1: true impossibilities stay hard in normal + least-bad pools.
   if (hardOccasionBan(items, occasion)) return false;
   // T-084 F-O2 (Anay batch-01 #10/#11/#32): party carries a dressed FLOOR
   // on the body look — casual shoes must not drag an f4 dress below it,
@@ -560,13 +561,6 @@ export function tasteCompatible(
   );
   const bodyAvg = body.length > 0 ? body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length : 0;
   const shoes = items.find((g) => g.attrs.slot === "shoes");
-  // T-102 F-B3: date teal+red is out of the preferred pool (#65); party
-  // stays exempt and other loud pairs remain soft penalties in normal pools.
-  if (occasion === "date" && hasTasteLoudPair(items, occasion)) return false;
-  // T-102 uniqueness fix: the teal+rust+tan/brown busy stack stays a
-  // scoring penalty (occasionTastePenalty + colorHarmony), NOT a pool
-  // exclusion — excluding common random-wardrobe stacks shrank the 1000-user
-  // offered pool and failed the uniqueness property gate.
   if (occasion === "office") {
     if (body.length > 0 && bodyAvg < 3) return false;
     if (body.length > 0 && bodyAvg > 4) return false;
@@ -574,9 +568,6 @@ export function tasteCompatible(
   }
   if (occasion === "casual" && body.length > 0 && bodyAvg >= 4) return false;
   if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
-    // T-102 uniqueness fix: cool-errands ceiling (#54) and sneaker drag (#10)
-    // stay strong scoring penalties; only the hot-errands f3+ / loud checks
-    // stay in the preferred pool (T-100 baseline that passed uniqueness).
     for (const g of items) {
       if (
         g.attrs.formality > 2 &&
@@ -645,30 +636,23 @@ export function occasionTastePenalty(
       pushNote("sneakers drag a dressy body down");
     }
   }
-  if (occasion === "errands") {
-    // T-102 F-B3: cool-errands ceiling + sneaker drag apply at any temp.
-    if (body.length > 0 && bodyAvg >= 4) {
-      penalty += (bodyAvg - 3) * 1.6;
-      pushNote("too dressy for errands");
+  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
+    for (const g of items) {
+      if (
+        g.attrs.formality > 2 &&
+        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+      ) {
+        penalty += (g.attrs.formality - 2) * 1.2;
+        pushNote("overdressed for hot errands");
+      }
     }
-    if (shoes && shoes.attrs.formality >= 4) {
-      penalty += (shoes.attrs.formality - 3) * 1.6;
-      pushNote("dressy shoes for errands");
-    }
-    if (shoes && shoes.attrs.formality <= 2 && body.length > 0 && bodyAvg >= 3 && bodyAvg - shoes.attrs.formality >= 2) {
+    if (sneakerDrag) {
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
     }
-    if (tempC !== undefined && tempC >= 28) {
-      for (const g of items) {
-        if (
-          g.attrs.formality > 2 &&
-          (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
-        ) {
-          penalty += (g.attrs.formality - 2) * 1.2;
-          pushNote("overdressed for hot errands");
-        }
-      }
+    if (hasTasteLoudPair(items, occasion)) {
+      penalty += 3.5;
+      pushNote("loud complementary clash for hot errands");
     }
   }
   if (occasion === "gym" || occasion === "beach") {
@@ -685,33 +669,10 @@ export function occasionTastePenalty(
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
     }
-  }
-  if (
-    occasion === "beach" &&
-    tempC !== undefined &&
-    tempC >= 28 &&
-    shoes &&
-    shoes.attrs.colors.some((c) => (AUTUMN_FAMILY as readonly string[]).includes(c))
-  ) {
-    penalty += 1.5;
-    pushNote("autumnal shoes read heavy at the beach");
-  }
-  // T-102 F-B3: loud complementary families take a general penalty at any
-  // occasion where they read as clashes (hasTasteLoudPair already exempts
-  // party and limits date to teal+red).
-  if (hasTasteLoudPair(items, occasion)) {
-    penalty += 3.5;
-    pushNote(`loud complementary clash for ${occasion}`);
-  }
-  // T-102 F-B3: teal + rust + tan/brown stack reads busy (#35/#40).
-  const palette = new Set(items.flatMap((g) => g.attrs.colors));
-  if (
-    palette.has("teal") &&
-    palette.has("rust") &&
-    (palette.has("tan") || palette.has("brown"))
-  ) {
-    penalty += 1.5;
-    pushNote("teal with warm rust/tan/brown reads busy");
+    if (hasTasteLoudPair(items, occasion)) {
+      penalty += 3.5;
+      pushNote(`loud complementary clash for ${occasion}`);
+    }
   }
   return { penalty, notes };
 }
