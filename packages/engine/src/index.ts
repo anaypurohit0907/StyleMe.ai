@@ -201,7 +201,7 @@ export function recommend(input: RecommendInput): RecommendResult {
     // T-079: hard footwear gate — never recommend a shoe that clashes with
     // the bottom's class/formality, even if every soft rule would allow it.
     if (!shoeBottomCompatible(items)) continue;
-    if (!occasionCompatible(items, rc.context.occasion)) continue;
+    if (!occasionCompatible(items, rc.context.occasion, rc.context.weather.tempC)) continue;
 
     const reasons: RuleReason[] = [{ rule: "completeness", score: comp.score, text: comp.text }];
     let total = comp.score;

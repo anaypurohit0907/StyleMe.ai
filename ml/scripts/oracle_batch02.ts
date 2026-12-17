@@ -43,7 +43,7 @@ function g(
   };
 }
 
-const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = [
+export const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = [
   {
     name: "Minimalist",
     blurb: "Quiet neutral wardrobe, few colors, clean lines.",
@@ -78,7 +78,7 @@ const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = 
       g("b2-c-shoe1", "shoes", ["red"], 3, { subtype: "sneakers" }),
       g("b2-c-shoe2", "shoes", ["brown"], 4, { subtype: "dress shoes" }),
       g("b2-c-shoe3", "shoes", ["tan"], 2, { subtype: "sandals" }),
-      g("b2-c-coat1", "outerwear", ["purple"], 3, { subtype: "coat" }),
+      g("b2-c-coat1", "outerwear", ["brown"], 3, { subtype: "coat" }),
       g("b2-c-dress1", "dress", ["pink"], 3, { subtype: "sundress", pattern: "floral" }),
       g("b2-c-acc1", "accessory", ["rust"], 3, { subtype: "scarf" }),
       g("b2-c-acc2", "accessory", ["brown"], 3, { subtype: "bag" }),
@@ -125,7 +125,7 @@ const ARCHETYPES: Array<{ name: string; blurb: string; wardrobe: Garment[] }> = 
   },
 ];
 
-const CASES: Array<{ occasion: Occasion; tempC: number; seed: number }> = [
+export const CASES: Array<{ occasion: Occasion; tempC: number; seed: number }> = [
   { occasion: "office", tempC: 12, seed: 11 },
   { occasion: "casual", tempC: 18, seed: 12 },
   { occasion: "date", tempC: 20, seed: 13 },

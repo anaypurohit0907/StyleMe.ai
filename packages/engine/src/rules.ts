@@ -81,6 +81,27 @@ export const colorRule: Rule = (items, rc) => {
     (p) => [p.colorA, p.colorB] as [ColorName, ColorName],
   );
   const res = colorHarmony(colors, slotByColor, neverMix, rc.wardrobeHasNeutral, rc.context.occasion);
+  // T-097 F-N4: loud complementary families are disqualified outside the
+  // color-play occasions (date/party): orange+green, yellow+green,
+  // pink+green, teal+red — Anay batch-02. Teal+red is harsh enough to
+  // disqualify on date too.
+  if (rc.context.occasion !== "party") {
+    const LOUD_BANNED: [ColorName, ColorName][] = [
+      ["pink", "green"],
+      ["orange", "green"],
+      ["yellow", "green"],
+      ["teal", "red"],
+    ];
+    for (const [a, b] of LOUD_BANNED) {
+      if (
+        colors.includes(a) &&
+        colors.includes(b) &&
+        (rc.context.occasion !== "date" || (a === "teal" && b === "red"))
+      ) {
+        return { score: -Infinity, text: `${a} and ${b} read as a loud complementary clash.` };
+      }
+    }
+  }
   return { score: res.score, text: res.text, neverMix: res.neverMixViolation ?? undefined };
 };
 
@@ -148,6 +169,21 @@ export const formalityRule: Rule = (items, rc) => {
     bottom.attrs.formality >= 4;
   if (chasm) {
     // penalty removed (0) — gate-safe under T-086; the twist guard is the fix
+  }
+
+  // T-097 F-N2: a two-step shoe-body formality drop reads off at date
+  // (batch-02 #26 borderline) — soft penalty, not candidate rejection.
+  if (rc.context.occasion === "date" && shoes) {
+    const bodyItems = items.filter(
+      (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+    );
+    const bAvg =
+      bodyItems.length > 0
+        ? bodyItems.reduce((sum, g) => sum + g.attrs.formality, 0) / bodyItems.length
+        : 0;
+    if (bodyItems.length > 0 && shoes.attrs.formality - bAvg >= 1.5) {
+      score -= 0.4;
+    }
   }
 
   // Smart-casual mix: exactly one deliberate off-band piece, rest clean —
@@ -431,21 +467,64 @@ export function shoeBottomCompatible(items: Garment[]): boolean {
 // street tees at office — soft penalties alone still emitted them.
 // ---------------------------------------------------------------------------
 
-export function occasionCompatible(items: Garment[], occasion: Occasion): boolean {
+export function occasionCompatible(items: Garment[], occasion: Occasion, tempC?: number): boolean {
   const band = OCCASION_BANDS[occasion];
   let sum = 0;
   let wSum = 0;
   let dressFormality: number | null = null;
+  let bodySum = 0;
+  let bodyN = 0;
   for (const g of items) {
     const w = g.attrs.slot === "shoes" ? 0.8 : g.attrs.slot === "accessory" ? 0.3 : 1;
     sum += g.attrs.formality * w;
     wSum += w;
     if (g.attrs.slot === "dress") dressFormality = g.attrs.formality;
+    if (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress") {
+      bodySum += g.attrs.formality;
+      bodyN++;
+    }
   }
   const avg = wSum > 0 ? sum / wSum : 0;
+  const bodyAvg = bodyN > 0 ? bodySum / bodyN : 0;
   if (avg < band.min - 0.75 || avg > band.max + 0.75) return false;
+  // T-097 F-N2/F-N3: body-look floor/ceiling on the dressed occasions.
+  // The weighted average alone laundered all-f2 sporty sets at the office
+  // and f5 evening looks at casual/errands; gate the body look itself.
+  if (occasion === "office" && bodyN > 0 && bodyAvg < 3) return false;
+  if (occasion === "office" && bodyN > 0 && bodyAvg > 4) return false;
+  if (occasion === "casual" && bodyN > 0 && bodyAvg >= 4) return false;
+  // T-097 F-N2/F-N3: a dress with f5 heels at the office reads evening.
+  if (occasion === "office") {
+    const dress = items.find((g) => g.attrs.slot === "dress");
+    const shoes = items.find((g) => g.attrs.slot === "shoes");
+    if (dress && shoes && shoes.attrs.formality >= 5) return false;
+  }
+  // T-097 F-N2: errands at scorching heat (>=28°) — an f3+ body or shoe is
+  // overdressed even when the weighted average sits in-band.
+  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
+    for (const g of items) {
+      if (
+        g.attrs.formality > 2 &&
+        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+      ) {
+        return false;
+      }
+    }
+  }
   if (occasion === "gym" && dressFormality !== null) return false;
   if (occasion === "beach" && dressFormality !== null && dressFormality > 2) return false;
+  // T-097 F-N1: gym/beach are low-formality occasions — an f3+ top, bottom,
+  // dress or shoe is wrong at 22°/28° too (no longer a >=24/>=30 scope).
+  if (occasion === "gym" || occasion === "beach") {
+    for (const g of items) {
+      if (
+        g.attrs.formality > 2 &&
+        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+      ) {
+        return false;
+      }
+    }
+  }
   // T-078 F4: smart shoes never belong at gym/beach, regardless of the
   // outfit's average formality (dress shoes + shorts + tee averaged in-band).
   if (occasion === "gym" || occasion === "beach") {
@@ -461,15 +540,6 @@ export function occasionCompatible(items: Garment[], occasion: Occasion): boolea
   // on the body look — casual shoes must not drag an f4 dress below it,
   // and a tee-and-shorts average never limps in on accessory weight.
   if (occasion === "party") {
-    let bodySum = 0;
-    let bodyN = 0;
-    for (const g of items) {
-      if (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress") {
-        bodySum += g.attrs.formality;
-        bodyN++;
-      }
-    }
-    const bodyAvg = bodyN > 0 ? bodySum / bodyN : 0;
     if (bodyAvg < 3) return false;
     // Sable's consensus point: Anay's #10/#11/#32 reasoning NAMED the
     // shoes — the floor is unconditional on the shoe slot too, not just
@@ -509,6 +579,13 @@ export function heatFormalityPenalty(
 ): { penalty: number; notes: string[] } {
   const notes: string[] = [];
   let penalty = 0;
+  const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+  // T-097 F-N1: continuous temperature×formality curves instead of hard
+  // gym>=24 / beach>=30 scopes. Gym starts above 20° (full by 24°), beach
+  // ramps 22→28°.
+  const gymHeat = clamp01((tempC - 20) / 4);
+  const beachHeat = clamp01((tempC - 22) / 6);
+
   if (tempC >= 26) {
     const outdoor = occasion !== "party" && occasion !== "office" && occasion !== "date";
     for (const g of items) {
@@ -518,17 +595,6 @@ export function heatFormalityPenalty(
           penalty += TUNABLES.heatBody;
           if (!notes.includes("structured pieces at outdoor heat")) {
             notes.push("structured pieces at outdoor heat");
-          }
-        }
-        // T-090 per-slot beach ceiling: tops above f2 take a nudge,
-        // bottoms/dresses above f2 are a primary beach violation.
-        if (occasion === "beach" && g.attrs.formality > 2) {
-          penalty += g.attrs.slot === "top" ? 1.0 : 1.9;
-          if (g.attrs.colors.includes("black") || g.attrs.colors.includes("navy")) {
-            penalty += 0.25;
-          }
-          if (!notes.includes("dressed-up pieces at the beach")) {
-            notes.push("dressed-up pieces at the beach");
           }
         }
         if (g.attrs.material === "heavy") {
@@ -551,51 +617,61 @@ export function heatFormalityPenalty(
           notes.push("heavy footwear in the heat");
         }
       }
-      if (occasion === "beach" && g.attrs.slot === "shoes" && g.attrs.formality >= 3) {
-        penalty += 2.5;
+    }
+  }
+
+  // T-090 per-slot beach ceiling, now on the beachHeat curve (full at 28°+).
+  if (occasion === "beach" && beachHeat > 0) {
+    for (const g of items) {
+      const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
+      if (body && g.attrs.formality > 2) {
+        penalty += (g.attrs.slot === "top" ? 1.0 : 1.9) * beachHeat;
+        if (g.attrs.colors.includes("black") || g.attrs.colors.includes("navy")) {
+          penalty += 0.25 * beachHeat;
+        }
+        if (!notes.includes("dressed-up pieces at the beach")) {
+          notes.push("dressed-up pieces at the beach");
+        }
+      }
+      if (g.attrs.slot === "shoes" && g.attrs.formality >= 3) {
+        penalty += 2.5 * beachHeat;
         if (!notes.includes("dressy shoes at the beach")) {
           notes.push("dressy shoes at the beach");
         }
       }
+      if (g.attrs.slot === "accessory" && g.attrs.formality >= 3) {
+        penalty += 0.5 * beachHeat;
+        if (!notes.includes("a dressed-up accessory at the beach")) {
+          notes.push("a dressed-up accessory at the beach");
+        }
+      }
     }
   }
-  if (tempC >= 24 && occasion === "gym") {
+
+  // T-090 per-slot gym ceiling on the gymHeat curve (full at 24°+, starts >20°).
+  if (occasion === "gym" && gymHeat > 0) {
     for (const g of items) {
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
       if (body && (g.attrs.formality > 2 || g.attrs.material === "heavy")) {
-        penalty += TUNABLES.gymBody;
-        // T-090 per-slot gym ceiling: a bottom/dress above f2 is a primary
-        // violation (a sibling f2 piece must not launder it); a f3 top gets
-        // a smaller ceiling nudge.
+        penalty += TUNABLES.gymBody * gymHeat;
         if (g.attrs.formality > 2) {
-          penalty += g.attrs.slot === "top" ? 0.6 : 1.2;
-          // Dark structured f3+ at a hot gym reads heavy too (F-O1).
+          penalty += (g.attrs.slot === "top" ? 0.6 : 1.2) * gymHeat;
           if (g.attrs.colors.includes("black") || g.attrs.colors.includes("navy")) {
-            penalty += 0.6;
+            penalty += 0.6 * gymHeat;
           }
         }
         if (!notes.includes("dressed-up pieces at a hot gym")) {
           notes.push("dressed-up pieces at a hot gym");
         }
       }
-      // Oracle #35: the black f3 watch was the offender Anay named — the
-      // gym-heat clause must read accessories too (descriptor stays flagged
-      // because every in-cell look attaches the same accessory, but the
-      // reasons now name the piece instead of blessing it silently).
       if (g.attrs.slot === "accessory" && g.attrs.formality >= 3) {
-        penalty += TUNABLES.gymAccessory;
+        penalty += TUNABLES.gymAccessory * gymHeat;
         if (!notes.includes("a dressed-up accessory at the gym")) {
           notes.push("a dressed-up accessory at the gym");
         }
       }
-      // F-O1's named shoe-weight case (red f3 at gym): sneakers escape the
-      // smart-shoe hard gate by subtype, so the gym-heat clause reads them
-      // by formality.
       if (g.attrs.slot === "shoes" && g.attrs.formality >= 3) {
-        penalty += TUNABLES.gymShoes;
-        // T-090 per-slot gym ceiling: f3+ gym shoes sink reliably (not just
-        // a nudge overwhelmed by a clean sibling pair).
-        penalty += 2.6;
+        penalty += (TUNABLES.gymShoes + 2.6) * gymHeat;
         if (!notes.includes("dressy shoes for a workout")) {
           notes.push("dressy shoes for a workout");
         }
@@ -604,7 +680,6 @@ export function heatFormalityPenalty(
   }
   return { penalty, notes };
 }
-
 // ---------------------------------------------------------------------------
 // 9. Occasion/subtype fit (t-shirt vs button-down, shorts vs trousers)
 // ---------------------------------------------------------------------------

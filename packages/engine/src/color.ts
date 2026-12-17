@@ -114,10 +114,12 @@ export interface ColorHarmonyResult {
  */
 /** T-085 conflict penalties — tuned against the learning A/B + uniqueness gates. */
 const BLACK_BROWN_PENALTY = 0.3;
-const NAVY_BLACK_PENALTY = 0.2;
+const NAVY_BLACK_PENALTY = 0.5;
 const WARM_CLASH_PENALTY = TUNABLES.warmClash;
 /** T-090 F-O4: pink+green is a loud complementary pair outside party/date. */
-const LOUD_COMPLEMENT_PENALTY = 0.7;
+const LOUD_COMPLEMENT_PENALTY = 1.4;
+/** T-097 F-N4: red accent pop over a cool chromatic base reads jarring. */
+const RED_ACCENT_POP_PENALTY = 0.6;
 /** T-090 F-O4: warm chromatic stack grounded in brown/tan accessories reads ketchup-mustard. */
 const WARM_GROUNDED_STACK_PENALTY = 0.65;
 
@@ -215,6 +217,36 @@ export function colorHarmony(
     }
   }
 
+  // T-097 F-N4: red accent pop (shoes/bag) over a cool chromatic base
+  // (teal/navy, teal/green, sporty blue/grey) reads jarring.
+  const redAccent = chromatic.some((c) => c === "red" && (slotByColor[c] ?? 0) < 0.75);
+  const coolOther = chromatic.some(
+    (c) => c !== "red" && PALETTE[c]!.temp === "cool",
+  );
+  if (redAccent && coolOther && occasion !== "party") {
+    score -= RED_ACCENT_POP_PENALTY;
+    if (!notes.some((n) => n.includes("isolated warm pop"))) {
+      notes.push("an isolated warm pop over a cool base");
+    }
+  }
+  // T-097 F-N4: red shoes over a pink core (pink dress + red shoes + brown
+  // accessory, batch-02 #29) is a valentine-overload clash, not a pop.
+  if (redAccent && chromatic.includes("pink")) {
+    score -= RED_ACCENT_POP_PENALTY;
+    notes.push("a red accent over a pink core reads as a clash");
+  }
+  // T-097 F-N4/N3: red shoes over an all-neutral f2 body at date/office read
+  // as a sporty pop on a dressed occasion (batch-02 #41 borderline).
+  if (
+    redAccent &&
+    !coolOther &&
+    chromatic.length === 1 &&
+    (occasion === "date" || occasion === "office")
+  ) {
+    score -= 0.5;
+    notes.push("a red accent pop on a neutral base reads off for the occasion");
+  }
+
   // --- tonal layering bonus -------------------------------------------------
   const hueFamilies = new Set(chromatic.map((c) => familyOf(c)));
   const sharedFamily = chromatic.length >= 2 && hueFamilies.size < chromatic.length;
@@ -228,7 +260,17 @@ export function colorHarmony(
   // not a monochrome win — don't pay the all-neutral bonus for it. With a
   // third color (e.g. white/cream) it reads as deliberate contrast and keeps
   // the normal bonus (Sable's 2-color exception).
-  const navyBlack = unique.includes("navy") && unique.includes("black") && unique.length === 2;
+  // T-097 F-N5: navy+black recurrence — a core black piece + navy outerwear
+  // still reads accidental unless a light contrast (white/cream) breaks it
+  // up; a lone black accessory is not a black core.
+  const blackMass = slotByColor["black"] ?? 0;
+  const navyMass = slotByColor["navy"] ?? 0;
+  const lightContrast = unique.includes("white") || unique.includes("cream");
+  const navyBlack =
+    unique.includes("navy") &&
+    unique.includes("black") &&
+    !lightContrast &&
+    (unique.length === 2 || (blackMass >= 0.75 && navyMass >= 0.75));
   if (chromatic.length === 0 && unique.length > 0 && !navyBlack) {
     score += 0.15;
     notes.push("an all-neutral monochrome");
@@ -272,8 +314,14 @@ export function colorHarmony(
     score -= WARM_GROUNDED_STACK_PENALTY;
     notes.push("warm tones stacked over earthy neutrals");
   }
-  if (occasion !== "party" && occasion !== "date") {
-    for (const [a, b] of [["pink", "green"]] as [ColorName, ColorName][]) {
+  if (occasion !== undefined && occasion !== "party" && occasion !== "date") {
+    const LOUD_PAIRS: [ColorName, ColorName][] = [
+      ["pink", "green"],
+      ["orange", "green"],
+      ["yellow", "green"],
+      ["teal", "red"],
+    ];
+    for (const [a, b] of LOUD_PAIRS) {
       if (unique.includes(a) && unique.includes(b)) {
         score -= LOUD_COMPLEMENT_PENALTY;
         notes.push(`${a} and ${b} read as a loud complementary clash`);

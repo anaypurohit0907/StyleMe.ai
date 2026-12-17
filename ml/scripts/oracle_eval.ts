@@ -1,20 +1,31 @@
 /**
- * T-077 — oracle-verdict evaluation harness.
+ * T-077/T-097 — oracle-verdict evaluation harness (batch-01 + batch-02).
  *
- * Reads Anay's batch-01 verdicts (`docs/ORACLE_PACKS/verdicts.json`) and the
- * pack he actually rated (`batch-01-rated.md`), then compares each thumbs-down
- * outfit descriptor against the CURRENT regenerated pack (`batch-01.md`).
- * A verdict outfit that no longer appears is "cleared"; one that still appears
- * is "still flagged". Report-only — the learning A/B + uniqueness gates stay
- * the hard merge gates.
+ * Reads Anay's verdicts and the packs he actually rated
+ * (`batch-01-rated.md`, `batch-02-rated.md`), then compares each verdict
+ * outfit descriptor against the CURRENT regenerated packs (`batch-01.md`,
+ * `batch-02.md`). A verdict outfit that no longer appears is "cleared"; one
+ * that still appears is "still flagged". Report-only — the learning A/B +
+ * uniqueness + fuzz gates stay the hard merge gates.
  *
  *   npx vite-node ml/scripts/oracle_eval.ts
  */
 import { readFileSync } from "node:fs";
 
-const VERDICTS = "docs/ORACLE_PACKS/verdicts.json";
-const RATED = "docs/ORACLE_PACKS/batch-01-rated.md";
-const CURRENT = "docs/ORACLE_PACKS/batch-01.md";
+const BATCHES = [
+  {
+    label: "batch-01",
+    verdicts: "docs/ORACLE_PACKS/verdicts.json",
+    rated: "docs/ORACLE_PACKS/batch-01-rated.md",
+    current: "docs/ORACLE_PACKS/batch-01.md",
+  },
+  {
+    label: "batch-02",
+    verdicts: "docs/ORACLE_PACKS/verdicts-batch-02.json",
+    rated: "docs/ORACLE_PACKS/batch-02-rated.md",
+    current: "docs/ORACLE_PACKS/batch-02.md",
+  },
+] as const;
 
 interface Row { n: number; context: string; descriptor: string }
 interface Verdicts { thumbsDown: number[]; borderline: number[] }
@@ -35,12 +46,13 @@ function parseRows(path: string): Map<number, Row> {
   return out;
 }
 
-const verdicts = JSON.parse(readFileSync(VERDICTS, "utf8")) as Verdicts;
-const rated = parseRows(RATED);
-const current = parseRows(CURRENT);
-const currentDescriptors = new Set([...current.values()].map((r) => r.descriptor));
-
-function report(label: string, nums: number[]): number {
+function report(
+  label: string,
+  rated: Map<number, Row>,
+  current: Map<number, Row>,
+  nums: number[],
+): number {
+  const currentDescriptors = new Set([...current.values()].map((r) => r.descriptor));
   let still = 0;
   console.log(`\n${label}: ${nums.length} rated`);
   for (const n of nums) {
@@ -53,6 +65,30 @@ function report(label: string, nums: number[]): number {
   return still;
 }
 
-const downStill = report("Thumbs-down", verdicts.thumbsDown);
-const borderStill = report("Borderline", verdicts.borderline);
-console.log(`\nSummary: thumbs-down cleared ${verdicts.thumbsDown.length - downStill}/${verdicts.thumbsDown.length}, still flagged ${downStill}; borderline still present ${borderStill}/${verdicts.borderline.length}.`);
+let totalDown = 0;
+let clearedDown = 0;
+let totalBorder = 0;
+let clearedBorder = 0;
+
+for (const b of BATCHES) {
+  const verdicts = JSON.parse(readFileSync(b.verdicts, "utf8")) as Verdicts;
+  const rated = parseRows(b.rated);
+  const current = parseRows(b.current);
+  const downStill = report("Thumbs-down", rated, current, verdicts.thumbsDown);
+  const borderStill = report("Borderline", rated, current, verdicts.borderline);
+  const downCleared = verdicts.thumbsDown.length - downStill;
+  const borderCleared = verdicts.borderline.length - borderStill;
+  totalDown += verdicts.thumbsDown.length;
+  clearedDown += downCleared;
+  totalBorder += verdicts.borderline.length;
+  clearedBorder += borderCleared;
+  console.log(
+    `\n${b.label} summary: thumbs-down cleared ${downCleared}/${verdicts.thumbsDown.length}, still flagged ${downStill}; ` +
+      `borderline cleared ${borderCleared}/${verdicts.borderline.length}, still present ${borderStill}.`,
+  );
+}
+
+console.log(
+  `\nOverall: thumbs-down cleared ${clearedDown}/${totalDown}, still flagged ${totalDown - clearedDown}; ` +
+    `borderline cleared ${clearedBorder}/${totalBorder}, still present ${totalBorder - clearedBorder}.`,
+);
