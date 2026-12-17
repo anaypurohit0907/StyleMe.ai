@@ -1,0 +1,34 @@
+{
+  "judge": "Sable",
+  "batch": 3,
+  "thumbsDown": [10, 13, 14, 15, 16, 45, 56, 57, 58],
+  "borderline": [17, 18, 19, 29, 35, 40, 42],
+  "reasons": {
+    "10": "F-O6: navy f4 dress + white f2 sneakers at errands — sneakers-under-dressy outside party; consistent with my batch-2 #57 (Anay tolerated the f4-errands dress itself; the sneakers are the down).",
+    "13": "F-O1: gym 18° with f3 top + f3 bottom + f3 outerwear + f3 accessory — per-slot gym ceiling still not biting at 18°.",
+    "14": "F-O1 severe: navy f4 DRESS at gym 18° + tan f3 shoes + f3 outerwear — dressiest piece in the wardrobe at the gym.",
+    "15": "F-O1: f3 top + f3 bottom at beach 32° heat — Anay's flagged beach class (his #36), now hotter.",
+    "16": "F-O1: f3 top + f3 bottom at beach 32° — same.",
+    "45": "F-O6: white f2 sneakers under black f4 office dress — sneakers-with-dressy at OFFICE, his #10/11/32 shoe reasoning.",
+    "56": "F-O1: black f3 top + grey f3 bottom at gym 18° — monochrome doesn't soften a formality mismatch.",
+    "57": "F-O1: same class as 56.",
+    "58": "F-O1: f3 top + f3 bottom at beach 32°.",
+    "17": "All-f2 casual outfit at office (band 3-5) — underdressed but coherent; Weekend wardrobe has nothing dressier (least-bad class). Held borderline per my batch-2 #35 stance.",
+    "18": "Same all-f2-at-office class.",
+    "19": "Same all-f2-at-office class.",
+    "29": "All-f2 at office 6° — same underdress class, cold softens nothing.",
+    "35": "TENSION FLAG: teal top + tan bottom + rust shoes + brown acc at casual — earth-tone stack is the T-100 grounded-warm-stack rule's exact target, but reads as intentional tonal boho. Borderline for the tally to argue, not a down from me.",
+    "40": "Same tension class as 35 (teal + tan + rust + brown at errands).",
+    "42": "Full earth-tone stack at gym — warm-stack rule would penalize; gym formality is fine (all f2) and earth tones aren't 'wrong together'. Borderline.",
+    "43": "UP-note: pink f2 dress at beach 32 fine — flagging only that F-O5 (autumnal at heat) does NOT apply to light pink; no hesitation."
+  },
+  "meta": {
+    "honesty": "Rei's batch-03 line (19/6) was ambient in chat before I rated; rated rubric-first row-by-row. Main divergence: sparse 3-piece probes (59-65) all UP from me — forced loud picks (pink+green #63, red shoes #64, teal×red #65) are the least-bad-complete behavior we built to beat silent-empty screens (Anay's #1 pain), not taste misses; if the majority down-weight them the probe-vs-taste distinction needs a ruling.",
+    "findings": [
+      "F-O1 GYM/BEACH f3 ESCAPES PERSIST: rows 13-16 + 56-58 — f3 tops/bottoms/outerwear at gym 18° and f3 pairs at beach 32° survive the T-100 temperature curve. The curve fixed 22°/28° but 18° gym and 32° beach still leak. Biggest remaining class.",
+      "F-O6 SNEAKERS-UNDER-DRESSY survives office/errands (rows 45, 10) — the party-scoped exception leaves office/errands leaks.",
+      "SPARSE PROBES PASS BEHAVIORALLY: all 7 forced picks return complete outfits incl. loud-but-complete ones — no silent-empty regression; pick quality defensible in 6/7 (row 61 f3 bottom at gym is the weakest least-bad but forced).",
+      "BOHO EARTH-STACK vs WARM-STACK RULE TENSION: rows 35/40/42 borderline — tonal earth dressing vs the new grounded-warm-stack penalty needs a taste ruling (party/date exemption may be too narrow for boho earth tones)."
+    ]
+  }
+}
