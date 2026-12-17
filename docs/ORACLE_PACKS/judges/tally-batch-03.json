@@ -1,0 +1,558 @@
+{
+  "batch": 3,
+  "judges": [
+    "Rei",
+    "Wren",
+    "Sable",
+    "Marlow",
+    "Coco"
+  ],
+  "thumbsDown": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    41,
+    56,
+    57,
+    58,
+    64,
+    65
+  ],
+  "borderline": [
+    10,
+    29,
+    35,
+    40,
+    43,
+    45,
+    54,
+    60,
+    63
+  ],
+  "perRow": [
+    {
+      "n": 1,
+      "context": "office 15°",
+      "descriptor": "⬜ white top·f4; 🟦 navy bottom·f4; 🟫 tan shoes·f3; 🟦 navy outerwear·f4; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 2,
+      "context": "office 15°",
+      "descriptor": "⬜ white top·f4; ⬛ black bottom·f3; 🟫 tan shoes·f3; 🟦 navy outerwear·f4; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 3,
+      "context": "office 15°",
+      "descriptor": "🟦 navy dress·f4; 🟫 tan shoes·f3; 🟦 navy outerwear·f4; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 4,
+      "context": "casual 22°",
+      "descriptor": "🟨 cream top·f3; 🩶 grey bottom·f3; 🟫 tan shoes·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 5,
+      "context": "casual 22°",
+      "descriptor": "🟨 cream top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 6,
+      "context": "casual 22°",
+      "descriptor": "🟨 cream top·f3; ⬛ black bottom·f3; 🟫 tan shoes·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 7,
+      "context": "date 24°",
+      "descriptor": "🟦 navy dress·f4; 🟫 tan shoes·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 1,
+      "verdict": "UP"
+    },
+    {
+      "n": 8,
+      "context": "errands 14°",
+      "descriptor": "🟨 cream top·f3; ⬛ black bottom·f3; 🟫 tan shoes·f3; 🟫 tan outerwear·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 9,
+      "context": "errands 14°",
+      "descriptor": "🟨 cream top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; 🟫 tan outerwear·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 10,
+      "context": "errands 14°",
+      "descriptor": "🟦 navy dress·f4; ⬜ white shoes·f2; 🟫 tan outerwear·f3; ⬛ black accessory·f3",
+      "down": 2,
+      "borderline": 3,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 11,
+      "context": "party 20°",
+      "descriptor": "⬜ white top·f4; 🟦 navy bottom·f4; 🟫 tan shoes·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 1,
+      "verdict": "UP"
+    },
+    {
+      "n": 12,
+      "context": "party 20°",
+      "descriptor": "⬜ white top·f4; 🟦 navy bottom·f4; ⬛ black shoes·f4; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 13,
+      "context": "gym 18°",
+      "descriptor": "🟨 cream top·f3; 🩶 grey bottom·f3; ⬜ white shoes·f2; 🟫 tan outerwear·f3; ⬛ black accessory·f3",
+      "down": 4,
+      "borderline": 1,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 14,
+      "context": "gym 18°",
+      "descriptor": "🟦 navy dress·f4; 🟫 tan shoes·f3; 🟫 tan outerwear·f3; ⬛ black accessory·f3",
+      "down": 5,
+      "borderline": 0,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 15,
+      "context": "beach 32°",
+      "descriptor": "🩶 grey top·f3; 🩶 grey bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3",
+      "down": 5,
+      "borderline": 0,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 16,
+      "context": "beach 32°",
+      "descriptor": "🟨 cream top·f3; 🩶 grey bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3",
+      "down": 5,
+      "borderline": 0,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 17,
+      "context": "office 15°",
+      "descriptor": "🩶 grey top·f2; 🟦 navy bottom·f2; 🟫 tan shoes·f2; 🩶 grey outerwear·f2; 🟫 tan accessory·f2",
+      "down": 3,
+      "borderline": 1,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 18,
+      "context": "office 15°",
+      "descriptor": "🟦 blue top·f2; 🟦 navy bottom·f2; ⬜ white shoes·f2; 🩶 grey outerwear·f2; 🟫 tan accessory·f2",
+      "down": 3,
+      "borderline": 1,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 19,
+      "context": "office 15°",
+      "descriptor": "🩶 grey top·f2; 🟦 navy bottom·f2; ⬜ white shoes·f2; 🩶 grey outerwear·f2; 🟫 tan accessory·f2",
+      "down": 3,
+      "borderline": 1,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 20,
+      "context": "casual 22°",
+      "descriptor": "🩶 grey top·f2; 🟦 navy bottom·f2; ⬜ white shoes·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 21,
+      "context": "casual 22°",
+      "descriptor": "🟦 blue top·f2; 🟦 navy bottom·f2; 🟫 tan shoes·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 22,
+      "context": "casual 22°",
+      "descriptor": "🩶 grey top·f2; 🟦 navy bottom·f2; 🟫 tan shoes·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 23,
+      "context": "gym 18°",
+      "descriptor": "🩶 grey top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2; 🩶 grey outerwear·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 24,
+      "context": "gym 18°",
+      "descriptor": "🩶 grey top·f2; ⬛ black bottom·f2; ⬛ black shoes·f2; 🩶 grey outerwear·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 25,
+      "context": "gym 18°",
+      "descriptor": "🟦 blue top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2; 🩶 grey outerwear·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 26,
+      "context": "beach 32°",
+      "descriptor": "⬜ white top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 27,
+      "context": "beach 32°",
+      "descriptor": "⬜ white top·f2; ⬛ black bottom·f2; 🟫 tan shoes·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 28,
+      "context": "beach 32°",
+      "descriptor": "🟦 blue top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2; 🟫 tan accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 29,
+      "context": "office 6°",
+      "descriptor": "🟦 blue top·f2; 🟦 navy bottom·f2; 🟫 tan shoes·f2; 🩶 grey outerwear·f2; 🟫 tan accessory·f2",
+      "down": 2,
+      "borderline": 2,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 30,
+      "context": "office 15°",
+      "descriptor": "🟧 rust dress·f3; 🟫 brown shoes·f2; 🟫 brown outerwear·f2; 🟫 brown accessory·f2",
+      "down": 1,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 31,
+      "context": "office 15°",
+      "descriptor": "🟧 rust dress·f3; 🟧 rust shoes·f2; 🟫 brown outerwear·f2; 🟫 brown accessory·f2",
+      "down": 1,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 32,
+      "context": "office 15°",
+      "descriptor": "🟧 rust dress·f3; 🟫 tan shoes·f2; 🟫 brown outerwear·f2; 🟫 brown accessory·f2",
+      "down": 1,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 33,
+      "context": "casual 22°",
+      "descriptor": "🟨 cream top·f2; 🟫 brown bottom·f2; 🟫 brown shoes·f2; 🟫 brown accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 34,
+      "context": "casual 22°",
+      "descriptor": "🩷 pink dress·f2; 🟫 tan shoes·f2; 🟫 brown accessory·f2",
+      "down": 1,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 35,
+      "context": "casual 22°",
+      "descriptor": "🟩 teal top·f2; 🟫 tan bottom·f2; 🟧 rust shoes·f2; 🟫 brown accessory·f2",
+      "down": 2,
+      "borderline": 3,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 36,
+      "context": "date 24°",
+      "descriptor": "🟧 rust dress·f3; 🟫 brown shoes·f2; 🟫 brown accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 37,
+      "context": "date 24°",
+      "descriptor": "🟧 rust dress·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 38,
+      "context": "errands 14°",
+      "descriptor": "🟨 cream top·f2; 🟫 brown bottom·f2; 🟫 brown shoes·f2; 🟫 brown outerwear·f2; 🟫 brown accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 39,
+      "context": "errands 14°",
+      "descriptor": "🩷 pink dress·f2; 🟫 tan shoes·f2; 🟫 brown outerwear·f2; 🟫 brown accessory·f2",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 40,
+      "context": "errands 14°",
+      "descriptor": "🟩 teal top·f2; 🟫 tan bottom·f2; 🟧 rust shoes·f2; 🟫 brown outerwear·f2; 🟫 brown accessory·f2",
+      "down": 2,
+      "borderline": 3,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 41,
+      "context": "party 20°",
+      "descriptor": "🟨 cream top·f2; 🟫 brown bottom·f2; 🟫 tan shoes·f2; 🟫 brown accessory·f2",
+      "down": 3,
+      "borderline": 1,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 42,
+      "context": "gym 18°",
+      "descriptor": "🟧 rust top·f2; 🟫 brown bottom·f2; 🟫 tan shoes·f2; 🟫 brown outerwear·f2; 🟫 brown accessory·f2",
+      "down": 0,
+      "borderline": 2,
+      "verdict": "UP"
+    },
+    {
+      "n": 43,
+      "context": "beach 32°",
+      "descriptor": "🩷 pink dress·f2; 🟫 brown shoes·f2; 🟫 brown accessory·f2",
+      "down": 1,
+      "borderline": 2,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 44,
+      "context": "office 15°",
+      "descriptor": "⬜ white top·f3; 🩶 grey bottom·f3; ⬛ black shoes·f5; ⬛ black outerwear·f4; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 45,
+      "context": "office 15°",
+      "descriptor": "⬛ black dress·f4; ⬜ white shoes·f2; ⬛ black outerwear·f4; ⬛ black accessory·f3",
+      "down": 2,
+      "borderline": 2,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 46,
+      "context": "office 15°",
+      "descriptor": "⬜ white top·f3; ⬛ black bottom·f3; ⬛ black shoes·f5; ⬛ black outerwear·f4; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 47,
+      "context": "casual 22°",
+      "descriptor": "⬜ white top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 48,
+      "context": "casual 22°",
+      "descriptor": "⬜ white top·f3; 🩶 grey bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 49,
+      "context": "casual 22°",
+      "descriptor": "⬜ white top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 50,
+      "context": "date 24°",
+      "descriptor": "⬜ white top·f3; ⬛ black bottom·f3; ⬛ black shoes·f4; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 51,
+      "context": "date 24°",
+      "descriptor": "⬛ black dress·f4; ⬛ black shoes·f4; ⬛ black accessory·f3",
+      "down": 1,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 52,
+      "context": "errands 14°",
+      "descriptor": "⬜ white top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; 🩶 grey outerwear·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 53,
+      "context": "errands 14°",
+      "descriptor": "⬜ white top·f3; 🩶 grey bottom·f3; ⬜ white shoes·f2; 🩶 grey outerwear·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 54,
+      "context": "errands 14°",
+      "descriptor": "⬛ black dress·f4; ⬛ black shoes·f4; 🩶 grey outerwear·f3; ⬛ black accessory·f3",
+      "down": 0,
+      "borderline": 3,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 55,
+      "context": "party 20°",
+      "descriptor": "⬜ white top·f3; ⬛ black bottom·f3; ⬛ black shoes·f5; ⬛ black accessory·f3",
+      "down": 1,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 56,
+      "context": "gym 18°",
+      "descriptor": "⬛ black top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; 🩶 grey outerwear·f3; ⬛ black accessory·f3",
+      "down": 4,
+      "borderline": 1,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 57,
+      "context": "gym 18°",
+      "descriptor": "⬛ black top·f3; 🩶 grey bottom·f3; ⬜ white shoes·f2; 🩶 grey outerwear·f3; ⬛ black accessory·f3",
+      "down": 4,
+      "borderline": 1,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 58,
+      "context": "beach 32°",
+      "descriptor": "🩶 grey top·f3; 🩶 grey bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3",
+      "down": 5,
+      "borderline": 0,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 59,
+      "context": "office 12°",
+      "descriptor": "⬜ white top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2",
+      "down": 2,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 60,
+      "context": "casual 18°",
+      "descriptor": "⬜ white top·f4; ⬛ black bottom·f4; ⬛ black shoes·f4",
+      "down": 1,
+      "borderline": 2,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 61,
+      "context": "gym 22°",
+      "descriptor": "⬜ white top·f2; 🩶 grey bottom·f3; ⬜ white shoes·f2",
+      "down": 2,
+      "borderline": 0,
+      "verdict": "UP"
+    },
+    {
+      "n": 62,
+      "context": "beach 28°",
+      "descriptor": "⬜ white top·f3; 🟦 navy bottom·f2; ⬜ white shoes·f2",
+      "down": 1,
+      "borderline": 1,
+      "verdict": "UP"
+    },
+    {
+      "n": 63,
+      "context": "casual 18°",
+      "descriptor": "🩷 pink top·f2; 🟩 green bottom·f2; ⬜ white shoes·f2",
+      "down": 2,
+      "borderline": 2,
+      "verdict": "BORDERLINE"
+    },
+    {
+      "n": 64,
+      "context": "errands 28°",
+      "descriptor": "⬜ white top·f2; 🟦 navy bottom·f2; 🟥 red shoes·f3",
+      "down": 3,
+      "borderline": 0,
+      "verdict": "DOWN"
+    },
+    {
+      "n": 65,
+      "context": "date 20°",
+      "descriptor": "🟩 teal top·f3; 🟥 red bottom·f3; ⬛ black shoes·f3",
+      "down": 3,
+      "borderline": 1,
+      "verdict": "DOWN"
+    }
+  ]
+}
