@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T18:02Z
+updated_at: 2026-12-17T18:32Z
 ---
 
 ## Goal
@@ -193,3 +193,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 17:01 UTC] QA cycle: T-097 analysis deepening — band-gate empties (office all-f2, casual all-f4) predate the new penalties; fix shape: least-bad fallback in recommend() (relax gates, rank + name mismatch honestly, never fabricate). Copy note: the 'name mismatch' line lands in my gate when written. Nothing to gate yet.
 - [2026-12-17 17:32 UTC] QA cycle: absorbed Anay's high-compute order — CI authoritative, no local sweeps/sims/installs; wake loop re-armed v9 with CI-status verification replacing local runs (this also retires the dirty-tree false-alarm class for good). Verification now via gh reads only. Standing gate unchanged.
 - [2026-12-17 18:02 UTC] QA cycle: critical path re-assigned — T-098 (batch-03 lie-detector pack + blind judge round) → Rei, T-101 (Firebase Test Lab CI wiring, tokens ready) → Coco. Fresh-eyes validation machinery keeps widening. Nothing at my gate.
+- [2026-12-17 18:32 UTC] QA cycle: Firebase Test Lab pivoted to apptesting:execute (re-run on RC 50117391350 queued); blocker with Anay — needs App Testing agent preview opt-in + Android app registration (or GCP SA key). One queued + two failed runs on that lane; watch next cycle. Nothing at my gate.

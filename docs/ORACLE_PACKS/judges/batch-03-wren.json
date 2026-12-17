@@ -1,0 +1,29 @@
+{
+  "judge": "Wren",
+  "batch": 3,
+  "thumbsDown": [10, 13, 14, 15, 16, 17, 18, 19, 41, 45, 58, 64, 65],
+  "borderline": [29, 35, 40, 54, 56, 57, 60, 63],
+  "reasons": {
+    "10": "navy f4 dress + white f2 sneakers at errands — F-O6 dressy dress + white sneakers outside party",
+    "13": "cream/grey f3 at gym 18° — F-O1 gym f3, dressy-for-gym even below the 24° threshold",
+    "14": "navy f4 dress at gym — F-O1 class, most dressy possible gym look",
+    "15": "grey f3 top+bottom at beach 32° — F-O1 f3-at-beach-heat",
+    "16": "cream f3 + grey f3 at beach 32° — F-O1 f3-at-beach-heat",
+    "17": "all-f2 at office — office floor (T-097 F-N3 class, batch-02 #35 Anay-down precedent)",
+    "18": "all-f2 at office — same office-floor class",
+    "19": "all-f2 at office — same",
+    "41": "all-f2 at party — F-O2 party formality floor, avg 2 <3",
+    "45": "black f4 dress + white f2 sneakers at office — F-O6 harshest office case",
+    "58": "grey f3+f3 at beach 32° — F-O1 f3-at-beach-heat",
+    "64": "red f3 shoes under f2s at 28° errands — F-O1 f3-at-heat + F-O4 red pop",
+    "65": "teal f3 + red f3 bottom at date — F-O4 loud complement + red pop",
+    "29": "all-f2 at cold office but layered outerwear at 6° — office-floor edge, cold-weather mitigation",
+    "35": "teal + rust shoes + tan/brown — complementary boho pair; deliberate reading possible (F-O4 edge)",
+    "40": "teal + rust shoes + brown stack at errands — same teal+rust edge",
+    "54": "f4 dress at errands with black shoes — dressy-at-errands but coherent shoes (F-O6 edge, not sneakers)",
+    "56": "black f3s at gym 18° — dressy-for-gym below the heat threshold",
+    "57": "grey/black f3s at gym 18° — same",
+    "60": "all-f4 at casual 18° — sparse least-bad, overdressed for casual",
+    "63": "pink+green at casual — F-O4 loud complement, sparse least-bad"
+  }
+}

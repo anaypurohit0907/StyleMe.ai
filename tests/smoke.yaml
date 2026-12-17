@@ -1,0 +1,7 @@
+tests:
+  - displayName: App launches without crashing
+    id: launch-smoke
+    steps:
+      - goal: Launch the app and wait for the first screen to load
+        hint: Dismiss any system permission dialogs or intro popups if they appear. Do not sign in or create an account.
+        finalScreenAssertion: The app is showing its first usable screen (onboarding, camera setup, or home) with no crash or error dialog visible.

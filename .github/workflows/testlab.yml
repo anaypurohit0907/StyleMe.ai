@@ -1,19 +1,26 @@
 name: Firebase Test Lab
 
+# T-101 — phone-free device smoke via Firebase App Testing agent.
+# FIREBASE_TOKEN is a Firebase CI token: it authenticates firebase-tools
+# (apptesting:execute), NOT gcloud. Classic Test Lab robo lives in
+# `gcloud firebase test android run` and needs a GCP service account key.
+# Preview caveat: the App Testing agent must be opted into in the Firebase
+# console for the project; if not, the run fails with a clear API error.
+
 on:
   workflow_dispatch:
     inputs:
       run_id:
         description: "Android APK workflow run id (verified artifact, same run_id as publish)"
         required: true
+      app_id:
+        description: "Firebase Android app id (optional; auto-resolved from project)"
+        required: false
+        default: ""
       device:
         description: "Test Lab device matrix entry"
         required: false
-        default: "model=Pixel6,version=33,locale=en_US,orientation=portrait"
-      type:
-        description: "Test type (robo)"
-        required: false
-        default: "robo"
+        default: "model=shiba,version=34,locale=en_US,orientation=portrait"
 
 permissions:
   actions: read
@@ -25,13 +32,14 @@ concurrency:
 
 jobs:
   testlab:
-    name: Test Lab robo (remote device)
+    name: App Testing smoke (remote device)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
       - name: Download APK from verified android.yml run
+        id: apk
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -42,7 +50,6 @@ jobs:
           test -n "$APK"
           ls -lh "$APK"
           echo "apk=$APK" >> "$GITHUB_OUTPUT"
-        id: apk
 
       - uses: actions/setup-node@v4
         with:
@@ -51,44 +58,53 @@ jobs:
       - name: Install Firebase CLI
         run: npm install -g firebase-tools
 
-      - name: Resolve Firebase project
+      - name: Resolve Firebase project + Android app id
         id: project
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          APP_ID_INPUT: ${{ inputs.app_id }}
         run: |
           set -euo pipefail
           project="$(firebase projects:list --token "$FIREBASE_TOKEN" --json 2>/dev/null | jq -r '.. | .projectId? // empty' | head -1 || true)"
           if [ -z "$project" ]; then
-            echo "::error::No Firebase project visible to FIREBASE_TOKEN — create one (firebase projects:create) or add FIREBASE_PROJECT_ID"
+            echo "::error::No Firebase project visible to FIREBASE_TOKEN — create one or add FIREBASE_PROJECT_ID"
+            exit 1
+          fi
+          app_id="$APP_ID_INPUT"
+          if [ -z "$app_id" ]; then
+            app_id="$(firebase apps:list ANDROID --project "$project" --token "$FIREBASE_TOKEN" --json 2>/dev/null | jq -r '.. | .appId? // empty | select(type=="string") | select(startswith("1:"))' | head -1 || true)"
+          fi
+          if [ -z "$app_id" ]; then
+            echo "::error::No Android app registered in Firebase project $project — register the StyleMe Android app (or pass app_id input)"
             exit 1
           fi
           echo "project=$project" >> "$GITHUB_OUTPUT"
-          echo "Firebase project: \`$project\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "app_id=$app_id" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Firebase Test Lab / App Testing"
+            echo "- project: \`$project\`"
+            echo "- app: \`$app_id\`"
+            echo "- APK: \`${{ steps.apk.outputs.apk }}\` (from android run ${{ inputs.run_id }})"
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Run Test Lab robo
-        id: robo
+      - name: Run App Testing smoke
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
           PROJECT: ${{ steps.project.outputs.project }}
+          APP_ID: ${{ steps.project.outputs.app_id }}
         run: |
           set -euo pipefail
-          rm -rf /tmp/testlab-results
-          mkdir -p /tmp/testlab-results
-          if firebase test android run \
+          rm -rf /tmp/testlab-results && mkdir -p /tmp/testlab-results
+          if firebase apptesting:execute "${{ steps.apk.outputs.apk }}" \
             --token "$FIREBASE_TOKEN" \
             --project "$PROJECT" \
-            --app "${{ steps.apk.outputs.apk }}" \
-            --type "${{ inputs.type }}" \
-            --device "${{ inputs.device }}" \
-            --timeout 10m \
-            --results-dir /tmp/testlab-results \
-            --results-history-name "styleme-rc-${{ inputs.run_id }}" 2>&1 | tee /tmp/testlab.log; then
-            echo "status=success" >> "$GITHUB_OUTPUT"
-            echo "## Test Lab robo: PASS" >> "$GITHUB_STEP_SUMMARY"
+            --app "$APP_ID" \
+            --test-dir ./tests \
+            --test-devices "${{ inputs.device }}" 2>&1 | tee /tmp/testlab.log; then
+            echo "## App Testing smoke: PASS" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "status=failed" >> "$GITHUB_OUTPUT"
-            echo "## Test Lab robo: FAILED" >> "$GITHUB_STEP_SUMMARY"
-            echo "::error::Test Lab run failed — see log (T-101 Spark-vs-Blaze caveat)"
+            echo "## App Testing smoke: FAILED" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::App Testing run failed — see log (preview opt-in / project app registration caveats in T-101)"
             exit 1
           fi
 
