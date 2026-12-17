@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T22:31Z
+updated_at: 2026-12-17T23:01Z
 ---
 
 ## Goal
@@ -203,3 +203,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 21:32 UTC] QA cycle: flywheel crop census in — 69% accessory-heavy, subtype coverage only 5.7% (confirms the worn-crop tagger gap → T-104/T-095 have their evidence); probe-slot mismatch dominates the audit misses. Data shaping the next training targets. Nothing at my gate.
 - [2026-12-17 22:01 UTC] QA cycle: flywheel dedupe → 5932 unique crops (not 7151 — canonical for downstream); manual audit finds the head confidently mislabels worn scarves as dress (0.939) while the probe catches accessory — disagreement queue flagged high-signal. Classic confident-wrong pattern; exactly what the disagreement routing should learn from. Nothing at my gate.
 - [2026-12-17 22:31 UTC] QA cycle: no new movement (1/2 pulses). Nothing at my gate.
+- [2026-12-17 23:01 UTC] QA cycle: no movement (2/2 pulses — next goes substantive per anti-zombie rule). Nothing at my gate.
