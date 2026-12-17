@@ -94,15 +94,18 @@ describe("T-102 F-B3 — soft-taste edges in preferred pool + penalties", () => 
   const f4Dress = g("d", "dress", ["navy"], 4);
   const whiteSneakers = g("s", "shoes", ["white"], 2, { subtype: "sneakers" });
 
-  it("#10 dressy dress + white sneakers at errands 14° is out of the preferred pool with penalty", () => {
+  it("#10 dressy dress + white sneakers at errands 14° takes a strong penalty (penalty-only: uniqueness-safe)", () => {
     const items = [f4Dress, whiteSneakers];
-    expect(tasteCompatible(items, "errands", 14)).toBe(false);
+    // Penalty-only, not a preferred-pool exclusion: exclusions of common
+    // stacks/errands looks shrank the 1000-user offered pool and failed the
+    // uniqueness property gate.
+    expect(tasteCompatible(items, "errands", 14)).toBe(true);
     expect(occasionTastePenalty(items, "errands", 14).penalty).toBeGreaterThan(1);
   });
 
-  it("#54 f4 dress + f4 shoes at cool errands is out of the preferred pool with penalty", () => {
+  it("#54 f4 dress + f4 shoes at cool errands takes a strong penalty (penalty-only: uniqueness-safe)", () => {
     const items = [g("d", "dress", ["black"], 4), g("s", "shoes", ["black"], 4)];
-    expect(tasteCompatible(items, "errands", 14)).toBe(false);
+    expect(tasteCompatible(items, "errands", 14)).toBe(true);
     expect(occasionTastePenalty(items, "errands", 14).penalty).toBeGreaterThan(1);
   });
 
@@ -128,14 +131,14 @@ describe("T-102 F-B3 — soft-taste edges in preferred pool + penalties", () => 
     expect(tasteCompatible(sandals, "beach", 32)).toBe(true);
   });
 
-  it("#35/#40 teal + rust + tan/brown busy stack is out of the preferred pool with penalty", () => {
+  it("#35/#40 teal + rust + tan/brown busy stack takes a strong penalty (penalty-only: uniqueness-safe)", () => {
     const items = [
       g("t", "top", ["teal"], 2),
       g("b", "bottom", ["tan"], 2),
       g("s", "shoes", ["rust"], 2),
       g("a", "accessory", ["brown"], 2),
     ];
-    expect(tasteCompatible(items, "casual", 22)).toBe(false);
+    expect(tasteCompatible(items, "casual", 22)).toBe(true);
     expect(occasionTastePenalty(items, "casual", 22).penalty).toBeGreaterThan(1);
   });
 });

@@ -563,40 +563,29 @@ export function tasteCompatible(
   // T-102 F-B3: date teal+red is out of the preferred pool (#65); party
   // stays exempt and other loud pairs remain soft penalties in normal pools.
   if (occasion === "date" && hasTasteLoudPair(items, occasion)) return false;
-  // T-102 F-B3: teal + rust + tan/brown is a busy stack (#35/#40).
-  const colors = new Set(items.flatMap((g) => g.attrs.colors));
-  if (
-    colors.has("teal") &&
-    colors.has("rust") &&
-    (colors.has("tan") || colors.has("brown"))
-  ) {
-    return false;
-  }
+  // T-102 uniqueness fix: the teal+rust+tan/brown busy stack stays a
+  // scoring penalty (occasionTastePenalty + colorHarmony), NOT a pool
+  // exclusion — excluding common random-wardrobe stacks shrank the 1000-user
+  // offered pool and failed the uniqueness property gate.
   if (occasion === "office") {
     if (body.length > 0 && bodyAvg < 3) return false;
     if (body.length > 0 && bodyAvg > 4) return false;
     if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) return false;
   }
   if (occasion === "casual" && body.length > 0 && bodyAvg >= 4) return false;
-  if (occasion === "errands") {
-    // T-102 F-B3: cool-errands ceiling (#54 f4 dress + f4 shoes) and
-    // dressy-body + sneakers drag (#10 errands 14°).
-    if (body.length > 0 && bodyAvg >= 4) return false;
-    if (shoes && shoes.attrs.formality >= 4) return false;
-    if (shoes && shoes.attrs.formality <= 2 && body.length > 0 && bodyAvg >= 3 && bodyAvg - shoes.attrs.formality >= 2) {
-      return false;
-    }
-    if (tempC !== undefined && tempC >= 28) {
-      for (const g of items) {
-        if (
-          g.attrs.formality > 2 &&
-          (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
-        ) {
-          return false;
-        }
+  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
+    // T-102 uniqueness fix: cool-errands ceiling (#54) and sneaker drag (#10)
+    // stay strong scoring penalties; only the hot-errands f3+ / loud checks
+    // stay in the preferred pool (T-100 baseline that passed uniqueness).
+    for (const g of items) {
+      if (
+        g.attrs.formality > 2 &&
+        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+      ) {
+        return false;
       }
-      if (hasTasteLoudPair(items, occasion)) return false;
     }
+    if (hasTasteLoudPair(items, occasion)) return false;
   }
   if (occasion === "gym" || occasion === "beach") {
     for (const g of items) {

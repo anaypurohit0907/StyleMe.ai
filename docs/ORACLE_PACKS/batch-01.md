@@ -18,58 +18,59 @@ _Office week, tailored pieces, neutral core + one accent._
 | 8 | date 18° | 🟨 cream top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 3.29 | The formality sits right for date. A quiet monochrome anchor, an all-neutral monochrome. |
 | 9 | date 18° | ⬛ black dress·f4; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.31 | A quiet monochrome anchor, an all-neutral monochrome, black and brown together. The formality sits right for date. |
 | 10 | errands 26° | 🟨 cream top·f3; 🩶 grey bottom·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | 1.64 | A quiet monochrome anchor, an all-neutral monochrome. Structured pieces at outdoor heat, the temperature is just right. |
-| 11 | party 14° | ⬜ white top·f4; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.69 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for party. |
-| 12 | party 14° | ⬜ white top·f4; 🩶 grey bottom·f4; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.69 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for party. |
+| 11 | errands 26° | ⬛ black dress·f4; ⬜ white shoes·f2; 🟫 brown accessory·f3 | -8.40 | The formality leans away from errands. too dressy for errands. Structured pieces at outdoor heat, dark structured pieces in the sun, the temperature is just right. |
+| 12 | party 14° | ⬜ white top·f4; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.69 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for party. |
+| 13 | party 14° | ⬜ white top·f4; 🩶 grey bottom·f4; 🟫 brown shoes·f4; 🟫 tan outerwear·f3; 🟫 brown accessory·f3 | 2.69 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for party. |
 
 ## Street
 _Relaxed fits, sneakers, hoodies, denim._
 
 | # | Context | Pieces (swatch · slot · formality) | Score | Engine reason |
 |---|---|---|---|---|
-| 13 | office 16° | ⬜ white top·f2; 🟦 blue bottom·f2; 🟨 cream shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | -0.52 | The formality leans away from office. too casual for the office. The color count stays clean. |
-| 14 | office 16° | 🟧 rust top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | -0.84 | The formality leans away from office. too casual for the office. The color count stays clean. |
-| 15 | office 16° | ⬜ white top·f2; 🟦 blue bottom·f2; ⬜ white shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | -0.52 | The formality leans away from office. too casual for the office. The color count stays clean. |
-| 16 | casual 22° | ⬜ white top·f2; 🟦 blue bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f2 | 2.71 | The color count stays clean. The formality sits right for casual. |
-| 17 | casual 22° | 🟧 rust top·f2; ⬛ black bottom·f2; ⬛ black shoes·f2; ⬛ black accessory·f2 | 2.71 | The color count stays clean. The formality sits right for casual. |
-| 18 | casual 22° | ⬜ white top·f2; 🟦 blue bottom·f2; ⬛ black shoes·f2; ⬛ black accessory·f2 | 2.71 | The color count stays clean. The formality sits right for casual. |
-| 19 | date 18° | ⬜ white top·f2; 🟦 blue bottom·f2; ⬛ black shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | 2.02 | The color count stays clean. A relaxed top balances the regular bottom. |
-| 20 | errands 26° | 🟧 rust top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f2 | 2.71 | The color count stays clean. The formality sits right for errands. |
-| 21 | beach 30° | ⬜ white top·f2; 🩶 grey bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f2 | 3.51 | The formality sits right for beach. A quiet monochrome anchor, an all-neutral monochrome. |
-| 22 | beach 30° | ⬛ black top·f2; 🩶 grey bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f2 | 3.43 | The formality sits right for beach. A quiet monochrome anchor, an all-neutral monochrome. |
-| 23 | office 6° | 🟧 rust top·f2; ⬛ black bottom·f2; 🟨 cream shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | -0.70 | The formality leans away from office. too casual for the office. The color count stays clean. |
+| 14 | office 16° | ⬜ white top·f2; 🟦 blue bottom·f2; 🟨 cream shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | -0.52 | The formality leans away from office. too casual for the office. The color count stays clean. |
+| 15 | office 16° | 🟧 rust top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | -0.84 | The formality leans away from office. too casual for the office. The color count stays clean. |
+| 16 | office 16° | ⬜ white top·f2; 🟦 blue bottom·f2; ⬜ white shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | -0.52 | The formality leans away from office. too casual for the office. The color count stays clean. |
+| 17 | casual 22° | ⬜ white top·f2; 🟦 blue bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f2 | 2.71 | The color count stays clean. The formality sits right for casual. |
+| 18 | casual 22° | 🟧 rust top·f2; ⬛ black bottom·f2; ⬛ black shoes·f2; ⬛ black accessory·f2 | 2.71 | The color count stays clean. The formality sits right for casual. |
+| 19 | casual 22° | ⬜ white top·f2; 🟦 blue bottom·f2; ⬛ black shoes·f2; ⬛ black accessory·f2 | 2.71 | The color count stays clean. The formality sits right for casual. |
+| 20 | date 18° | ⬜ white top·f2; 🟦 blue bottom·f2; ⬛ black shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | 2.02 | The color count stays clean. A relaxed top balances the regular bottom. |
+| 21 | errands 26° | 🟧 rust top·f2; ⬛ black bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f2 | 2.71 | The color count stays clean. The formality sits right for errands. |
+| 22 | beach 30° | ⬜ white top·f2; 🩶 grey bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f2 | 3.51 | The formality sits right for beach. A quiet monochrome anchor, an all-neutral monochrome. |
+| 23 | beach 30° | ⬛ black top·f2; 🩶 grey bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f2 | 3.43 | The formality sits right for beach. A quiet monochrome anchor, an all-neutral monochrome. |
+| 24 | office 6° | 🟧 rust top·f2; ⬛ black bottom·f2; 🟨 cream shoes·f2; ⬛ black outerwear·f2; ⬛ black accessory·f2 | -0.70 | The formality leans away from office. too casual for the office. The color count stays clean. |
 
 ## All-neutral
 _Black/white/cream/grey only — tests whether the engine finds variety without color._
 
 | # | Context | Pieces (swatch · slot · formality) | Score | Engine reason |
 |---|---|---|---|---|
-| 24 | office 16° | ⬛ black top·f3; ⬛ black bottom·f3; 🟫 tan shoes·f3; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
-| 25 | office 16° | ⬛ black top·f3; 🩶 grey bottom·f3; 🟫 tan shoes·f3; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
-| 26 | office 16° | ⬛ black dress·f4; 🟫 tan shoes·f3; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 2.79 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
-| 27 | casual 22° | ⬛ black top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
-| 28 | casual 22° | ⬛ black top·f3; ⬛ black bottom·f3; 🟫 tan shoes·f3; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
-| 29 | casual 22° | ⬛ black top·f3; 🟨 cream bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
-| 30 | date 18° | ⬛ black top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 3.29 | The formality sits right for date. A quiet monochrome anchor, an all-neutral monochrome. |
-| 31 | date 18° | ⬛ black dress·f4; ⬛ black shoes·f4; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 2.61 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for date. |
-| 32 | date 18° | ⬛ black top·f3; ⬛ black bottom·f3; ⬛ black shoes·f4; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 3.29 | The formality sits right for date. A quiet monochrome anchor, an all-neutral monochrome. |
-| 33 | errands 26° | ⬜ white top·f3; 🟨 cream bottom·f2; 🟫 tan shoes·f3; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for errands. |
-| 34 | errands 26° | ⬜ white top·f3; 🩶 grey bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for errands. |
+| 25 | office 16° | ⬛ black top·f3; ⬛ black bottom·f3; 🟫 tan shoes·f3; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
+| 26 | office 16° | ⬛ black top·f3; 🩶 grey bottom·f3; 🟫 tan shoes·f3; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 3.23 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
+| 27 | office 16° | ⬛ black dress·f4; 🟫 tan shoes·f3; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 2.79 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for office. |
+| 28 | casual 22° | ⬛ black top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
+| 29 | casual 22° | ⬛ black top·f3; ⬛ black bottom·f3; 🟫 tan shoes·f3; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
+| 30 | casual 22° | ⬛ black top·f3; 🟨 cream bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for casual. |
+| 31 | date 18° | ⬛ black top·f3; ⬛ black bottom·f3; ⬜ white shoes·f2; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 3.29 | The formality sits right for date. A quiet monochrome anchor, an all-neutral monochrome. |
+| 32 | date 18° | ⬛ black dress·f4; ⬛ black shoes·f4; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 2.61 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for date. |
+| 33 | date 18° | ⬛ black top·f3; ⬛ black bottom·f3; ⬛ black shoes·f4; ⬛ black outerwear·f3; ⬛ black accessory·f3 | 3.29 | The formality sits right for date. A quiet monochrome anchor, an all-neutral monochrome. |
+| 34 | errands 26° | ⬜ white top·f3; 🟨 cream bottom·f2; 🟫 tan shoes·f3; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for errands. |
 | 35 | errands 26° | ⬜ white top·f3; 🟨 cream bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f3 | 2.78 | A quiet monochrome anchor, an all-neutral monochrome. The formality sits right for errands. |
-| 36 | gym 24° | 🩶 grey top·f2; 🟨 cream bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f3 | 3.10 | The formality sits right for gym. A quiet monochrome anchor, an all-neutral monochrome. |
+| 36 | errands 26° | ⬛ black dress·f4; 🟫 tan shoes·f3; ⬛ black accessory·f3 | -0.90 | The formality leans away from errands. too dressy for errands. A quiet monochrome anchor, an all-neutral monochrome. |
+| 37 | gym 24° | 🩶 grey top·f2; 🟨 cream bottom·f2; ⬜ white shoes·f2; ⬛ black accessory·f3 | 3.10 | The formality sits right for gym. A quiet monochrome anchor, an all-neutral monochrome. |
 
 ## Eclectic
 _Color, pattern, mixed formality — the hard case._
 
 | # | Context | Pieces (swatch · slot · formality) | Score | Engine reason |
 |---|---|---|---|---|
-| 37 | office 16° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.26 | The color count stays clean. The formality sits right for office. |
-| 38 | office 16° | 🟧 orange dress·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 2.82 | The color count stays clean. The formality sits right for office. |
-| 39 | office 16° | 🟧 rust top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.08 | The color count stays clean. The formality sits right for office. |
-| 40 | casual 22° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟩 teal accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
-| 41 | casual 22° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
-| 42 | casual 22° | 🟧 orange dress·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.73 | The color count stays clean. The formality sits right for casual. |
-| 43 | date 18° | 🟧 rust top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.59 | The formality sits right for date. The color count stays clean, tonal layering in the same family, warm tones stacked over earthy neutrals. |
+| 38 | office 16° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.26 | The color count stays clean. The formality sits right for office. |
+| 39 | office 16° | 🟧 orange dress·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 2.82 | The color count stays clean. The formality sits right for office. |
+| 40 | office 16° | 🟧 rust top·f3; 🟦 navy bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 3.08 | The color count stays clean. The formality sits right for office. |
+| 41 | casual 22° | 🟩 teal top·f2; 🟩 green bottom·f2; 🟫 tan shoes·f2; 🟩 teal accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
+| 42 | casual 22° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
+| 43 | casual 22° | 🟧 orange dress·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.73 | The color count stays clean. The formality sits right for casual. |
+| 44 | date 18° | 🟧 rust top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.59 | The formality sits right for date. The color count stays clean, tonal layering in the same family, warm tones stacked over earthy neutrals. |
 
-**Total outfits:** 43 across 4 wardrobes.
+**Total outfits:** 44 across 4 wardrobes.
 
 _Generated by `ml/scripts/oracle_packs.ts` (T-081). Thumb-downs become T-077/T-078 findings._
