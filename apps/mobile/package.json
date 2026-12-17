@@ -4,6 +4,7 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/ui": "~58.0.27",
+    "@sentry/react-native": "~8.28.1",
     "@styleme/design": "*",
     "@styleme/engine": "*",
     "@styleme/schema": "*",

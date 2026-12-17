@@ -1,6 +1,7 @@
-const { getDefaultConfig } = require("expo/metro-config");
+const { getSentryExpoConfig } = require("@sentry/react-native/metro");
 
-const config = getDefaultConfig(__dirname);
+// Sentry serializer assigns Debug IDs to bundles/source maps.
+const config = getSentryExpoConfig(__dirname);
 // MobileCLIP ships as an ONNX asset; Metro doesn't know the extension by default.
 config.resolver.assetExts.push("onnx");
 
