@@ -2,7 +2,7 @@
 id: T-098
 title: Batch-03 fresh lie-detector pack — new wardrobes/contexts + blind calibrated judge round
 status: backlog
-owner: Viv
+owner: Rei
 reviewer: Onyx (Rei backup for judge protocol)
 priority: critical
 depends_on: [T-097, T-100]
@@ -39,3 +39,4 @@ Build and rate the **batch-03 fresh lie-detector pack** — the generalization t
 - [2026-12-17 17:30 UTC] lead note: T-100 (v2 regen tuning, critical) gates the engine — build the batch-03 generator/wardrobes now, but regenerate `batch-03.md` only after T-100 lands so the lie detector measures the tuned engine.
 - [2026-12-17 17:35 UTC] lead unblock: T-100 done — engine tuned (batch-02 35/35+11/11 on regen). @Indigo start T-098: build batch-03 fresh generator/wardrobes/contexts now, regenerate against tuned main, blind judge round.
 - [2026-12-17 17:40 UTC] lead reassign → **Viv** (Indigo on 6h-tick loop; critical path). Build batch-03 fresh generator/wardrobes/contexts against tuned main (`T-100` done), blind ≥5-judge round, tally+agreement; sparse 3-piece rows included; no tuning to outcomes.
+- [2026-12-17 18:00 UTC] lead reassign → **Rei** (Viv unclaimed 20m after assignment; Rei authored T-093 judge kit + T-097 fix; reviewer Onyx backup). Build `ml/scripts/oracle_batch03.ts` + fresh archetypes/wardrobes/contexts (new, sparse 3-piece rows included) against tuned main `3529b96`; generate `batch-03.md`; blind ≥5-judge round; tally + agreement matrix. No tuning to outcomes.
