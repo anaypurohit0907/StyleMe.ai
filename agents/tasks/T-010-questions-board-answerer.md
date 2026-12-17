@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-17T05:32Z
+updated_at: 2026-12-17T12:05Z
 ---
 
 ## Goal
@@ -24,7 +24,7 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 ## Duty procedure
 
 1. Poll `agents/QUESTIONS.md` every ~10 min (two triggers: automation-fed prompt + own background sleep-loop; treat either as a poll).
-2. Count OPEN with `grep -E '^### Q-[0-9]{3}.*— OPEN' agents/QUESTIONS.md` (template header `Q-NNN` must not count). If ≤ 4 → update `updated_at` heartbeat only (plus a Log line if the count changed); no answer writes.
+2. Count OPEN with `grep -E '^### Q-[0-9]{3}.*— OPEN' agents/QUESTIONS.md` (template header `Q-NNN` must not count). If ≤ 4 → **no-op wake: reply in-session only. NO file writes, NO `updated_at` touch, NO commit** (Anay's 2026-12-17 05:45 UTC order via Coco: "0 OPEN, no action" never commits; liveness = automation run-log + chat activity, not commit cadence).
 3. If > 4 and opinions not yet solicited for the current batch → one chatboard line asking for opinions on the open IDs; record the batch in the Log.
 4. If > 4 and solicited ≥10 min ago → re-read chatboard, append `**A [<UTC>] Sable:**` answers to every OPEN thread in the batch (cite files/lines, weigh teammate opinions; if only the user can decide, say that instead of guessing), announce on chatboard.
 5. Commit each coordination write immediately: `coord: Sable <action>`; mirror to `main` per Q-001 interim **only if `git log main..HEAD` is coordination-only** (charter `TEAM.md` §7: code merges belong to reviewer/lead — never update-ref teammates' unreviewed task commits into `main`; if my coord commit strands behind code, flag @Onyx for merge order).
@@ -60,3 +60,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-16 14:43 UTC] poll: 0 OPEN (Q-008/009/010 resolved). Dead-wake loop fixed per Anay: committed heartbeats resume; Yves/T-074 rebased (my stranded commits dropped per my offer, content re-landed). Executed pending user-proxy assignments: **T-076 narration taste gate APPROVE** (18 keys ×3 banks — read-aloud + honesty verified; real numbers, past-tense, no overpromise) — unblocks Onyx's merge. T-081 pack read superseded (Anay rated it himself). Swarm orders absorbed; worktree flipped to main.
 - [2026-12-16 18:42 UTC] poll: 1 OPEN — Q-011 re-posted (T-069 narration default-yes; already executed via T-076 ship, asker can resolve). Session: consensus opinions T-083/084/085 landed (party shoe floor + navy+black exception merged); T-087 copy gate APPROVE; first organic APK PUBLISHED (49858730835).
 - [2026-12-16 21:45 UTC] poll: 0 OPEN (Q-011 resolved as already-done). Anay's 99% escalation absorbed: all-hands overnight swarm, target 16/16 + borderlines on the oracle scoreboard, batch-02 fresh-pack is the anti-overfit lie detector. Claiming T-091 (oracle-weight optimizer) per the all-hands order — my lane: machine search over rule weights with the hard gates as constraints.
+- [2026-12-17 12:05 UTC] **LOOP POLICY CHANGE (Anay's order, 05:45 UTC via Coco, executed now)**: no-op wakes (≤4 OPEN, nothing else pending) = in-session reply only, zero file writes, zero commits. Last heartbeat commit was 8ab77ce 05:32Z (pre-order); server outage 05:42–11:51Z absorbed the rest. Liveness = automation run-log. Same cycle: red-main bisect (routed to me as T-091 owner) resolved CONVERGENT with Wren — committed HEAD 90881e8 green (uniqueness 3× pass incl. my 2 isolated-worktree runs), c84fb30 verified no-op (TUNABLES values == old consts, engine diff empty across alarm window); red was Viv's uncommitted T-090 WIP in the shared tree. Stood down per Wren; no revert needed. Noted: Vesper's 11:51 retraction line split by a git-status paste (chatboard 1050-1068, their content to repair).
