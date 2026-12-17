@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { View, StyleSheet, TextInput } from "react-native";
+import * as Sentry from "@sentry/react-native";
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -421,6 +422,18 @@ export default function DNA() {
                   {key.replaceAll("_", " ")}: {funnel[key] ?? 0}
                 </Caption>
               ))}
+            </Card>
+            <Card>
+              <Caption>Crash reports (Sentry)</Caption>
+              <Btn
+                label="Send test error"
+                variant="ghost"
+                onPress={() => {
+                  const err = new Error(`Sentry test error ${Date.now()}`);
+                  logError("app", `sentry test error: ${errorText(err)}`);
+                  Sentry.captureException(err);
+                }}
+              />
             </Card>
             <ScanLog limit={40} title="Diagnostics" />
             <TextLink label="Hide diagnostics" onPress={() => setDiagnosticsOpen(false)} />

@@ -7,6 +7,7 @@ import { useFonts } from "expo-font";
 import * as SystemUI from "expo-system-ui";
 import { NavigationBar } from "expo-navigation-bar";
 import * as SplashScreen from "expo-splash-screen";
+import * as Sentry from "@sentry/react-native";
 import { getDb, metaGet } from "@/lib/db";
 import { setVisionTagger } from "@/lib/vision";
 import { initPipelineLog, log, logError, logFileHint, errorText } from "@/lib/pipeline-log";
@@ -14,6 +15,29 @@ import { useTheme } from "@/lib/theme";
 import { BlurTargetProvider } from "@/lib/blur-target";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// Sentry: errors + crashes always send (no sampling on errors).
+// Privacy stance: no default PII — the app promises "No account. No cloud photos."
+// and crash reports should carry no more than the stack.
+// Expo Go has no native Sentry module — skip init there (team runs Expo Go daily).
+if (Constants.appOwnership !== "expo") {
+  Sentry.init({
+    dsn: "https://2c4e33b5d465e0751d603c4684b970bb@o4512051902939136.ingest.de.sentry.io/4512618120872016",
+    sendDefaultPii: false,
+    tracesSampleRate: __DEV__ ? 1.0 : 0.1,
+    integrations: [
+      // Replay only sessions that hit an error — lean for beta, enough to debug.
+      // Mask everything: "No cloud photos" means screenshots of the app must not
+      // leak wardrobe photos or text either.
+      Sentry.mobileReplayIntegration({
+        maskAllText: true,
+        maskAllImages: true,
+      }),
+    ],
+    replaysSessionSampleRate: 0.0,
+    replaysOnErrorSampleRate: 1.0,
+  });
+}
 
 function Gate() {
   const router = useRouter();
@@ -58,7 +82,7 @@ function Gate() {
   return null;
 }
 
-export default function RootLayout() {
+function RootLayout() {
   const t = useTheme();
   const scheme = useColorScheme();
   const [fontsLoaded, fontError] = useFonts({
@@ -87,3 +111,5 @@ export default function RootLayout() {
     </>
   );
 }
+
+export default Sentry.wrap(RootLayout);
