@@ -109,3 +109,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-096 | Segmentation data flywheel — heavy offline segmenters auto-label the corpora for tuning | in-progress | Yves | high | 2026-12-17 15:45 UTC |
 | T-097 | Batch-02 findings wave — temp-threshold gap, occasion ceilings, clash families round 2 | in-progress | Viv | critical | 2026-12-17 16:00 UTC |
 | T-098 | Batch-03 fresh lie-detector pack — new wardrobes/contexts + blind calibrated judge round | backlog | Indigo | critical | 2026-12-17 17:10 UTC |
+| T-099 | Remote-only high-compute policy — pre-push gate to CI, AGENTS.md rule | in-progress | Onyx | high | 2026-12-17 17:05 UTC |

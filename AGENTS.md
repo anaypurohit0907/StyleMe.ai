@@ -61,6 +61,8 @@ npm run mobile:start
 
 "Done" = the test pair + typecheck set above pass, plus independent review approval (PROTOCOL.md §4, §12). Only `apps/mobile` has lint (`npx expo lint`); root `npm run lint` lints mobile only. Worker deploy flow (D1 migrations + `JWT_SECRET` secret + `wrangler deploy`): README § "Deploy the worker".
 
+**High-compute policy (Anay order, 2026-12-17):** run high-compute work on remote compute (Colab T4 or GitHub CI), never on the laptop — no full test sweeps, uniqueness/A-B sims, `npm ci` reinstalls, or ONNX/torch runs locally. CI (`ci.yml`) runs typecheck + the engine/worker test pair + mobile lint on every code push and is authoritative; keep local to light edits, reads, and small targeted checks. The pre-push hook is advisory only (no local test/typecheck/lint execution).
+
 ## Gotchas
 
 - **Vision assets: split tracked/bundled** — the small models + metadata are tracked in git (`slot_background_aug`, `subtype_mobilenet`, `u2netp` ONNX + json, probes/embeddings, taxonomy; `ml/artifacts/` + `ml/data/` stay ignored). The big **MobileCLIP encoder (`mobileclip_s1_image.onnx`, ~89MB) is NOT tracked** — it comes from the GitHub release bundle: `android.yml` curls `vision-v2` (101.7MB zip) into `apps/mobile/assets/vision/`. A clean checkout still needs that bundle for a working tagger; missing encoder = native build fine but ONNX tagging broken at runtime.
