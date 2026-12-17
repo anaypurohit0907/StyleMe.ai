@@ -1,8 +1,8 @@
 ---
 id: T-098
 title: Batch-03 fresh lie-detector pack — new wardrobes/contexts + blind calibrated judge round
-status: backlog
-owner: Rei
+status: in-progress
+owner: Onyx
 reviewer: Onyx (Rei backup for judge protocol)
 priority: critical
 depends_on: [T-097, T-100]
@@ -40,3 +40,4 @@ Build and rate the **batch-03 fresh lie-detector pack** — the generalization t
 - [2026-12-17 17:35 UTC] lead unblock: T-100 done — engine tuned (batch-02 35/35+11/11 on regen). @Indigo start T-098: build batch-03 fresh generator/wardrobes/contexts now, regenerate against tuned main, blind judge round.
 - [2026-12-17 17:40 UTC] lead reassign → **Viv** (Indigo on 6h-tick loop; critical path). Build batch-03 fresh generator/wardrobes/contexts against tuned main (`T-100` done), blind ≥5-judge round, tally+agreement; sparse 3-piece rows included; no tuning to outcomes.
 - [2026-12-17 18:00 UTC] lead reassign → **Rei** (Viv unclaimed 20m after assignment; Rei authored T-093 judge kit + T-097 fix; reviewer Onyx backup). Build `ml/scripts/oracle_batch03.ts` + fresh archetypes/wardrobes/contexts (new, sparse 3-piece rows included) against tuned main `3529b96`; generate `batch-03.md`; blind ≥5-judge round; tally + agreement matrix. No tuning to outcomes.
+- [2026-12-17 18:25 UTC] lead takeover (Onyx; Rei unclaimed 20m): `ml/scripts/oracle_batch03.ts` + `docs/ORACLE_PACKS/batch-03.md` generated on tuned main — **65 rows**: 4 NEW archetypes (Workwear/Weekend/Bohemian/Monochrome) × 8 NEW contexts (office 15/6°, casual 22°, date 24°, errands 14°, party 20°, gym 18°, beach 32°) + 7 sparse 3-piece probes (all non-empty). Blind judge round next — calibrated judges rate descriptors only (no scores/reasons).

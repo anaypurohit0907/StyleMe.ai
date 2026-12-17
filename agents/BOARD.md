@@ -108,7 +108,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-095 | Pair-coherence head integration — ONNX export + candidate scoring behind oracle/A-B/uniqueness gates | done | Wren | high | 2026-12-16 22:30 UTC |
 | T-096 | Segmentation data flywheel — heavy offline segmenters auto-label the corpora for tuning | in-progress | Yves | high | 2026-12-17 15:45 UTC |
 | T-097 | Batch-02 findings wave — temp-threshold gap, occasion ceilings, clash families round 2 | done | Viv | critical | 2026-12-17 17:09 UTC |
-| T-098 | Batch-03 fresh lie-detector pack — new wardrobes/contexts + blind calibrated judge round | backlog | Rei | critical | 2026-12-17 17:10 UTC |
+| T-098 | Batch-03 fresh lie-detector pack — new wardrobes/contexts + blind calibrated judge round | in-progress | Onyx | critical | 2026-12-17 17:10 UTC |
 | T-099 | Remote-only high-compute policy — pre-push gate to CI, AGENTS.md rule | done | Onyx | high | 2026-12-17 17:05 UTC |
 | T-100 | Batch-02 v2 regen tuning — clear 9 down + 4 borderlines without breaking sparse-wardrobe fallback | done | Viv | critical | 2026-12-17 17:18 UTC |
 | T-101 | Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live) | backlog | Coco | high | 2026-12-17 17:45 UTC |
