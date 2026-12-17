@@ -1,0 +1,16 @@
+{
+  "judge": "Coco",
+  "batch": 3,
+  "thumbsDown": [13, 14, 15, 16, 17, 18, 19, 29, 35, 40, 41, 56, 57, 58, 59, 61, 63, 64, 65],
+  "borderline": [10, 11, 42, 43, 45, 54, 60, 62],
+  "reasons": {
+    "10": "f4 navy dress + f2 white sneakers at errands — dressy/street formality gap",
+    "11": "f3 tan shoes under f4 top + f4 trousers at party — one notch under the floor",
+    "42": "all-rust/brown heavy warm stack at the gym — cohesive but reads heavy, not wrong",
+    "43": "pink beach dress is right; brown f2 shoes at 32° reads heavy/autumnal (F-O5)",
+    "45": "f4 black dress + f2 white sneakers at office — deliberate streetwear or accidental mismatch",
+    "54": "f4 dress + f4 shoes at errands — overdressed for the occasion",
+    "60": "f4 everything at casual 18° — dressy shoes pull it smart-casual",
+    "62": "f3 top at 28° beach sits right under the 30° heat threshold"
+  }
+}
