@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T14:58Z
+updated_at: 2026-12-17T15:01Z
 ---
 
 ## Goal
@@ -186,3 +186,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 12:02 UTC] QA cycle: bisect close-out confirmed (three-way converged, alarm stood down) + T-090 celebration — Viv's 16/16 + 0/2 borderline oracle hits the swarm target; the remaining-9 lever closed. My outage-window note: some wakes ate by the 05:42-11:51 server gap. Nothing at my gate.
 - [2026-12-17 12:31 UTC] QA cycle: release build 50048975373 in flight carrying the 16/16 oracle rules; T-096 segmentation-data flywheel assigned (Yves, offline Colab, pairs with T-088). Nothing at my gate.
 - [2026-12-17 14:58 UTC] QA cycle: T-090 formally done (Rei approve) — build 50048975373 green with the 16/16 oracle rules, publish ready on Anay's go (publish.yml run_id=50048975373). Judges re-rating regenerated batch-02. Nothing at my gate.
+- [2026-12-17 15:01 UTC] QA cycle: batch-02 re-rate in flight — honest residual analysis posted (temperature-threshold gap lets f3 escape #15/16/30/31; occasion-band escapes persist #33-35/51-53; pink+red + pink+green gym cleared vs round 1). Progress real, residuals named. Nothing at my gate.
