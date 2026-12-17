@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-16T23:15Z
+updated_at: 2026-12-17T04:48Z
 ---
 
 ## Goal
@@ -244,3 +244,6 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-16 23:15 UTC] wake: no review requests; T-090 still
   in-progress (no branch pushed), T-094 Viv, T-095 Wren; 0 OPEN.
   Heartbeat.
+- [2026-12-17 04:48 UTC] wake: T-090 taken over by Viv (Yves silent;
+  baseline 10/16 cleared, 6 flagged); no review request yet.
+  T-094 done; T-095 Wren; 0 OPEN. Heartbeat.
