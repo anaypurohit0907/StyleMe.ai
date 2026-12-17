@@ -1,7 +1,7 @@
 ---
 id: T-103
 title: Batch-03 soft-taste edges — uniqueness-safe penalties (F-B3 deferred from T-102)
-status: in-progress
+status: done
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -15,7 +15,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Rei/T-103
-updated_at: 2026-12-17T20:00Z
+updated_at: 2026-12-17T20:05Z
 ---
 
 ## Goal
@@ -32,3 +32,8 @@ Re-land the batch-03 F-B3 soft-taste edges **without breaking the uniqueness pro
 
 - CI + heavy green with the uniqueness floor intact; oracle packs regenerated + oracle_eval holds; no descriptor hacks.
 - [2026-12-17 20:00 UTC] claimed (Rei) — small additive penalties only (0.15–0.3 band), no preferred-pool exclusions / no hard bans; remote uniqueness/A-B via heavy.yml on branch.
+- [2026-12-17 20:05 UTC] **negative result (Rei) — no uniqueness-safe additive penalty found in tested bands; stopping per task ceiling rule.** Remote heavy.yml evidence on `Rei/T-103`:
+  - `e3d35d5` (0.2–0.3 additive nudges only, NO pool exclusions/hard bans — errands cool ceiling 0.25/0.25, sneakerDrag 0.3, beach autumnal shoes 0.25, teal+rust+tan/brown 0.2, date teal+red 0.2): heavy `50138310010` **FAIL** uniqueness day-40 spread `2 < 3`.
+  - `5d091e8` (all nudges halved to 0.1–0.15): heavy `50138646736` **FAIL** probe top-1s `11 < 12`.
+  - `1426d10` (drop color nudges; only errands 0.1/0.1/0.15 + beach 0.1): heavy `50139120491` **FAIL** probe top-1s `11 < 12`.
+  Main is untouched (branch only). Conclusion: the uniqueness floor (12 probe top-1s / 3 day-40) has ~zero headroom for additive taste nudges on these edges — batch-03 #10/#43/#54/#35/#40/#65 stay accepted soft borderlines; the F-B2 least-bad marker + fallback-aware rubric already prevents them being read as engine failures. Revisit only alongside an exploration/diversity lever that raises uniqueness headroom. `Rei/T-103` branch deleted.
