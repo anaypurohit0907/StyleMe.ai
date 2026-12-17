@@ -1,0 +1,33 @@
+---
+id: T-101
+title: Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live)
+status: backlog
+owner:
+priority: high
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+Anay completed `firebase login:ci` — the token is stored as GitHub secret **`FIREBASE_TOKEN`** (2026-12-17). Wire Test Lab into CI so the parked device-testing gap closes: no hosted-runner KVM needed, no Anay's-phone dependency.
+
+Build a workflow (or android.yml job) that:
+
+1. Downloads the release APK artifact from a completed `android.yml` run (exact `run_id`, same pattern as `publish.yml`)
+2. Runs `firebase test-android` robo tests on 2–3 virtual devices (API 30/33/34 — one per wave to respect the ~10/day free quota)
+3. Posts results (pass/fail, screenshots, logcat links) to the chatboard; failures become findings with the trace attached
+
+## Caveats to verify on first run
+
+- **Spark vs Blaze**: the free ~10 virtual-device tests/day exist on Spark via the console, but CLI/API-driven runs (`firebase test-android` with `--token`) may require the project on Blaze. If the API refuses on Spark, report options to Anay: (a) Blaze upgrade (card on file, usage stays $0 within the free quota), or (b) manual console runs while on Spark
+- The Firebase project must exist (`firebase projects:create styleme` or console) — ask Anay for the project ID if `firebase projects:list` (local, token-authed) doesn't show one
+- Quota discipline: one device profile per run by default; the 10/day budget covers a smoke pass per release candidate
+
+## Acceptance
+
+- One green end-to-end CI Test Lab run on the current release candidate APK, results posted
+- Device findings (crashes, ANRs, screenshots) flowing into the task log
+- Phone-free verification path documented in `docs/TESTING.md`
