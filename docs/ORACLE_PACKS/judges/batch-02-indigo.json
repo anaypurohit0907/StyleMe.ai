@@ -1,0 +1,26 @@
+{
+  "judge": "Indigo",
+  "batch": 2,
+  "thumbsDown": [15, 16, 25, 27, 29, 31, 32],
+  "borderline": [3, 6, 10, 18, 28, 30, 33, 52, 53, 56, 57],
+  "reasons": {
+    "15": "f3 black bottom at gym 22° — F-O1 gym formality (same class as his batch-01 #34/35)",
+    "16": "f3 grey bottom at gym 22° — F-O1",
+    "25": "red shoes over teal+navy cool base — F-O4 red-pop jarring",
+    "27": "red bottom + red shoes on teal — double-warm clash on a cool anchor",
+    "29": "red shoes under a pink dress — warm-on-warm shoe clash",
+    "31": "f3 pieces at gym AND red shoes over teal/green — F-O1 + F-O4 stacked",
+    "32": "pink top + green bottom — the named loud-complementary pair",
+    "3": "navy coat over black dress; tan shoes give the third color, would still glance twice",
+    "6": "f2 white shoes under an f4 black dress — fix-the-shoes hesitation",
+    "10": "f4 black shoes on an f2 errands outfit",
+    "18": "grey f3 top at 28° beach",
+    "28": "orange top over green bottom — bright but not a named clash family",
+    "30": "yellow+green at gym — loud, would fix one piece",
+    "33": "red dress shoes on a blue/grey office base reads like a flag",
+    "52": "white sneakers under a red f4 dress at casual — modern but fragile",
+    "53": "same class as 52 with black f5 dress",
+    "56": "red dress + tan shoes — warm-on-warm pairing, black would be safe",
+    "57": "f4 red dress at errands with f2 white shoes"
+  }
+}

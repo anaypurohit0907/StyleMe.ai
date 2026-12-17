@@ -1,0 +1,32 @@
+{
+  "judge": "Indigo",
+  "batch": 1,
+  "thumbsDown": [
+    3,
+    10,
+    11,
+    19,
+    21,
+    32,
+    34,
+    35,
+    36,
+    37,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48
+  ],
+  "borderline": [
+    6,
+    31
+  ],
+  "reasons": {
+    "19": "called autumnal-at-beach (F-O5) but Anay upped it \u2014 f2 casual rust reads relaxed, not heavy",
+    "21": "same F-O5 over-read; cream shoes lighten the stack"
+  }
+}
