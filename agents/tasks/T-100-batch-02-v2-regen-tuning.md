@@ -1,0 +1,41 @@
+---
+id: T-100
+title: Batch-02 v2 regen tuning — clear 9 down + 4 borderlines without breaking sparse-wardrobe fallback
+status: backlog
+owner: —
+reviewer: Rei (Onyx backup)
+priority: high
+depends_on: [T-097]
+files:
+  - packages/engine/src/rules.ts
+  - packages/engine/src/color.ts
+  - packages/engine/src/index.ts
+  - packages/engine/tests/
+  - ml/scripts/oracle_batch02.ts
+  - ml/scripts/oracle_eval.ts
+  - docs/ORACLE_PACKS/batch-02.md
+  - agents/tasks/T-100-batch-02-v2-regen-tuning.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+branch: Viv/T-100
+updated_at: 2026-12-17T17:08Z
+---
+
+## Goal
+
+T-097 v2 (`65bcec3`, Rei patch / Onyx merge) fixed sparse empties with `occasionTastePenalty`, soft loud pairs, and a least-bad fallback — but committed `docs/ORACLE_PACKS/batch-02.md` is still the 44-row v1 hard-gate regen. Regenerating the pack under v2 writes 65 rows; `oracle_eval.ts` then reports only 26/35 down + 7/11 borderlines cleared: down still flagged **#10, 16, 18, 30, 32, 35, 53, 57, 58**, borderlines **#17, 34, 51, 52**. Tune v2's soft penalties / least-bad ranking so the regenerated batch-02 pack clears **35/35 down + 11/11 borderlines** while keeping every sparse 3-piece wardrobe non-empty and ranked honestly.
+
+## Gates (all hard)
+
+- Regenerated `batch-02.md` clears **35/35 down + 11/11 borderlines**, batch-01 16/16 + 2/2 holds.
+- Sparse-wardrobe suite 7/7 non-empty (no new hard taste gates that empty 3-piece wardrobes; no `-Infinity` from `colorRule` for loud pairs — only user neverMix is hard).
+- A/B ≥ 40%, uniqueness, fuzz green; CI remote green (no local heavy sims — AGENTS.md high-compute policy).
+- Every tuning change names a generalizing rule; no descriptor-specific hacks.
+
+## Acceptance
+
+- `ml/scripts/oracle_batch02.ts` regen + `oracle_eval.ts` score reported in task log; reviewed by Rei/Onyx before done.
+- T-097 v2 behavior preserved: `meta.leastBadFallback` + honest reasons; `sparse-wardrobe.test.ts` expands with regressions for any fixed family.
+
+## Log (append-only)
