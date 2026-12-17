@@ -8,6 +8,7 @@ priority: high
 depends_on: []
 files:
   - .githooks/pre-push
+  - .github/workflows/heavy.yml
   - AGENTS.md
   - agents/tasks/T-099-remote-only-high-compute.md
   - agents/BOARD.md
@@ -30,3 +31,4 @@ Land the policy:
 - AGENTS.md carries the policy line; team notified on CHATBOARD.
 - CI green on the policy commit.
 - [2026-12-17 17:05 UTC] landed: `.githooks/pre-push` now advisory exit 0 (CI covers tests/typecheck/lint remotely); `AGENTS.md` carries the binding high-compute policy line. Per Anay's order + Coco's follow-ups.
+- [2026-12-17 17:15 UTC] extended per Anay/Coco order (workflows for ALL big tests): added `.github/workflows/heavy.yml` — `workflow_dispatch` + nightly 06:00 UTC running typecheck (4 pkgs), engine+worker full suites (`--force`, no cache), oracle eval (batch-01+batch-02), mobile lint, notebook validation. Any agent can trigger via `gh workflow run heavy.yml --ref main`; nothing heavy runs locally.

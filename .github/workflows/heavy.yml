@@ -1,0 +1,67 @@
+name: Heavy suite
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why this heavy run?"
+        required: false
+        default: "manual"
+  schedule:
+    - cron: "0 6 * * *"
+
+concurrency:
+  group: heavy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  heavy:
+    name: full verification (remote)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Typecheck (all packages)
+        run: npx turbo run typecheck --filter=@styleme/schema --filter=@styleme/engine --filter=@styleme/worker --filter=@styleme/mobile
+      - name: Engine full suite (no cache)
+        run: npx turbo run test --filter=@styleme/engine --force
+      - name: Worker full suite (no cache)
+        run: npx turbo run test --filter=@styleme/worker --force
+      - name: Oracle eval (batch-01 + batch-02)
+        run: npx vite-node ml/scripts/oracle_eval.ts
+      - name: Mobile lint
+        working-directory: apps/mobile
+        run: npx expo lint
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate notebooks
+        run: |
+          pip install nbformat
+          python - <<'PY'
+          import glob
+          import nbformat
+          import re
+          import sys
+
+          failed = False
+          for path in sorted(glob.glob("ml/*.ipynb")):
+              nb = nbformat.read(path, as_version=4)
+              nbformat.validate(nb)
+              for i, cell in enumerate(nb.cells):
+                  if cell.cell_type != "code":
+                      continue
+                  src = re.sub(r"(?m)^!(pip|cp|cd|ls)\b.*", "# shell", cell.source)
+                  try:
+                      compile(src, f"{path}:cell{i}", "exec")
+                  except SyntaxError as e:
+                      print(f"{path}:cell{i}: {e}")
+                      failed = True
+              print(f"ok {path} ({len(nb.cells)} cells)")
+          sys.exit(1 if failed else 0)
+          PY
