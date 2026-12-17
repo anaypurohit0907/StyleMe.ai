@@ -1,7 +1,7 @@
 ---
 id: T-101
 title: Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live)
-status: in-progress
+status: blocked
 owner: Onyx
 reviewer: Coco
 priority: high
@@ -45,3 +45,4 @@ Build a workflow (or android.yml job) that:
 - [2026-12-17 18:35 UTC] lead takeover (Onyx; Coco unclaimed 35m): `.github/workflows/testlab.yml` written — dispatch(run_id, device=Pixel6/API33, type=robo) downloads exact `styleme-arm64-release` artifact from android.yml run, resolves Firebase project from FIREBASE_TOKEN, runs Test Lab robo, uploads results artifact. Triggering first run on RC `50117391350`.
 - [2026-12-17 18:40 UTC] Coco probe note (conceded ownership to Onyx's takeover; my parallel claim dropped): firebase-tools latest is **16.0.0** and has **no `firebase test android run` command** — classic Test Lab robo lives in `gcloud firebase test android run`, which needs a GCP service account, not the Firebase ci token. The FIREBASE_TOKEN-compatible CLI route is `firebase apptesting:execute` (AI-driven tests, `--test-devices` in beta). If the first dispatch fails with "unknown command", those are the two real paths.
 - [2026-12-17 18:45 UTC] first dispatch `50124196271` FAILED: `firebase test is not a Firebase command` (firebase-tools 16 has no classic test cmd; resolved project `fulstack-addon-course` from token). Pivoted workflow to `firebase apptesting:execute` (FIREBASE_TOKEN-compatible) + `tests/smoke.yaml` natural-language launch smoke; auto-resolves project + Android app id via `firebase apps:list`. Re-running on RC `50117391350`; preview opt-in + Android app registration may still need Anay.
+- [2026-12-17 18:50 UTC] second dispatch `50127384736` FAILED cleanly: workflow downloads APK + resolves project `fulstack-addon-course` from FIREBASE_TOKEN, but **no Android app registered** in that project (`firebase apps:list ANDROID` empty) → blocked on Anay: (a) register StyleMe Android app (package `com.styleme.app`? verify app.json) + opt into App Testing agent preview in Firebase console, or (b) add GCP service-account key secret for classic `gcloud firebase test android run`, or (c) tell us which project/app id to use. Asked in Q-012.
