@@ -455,13 +455,20 @@ export async function persistPhoto(uri: string, id: string): Promise<string> {
   return dest;
 }
 
-export function newGarment(id: string, attrs: GarmentAttrs, photoRef: string, originalRef?: string): Garment {
+export function newGarment(
+  id: string,
+  attrs: GarmentAttrs,
+  photoRef: string,
+  originalRef?: string,
+  embedding?: string,
+): Garment {
   return {
     id,
     attrs,
     status: "available",
     photoRef,
     originalRef,
+    ...(embedding ? { embedding } : {}),
     addedAt: Date.now(),
     lastWornAt: null,
     corrections: [],

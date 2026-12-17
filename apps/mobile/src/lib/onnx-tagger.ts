@@ -76,6 +76,25 @@ function normalize(v: number[]): number[] {
   return v.map((x) => x / n);
 }
 
+/** Uint8Array -> base64 (RN-safe: no Buffer dependency). */
+function b64FromBytes(bytes: Uint8Array): string {
+  let bin = "";
+  const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + CH));
+  }
+  if (typeof btoa === "function") return btoa(bin);
+  const lookup = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const b0 = bytes[i]!, b1 = bytes[i + 1] ?? 0, b2 = bytes[i + 2] ?? 0;
+    out += lookup[b0 >> 2]! + lookup[((b0 & 3) << 4) | (b1 >> 4)]!;
+    out += bytes[i + 1] === undefined ? "=" : lookup[((b1 & 15) << 2) | (b2 >> 6)]!;
+    out += bytes[i + 2] === undefined ? "=" : lookup[b2 & 63]!;
+  }
+  return out;
+}
+
 function topLabels(logits: number[], labels: string[], k = 3): string {
   const max = Math.max(...logits);
   const exps = logits.map((x) => Math.exp(x - max));
@@ -296,6 +315,8 @@ class OnnxTagger implements VisionTagger {
   private slotSession: Promise<import("onnxruntime-react-native").InferenceSession> | null = null;
   /** Confidence of the last tag() call — read by tagWithConfidence(). */
   private lastSlotConfidence = 0;
+  /** b64(raw LE float32) of the last tag() call's 512-d MobileCLIP embedding — T-095. */
+  lastEmbedding: string | undefined;
 
   private load(): Promise<import("onnxruntime-react-native").InferenceSession> {
     if (!this.session) {
@@ -382,6 +403,9 @@ class OnnxTagger implements VisionTagger {
   async tag(uri: string): Promise<GarmentAttrs> {
     const start = Date.now();
     this.lastSlotConfidence = 0;
+    // T-095 (Onyx review): clear at tag start — a failed tag must never
+    // persist the previous garment's embedding into the next save.
+    this.lastEmbedding = undefined;
     log("tag", `start ${uri.split("/").pop() ?? uri}`);
     try {
       const loadStart = Date.now();
@@ -398,6 +422,10 @@ class OnnxTagger implements VisionTagger {
       const out = await session.run({ pixels: tensor });
       const first = Object.values(out)[0];
       const e = normalize(Array.from(first.data as Float32Array));
+      // T-095: persist the 512-d embedding (b64 raw LE float32) for the
+      // engine's pair-coherence head — same format the worker stores.
+      const ebuf = new Float32Array(e);
+      this.lastEmbedding = b64FromBytes(new Uint8Array(ebuf.buffer, ebuf.byteOffset, ebuf.byteLength));
       log("tag", `mobileclip embedding done (${Date.now() - start}ms)`);
 
       let slot = (applyProbe(e, "slot") ?? zeroShot(e, "slot") ?? "top") as Slot;
@@ -461,6 +489,7 @@ class OnnxTagger implements VisionTagger {
       };
     } catch (e) {
       this.lastSlotConfidence = 0;
+      this.lastEmbedding = undefined;
       logError("tag", `FAILED, mock fallback: ${errorText(e)}`);
       return mockTagger.tag(uri);
     }

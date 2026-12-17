@@ -15,6 +15,7 @@ import type {
 } from "@styleme/schema";
 import { colorHarmony, reasonSentence, SLOT_MASS } from "./color";
 import { TUNABLES } from "./tunables";
+import { pairCoherence } from "./coherence";
 
 export interface RuleScore {
   score: number;
@@ -772,3 +773,16 @@ export const RULES: { name: string; weightKey: keyof EngineWeights; fn: Rule }[]
   { name: "preference", weightKey: "preference", fn: preferenceRule },
   { name: "occasion", weightKey: "occasion", fn: occasionRule },
 ];
+
+// T-095: pair-coherence is a soft additive signal, not a weighted rule —
+// garment embeddings are optional metadata (absent on pre-T-095 wardrobes),
+// so it must not take a seat in the fixed rule registry. Applied directly
+// in recommend() after the rule loop, silent (score 0) without embeddings.
+// Centered: P(pair) calibrated on balanced co-worn-vs-random training, so
+// 0.5 is neutral; ±0.2 at the extremes keeps this a reorder-nudge, not a
+// gate.
+export function coherenceAdjustment(items: Garment[]): { score: number; text?: string } {
+  const res = pairCoherence(items);
+  if (res.score === 0) return { score: 0 };
+  return { score: (res.score - 0.5) * 0.4, text: res.text };
+}
