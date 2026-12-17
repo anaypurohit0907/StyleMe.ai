@@ -314,7 +314,10 @@ export function colorHarmony(
     score -= WARM_GROUNDED_STACK_PENALTY;
     notes.push("warm tones stacked over earthy neutrals");
   }
-  if (occasion !== undefined && occasion !== "party" && occasion !== "date") {
+  // T-097 F-N4 (softened in sparse-wardrobe fix): loud complementary
+  // families take a strong penalty, never disqualify. Party is the color-play
+  // occasion; date allows all but teal+red (harsh enough to penalize there).
+  if (occasion !== undefined && occasion !== "party") {
     const LOUD_PAIRS: [ColorName, ColorName][] = [
       ["pink", "green"],
       ["orange", "green"],
@@ -322,6 +325,7 @@ export function colorHarmony(
       ["teal", "red"],
     ];
     for (const [a, b] of LOUD_PAIRS) {
+      if (occasion === "date" && !(a === "teal" && b === "red")) continue;
       if (unique.includes(a) && unique.includes(b)) {
         score -= LOUD_COMPLEMENT_PENALTY;
         notes.push(`${a} and ${b} read as a loud complementary clash`);

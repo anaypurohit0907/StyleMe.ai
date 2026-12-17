@@ -82,27 +82,8 @@ export const colorRule: Rule = (items, rc) => {
     (p) => [p.colorA, p.colorB] as [ColorName, ColorName],
   );
   const res = colorHarmony(colors, slotByColor, neverMix, rc.wardrobeHasNeutral, rc.context.occasion);
-  // T-097 F-N4: loud complementary families are disqualified outside the
-  // color-play occasions (date/party): orange+green, yellow+green,
-  // pink+green, teal+red — Anay batch-02. Teal+red is harsh enough to
-  // disqualify on date too.
-  if (rc.context.occasion !== "party") {
-    const LOUD_BANNED: [ColorName, ColorName][] = [
-      ["pink", "green"],
-      ["orange", "green"],
-      ["yellow", "green"],
-      ["teal", "red"],
-    ];
-    for (const [a, b] of LOUD_BANNED) {
-      if (
-        colors.includes(a) &&
-        colors.includes(b) &&
-        (rc.context.occasion !== "date" || (a === "teal" && b === "red"))
-      ) {
-        return { score: -Infinity, text: `${a} and ${b} read as a loud complementary clash.` };
-      }
-    }
-  }
+  // T-097 sparse-wardrobe fix: loud complementary pairs are strong penalties
+  // inside colorHarmony, never -Infinity here (only user neverMix disqualifies).
   return { score: res.score, text: res.text, neverMix: res.neverMixViolation ?? undefined };
 };
 
@@ -187,23 +168,30 @@ export const formalityRule: Rule = (items, rc) => {
     }
   }
 
+  // T-097 sparse-wardrobe fix: occasion formality floors/ceilings are strong
+  // penalties, not hard candidate rejections — a sparse wardrobe still gets
+  // its least-bad outfit ranked down instead of a silent empty screen.
+  const taste = occasionTastePenalty(items, rc.context.occasion, rc.context.weather.tempC);
+  score -= taste.penalty;
+  const tasteNote = taste.notes.length > 0 ? ` ${taste.notes[0]}.` : "";
+
   // Smart-casual mix: exactly one deliberate off-band piece, rest clean —
   // the chasm pair is a mismatch, never the rewarded twist.
   if (dev2 === 1 && over2 === 0 && avgDev <= 1.0 && !chasm) {
     score += TUNABLES.twistBonus;
     return {
       score,
-      text: `One deliberate twist keeps the ${rc.context.occasion} look interesting.`,
+      text: `One deliberate twist keeps the ${rc.context.occasion} look interesting.${tasteNote}`,
     };
   }
   if (chasm) {
     return {
       score,
-      text: `Sneakers with dress trousers read as a mismatch for ${rc.context.occasion}.`,
+      text: `Sneakers with dress trousers read as a mismatch for ${rc.context.occasion}.${tasteNote}`,
     };
   }
-  if (avgDev <= 0.75) return { score, text: `The formality sits right for ${rc.context.occasion}.` };
-  return { score, text: `The formality leans away from ${rc.context.occasion}.` };
+  if (avgDev <= 0.75) return { score, text: `The formality sits right for ${rc.context.occasion}.${tasteNote}` };
+  return { score, text: `The formality leans away from ${rc.context.occasion}.${tasteNote}` };
 };
 
 // ---------------------------------------------------------------------------
@@ -487,45 +475,16 @@ export function occasionCompatible(items: Garment[], occasion: Occasion, tempC?:
   }
   const avg = wSum > 0 ? sum / wSum : 0;
   const bodyAvg = bodyN > 0 ? bodySum / bodyN : 0;
+  // Out-of-band remains a hard gate (T-079 fuzz: street-level formality is
+  // never recommended at office). The T-097 sparse-wardrobe fix targets the
+  // NEW T-097 gates only; these two pre-existing band rejections stay.
   if (avg < band.min - 0.75 || avg > band.max + 0.75) return false;
-  // T-097 F-N2/F-N3: body-look floor/ceiling on the dressed occasions.
-  // The weighted average alone laundered all-f2 sporty sets at the office
-  // and f5 evening looks at casual/errands; gate the body look itself.
-  if (occasion === "office" && bodyN > 0 && bodyAvg < 3) return false;
-  if (occasion === "office" && bodyN > 0 && bodyAvg > 4) return false;
-  if (occasion === "casual" && bodyN > 0 && bodyAvg >= 4) return false;
-  // T-097 F-N2/F-N3: a dress with f5 heels at the office reads evening.
-  if (occasion === "office") {
-    const dress = items.find((g) => g.attrs.slot === "dress");
-    const shoes = items.find((g) => g.attrs.slot === "shoes");
-    if (dress && shoes && shoes.attrs.formality >= 5) return false;
-  }
-  // T-097 F-N2: errands at scorching heat (>=28°) — an f3+ body or shoe is
-  // overdressed even when the weighted average sits in-band.
-  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
-    for (const g of items) {
-      if (
-        g.attrs.formality > 2 &&
-        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
-      ) {
-        return false;
-      }
-    }
-  }
+  // T-097 sparse-wardrobe fix: the office/casual/errands/hot-gym/beach
+  // formality floors & ceilings live in `occasionTastePenalty` (scoring),
+  // NOT here — hard rejects emptied sparse 3-piece wardrobes. Only true
+  // impossibilities stay hard: gym/beach dress bans and smart shoes.
   if (occasion === "gym" && dressFormality !== null) return false;
   if (occasion === "beach" && dressFormality !== null && dressFormality > 2) return false;
-  // T-097 F-N1: gym/beach are low-formality occasions — an f3+ top, bottom,
-  // dress or shoe is wrong at 22°/28° too (no longer a >=24/>=30 scope).
-  if (occasion === "gym" || occasion === "beach") {
-    for (const g of items) {
-      if (
-        g.attrs.formality > 2 &&
-        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
-      ) {
-        return false;
-      }
-    }
-  }
   // T-078 F4: smart shoes never belong at gym/beach, regardless of the
   // outfit's average formality (dress shoes + shorts + tee averaged in-band).
   if (occasion === "gym" || occasion === "beach") {
@@ -550,6 +509,71 @@ export function occasionCompatible(items: Garment[], occasion: Occasion, tempC?:
     if (shoes && shoes.attrs.formality < 3) return false;
   }
   return true;
+}
+
+/**
+ * T-097 F-N1/F-N2/F-N3 — occasion formality floors/ceilings as strong
+ * scoring penalties. Converted from hard `occasionCompatible` gates in the
+ * sparse-wardrobe fix (Rei review): taste wrongness ranks an outfit down,
+ * it must never empty a 3-piece wardrobe.
+ */
+export function occasionTastePenalty(
+  items: Garment[],
+  occasion: Occasion,
+  tempC?: number,
+): { penalty: number; notes: string[] } {
+  const notes: string[] = [];
+  let penalty = 0;
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  const bodyAvg = body.length > 0 ? body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length : 0;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const pushNote = (note: string) => {
+    if (!notes.includes(note)) notes.push(note);
+  };
+
+  if (occasion === "office") {
+    if (body.length > 0 && bodyAvg < 3) {
+      penalty += 1.6;
+      pushNote("too casual for the office");
+    }
+    if (body.length > 0 && bodyAvg > 4) {
+      penalty += 1.2;
+      pushNote("too dressed up for the office");
+    }
+    if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) {
+      penalty += 1.6;
+      pushNote("evening heels read too formal for the office");
+    }
+  }
+  if (occasion === "casual" && body.length > 0 && bodyAvg >= 4) {
+    penalty += 1.6;
+    pushNote("too dressy for casual");
+  }
+  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
+    for (const g of items) {
+      if (
+        g.attrs.formality > 2 &&
+        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+      ) {
+        penalty += 1.2;
+        pushNote("overdressed for hot errands");
+      }
+    }
+  }
+  if (occasion === "gym" || occasion === "beach") {
+    for (const g of items) {
+      if (
+        g.attrs.formality > 2 &&
+        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+      ) {
+        penalty += 1.0;
+        pushNote(`dressed-up pieces for ${occasion}`);
+      }
+    }
+  }
+  return { penalty, notes };
 }
 
 // ---------------------------------------------------------------------------
