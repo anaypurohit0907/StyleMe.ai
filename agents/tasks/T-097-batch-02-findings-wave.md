@@ -1,7 +1,7 @@
 ---
 id: T-097
 title: Batch-02 findings wave — temperature-threshold gap, occasion ceilings, clash families round 2
-status: in-progress
+status: done
 owner: Viv
 reviewer: Rei (Onyx backup)
 priority: critical
@@ -21,7 +21,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Viv/T-097
-updated_at: 2026-12-17T16:00Z
+updated_at: 2026-12-17T17:09Z
 ---
 
 ## Goal

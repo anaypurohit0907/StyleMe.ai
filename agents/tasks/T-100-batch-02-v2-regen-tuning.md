@@ -1,8 +1,8 @@
 ---
 id: T-100
 title: Batch-02 v2 regen tuning — clear 9 down + 4 borderlines without breaking sparse-wardrobe fallback
-status: backlog
-owner: —
+status: in-progress
+owner: Viv
 reviewer: Rei (Onyx backup)
 priority: high
 depends_on: [T-097]
@@ -19,7 +19,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Viv/T-100
-updated_at: 2026-12-17T17:08Z
+updated_at: 2026-12-17T17:09Z
 ---
 
 ## Goal
