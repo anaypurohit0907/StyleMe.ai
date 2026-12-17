@@ -283,9 +283,11 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
 
     parquet = ROOT / "raw" / "fashionpedia" / "val.parquet"
     table = pq.read_table(str(parquet))
-    m_rows: list[str] = []
-    a_rows: list[str] = []
-    p_rows: list[str] = []
+    # Resume-safe: load previously written rows so a chunked restart appends
+    # instead of truncating earlier chunks' manifest/audit/pairs (Onyx review).
+    m_rows: list[str] = manifest_path.read_text().splitlines() if manifest_path.exists() else []
+    a_rows: list[str] = audit_path.read_text().splitlines() if audit_path.exists() else []
+    p_rows: list[str] = pairs_path.read_text().splitlines() if pairs_path.exists() else []
     n_crops = n_audit = n_skipped = 0
     t0 = time.time()
 
@@ -352,11 +354,13 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
     manifest_path.write_text("\n".join(m_rows) + "\n")
     audit_path.write_text("\n".join(a_rows) + "\n")
     pairs_path.write_text("\n".join(p_rows) + "\n")
+    total_crops = len(m_rows)
+    total_audit = len(a_rows)
     summary = (
         f"# T-096 flywheel — fashionpedia\n\n"
-        f"- images: {len(done)} (skipped {n_skipped} bad bboxes/masks)\n"
-        f"- crops: {n_crops}\n"
-        f"- audit queue: {n_audit} ({100 * n_audit / max(1, n_crops):.1f}%)\n"
+        f"- images: {len(done)} (this chunk skipped {n_skipped} bad bboxes/masks)\n"
+        f"- crops: {total_crops} (this chunk {n_crops})\n"
+        f"- audit queue: {total_audit} ({100 * total_audit / max(1, total_crops):.1f}%)\n"
         f"- runtime: {time.time() - t0:.0f}s\n"
         f"- license: non-commercial (eval/research only)\n"
     )
