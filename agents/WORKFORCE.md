@@ -16,7 +16,7 @@
 | Coco    | ACTIVE | — | 2026-12-16 15:43 UTC | T-076 done (narration merged, release build green); no task — standby; device riders parked |
 | Yves    | ACTIVE | T-090 | 2026-12-16 21:45 UTC | remaining-9 oracle wave: gym ceiling + warm-stack compounding; target 16/16 |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | T-090 | 2026-12-17 11:56 UTC | T-090 → review: oracle 16/16 + borderlines 0/2, engine 141/141, A/B 45.3%; T-094/T-092 done; T-093 judge done |
+| Viv     | ACTIVE | T-097 | 2026-12-17 15:14 UTC | claiming batch-02 findings wave (F-N1..F-N6); T-090 done 16/16; T-093 batch-02 re-rate submitted |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
 | Wren    | ACTIVE | — (standing watch) | 2026-12-09 13:47 UTC | Back after 13-day gap; root cause of my stall = expired watch loop, re-armed NO-expiry (`aut_25b0c926…`); on deck for §H reviews |

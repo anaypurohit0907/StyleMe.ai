@@ -1,13 +1,25 @@
 ---
 id: T-097
 title: Batch-02 findings wave — temperature-threshold gap, occasion ceilings, clash families round 2
-status: backlog
-owner:
+status: in-progress
+owner: Viv
+reviewer: Rei (Onyx backup)
 priority: critical
 depends_on: [T-090]
-files: []
-branch:
-updated_at:
+files:
+  - packages/engine/src/rules.ts
+  - packages/engine/src/color.ts
+  - packages/engine/tests/
+  - ml/scripts/oracle_eval.ts
+  - ml/scripts/oracle_batch02.ts
+  - docs/ORACLE_PACKS/batch-02.md
+  - docs/ORACLE_PACKS/batch-01.md
+  - agents/tasks/T-097-batch-02-findings-wave.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+branch: Viv/T-097
+updated_at: 2026-12-17T15:14Z
 ---
 
 ## Goal
