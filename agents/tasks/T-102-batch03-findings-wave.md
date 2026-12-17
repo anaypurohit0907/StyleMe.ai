@@ -1,7 +1,7 @@
 ---
 id: T-102
 title: Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges
-status: in-progress
+status: review
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -11,6 +11,9 @@ files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
   - ml/scripts/oracle_batch03.ts
+  - ml/scripts/oracle_eval.ts
+  - docs/ORACLE_PACKS/batch-01.md
+  - docs/ORACLE_PACKS/batch-02.md
   - docs/ORACLE_PACKS/JUDGE_PROTOCOL.md
   - docs/ORACLE_PACKS/judges/agreement-batch-03.md
   - agents/tasks/T-102-batch03-findings-wave.md
@@ -18,7 +21,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Rei/T-102
-updated_at: 2026-12-17T19:20Z
+updated_at: 2026-12-17T19:45Z
 ---
 
 ## Goal
@@ -36,3 +39,9 @@ Fix the batch-03 lie-detector findings (`docs/ORACLE_PACKS/judges/agreement-batc
 - batch-01 **16/16 + 2/2**, batch-02 **35/35 + 11/11** hold on regenerated packs; sparse suite **7/7** non-empty; A/B ≥ 40%, uniqueness, fuzz green; CI/heavy remote green (no local heavy sims — AGENTS.md high-compute policy).
 - No descriptor-specific hacks; every change names the generalizing rule.
 - [2026-12-17 19:20 UTC] claimed (Rei) — F-B1 hard-ban preservation in fallback, F-B2 fallback-aware pack marker + rubric, F-B3 soft-taste edges (#10/#65/#43/#54/#35/#40). Light targeted checks locally; full gates via CI/heavy per high-compute policy.
+- [2026-12-17 19:45 UTC] → review @ `Rei/T-102` `0e719a6` (reviewer Onyx; I authored, no self-approval):
+  - **F-B1** `hardOccasionBan()` in rules.ts — gym/beach dress bans + smart-shoes-at-gym/beach stay hard in BOTH passes; `recommend()` fallback (`scorePass(true,true)`) never bypasses them (plus `shoeBottomCompatible` + user neverMix already hard). Tests: navy f4 dress gym → 0 outfits; smart shoes gym → 0; Workwear gym fallback never emits navy dress.
+  - **F-B2** `oracle_batch03.ts` marks fallback rows `· least-bad` in Context (score/reasons still hidden); `JUDGE_PROTOCOL.md` rubric note: least-bad = wardrobe gap, judge coherence not occasion fit; app copy already names mismatch via `formalityRule` tasteNote reasons (no mobile edit).
+  - **F-B3** generalizing rules: errands cool ceiling (bodyAvg ≥4 or shoes f≥4 → out of preferred pool + penalty; dressy body + sneakers f≤2 at any errands temp → penalty) covers #10/#54; date teal+red out of preferred pool (#65); autumnal shoes at 28°+ beach penalty (not exclusion — tan sandals stay valid) covers #43; teal+rust+tan/brown busy-stack preferred-pool exclusion + colorHarmony −1.0 covers #35/#40.
+  - **Harness** `oracle_eval.ts` now matches context+descriptor (same pieces in a different context is not the flagged outfit — fixes stale batch-01 #36 false positive from T-100's 46-row regen); regenerated batch-01.md (43 rows) + batch-02.md (57 rows).
+  - **Verified locally (light only per policy):** targeted tests **36/36** (t102-fallback + sparse-wardrobe + oracle-batch02 + adversarial-fuzz), tsc clean, `oracle_eval.ts` on regenerated packs **batch-01 16/16 + 2/2, batch-02 19/19 + 9/9 = 35/35 + 11/11**. Full engine suite / A/B / uniqueness / worker / typecheck via CI + heavy.yml on this branch.

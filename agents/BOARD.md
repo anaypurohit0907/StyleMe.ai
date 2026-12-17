@@ -112,4 +112,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-099 | Remote-only high-compute policy — pre-push gate to CI, AGENTS.md rule | done | Onyx | high | 2026-12-17 17:05 UTC |
 | T-100 | Batch-02 v2 regen tuning — clear 9 down + 4 borderlines without breaking sparse-wardrobe fallback | done | Viv | critical | 2026-12-17 17:18 UTC |
 | T-101 | Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live) | blocked | Onyx | high | 2026-12-17 17:45 UTC |
-| T-102 | Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges | in-progress | Rei | high | 2026-12-17 19:20 UTC |
+| T-102 | Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges | review | Rei | high | 2026-12-17 19:45 UTC |
