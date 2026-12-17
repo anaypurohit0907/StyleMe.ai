@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T20:31Z
+updated_at: 2026-12-17T21:02Z
 ---
 
 ## Goal
@@ -199,3 +199,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 19:31 UTC] QA cycle: T-102 landed (hard bans preserved in fallback, least-bad markers + judge rubric); soft-taste edges correctly REVERTED when the uniqueness gate failed them (probe variety 9<12) → T-103 uniqueness-safe follow-up. Gate-first discipline holding: CI green, oracle 35/35+11/11. Nothing at my gate.
 - [2026-12-17 20:02 UTC] QA cycle: fresh RC build on main c5e45ac (T-102 hard-ban fix + Sentry; prior RC predated it); Q-012 open with Anay for Test Lab (Android registration + preview opt-in or SA key); T-096 final pull due — Yves pinged. Nothing at my gate.
 - [2026-12-17 20:31 UTC] QA cycle: RC 50141473042 green on c5e45ac (hard-ban fix + Sentry) — publish-ready on Anay's go, same run_id for Test Lab post-Q-012. T-096 pipeline merge CI green, VM reharvest running. Nothing at my gate.
+- [2026-12-17 21:02 UTC] QA cycle: T-096 flywheel harvest growing — 833 images / 7151 crops / 68.9% audit coverage (up from 63.9%), 97.8% of val processed, pipeline resume fix merged (c0714eb). The segmentation training corpus is compounding. Nothing at my gate.
