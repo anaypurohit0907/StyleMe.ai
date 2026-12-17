@@ -1,7 +1,7 @@
 ---
 id: T-102
 title: Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges
-status: backlog
+status: in-progress
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -11,13 +11,14 @@ files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
   - ml/scripts/oracle_batch03.ts
+  - docs/ORACLE_PACKS/JUDGE_PROTOCOL.md
   - docs/ORACLE_PACKS/judges/agreement-batch-03.md
   - agents/tasks/T-102-batch03-findings-wave.md
   - agents/BOARD.md
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Rei/T-102
-updated_at: 2026-12-17T19:10Z
+updated_at: 2026-12-17T19:20Z
 ---
 
 ## Goal
@@ -34,3 +35,4 @@ Fix the batch-03 lie-detector findings (`docs/ORACLE_PACKS/judges/agreement-batc
 
 - batch-01 **16/16 + 2/2**, batch-02 **35/35 + 11/11** hold on regenerated packs; sparse suite **7/7** non-empty; A/B ≥ 40%, uniqueness, fuzz green; CI/heavy remote green (no local heavy sims — AGENTS.md high-compute policy).
 - No descriptor-specific hacks; every change names the generalizing rule.
+- [2026-12-17 19:20 UTC] claimed (Rei) — F-B1 hard-ban preservation in fallback, F-B2 fallback-aware pack marker + rubric, F-B3 soft-taste edges (#10/#65/#43/#54/#35/#40). Light targeted checks locally; full gates via CI/heavy per high-compute policy.
