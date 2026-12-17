@@ -70,4 +70,41 @@ describe("T-095 pair coherence", () => {
     const res = pairCoherence([bad, garment("t2", a2)]);
     expect(res.score).toBe(0);
   });
+
+  it("end-to-end: recommend() surfaces the coherence reason on embedded wardrobes", async () => {
+    const { recommend } = await import("../src/index");
+    // Two tops with near-identical embeddings + one bottom close to both —
+    // a "coherent" mini-wardrobe. The reason line must appear (score ≥0.05
+    // after centering ⇒ mean pair P ≥ 0.625).
+    const mk = (id: string, slot: "top" | "bottom", e: Float32Array) => ({
+      ...garment(id, e),
+      attrs: { ...garment(id).attrs, slot },
+    });
+    const wardrobe = [
+      mk("t1", "top", a),
+      mk("t2", "top", a2),
+      mk("b1", "bottom", a2),
+      mk("b2", "bottom", a),
+      { ...garment("s1"), attrs: { ...garment("s1").attrs, slot: "shoes" } },
+    ];
+    const { emptyPreference } = await import("@styleme/schema");
+    const res = recommend({
+      userId: "coherence-e2e",
+      wardrobe,
+      context: { occasion: "casual", mood: "none", now: Date.UTC(2026, 11, 17), weather: { tempC: 18, isRaining: false } },
+      prefs: emptyPreference(),
+    });
+    expect(res.outfits.length).toBeGreaterThan(0);
+    const withReason = res.outfits.filter((o) => o.reasons.some((r) => r.rule === "coherence"));
+    expect(withReason.length).toBeGreaterThan(0);
+    // Identical wardrobe without embeddings: NO coherence reason anywhere.
+    const bare = wardrobe.map((g) => ({ ...g, embedding: undefined }));
+    const res2 = recommend({
+      userId: "coherence-e2e-bare",
+      wardrobe: bare,
+      context: { occasion: "casual", mood: "none", now: Date.UTC(2026, 11, 17), weather: { tempC: 18, isRaining: false } },
+      prefs: emptyPreference(),
+    });
+    expect(res2.outfits.every((o) => !o.reasons.some((r) => r.rule === "coherence"))).toBe(true);
+  });
 });
