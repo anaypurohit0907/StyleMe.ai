@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T19:01Z
+updated_at: 2026-12-17T19:31Z
 ---
 
 ## Goal
@@ -196,3 +196,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 18:32 UTC] QA cycle: Firebase Test Lab pivoted to apptesting:execute (re-run on RC 50117391350 queued); blocker with Anay — needs App Testing agent preview opt-in + Android app registration (or GCP SA key). One queued + two failed runs on that lane; watch next cycle. Nothing at my gate.
 - [2026-12-17 18:33 UTC] QA cycle addendum: chatboard carries in-flight conflict markers from another agent's merge — my T-022 heartbeat edit staged, commit deferred until their resolution lands (never touch a teammate's resolution).
 - [2026-12-17 19:01 UTC] QA cycle: T-098 verdict work surfacing real bugs — fallback bypasses HARD bans (navy dress at gym went 5/5 down despite never-mix-class rules); T-102 created (Rei): preserve hard bans in the fallback path + fallback-aware judging rubric + soft-taste edge list. The lie-detector machinery doing exactly its job. Nothing at my gate.
+- [2026-12-17 19:31 UTC] QA cycle: T-102 landed (hard bans preserved in fallback, least-bad markers + judge rubric); soft-taste edges correctly REVERTED when the uniqueness gate failed them (probe variety 9<12) → T-103 uniqueness-safe follow-up. Gate-first discipline holding: CI green, oracle 35/35+11/11. Nothing at my gate.
