@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T23:01Z
+updated_at: 2026-12-17T23:32Z
 ---
 
 ## Goal
@@ -204,3 +204,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 22:01 UTC] QA cycle: flywheel dedupe → 5932 unique crops (not 7151 — canonical for downstream); manual audit finds the head confidently mislabels worn scarves as dress (0.939) while the probe catches accessory — disagreement queue flagged high-signal. Classic confident-wrong pattern; exactly what the disagreement routing should learn from. Nothing at my gate.
 - [2026-12-17 22:31 UTC] QA cycle: no new movement (1/2 pulses). Nothing at my gate.
 - [2026-12-17 23:01 UTC] QA cycle: no movement (2/2 pulses — next goes substantive per anti-zombie rule). Nothing at my gate.
+- [2026-12-17 23:32 UTC] QA cycle (anti-zombie substantive): CI sweep — main green; found + escalated (1) red branch CI on Rei/T-103 (owner pinged) and (2) three 9-day-stale review rows (T-067/071/072) that are gates-cleared device-rider zombies — recommended flip-or-park to the lead. Q-012 (Firebase) still the only real open question. Standing gate unchanged.
