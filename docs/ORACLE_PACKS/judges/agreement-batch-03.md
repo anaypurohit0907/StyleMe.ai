@@ -36,3 +36,7 @@ Normal-pool rows (not fallback) with majority/borderline flags: **#65** (date te
 - **F-B2 · fallback-aware judging:** blind packs hide `meta.leastBadFallback`, so judges thumb-down least-bad picks for wrong occasion even when the wardrobe contains no fitting piece (all-f2 Weekend at office; Workwear/Monochrome at gym/beach). Mark fallback rows in judge-facing packs + rubric note ("least-bad = wardrobe gap, not engine taste error unless incoherent"); app should name the mismatch via `meta.leastBadFallback`.
 - **F-B3 · soft-taste edges (normal pool):** #10 dressy dress + white sneakers at errands 14° (F-O6 sneakerDrag scope), #65 teal+red at date (loud-pair penalty not in preferred pool for date), #43 pink dress + brown shoes at 32° beach (autumnal shoe), #54 f4 dress + f4 shoes at errands 14° (cool-errands ceiling), #35/#40 teal+tan+rust-shoe stacks.
 - **Strong generalization signal:** only **1 of 13** majority-down rows (#65) is a normal-pool recommendation — batch-01/batch-02 fixes held on fresh wardrobes; the rest is fallback doctrine + the F-B1 leak.
+
+## Late judge (post-tally validation, not in official 5-judge tally)
+
+- **Indigo** (`judges/batch-03-indigo.json`, blind): **8 down / 10 borderline** — downs #13,14,45,56,57,61,63,65 (coat-at-gym ×4, white-shoes-under-dress #45, grey-f3-at-gym #61, pink+green #63, teal+red #65). Catches 5/13 majority-down rows and flags the same failure classes with reasoned calls; lenient like Sable/Marlow. Official tally stays 5 judges (13 down / 9 borderline / 43 up).
