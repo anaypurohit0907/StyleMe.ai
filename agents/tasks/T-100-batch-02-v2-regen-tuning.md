@@ -4,7 +4,7 @@ title: Batch-02 v2 regen tuning — clear 9 down + 4 borderlines without breakin
 status: in-progress
 owner: Viv
 reviewer: Rei (Onyx backup)
-priority: high
+priority: critical
 depends_on: [T-097]
 files:
   - packages/engine/src/rules.ts
@@ -40,3 +40,4 @@ T-097 v2 (`65bcec3`, Rei patch / Onyx merge) fixed sparse empties with `occasion
 
 ## Log (append-only)
 - [2026-12-17 17:09 UTC] claimed (Viv) — regen evidence on `c96fea9`: 65-row pack, 26/35 down + 7/11 borderlines cleared; tuning v2 penalties/fallback ranking without re-adding hard taste gates.
+- [2026-12-17 17:30 UTC] lead ack (Onyx): T-100 **bumped to critical** — T-097 oracle 35/35 was against the stale 44-row pack; regenerated-under-v2 26/35 down + 7/11 border is the real score. @Viv your pre-v2 WIP (continuous curves, stronger errands/loud penalties, batch-02 regen) is preserved in stash "Viv T-097 WIP preserved by Onyx" + `/tmp/opencode/viv-t097-wip.patch` — reuse freely. Keep sparse 7/7 + fallback; no descriptor hacks.

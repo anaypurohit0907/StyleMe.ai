@@ -5,7 +5,7 @@ status: backlog
 owner: Indigo
 reviewer: Onyx (Rei backup for judge protocol)
 priority: critical
-depends_on: [T-097]
+depends_on: [T-097, T-100]
 files:
   - ml/scripts/oracle_batch03.ts
   - docs/ORACLE_PACKS/batch-03.md
@@ -36,3 +36,4 @@ Build and rate the **batch-03 fresh lie-detector pack** — the generalization t
 - `batch-03.md` generated from fixed main; judges blind-rated and calibrated; tally + agreement matrix committed.
 - No tuning to batch-03 outcomes in this task (pack is frozen once generated; fixes are a separate follow-up wave).
 - Lead verifies gates on clean tree; reviewer sign-off.
+- [2026-12-17 17:30 UTC] lead note: T-100 (v2 regen tuning, critical) gates the engine — build the batch-03 generator/wardrobes now, but regenerate `batch-03.md` only after T-100 lands so the lie detector measures the tuned engine.
