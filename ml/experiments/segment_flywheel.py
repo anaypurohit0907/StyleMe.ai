@@ -265,15 +265,11 @@ def crop_garment(img: Image.Image, bbox: list, segs: list) -> tuple[Image.Image,
     return comp.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC), True
 
 
-def b64(png_bytes: bytes) -> str:
-    return base64.b64encode(png_bytes).decode("ascii")
-
-
 # ---------------------------------------------------------------------------
 # Fashionpedia source
 # ---------------------------------------------------------------------------
 
-def process_fashionpedia(tagger: Tagger, out: Path, limit: int) -> None:
+def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> None:
     out.mkdir(parents=True, exist_ok=True)
     crops_dir = out / "crops"
     crops_dir.mkdir(exist_ok=True)
@@ -293,7 +289,11 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int) -> None:
     n_crops = n_audit = n_skipped = 0
     t0 = time.time()
 
-    batch = table.to_pylist()[:limit] if limit else table.to_pylist()
+    batch = table.to_pylist()
+    if limit:
+        batch = batch[offset:offset + limit]
+    elif offset:
+        batch = batch[offset:]
     for i, row in enumerate(batch):
         image_id = str(row["image_id"])
         if image_id in done:
@@ -331,7 +331,6 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int) -> None:
                 "audit": bool(reason),
                 "audit_reason": reason,
                 "crop": rel,
-                "png_b64": b64(crop_bytes),
             }
             m_rows.append(json.dumps(record))
             if reason:
@@ -370,6 +369,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default="fashionpedia", choices=["fashionpedia"])
     parser.add_argument("--limit", type=int, default=0, help="0 = all")
+    parser.add_argument("--offset", type=int, default=0, help="resume window (image index)")
     parser.add_argument("--sam", action="store_true", help="SAM refine (phase 2; unused for fashionpedia GT masks)")
     args = parser.parse_args()
     if args.sam:
@@ -378,7 +378,7 @@ def main() -> None:
     tagger = Tagger()
     out = ROOT / "flywheel" / args.source
     if args.source == "fashionpedia":
-        process_fashionpedia(tagger, out, args.limit)
+        process_fashionpedia(tagger, out, args.limit, args.offset)
     else:  # pragma: no cover — phase 2 sources
         raise SystemExit(f"source {args.source} not implemented yet")
 
