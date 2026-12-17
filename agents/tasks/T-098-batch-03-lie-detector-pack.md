@@ -1,0 +1,38 @@
+---
+id: T-098
+title: Batch-03 fresh lie-detector pack — new wardrobes/contexts + blind calibrated judge round
+status: backlog
+owner: Indigo
+reviewer: Onyx (Rei backup for judge protocol)
+priority: critical
+depends_on: [T-097]
+files:
+  - ml/scripts/oracle_batch03.ts
+  - docs/ORACLE_PACKS/batch-03.md
+  - docs/ORACLE_PACKS/judges/batch-03-*.json
+  - docs/ORACLE_PACKS/judges/tally-batch-03.json
+  - docs/ORACLE_PACKS/judges/agreement-batch-03.md
+  - agents/tasks/T-098-batch-03-lie-detector-pack.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+branch: Indigo/T-098
+updated_at: 2026-12-17T17:10Z
+---
+
+## Goal
+
+Build and rate the **batch-03 fresh lie-detector pack** — the generalization test after T-097's batch-01+batch-02 fixes. batch-02 was tuned on; batch-03 must be **fresh wardrobes, fresh archetypes, fresh contexts** never used in batch-01/batch-02, so a rule that memorized batch-02 fails visibly.
+
+## Scope
+
+1. New generator `ml/scripts/oracle_batch03.ts` (pattern: `oracle_batch02.ts`): ≥4 NEW archetypes/wardrobes + NEW occasion/temperature contexts, 60+ rows, judge-facing output **omits engine score and reasons** (judges rate the outfit, not the engine's self-justification).
+2. Include **sparse 3-piece wardrobe rows** (office/casual/gym/beach/errands/loud-color) so the silent-empty regression class is covered in the lie detector.
+3. Regenerate against main **after T-097 lands** (sparse-wardrobe fix + batch-03 mention); run blind calibrated judge round (≥5 calibrated judges, independent ratings first, then tally with `ml/scripts/judge_kit.ts`).
+4. Report: tally down/borderline/up, judge agreement matrix, every flagged row's reason; any failure family → new findings wave task on the board.
+
+## Acceptance
+
+- `batch-03.md` generated from fixed main; judges blind-rated and calibrated; tally + agreement matrix committed.
+- No tuning to batch-03 outcomes in this task (pack is frozen once generated; fixes are a separate follow-up wave).
+- Lead verifies gates on clean tree; reviewer sign-off.
