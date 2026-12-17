@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { emptyPreference } from "@styleme/schema";
 import type { Garment, GarmentAttrs, Slot } from "@styleme/schema";
 import { colorHarmony } from "../src/color";
-import { colorRule, formalityRule, heatFormalityPenalty, occasionCompatible } from "../src/rules";
+import { colorRule, formalityRule, heatFormalityPenalty, occasionCompatible, occasionTastePenalty } from "../src/rules";
 import { makeContext } from "./helpers";
 
 function item(id: string, slot: Slot, over: Partial<GarmentAttrs> = {}): Garment {
@@ -48,17 +48,21 @@ describe("T-097 batch-02 generalizing rules", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("F-N2/F-N3: office floor/cap, casual cap, errands hot ceiling, gym/beach low-formality", () => {
-    expect(occasionCompatible([f2Top, f2Bottom, f2Shoes], "office")).toBe(false);
-    expect(occasionCompatible([f5Dress, f2Shoes], "office")).toBe(false);
-    expect(occasionCompatible([f4Dress, f5Shoes], "office")).toBe(false);
-    expect(occasionCompatible([f5Dress, f2Shoes], "casual")).toBe(false);
-    expect(occasionCompatible([f4Dress, f2Shoes], "casual")).toBe(false);
-    expect(occasionCompatible([f3Top, f2Bottom, f2Shoes], "errands", 28)).toBe(false);
-    expect(occasionCompatible([f2Top, f2Bottom, f4Shoes], "errands", 28)).toBe(false);
-    expect(occasionCompatible([f3Top, f2Bottom, f2Shoes], "errands", 16)).toBe(true);
-    expect(occasionCompatible([f3Top, f2Bottom, f2Shoes], "gym", 22)).toBe(false);
-    expect(occasionCompatible([f3Top, f2Bottom, f2Shoes], "beach", 28)).toBe(false);
+  it("F-N2/F-N3: office floor/cap, casual cap, errands hot ceiling, gym/beach low-formality are penalties, not hard rejects", () => {
+    // T-097 sparse-wardrobe fix: these taste gates are strong scoring
+    // penalties so sparse 3-piece wardrobes still get a least-bad outfit.
+    expect(occasionTastePenalty([f2Top, f2Bottom, f2Shoes], "office").penalty).toBeGreaterThan(1);
+    expect(occasionTastePenalty([f5Dress, f2Shoes], "office").penalty).toBeGreaterThan(1);
+    expect(occasionTastePenalty([f4Dress, f5Shoes], "office").penalty).toBeGreaterThan(1);
+    expect(occasionTastePenalty([f5Dress, f2Shoes], "casual").penalty).toBeGreaterThan(1);
+    expect(occasionTastePenalty([f4Dress, f2Shoes], "casual").penalty).toBeGreaterThan(1);
+    expect(occasionTastePenalty([f3Top, f2Bottom, f2Shoes], "errands", 28).penalty).toBeGreaterThan(1);
+    expect(occasionTastePenalty([f2Top, f2Bottom, f4Shoes], "errands", 28).penalty).toBeGreaterThan(1);
+    expect(occasionTastePenalty([f3Top, f2Bottom, f2Shoes], "errands", 16).penalty).toBe(0);
+    expect(occasionTastePenalty([f3Top, f2Bottom, f2Shoes], "gym", 22).penalty).toBeGreaterThan(0.5);
+    expect(occasionTastePenalty([f3Top, f2Bottom, f2Shoes], "beach", 28).penalty).toBeGreaterThan(0.5);
+    expect(occasionCompatible([f2Top, f2Bottom, f2Shoes], "office")).toBe(false); // pre-existing band gate (T-079)
+    expect(occasionCompatible([f3Top, f2Bottom, f2Shoes], "gym", 22)).toBe(true);
   });
 
   it("F-N2: date shoe-over-body chasm is a soft penalty, not candidate rejection", () => {
@@ -74,7 +78,7 @@ describe("T-097 batch-02 generalizing rules", () => {
     expect(occasionCompatible([f2Top, f3Bottom, f4Shoes], "date")).toBe(true);
   });
 
-  it("F-N4: loud complementary pairs are disqualified by colorRule outside party", () => {
+  it("F-N4: loud complementary pairs take a strong penalty (never -Infinity) outside party", () => {
     const rc = {
       context: makeContext({ occasion: "casual" }),
       prefs: emptyPreference(),
@@ -85,17 +89,23 @@ describe("T-097 batch-02 generalizing rules", () => {
       item("green", "bottom", { colors: ["green"] }),
       item("tan", "shoes", { colors: ["tan"] }),
     ];
-    expect(colorRule(outfit, rc).score).toBe(-Infinity);
+    const loud = colorRule(outfit, rc).score;
+    const clean = colorRule(
+      [item("pink", "top", { colors: ["pink"] }), item("black", "bottom", { colors: ["black"] }), item("tan", "shoes", { colors: ["tan"] })],
+      rc,
+    ).score;
+    expect(Number.isFinite(loud)).toBe(true);
+    expect(loud).toBeLessThan(clean - 1.0);
     const tealRedDate = {
       ...rc,
       context: makeContext({ occasion: "date" }),
     };
-    expect(
-      colorRule(
-        [item("teal", "top", { colors: ["teal"] }), item("red", "bottom", { colors: ["red"] }), item("s", "shoes", { colors: ["black"] })],
-        tealRedDate,
-      ).score,
-    ).toBe(-Infinity);
+    const dateLoud = colorRule(
+      [item("teal", "top", { colors: ["teal"] }), item("red", "bottom", { colors: ["red"] }), item("s", "shoes", { colors: ["black"] })],
+      tealRedDate,
+    ).score;
+    expect(Number.isFinite(dateLoud)).toBe(true);
+    expect(dateLoud).toBeLessThan(clean - 1.0);
     const orangeGreenDate = {
       ...rc,
       context: makeContext({ occasion: "date" }),

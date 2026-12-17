@@ -155,7 +155,7 @@ describe("adversarial wardrobe fuzz (T-079)", () => {
     }
   });
 
-  it("never recommends street-level formality at office", () => {
+  it("falls back to a least-bad ranked look instead of an empty office screen (T-097 fix)", () => {
     const wardrobe = [
       item("tee", "top", { formality: 2, subtype: "t-shirt" }),
       item("jeans", "bottom", { formality: 2, subtype: "jeans" }),
@@ -163,7 +163,10 @@ describe("adversarial wardrobe fuzz (T-079)", () => {
       item("blazer", "outerwear", { formality: 2, subtype: "bomber jacket" }),
     ];
     const res = rec(wardrobe, "office", 18);
-    expect(res.outfits.length).toBe(0);
+    expect(res.outfits.length).toBeGreaterThan(0);
+    expect(res.meta.leastBadFallback).toBe(true);
+    // The mismatch is named honestly in the reasons, not hidden.
+    expect(res.outfits[0]!.reasons.some((r) => /office/i.test(r.text))).toBe(true);
   });
 
   it("allows flats with shorts when the formality gap is small", () => {
