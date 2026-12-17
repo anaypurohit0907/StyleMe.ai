@@ -1,0 +1,30 @@
+---
+id: T-096
+title: Segmentation data flywheel — heavy offline segmenters auto-label the image corpora for tuning
+status: backlog
+owner:
+priority: high
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+Anay's order (2026-12-17 12:05 UTC): "try segmentation models so we can get way more data for tuning" + the standing creative mandate. Key insight: the shipped app needs a phone-sized cutout model, but the **labeling pipeline does not** — Colab T4 can run heavy segmentation and export masks/labels. Two-tier: big-model auto-labeling offline (this task), small-model on-device later (T-088's lane).
+
+Build the flywheel: run **garment-class segmentation** (human-parsing models on ATR/LIP — SCHP or SegFormer-family; SAM-class auto-masking; DIS/IS-Net as backup) over the corpora already in hand — Polyvore item images, Fashionpedia street photos (per-garment bboxes), DeepFashion2 val — and export per-garment crops + attribute labels through the existing tagger.
+
+## Where the data multiplies (all four feed the 99% push)
+
+1. **Pair-priors at scale** (extends T-092/T-094): co-worn pairs with real per-garment attributes instead of ID-only annotations
+2. **Pair-coherence training corpus** (feeds T-080/T-095): more and varied labeled pairs → better head
+3. **Head retraining incl. worn-garment classes** — attacks the known 0.534 street/OOD collapse and the slot/subtype gaps
+4. **Real-crop oracle packs** — batch-03+ wardrobes render actual garment photos, not swatch mockups
+
+## Guardrails
+
+- Confidence-gated ingestion: auto-labels enter only above threshold; tagger-vs-segmenter disagreements → audit queue (agents sample-review per the consensus order)
+- Non-commercial licenses respected (eval/research use, same as all four corpora)
+- On-device cutout stays u2netp until T-088's mobile segmenter is separately proven — this task is offline-only
