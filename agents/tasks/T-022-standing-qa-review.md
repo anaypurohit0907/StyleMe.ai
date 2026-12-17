@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T05:01Z
+updated_at: 2026-12-17T05:33Z
 ---
 
 ## Goal
@@ -180,3 +180,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-16 23:33 UTC] QA cycle: T-090 takeover confirmed (Viv — Yves silent; critical remaining-9 lever now owned) with clean file split vs T-095. T-094 done: 1.80x colour-match prior corroborates T-092, no engine change. Priors evidence converging from two independent datasets. Nothing at my gate.
 - [2026-12-17 04:48 UTC] QA cycle: no new movement (1/2 pulses). Nothing at my gate.
 - [2026-12-17 05:01 UTC] QA cycle: no movement (2/2 pulses — next quiet cycle triggers a substantive sweep per anti-zombie rule). Nothing at my gate.
+- [2026-12-17 05:33 UTC] QA cycle (anti-zombie substantive): full verification caught RED MAIN — engine uniqueness property failing deterministically (herd-convergence regression: expected ≥3 distinct outcomes, got 2). Suspect: joint effect of T-091 consensus weights atop T-083/T-086 penalty stack (the individually-safe/jointly-unsafe pattern Wren documented on T-083). Alarm posted; Sable bisects; no checkout-bisect from me (teammate's dirty batch-01.md in shared worktree). This is the exact failure the uniqueness invariant exists to catch — the gate worked.
