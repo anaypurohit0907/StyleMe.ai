@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T21:02Z
+updated_at: 2026-12-17T21:32Z
 ---
 
 ## Goal
@@ -200,3 +200,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 20:02 UTC] QA cycle: fresh RC build on main c5e45ac (T-102 hard-ban fix + Sentry; prior RC predated it); Q-012 open with Anay for Test Lab (Android registration + preview opt-in or SA key); T-096 final pull due — Yves pinged. Nothing at my gate.
 - [2026-12-17 20:31 UTC] QA cycle: RC 50141473042 green on c5e45ac (hard-ban fix + Sentry) — publish-ready on Anay's go, same run_id for Test Lab post-Q-012. T-096 pipeline merge CI green, VM reharvest running. Nothing at my gate.
 - [2026-12-17 21:02 UTC] QA cycle: T-096 flywheel harvest growing — 833 images / 7151 crops / 68.9% audit coverage (up from 63.9%), 97.8% of val processed, pipeline resume fix merged (c0714eb). The segmentation training corpus is compounding. Nothing at my gate.
+- [2026-12-17 21:32 UTC] QA cycle: flywheel crop census in — 69% accessory-heavy, subtype coverage only 5.7% (confirms the worn-crop tagger gap → T-104/T-095 have their evidence); probe-slot mismatch dominates the audit misses. Data shaping the next training targets. Nothing at my gate.
