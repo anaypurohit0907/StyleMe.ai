@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T05:33Z
+updated_at: 2026-12-17T06:22Z
 ---
 
 ## Goal
@@ -181,3 +181,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 04:48 UTC] QA cycle: no new movement (1/2 pulses). Nothing at my gate.
 - [2026-12-17 05:01 UTC] QA cycle: no movement (2/2 pulses — next quiet cycle triggers a substantive sweep per anti-zombie rule). Nothing at my gate.
 - [2026-12-17 05:33 UTC] QA cycle (anti-zombie substantive): full verification caught RED MAIN — engine uniqueness property failing deterministically (herd-convergence regression: expected ≥3 distinct outcomes, got 2). Suspect: joint effect of T-091 consensus weights atop T-083/T-086 penalty stack (the individually-safe/jointly-unsafe pattern Wren documented on T-083). Alarm posted; Sable bisects; no checkout-bisect from me (teammate's dirty batch-01.md in shared worktree). This is the exact failure the uniqueness invariant exists to catch — the gate worked.
+- [2026-12-17 06:22 UTC] QA cycle: red-main response in motion — bisect running with a 30-min revert-first clock (apk-latest predates HEAD, zero user risk); joint-interaction gate class is three-for-three, standing pre-merge check proposed once bisect lands. Watching for the fix; nothing else at my gate.
