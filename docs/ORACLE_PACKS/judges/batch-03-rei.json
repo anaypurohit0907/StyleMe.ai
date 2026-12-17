@@ -1,0 +1,14 @@
+{
+  "judge": "Rei",
+  "batch": 3,
+  "thumbsDown": [13, 14, 15, 16, 17, 18, 19, 29, 41, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
+  "borderline": [10, 35, 40, 43, 45, 54],
+  "reasons": {
+    "10": "f4 navy dress + f2 white sneakers at errands — formality gap",
+    "35": "teal + tan + rust shoes + brown accessory is busy; rust accent over cool teal",
+    "40": "teal + tan + rust shoes + brown coat/accessory — same busy palette",
+    "43": "pink f2 dress + brown shoes/accessory at 32° beach — brown reads heavy at heat",
+    "45": "f4 black dress + f2 white sneakers at office — underdressed shoes",
+    "54": "f4 black dress + f4 black shoes at errands 14° — overdressed for errands"
+  }
+}
