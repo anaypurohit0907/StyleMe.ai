@@ -255,6 +255,16 @@ export function colorHarmony(
     notes.push("tonal layering in the same family");
   }
 
+  // T-102 F-B3: teal + rust + tan/brown reads as a busy stack (#35/#40).
+  if (
+    unique.includes("teal") &&
+    unique.includes("rust") &&
+    (unique.includes("tan") || unique.includes("brown"))
+  ) {
+    score -= 1.0;
+    notes.push("teal with warm rust/tan/brown reads busy");
+  }
+
   // --- all neutral -----------------------------------------------------------
   // T-085 F-O3: a *two-color* navy+black outfit is an accidental dark mismatch,
   // not a monochrome win — don't pay the all-neutral bonus for it. With a

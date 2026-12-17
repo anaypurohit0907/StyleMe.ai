@@ -456,18 +456,42 @@ export function shoeBottomCompatible(items: Garment[]): boolean {
 // street tees at office — soft penalties alone still emitted them.
 // ---------------------------------------------------------------------------
 
+/**
+ * T-102 F-B1: true impossibilities that even the least-bad fallback must
+ * never recommend — gym dress ban, formal beach dress ban, smart shoes at
+ * gym/beach. Fallback relaxes only band + taste preferences.
+ */
+export function hardOccasionBan(items: Garment[], occasion: Occasion): boolean {
+  let dressFormality: number | null = null;
+  for (const g of items) {
+    if (g.attrs.slot === "dress") dressFormality = g.attrs.formality;
+  }
+  if (occasion === "gym" && dressFormality !== null) return true;
+  if (occasion === "beach" && dressFormality !== null && dressFormality > 2) return true;
+  // T-078 F4: smart shoes never belong at gym/beach, regardless of the
+  // outfit's average formality (dress shoes + shorts + tee averaged in-band).
+  if (occasion === "gym" || occasion === "beach") {
+    const shoes = items.find((g) => g.attrs.slot === "shoes");
+    if (shoes) {
+      const smart = shoes.attrs.subtype
+        ? SMART_SHOE_SUBTYPES.has(shoes.attrs.subtype)
+        : shoes.attrs.formality >= 4;
+      if (smart) return true;
+    }
+  }
+  return false;
+}
+
 export function occasionCompatible(items: Garment[], occasion: Occasion, tempC?: number): boolean {
   const band = OCCASION_BANDS[occasion];
   let sum = 0;
   let wSum = 0;
-  let dressFormality: number | null = null;
   let bodySum = 0;
   let bodyN = 0;
   for (const g of items) {
     const w = g.attrs.slot === "shoes" ? 0.8 : g.attrs.slot === "accessory" ? 0.3 : 1;
     sum += g.attrs.formality * w;
     wSum += w;
-    if (g.attrs.slot === "dress") dressFormality = g.attrs.formality;
     if (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress") {
       bodySum += g.attrs.formality;
       bodyN++;
@@ -479,23 +503,7 @@ export function occasionCompatible(items: Garment[], occasion: Occasion, tempC?:
   // never recommended at office). The T-097 sparse-wardrobe fix targets the
   // NEW T-097 gates only; these two pre-existing band rejections stay.
   if (avg < band.min - 0.75 || avg > band.max + 0.75) return false;
-  // T-097 sparse-wardrobe fix: the office/casual/errands/hot-gym/beach
-  // formality floors & ceilings live in `occasionTastePenalty` (scoring),
-  // NOT here — hard rejects emptied sparse 3-piece wardrobes. Only true
-  // impossibilities stay hard: gym/beach dress bans and smart shoes.
-  if (occasion === "gym" && dressFormality !== null) return false;
-  if (occasion === "beach" && dressFormality !== null && dressFormality > 2) return false;
-  // T-078 F4: smart shoes never belong at gym/beach, regardless of the
-  // outfit's average formality (dress shoes + shorts + tee averaged in-band).
-  if (occasion === "gym" || occasion === "beach") {
-    const shoes = items.find((g) => g.attrs.slot === "shoes");
-    if (shoes) {
-      const smart = shoes.attrs.subtype
-        ? SMART_SHOE_SUBTYPES.has(shoes.attrs.subtype)
-        : shoes.attrs.formality >= 4;
-      if (smart) return false;
-    }
-  }
+  if (hardOccasionBan(items, occasion)) return false;
   // T-084 F-O2 (Anay batch-01 #10/#11/#32): party carries a dressed FLOOR
   // on the body look — casual shoes must not drag an f4 dress below it,
   // and a tee-and-shorts average never limps in on accessory weight.
@@ -552,22 +560,43 @@ export function tasteCompatible(
   );
   const bodyAvg = body.length > 0 ? body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length : 0;
   const shoes = items.find((g) => g.attrs.slot === "shoes");
+  // T-102 F-B3: date teal+red is out of the preferred pool (#65); party
+  // stays exempt and other loud pairs remain soft penalties in normal pools.
+  if (occasion === "date" && hasTasteLoudPair(items, occasion)) return false;
+  // T-102 F-B3: teal + rust + tan/brown is a busy stack (#35/#40).
+  const colors = new Set(items.flatMap((g) => g.attrs.colors));
+  if (
+    colors.has("teal") &&
+    colors.has("rust") &&
+    (colors.has("tan") || colors.has("brown"))
+  ) {
+    return false;
+  }
   if (occasion === "office") {
     if (body.length > 0 && bodyAvg < 3) return false;
     if (body.length > 0 && bodyAvg > 4) return false;
     if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) return false;
   }
   if (occasion === "casual" && body.length > 0 && bodyAvg >= 4) return false;
-  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
-    for (const g of items) {
-      if (
-        g.attrs.formality > 2 &&
-        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
-      ) {
-        return false;
-      }
+  if (occasion === "errands") {
+    // T-102 F-B3: cool-errands ceiling (#54 f4 dress + f4 shoes) and
+    // dressy-body + sneakers drag (#10 errands 14°).
+    if (body.length > 0 && bodyAvg >= 4) return false;
+    if (shoes && shoes.attrs.formality >= 4) return false;
+    if (shoes && shoes.attrs.formality <= 2 && body.length > 0 && bodyAvg >= 3 && bodyAvg - shoes.attrs.formality >= 2) {
+      return false;
     }
-    if (hasTasteLoudPair(items, occasion)) return false;
+    if (tempC !== undefined && tempC >= 28) {
+      for (const g of items) {
+        if (
+          g.attrs.formality > 2 &&
+          (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+        ) {
+          return false;
+        }
+      }
+      if (hasTasteLoudPair(items, occasion)) return false;
+    }
   }
   if (occasion === "gym" || occasion === "beach") {
     for (const g of items) {
@@ -627,23 +656,30 @@ export function occasionTastePenalty(
       pushNote("sneakers drag a dressy body down");
     }
   }
-  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
-    for (const g of items) {
-      if (
-        g.attrs.formality > 2 &&
-        (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
-      ) {
-        penalty += (g.attrs.formality - 2) * 1.2;
-        pushNote("overdressed for hot errands");
-      }
+  if (occasion === "errands") {
+    // T-102 F-B3: cool-errands ceiling + sneaker drag apply at any temp.
+    if (body.length > 0 && bodyAvg >= 4) {
+      penalty += (bodyAvg - 3) * 1.6;
+      pushNote("too dressy for errands");
     }
-    if (sneakerDrag) {
+    if (shoes && shoes.attrs.formality >= 4) {
+      penalty += (shoes.attrs.formality - 3) * 1.6;
+      pushNote("dressy shoes for errands");
+    }
+    if (shoes && shoes.attrs.formality <= 2 && body.length > 0 && bodyAvg >= 3 && bodyAvg - shoes.attrs.formality >= 2) {
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
     }
-    if (hasTasteLoudPair(items, occasion)) {
-      penalty += 3.5;
-      pushNote("loud complementary clash for hot errands");
+    if (tempC !== undefined && tempC >= 28) {
+      for (const g of items) {
+        if (
+          g.attrs.formality > 2 &&
+          (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
+        ) {
+          penalty += (g.attrs.formality - 2) * 1.2;
+          pushNote("overdressed for hot errands");
+        }
+      }
     }
   }
   if (occasion === "gym" || occasion === "beach") {
@@ -660,10 +696,33 @@ export function occasionTastePenalty(
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
     }
-    if (hasTasteLoudPair(items, occasion)) {
-      penalty += 3.5;
-      pushNote(`loud complementary clash for ${occasion}`);
-    }
+  }
+  if (
+    occasion === "beach" &&
+    tempC !== undefined &&
+    tempC >= 28 &&
+    shoes &&
+    shoes.attrs.colors.some((c) => (AUTUMN_FAMILY as readonly string[]).includes(c))
+  ) {
+    penalty += 1.5;
+    pushNote("autumnal shoes read heavy at the beach");
+  }
+  // T-102 F-B3: loud complementary families take a general penalty at any
+  // occasion where they read as clashes (hasTasteLoudPair already exempts
+  // party and limits date to teal+red).
+  if (hasTasteLoudPair(items, occasion)) {
+    penalty += 3.5;
+    pushNote(`loud complementary clash for ${occasion}`);
+  }
+  // T-102 F-B3: teal + rust + tan/brown stack reads busy (#35/#40).
+  const palette = new Set(items.flatMap((g) => g.attrs.colors));
+  if (
+    palette.has("teal") &&
+    palette.has("rust") &&
+    (palette.has("tan") || palette.has("brown"))
+  ) {
+    penalty += 1.5;
+    pushNote("teal with warm rust/tan/brown reads busy");
   }
   return { penalty, notes };
 }
