@@ -39,3 +39,4 @@ T-097 v2 (`65bcec3`, Rei patch / Onyx merge) fixed sparse empties with `occasion
 - T-097 v2 behavior preserved: `meta.leastBadFallback` + honest reasons; `sparse-wardrobe.test.ts` expands with regressions for any fixed family.
 
 ## Log (append-only)
+- [2026-12-17 17:09 UTC] claimed (Viv) — regen evidence on `c96fea9`: 65-row pack, 26/35 down + 7/11 borderlines cleared; tuning v2 penalties/fallback ranking without re-adding hard taste gates.
