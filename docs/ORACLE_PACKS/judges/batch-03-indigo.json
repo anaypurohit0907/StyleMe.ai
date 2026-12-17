@@ -1,0 +1,26 @@
+{
+  "judge": "Indigo",
+  "batch": 3,
+  "thumbsDown": [13, 14, 45, 56, 57, 61, 63, 65],
+  "borderline": [10, 15, 16, 35, 40, 42, 44, 58, 60, 64],
+  "reasons": {
+    "13": "tan overcoat + f3 separates at gym — outerwear at the gym reads wrong even as least-bad",
+    "14": "navy dress + tan coat at gym — dresses at the gym, same wrong-for-context class",
+    "45": "f2 white shoes under an f4 black dress at office — the recurring shoes-under-dress call",
+    "56": "f3 monochrome + grey coat at gym — coat-at-gym plus F-O1 formality",
+    "57": "same class as 56",
+    "61": "grey f3 bottom at gym 22° — matches Anay's batch-01 #34/35 downs exactly",
+    "63": "pink top + green bottom — his named loud-complementary pair",
+    "65": "teal + red pants — loud complementary clash at date",
+    "10": "white f2 shoes under a navy dress — fix-the-shoes hesitation",
+    "15": "grey-on-grey f3 at 32° beach — heavy but his batch-01 beach ups taught me restraint",
+    "16": "same beach-weight class as 15",
+    "35": "rust shoes over teal/browns — moderately loud warm accent",
+    "40": "same class as 35",
+    "42": "rust+bronws at gym is fine f2-wise; the tan coat is the wrong note",
+    "44": "f5 black shoes under an f3 outfit — band mismatch",
+    "58": "grey f3 at 32° beach, same as 15",
+    "60": "full f4 at casual 18° — overdressed band",
+    "64": "red shoes on white/navy at errands — classic-ish but fragile"
+  }
+}
