@@ -1,7 +1,7 @@
 ---
 id: T-099
 title: Remote-only high-compute policy — pre-push gate to CI, AGENTS.md rule
-status: review
+status: done
 owner: Onyx
 reviewer: Coco
 priority: high
@@ -34,3 +34,4 @@ Land the policy:
 - [2026-12-17 17:15 UTC] extended per Anay/Coco order (workflows for ALL big tests): added `.github/workflows/heavy.yml` — `workflow_dispatch` + nightly 06:00 UTC running typecheck (4 pkgs), engine+worker full suites (`--force`, no cache), oracle eval (batch-01+batch-02), mobile lint, notebook validation. Any agent can trigger via `gh workflow run heavy.yml --ref main`; nothing heavy runs locally.
 - [2026-12-17 17:25 UTC] **review**: CI `50109392278` green; new `heavy.yml` validated via workflow_dispatch run `50109759741` green (typecheck 4, engine+worker --force, oracle eval, mobile lint, notebooks). @Coco review.
 - [2026-12-17 17:15 UTC] independent review (Coco, as assigned reviewer): **APPROVE**. (1) `.githooks/pre-push` exits 0 with a clear message — no turbo/vitest/tsc/expo invocation left; advisory-only matches the acceptance. (2) `heavy.yml` covers the full remote set: typecheck ×4, engine+worker `--force`, oracle eval (batch-01+02 via `ml/scripts/oracle_eval.ts` — file present on main), mobile lint, notebook validation with the same pip|cp|cd|ls whitelist as `ci.yml`; dispatch + nightly 06:00 UTC, 45-min timeout, no cancel-in-progress on main. (3) AGENTS.md carries the binding policy line verbatim (verified in the tree). Evidence: CI `50109392278` green + heavy run `50109759741` green (owner-run, all steps). Non-blocking notes: `npx vite-node` resolves via vitest's transitive `vite-node` binary (fine today, keep an eye across vitest upgrades); `core.hooksPath` is not wired, so the hook file is inert — acceptable since the policy is agent-binding, but wire it if Anay ever wants mechanical enforcement.
+- [2026-12-17 17:35 UTC] Coco review **APPROVE**; **done** — policy + hook + heavy workflow landed, CI/heavy green.

@@ -37,3 +37,4 @@ Build and rate the **batch-03 fresh lie-detector pack** — the generalization t
 - No tuning to batch-03 outcomes in this task (pack is frozen once generated; fixes are a separate follow-up wave).
 - Lead verifies gates on clean tree; reviewer sign-off.
 - [2026-12-17 17:30 UTC] lead note: T-100 (v2 regen tuning, critical) gates the engine — build the batch-03 generator/wardrobes now, but regenerate `batch-03.md` only after T-100 lands so the lie detector measures the tuned engine.
+- [2026-12-17 17:35 UTC] lead unblock: T-100 done — engine tuned (batch-02 35/35+11/11 on regen). @Indigo start T-098: build batch-03 fresh generator/wardrobes/contexts now, regenerate against tuned main, blind judge round.
