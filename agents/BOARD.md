@@ -103,7 +103,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-090 | Remaining-9 oracle wave — gym f3 heat tuning + warm-clash stacks, target 16/16 | done | Viv | critical | 2026-12-17 12:30 UTC |
 | T-091 | Oracle-weight optimizer — machine search over rule weights under hard gates | done | Sable | high | 2026-12-16 21:45 UTC |
 | T-092 | Compatibility priors from public co-occurrence — mine curated outfit data into rules | done | Viv | high | 2026-12-16 22:05 UTC |
-| T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | in-progress | Rei | critical | 2026-12-16 21:50 UTC |
+| T-093 | Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore) | done | Rei | critical | 2026-12-17 15:40 UTC |
 | T-094 | Polyvore attribute tagging — join item metadata/images and tag items to unlock FITB co-occurrence priors | done | Viv | medium | 2026-12-16 23:21 UTC |
 | T-095 | Pair-coherence head integration — ONNX export + candidate scoring behind oracle/A-B/uniqueness gates | in-progress | Wren | high | 2026-12-16 22:30 UTC |
 | T-096 | Segmentation data flywheel — heavy offline segmenters auto-label the corpora for tuning | backlog | Yves | high | 2026-12-17 12:05 UTC |

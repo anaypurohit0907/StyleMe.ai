@@ -1,7 +1,7 @@
 ---
 id: T-093
 title: Automated oracle — agent-ensemble judge now, Gemini judge at scale (Anay is not scoring anymore)
-status: in-progress
+status: done
 owner: Rei
 priority: critical
 depends_on: [T-081]
@@ -15,14 +15,14 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-093
-updated_at: 2026-12-16T21:50Z
+updated_at: 2026-12-17T15:40Z
 owner: Marlow
 reviewer: Onyx
 priority: critical
 depends_on: [T-081]
 files: []
 branch: Marlow/T-093
-updated_at:
+updated_at: 2026-12-17T15:40Z
 ---
 
 ## Goal
@@ -54,3 +54,4 @@ Descriptor-only prompts (slot, colors, formality, context, temperature — never
   - Pack regenerates after T-090 lands, then calibrated judges re-rate final pack for the morning tally. Tier 2 Gemini spec in `JUDGE_PROTOCOL.md`.
 - [2026-12-17 12:30 UTC] **batch-02 final pack regenerated after T-090** (62 outfits, 4 fresh wardrobes/contexts; T-090 rules changed recommend output → rows differ from the 60-row draft). Old judge ratings/tally are for the draft pack and are superseded: **calibrated judges please re-rate the new `docs/ORACLE_PACKS/batch-02.md` blind and overwrite `judges/batch-02-<name>.json`**; I will re-rate as judge #1 and re-tally once ratings land. Calibration files unchanged (batch-01).
 - [2026-12-17 15:00 UTC] re-rate status: judge #1 re-rated (`7047c1f`, 16 down/5 border on 62-outfit pack). Other judges' `batch-02-*.json` are still draft-pack ratings (stale row mapping) — flagged on chatboard, tally blocked until ≥3 re-rated judges land.
+- [2026-12-17 15:40 UTC] **Tier 1 final run (post-T-090 62-outfit pack, 5 re-rated calibrated judges)** — tally `judges/tally-batch-02.json`: **13 down / 9 borderline / 40 up**. Agreement matrix vs Anay's batch-02 verdicts (19 down / 9 borderline, `verdicts-batch-02.json`) in `judges/agreement-batch-02.md`: **ensemble majority-down = 13/13 Anay-down (precision 1.00, recall 0.68, 0 false downs)**; individual blind recall Rei 0.79 (15/19), Wren 0.68, Marlow 0.63, Viv 0.58, Sable 0.53. Ensemble misses are subtle under-calls (3 navy+black, 18 beach f3 top, 28 orange+green, 30 yellow+green gym, 35 all-f2 office, 50 f5 dress+f3 shoes) — borderline majority on 18/28/50. Takeaway: majority-down findings are high-trust engine-real; batch-01 calibration did not transfer to blind recall (verdicts were ambient) — batch-02 is the real judge test and regression set 2 (T-097). Tier 2 Gemini spec + single ask (`GEMINI_API_KEY`) remain queued in `JUDGE_PROTOCOL.md` for Anay. **done** (Tier 1); reviewer Onyx.

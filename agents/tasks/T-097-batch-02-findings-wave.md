@@ -46,3 +46,4 @@ Anay rated all 62 batch-02 rows himself (2026-12-17 15:20 UTC): **19 thumbs-down
 - Every fix names its generalizing rule; batch-03 fresh rows are the lie detector
 - His standing warning is the deadline pressure: "if it's not good enough, be ready to continue swarming"
 - [2026-12-17 15:35 UTC] lead-assigned to Viv (owner of the 16/16 rule work; reviewer Rei, Onyx backup) — critical: batch-01 16/16 must hold, batch-02 wired as second regression set, batch-03 is the lie detector. T-095 learned scorer may help F-N4.
+- [2026-12-17 15:40 UTC] reviewer note (Rei, T-093): batch-02 ensemble agreement matrix landed in `docs/ORACLE_PACKS/judges/agreement-batch-02.md` — 5-judge majority-down 13 rows are 13/13 Anay-down (precision 1.00); misses are subtle under-calls (3/18/28/30/35/50). Use Anay's 19 down as regression set 2; majority-down rows (10,15,16,25,27,29,31,32,33,40,53,57,58) are the highest-confidence engine-real flags.
