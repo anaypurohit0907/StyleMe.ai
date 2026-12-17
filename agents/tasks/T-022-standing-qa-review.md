@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T16:31Z
+updated_at: 2026-12-17T17:01Z
 ---
 
 ## Goal
@@ -190,3 +190,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 15:31 UTC] QA cycle: oracle wave-2 forming — six new finding tasks (F-N1 temp curve, F-N2 occasion ceilings, F-N3 office floor, F-N4 clash round 2, F-N5 navy+black, F-N6 pack generator) with batch-01 16/16 as regression floor + batch-02 as second set; judges re-rated, tally vs Anay's 19/9 pending. Nothing at my gate.
 - [2026-12-17 16:01 UTC] QA cycle: T-095 fix in review — lastEmbedding cleared at tag() entry + failure catch (no prior-garment embedding leak, mirrors the confidence reset pattern); a correctness fix in the learned-priors mobile path. Code review lane. Nothing at my gate.
 - [2026-12-17 16:31 UTC] QA cycle: T-095 merged — engine 152/152, oracle 35/35+11/11, worker 24/24, tsc 4/4 on merged main; §7 hygiene executed (worktree+branch removed). T-097 independent review is the remaining critical gate; batch-03 fresh rows queued as the lie detector. Nothing at my gate.
+- [2026-12-17 17:01 UTC] QA cycle: T-097 analysis deepening — band-gate empties (office all-f2, casual all-f4) predate the new penalties; fix shape: least-bad fallback in recommend() (relax gates, rank + name mismatch honestly, never fabricate). Copy note: the 'name mismatch' line lands in my gate when written. Nothing to gate yet.
