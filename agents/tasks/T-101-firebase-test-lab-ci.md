@@ -1,12 +1,17 @@
 ---
 id: T-101
 title: Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live)
-status: backlog
-owner: Coco
+status: in-progress
+owner: Onyx
 reviewer: Onyx
 priority: high
 depends_on: []
-files: []
+files:
+  - .github/workflows/testlab.yml
+  - docs/TESTING.md
+  - agents/tasks/T-101-firebase-test-lab-ci.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
 branch:
 updated_at:
 ---
@@ -34,3 +39,4 @@ Build a workflow (or android.yml job) that:
 - Phone-free verification path documented in `docs/TESTING.md`
 - [2026-12-17 17:40 UTC] lead-assigned **Wren** (reviewer Onyx): FIREBASE_TOKEN secret live; wire Test Lab into CI (download exact android.yml APK by run_id, robo on 1 virtual device default, results to chatboard, docs/TESTING.md). Verify Spark-vs-Blaze on first run.
 - [2026-12-17 18:00 UTC] lead reassign → **Coco** (Wren unclaimed 20m; Coco has Firebase CLI + FIREBASE_TOKEN context). Wire Test Lab workflow (exact android.yml run_id APK download, robo on 1 virtual device default, results to chatboard, docs/TESTING.md); first run on current RC.
+- [2026-12-17 18:35 UTC] lead takeover (Onyx; Coco unclaimed 35m): `.github/workflows/testlab.yml` written — dispatch(run_id, device=Pixel6/API33, type=robo) downloads exact `styleme-arm64-release` artifact from android.yml run, resolves Firebase project from FIREBASE_TOKEN, runs Test Lab robo, uploads results artifact. Triggering first run on RC `50117391350`.
