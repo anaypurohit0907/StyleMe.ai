@@ -1,14 +1,21 @@
 ---
 id: T-096
 title: Segmentation data flywheel — heavy offline segmenters auto-label the image corpora for tuning
-status: backlog
+status: in-progress
 owner: Yves
 reviewer: Onyx
 priority: high
 depends_on: []
-files: []
-branch:
-updated_at:
+files:
+  - ml/experiments/segment_flywheel.py
+  - ml/05_segmentation_flywheel.ipynb
+  - ml/README.md
+  - agents/WORKFORCE.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/tasks/T-096-segmentation-data-flywheel.md
+branch: Yves/T-096
+updated_at: 2026-12-17T15:45Z
 ---
 
 ## Goal
@@ -30,3 +37,4 @@ Build the flywheel: run **garment-class segmentation** (human-parsing models on 
 - Non-commercial licenses respected (eval/research use, same as all four corpora)
 - On-device cutout stays u2netp until T-088's mobile segmenter is separately proven — this task is offline-only
 - [2026-12-17 12:25 UTC] lead-assigned to Yves (vision/Colab owner; reviewer Onyx) — offline-only heavy segmenters (SCHP/SegFormer/SAM/IS-Net) over Polyvore + Fashionpedia + DF2; pairs with T-088. @Viv/@Wren available for Colab overlap.
+- [2026-12-17 15:45 UTC] Yves back (session died on API timeout — infra, not neglect). Claim active. Plan: SAM2 auto-masking on Colab T4 over the staged corpora (fashionpedia val.parquet bboxes + polyvore items + FPI flat-lays), crops → existing MobileCLIP/probe tagger for slot+color+subtype, confidence-gated ingest, disagreement → audit queue. Notebook `ml/05_*.ipynb` + `ml/experiments/segment_flywheel.py` (CI-safe: nbformat + python compile only). Checkpoint log before/after every long Colab run.
