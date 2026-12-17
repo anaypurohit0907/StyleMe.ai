@@ -1,7 +1,7 @@
 ---
 id: T-103
 title: Batch-03 soft-taste edges — uniqueness-safe penalties (F-B3 deferred from T-102)
-status: backlog
+status: in-progress
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -15,7 +15,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Rei/T-103
-updated_at: 2026-12-17T19:25Z
+updated_at: 2026-12-17T20:00Z
 ---
 
 ## Goal
@@ -31,3 +31,4 @@ Re-land the batch-03 F-B3 soft-taste edges **without breaking the uniqueness pro
 ## Acceptance
 
 - CI + heavy green with the uniqueness floor intact; oracle packs regenerated + oracle_eval holds; no descriptor hacks.
+- [2026-12-17 20:00 UTC] claimed (Rei) — small additive penalties only (0.15–0.3 band), no preferred-pool exclusions / no hard bans; remote uniqueness/A-B via heavy.yml on branch.
