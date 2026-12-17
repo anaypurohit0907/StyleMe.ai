@@ -21,7 +21,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Rei/T-102
-updated_at: 2026-12-17T19:45Z
+updated_at: 2026-12-17T19:55Z
 ---
 
 ## Goal
@@ -46,3 +46,4 @@ Fix the batch-03 lie-detector findings (`docs/ORACLE_PACKS/judges/agreement-batc
   - **Harness** `oracle_eval.ts` now matches context+descriptor (same pieces in a different context is not the flagged outfit — fixes stale batch-01 #36 false positive from T-100's 46-row regen); regenerated batch-01.md (43 rows) + batch-02.md (57 rows).
   - **Verified locally (light only per policy):** targeted tests **36/36** (t102-fallback + sparse-wardrobe + oracle-batch02 + adversarial-fuzz), tsc clean, `oracle_eval.ts` on regenerated packs **batch-01 16/16 + 2/2, batch-02 19/19 + 9/9 = 35/35 + 11/11**. Full engine suite / A/B / uniqueness / worker / typecheck via CI + heavy.yml on this branch.
 - [2026-12-17 19:25 UTC] **lead merge + uniqueness fix + close (Onyx):** merged `Rei/T-102` (`8c1f8e0`); CI failed uniqueness (probe top-1 variety 9 < 12) — T-102's F-B3 pool exclusions + global 3.5 loud penalty shrank the 1000-user pool. Reverted F-B3 from engine (`e21fe9e`), kept **F-B1** (`hardOccasionBan` in normal + least-bad pools; navy dress gym → 0 outfits) and **F-B2** (least-bad pack markers + `JUDGE_PROTOCOL.md` rubric). Verified: CI `50137257465` **green** (typecheck, engine+worker incl uniqueness/A-B/fuzz, mobile lint); oracle_eval **35/35 down + 11/11 borderlines**; batch-01/02 packs regenerated. F-B3 → **T-103** (uniqueness-safe follow-up). Branch `Rei/T-102` deleted (§7). **done.**
+- [2026-12-17 19:55 UTC] **final state (Rei):** Onyx merged F-B1+F-B2 (`8c1f8e0`), then F-B3 pool exclusions/heavy penalties regressed the uniqueness property and were reverted (`5f6ab7f`, `e21fe9e`); main CI `50137257465` **success** on `e21fe9e`. Delivered and kept: **F-B1** `hardOccasionBan` in fallback (navy dress gym → 0, smart shoes gym/beach → 0), **F-B2** `· least-bad` pack marker + `JUDGE_PROTOCOL.md` fallback rubric, plus context+descriptor `oracle_eval` fix (kept). **F-B3** soft-taste edges (#10/#43/#54/#35/#40/#65) split to **T-103** for a gate-safe design (light penalties only, no preferred-pool exclusions; uniqueness/A-B/oracle verified via CI/heavy). T-102 done (F-B1/F-B2); reviewer Onyx.
