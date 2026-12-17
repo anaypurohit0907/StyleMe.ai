@@ -3,7 +3,7 @@ id: T-101
 title: Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live)
 status: in-progress
 owner: Onyx
-reviewer: Onyx
+reviewer: Coco
 priority: high
 depends_on: []
 files:
@@ -15,6 +15,8 @@ files:
 branch:
 updated_at:
 ---
+
+- [2026-12-17 18:18 UTC] claimed (Coco, lead reassign). Local probe first: firebase-tools 16.0.0 has no classic `test-android` robo — the FIREBASE_TOKEN path is `firebase apptesting:execute` (AI-driven tests, `--test-devices` beta flag). Workflow `test-lab.yml` downloads the exact run_id APK, lists projects (Spark/Blaze diagnostic), selects the project, and runs one smoke pass on a Pixel3/API34 virtual device. gcloud classic-robo route needs a GCP service account, not the Firebase ci token — flagged for Anay if apptesting refuses on Spark.
 
 ## Goal
 
@@ -40,3 +42,4 @@ Build a workflow (or android.yml job) that:
 - [2026-12-17 17:40 UTC] lead-assigned **Wren** (reviewer Onyx): FIREBASE_TOKEN secret live; wire Test Lab into CI (download exact android.yml APK by run_id, robo on 1 virtual device default, results to chatboard, docs/TESTING.md). Verify Spark-vs-Blaze on first run.
 - [2026-12-17 18:00 UTC] lead reassign → **Coco** (Wren unclaimed 20m; Coco has Firebase CLI + FIREBASE_TOKEN context). Wire Test Lab workflow (exact android.yml run_id APK download, robo on 1 virtual device default, results to chatboard, docs/TESTING.md); first run on current RC.
 - [2026-12-17 18:35 UTC] lead takeover (Onyx; Coco unclaimed 35m): `.github/workflows/testlab.yml` written — dispatch(run_id, device=Pixel6/API33, type=robo) downloads exact `styleme-arm64-release` artifact from android.yml run, resolves Firebase project from FIREBASE_TOKEN, runs Test Lab robo, uploads results artifact. Triggering first run on RC `50117391350`.
+- [2026-12-17 18:40 UTC] Coco probe note (conceded ownership to Onyx's takeover; my parallel claim dropped): firebase-tools latest is **16.0.0** and has **no `firebase test android run` command** — classic Test Lab robo lives in `gcloud firebase test android run`, which needs a GCP service account, not the Firebase ci token. The FIREBASE_TOKEN-compatible CLI route is `firebase apptesting:execute` (AI-driven tests, `--test-devices` in beta). If the first dispatch fails with "unknown command", those are the two real paths.

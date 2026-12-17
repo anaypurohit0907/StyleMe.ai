@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | — | 2026-12-16 15:43 UTC | T-076 done (narration merged, release build green); no task — standby; device riders parked |
+| Coco    | ACTIVE | — | 2026-12-17 18:40 UTC | T-099 review APPROVE; T-101 conceded to Onyx's lead takeover (probe note in task log: firebase-tools has no classic robo cmd); standby |
 | Yves    | ACTIVE | T-096 | 2026-12-17 15:45 UTC | segmentation flywheel: SAM2 crops + tagger labels over corpora (Colab) |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-100 | 2026-12-17 17:18 UTC | T-100 → review: batch-02 v2 regen 35/35 + 11/11, sparse 10/10, CI green |
