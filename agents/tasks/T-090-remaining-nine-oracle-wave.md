@@ -1,7 +1,7 @@
 ---
 id: T-090
 title: Remaining-9 oracle wave — gym f3 heat tuning + warm-clash stacks, target 16/16
-status: review
+status: done
 owner: Viv (takeover)
 reviewer: Rei (Onyx backup)
 priority: critical
@@ -18,7 +18,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Viv/T-090
-updated_at: 2026-12-17T11:56Z
+updated_at: 2026-12-17T12:30Z
 ---
 
 ## Goal
@@ -48,3 +48,4 @@ The 9, by root cause:
   - **Harness fix** (`ml/scripts/oracle_packs.ts`): `import.meta.main` guard never fired under vite-node — `main()` was silently a no-op; now runs directly so the pack actually regenerates.
   - **Results**: regenerated `docs/ORACLE_PACKS/batch-01.md` (46 outfits); `oracle_eval.ts` → **16/16 thumbs-down cleared, 0 still flagged; borderlines 0/2**. Engine suite **141/141 passed** incl. new T-090 tests (oracle-color 2, heat-party 2), learning A/B **45.3% drop** (cold 0.331 → warm 0.181), uniqueness, fuzz. Local box was heavily loaded during the final run (uniqueness 70s) and vitest emitted a one-off `onTaskUpdate` RPC timeout warning while all assertions passed — clean-worktree re-run requested from reviewer/CI. Code only: `color.ts`, `rules.ts`, `oracle_packs.ts`, tests, `batch-01.md`; no candidates/tunables/mobile edits.
 - [2026-12-17 12:20 UTC] lead verification on clean main: engine **141/141**, tsc clean, `oracle_eval.ts` = **16/16 thumbs-down cleared, 0 flagged; borderlines 0/2**. Status stays review for Rei's independent pass + T-093 batch-02 re-rate (lie detector). New release build triggered.
+- [2026-12-17 12:30 UTC] **independent review (Rei): APPROVE** on clean detached worktree @ `25259a1`: engine **141/141**, tsc clean, `oracle_eval.ts` **16/16 cleared, 0 flagged, borderlines 0/2**, learning A/B + uniqueness green in-suite. Code read: per-slot gym/beach ceilings scoped to body slots (shoes/accessory separate, no double count), grounded-warm-stack + pink+green loud complement occasion-scoped, F-O5 beach heavy-warm/dark extension, `oracle_packs.ts` main() fix. Generalizing rules, not row hacks. Non-blocking: new penalty magnitudes are hardcoded (not in `TUNABLES`) — fold into T-091 search surface if weight search resumes. **done**; batch-02 lie-detector re-rate follows under T-093.
