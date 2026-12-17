@@ -1,13 +1,13 @@
 {
   "judge": "Rei",
   "batch": 2,
-  "thumbsDown": [10, 15, 16, 17, 21, 22, 24, 25, 26, 28, 29, 30, 31, 38, 51, 55, 56],
-  "borderline": [6, 18, 32, 48, 50],
+  "thumbsDown": [10, 15, 16, 17, 18, 25, 27, 28, 30, 31, 32, 33, 40, 53, 57, 58],
+  "borderline": [6, 19, 34, 50, 52],
   "reasons": {
-    "6": "f4 dress + f2 white sneakers at casual 18° reads mismatched",
-    "18": "orange + navy + brown shoes/accessory is loud and dressy-mismatched for office",
-    "32": "f2 blue top + white sneakers at office 12° is underdressed",
-    "48": "f5 black dress with f3 tan shoes — formality gap",
-    "50": "f4 red dress + f2 white sneakers at casual 18°"
+    "6": "f4 dress + f2 white sneakers at casual 18°",
+    "19": "orange + navy + brown shoes/accessory loud for office",
+    "34": "f2 blue top + white sneakers at office 12° underdressed",
+    "50": "f5 black dress with f3 tan shoes — formality gap",
+    "52": "f4 red dress + f2 white sneakers at casual 18°"
   }
 }
