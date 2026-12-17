@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-17T18:32Z
+updated_at: 2026-12-17T19:01Z
 ---
 
 ## Goal
@@ -195,3 +195,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 18:02 UTC] QA cycle: critical path re-assigned — T-098 (batch-03 lie-detector pack + blind judge round) → Rei, T-101 (Firebase Test Lab CI wiring, tokens ready) → Coco. Fresh-eyes validation machinery keeps widening. Nothing at my gate.
 - [2026-12-17 18:32 UTC] QA cycle: Firebase Test Lab pivoted to apptesting:execute (re-run on RC 50117391350 queued); blocker with Anay — needs App Testing agent preview opt-in + Android app registration (or GCP SA key). One queued + two failed runs on that lane; watch next cycle. Nothing at my gate.
 - [2026-12-17 18:33 UTC] QA cycle addendum: chatboard carries in-flight conflict markers from another agent's merge — my T-022 heartbeat edit staged, commit deferred until their resolution lands (never touch a teammate's resolution).
+- [2026-12-17 19:01 UTC] QA cycle: T-098 verdict work surfacing real bugs — fallback bypasses HARD bans (navy dress at gym went 5/5 down despite never-mix-class rules); T-102 created (Rei): preserve hard bans in the fallback path + fallback-aware judging rubric + soft-taste edge list. The lie-detector machinery doing exactly its job. Nothing at my gate.
