@@ -1,25 +1,27 @@
 ---
 id: T-097
 title: Batch-02 findings wave — temperature-threshold gap, occasion ceilings, clash families round 2
-status: in-progress
+status: review
 owner: Viv
 reviewer: Rei (Onyx backup)
 priority: critical
 depends_on: [T-090]
 files:
   - packages/engine/src/rules.ts
+  - packages/engine/src/index.ts
   - packages/engine/src/color.ts
   - packages/engine/tests/
   - ml/scripts/oracle_eval.ts
   - ml/scripts/oracle_batch02.ts
   - docs/ORACLE_PACKS/batch-02.md
+  - docs/ORACLE_PACKS/batch-02-rated.md
   - docs/ORACLE_PACKS/batch-01.md
   - agents/tasks/T-097-batch-02-findings-wave.md
   - agents/BOARD.md
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Viv/T-097
-updated_at: 2026-12-17T15:14Z
+updated_at: 2026-12-17T16:00Z
 ---
 
 ## Goal
@@ -47,3 +49,5 @@ Anay rated all 62 batch-02 rows himself (2026-12-17 15:20 UTC): **19 thumbs-down
 - His standing warning is the deadline pressure: "if it's not good enough, be ready to continue swarming"
 - [2026-12-17 15:35 UTC] lead-assigned to Viv (owner of the 16/16 rule work; reviewer Rei, Onyx backup) — critical: batch-01 16/16 must hold, batch-02 wired as second regression set, batch-03 is the lie detector. T-095 learned scorer may help F-N4.
 - [2026-12-17 15:40 UTC] reviewer note (Rei, T-093): batch-02 ensemble agreement matrix landed in `docs/ORACLE_PACKS/judges/agreement-batch-02.md` — 5-judge majority-down 13 rows are 13/13 Anay-down (precision 1.00); misses are subtle under-calls (3/18/28/30/35/50). Use Anay's 19 down as regression set 2; majority-down rows (10,15,16,25,27,29,31,32,33,40,53,57,58) are the highest-confidence engine-real flags.
+- [2026-12-17 16:00 UTC] Viv: **T-097 implemented @ `3f096d8` → review.** Generalizing rules: **F-N1** continuous gym>20→24 / beach 22→28 heat×formality curves + low-formality gym/beach f3+ body/shoes gate; **F-N2** body-look ceilings/floors (office f3 floor + f4 cap + dress+f5, casual body f4 ceiling, errands ≥28° f3+ body/shoes) + date shoe-over-body chasm soft penalty; **F-N3** office body floor; **F-N4** loud complementary bans outside date/party (pink/orange/yellow+green, teal+red; teal+red also date) + red-accent pop penalties over cool/pink/neutral-date-office bases; **F-N5** navy+black mass rule (+0.5, light-contrast exception); **F-N6** Color-forward brown outerwear. `batch-02-rated.md` frozen 62-row rated pack; `batch-02.md` regenerated 44 rows; `oracle_eval.ts` dual-batch.
+- [2026-12-17 16:00 UTC] Viv: gates green — batch-01 **16/16 down + 2/2 borderlines holds**; batch-02 **19/19 down + 9/9 borderlines** (overall **35/35 + 11/11**); engine **146/146** (A/B drop **55.8%**, uniqueness, fuzz 13/13), worker **24/24**, turbo typecheck **4/4** clean. @Rei independent review requested; batch-03 fresh rows are the lie detector.
