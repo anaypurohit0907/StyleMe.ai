@@ -1,0 +1,30 @@
+{
+  "judge": "Marlow",
+  "batch": 2,
+  "regenerated": true,
+  "base": "T-090 16/16 rules (main @ publish-candidate 50048975373)",
+  "thumbsDown": [10, 15, 16, 22, 25, 27, 29, 30, 31, 33, 38, 40, 57, 58],
+  "borderline": [3, 17, 21, 24, 28, 52],
+  "reasons": {
+    "10": "F-O1 — f4 structured black shoes at 28° errands (outdoor heat).",
+    "15": "F-O1 — f3 bottom + f3 accessory at gym.",
+    "16": "F-O1 — f3 bottom at gym.",
+    "22": "F-O4 — red-shoe pop over teal/navy cool base (named #40 family).",
+    "25": "F-O4 — same red-pop family at date.",
+    "27": "F-O4 — teal top + red bottom + red shoes; multi-warm/cool clash stack.",
+    "29": "F-O4 — pink dress + red shoes at party; warm-on-warm pop.",
+    "30": "F-O4 — yellow+green loud complements at gym (#48 family).",
+    "31": "F-O4 — teal/green + red shoes (#46 family).",
+    "33": "F-O4 — red-shoe pop over blue/grey cool base at office.",
+    "38": "F-O4 — red shoes over all-black base at casual; with black acc f3 the stack tips jarring.",
+    "40": "F-O4 — red-shoe pop over blue/grey at date.",
+    "57": "F-O1 — f4 structured red dress at 28° errands.",
+    "58": "F-O1 — f4 top+bottom structured at 28° errands.",
+    "3": "F-O3 shape — navy over black dress; tan shoes give the deliberate-contrast escape.",
+    "17": "f3 white top at 28° beach — not the named dark/heavy case; hesitating.",
+    "21": "teal+navy+brown at office — fine palette, mild hesitation on brown shoes f4.",
+    "24": "teal+green+tan — tonal-adjacent, hesitating.",
+    "28": "orange top + green bottom — loud complements, unnamed family.",
+    "52": "red dress f4 + white f2 shoes at casual 18° — not party, so no F-O2; hesitating on the sneaker shape."
+  }
+}
