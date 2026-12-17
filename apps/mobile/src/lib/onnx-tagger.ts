@@ -403,6 +403,9 @@ class OnnxTagger implements VisionTagger {
   async tag(uri: string): Promise<GarmentAttrs> {
     const start = Date.now();
     this.lastSlotConfidence = 0;
+    // T-095 (Onyx review): clear at tag start — a failed tag must never
+    // persist the previous garment's embedding into the next save.
+    this.lastEmbedding = undefined;
     log("tag", `start ${uri.split("/").pop() ?? uri}`);
     try {
       const loadStart = Date.now();
@@ -486,6 +489,7 @@ class OnnxTagger implements VisionTagger {
       };
     } catch (e) {
       this.lastSlotConfidence = 0;
+      this.lastEmbedding = undefined;
       logError("tag", `FAILED, mock fallback: ${errorText(e)}`);
       return mockTagger.tag(uri);
     }
