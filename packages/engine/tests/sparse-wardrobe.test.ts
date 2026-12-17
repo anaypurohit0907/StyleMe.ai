@@ -9,9 +9,9 @@ import { recommend } from "../src";
  * case below regressed 1 → 0 outfits with T-097 and must now return the
  * least-bad option, ranked down with honest reasons.
  *
- * Note: office all-f2 and casual all-f4 still return 0 via the pre-existing
- * occasion-band gate (T-079 fuzz asserts street-level formality is never
- * recommended at office) — not T-097 scope.
+ * The two band-gate empties (office all-f2, casual all-f4) are covered by
+ * the least-bad fallback in `recommend()` — `meta.leastBadFallback` is true
+ * and the mismatch is named in the reasons.
  */
 function g(
   id: string,
@@ -39,6 +39,18 @@ function g(
 }
 
 const CASES: Array<[string, Garment[], Occasion, number]> = [
+  [
+    "office all-f2 (band gate fallback)",
+    [g("t", "top", ["white"], 2), g("b", "bottom", ["black"], 2), g("s", "shoes", ["white"], 2)],
+    "office",
+    12,
+  ],
+  [
+    "casual all-f4 (band gate fallback)",
+    [g("t", "top", ["white"], 4), g("b", "bottom", ["black"], 4), g("s", "shoes", ["black"], 4)],
+    "casual",
+    18,
+  ],
   [
     "gym f3 bottom",
     [g("t", "top", ["white"], 2), g("b", "bottom", ["grey"], 3), g("s", "shoes", ["white"], 2)],

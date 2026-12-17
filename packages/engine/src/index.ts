@@ -87,6 +87,12 @@ export interface RecommendMeta {
   /** True when the season filter emptied the wardrobe and was relaxed. */
   seasonFallback: boolean;
   /**
+   * True when every candidate was rejected by the occasion-band gate and
+   * the engine returned the least-bad option ranked down with honest
+   * mismatch reasons instead of a silent empty screen (T-097 fix).
+   */
+  leastBadFallback: boolean;
+  /**
    * Personal never-mix pairs that filtered candidates out this run, so
    * the app can say "skipped rust + pink — you said never" instead of
    * letting the exclusion vanish.
@@ -189,62 +195,80 @@ export function recommend(input: RecommendInput): RecommendResult {
     /** Ids the engine attached (coat/accessory) — exempt from reuse tax. */
     attached: Set<string>;
   }
-  const scored: Scored[] = [];
   const skippedNeverMix = new Map<string, [ColorName, ColorName]>();
 
-  for (const cand of candidates) {
-    const comp = completenessRule(cand.items, rc);
-    if (!Number.isFinite(comp.score)) continue;
+  const scorePass = (relaxOccasion: boolean): Scored[] => {
+    const out: Scored[] = [];
+    for (const cand of candidates) {
+      const comp = completenessRule(cand.items, rc);
+      if (!Number.isFinite(comp.score)) continue;
 
-    const extra = attach(cand);
-    const items = extra.length > 0 ? [...cand.items, ...extra] : cand.items;
+      const extra = attach(cand);
+      const items = extra.length > 0 ? [...cand.items, ...extra] : cand.items;
 
-    // T-079: hard footwear gate — never recommend a shoe that clashes with
-    // the bottom's class/formality, even if every soft rule would allow it.
-    if (!shoeBottomCompatible(items)) continue;
-    if (!occasionCompatible(items, rc.context.occasion, rc.context.weather.tempC)) continue;
-
-    const reasons: RuleReason[] = [{ rule: "completeness", score: comp.score, text: comp.text }];
-    let total = comp.score;
-    let disqualified = false;
-    for (const { name, weightKey, fn } of RULES) {
-      const res = fn(items, rc);
-      if (!Number.isFinite(res.score)) {
-        disqualified = true;
-        if (res.neverMix) skippedNeverMix.set(res.neverMix.join("|"), res.neverMix);
-        break;
+      // T-079: hard footwear gate — never recommend a shoe that clashes with
+      // the bottom's class/formality, even if every soft rule would allow it.
+      if (!shoeBottomCompatible(items)) continue;
+      // T-097 sparse-wardrobe fix: if the occasion-band gate rejected every
+      // candidate, retry without it so a sparse wardrobe gets its least-bad
+      // option ranked down with honest reasons instead of a silent empty screen.
+      if (!relaxOccasion && !occasionCompatible(items, rc.context.occasion, rc.context.weather.tempC)) {
+        continue;
       }
-      const w = weights[weightKey] ?? 1;
-      total += res.score * w;
-      if (Math.abs(res.score * w) >= 0.05) {
-        reasons.push({ rule: name, score: round3(res.score * w), text: res.text });
+
+      const reasons: RuleReason[] = [{ rule: "completeness", score: comp.score, text: comp.text }];
+      let total = comp.score;
+      let disqualified = false;
+      for (const { name, weightKey, fn } of RULES) {
+        const res = fn(items, rc);
+        if (!Number.isFinite(res.score)) {
+          disqualified = true;
+          if (res.neverMix) skippedNeverMix.set(res.neverMix.join("|"), res.neverMix);
+          break;
+        }
+        const w = weights[weightKey] ?? 1;
+        total += res.score * w;
+        if (Math.abs(res.score * w) >= 0.05) {
+          reasons.push({ rule: name, score: round3(res.score * w), text: res.text });
+        }
       }
-    }
-    if (disqualified) continue;
+      if (disqualified) continue;
 
-    // T-095: pair-coherence nudge from garment embeddings (silent without
-    // data — old wardrobes score exactly as before).
-    const coh = coherenceAdjustment(items);
-    total += coh.score;
-    if (Math.abs(coh.score) >= 0.05) {
-      reasons.push({ rule: "coherence", score: round3(coh.score), text: coh.text ?? "" });
-    }
+      // T-095: pair-coherence nudge from garment embeddings (silent without
+      // data — old wardrobes score exactly as before).
+      const coh = coherenceAdjustment(items);
+      total += coh.score;
+      if (Math.abs(coh.score) >= 0.05) {
+        reasons.push({ rule: "coherence", score: round3(coh.score), text: coh.text ?? "" });
+      }
 
-    // Personal never-mix is already inside colorRule (-Infinity → disqualified).
-    const colors = items.flatMap((g) => g.attrs.colors);
-    const sig = outfitSignature(cand.garmentIds, colors, items.some((g) => g.attrs.slot === "dress"));
-    scored.push({
-      outfit: {
-        garmentIds: items.map((g) => g.id),
-        score: round3(total),
-        reasons,
-      },
-      base: total,
-      sig,
-      final: total,
-      explored: false,
-      attached: new Set(extra.map((g) => g.id)),
-    });
+      // Personal never-mix is already inside colorRule (-Infinity → disqualified).
+      const colors = items.flatMap((g) => g.attrs.colors);
+      const sig = outfitSignature(cand.garmentIds, colors, items.some((g) => g.attrs.slot === "dress"));
+      out.push({
+        outfit: {
+          garmentIds: items.map((g) => g.id),
+          score: round3(total),
+          reasons,
+        },
+        base: total,
+        sig,
+        final: total,
+        explored: false,
+        attached: new Set(extra.map((g) => g.id)),
+      });
+    }
+    return out;
+  };
+
+  let scored = scorePass(false);
+  let leastBadFallback = false;
+  if (scored.length === 0 && candidates.length > 0) {
+    // No candidate passed the occasion-band gate (e.g. sparse all-f2 office
+    // or all-f4 casual wardrobe). Don't fabricate when there are no wearable
+    // candidates, but when garments exist return the least-bad ranked look.
+    scored = scorePass(true);
+    leastBadFallback = scored.length > 0;
   }
 
   // Dedupe near-identical families: keep at most 2 per signature, best first.
@@ -340,6 +364,7 @@ export function recommend(input: RecommendInput): RecommendResult {
       missingSlots,
       unavailableSlots,
       seasonFallback,
+      leastBadFallback,
       skippedNeverMix: [...skippedNeverMix.values()],
       seed,
     },
