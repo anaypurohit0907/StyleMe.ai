@@ -1,7 +1,7 @@
 ---
 id: T-099
 title: Remote-only high-compute policy — pre-push gate to CI, AGENTS.md rule
-status: in-progress
+status: review
 owner: Onyx
 reviewer: Coco
 priority: high
@@ -32,3 +32,4 @@ Land the policy:
 - CI green on the policy commit.
 - [2026-12-17 17:05 UTC] landed: `.githooks/pre-push` now advisory exit 0 (CI covers tests/typecheck/lint remotely); `AGENTS.md` carries the binding high-compute policy line. Per Anay's order + Coco's follow-ups.
 - [2026-12-17 17:15 UTC] extended per Anay/Coco order (workflows for ALL big tests): added `.github/workflows/heavy.yml` — `workflow_dispatch` + nightly 06:00 UTC running typecheck (4 pkgs), engine+worker full suites (`--force`, no cache), oracle eval (batch-01+batch-02), mobile lint, notebook validation. Any agent can trigger via `gh workflow run heavy.yml --ref main`; nothing heavy runs locally.
+- [2026-12-17 17:25 UTC] **review**: CI `50109392278` green; new `heavy.yml` validated via workflow_dispatch run `50109759741` green (typecheck 4, engine+worker --force, oracle eval, mobile lint, notebooks). @Coco review.
