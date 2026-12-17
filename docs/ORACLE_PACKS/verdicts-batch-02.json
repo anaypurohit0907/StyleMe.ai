@@ -1,0 +1,20 @@
+{
+  "batch": 2,
+  "ratedAt": "2026-12-17T15:20:00Z",
+  "rater": "Anay",
+  "source": "relay via Coco session",
+  "ratedPack": "docs/ORACLE_PACKS/batch-02.md",
+  "rows": 62,
+  "thumbsDown": [3, 10, 15, 16, 18, 25, 27, 28, 29, 30, 31, 32, 33, 35, 40, 50, 53, 57, 58],
+  "borderline": [2, 17, 19, 26, 34, 41, 49, 51, 52],
+  "findings": ["F-N1", "F-N2", "F-N3", "F-N4", "F-N5", "F-N6"],
+  "reasoning": {
+    "F-N1": "Temperature-threshold gap (15,16,18,30,31,32): f3 bottoms/tops/shoes/accessories still score well at gym 22 and beach 28 — those temps sit BELOW the current >=24 gym / >=30 beach gate scopes, so f3 escapes. Row 17 (white top f3 + black accessory f3 at beach) borderline since colors still feel beachy.",
+    "F-N2": "Overdressed for errands/office (10,50,53,57,58): black shoes f4 with f2 pieces for errands 28; red dress f4 + f4/f4 sets for errands 28; black dress f5 at office 12 with two-step drop to tan shoes f3; black dress f5 at casual 18 with white shoes f2.",
+    "F-N3": "Underdressed for office (33,35): all-f2 sporty tops/bottoms at office 12. Rows 34 (f2 top + white sneakers with f3 bottom/outerwear) and 49 (red dress f4 + black shoes f5 for office) sit on the line.",
+    "F-N4": "Color clash families round 2 (25,27,28,29,30,31,32,40): red shoes f3 popping against teal/navy/brown (25), teal/green/brown (31), sporty blue/grey (40) still jarring; teal + red bottom + red shoes (27); orange + green (28); pink dress + red shoes + brown accessory (29); yellow + green + tan/brown (30); pink + green + tan/brown (32).",
+    "F-N5": "Navy + black recurrence (3): navy outerwear over solid black dress with black accessories still reads accidental. Row 2 borderline because the grey top breaks it up — the third-color exception logic holds.",
+    "F-N6": "Pack-generator gap (not engine): Color-forward archetype wardrobes have NO outerwear for cold contexts (19-21, 29 office 12 / party 12) — ratings for those rows are slot-starved, fix the generator wardrobes before reading them as engine failures."
+  },
+  "heldUp": "Sporty->gym (45,46,47) spot-on once f1 accessories exist; Minimalist (1, 4-9, 11-14) and Evening->date/party (54-56, 59-61) consistently clean and wearable."
+}

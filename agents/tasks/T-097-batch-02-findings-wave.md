@@ -1,0 +1,35 @@
+---
+id: T-097
+title: Batch-02 findings wave — temperature-threshold gap, occasion ceilings, clash families round 2
+status: backlog
+owner:
+priority: critical
+depends_on: [T-090]
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+Anay rated all 62 batch-02 rows himself (2026-12-17 15:20 UTC): **19 thumbs-down, 9 borderline** — the fresh-rows generalization score after the batch-01 16/16. His verdicts are in `docs/ORACLE_PACKS/verdicts-batch-02.json` (F-N1…F-N6, his reasoning verbatim). Fix wave:
+
+- **F-N1 · temperature-threshold gap** (15,16,18,30,31,32 + borderline 17): the gym ≥24°/beach ≥30° gate scopes leave 22°/28° unprotected — replace hard scopes with a continuous temperature×formality curve. (Sable's judge found this independently pre-Anay — confirmed.)
+- **F-N2 · occasion ceilings** (10,50,53,57,58): errands 28°/office 12°/casual 18° need formality CAPS, not just the party floor — overdressing is as wrong as underdressing.
+- **F-N3 · office floor** (33,35): all-f2 sporty sets at office 12° — the band asymmetry class, office needs its floor.
+- **F-N4 · clash families round 2** (25,27,28,29,30,31,32,40): new contexts of the warm/loud families + red-shoe pop over mixed cores — T-095's learned pair-scorer is the designed weapon here; extend rules only where it can't reach.
+- **F-N5 · navy+black recurrence** (3): the 2-color penalty missed this context — find why (occasion path? accessory composition?).
+- **F-N6 · pack-generator fix rides along**: Color-forward wardrobes need outerwear for cold contexts before those rows are readable.
+
+## Gates (all hard)
+
+- batch-01 oracle 16/16 + borderlines must HOLD (no regression to the first verdicts)
+- batch-02 verdicts wired into `oracle_eval.ts` as the second regression set; target 19/19 + borderlines
+- A/B ≥ 40%, uniqueness, fuzz suite green
+- Ensemble-judge agreement tallied (Rei) — judge-found vs Anay-found discrepancies documented
+
+## Acceptance
+
+- `oracle_eval.ts` covers both verdict sets; new score reported in the task log
+- Every fix names its generalizing rule; batch-03 fresh rows are the lie detector
+- His standing warning is the deadline pressure: "if it's not good enough, be ready to continue swarming"
