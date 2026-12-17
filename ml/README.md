@@ -117,3 +117,24 @@ Compositing FPI cutouts onto procedural beds/floors buys **+53.8 pp** on clutter
 backgrounds for **−6.2 pp** on white. Exported as `slot_background_aug.onnx` and
 shipped through the `vision-v2` bundle; `slot_product_mobilenet` remains the A/B
 baseline. Train: `ml/experiments/train_slot_background_aug.py`.
+
+## Segmentation data flywheel (T-096 — notebook 05)
+
+Heavy offline auto-labeling over the staged corpora. Phase 1: Fashionpedia val
+street photos — per-garment GT bbox + mask → white-composite cutout → labels
+through the exact shipped pipeline (MobileCLIP + probes + slot/subtype heads +
+dominant color) → confidence gate + disagreement audit queue.
+
+Outputs (idempotent, resume-safe):
+`flywheel/fashionpedia/{crops/*.png, manifest.jsonl, pairs.jsonl, audit.jsonl, summary.md}`.
+
+- `pairs.jsonl` feeds the pair-priors / pair-coherence lanes (T-092/T-094/T-095).
+- `manifest.jsonl` feeds head retraining (T-080) and real-crop oracle packs (batch-03+).
+- `audit.jsonl` = head≠probe≠GT-category disagreements — agents sample-review,
+  never auto-trust. Expected to be large on street photos (the 0.534 worn-gap is
+  the thing being mined).
+- Phase 2: polyvore items + FPI flat-lays (SAM ViT-B for mask-less sources).
+- Non-commercial license (eval/research), same as all four corpora.
+
+Run: `ml/experiments/segment_flywheel.py --source fashionpedia [--limit N]` on
+Colab (STYLEME_ROOT set). Checkpoints every 25 images; re-run resumes.
