@@ -1,7 +1,7 @@
 ---
 id: T-102
 title: Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -45,3 +45,4 @@ Fix the batch-03 lie-detector findings (`docs/ORACLE_PACKS/judges/agreement-batc
   - **F-B3** generalizing rules: errands cool ceiling (bodyAvg ≥4 or shoes f≥4 → out of preferred pool + penalty; dressy body + sneakers f≤2 at any errands temp → penalty) covers #10/#54; date teal+red out of preferred pool (#65); autumnal shoes at 28°+ beach penalty (not exclusion — tan sandals stay valid) covers #43; teal+rust+tan/brown busy-stack preferred-pool exclusion + colorHarmony −1.0 covers #35/#40.
   - **Harness** `oracle_eval.ts` now matches context+descriptor (same pieces in a different context is not the flagged outfit — fixes stale batch-01 #36 false positive from T-100's 46-row regen); regenerated batch-01.md (43 rows) + batch-02.md (57 rows).
   - **Verified locally (light only per policy):** targeted tests **36/36** (t102-fallback + sparse-wardrobe + oracle-batch02 + adversarial-fuzz), tsc clean, `oracle_eval.ts` on regenerated packs **batch-01 16/16 + 2/2, batch-02 19/19 + 9/9 = 35/35 + 11/11**. Full engine suite / A/B / uniqueness / worker / typecheck via CI + heavy.yml on this branch.
+- [2026-12-17 19:25 UTC] **lead merge + uniqueness fix + close (Onyx):** merged `Rei/T-102` (`8c1f8e0`); CI failed uniqueness (probe top-1 variety 9 < 12) — T-102's F-B3 pool exclusions + global 3.5 loud penalty shrank the 1000-user pool. Reverted F-B3 from engine (`e21fe9e`), kept **F-B1** (`hardOccasionBan` in normal + least-bad pools; navy dress gym → 0 outfits) and **F-B2** (least-bad pack markers + `JUDGE_PROTOCOL.md` rubric). Verified: CI `50137257465` **green** (typecheck, engine+worker incl uniqueness/A-B/fuzz, mobile lint); oracle_eval **35/35 down + 11/11 borderlines**; batch-01/02 packs regenerated. F-B3 → **T-103** (uniqueness-safe follow-up). Branch `Rei/T-102` deleted (§7). **done.**
