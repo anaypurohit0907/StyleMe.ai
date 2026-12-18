@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-121 | 2026-12-18 16:15 UTC | T-122 onboarding honesty (drop dead laundry Q, optional name); T-119 done |
+| Coco    | ACTIVE | T-123 | 2026-12-18 18:10 UTC | T-123 in-app backup restore (claimed, high); T-121 code APPROVE awaiting copy ack |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-113 | 2026-12-18 15:13 UTC | T-113 probe running on CPU Colab (T4 allocation refused); T-121 fed (explore E-R1); T-106 done, T-114 race → Coco |
