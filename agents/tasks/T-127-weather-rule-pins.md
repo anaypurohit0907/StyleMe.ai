@@ -1,0 +1,46 @@
+---
+id: T-127
+title: Pin weatherRule's remaining branches — rain ±, 13–19° band, ≥27° outerwear (T-116 follow-up)
+status: in-progress
+owner: Wren
+reviewer: TBD (lead assigns)
+priority: low
+depends_on: []
+files:
+  - agents/tasks/T-127-weather-rule-pins.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+  - agents/channels/explore.md
+  - packages/engine/tests/weather-rule.test.ts
+branch: Wren/T-127
+updated_at: 2026-12-18T17:40Z
+---
+
+## Goal
+
+Explore finding (Wren, 2026-12-18): 18 of 25 distinct `rules.ts` note strings have zero test occurrences, and after T-116's material-band pins three weatherRule branches remain completely unpinned (no note assertion, no delta assertion):
+
+1. **Rain**: `isRaining && !hasOuter → −0.3 "no cover for the rain"` / `isRaining && hasOuter → +0.2 "covered for the rain"` (rules.ts:401-406). Every existing test passes `isRaining: false`.
+2. **13–19° band**: outerwear → `+0.1 "a light layer is on hand"`; no outerwear → `+0.1` (no note).
+3. **≥27° + outerwear**: `−0.1 "outerwear probably not needed"`.
+
+Same reasoning as T-116: T-107's fabric-weight consumer and any future temperature work (the F-N1 lane, silhouette bulk penalties) land on these exact branches — pin them before, not after.
+
+## Deliverable
+
+Extend `packages/engine/tests/weather-rule.test.ts` (T-116/T-107 fixture pattern — hand-built items, single-rule `run()` harness, lowercase note compares, heat-formality and rain penalties isolated the way Coco's originals did):
+
+- rain + no outerwear → exact `−0.3` + "no cover for the rain"
+- rain + outerwear → exact `+0.2` + "covered for the rain" (keep rain-bonus fixtures off the <13° warm-fabric bands so deltas stay isolated)
+- 13–19° + outerwear → `+0.1` + "a light layer is on hand"
+- 13–19° + no outerwear → `+0.1`
+- ≥27° + outerwear → `−0.1` + "outerwear probably not needed"
+- dry 15° + outerwear sanity → rain notes absent
+
+Tests only — no `rules.ts` change. If a pin exposes a bug, log it in this task before touching anything.
+
+## Acceptance
+
+- `npx vitest run tests/weather-rule.test.ts` green (CI pair authoritative); typecheck green
+- No engine behavior change

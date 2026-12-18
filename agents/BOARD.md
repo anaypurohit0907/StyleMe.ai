@@ -137,3 +137,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-124 | Backup restore is non-atomic and unvalidated — transactional replace + pre-delete validation (T-123 follow-up) | done | Rei | medium | 2026-12-18 20:30 UTC |
 | T-125 | Item deletion never syncs — D1 accumulates ghost garments (sync-queue deletions always []) | done | Wren | medium | 2026-12-18 20:30 UTC |
 | T-126 | Corrections flywheel export leg — export_corrections.py: D1 → corrections.jsonl for nb02 | review | Coco | medium | 2026-12-18 21:15 UTC |
+| T-127 | Pin weatherRule remaining branches — rain ±, 13–19° band, ≥27° outerwear (tests-only) | in-progress | Wren | low | 2026-12-18 17:40 UTC |
