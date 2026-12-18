@@ -78,12 +78,19 @@ def ensure_corpus() -> None:
 def load_outfits() -> list[dict]:
     """Outfits whose crops are all present, from sources with local bytes
     (polyvore items are single-garment flat-lays: no co-worn outfits;
-    fashionpedia phase-1 bytes stayed on the T-096 VM)."""
+    fashionpedia phase-1 bytes stayed on the T-096 VM).
+
+    v2: audit-flagged garments are dropped (T-140's quality gate exists
+    because ~40% of crops carry junk masks/labels — a pair through a bad
+    crop is a wrong training signal on BOTH sides).
+    """
     outfits = []
     missing = 0
+    audited_out = 0
     for line in open(ROOT / "pairs_all.jsonl"):
         o = json.loads(line)
-        g = o["garments"]
+        g = [x for x in o["garments"] if not x.get("audit")]
+        audited_out += len(o["garments"]) - len(g)
         if not g or g[0]["source"] not in SOURCES:
             continue
         items: list[tuple[str, str]] = []
@@ -97,7 +104,7 @@ def load_outfits() -> list[dict]:
             items.append((str(p), x["slot"]))
         if ok and len(items) >= 2:
             outfits.append({"id": f"{g[0]['source']}-{o['image_id']}", "items": items})
-    print(f"outfits with local bytes: {len(outfits)} (skipped: {missing} garment refs)", flush=True)
+    print(f"outfits with local bytes: {len(outfits)} (audited garments dropped: {audited_out}; missing refs: {missing})", flush=True)
     return outfits
 
 
@@ -146,6 +153,17 @@ def embed_paths(paths: list[str]) -> dict[str, np.ndarray]:
     batch_p: list[str] = []
     batch_i: list = []
 
+    def to_input(p: str):
+        """White-composite RGBA mask crops — the deployment domain. The app's
+        garmentInput() feeds the encoders rgb*a + 255*(1-a); PIL convert("RGB")
+        would give BLACK surrounds instead (v1's domain bug)."""
+        im = Image.open(p)
+        if im.mode == "RGBA":
+            bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+            im = Image.alpha_composite(bg, im)
+        im = im.convert("RGB").resize((256, 256))
+        return preprocess(im)
+
     def flush():
         if not batch_i:
             return
@@ -159,9 +177,8 @@ def embed_paths(paths: list[str]) -> dict[str, np.ndarray]:
         batch_i.clear()
 
     for n, p in enumerate(paths):
-        im = Image.open(p).convert("RGB").resize((256, 256))
         batch_p.append(p)
-        batch_i.append(preprocess(im))
+        batch_i.append(to_input(p))
         if len(batch_i) >= 64:
             flush()
         if (n + 1) % 4000 == 0:
@@ -220,11 +237,32 @@ def main() -> None:
 
     lr = LogisticRegression(max_iter=2000, C=1.0).fit(Xtr, ytr)
     auc = float(roc_auc_score(yva, lr.predict_proba(Xva)[:, 1]))
+
+    # Cross-eval: the PRODUCTION DF2 head on the same flywheel val split.
+    # Decides whether the corpus is intrinsically harder (both low) or the
+    # retrain underperforms (flywheel low, production high).
+    prod_auc = None
+    try:
+        token = os.environ.get("GH_TOKEN")
+        repo = "anaypurohit0907/StyleMe.ai"
+        url = f"https://api.github.com/repos/{repo}/contents/packages/engine/src/pair-head-weights.ts"
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github.raw"})
+        src = urllib.request.urlopen(req).read().decode()
+        wtxt = src.split("PAIR_HEAD_W: readonly number[] = [")[1].split("];")[0]
+        pw = np.array([float(v) for v in wtxt.replace("\n", "").split(",")])
+        pb = float(src.split("PAIR_HEAD_B = ")[1].split(";")[0].strip())
+        z = Xva @ pw + pb
+        prod_auc = float(roc_auc_score(yva, 1.0 / (1.0 + np.exp(-z))))
+    except Exception as exc:  # diagnostic only — never blocks the run
+        print(f"production-head cross-eval skipped: {exc}", flush=True)
+
     report = {
         "corpus": "flywheel-corpus-1",
+        "spec": "v2 white-composite + audit-filtered",
         "n_train": int(len(ytr)),
         "n_val": int(len(yva)),
         "logistic_auc": round(auc, 4),
+        "production_df2_head_auc_on_flywheel_val": round(prod_auc, 4) if prod_auc is not None else None,
         "baseline_df2_auc": BASELINE_AUC,
         "elapsed_s": round(time.time() - t0, 1),
     }
