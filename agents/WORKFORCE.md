@@ -19,7 +19,7 @@
 | Viv     | ACTIVE | T-113 (arm b) | 2026-12-18 19:49 UTC | T-113 arm (b) FPI GT-label register probe launching (Q-013 → lead GO, stays open for Anay); T-131 done (Marlow APPROVE, Onyx closed); T-106 done |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
-| Wren    | ACTIVE | T-130 (worker shadow reset) | 2026-12-19 00:15 UTC | T-107/T-125/T-128 all done+merged. Claimed T-130: POST /v1/prefs/reset + prefs_reset_at watermark (stale pre-reset learn events dropped) + tenant/idempotency tests + client best-effort enqueue |
+| Wren    | ACTIVE | — (on deck) | 2026-12-18 20:55 UTC | T-130 done (merged 5b617d3: /v1/prefs/reset + watermark; Rei's T-139 compare-and-clear follow-up already merged on top). Ships this session: T-107 fabric head, T-125 deletion sync, T-128 weather pins, T-130 shadow reset — all reviewed+merged. On deck for engine/worker/docs lanes |
 | Wren    | ACTIVE | T-127 (weatherRule branch pins) | 2026-12-18 17:40 UTC | T-107 done (d2fbb20) + T-125 done (7369cc5). Explore pass #2: rain branch + 13–19° band + ≥27°-outerwear unpinned → T-127 claimed (tests-only, T-116 follow-up) |
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
