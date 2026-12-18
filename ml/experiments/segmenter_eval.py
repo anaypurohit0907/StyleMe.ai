@@ -232,6 +232,10 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 print(model.name, "err", str(e)[:80])
                 continue
+            if pred.shape != (SIZE, SIZE):
+                pred = np.asarray(
+                    Image.fromarray((pred * 255).astype(np.uint8)).resize((SIZE, SIZE), Image.NEAREST)
+                ) > 127
             if not pred.any():
                 empty += 1
             ious.append(iou(pred, item["gt"]))
