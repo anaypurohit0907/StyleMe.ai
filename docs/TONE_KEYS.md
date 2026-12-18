@@ -61,6 +61,8 @@ Rules:
 | `narrate_shuffle_one` | Today shuffle (1 shown) | noted — another one | noted — here's another | Noted — another one. |
 | `narrate_shuffle_three` | Today shuffle (3 shown) | noted — three new ones | noted — three new ones | Noted — three new ones. |
 | `narrate_wake` | Today loading | waking your wardrobe… | waking your wardrobe… | Waking your wardrobe… |
+| `narrate_fallback` | Today least-bad line | closest match — your wardrobe's a stretch for the {occasion} | closest match — your wardrobe's stretching for the {occasion} | Closest match — your wardrobe's a stretch for the {occasion}. |
+| `narrate_fallback_why` | WhyPanel fallback empty | best match with what you've got — it's a stretch, ngl | best match with what you've got — it's a stretch for the occasion | My best match with what you've got — it's a stretch on the occasion. |
 
 ## Usage
 

@@ -384,6 +384,9 @@ export interface LocalToday {
   missingSlots: string[];
   /** Personal never-mix pairs that filtered candidates this run. */
   skippedNeverMix: [ColorName, ColorName][];
+  /** T-121: true when the strict pool was empty and the engine returned its
+   * least-bad ranked look (T-097/T-102) — the app must disclose this. */
+  leastBadFallback: boolean;
 }
 
 export async function recommendLocal(
@@ -407,6 +410,7 @@ export async function recommendLocal(
     context,
     missingSlots: res.meta.missingSlots,
     skippedNeverMix: res.meta.skippedNeverMix,
+    leastBadFallback: res.meta.leastBadFallback,
   };
 }
 

@@ -59,6 +59,8 @@ const BANKS: Record<string, Record<string, string>> = {
     narrate_shuffle_one: "noted — another one",
     narrate_shuffle_three: "noted — three new ones",
     narrate_wake: "waking your wardrobe…",
+    narrate_fallback: "closest match — your wardrobe's a stretch for the {occasion}",
+    narrate_fallback_why: "best match with what you've got — it's a stretch, ngl",
   },
   millennial: {
     pick_one: "pick your vibe",
@@ -100,6 +102,8 @@ const BANKS: Record<string, Record<string, string>> = {
     narrate_shuffle_one: "noted — here's another",
     narrate_shuffle_three: "noted — three new ones",
     narrate_wake: "waking your wardrobe…",
+    narrate_fallback: "closest match — your wardrobe's stretching for the {occasion}",
+    narrate_fallback_why: "best match with what you've got — it's a stretch for the occasion",
   },
   classic: {
     pick_one: "choose today's outfit",
@@ -141,6 +145,8 @@ const BANKS: Record<string, Record<string, string>> = {
     narrate_shuffle_one: "Noted — another one.",
     narrate_shuffle_three: "Noted — three new ones.",
     narrate_wake: "Waking your wardrobe…",
+    narrate_fallback: "Closest match — your wardrobe's a stretch for the {occasion}.",
+    narrate_fallback_why: "My best match with what you've got — it's a stretch on the occasion.",
   },
 };
 
