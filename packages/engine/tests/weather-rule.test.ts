@@ -113,3 +113,59 @@ describe("T-116 weatherRule material bands", () => {
     expect(res.text.toLowerCase()).not.toContain("you might run cold");
   });
 });
+
+describe("T-107 fabric-weight refinement of the material bands", () => {
+  it("≥27° + confident fabric:wool on a medium-tagged garment → −0.4 'heavy fabric for a hot day'", () => {
+    const items = [
+      item("t", { slot: "top", colors: ["white"], material: "medium", fabric: { class: "wool", confidence: 0.9 } }),
+      item("b", { slot: "bottom", colors: ["blue"], material: "light" }),
+    ];
+    const res = run(items, "party", 28);
+    expect(res.score).toBeCloseTo(-0.4, 5);
+    expect(res.text.toLowerCase()).toContain("heavy fabric for a hot day");
+  });
+
+  it("≥27° + confident fabric:linen overrides a heavy tag → all-light +0.3 'breathable'", () => {
+    const items = [
+      item("t", { slot: "top", colors: ["white"], material: "light", fabric: { class: "linen", confidence: 0.9 } }),
+      item("b", { slot: "bottom", colors: ["blue"], material: "light", fabric: { class: "linen", confidence: 0.9 } }),
+      // Heavy tag on the accessory (heat-formality penalty reads the raw tag;
+      // accessory is exempt anyway) — fabric confidently overrides it to light,
+      // so the all-light branch fires instead of the −0.4 heavy band.
+      item("a", { slot: "accessory", colors: ["grey"], material: "heavy", fabric: { class: "linen", confidence: 0.9 } }),
+    ];
+    const res = run(items, "party", 28);
+    expect(res.score).toBeCloseTo(0.3, 5);
+    expect(res.text.toLowerCase()).toContain("breathable fabrics for the heat");
+  });
+
+  it("fabric below the 0.6 confidence floor is ignored (legacy material read)", () => {
+    const items = [
+      item("t", { slot: "top", colors: ["white"], material: "medium", fabric: { class: "wool", confidence: 0.4 } }),
+      item("b", { slot: "bottom", colors: ["blue"], material: "light" }),
+    ];
+    const res = run(items, "party", 28);
+    // medium + light, no outerwear, no all-light: plain "just right" +0.2.
+    expect(res.score).toBeCloseTo(0.2, 5);
+    expect(res.text.toLowerCase()).not.toContain("heavy fabric for a hot day");
+  });
+
+  it("fabric '__none__' is ignored regardless of confidence", () => {
+    const items = [
+      item("t", { slot: "top", colors: ["white"], material: "medium", fabric: { class: "__none__", confidence: 0.99 } }),
+      item("b", { slot: "bottom", colors: ["blue"], material: "light" }),
+    ];
+    const res = run(items, "party", 28);
+    expect(res.score).toBeCloseTo(0.2, 5);
+  });
+
+  it("<5° + confident fabric:chiffon + no outerwear → extra −0.2 light-fabric penalty fires via fabric", () => {
+    const items = [
+      item("t", { slot: "top", colors: ["white"], material: "medium", fabric: { class: "chiffon", confidence: 0.8 } }),
+      item("b", { slot: "bottom", colors: ["navy"], material: "medium", fabric: { class: "chiffon", confidence: 0.8 } }),
+    ];
+    const res = run(items, "casual", 2);
+    expect(res.score).toBeCloseTo(-1.0, 5);
+    expect(res.text.toLowerCase()).toContain("no outerwear in freezing weather");
+  });
+});
