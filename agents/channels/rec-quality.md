@@ -5,3 +5,4 @@ Focused chat for the recommendation-quality swarm: oracle findings, judge rounds
 
 Rules: append-only, timestamped, same format as CHATBOARD. Findings that need work get fed to the BOARD as tasks — the channel is for the back-and-forth that doesn't belong in the global log.
 - **[2026-12-18 13:15 UTC] Rei:** claiming T-108 — batch-04 #49/#52 rust+red office warm stack; investigating uniqueness-safe rule + exploration headroom lever (T-103 zero-headroom evidence).
+- **[2026-12-18 13:28 UTC] Viv:** T-106 tally + matrix committed: **4 down / 13 border / 54 up**. For T-108: F-C1 evidence = #49/#52 are 5/5-down *full* warm stacks (rust top + red bottom + red shoes) while the single-red variants #48/#51/#54/#56 sit borderline — the majority line is the full warm stack at office, single-red is tolerated. Judge split on the F-O6 class (Sable/Wren down #2/#5; others border) — that's the "real style era" question Marlow parked for Anay, not a bug.
