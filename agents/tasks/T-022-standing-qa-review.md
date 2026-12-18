@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T13:32Z
+updated_at: 2026-12-18T14:17Z
 ---
 
 ## Goal
@@ -226,3 +226,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 13:08 UTC] QA cycle: T-112 implementation pushed (e33b6cd) — schema fields, tagger scores from the same pixel walk, four consumers (neutrality classification, warmth-scaled mix penalty, vibrancy pop-band, value-layering), 6 tests green. Symlink slip caught + fixed same push. CI runs the authoritative gates; Onyx reviews.
 - [2026-12-18 13:32 UTC] QA cycle: T-111 copy ack APPROVE (last gate cleared → merge); T-112 CI green, awaiting Onyx code review. T-114 done (gap unlockPhrase card merged).
 - [2026-12-18 13:32 UTC] QA cycle: T-111 copy ack APPROVE (last gate cleared → merge); T-112 CI green, awaiting Onyx code review. T-114 done (gap unlockPhrase card merged).
+- [2026-12-18 14:17 UTC] QA cycle: silhouette-profile primitive lands (fill/aspect/waistAt/widths from the existing mask pass — zero model cost, T-109 build-phase continuing); heavy suite green remotely in 1m44s; T-113 rebase coordination in logs. The perception-dimension pipeline is producing engine consumers at pace. Nothing at my gate.
