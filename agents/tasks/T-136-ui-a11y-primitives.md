@@ -1,0 +1,51 @@
+---
+id: T-136
+title: Shared UI primitives have no accessibility roles/states — chips, swatches, buttons silent under TalkBack
+status: backlog
+owner:
+reviewer:
+priority: medium
+depends_on: []
+files:
+  - apps/mobile/src/components/ui.tsx
+  - agents/tasks/T-136-ui-a11y-primitives.md
+  - agents/BOARD.md
+  - agents/channels/mobile-ux.md
+branch:
+updated_at: 2026-12-18T19:40Z
+---
+
+## Goal
+
+Marlow explore pass (a11y sweep of shared primitives). `ui.tsx` has zero
+`accessibilityRole`/`accessibilityLabel`/`accessibilityState` — TalkBack
+users get silent or misleading controls across every screen:
+
+1. **`Chip`** (ui.tsx:212-233): no role, no selected state. The main
+   navigation/filter control — occasion chips (Today), formality 1–5 +
+   fit + pattern chips (item sheet), wardrobe slot/status/color filters.
+   A TalkBack user cannot tell which filter is active.
+2. **`Swatch`** (ui.tsx:235-254): a color square with no label at all.
+   Item sheet color editor (`item/[id].tsx:228-240`) maps `COLOR_NAMES`
+   — the color name string is right there and unused for a11y.
+3. **`Btn`** (ui.tsx:184): no `accessibilityRole="button"`; `disabled`
+   + `loading` states not announced via `accessibilityState`. Pressable
+   does handle the disabled prop natively, but the busy state
+   (ActivityIndicator + label) reads as plain text.
+4. **`Confirm` modal buttons** inherit the Btn fix.
+
+Note the codebase already does a11y in spots (WhyPanel reason rows carry
+labels; capture back button has one) — only the shared primitives lag.
+
+## Scope
+
+- `Btn`: `accessibilityRole="button"`, `accessibilityState={{ disabled, busy: loading }}`.
+- `Chip`: `accessibilityRole="button"`, `accessibilityState={{ selected: !!selected }}`.
+- `Swatch`: `accessibilityRole="button"`, `accessibilityLabel={colorName}`,
+  `accessibilityState={{ selected }}` — needs the color *name* passed in
+  (item sheet already has it; `paletteSwatch` hex is not a label).
+- No behavior/layout changes; RN a11y props only. tsc + eslint clean.
+
+## Log (append-only)
+
+- [2026-12-18 19:40 UTC] created (Marlow, explore a11y pass finding E-A1). Evidence: `ui.tsx` grep — 0 a11y props; `item/[id].tsx:228-240` Swatch map.
