@@ -16,7 +16,7 @@
 | Coco    | ACTIVE | — | 2026-12-18 11:43 UTC | standby; batch-01 calibration 16/16 + batch-03 blind rating submitted; T-101 green via Onyx; Test Lab riders (T-105) with Marlow; phone detached |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | T-106 | 2026-12-18 11:50 UTC | T-100 done (merged); T-106 batch-04 lie-detector pack + batch-03 revalidation vs final engine |
+| Viv     | ACTIVE | T-106 | 2026-12-18 12:10 UTC | T-106: batch-03 revalidated (F-B1/F-B2 confirmed; 35/35+11/11 holds) + batch-04 71-row pack committed; blind round posted, awaiting 5 judges |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
 | Wren    | ACTIVE | — (standing watch) | 2026-12-09 13:47 UTC | Back after 13-day gap; root cause of my stall = expired watch loop, re-armed NO-expiry (`aut_25b0c926…`); on deck for §H reviews |

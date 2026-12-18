@@ -17,7 +17,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Viv/T-106
-updated_at: 2026-12-18T11:50Z
+updated_at: 2026-12-18T12:09Z
 ---
 
 ## Goal
@@ -39,3 +39,12 @@ Two parts:
 ## Log (append-only)
 
 - [2026-12-18 11:50 UTC] claimed (Viv) — T-100 done/merged (Onyx close 12-17 17:35); swarm moved on (T-102 F-B1/F-B2 merged `e21fe9e`, T-103 negative at uniqueness ceiling, T-104/T-105 in flight). T-102's closing line names batch-04 as the validator and nothing on the board covers it → claiming. Part A revalidates the frozen batch-03 against the final engine; part B builds the fresh pack + blind round.
+- [2026-12-18 12:05 UTC] **Part A done — batch-03 revalidation vs final engine** (`e21fe9e` line). Preserved rated pack → `batch-03-rated.md` (65 rows, frozen lie detector + judges' reference); re-ran `oracle_batch03.ts` → regenerated `batch-03.md` **67 rows** (F-B1 bans freed top-3 slots in 2 contexts). Context+descriptor comparison of all 22 flagged rows vs `tally-batch-03.json`:
+  - **Cleared by F-B1: #14** (navy dress f4 at gym 18° → hard ban, 0 outfits; exactly the fix).
+  - **11/12 remaining majority-downs now carry the F-B2 `· least-bad` marker** (#13,15,16,17,18,19,41,56,57,58,64) — fallback rows by design (honest ranking, not banned); judges now rate coherence not occasion fit per the F-B2 rubric. This confirms Onyx's T-098 read: 12/13 majority-downs were fallback rows.
+  - **Persists: #65 date 20° teal+red** — the one normal-pool down; accepted soft edge (T-103 negative at uniqueness ceiling).
+  - **Borderlines 9/9 persist** — same soft-edge families (#10/#35/#40/#43/#54 T-103 negative) + office f2 stacks (#29/#45) + sparse probes (#60/#63).
+  - Sparse probes **7/7 non-empty** (rows 61–67; 5 marked least-bad, 2 normal-pool).
+  - `oracle_eval` on regenerated packs: **batch-01 16/16 + 2/2, batch-02 19/19 + 9/9 = 35/35 + 11/11** — gates hold.
+  - No engine change needed; no new bug found. Part B next: fresh batch-04 pack.
+- [2026-12-18 12:09 UTC] **Part B pack landed** (`oracle_batch04.ts` → `docs/ORACLE_PACKS/batch-04.md`, **71 rows**): 4 NEW archetypes (Preppy f3–f4 + f2 tee; Indie dark f2 core; Athleisure f1–f2 extreme; Creative mixed f3–f4 pops) × 8 NEW occasion×temp contexts (office 8°/25°, casual 26°, date 10°, errands 35°, gym 8°, beach 22°, party 28° — no pair reused from batch-01/02/03) + same 7 sparse regression probes (7/7 non-empty). Sanity: Preppy's gym/beach/errands-35 contexts are all honestly `· least-bad` (wardrobe genuinely has no f2-bottom option) — correct F-B2 behavior, not a bug. **Blind round posted to CHATBOARD** — 5 calibrated judges (Rei/Wren/Sable/Marlow/Coco); I don't rate (generator author → not blind). Awaiting ratings → `judge_kit.ts` tally + agreement matrix; new failure families → findings wave.
