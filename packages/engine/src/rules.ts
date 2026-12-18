@@ -737,6 +737,14 @@ export function heatFormalityPenalty(
           penalty += TUNABLES.heatBody;
           if (!notes.includes("heavy fabric in the heat")) notes.push("heavy fabric in the heat");
         }
+        // T-115: measured bulk from the silhouette profile — a puffer reads
+        // hotter than its formality says. Ramps 0.75→1.0 fill; absent
+        // silhouette (legacy items) scores exactly as before.
+        const fill = g.attrs.silhouette?.fill;
+        if (fill !== undefined && fill >= 0.75) {
+          penalty += TUNABLES.heatBody * ((fill - 0.75) / 0.25);
+          if (!notes.includes("bulky pieces in the heat")) notes.push("bulky pieces in the heat");
+        }
         if (
           outdoor &&
           g.attrs.formality >= 3 &&

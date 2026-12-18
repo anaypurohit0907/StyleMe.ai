@@ -173,6 +173,8 @@ export default function DNA() {
             ITEM_TIMEOUT,
             `tag ${label}`,
           );
+          // T-115: refresh the silhouette from this scan's mask.
+          if (seg.silhouette) modelAttrs.silhouette = seg.silhouette;
           const attrs = applyCorrections(modelAttrs, g.corrections);
           if (g.corrections.length > 0) {
             log("scan", `${label} re-applied ${g.corrections.length} user correction(s)`);
