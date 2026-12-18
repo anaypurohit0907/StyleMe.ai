@@ -589,8 +589,8 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
             if not masked:
                 reason = (reason + "; " if reason else "") + "gt mask empty — raw bbox crop"
             bbox_id = str(j)
-            rel = f"crops/{image_id}_{bbox_id}.png"
-            crop.save(crops_dir / f"{image_id}_{bbox_id}.png", format="PNG")
+            rel = f"crops/{image_id}_{bbox_id}.jpg"
+            crop.save(crops_dir / f"{image_id}_{bbox_id}.jpg", format="JPEG", quality=90)
             record = {
                 "source": "fashionpedia-train",
                 "image_id": image_id,
