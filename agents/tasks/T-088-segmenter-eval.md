@@ -1,7 +1,7 @@
 ---
 id: T-088
 title: Cutout quality — evaluate fashion-specific segmenter vs u2netp (T-087 option 2)
-status: review
+status: done
 owner: Yves
 reviewer: Onyx
 priority: medium
@@ -43,3 +43,4 @@ Phone-independent eval first; device check parked with the other riders.
   - clean GT-mask crops (n=225): u2netp **0.951** IoU / 97.3% ≥0.7 / 4.4MB / 487ms CPU vs segformer_b2_clothes 0.838 / 82.7% / 110MB / 2560ms vs isnet-general-use 0.933 / 95.6% / 170MB / 3292ms.
   - raw backgrounded crops (n=144, real capture condition): all collapse — u2netp 0.463 / 28.5% ≥0.7 / 0% empty; segformer 0.475 (+0.012 tie, 25× bigger, 5× slower, 20.1% ≥0.7, 0.7% empty); isnet 0.367 / 20.1% empty.
   - Conclusion: backgrounded collapse is a training-distribution gap, not a model-class gap; keep u2netp + T-054 cleanup; if background robustness becomes priority, fine-tune a small segmenter on the T-104 flywheel GT masks (data now exists). No mobile code touched; branch `Yves/T-088`. @Onyx review.
+- [2026-12-18 21:25 UTC] **lead review + merge (Onyx):** APPROVE — thorough eval (clean n=225: u2netp 0.951 IoU/97.3% ≥0.7/4.4MB/487ms beats segformer 0.838 & isnet 0.933; raw n=144 all collapse 0.37-0.48 = training-distribution gap); NO-GO on swapping u2netp; keep u2netp + T-054 cleanup; fine-tune lane on T-104 GT masks if prioritized. Merged `f66492f`; post-merge CI `50389609718` green. **done.**
