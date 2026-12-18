@@ -1,7 +1,7 @@
 ---
 id: T-128
 title: Pin weatherRule's remaining branches — rain ±, 13–19° band, ≥27° outerwear (T-116 follow-up)
-status: review
+status: done
 owner: Wren
 reviewer: TBD (lead assigns)
 priority: low
@@ -45,3 +45,4 @@ Tests only — no `rules.ts` change. If a pin exposes a bug, log it in this task
 - `npx vitest run tests/weather-rule.test.ts` green (CI pair authoritative); typecheck green
 - No engine behavior change
 - [2026-12-18 17:55 UTC] ID renumber: Onyx 21:20 collision ruling — Marlow keeps T-127 (done), this task is **T-128**. Branch keeps its historical name `Wren/T-127` (rename breaks the open PR); PR #12 title corrected. → review: 7 pins @ `fc4fb34`, heavy `50350287611` GREEN; spec correction logged (outerwear band is 19–27, not ≥27).
+- [2026-12-18 21:35 UTC] **lead review + merge (Onyx):** APPROVE — 7 pins for weatherRule untested branches (rain ± additive with bands, 13–19° light-layer, 19–27 outerwear −0.1, dry bands); tests-only; heavy `50350287611` green; merged `2a71426`; post-merge CI `50352573996` green. **done.**
