@@ -27,6 +27,23 @@ function lcgFixtureRgba(): { rgba: Uint8Array; w: number; h: number } {
   return { rgba, w, h };
 }
 
+/**
+ * Expected feature values from the python v2 pipeline on the shared LCG
+ * fixture (ml/experiments/train_fabric_glcm_export.py — lcg_fixture()).
+ * Regenerate together with the weights; never edit one side alone.
+ */
+const EXPECTED_FIXTURE: number[] = [
+  1.709153543307, 2.56077360055, 3.217237903226,
+  0.938484251969, 1.217839757672, 1.40877016129,
+  0.466468272411, 0.5184835611, 0.603538630776,
+  0.054828988416, 0.05760043345, 0.065402259711,
+  0.234155906216, 0.239918219504, 0.255738655097,
+  -0.12300605751, 0.107661592777, 0.404074650772,
+  0.512440043393, 0.288497932464, 0.00021085008,
+  0.389894551988, 0.154666731257, 5.1399078e-05,
+  0.621951593137, 0.094978117798, 3.7797783e-05,
+];
+
 describe("fabric feature parity (v2 spec)", () => {
   it("fixture matches the python reference values", () => {
     const { rgba, w, h } = lcgFixtureRgba();
