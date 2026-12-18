@@ -98,6 +98,23 @@ export const GarmentAttrsSchema = z.object({
   neutrality: z.number().min(0).max(1).optional(),
   /** Vibrancy index: chroma × slot mass — measured "pop". */
   vibrancy: z.number().min(0).max(1).optional(),
+  /**
+   * Silhouette profile from the capture mask (T-115) — one classical-CV
+   * primitive serving volume/length/waist/shape dimensions. Absent on
+   * legacy items = engine no-op.
+   */
+  silhouette: z
+    .object({
+      /** Mask fill within its bbox: puffer ≈0.9, woven shirt ≈0.4 — bulk proxy. */
+      fill: z.number().min(0).max(1),
+      /** Mask bbox aspect (h/w) — length-class proxy within a slot. */
+      aspect: z.number().min(0).max(10),
+      /** Narrowest-row position ÷ mask height (0=shoulder end, 1=other); null = no waist break. */
+      waistAt: z.number().min(0).max(1).nullable(),
+      /** Widths at 25/50/75% of mask height ÷ max width — shape-class proxy (A-line/boxy/sheath). */
+      widths: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1), z.number().min(0).max(1)]),
+    })
+    .optional(),
 });
 export type GarmentAttrs = z.infer<typeof GarmentAttrsSchema>;
 

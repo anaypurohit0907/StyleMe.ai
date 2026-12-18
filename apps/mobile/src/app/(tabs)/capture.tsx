@@ -105,12 +105,15 @@ export default function Capture() {
       setDraftId(id);
       setOriginalUri(photo.uri);
       let coverage = 0;
+      let silhouette: import("@/lib/segment").SilhouetteProfile | null = null;
       let source = photo.uri;
       try {
         setStage(voice("narrate_capture_finding", tone));
         const seg = await segmentGarment(photo.uri, id);
         coverage = seg.coverage;
         source = seg.cutoutUri;
+        // T-115: silhouette profile rides the attrs (absent = legacy no-op).
+        silhouette = seg.silhouette;
         setUri(seg.cutoutUri);
         // T-087/T-089: segment.ts owns the mask gate via usedMask; only the
         // fallback gets a note (no dead "Background removed." on auto-save,
@@ -132,6 +135,8 @@ export default function Capture() {
       const tagged = tagger.tagWithConfidence
         ? await tagger.tagWithConfidence(source)
         : { attrs: await tagger.tag(source), slotConfidence: 0 };
+      // T-115: attach the measured silhouette before any save/review path.
+      if (silhouette) tagged.attrs.silhouette = silhouette;
       log(
         "capture",
         `tags slot=${tagged.attrs.slot} subtype=${tagged.attrs.subtype ?? "-"} color=${tagged.attrs.colors.join(",")} conf=${tagged.slotConfidence.toFixed(2)} cov=${coverage.toFixed(2)}`,

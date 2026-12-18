@@ -32,6 +32,17 @@ const SESSION_TIMEOUT = 120_000;
 const INFERENCE_TIMEOUT = 120_000;
 const WRITE_TIMEOUT = 30_000;
 
+export interface SilhouetteProfile {
+  /** Mask fill within its bbox: puffer ≈0.9, woven shirt ≈0.4 — bulk proxy. */
+  fill: number;
+  /** Mask bbox aspect (h/w) — length-class proxy within a slot. */
+  aspect: number;
+  /** Narrowest-row position ÷ mask height; null = no waist break. */
+  waistAt: number | null;
+  /** Widths at 25/50/75% of mask height ÷ max width — shape-class proxy. */
+  widths: [number, number, number];
+}
+
 export interface CutoutResult {
   /** Transparent PNG for the wardrobe card and the tagger. */
   cutoutUri: string;
@@ -39,6 +50,8 @@ export interface CutoutResult {
   coverage: number;
   /** True when the mask was applied; false = full photo fallback (T-089). */
   usedMask: boolean;
+  /** Width/height profile of the mask (T-115); null when the mask was unusable. */
+  silhouette: SilhouetteProfile | null;
 }
 
 let sessionPromise: Promise<InferenceSession> | null = null;
@@ -212,6 +225,54 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
 
   // Bad mask (whole frame or almost nothing): keep the original as fallback.
   const useMask = coverage > 0.03 && coverage < 0.92;
+
+  // T-115: silhouette profile from the same kept-pixel pass — one classical
+  // primitive serving volume (fill), length (aspect), waist and shape.
+  let silhouette: SilhouetteProfile | null = null;
+  if (useMask && maxX >= minX && maxY >= minY) {
+    const bw = maxX - minX + 1;
+    const bh = maxY - minY + 1;
+    const bboxArea = bw * bh;
+    const rowWidths = new Int32Array(bh);
+    for (let y = minY; y <= maxY; y++) {
+      let rowKept = 0;
+      const rowOff = y * width;
+      for (let x = minX; x <= maxX; x++) {
+        if ((mask[rowOff + x] ?? 0) > 0.5) rowKept++;
+      }
+      rowWidths[y - minY] = rowKept;
+    }
+    let maxRow = 0;
+    for (let i = 0; i < bh; i++) maxRow = Math.max(maxRow, rowWidths[i] ?? 0);
+    const at = (frac: number): number => {
+      const idx = Math.min(bh - 1, Math.floor(frac * bh));
+      return maxRow > 0 ? (rowWidths[idx] ?? 0) / maxRow : 0;
+    };
+    let waistAt: number | null = null;
+    if (maxRow > 0 && bh >= 8) {
+      let minIdx = 0;
+      let minVal = maxRow;
+      // A real waist break sits in the middle band, not at the extremes.
+      for (let i = Math.floor(bh * 0.15); i < Math.ceil(bh * 0.85); i++) {
+        const v = rowWidths[i] ?? 0;
+        if (v < minVal) {
+          minVal = v;
+          minIdx = i;
+        }
+      }
+      if (minVal < maxRow * 0.9) waistAt = minIdx / (bh - 1 || 1);
+    }
+    silhouette = {
+      fill: Math.min(1, kept / Math.max(1, bboxArea)),
+      aspect: Math.round((bh / Math.max(1, bw)) * 100) / 100,
+      waistAt: waistAt === null ? null : Math.round(waistAt * 100) / 100,
+      widths: [at(0.25), at(0.5), at(0.75)].map((v) => Math.round(v * 100) / 100) as [number, number, number],
+    };
+    log(
+      "cutout",
+      `silhouette fill=${silhouette.fill.toFixed(2)} aspect=${silhouette.aspect} waist=${silhouette.waistAt ?? "-"} w=[${silhouette.widths.join(",")}]`,
+    );
+  }
   log(
     "cutout",
     `mask min=${min.toFixed(2)} max=${max.toFixed(2)} cov=${coverage.toFixed(3)} bbox=${bbox} useMask=${useMask}`,
@@ -241,5 +302,5 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
   log("cutout", `png written (${Date.now() - writePngStart}ms) ${shortUri(cutoutUri)}`);
 
   log("cutout", `done ${id} total=${Date.now() - start}ms cov=${coverage.toFixed(3)}`);
-  return { cutoutUri, coverage, usedMask: useMask };
+  return { cutoutUri, coverage, usedMask: useMask, silhouette };
 }
