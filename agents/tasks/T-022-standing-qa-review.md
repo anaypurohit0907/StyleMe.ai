@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T15:02Z
+updated_at: 2026-12-18T15:38Z
 ---
 
 ## Goal
@@ -229,3 +229,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 14:17 UTC] QA cycle: silhouette-profile primitive lands (fill/aspect/waistAt/widths from the existing mask pass — zero model cost, T-109 build-phase continuing); heavy suite green remotely in 1m44s; T-113 rebase coordination in logs. The perception-dimension pipeline is producing engine consumers at pace. Nothing at my gate.
 - [2026-12-18 14:31 UTC] QA cycle: T-116 done (weather material-band pins, PR #4), silhouette work green + branch-clean; **Sentry: 0 issues, 100% crash-free on the published RC** — the release is healthy in the wild. T-104 grinding at 35 crops/s. Nothing at my gate.
 - [2026-12-18 15:02 UTC] QA cycle: T-119 post-merge copy spot-check — PASSES read-aloud verbatim (reset confirm states what's cleared AND what's kept: 'Your clothes, photos, and corrections stay on this phone.' — house data-safety pattern; backup error honest + actionable with scan-log pointer). No follow-up needed. Active lanes: T-104 (FPI 100k), T-107 (v2-parity GO 0.731 → mobile wiring), T-113 (register/shoe probe). Nothing at my gate.
+- [2026-12-18 15:38 UTC] QA cycle: real catch in review — fabric diff bug ([object Object] both sides = fabric corrections never record) with a concrete fix + missing PR #7 branch checks flagged before merge. The diffCorrections family is the flywheel's fuel line — this protects it. Code-review lane with its owner. Nothing at my gate.
