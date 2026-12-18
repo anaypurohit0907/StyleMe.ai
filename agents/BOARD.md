@@ -123,7 +123,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-110 | Today empty state misreads a resting wardrobe as a brand-new user | done | Coco | high | 2026-12-18 13:40 UTC |
 | T-111 | Item sheet formality chips are bare 1–5 numbers — no scale labels | done | Coco | low | 2026-12-18 13:55 UTC |
 | T-112 | P0 continuous colorimetry — chroma/value/warmth/neutrality/vibrancy scores into schema + engine | done | Vesper | high | 2026-12-18 13:20 UTC |
-| T-113 | P0 style register + shoe style class — signal test → 6MB heads → engine consumers | backlog | Sable | high | 2026-12-18 13:20 UTC |
+| T-113 | P0 style register + shoe style class — signal test → 6MB heads → engine consumers | in-progress | Viv | high | 2026-12-18 13:35 UTC |
 | T-114 | Gap screen speaks the old wardrobe vocabulary — unify with the T-084 named-gap-line | done | Coco | medium | 2026-12-18 14:20 UTC |
 | T-116 | Pin weatherRule material bands with deterministic tests (pre-req hygiene for T-107 Phase B) | backlog | — | medium | 2026-12-18 13:32 UTC |
 | T-115 | P1 silhouette profile — one mask CV primitive → volume/length/waist/shape scores into schema + engine | in-progress | Indigo | high | 2026-12-18 13:30 UTC |
