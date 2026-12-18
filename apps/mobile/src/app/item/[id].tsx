@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Image, StyleSheet, TextInput, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
@@ -39,14 +39,28 @@ export default function ItemDetail() {
   const [wear, setWear] = useState<WearEntry[]>([]);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
+  const [loadFailed, setLoadFailed] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+
+  useEffect(
+    () => () => {
+      if (statusNoteTimer.current) clearTimeout(statusNoteTimer.current);
+    },
+    [],
+  );
 
   const load = useCallback(async () => {
     if (!id) return;
-    const item = await getGarment(id);
-    setG(item);
-    setDraft(item ? { ...item.attrs } : null);
-    setWear(await listWearHistory(id));
+    try {
+      const item = await getGarment(id);
+      setG(item);
+      setDraft(item ? { ...item.attrs } : null);
+      setWear(await listWearHistory(id));
+      setLoadFailed(false);
+    } catch {
+      // T-120: a local read failure is not "not found" — offer retry.
+      setLoadFailed(true);
+    }
   }, [id]);
 
   useFocusEffect(
@@ -57,14 +71,21 @@ export default function ItemDetail() {
 
   async function setStatus(status: GarmentStatus, laundry?: "in_wash" | "washed") {
     if (!id) return;
-    await setGarmentStatus([id], status);
-    if (laundry) {
-      await enqueueLaundry({
-        garmentIds: [id],
-        event: laundry,
-        expectedAvailableAt: null,
-        ts: nowMs(),
-      });
+    setSaveError("");
+    try {
+      await setGarmentStatus([id], status);
+      if (laundry) {
+        await enqueueLaundry({
+          garmentIds: [id],
+          event: laundry,
+          expectedAvailableAt: null,
+          ts: nowMs(),
+        });
+      }
+    } catch {
+      // T-120: never a dead button / unhandled rejection on a local write fail.
+      setSaveError("Couldn't update this piece — try again.");
+      return;
     }
     // T-076: say what happened — the rested-days number comes from the real
     // lastWornAt, never invented; without a date the line stays plain.
@@ -93,8 +114,12 @@ export default function ItemDetail() {
   async function remove() {
     if (!id) return;
     setConfirmingDelete(false);
-    await deleteGarment(id);
-    router.back();
+    try {
+      await deleteGarment(id);
+      router.back();
+    } catch {
+      setSaveError("Couldn't delete this piece — try again.");
+    }
   }
 
   async function saveTags() {
@@ -131,7 +156,13 @@ export default function ItemDetail() {
     return (
       <Screen>
         <Scroll>
-          <Title>Not found.</Title>
+          <Title>{loadFailed ? "Couldn't open this piece." : "Not found."}</Title>
+          {loadFailed ? (
+            <>
+              <Caption>Try again — nothing was changed.</Caption>
+              <Btn label="Try again" onPress={() => void load()} />
+            </>
+          ) : null}
           <Btn label="Back" variant="ghost" onPress={() => router.back()} />
         </Scroll>
       </Screen>

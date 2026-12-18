@@ -162,7 +162,8 @@ export default function Capture() {
       log("capture", `ready in ${Date.now() - start}ms`);
     } catch (err) {
       logError("capture", `shoot FAILED: ${errorText(err)}`);
-      setStage(`Capture failed: ${errorText(err)}`);
+      // T-120: strangers read the stage line; details stay in the log.
+      setStage("Capture failed — try again.");
     } finally {
       setBusy(false);
     }
