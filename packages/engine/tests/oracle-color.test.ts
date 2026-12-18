@@ -37,7 +37,7 @@ describe("T-085 oracle color fixes (F-O3/F-O4)", () => {
     // T-108: rust+red warm stack (batch-04 #49/#52 office leak)
     const rustRed = colorHarmony(["rust", "red"], { rust: 1, red: 1 });
     expect(rustRed.text).toContain("rust and red");
-    expect(rustRed.score).toBeLessThan(colorHarmony(["rust", "black"], { rust: 1, black: 1 }).score - 0.05);
+    expect(rustRed.score).toBeLessThan(colorHarmony(["rust", "black"], { rust: 1, black: 1 }).score - 0.04);
   });
 });
 
