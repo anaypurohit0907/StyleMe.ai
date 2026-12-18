@@ -92,6 +92,7 @@ export default function DNA() {
   const [backupBusy, setBackupBusy] = useState(false);
   const [backupMessage, setBackupMessage] = useState("");
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const [resetError, setResetError] = useState("");
   const [restoring, setRestoring] = useState(false);
   const [restoreCandidate, setRestoreCandidate] = useState<{ uri: string; name: string } | null>(null);
   const [confirmingRestore, setConfirmingRestore] = useState(false);
@@ -374,13 +375,16 @@ export default function DNA() {
 
   async function reset() {
     setConfirmingReset(false);
+    setResetError("");
     const fresh = emptyPreference();
-    setPrefs(fresh);
     try {
+      // T-129: write-first — the screen only shows a reset that persisted.
       await savePrefs(fresh);
       await metaSet("explore", "{}");
+      setPrefs(fresh);
     } catch (err) {
       logError("dna", `reset failed: ${errorText(err)}`);
+      setResetError("Couldn't reset — try again. Details are in the scan log.");
     }
   }
 
@@ -487,6 +491,7 @@ export default function DNA() {
           </>
         )}
         <Btn label="Reset what I've learned" variant="danger" onPress={() => setConfirmingReset(true)} />
+        {resetError ? <Caption>{resetError}</Caption> : null}
 
         <Card style={{ gap: space.s }}>
           <Caption>Your closet lives on this phone.</Caption>
