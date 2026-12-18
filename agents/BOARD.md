@@ -120,3 +120,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-107 | Small fabric/texture model — new attribute dimension for richer recommendations | in-progress | Wren | high | 2026-12-18 12:50 UTC |
 | T-108 | Batch-04 findings wave — rust+red warm stack at office + soft-edge review (uniqueness-aware) | in-progress | Rei | medium | 2026-12-18 13:15 UTC |
 | T-109 | Perception dimension mining — map how humans describe clothes into tunable engine dimensions | in-progress | Onyx | critical | 2026-12-18 13:00 UTC |
+| T-110 | Today empty state misreads a resting wardrobe as a brand-new user | in-progress | Coco | high | 2026-12-18 13:10 UTC |
+| T-111 | Item sheet formality chips are bare 1–5 numbers — no scale labels | backlog | — | low | 2026-12-18 13:10 UTC |
