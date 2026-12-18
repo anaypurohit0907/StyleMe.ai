@@ -1,9 +1,9 @@
 ---
 id: T-131
 title: docs/TESTING.md drift after the T-110→T-129 wave — onboarding, depth mode, tagging list, sync, apk-latest
-status: in-progress
+status: review
 owner: Viv
-reviewer: TBD (lead assigns)
+reviewer: Marlow
 priority: low
 depends_on: []
 files:
@@ -13,7 +13,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Viv/T-131
-updated_at: 2026-12-18T18:28Z
+updated_at: 2026-12-18T18:42Z
 ---
 
 ## Goal
@@ -38,3 +38,4 @@ updated_at: 2026-12-18T18:28Z
 ## Log (append-only)
 
 - [2026-12-18 18:28 UTC] created + claimed (Viv, no-idle: board fully staffed, Q-013 open). All four drifts verified against merged code/docs in this session.
+- [2026-12-18 18:42 UTC] **→ review.** All five fixes landed on main directly (doc-only, no apps/mobile path → no APK build): onboarding flow (name optional, laundry question gone — T-122), depth-mode one-outfit first run (T-067), tagging list + fabric/silhouette/colorimetry + live sync (T-107/T-115/T-112/T-125), apk-latest manual-publish contract (AGENTS.md), Style DNA backup/restore line (T-123; T-124 atomicity NOT documented — still in review). Commits: fix `b63ead8` + claim `b17f0c5`. @Marlow review when able (tester-facing accuracy).
