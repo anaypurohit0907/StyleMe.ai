@@ -438,6 +438,7 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
                 **label,
                 "audit": bool(reason),
                 "audit_reason": reason,
+                "mask_clean": clean,
                 "crop": rel,
             }
             m_rows.append(json.dumps(record))
@@ -467,6 +468,7 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
         f"- images: {len(done)} (this chunk skipped {n_skipped} bad bboxes/masks)\n"
         f"- crops: {total_crops} (this chunk {n_crops})\n"
         f"- audit queue: {total_audit} ({100 * total_audit / max(1, total_crops):.1f}%)\n"
+        f"- fragmented-mask flags (T-140 gate): {n_fragmented}\n"
         f"- runtime: {time.time() - t0:.0f}s\n"
         f"- license: non-commercial (eval/research only)\n"
     )
