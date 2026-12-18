@@ -13,9 +13,21 @@ files:
   - agents/CHATBOARD.md
   - agents/channels/vision-data.md
   - ml/experiments/fabric_probe.py
+  - ml/experiments/fabric_glcm_eval.py
+  - ml/experiments/train_fabric_glcm_export.py
   - ml/artifacts/probes_fabric_eval.json
+  - ml/artifacts/probes_fabric_glcm_eval.json
+  - ml/artifacts/probes_fabric_glcm2_eval.json
+  - packages/schema/src/index.ts
+  - packages/schema/src/corrections.ts
+  - packages/engine/src/fabric.ts
+  - packages/engine/src/fabric-glcm-weights.ts
+  - packages/engine/src/index.ts
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/fabric.test.ts
+  - packages/engine/tests/weather-rule.test.ts
 branch: Wren/T-107
-updated_at: 2026-12-18T12:50Z
+updated_at: 2026-12-18T14:45Z
 ---
 
 ## Goal
