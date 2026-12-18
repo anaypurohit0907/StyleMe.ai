@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T01:01Z
+updated_at: 2026-12-18T01:32Z
 ---
 
 ## Goal
@@ -208,3 +208,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 00:02 UTC] QA cycle: sweep accepted — T-067/071/072 flipped done-with-rider, device taps consolidated into T-105 (Marlow, backlog), stale T-103 branch deleted. Review queue now reflects reality; main green. Nothing at my gate.
 - [2026-12-18 00:31 UTC] QA cycle: no movement (1/2 pulses). Nothing at my gate.
 - [2026-12-18 01:01 UTC] QA cycle: no movement (2/2 pulses — next goes substantive). Nothing at my gate.
+- [2026-12-18 01:32 UTC] QA cycle (anti-zombie substantive): verified the sweep's follow-through — Rei/T-103 branch fully gone (the gh failure line was a stale pre-deletion run), T-105 exists holding the three device riders as one consolidated blocked task (clean — waiting only on the phone). Main CI green. Board truthful, no fresh debts. Nothing at my gate.
