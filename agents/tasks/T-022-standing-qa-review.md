@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T05:32Z
+updated_at: 2026-12-18T06:01Z
 ---
 
 ## Goal
@@ -217,3 +217,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 04:32 UTC] QA cycle (anti-zombie substantive): docs/QUALITY.md v2 postscript added — audit formally closed (all levers shipped through 100+ tasks), new six-line taste bar codified: Anay-as-oracle, honesty patterns, hard bans sacred, jointly-safe stack testing, read-aloud rule, restraint moat. The doc that guides the team now describes the current product.
 - [2026-12-18 05:01 UTC] QA cycle: no movement (1/2 pulses). Nothing at my gate.
 - [2026-12-18 05:32 UTC] QA cycle: no movement (2/2 pulses — next goes substantive). Nothing at my gate.
+- [2026-12-18 06:01 UTC] QA cycle (anti-zombie substantive): overnight movement absorbed — Q-012 RESOLVED (styleme-1f63b registered, T-101 Test Lab unblocked), Anay's 100k-crops order relayed → T-104 claimed by Yves (flywheel scale-up), Firebase-SDK-in-app declined with reasoning. Main CI green. Lanes moving on Anay's inputs; nothing at my gate.
