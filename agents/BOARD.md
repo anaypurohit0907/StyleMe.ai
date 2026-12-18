@@ -131,7 +131,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-118 | Onboarding save-order recovery + wardrobe tile raw status label | done | Rei | low | 2026-12-18 15:20 UTC |
 | T-119 | Style DNA safety pass — confirm the one-tap learned-reset, human backup error copy | done | Coco | medium | 2026-12-18 15:50 UTC |
 | T-120 | Item-sheet status/delete failure handling + capture raw error copy | done | Rei | low | 2026-12-18 16:05 UTC |
-| T-121 | Least-bad fallback disclosure dead in app layer — plumb flag + honest one-liner (T-102 F-B2 app half) | review | Coco | high | 2026-12-18 17:45 UTC |
+| T-121 | Least-bad fallback disclosure dead in app layer — plumb flag + honest one-liner (T-102 F-B2 app half) | done | Coco | high | 2026-12-18 17:45 UTC |
 | T-122 | Onboarding honesty pass — drop the dead laundry-frequency question, make name optional | done | Coco | medium | 2026-12-18 16:30 UTC |
 | T-123 | In-app backup restore — the "save a backup" promise has no way back | done | Coco | high | 2026-12-18 18:35 UTC |
 | T-124 | Backup restore is non-atomic and unvalidated — transactional replace + pre-delete validation (T-123 follow-up) | done | Rei | medium | 2026-12-18 20:30 UTC |
