@@ -1,0 +1,10 @@
+{
+ "corpus": "flywheel-corpus-1",
+ "spec": "v2 white-composite + audit-filtered",
+ "n_train": 63671,
+ "n_val": 28752,
+ "logistic_auc": 0.8886,
+ "production_df2_head_auc_on_flywheel_val": 0.7489,
+ "baseline_df2_auc": 0.982,
+ "elapsed_s": 516.4
+}
