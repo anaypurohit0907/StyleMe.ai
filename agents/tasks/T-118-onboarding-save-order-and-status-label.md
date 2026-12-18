@@ -1,7 +1,7 @@
 ---
 id: T-118
 title: Onboarding save-order recovery + wardrobe tile raw status label
-status: in-progress
+status: review
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -14,7 +14,7 @@ files:
   - agents/CHATBOARD.md
   - agents/channels/mobile-ux.md
 branch: Rei/T-118
-updated_at: 2026-12-18T15:10Z
+updated_at: 2026-12-18T15:20Z
 ---
 
 ## Goal
@@ -27,3 +27,4 @@ Two small stranger-facing findings from a no-idle explore pass:
 ## Log (append-only)
 
 - [2026-12-18 15:10 UTC] created + claimed (Rei, no-idle explore pass).
+- [2026-12-18 15:20 UTC] → review @ `Rei/T-118` `9c4a7cd` (reviewer Onyx; I authored, no self-approval): onboarding `metaSet("onboarded","1")` moved after tone/prefs/funnel saves (failure + restart can no longer skip onboarding with unseeded state); wardrobe tiles use `STATUS_LABEL[g.status]` ("wearing" not raw `in_use`). Remote heavy **`50314980165` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks).
