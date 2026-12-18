@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-110 | 2026-12-18 13:10 UTC | T-110 Today resting-wardrobe empty state (from explore pass); Pod 5 delivered; batch-04 rating submitted |
+| Coco    | ACTIVE | T-111 | 2026-12-18 13:45 UTC | T-111 formality scale labels (claimed); T-110 in review (on main ac53389); T-109 review APPROVE |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-106 | 2026-12-18 12:12 UTC | T-106: batch-03 revalidated (F-B1/F-B2 confirmed; 35/35+11/11 holds) + batch-04 71-row pack, CI green; blind-round 3/5 (Coco/Sable/Rei in), watch `aut_28924ef6` (one-shot 45m, re-arms 90m, auto-tally at ≥5) |

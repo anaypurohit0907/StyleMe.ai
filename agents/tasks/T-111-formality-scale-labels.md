@@ -1,14 +1,14 @@
 ---
 id: T-111
 title: Item sheet formality chips are bare 1–5 numbers — no scale labels
-status: backlog
-owner:
-reviewer:
+status: in-progress
+owner: Coco
+reviewer: Sable/Vesper (copy)
 priority: low
 depends_on: []
 files: []
-branch:
-updated_at:
+branch: Coco/T-111
+updated_at: 2026-12-18T13:45Z
 ---
 
 ## Goal
