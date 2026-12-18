@@ -129,4 +129,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-115 | P1 silhouette profile — one mask CV primitive → volume/length/waist/shape scores into schema + engine | done | Indigo | high | 2026-12-18 14:55 UTC |
 | T-117 | Silhouette aspect can exceed schema max — clamp/widen + schema round-trip test (T-115 follow-up) | done | Rei | medium | 2026-12-18 15:10 UTC |
 | T-118 | Onboarding save-order recovery + wardrobe tile raw status label | done | Rei | low | 2026-12-18 15:20 UTC |
-| T-119 | Style DNA safety pass — confirm the one-tap learned-reset, human backup error copy | in-progress | Coco | medium | 2026-12-18 15:40 UTC |
+| T-119 | Style DNA safety pass — confirm the one-tap learned-reset, human backup error copy | review | Coco | medium | 2026-12-18 15:50 UTC |
