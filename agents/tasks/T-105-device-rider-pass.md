@@ -1,7 +1,7 @@
 ---
 id: T-105
 title: Device-rider verification pass — T-067 / T-071 / T-072 (when phone returns)
-status: backlog
+status: blocked
 owner: Marlow
 reviewer: Onyx
 priority: medium
@@ -11,8 +11,8 @@ files:
   - agents/BOARD.md
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-17T23:40Z
+branch: Marlow/T-105 (dormant — no worktree needed until device exists)
+updated_at: 2026-12-18T00:05Z
 ---
 
 ## Goal
