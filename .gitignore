@@ -21,6 +21,8 @@ ml/artifacts/*
 !ml/artifacts/probes_register_shoe_eval.json
 ml/data/
 **/kaggle.json
+__pycache__/
+*.pyc
 .ipynb_checkpoints/
 *.tflite
 *.mlpackage

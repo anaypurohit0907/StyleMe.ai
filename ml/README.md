@@ -10,6 +10,8 @@ Four Colab notebooks. Run in order. Everything is idempotent and survives sessio
 | `03_compatibility_abo.ipynb` | Polyvore fill-in-the-blank baseline (compatibility sanity check) | `compat_baseline.json` |
 | `04_dataset_eval.ipynb` | benchmarks the shipped slot head at scale on public sets: DeepFashion2 val (anchor), Fashion Product (shoes/accessory), Fashionpedia street (worn realism), ModaNet (annotations only — no public bulk images) | `dataset_eval_report.md/json` |
 
+**User corrections flywheel (T-126):** `ml/scripts/export_corrections.py` turns production tag corrections into notebook 02's training rows — `python3 ml/scripts/export_corrections.py --input dump.sql` (from `wrangler d1 export`) or `--from-d1`, writing `ml/data/corrections.jsonl` (`{attr, value, embedding[512], at}`, no user ids). `--dry-run` prints per-attr counts + embedding coverage; nb02 cell 6 picks the file up when present.
+
 ## Verified data sources
 
 | data | source | why |
