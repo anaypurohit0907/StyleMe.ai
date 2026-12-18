@@ -27,6 +27,7 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 SEED = 20261218
 MAX_PER_CLASS = 700
