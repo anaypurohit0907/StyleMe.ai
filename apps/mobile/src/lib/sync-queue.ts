@@ -274,7 +274,13 @@ export async function drain(): Promise<void> {
     }
     if (delivered.length > 0 || resetDelivered) {
       await serialized(async () => {
-        if (resetDelivered) await metaSet(PENDING_RESET_KEY, "");
+        if (resetDelivered) {
+          // T-139: compare-and-clear — a second reset tapped while this
+          // request was in flight wrote a newer timestamp; only clear the
+          // exact value this drain delivered.
+          const cur = await metaGet(PENDING_RESET_KEY);
+          if (cur === pendingReset) await metaSet(PENDING_RESET_KEY, "");
+        }
         const current = await readQueue();
         const done = new Set(delivered);
         await writeQueue(current.filter((j) => !done.has(j.id)));
