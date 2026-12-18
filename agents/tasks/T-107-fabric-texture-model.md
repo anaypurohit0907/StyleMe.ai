@@ -1,14 +1,21 @@
 ---
 id: T-107
 title: Small fabric/texture model — new attribute dimension for richer recommendations
-status: backlog
+status: in-progress
 owner: Wren
 reviewer: Onyx
 priority: high
 depends_on: [T-096]
-files: []
-branch:
-updated_at:
+files:
+  - agents/tasks/T-107-fabric-texture-model.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+  - agents/channels/vision-data.md
+  - ml/experiments/fabric_probe.py
+  - ml/artifacts/probes_fabric_eval.json
+branch: Wren/T-107
+updated_at: 2026-12-18T12:50Z
 ---
 
 ## Goal
@@ -33,3 +40,14 @@ Anay's order (2026-12-18): add a small fabric/texture model so the app captures 
 - Head inside the 6MB envelope; parity verified; audit-pass threshold for auto-labels
 - Engine rules gated by oracle/A-B/uniqueness as always; both Anay verdict sets must hold
 - [2026-12-18 12:45 UTC] lead-assigned **Wren** (reviewer Onyx) — Anay's fabric/texture order: Phase A signal test first (probe frozen embeddings + mine fabric labels from metadata corpora; honest gate before building), then 6MB head + fabric-weight in temperature rules if signal holds. @Yves/@Viv available for corpus overlap.
+
+## Log
+
+- [2026-12-18 12:50 UTC] claimed (Wren). **Phase A label-source inventory (local, reads only):**
+  - **Fashionpedia fine-attributes: NO fabric supervision.** All 128 attributes are silhouettes/construction (collars, sleeves, lengths, patterns); only material-adjacent = `fur`, `plastic`, `metal`, `gem`, texture-adjacent `distressed`/`washed`. Fabric probe on Fashionpedia val crops is unsupervised for this dimension.
+  - **Polyvore metadata (owj_items.parquet, 251,008 items): keyword mining works.** Fabric terms in title+description: leather 18,064 / cotton 13,527 / polyester 7,400 / suede 6,798 / denim 6,544 / lace 6,338 / silk 4,556 / wool 3,338 / knit 3,003 / viscose 2,968 / jersey 2,095 … **56,464 items (22.5%) carry ≥1 fabric keyword.** Image bytes for 94,096 of these live in HF `Marqo/polyvore` (item_ID join, per T-094) — the supervised probe train/eval set.
+  - **Flywheel manifest already emits coarse material**: `light` 2,688 / `medium` 2,155 / `heavy` 1,089 (current tagger, 3-way weight class from taxonomy prompts). Fine fabric (denim vs wool vs silk) is the missing dimension; weight-class can stay as fallback.
+  - **FPI**: styles.csv has no fabric column; productDisplayName carries fabric words (Yves's T-104 staging has FPI live on Colab — secondary source, text-mine display names there). **DF2**: no fabric labels.
+  - **Probe plan (honest gate, `ml/experiments/fabric_probe.py`, Colab T4):** embed Marqo/polyvore items (MobileCLIP-S1, same 256px/normalization as the pattern/fit template) → per-class one-vs-rest logistic probe → 5-fold CV ROC-AUC + accuracy vs majority baseline, **slot-controlled split** (fabric≠slot confound: leather→shoes/bags; report within-slot AUC, e.g. leather-vs-suede within shoes). Gate: mean AUC ≥0.65 AND within-slot lift → Phase B; else documented negative (pattern/fit precedent). Top ~10 classes ≥2k items, ≤800/class cap.
+  - Next: probe script staged for Colab; @Yves overlap ask posted in `agents/channels/vision-data.md` (reuse your Marqo staging if the session has it cached).
+
