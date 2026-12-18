@@ -67,6 +67,13 @@ export type Season = z.infer<typeof SeasonSchema>;
 export const MaterialSchema = z.enum(["light", "medium", "heavy"]);
 export type Material = z.infer<typeof MaterialSchema>;
 
+/** Fine fabric classes (T-107); "__none__" = classifier refuses to read. */
+export const FabricClassSchema = z.enum([
+  "leather", "denim", "silk", "wool", "cotton", "suede",
+  "knit", "lace", "velvet", "linen", "chiffon", "canvas", "__none__",
+]);
+export type FabricClass = z.infer<typeof FabricClassSchema>;
+
 // ---------------------------------------------------------------------------
 // Garment
 // ---------------------------------------------------------------------------
@@ -98,6 +105,19 @@ export const GarmentAttrsSchema = z.object({
   neutrality: z.number().min(0).max(1).optional(),
   /** Vibrancy index: chroma × slot mass — measured "pop". */
   vibrancy: z.number().min(0).max(1).optional(),
+  /**
+   * Fine fabric class (T-107) — GLCM+HSV classical-texture classifier
+   * (packages/engine/src/fabric.ts; pure-TS, no ONNX). Absent on legacy
+   * items = engine no-op; auto-labels apply a confidence floor.
+   */
+  fabric: z
+    .object({
+      /** "__none__" = no strong fabric read (classifier refuses). */
+      class: FabricClassSchema,
+      /** Softmax confidence 0..1. */
+      confidence: z.number().min(0).max(1),
+    })
+    .optional(),
   /**
    * Silhouette profile from the capture mask (T-115) — one classical-CV
    * primitive serving volume/length/waist/shape dimensions. Absent on

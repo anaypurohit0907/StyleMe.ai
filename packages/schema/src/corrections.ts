@@ -1,6 +1,7 @@
-import type { Garment, GarmentAttrs } from "./index";
+import type { Garment, GarmentAttrs, FabricClass } from "./index";
 import {
   ColorNameSchema,
+  FabricClassSchema,
   FitSchema,
   MaterialSchema,
   PatternSchema,
@@ -20,6 +21,7 @@ const CORRECTABLE_FIELDS = [
   "material",
   "subtype",
   "nickname",
+  "fabric",
 ] as const;
 
 type CorrectableField = (typeof CORRECTABLE_FIELDS)[number];
@@ -30,6 +32,7 @@ const PATTERNS = new Set<string>(PatternSchema.options);
 const FITS = new Set<string>(FitSchema.options);
 const SEASONS = new Set<string>(SeasonSchema.options);
 const MATERIALS = new Set<string>(MaterialSchema.options);
+const FABRIC_CLASS_SET = new Set<string>(FabricClassSchema.options);
 
 function fieldValue(attrs: GarmentAttrs, field: CorrectableField): string {
   if (field === "colors") return attrs.colors.join(",");
@@ -96,6 +99,17 @@ export function applyCorrections(attrs: GarmentAttrs, corrections: Correction[])
       case "nickname":
         next.nickname = c.to || undefined;
         break;
+      case "fabric": {
+        // T-107: user corrections carry class only; confidence 1 = human
+        // override outranks the classifier.
+        if (FABRIC_CLASS_SET.has(c.to)) {
+          next.fabric = {
+            class: c.to as FabricClass,
+            confidence: 1,
+          };
+        }
+        break;
+      }
     }
   }
   return next;

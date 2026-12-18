@@ -56,6 +56,7 @@ export { gapAnalysis, type WardrobeGap } from "./gap";
 export * from "./color";
 export * from "./candidates";
 export * from "./rules";
+export * from "./fabric";
 
 // ---------------------------------------------------------------------------
 // recommend()
