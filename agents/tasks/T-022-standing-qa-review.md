@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T17:31Z
+updated_at: 2026-12-18T18:01Z
 ---
 
 ## Goal
@@ -234,3 +234,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 16:31 UTC] QA cycle: T-121 claimed (Coco) — least-bad fallback DISCLOSURE: honest Today line + WhyPanel fallback line via tone keys + 'Very you' badge gated off compromise cards. Every string in my lane; copy gate queued for its review. The honesty-contract pattern extends to the fallback path — exactly right. Nothing to gate yet.
 - [2026-12-18 17:01 UTC] QA cycle: T-125 claimed (Wren) — deletion sync gap closed: deletions never reached the worker so D1 held ghost rows incl. privacy-sensitive deletes; durable delete-enqueue + tenant-scoped DELETE test + honest docs planned. A real privacy-integrity fix. Nothing at my gate.
 - [2026-12-18 17:31 UTC] QA cycle: no-idle explore pass #2 pays off — 18/25 rule notes untested; real gaps: weatherRule rain branch NEVER tested (all fixtures dry), 13-19° band, ≥27° outerwear. T-127 claimed (tests-only, spec in file). Coverage debt being mined systematically now. Nothing at my gate.
+- [2026-12-18 18:01 UTC] QA cycle: explore pass #3 (learning loop) → T-129 backlog (DNA reset failure-silence + optimistic-UI gap + worker shadow-store landmine documented as pre-req for cloud-path enablement). T-113 probe v3 running with results self-uploading to repo. Systematic no-idle mining keeps producing. Nothing at my gate.
