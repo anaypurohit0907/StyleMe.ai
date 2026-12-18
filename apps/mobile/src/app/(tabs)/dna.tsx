@@ -173,8 +173,10 @@ export default function DNA() {
             ITEM_TIMEOUT,
             `tag ${label}`,
           );
-          // T-115: refresh the silhouette from this scan's mask.
+          // T-115/T-117: refresh the silhouette from this scan's mask; a
+          // fallback scan (no usable mask) clears the stale profile.
           if (seg.silhouette) modelAttrs.silhouette = seg.silhouette;
+          else delete modelAttrs.silhouette;
           const attrs = applyCorrections(modelAttrs, g.corrections);
           if (g.corrections.length > 0) {
             log("scan", `${label} re-applied ${g.corrections.length} user correction(s)`);
