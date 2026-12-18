@@ -264,7 +264,9 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
     }
     silhouette = {
       fill: Math.min(1, kept / Math.max(1, bboxArea)),
-      aspect: Math.round((bh / Math.max(1, bw)) * 100) / 100,
+      // T-117: clamp to the schema bound (max 10) — tall/thin masks (scarf,
+      // belt) can exceed it and would fail GarmentSchema validation on sync.
+      aspect: Math.min(10, Math.round((bh / Math.max(1, bw)) * 100) / 100),
       waistAt: waistAt === null ? null : Math.round(waistAt * 100) / 100,
       widths: [at(0.25), at(0.5), at(0.75)].map((v) => Math.round(v * 100) / 100) as [number, number, number],
     };

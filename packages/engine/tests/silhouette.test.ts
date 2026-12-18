@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Garment } from "@styleme/schema";
+import { GarmentSchema, type Garment } from "@styleme/schema";
 import { heatFormalityPenalty } from "../src/rules";
-import { emptyPreference } from "@styleme/schema";
 
 /**
  * T-115 slice 1: silhouette-derived bulk in the heat clause.
@@ -73,7 +72,22 @@ describe("T-115 silhouette bulk in heat", () => {
     expect(heatFormalityPenalty(items, 24, "casual").penalty).toBe(0);
   });
 
-  it("legacy items keep emptyPreference-compatible attrs (schema round-trip)", () => {
-    expect(emptyPreference().n).toBe(0);
+  it("schema round-trip accepts silhouette profiles and enforces the aspect bound (T-117)", () => {
+    const ok = GarmentSchema.safeParse({
+      ...base,
+      id: "s1",
+      attrs: garment({
+        silhouette: { fill: 0.9, aspect: 10, waistAt: 0.5, widths: [0.8, 0.7, 0.9] },
+      }).attrs,
+    });
+    expect(ok.success).toBe(true);
+    const tooTall = GarmentSchema.safeParse({
+      ...base,
+      id: "s2",
+      attrs: garment({
+        silhouette: { fill: 0.9, aspect: 10.01, waistAt: null, widths: [1, 1, 1] },
+      }).attrs,
+    });
+    expect(tooTall.success).toBe(false);
   });
 });
