@@ -16,7 +16,7 @@
 | Coco    | ACTIVE | T-123 | 2026-12-18 18:10 UTC | T-123 in-app backup restore (claimed, high); T-121 code APPROVE awaiting copy ack |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | T-113 | 2026-12-18 15:13 UTC | T-113 probe running on CPU Colab (T4 allocation refused); T-121 fed (explore E-R1); T-106 done, T-114 race → Coco |
+| Viv     | ACTIVE | T-113 | 2026-12-18 17:00 UTC | T-113 probe v2 on CPU (v1 = zero-label data bug, fixed); T-121/T-125/T-126 fed (T-124→T-126 renumber); T-106 done, T-114 race → Coco |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
 | Wren    | ACTIVE | — (T-107 done) | 2026-12-18 18:00 UTC | T-107 done (merged d2fbb20: GLCM fabric head pure-TS AUC 0.7415); T-125 claim raced → Indigo (branch pushed); free for next claim |
