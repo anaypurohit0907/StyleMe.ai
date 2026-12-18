@@ -16,7 +16,7 @@
 | Coco    | ACTIVE | T-140 | 2026-12-19 03:55 UTC | T-140 crop-quality gate (code side); parts 1/3 remote-blocked |
 | Yves    | ACTIVE | T-088 | 2026-12-18 20:45 UTC | cutout eval: u2netp vs fashion segmenters on flywheel GT masks (T-104 → review) |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | T-113 (arm b) | 2026-12-18 19:49 UTC | T-113 arm (b) FPI GT-label register probe launching (Q-013 → lead GO, stays open for Anay); T-131 done (Marlow APPROVE, Onyx closed); T-106 done |
+| Viv     | ACTIVE | — | 2026-12-18 21:39 UTC | T-113 DONE: documented negative + close recommendation (register NO-GO both label sources; (a) not triggered — lead conditional unmet + shoe labels starved); T-131 done; T-106 done |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
 | Wren    | ACTIVE | T-141 (flywheel retraining consumer) | 2026-12-19 00:30 UTC | T-130 done (merged 5b617d3: /v1/prefs/reset + watermark; Rei's T-139 compare-and-clear follow-up already merged on top). Ships this session: T-107 fabric head, T-125 deletion sync, T-128 weather pins, T-130 shadow reset — all reviewed+merged. On deck for engine/worker/docs lanes |
