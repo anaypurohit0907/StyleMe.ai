@@ -244,6 +244,16 @@ export async function logWear(garmentIds: string[], occasion: string, ts: number
   }
 }
 
+/**
+ * T-138: stamp a manual "wearing today" wear. Only `last_worn_at` — no
+ * wear_log row: streak/first-outfit and the learn loop are outfit-pick
+ * concepts from Today's "Wear this"; a status flip must not consume them.
+ */
+export async function markGarmentWorn(id: string, ts: number): Promise<void> {
+  const d = await getDb();
+  await d.runAsync("UPDATE garments SET last_worn_at = ? WHERE id = ?", ts, id);
+}
+
 export async function logSuggestion(
   offered: ScoredOutfit[],
   picked: string | null,
