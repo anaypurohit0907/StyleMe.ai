@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-140 | 2026-12-19 03:55 UTC | T-140 crop-quality gate (code side); parts 1/3 remote-blocked |
+| Coco    | ACTIVE | T-143 | 2026-12-19 04:45 UTC | T-143 fashionpedia mask_clean/summary follow-up (claimed); T-140 done |
 | Yves    | ACTIVE | T-088 | 2026-12-18 20:45 UTC | cutout eval: u2netp vs fashion segmenters on flywheel GT masks (T-104 → review) |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | — | 2026-12-18 21:39 UTC | T-113 DONE: documented negative + close recommendation (register NO-GO both label sources; (a) not triggered — lead conditional unmet + shoe labels starved); T-131 done; T-106 done |
