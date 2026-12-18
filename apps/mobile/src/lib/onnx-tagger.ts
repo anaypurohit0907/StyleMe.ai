@@ -195,6 +195,119 @@ function median(values: number[]): number {
 }
 
 /** Median color of the garment -> nearest palette anchor. Alpha-aware. */
+/** Continuous colorimetry scores (T-112) computed alongside the dominant color. */
+export interface ColorimetryScores {
+  chroma: number;
+  valueScore: number;
+  warmth: number;
+  neutrality: number;
+  vibrancy: number;
+}
+
+function rgbToHsv(r: number, g: number, b: number): [number, number, number] {
+  const rr = r / 255;
+  const gg = g / 255;
+  const bb = b / 255;
+  const max = Math.max(rr, gg, bb);
+  const min = Math.min(rr, gg, bb);
+  const d = max - min;
+  let hue = 0;
+  if (d > 0) {
+    if (max === rr) hue = ((gg - bb) / d + (gg < bb ? 6 : 0)) * 60;
+    else if (max === gg) hue = ((bb - rr) / d + 2) * 60;
+    else hue = ((rr - gg) / d + 4) * 60;
+  }
+  return [hue, max === 0 ? 0 : d / max, max];
+}
+
+/** S-weighted circular distance of a hue from the warm arc (330°-60°); 0=cool .. 1=warm. */
+function warmArcCloseness(hue: number, sat: number): number {
+  // hue within [330,360)∪[0,60] is warm; distance measured in degrees to that arc, max 150°.
+  const inWarm = hue >= 330 || hue <= 60;
+  if (inWarm) return sat; // fully warm when saturated; desaturated warm hues drift cool
+  const d = hue < 180 ? 60 - hue : hue - 330 + (hue > 330 ? 0 : 360);
+  const dist = Math.min(Math.abs(hue - 60), Math.abs(hue - 330), Math.abs(hue + 30) % 360);
+  const norm = Math.max(0, 1 - Math.min(dist, 150) / 150);
+  return norm * sat;
+}
+
+/**
+ * Classical-CV continuous scores from the same opaque-pixel walk that feeds
+ * dominantColor. Median-based (noise-safe); all outputs 0..1.
+ */
+export function colorimetry(
+  src: Uint8Array,
+  w: number,
+  h: number,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  step: number,
+  hasAlpha: boolean,
+  slotMass: number,
+): ColorimetryScores | null {
+  const sats: number[] = [];
+  const vals: number[] = [];
+  const warm: number[] = [];
+  for (let y = y0; y < y1; y += step) {
+    for (let x = x0; x < x1; x += step) {
+      const i = (y * w + x) * 4;
+      if (hasAlpha && (src[i + 3] ?? 0) < 200) continue;
+      const [hue, s, v] = rgbToHsv(src[i] ?? 0, src[i + 1] ?? 0, src[i + 2] ?? 0);
+      sats.push(s);
+      vals.push(v);
+      warm.push(warmArcCloseness(hue, s));
+    }
+  }
+  if (sats.length === 0) return null;
+  const chroma = median(sats);
+  const valueScore = median(vals);
+  const warmth = median(warm);
+  // Extreme value = very dark or very bright; midrange + low chroma reads neutral.
+  const extreme = Math.max(0, Math.abs(valueScore - 0.5) * 2 - 0.35);
+  const neutrality = Math.max(0, Math.min(1, 1 - chroma * 1.6 - extreme * 0.4));
+  const vibrancy = Math.max(0, Math.min(1, chroma * Math.max(0.3, slotMass)));
+  return { chroma, valueScore, warmth, neutrality, vibrancy };
+}
+
+/** Slot visual-mass weights for vibrancy (mirrors engine SLOT_MASS semantics). */
+const SLOT_MASS_LOOKUP: Record<string, number> = {
+  top: 1,
+  bottom: 1,
+  dress: 1.4,
+  outerwear: 1,
+  shoes: 0.4,
+  accessory: 0.3,
+};
+
+/** Region+step walk shared with dominantColor; mass-weighted vibrancy per T-112. */
+function colorimetryFromImage(img: RgbaImage, slot: Slot): ColorimetryScores {
+  const { data: src, width: w, height: h, hasAlpha, box } = img;
+  let x0 = Math.floor(w * 0.2);
+  let x1 = Math.floor(w * 0.8);
+  let y0 = Math.floor(h * 0.2);
+  let y1 = Math.floor(h * 0.8);
+  if (hasAlpha && box) {
+    x0 = box.x0;
+    y0 = box.y0;
+    x1 = box.x1 + 1;
+    y1 = box.y1 + 1;
+  }
+  const area = Math.max(1, (x1 - x0) * (y1 - y0));
+  const step = Math.max(1, Math.floor(Math.sqrt(area / 4096)));
+  const mass = SLOT_MASS_LOOKUP[slot] ?? 0.5;
+  return (
+    colorimetry(src, w, h, x0, y0, x1, y1, step, hasAlpha, mass) ?? {
+      chroma: 0,
+      valueScore: 0.5,
+      warmth: 0,
+      neutrality: 0.5,
+      vibrancy: 0,
+    }
+  );
+}
+
 function dominantColor(img: RgbaImage): ColorName {
   const { data: src, width: w, height: h, hasAlpha, box } = img;
   let x0 = Math.floor(w * 0.2);
@@ -443,6 +556,9 @@ class OnnxTagger implements VisionTagger {
       this.lastSlotConfidence = slotConfidence;
       log("tag", `slot clip=${clipSlot} final=${slot} conf=${slotConfidence.toFixed(2)}`);
       const color = dominantColor(img);
+      // T-112: continuous colorimetry from the same opaque-pixel region.
+      const cs = colorimetryFromImage(img, slot);
+      log("tag", `colorimetry chroma=${cs.chroma.toFixed(2)} val=${cs.valueScore.toFixed(2)} warm=${cs.warmth.toFixed(2)} neutral=${cs.neutrality.toFixed(2)} vib=${cs.vibrancy.toFixed(2)}`);
       let subtype: string | undefined;
       try {
         const pred = await this.classifySubtype(img);
@@ -482,6 +598,11 @@ class OnnxTagger implements VisionTagger {
         colors: [color],
         pattern,
         fit,
+        chroma: cs.chroma,
+        valueScore: cs.valueScore,
+        warmth: cs.warmth,
+        neutrality: cs.neutrality,
+        vibrancy: cs.vibrancy,
         formality,
         season,
         material,

@@ -123,12 +123,33 @@ const RED_ACCENT_POP_PENALTY = 0.6;
 /** T-090 F-O4: warm chromatic stack grounded in brown/tan accessories reads ketchup-mustard. */
 const WARM_GROUNDED_STACK_PENALTY = 0.65;
 
+/**
+ * T-112 continuous colorimetry — measured per-item scores aggregated by
+ * dominant color name. All fields optional: absent = legacy name-based logic.
+ */
+export interface ItemColorScores {
+  /** Mean measured warmth of items wearing this color (0 cool .. 1 warm). */
+  warmth?: number;
+  /** Measured neutrality of items wearing this color (1 = reads neutral). */
+  neutrality?: number;
+  /** Measured vibrancy ("pop") of items wearing this color. */
+  vibrancy?: number;
+  /** Measured value/lightness of items wearing this color (0 dark .. 1 light). */
+  valueScore?: number;
+}
+
+/** T-112: a hue-name chromatic color whose measured neutrality clears this reads as neutral. */
+const MEASURED_NEUTRAL_CUTOFF = 0.75;
+/** T-112: measured vibrancy that reads as a deliberate pop accent. */
+const MEASURED_POP_VIBRANCY = 0.6;
+
 export function colorHarmony(
   colors: ColorName[],
   slotByColor: Record<string, number>,
   neverMix: [ColorName, ColorName][] = [],
   wardrobeHasNeutral: boolean = true,
   occasion?: Occasion,
+  cim?: Partial<Record<ColorName, ItemColorScores>>,
 ): ColorHarmonyResult {
   const unique = [...new Set(colors)] as ColorName[];
   let score = 0;
@@ -146,7 +167,10 @@ export function colorHarmony(
   }
 
   // --- 60-30-10: non-neutral count ---------------------------------------
-  const chromatic = unique.filter((c) => !isNeutral(c));
+  // T-112: a hue-name chromatic color can *measure* neutral (very low chroma)
+  // — measured neutrality outranks the name list.
+  const measuredNeutral = (c: ColorName) => (cim?.[c]?.neutrality ?? 0) >= MEASURED_NEUTRAL_CUTOFF;
+  const chromatic = unique.filter((c) => !isNeutral(c) && !measuredNeutral(c));
   const maxChromatic = wardrobeHasNeutral ? 3 : 4;
   if (chromatic.length <= 2) {
     score += 1.0;
@@ -175,7 +199,13 @@ export function colorHarmony(
       score += 0.0; // neutral read, no penalty
       notes.push("a warm and cool mix held as an accent");
     } else {
-      score -= 0.15;
+      // T-112: scale the mix penalty by measured warmth — a muted mixed
+      // palette (low warmth) reads softer than a vivid warm stack. Factor
+      // 0.5..1.5 centered at warmth 0.5; absent scores = factor 1 (legacy).
+      const warmthScores = warm.map((c) => cim?.[c]?.warmth).filter((x): x is number => x != null);
+      const meanWarm = warmthScores.length > 0 ? warmthScores.reduce((s, x) => s + x, 0) / warmthScores.length : 0.5;
+      const factor = 0.5 + meanWarm;
+      score -= 0.15 * factor;
       notes.push("warm and cool tones mixing");
     }
   }
@@ -194,6 +224,12 @@ export function colorHarmony(
         const minorMass = Math.min(massA, massB);
         if (minorMass >= 0.75) clashing = true;
         else accentPop = true;
+      } else if (d >= 120 && d < 150) {
+        // T-112: a near-complementary pair where the minor side *measures*
+        // loud (high vibrancy) still reads as a deliberate pop — measured
+        // loudness extends the pop band below the hue-distance threshold.
+        const minor = (slotByColor[a] ?? 0) <= (slotByColor[b] ?? 0) ? a : b;
+        if ((cim?.[minor]?.vibrancy ?? 0) >= MEASURED_POP_VIBRANCY) accentPop = true;
       }
     }
   }
@@ -250,7 +286,16 @@ export function colorHarmony(
   // --- tonal layering bonus -------------------------------------------------
   const hueFamilies = new Set(chromatic.map((c) => familyOf(c)));
   const sharedFamily = chromatic.length >= 2 && hueFamilies.size < chromatic.length;
-  if (sharedFamily) {
+  // T-112: measured value proximity (same lightness band) also reads as
+  // tonal layering even across hue families — same bonus magnitude.
+  const valueScores = chromatic
+    .map((c) => cim?.[c]?.valueScore)
+    .filter((x): x is number => x != null);
+  const valueTonal =
+    chromatic.length >= 2 &&
+    valueScores.length === chromatic.length &&
+    Math.max(...valueScores) - Math.min(...valueScores) <= 0.15;
+  if (sharedFamily || valueTonal) {
     score += TUNABLES.tonalLayering;
     notes.push("tonal layering in the same family");
   }
