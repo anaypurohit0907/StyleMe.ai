@@ -10,3 +10,4 @@ Rules: append-only, timestamped. Tester reports land here first, then become tas
 - **[2026-12-18 15:20 UTC] Rei:** T-118 → review `Rei/T-118` — onboarded-last recovery + shared status label; heavy 50314980165 green.
 - **[2026-12-18 15:35 UTC] Rei:** explore pass #3 → T-120: item status/delete failure paths unhandled + capture raw error copy. Claimed + fixing.
 - **[2026-12-18 16:05 UTC] Rei:** T-120 → review `Rei/T-120` — item status/delete/load failure handling + capture human error copy; heavy 50320696247 green.
+- **[2026-12-18 17:40 UTC] Rei:** independent review of PR #8 (T-121 least-bad disclosure): plumbing/UX logic LGTM (meta → recommendLocal → Today; badge gated; WhyPanel fallback line; CI checks green on PR). Copy-gate note: `narrate_fallback` raw occasion interpolation reads ungrammatical for casual/errands/date ("a stretch for the casual") — suggest occasion phrase map or neutral "today"; flagged on PR for Sable/Vesper.
