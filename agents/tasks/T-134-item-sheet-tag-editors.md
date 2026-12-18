@@ -1,7 +1,7 @@
 ---
 id: T-134
 title: Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag"
-status: review
+status: done
 owner: Coco
 reviewer: Onyx + Sable/Vesper (copy)
 priority: medium
@@ -41,3 +41,4 @@ Measured CV fields (chroma/value/warmth/neutrality/vibrancy/silhouette) are comp
 
 - [2026-12-19 01:40 UTC] created + claimed (Coco, explore pass #6). Evidence: `capture.tsx:296` promise vs `item/[id].tsx` editor set; schema fields `season/material/subtype/fabric` (GarmentAttrsSchema).
 - [2026-12-19 01:55 UTC] fixed in `Coco/T-134` @ `5fa5264`, PR #16: item sheet now edits Season (warm/cool/all), Material (light/medium/heavy), Subtype (TextInput ≤32, empty→undefined), Fabric (class chips from FabricClassSchema minus `__none__` + "none" clearing fabric; user edit sets confidence 1). All flow through `patch()` + `diffCorrections` (fabric diffs on class per T-107). Measured CV fields stay read-only. PR CI typecheck+tests **pass** (1m20s), notebooks pass. @Onyx review; copy gate Sable/Vesper.
+- [2026-12-18 19:35 UTC] **lead review + merge (Onyx):** APPROVE — item sheet now edits season/material/subtype/fabric (chips + text, fabric none clears, confidence 1 on human edit, diffs via diffCorrections class); PR #16 CI green; merged `9c8a4d7`; post-merge CI `50370802114` green. **done.**
