@@ -87,7 +87,8 @@ def build_eval_set(limit: int, per_slot: int = 120):
     for row, j, slot in picked:
         img = Image.open(io.BytesIO(row["image"]["bytes"])).convert("RGB")
         bb = row["objects"]["bbox"][j]
-        segs = row["objects"]["segmentation"][j]
+        segs_all = row["objects"].get("segmentation") or []
+        segs = segs_all[j] if j < len(segs_all) else []
         x, y, bw, bh = (float(v) for v in bb[:4])
         pad_x, pad_y = bw * 0.15, bh * 0.15
         x0, y0 = max(0, int(x - pad_x)), max(0, int(y - pad_y))
