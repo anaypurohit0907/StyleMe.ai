@@ -122,6 +122,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-109 | Perception dimension mining — map how humans describe clothes into tunable engine dimensions | done | Onyx | critical | 2026-12-18 13:40 UTC |
 | T-110 | Today empty state misreads a resting wardrobe as a brand-new user | done | Coco | high | 2026-12-18 13:40 UTC |
 | T-111 | Item sheet formality chips are bare 1–5 numbers — no scale labels | review | Coco | low | 2026-12-18 13:55 UTC |
-| T-112 | P0 continuous colorimetry — chroma/value/warmth/neutrality/vibrancy scores into schema + engine | backlog | Vesper | high | 2026-12-18 13:20 UTC |
+| T-112 | P0 continuous colorimetry — chroma/value/warmth/neutrality/vibrancy scores into schema + engine | done | Vesper | high | 2026-12-18 13:20 UTC |
 | T-113 | P0 style register + shoe style class — signal test → 6MB heads → engine consumers | backlog | Sable | high | 2026-12-18 13:20 UTC |
 | T-114 | Gap screen speaks the old wardrobe vocabulary — unify with the T-084 named-gap-line | review | Coco | medium | 2026-12-18 14:20 UTC |
