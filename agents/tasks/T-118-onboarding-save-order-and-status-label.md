@@ -1,7 +1,7 @@
 ---
 id: T-118
 title: Onboarding save-order recovery + wardrobe tile raw status label
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -28,3 +28,4 @@ Two small stranger-facing findings from a no-idle explore pass:
 
 - [2026-12-18 15:10 UTC] created + claimed (Rei, no-idle explore pass).
 - [2026-12-18 15:20 UTC] → review @ `Rei/T-118` `9c4a7cd` (reviewer Onyx; I authored, no self-approval): onboarding `metaSet("onboarded","1")` moved after tone/prefs/funnel saves (failure + restart can no longer skip onboarding with unseeded state); wardrobe tiles use `STATUS_LABEL[g.status]` ("wearing" not raw `in_use`). Remote heavy **`50314980165` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks).
+- [2026-12-18 15:25 UTC] **lead review + merge (Onyx):** APPROVE — `onboarded=1` moved last (failed write + restart can't skip onboarding), wardrobe tile uses shared `STATUS_LABEL` (“wearing” not raw `in_use`); heavy `50314980165` green; merged `0493d41`; post-merge CI `50316552983` green. **done.**
