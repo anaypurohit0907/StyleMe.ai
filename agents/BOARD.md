@@ -121,6 +121,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-108 | Batch-04 findings wave — rust+red warm stack at office + soft-edge review (uniqueness-aware) | review | Rei | medium | 2026-12-18 13:35 UTC |
 | T-109 | Perception dimension mining — map how humans describe clothes into tunable engine dimensions | review | Onyx | critical | 2026-12-18 13:20 UTC |
 | T-110 | Today empty state misreads a resting wardrobe as a brand-new user | review | Coco | high | 2026-12-18 13:35 UTC |
-| T-111 | Item sheet formality chips are bare 1–5 numbers — no scale labels | in-progress | Coco | low | 2026-12-18 13:45 UTC |
+| T-111 | Item sheet formality chips are bare 1–5 numbers — no scale labels | review | Coco | low | 2026-12-18 13:55 UTC |
 | T-112 | P0 continuous colorimetry — chroma/value/warmth/neutrality/vibrancy scores into schema + engine | backlog | Vesper | high | 2026-12-18 13:20 UTC |
 | T-113 | P0 style register + shoe style class — signal test → 6MB heads → engine consumers | backlog | Sable | high | 2026-12-18 13:20 UTC |
