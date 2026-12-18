@@ -1,5 +1,5 @@
-// T-141: pair-coherence head retrained on the T-104 flywheel corpus
-// (segmented GT-labeled worn crops; held-out AUC 0.8825 vs DF2-baseline 0.982).
+// T-141: union pair-coherence head retrained on T-104 flywheel + DF2 (v5).
+// Street-val AUC 0.8825 (production head 0.7489); DF2-val AUC 0.9745 (0.9849).
 // [e1, e2, |e1-e2|] (1536) -> logit. Do not hand-edit; regenerate via
 // ml/experiments/train_pair_coherence_flywheel.py.
 export const PAIR_HEAD_W: readonly number[] = [

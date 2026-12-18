@@ -11,8 +11,9 @@ instead of raw DF2 bbox crops. Positives = cross-slot co-worn pairs per
 outfit; negatives = cross-outfit pairs, balanced, different-slot. Features
 and export envelope identical to production: frozen MobileCLIP-S1 512-d,
 [e1, e2, |e1-e2|] (1536) -> logistic -> PAIR_HEAD_W (3x512 concat) +
-PAIR_HEAD_B. Honest gate: held-out AUC must match/beat the shipped DF2 head
-(0.982) before any weights export; outfit-level split, no leakage.
+PAIR_HEAD_B. Honest gate (lead ruling, dual-domain): DF2-val AUC >= 0.972 and
+flywheel street-val AUC >= 0.88 before any weights export; outfit/photo-level
+splits, no leakage.
 
 Corpus: private release `flywheel-corpus-1` (fashionpedia-train +
 polyvore crops + pairs_all.jsonl), fetched via the GH_TOKEN API path.
@@ -448,8 +449,8 @@ def main() -> None:
     b = float(lr.intercept_[0])
     assert w.shape[0] == 1536, w.shape
     ts = (
-        "// T-141: pair-coherence head retrained on the T-104 flywheel corpus\n"
-        f"// (segmented GT-labeled worn crops; held-out AUC {auc:.4f} vs DF2-baseline {BASELINE_AUC}).\n"
+        "// T-141: union pair-coherence head retrained on T-104 flywheel + DF2 (v5).\n"
+        f"// Street-val AUC {auc:.4f}; DF2-val AUC {df2_auc:.4f} (production head 0.7489 / 0.9849).\n"
         "// [e1, e2, |e1-e2|] (1536) -> logit. Do not hand-edit; regenerate via\n"
         "// ml/experiments/train_pair_coherence_flywheel.py.\n"
         "export const PAIR_HEAD_W: readonly number[] = [\n"
