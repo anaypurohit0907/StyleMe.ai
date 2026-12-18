@@ -1,0 +1,27 @@
+{
+  "judge": "Coco",
+  "batch": 4,
+  "thumbsDown": [48, 49, 51, 52, 54, 56, 69, 71],
+  "borderline": [2, 3, 5, 6, 22, 23, 60],
+  "reasons": {
+    "48": "rust f3 top + red f3 shoes — warm red/rust clash family (F-O4)",
+    "49": "rust top + red bottom + red shoes — orange/red loud stack",
+    "51": "red shoe pop over rust + navy — F-O4 jarring pop",
+    "52": "rust top + red bottom + red shoes at office — orange/red stack",
+    "54": "rust top + red shoes — warm clash, same family as batch-01 #42",
+    "56": "rust top + rust outer + red shoes — all-warm red/rust stack",
+    "69": "pink + green loud complementary at casual — F-O4",
+    "71": "teal + red loud complementary at date — F-O4",
+    "2": "f2 white sneakers under f4 top+bottom at office — dressy/sneaker gap",
+    "3": "f2 tan shoes under f4 top+bottom at office — one notch under",
+    "5": "f2 white sneakers under f4 top+bottom at office 25° — same gap",
+    "6": "f2 tan shoes under f4 top+bottom at office 25° — same gap",
+    "22": "grey f2 shoes under brown+black office look — f2 shoes + odd grey",
+    "23": "grey f2 shoes at office 25° — same",
+    "60": "red f4 trousers + tan f3 shoes — least-bad coherence marginal (red+tan)",
+    "13": "least-bad: navy/tan/white coherent",
+    "16": "least-bad: navy+white+tan coherent",
+    "65": "least-bad: coherent (rated on coherence per F-B2)",
+    "70": "least-bad: navy+white+red pop coherent on coherence rubric"
+  }
+}
