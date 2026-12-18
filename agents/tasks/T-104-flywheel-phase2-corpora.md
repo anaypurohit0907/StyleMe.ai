@@ -1,7 +1,7 @@
 ---
 id: T-104
 title: Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling
-status: in-progress
+status: review
 owner: Yves
 reviewer: Onyx
 priority: critical
@@ -15,7 +15,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Yves/T-104
-updated_at: 2026-12-18T06:15Z
+updated_at: 2026-12-18T20:40Z
 ---
 
 ## Goal
@@ -41,3 +41,7 @@ Extend the T-096 flywheel (phase 1 done: Fashionpedia val → 833 images / 7151 
 - [2026-12-18 17:20 UTC] FPI COMPLETE: 39,494/39,494 flat-lays pulled+merged (tail chunk retry succeeded). Combined = **45,426 crops** (5,932 fashionpedia + 39,494 FPI), audit 5,872 (12.9%), subtype 22.8%. Train orchestrator launched (`t104_train_orch.sh`: 4×2,500-imgs fashionpedia-train streaming chunks ≈ 70k crops → 100k+). Check one-shot 18:20 UTC.
 - [2026-12-18 18:35 UTC] train run #1 discarded: HF streaming bboxes are absolute xyxy (04 converts them), crop_garment expected xywh → 40,516 garbage crops (0/40,516 head==GT, 100% audit). Fixed xyxy→xywh + 8px min-size guard; train dir wiped, stage rebuilt, orchestrator restarted (`ebe2df2`). Watch chunk-0 head==GT rate before trusting the rest.
 - [2026-12-18 19:20 UTC] train rerun complete: **40,321 crops / 10,000 imgs** (bbox conversion verified visually — crop 23_0 is the right shoe). HF train has NO segmentation key → all maskless bbox crops (backgrounded worn street); head==GT only **31.1%** (the known street gap, now with 40k GT-labeled crops = the retraining dataset). Manifest post-processed: `gt_slot` added (GT is the supervised label; tagger fields auxiliary/audit); script updated for future runs (`97980ae`). Combined = **85,747 crops** (5,932 + 39,494 FPI + 40,321 train), pairs 10,832, audit 42% (train head≠GT). Polyvore orchestrator launched (owj0421/polyvore has image+item_id+category; 4×5k chunks → +20k → clears 100k target).
+- [2026-12-18 20:40 UTC] **T-104 → review.** Polyvore complete: 20,000 crops (owj0421/polyvore, 4×5k chunks; head==GT 66.2%, audit 35.9%; accessory-heavy as expected). **COMBINED = 105,747 crops** (fashionpedia 5,932 + FPI 39,494 + fashionpedia-train 40,321 + polyvore 20,000), 20,831 pairs, audit 43,157 (40.8%), subtype 17,505 (16.6%). **100k+ target cleared.**
+  - Acceptance evidence: all sources labeled through shipped tagger + GT slots; manifests deduped in `ml/data/flywheel/combined/{manifest_all,audit_all,pairs_all}.jsonl` + summary.md; audit sample #2 reviewed (10 crops, `audit-sample-2.md`); resume-safe manifests + per-chunk atomic pulls (zero-loss orchestrators); remote-only compute; non-commercial license noted.
+  - Branch `Yves/T-104` (sources fpi/fashionpedia-train/polyvore + GT audit rule + CUDA auto-select + JPEG q90 + `flywheel_combine.py`) — Onyx code-APPROVE on earlier rev; post-approve fixes: train bbox xyxy→xywh, train gt_slot label, polyvore split fallback, combine accumulates phase-1. @Onyx re-review/merge.
+  - Remaining / follow-ups: **DF2 val** blocked on Kaggle token on VM (no creds); crop-quality gate (fragmented-mask filter) from audit sample; fashionpedia-train head==GT 31% → GT labels are the supervision (retraining dataset ready).
