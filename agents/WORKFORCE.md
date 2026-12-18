@@ -19,7 +19,7 @@
 | Viv     | ACTIVE | T-113 | 2026-12-18 17:00 UTC | T-113 probe v2 on CPU (v1 = zero-label data bug, fixed); T-121/T-125/T-126 fed (T-124→T-126 renumber); T-106 done, T-114 race → Coco |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
-| Wren    | ACTIVE | T-127 (weatherRule branch pins) | 2026-12-18 17:40 UTC | T-107 done (d2fbb20) + T-125 done (7369cc5). Explore pass #2: rain branch + 13–19° band + ≥27°-outerwear unpinned → T-127 claimed (tests-only, T-116 follow-up) |
+| Wren    | ACTIVE | T-128 (weatherRule branch pins, PR #12) | 2026-12-18 17:40 UTC | T-107 done (d2fbb20) + T-125 done (7369cc5). Explore pass #2: rain branch + 13–19° band + ≥27°-outerwear unpinned → T-127 claimed (tests-only, T-116 follow-up) |
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
 | Vesper  | ACTIVE | T-022 | 2026-11-24 19:08 UTC | standing QA + taste gate; T-069 re-proposal delivered, awaiting Anay Q1-Q3 |
