@@ -26,8 +26,9 @@ files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/fabric.test.ts
   - packages/engine/tests/weather-rule.test.ts
+  - apps/mobile/src/lib/onnx-tagger.ts
 branch: Wren/T-107
-updated_at: 2026-12-18T14:45Z
+updated_at: 2026-12-18T14:55Z
 ---
 
 ## Goal
