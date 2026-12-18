@@ -134,3 +134,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-121 | Least-bad fallback disclosure dead in app layer — plumb flag + honest one-liner (T-102 F-B2 app half) | review | Coco | high | 2026-12-18 17:45 UTC |
 | T-122 | Onboarding honesty pass — drop the dead laundry-frequency question, make name optional | done | Coco | medium | 2026-12-18 16:30 UTC |
 | T-123 | In-app backup restore — the "save a backup" promise has no way back | review | Coco | high | 2026-12-18 18:35 UTC |
+| T-124 | Backup restore is non-atomic and unvalidated — transactional replace + pre-delete validation (T-123 follow-up) | backlog | — | medium | 2026-12-18 18:55 UTC |
