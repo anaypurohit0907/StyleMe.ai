@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Image, StyleSheet, TextInput, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
-import type { Fit, Garment, GarmentAttrs, GarmentStatus, Pattern, Slot } from "@styleme/schema";
+import type { Fit, Garment, GarmentAttrs, GarmentStatus, Material, Pattern, Season, Slot } from "@styleme/schema";
+import { FabricClassSchema } from "@styleme/schema";
 import { paletteSwatch, radius, space } from "@styleme/design";
 import { Body, Btn, Caption, Card, Chip, Confirm, Screen, Scroll, Swatch, Title } from "@/components/ui";
 import {
@@ -24,6 +25,9 @@ const nowMs = () => Date.now();
 const SLOTS: Slot[] = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"];
 const PATTERNS: Pattern[] = ["solid", "striped", "check", "floral", "graphic", "animal", "other"];
 const FITS: Fit[] = ["slim", "regular", "relaxed", "oversized"];
+const SEASONS: Season[] = ["warm", "cool", "all"];
+const MATERIALS: Material[] = ["light", "medium", "heavy"];
+const FABRIC_CLASSES = FabricClassSchema.options.filter((c) => c !== "__none__");
 const COLOR_NAMES = Object.keys(paletteSwatch);
 
 export default function ItemDetail() {
@@ -268,6 +272,60 @@ export default function ItemDetail() {
           </View>
           {/* T-111: bare 1–5 numbers mean nothing to a stranger — anchor the scale. */}
           <Caption>1 = loungewear · 3 = smart casual · 5 = formal</Caption>
+        </Card>
+
+        {/* T-134: the rest of the editable tags — capture promises "fix every tag". */}
+        <Card style={{ gap: space.s }}>
+          <Caption>Season</Caption>
+          <View style={s.wrap}>
+            {SEASONS.map((v) => (
+              <Chip key={v} label={v} selected={draft.season === v} onPress={() => patch({ season: v })} />
+            ))}
+          </View>
+        </Card>
+
+        <Card style={{ gap: space.s }}>
+          <Caption>Material</Caption>
+          <View style={s.wrap}>
+            {MATERIALS.map((v) => (
+              <Chip
+                key={v}
+                label={v}
+                selected={draft.material === v}
+                onPress={() => patch({ material: v })}
+              />
+            ))}
+          </View>
+        </Card>
+
+        <Card style={{ gap: space.s }}>
+          <Caption>Subtype</Caption>
+          <TextInput
+            value={draft.subtype ?? ""}
+            onChangeText={(v) => patch({ subtype: v.slice(0, 32) || undefined })}
+            placeholder="e.g. t-shirt, button-down, sneakers — optional"
+            placeholderTextColor={t.inkFaint}
+            style={[s.input, { backgroundColor: t.surface, borderColor: t.line, color: t.ink }]}
+          />
+        </Card>
+
+        <Card style={{ gap: space.s }}>
+          <Caption>Fabric</Caption>
+          <View style={s.wrap}>
+            <Chip
+              label="none"
+              selected={!draft.fabric || draft.fabric.class === "__none__"}
+              onPress={() => patch({ fabric: undefined })}
+            />
+            {FABRIC_CLASSES.map((v) => (
+              <Chip
+                key={v}
+                label={v}
+                selected={draft.fabric?.class === v}
+                onPress={() => patch({ fabric: { class: v, confidence: 1 } })}
+              />
+            ))}
+          </View>
         </Card>
 
         {saveError ? (
