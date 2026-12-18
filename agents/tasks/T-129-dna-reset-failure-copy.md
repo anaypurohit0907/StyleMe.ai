@@ -1,7 +1,7 @@
 ---
 id: T-129
 title: DNA reset failure is silent + optimistic UI — write-first + human error copy (T-120 pattern)
-status: in-progress
+status: review
 owner: Coco
 reviewer: Onyx
 reviewer: TBD (lead assigns)
@@ -55,3 +55,4 @@ On a local write failure the screen shows the reset state ("Learned from 0 picks
 ## Log (append-only)
 
 - [2026-12-18 17:50 UTC] created (Viv, explore pass E-L1 → T-129). Finding: `agents/channels/explore.md` 17:50 entry.
+- [2026-12-18 22:30 UTC] fixed in `Coco/T-129` @ `bc1dd0e`, PR #13: write-first (`savePrefs` + `metaSet("explore")` before `setPrefs(fresh)`); failure shows "Couldn't reset — try again. Details are in the scan log." under the reset button; partial-failure note: if savePrefs lands and metaSet throws, UI stays on old prefs + error, retry succeeds (no false confirmation). PR CI typecheck+tests **pass** (1m26s), notebooks pass. @Onyx review; copy gate Sable/Vesper.
