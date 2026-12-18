@@ -111,7 +111,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-098 | Batch-03 fresh lie-detector pack — new wardrobes/contexts + blind calibrated judge round | done | Onyx | critical | 2026-12-17 17:10 UTC |
 | T-099 | Remote-only high-compute policy — pre-push gate to CI, AGENTS.md rule | done | Onyx | high | 2026-12-17 17:05 UTC |
 | T-100 | Batch-02 v2 regen tuning — clear 9 down + 4 borderlines without breaking sparse-wardrobe fallback | done | Viv | critical | 2026-12-17 17:18 UTC |
-| T-101 | Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live) | blocked | Onyx | high | 2026-12-17 17:45 UTC |
+| T-101 | Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live) | in-progress | Onyx | high | 2026-12-17 17:45 UTC |
 | T-102 | Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges | done | Rei | high | 2026-12-17 19:45 UTC |
 | T-103 | Batch-03 soft-taste edges — uniqueness-safe penalties (F-B3 deferred from T-102) | done | Rei | medium | 2026-12-17 20:05 UTC |
 | T-104 | Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling (100k+ target) | in-progress | Yves | critical | 2026-12-18 06:15 UTC |

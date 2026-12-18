@@ -13,10 +13,14 @@ on:
       run_id:
         description: "Android APK workflow run id (verified artifact, same run_id as publish)"
         required: true
-      app_id:
-        description: "Firebase Android app id (optional; auto-resolved from project)"
+      project_id:
+        description: "Firebase project id (default styleme-1f63b)"
         required: false
-        default: ""
+        default: "styleme-1f63b"
+      app_id:
+        description: "Firebase Android app id (default StyleMe app)"
+        required: false
+        default: "1:90619267312:android:e830529b67f5f6ca5b9a35"
       device:
         description: "Test Lab device matrix entry"
         required: false
@@ -62,13 +66,21 @@ jobs:
         id: project
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          PROJECT_ID_INPUT: ${{ inputs.project_id }}
           APP_ID_INPUT: ${{ inputs.app_id }}
         run: |
           set -euo pipefail
-          project="$(firebase projects:list --token "$FIREBASE_TOKEN" --json 2>/dev/null | jq -r '.. | .projectId? // empty' | head -1 || true)"
+          projects="$(firebase projects:list --token "$FIREBASE_TOKEN" --json 2>/dev/null | jq -r '.. | .projectId? // empty' || true)"
+          project="$PROJECT_ID_INPUT"
           if [ -z "$project" ]; then
-            echo "::error::No Firebase project visible to FIREBASE_TOKEN — create one or add FIREBASE_PROJECT_ID"
+            project="$(printf '%s\n' "$projects" | head -1 || true)"
+          fi
+          if [ -z "$project" ]; then
+            echo "::error::No Firebase project visible to FIREBASE_TOKEN — check FIREBASE_TOKEN / project_id"
             exit 1
+          fi
+          if ! printf '%s\n' "$projects" | grep -qx "$project"; then
+            echo "::warning::project $project not listed by projects:list; continuing with explicit project_id"
           fi
           app_id="$APP_ID_INPUT"
           if [ -z "$app_id" ]; then
