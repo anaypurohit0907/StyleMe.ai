@@ -8,6 +8,7 @@ import { Asset } from "expo-asset";
 import { File } from "expo-file-system";
 import jpeg from "jpeg-js";
 import type { ColorName, Fit, GarmentAttrs, Pattern, Slot } from "@styleme/schema";
+import { classifyFabric } from "@styleme/engine";
 import { paletteSwatch } from "@styleme/design";
 import { decodePngRgba } from "./png";
 import { errorText, log, logError, logWarn } from "./pipeline-log";
@@ -588,6 +589,21 @@ class OnnxTagger implements VisionTagger {
       const fit = (zeroShot(e, "fit") ?? "regular") as Fit;
       const season = (zeroShot(e, "seasons") ?? "all") as GarmentAttrs["season"];
       const material = (zeroShot(e, "materials") ?? "medium") as GarmentAttrs["material"];
+      // T-107: fine fabric from the same RGBA pixels — pure-TS GLCM classifier
+      // (engine fabric.ts), composite-over-white matches the flat-lay training
+      // distribution. Auto-label floor 0.75; below = attribute absent.
+      let fabric: GarmentAttrs["fabric"];
+      try {
+        const read = classifyFabric(img.data, img.width, img.height);
+        if (read && read.class !== "__none__" && read.confidence >= 0.75) {
+          fabric = read;
+          log("tag", `fabric ${read.class} conf=${read.confidence.toFixed(2)}`);
+        } else if (read) {
+          log("tag", `fabric below floor: ${read.class} conf=${read.confidence.toFixed(2)}`);
+        }
+      } catch (err) {
+        logWarn("tag", `fabric classifier unavailable: ${errorText(err)}`);
+      }
 
       log(
         "tag",
@@ -606,6 +622,7 @@ class OnnxTagger implements VisionTagger {
         formality,
         season,
         material,
+        fabric,
         subtype,
       };
     } catch (e) {

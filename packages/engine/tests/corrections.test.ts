@@ -69,4 +69,26 @@ describe("tag corrections", () => {
   it("is a no-op with no corrections", () => {
     expect(applyCorrections(BASE, [])).toBe(BASE);
   });
+
+  it("T-107: diffs fabric edits on the class (not the object) and applies them", () => {
+    const withFabric: GarmentAttrs = {
+      ...BASE,
+      fabric: { class: "cotton", confidence: 0.8 },
+    };
+    const edited: GarmentAttrs = {
+      ...withFabric,
+      fabric: { class: "wool", confidence: 1 },
+    };
+    expect(diffCorrections(withFabric, edited, 100)).toEqual([
+      { field: "fabric", from: "cotton", to: "wool", at: 100 },
+    ]);
+    // No fabric on the draft -> the field is untouched (no "[object Object]").
+    expect(diffCorrections(BASE, { ...BASE, season: "warm" }, 100)).toEqual([
+      { field: "season", from: "cool", to: "warm", at: 100 },
+    ]);
+    const applied = applyCorrections(withFabric, [
+      correction({ field: "fabric", from: "cotton", to: "leather", at: 1 }),
+    ]);
+    expect(applied.fabric).toEqual({ class: "leather", confidence: 1 });
+  });
 });

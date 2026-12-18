@@ -7,6 +7,7 @@
  */
 import type {
   ColorName,
+  FabricClass,
   Fit,
   Garment,
   Occasion,
@@ -280,12 +281,47 @@ export const patternRule: Rule = (items, rc) => {
 // 6. Weather fit
 // ---------------------------------------------------------------------------
 
+/**
+ * T-107: fine fabric refines the material weight read. The GLCM fabric
+ * classifier (see fabric.ts) reads texture the 3-way prompt `material` axis
+ * cannot; when confident, its class maps onto the weight axis the
+ * temperature bands below already speak. Confusable class pairs share weight
+ * groups (leather↔suede, silk↔chiffon), so a wrong-but-confident read still
+ * lands in the right weight band. Below the floor or absent = legacy behavior
+ * (the T-116 pins pin exactly that path).
+ */
+const FABRIC_WEIGHT: Partial<Record<FabricClass, Garment["attrs"]["material"]>> = {
+  wool: "heavy",
+  leather: "heavy",
+  suede: "heavy",
+  denim: "heavy",
+  canvas: "heavy",
+  velvet: "heavy",
+  cotton: "medium",
+  knit: "medium",
+  silk: "light",
+  chiffon: "light",
+  linen: "light",
+  lace: "light",
+};
+const FABRIC_WEIGHT_MIN_CONF = 0.6;
+
+/** Effective thermal weight: confident fabric read wins over the prompt axis. */
+function effectiveMaterial(g: Garment): Garment["attrs"]["material"] {
+  const f = g.attrs.fabric;
+  if (f && f.confidence >= FABRIC_WEIGHT_MIN_CONF) {
+    const w = FABRIC_WEIGHT[f.class];
+    if (w) return w;
+  }
+  return g.attrs.material;
+}
+
 export const weatherRule: Rule = (items, rc) => {
   const { tempC, isRaining } = rc.context.weather;
   let s = 0;
   const notes: string[] = [];
   const hasOuter = items.some((g) => g.attrs.slot === "outerwear");
-  const materials = items.map((g) => g.attrs.material);
+  const materials = items.map((g) => effectiveMaterial(g));
 
   // T-084 F-O1 (consensus redesign): heat×formality penalties — heavy
   // enough to sink below clean alternatives, soft enough that "shouldn't
