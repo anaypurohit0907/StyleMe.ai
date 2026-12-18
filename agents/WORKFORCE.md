@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-126 | 2026-12-18 21:00 UTC | T-126 corrections flywheel export script (claimed); T-121/T-123 done |
+| Coco    | ACTIVE | T-129 | 2026-12-18 22:15 UTC | T-129 DNA reset write-first + human error (claimed); T-126 done |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-113 | 2026-12-18 17:50 UTC | T-113 probe v3 on CPU (v2 result lost to VM release — GitHub-upload persistence added); T-129 fed (explore #3); T-121/T-125/T-126 all closed; T-106 done |

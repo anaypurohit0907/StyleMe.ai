@@ -1,8 +1,9 @@
 ---
 id: T-129
 title: DNA reset failure is silent + optimistic UI — write-first + human error copy (T-120 pattern)
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
+reviewer: Onyx
 reviewer: TBD (lead assigns)
 priority: low
 depends_on: []
@@ -11,8 +12,8 @@ files:
   - agents/tasks/T-129-dna-reset-failure-copy.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch: null
-updated_at: 2026-12-18T17:50Z
+branch: Coco/T-129
+updated_at: 2026-12-18T22:15Z
 ---
 
 ## Goal
