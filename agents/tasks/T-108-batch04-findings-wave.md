@@ -1,7 +1,7 @@
 ---
 id: T-108
 title: Batch-04 findings wave — rust+red warm stack at office + soft-edge review (uniqueness-aware)
-status: backlog
+status: in-progress
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -15,7 +15,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Rei/T-108
-updated_at: 2026-12-18T12:45Z
+updated_at: 2026-12-18T13:15Z
 ---
 
 ## Goal
@@ -31,3 +31,4 @@ Act on the batch-04 fresh lie-detector tally (5 calibrated judges: **4 down / 13
 
 - batch-01 16/16+2/2, batch-02 35/35+11/11, sparse 7/7, A/B ≥40%, uniqueness floor, fuzz; CI/heavy remote green.
 - No descriptor hacks; every change names the generalizing rule.
+- [2026-12-18 13:15 UTC] claimed (Rei) per no-idling order — batch-04 #49/#52 rust+red office warm stack; T-103 lesson says additive nudges have zero uniqueness headroom, so evaluating (a) generalizing rust+red clash rule + (b) diversity/exploration headroom lever, remote heavy.yml verification only.
