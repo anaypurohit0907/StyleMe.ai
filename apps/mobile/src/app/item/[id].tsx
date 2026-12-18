@@ -237,6 +237,7 @@ export default function ItemDetail() {
               <Swatch
                 key={c}
                 color={paletteSwatch[c]}
+                label={c}
                 selected={draft.colors.includes(c as never)}
                 onPress={() => toggleColor(c)}
               />

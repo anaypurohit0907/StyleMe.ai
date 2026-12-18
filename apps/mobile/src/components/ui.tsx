@@ -186,6 +186,8 @@ export function Btn({
       onPressIn={fb.onPressIn}
       onPressOut={fb.onPressOut}
       disabled={disabled || loading}
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled, busy: !!loading }}
       style={[
         s.btn,
         { backgroundColor: bg },
@@ -221,6 +223,8 @@ export function Chip({
       onPress={onPress}
       onPressIn={fb.onPressIn}
       onPressOut={fb.onPressOut}
+      accessibilityRole="button"
+      accessibilityState={{ selected: !!selected }}
       style={[
         s.chip,
         { backgroundColor: t.surface, borderColor: t.line },
@@ -234,10 +238,13 @@ export function Chip({
 
 export function Swatch({
   color,
+  label,
   selected,
   onPress,
 }: {
   color: string;
+  /** TalkBack label (color name) — the hex alone means nothing to a screen reader. */
+  label?: string;
   selected?: boolean;
   onPress?: () => void;
 }) {
@@ -245,6 +252,9 @@ export function Swatch({
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: !!selected }}
       style={[
         s.swatch,
         { backgroundColor: color },
@@ -301,7 +311,7 @@ export function AddedChip({ label }: { label: string }) {
 export function TextLink({ label, onPress }: { label: string; onPress: () => void }) {
   const t = useTheme();
   return (
-    <Pressable onPress={onPress} hitSlop={8}>
+    <Pressable onPress={onPress} hitSlop={8} accessibilityRole="link">
       <Text style={[s.textLink, { color: t.inkSoft }]}>{label}</Text>
     </Pressable>
   );
