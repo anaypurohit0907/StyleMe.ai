@@ -178,16 +178,17 @@ class ISNet:
         self.input_name = self.sess.get_inputs()[0].name
 
     def mask(self, crop: Image.Image) -> np.ndarray:
-        small = crop.resize((SEG_SIZE, SEG_SIZE), Image.BILINEAR)
+        # rembg isnet-general-use: 1024x1024 input, /255 then (x-0.5)/1.0
+        isize = 1024
+        small = crop.resize((isize, isize), Image.BILINEAR)
         arr = np.asarray(small, dtype=np.float32) / 255.0
-        arr = (arr - MEAN) / STD
+        arr = (arr - 0.5) / 1.0
         tensor = np.transpose(arr, (2, 0, 1))[None].astype(np.float32)
         out = np.asarray(self.sess.run(None, {self.input_name: tensor})[0], dtype=np.float32).ravel()
-        # IS-Net output is already 0..1 sigmoid
         if out.min() < 0 or out.max() > 1:
             span = float(out.max() - out.min()) or 1.0
             out = (out - out.min()) / span
-        return out.reshape(SEG_SIZE, SEG_SIZE) > 0.5
+        return out.reshape(isize, isize) > 0.5
 
 
 def iou(pred: np.ndarray, gt: np.ndarray) -> float:
