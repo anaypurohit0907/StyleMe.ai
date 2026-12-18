@@ -1,9 +1,9 @@
 ---
 id: T-127
 title: Gap screen counts retired pieces in "Built from N pieces" while gapAnalysis/depthRead ignore them
-status: backlog
-owner:
-reviewer:
+status: in-progress
+owner: Marlow
+reviewer: lead assigns (code: Onyx)
 priority: low
 depends_on: []
 files:
@@ -12,8 +12,8 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/channels/mobile-ux.md
-branch:
-updated_at: 2026-12-18T19:40Z
+branch: Marlow/T-127
+updated_at: 2026-12-18T17:35Z
 ---
 
 ## Goal
@@ -25,3 +25,4 @@ Fix: count active pieces for the caption (or show active + retired split honestl
 ## Log (append-only)
 
 - [2026-12-18 19:40 UTC] created (Rei, no-idle explore pass).
+- [2026-12-18 17:35 UTC] claimed (Marlow, mobile domain, no-idle order). Fix: caption counts active pieces only (matches gapAnalysis/depthRead inputs); honest split if retired present.
