@@ -1,7 +1,7 @@
 ---
 id: T-120
 title: Item-sheet status/delete failure handling + capture raw error copy
-status: in-progress
+status: review
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -14,7 +14,7 @@ files:
   - agents/CHATBOARD.md
   - agents/channels/mobile-ux.md
 branch: Rei/T-120
-updated_at: 2026-12-18T15:35Z
+updated_at: 2026-12-18T16:05Z
 ---
 
 ## Goal
@@ -29,3 +29,7 @@ Fix: human error copy + error banner on item status/delete failure; load error s
 ## Log (append-only)
 
 - [2026-12-18 15:35 UTC] created + claimed (Rei, no-idle explore pass).
+- [2026-12-18 16:05 UTC] → review @ `Rei/T-120` `e78d7ef` (reviewer Onyx; I authored, no self-approval):
+  - `item/[id].tsx`: `setStatus` and `remove` wrapped in try/catch with human error copy ("Couldn't update/delete this piece — try again.") instead of unhandled rejection/dead button; `load` catch shows "Couldn't open this piece." + Try again (no misleading "Not found." on DB error); status-note timer cleared on unmount.
+  - `capture.tsx`: raw `errorText(err)` removed from user stage copy → "Capture failed — try again." (details stay in log).
+  - Remote heavy **`50320696247` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks).
