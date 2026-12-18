@@ -9,17 +9,22 @@ import { FABRIC_SPEC } from "../src/fabric-glcm-weights";
  * (FIXTURE_B64) — regenerate both together, never edit one side alone.
  */
 
-/** LCG shared with the export script: x = (1103515245x + 12345) mod 2^31. */
+/** LCG shared with the export script: x = (1103515245x + 12345) mod 2^31.
+ * BigInt: the multiply exceeds Number.MAX_SAFE_INTEGER (JS has no bignums
+ * by default) — plain numbers would silently corrupt the fixture. */
 function lcgFixtureRgba(): { rgba: Uint8Array; w: number; h: number } {
   const w = 96,
     h = 96;
-  let x = 20261218;
+  const M = 2147483648n;
+  const A = 1103515245n;
+  const C = 12345n;
+  let x = 20261218n;
   const rgba = new Uint8Array(w * h * 4);
   for (let r = 0; r < h; r++) {
     for (let c = 0; c < w; c++) {
       for (let ch = 0; ch < 3; ch++) {
-        x = (1103515245 * x + 12345) % 2147483648;
-        rgba[(r * w + c) * 4 + ch] = x % 256;
+        x = (A * x + C) % M;
+        rgba[(r * w + c) * 4 + ch] = Number(x % 256n);
       }
       rgba[(r * w + c) * 4 + 3] = 255;
     }
