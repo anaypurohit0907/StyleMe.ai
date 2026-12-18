@@ -34,6 +34,10 @@ export default function GapScreen() {
   );
 
   const unlock = unlockPhrase(depthRead(pieces, null));
+  // T-127: count what the analysis actually reads — gapAnalysis and
+  // depthRead both skip retired pieces, so the caption must too.
+  const activeCount = pieces.filter((g) => g.status !== "retired").length;
+  const retiredCount = pieces.length - activeCount;
 
   return (
     <Screen>
@@ -41,7 +45,8 @@ export default function GapScreen() {
         <Caption>{voice("gap_suggestion", tone, "gap")}</Caption>
         <Title>What to add next</Title>
         <Caption>
-          Built from {pieces.length} piece{pieces.length === 1 ? "" : "s"}. Text only — no shop links.
+          Built from {activeCount} piece{activeCount === 1 ? "" : "s"}
+          {retiredCount > 0 ? ` · ${retiredCount} retired` : ""}. Text only — no shop links.
         </Caption>
 
         {loading ? (

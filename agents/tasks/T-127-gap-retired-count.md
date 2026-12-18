@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/channels/mobile-ux.md
 branch: Marlow/T-127
-updated_at: 2026-12-18T17:35Z
+updated_at: 2026-12-18T17:40Z
 ---
 
 ## Goal
@@ -26,3 +26,4 @@ Fix: count active pieces for the caption (or show active + retired split honestl
 
 - [2026-12-18 19:40 UTC] created (Rei, no-idle explore pass).
 - [2026-12-18 17:35 UTC] claimed (Marlow, mobile domain, no-idle order). Fix: caption counts active pieces only (matches gapAnalysis/depthRead inputs); honest split if retired present.
+- [2026-12-18 17:40 UTC] fixed + pushed `Marlow/T-127`: caption counts `status !== "retired"` pieces; when retired exist shows honest split "· N retired". Zero-retired wardrobes render byte-identical copy. tsc + eslint(gap.tsx) clean; no mobile test harness exists (repo gates mobile via lint only) — the "light check" of the task is the tsc/lint pair.
