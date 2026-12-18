@@ -273,12 +273,76 @@ def mask_from_polygons(segs: list, w: int, h: int) -> np.ndarray:
     return mask
 
 
-def crop_garment(img: Image.Image, bbox: list, segs: list) -> tuple[Image.Image, bool] | None:
+# ---------------------------------------------------------------------------
+# T-140 crop-quality gate — fragmented masks make garbage crops (audit #2)
+# ---------------------------------------------------------------------------
+MASK_MAX_COMPONENTS = 4
+MASK_MIN_LARGEST_FRAC = 0.6
+
+
+def mask_cleanliness(mask: np.ndarray) -> dict:
+    """Connectivity stats for a boolean garment mask (4-connected).
+
+    A clean garment mask is one (or a few) connected blobs; a fragmented GT
+    polygon (occlusion / multi-part annotation) scatters into many small
+    islands and composites a garbage crop. The mask is strided down to
+    <=128px first so the flood fill costs ~nothing per garment.
+    """
+    if not mask.any():
+        return {"components": 0, "largest_frac": 0.0, "area": 0}
+    h, w = mask.shape
+    step = max(1, max(h, w) // 128)
+    small = mask[::step, ::step]
+    hh, ww = small.shape
+    seen = np.zeros((hh, ww), dtype=bool)
+    areas: list[int] = []
+    for sy in range(hh):
+        for sx in range(ww):
+            if not small[sy, sx] or seen[sy, sx]:
+                continue
+            stack = [(sy, sx)]
+            seen[sy, sx] = True
+            area = 0
+            while stack:
+                cy, cx = stack.pop()
+                area += 1
+                if cy > 0 and small[cy - 1, cx] and not seen[cy - 1, cx]:
+                    seen[cy - 1, cx] = True
+                    stack.append((cy - 1, cx))
+                if cy + 1 < hh and small[cy + 1, cx] and not seen[cy + 1, cx]:
+                    seen[cy + 1, cx] = True
+                    stack.append((cy + 1, cx))
+                if cx > 0 and small[cy, cx - 1] and not seen[cy, cx - 1]:
+                    seen[cy, cx - 1] = True
+                    stack.append((cy, cx - 1))
+                if cx + 1 < ww and small[cy, cx + 1] and not seen[cy, cx + 1]:
+                    seen[cy, cx + 1] = True
+                    stack.append((cy, cx + 1))
+            areas.append(area)
+    total = sum(areas)
+    return {
+        "components": len(areas),
+        "largest_frac": (max(areas) / total) if total else 0.0,
+        "area": int(mask.sum()),
+    }
+
+
+def mask_fragmented(mask: np.ndarray) -> bool:
+    """Gate: many components or a minority largest blob = fragmented mask."""
+    stats = mask_cleanliness(mask)
+    return (
+        stats["components"] > MASK_MAX_COMPONENTS
+        or stats["largest_frac"] < MASK_MIN_LARGEST_FRAC
+    )
+
+
+def crop_garment(img: Image.Image, bbox: list, segs: list) -> tuple[Image.Image, bool, bool] | None:
     """GT bbox + GT mask -> padded white-composite crop (256px).
 
-    Returns (crop, masked). When the GT mask is empty (occluded/small
+    Returns (crop, masked, clean). When the GT mask is empty (occluded/small
     objects), falls back to the raw bbox crop — the audit queue flags it
-    instead of dropping the garment.
+    instead of dropping the garment. `clean` is False when the mask is
+    fragmented (T-140 crop-quality gate) — callers route those to audit.
     """
     x, y, bw, bh = (float(v) for v in bbox[:4])
     pad_x, pad_y = bw * 0.15, bh * 0.15
@@ -290,11 +354,12 @@ def crop_garment(img: Image.Image, bbox: list, segs: list) -> tuple[Image.Image,
     mask_full = mask_from_polygons(segs, img.width, img.height)
     mask = mask_full[y0:y1, x0:x1]
     if not mask.any():
-        return region.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC), False
+        return region.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC), False, True
+    clean = not mask_fragmented(mask)
     alpha = Image.fromarray((mask * 255).astype(np.uint8), mode="L")
     comp = Image.new("RGBA", region.size, (255, 255, 255, 255))
     comp.paste(region, (0, 0), alpha)
-    return comp.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC), True
+    return comp.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC), True, clean
 
 
 # ---------------------------------------------------------------------------
@@ -320,7 +385,7 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
     m_rows: list[str] = manifest_path.read_text().splitlines() if manifest_path.exists() else []
     a_rows: list[str] = audit_path.read_text().splitlines() if audit_path.exists() else []
     p_rows: list[str] = pairs_path.read_text().splitlines() if pairs_path.exists() else []
-    n_crops = n_audit = n_skipped = 0
+    n_crops = n_audit = n_skipped = n_fragmented = 0
     t0 = time.time()
 
     batch = table.to_pylist()
@@ -349,11 +414,16 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
             if cropped is None:
                 n_skipped += 1
                 continue
-            crop, masked = cropped
+            crop, masked, clean = cropped
             label = label_crop(tagger, crop)
             reason = audit_reason(label, objs["category"][j], gt_slot)
             if not masked:
                 reason = (reason + "; " if reason else "") + "gt mask empty — raw bbox crop"
+            # T-140 crop-quality gate: fragmented masks go to the audit queue,
+            # never into auto-ingest.
+            if not clean:
+                n_fragmented += 1
+                reason = (reason + "; " if reason else "") + "fragmented mask — crop quality gate"
             bbox_id = str(objs["bbox_id"][j])
             rel = f"crops/{image_id}_{bbox_id}.png"
             buf = io.BytesIO()
@@ -550,7 +620,7 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
     m_rows: list[str] = manifest_path.read_text().splitlines() if manifest_path.exists() else []
     a_rows: list[str] = audit_path.read_text().splitlines() if audit_path.exists() else []
     p_rows: list[str] = pairs_path.read_text().splitlines() if pairs_path.exists() else []
-    n_crops = n_audit = n_skipped = 0
+    n_crops = n_audit = n_skipped = n_fragmented = 0
     t0 = time.time()
 
     ds = load_dataset("detection-datasets/fashionpedia", split="train", streaming=True)
@@ -590,7 +660,7 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
             if cropped is None:
                 n_skipped += 1
                 continue
-            crop, masked = cropped
+            crop, masked, clean = cropped
             label = label_crop(tagger, crop)
             # HF detection-datasets train ships NO segmentation key — every
             # crop is a maskless bbox crop (worn, backgrounded). That is the
@@ -598,6 +668,11 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
             # gt_slot is the supervised label; the tagger fields are auxiliary
             # + the disagreement audit.
             reason = audit_reason(label, str(cat_name), gt_slot)
+            # T-140 crop-quality gate (no-op when the row has no segmentation,
+            # which is the norm on this split; future seg-carrying rows gated).
+            if not clean:
+                n_fragmented += 1
+                reason = (reason + "; " if reason else "") + "fragmented mask — crop quality gate"
             bbox_id = str(j)
             rel = f"crops/{image_id}_{bbox_id}.jpg"
             crop.save(crops_dir / f"{image_id}_{bbox_id}.jpg", format="JPEG", quality=90)
@@ -608,6 +683,7 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
                 "gt_category": str(cat_name),
                 "gt_slot": gt_slot,
                 "mask": "none (HF train has no segmentation)",
+                "mask_clean": clean,
                 **label,
                 "audit": bool(reason),
                 "audit_reason": reason,
@@ -640,6 +716,7 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
         f"- images done: {len(done)} (skipped {n_skipped} parts/bad bboxes)\n"
         f"- crops: {total_crops} (this chunk {n_crops})\n"
         f"- audit queue: {total_audit} ({100 * total_audit / max(1, total_crops):.1f}%)\n"
+        f"- fragmented-mask flags (T-140 gate): {n_fragmented}\n"
         f"- runtime: {time.time() - t0:.0f}s\n"
         f"- license: non-commercial (eval/research use only)\n"
     )
