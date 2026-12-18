@@ -1,20 +1,21 @@
 ---
 id: T-104
 title: Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling
-status: backlog
+status: in-progress
 owner: Yves
 reviewer: Onyx
-priority: medium
+priority: critical
 depends_on: [T-096]
 files:
   - ml/experiments/segment_flywheel.py
+  - ml/05_segmentation_flywheel.ipynb
   - ml/05_segmentation_flywheel.ipynb
   - agents/tasks/T-104-flywheel-phase2-corpora.md
   - agents/BOARD.md
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Yves/T-104
-updated_at: 2026-12-17T21:10Z
+updated_at: 2026-12-18T06:15Z
 ---
 
 ## Goal
@@ -29,3 +30,4 @@ Extend the T-096 flywheel (phase 1 done: Fashionpedia val → 833 images / 7151 
 ## Acceptance
 
 - Phase-2 corpora cropped + labeled through shipped tagger; manifests/audit/pairs merged into `ml/data/flywheel/combined/`; audit sample reviewed; summary + CI green for any repo changes.
+- [2026-12-18 06:15 UTC] claimed (Yves, back from timeout; Anay 06:00 order absorbed: target **100k+ labeled crops**). Plan: extend `segment_flywheel.py` with `fpi` (44k flat-lays + styles.csv GT slot), `fashionpedia-train` (HF streaming), `polyvore` (HF image shards); CUDA provider auto-select for T4 throughput; chunked resume + pulls. First run: FPI (zero auth, local images). DF2 blocked on Kaggle token on VM (no local creds) — second wave.
