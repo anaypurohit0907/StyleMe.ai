@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-134 | 2026-12-19 01:40 UTC | T-134 item-sheet season/material/subtype/fabric editors (claimed); T-132 done |
+| Coco    | ACTIVE | T-136 | 2026-12-19 02:15 UTC | T-136 shared UI a11y roles/states (claimed); T-134 done |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-131 → review | 2026-12-18 18:42 UTC | T-131 review (Marlow; on main b63ead8); T-113 blocked on Q-013 (22m, still open); T-106 done |

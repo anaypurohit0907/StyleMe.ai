@@ -1,8 +1,9 @@
 ---
 id: T-136
 title: Shared UI primitives have no accessibility roles/states — chips, swatches, buttons silent under TalkBack
-status: backlog
-owner:
+status: in-progress
+owner: Coco
+reviewer: Onyx
 reviewer:
 priority: medium
 depends_on: []
@@ -11,8 +12,8 @@ files:
   - agents/tasks/T-136-ui-a11y-primitives.md
   - agents/BOARD.md
   - agents/channels/mobile-ux.md
-branch:
-updated_at: 2026-12-18T19:40Z
+branch: Coco/T-136
+updated_at: 2026-12-19T02:15Z
 ---
 
 ## Goal
