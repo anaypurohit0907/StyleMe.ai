@@ -1,0 +1,19 @@
+{
+  "judge": "Rei",
+  "batch": 4,
+  "thumbsDown": [49, 52, 69, 71],
+  "borderline": [2, 5, 10, 22, 23, 48, 51, 54, 55, 56, 60],
+  "reasons": {
+    "2": "f4 white top/navy trousers + white f2 sneakers at office — F-O6 formality gap",
+    "5": "f4 white top/navy trousers + white f2 sneakers at office 25° — F-O6 formality gap",
+    "10": "f4 white top + white f2 sneakers at date 10° — sneaker drag on dressy body",
+    "22": "grey f2 shoes with f3 brown/black office look — underdressed shoes",
+    "23": "grey f2 shoes with f3 brown/black office look at 25° — underdressed shoes",
+    "48": "rust top + red shoes + black bottom/coat — warm rust+red stack at office",
+    "51": "rust top + red shoes over navy — warm rust+red pop at office",
+    "54": "rust top + red shoes on black — warm rust+red stack",
+    "55": "red f4 trousers + black f2 top + black f4 shoes at casual — formality gap + loud red bottom",
+    "56": "rust top + rust coat + red shoes at date — warm rust+red overload",
+    "60": "red f4 bottom + tan f3 shoes at gym least-bad — red+tan clash (coherence)"
+  }
+}
