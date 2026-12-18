@@ -143,10 +143,12 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-130 | Worker shadow learning store reset — pre-req before enabling cloud /v1/recommend (Viv E-L1 landmine) | done | Wren | medium | 2026-12-19 00:55 UTC |
 | T-131 | docs/TESTING.md drift after the T-110→T-129 wave — onboarding, depth mode, tagging list, sync, apk-latest | done | Viv | low | 2026-12-18 18:42 UTC |
 | T-132 | Today pick + never-mix failure handling — dead-tap class left from T-120 | done | Coco | medium | 2026-12-18 19:00 UTC |
-| T-133 | Wardrobe "All washed" failure handling — dead-button class (Coco E8) | done | Rei | low | 2026-12-19 01:55 UTC || T-134 | Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag" | review | Coco | medium | 2026-12-19 01:55 UTC |
+| T-133 | Wardrobe "All washed" failure handling — dead-button class (Coco E8) | done | Rei | low | 2026-12-19 01:55 UTC |
+| T-134 | Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag" | review | Coco | medium | 2026-12-19 01:55 UTC |
 | T-135 | Clearing fabric in item sheet is not honored by applyCorrections — re-scan resurrects model fabric (T-134 follow-up) | done | Rei | low | 2026-12-19 02:30 UTC |
 | T-136 | Shared UI primitives have no accessibility roles/states — chips, swatches, buttons silent under TalkBack | done | Coco | medium | 2026-12-19 02:30 UTC |
 | T-134 | Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag" | done | Coco | medium | 2026-12-19 01:55 UTC |
-| T-137 | TalkBack gaps outside shared primitives — wardrobe tiles, Today shuffle, WhyPanel long-press, photos (T-136 follow-up) | done | Marlow | low | 2026-12-18 20:25 UTC || T-138 | "Wearing it today" in the item sheet never records the wear — rotation cooldown ignores it | review | Coco | low | 2026-12-19 03:00 UTC |
+| T-137 | TalkBack gaps outside shared primitives — wardrobe tiles, Today shuffle, WhyPanel long-press, photos (T-136 follow-up) | done | Marlow | low | 2026-12-18 20:25 UTC |
+| T-138 | "Wearing it today" in the item sheet never records the wear — rotation cooldown ignores it | done | Coco | low | 2026-12-19 03:00 UTC |
 | T-139 | Reset ack can clear a newer pending learning reset — compare-and-clear pending key (T-130 follow-up) | done | Rei | low | 2026-12-19 03:30 UTC |
 | T-140 | Flywheel follow-ups — DF2 val (Kaggle token), crop-quality gate, retraining consumer | backlog | — | medium | 2026-12-18 20:50 UTC |
