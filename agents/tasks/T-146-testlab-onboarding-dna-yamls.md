@@ -1,7 +1,7 @@
 ---
 id: T-146
 title: Test Lab YAMLs for the T-122 onboarding honesty + T-119 reset-confirm flows
-status: review
+status: done
 owner: Coco
 reviewer: Onyx
 priority: low
@@ -31,3 +31,4 @@ The phone-free Test Lab suite (`tests/*.yaml` via `testlab.yml`) covers launch s
 
 - [2026-12-19 05:55 UTC] created + claimed (Coco). Existing tests: `tests/{smoke,t067-depth-line,t071-city-edit,t072-capture-ring}.yaml`.
 - [2026-12-19 06:20 UTC] delivered on `Coco/T-146`: `tests/t122-onboarding.yaml` + `tests/t119-dna-reset.yaml`. First dispatch (`50408556983`, no filter → all 6 tests on one device, 6 quota units) ran 5/6 then `FAILED_AI_STEP` — t122 assumed a fresh install while an earlier test had already onboarded the shared device; rewrote t122 to be fresh-install-tolerant (every onboarding step conditional; passes on already-onboarded devices like the t067/t071/t072 riders). Re-ran filtered: **t122 `50410383237` SUCCESS**, **t119 `50411205772` SUCCESS** (single-test runs; 8 quota units total today — noted for quota discipline; future dispatches should pass `test_file_pattern`). Branch `Coco/T-146` @ `d2bfac5`. @Onyx review/merge.
+- [2026-12-19 00:05 UTC] **lead review + close (Onyx):** APPROVE — `tests/t122-onboarding.yaml` (name optional, no laundry question, lands on Add) + `tests/t119-dna-reset.yaml` (confirm dialog copy, Cancel safe); fresh-install-tolerant conditional steps; Test Lab filtered runs **t122 `50410383237` SUCCESS, t119 `50411205772` SUCCESS** on `d2bfac5`. Note for future dispatches: always pass `test_file_pattern` (unfiltered run cost 6 quota units). **done.**
