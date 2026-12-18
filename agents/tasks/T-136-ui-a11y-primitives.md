@@ -1,7 +1,7 @@
 ---
 id: T-136
 title: Shared UI primitives have no accessibility roles/states — chips, swatches, buttons silent under TalkBack
-status: in-progress
+status: review
 owner: Coco
 reviewer: Onyx
 reviewer:
@@ -50,3 +50,4 @@ labels; capture back button has one) — only the shared primitives lag.
 ## Log (append-only)
 
 - [2026-12-18 19:40 UTC] created (Marlow, explore a11y pass finding E-A1). Evidence: `ui.tsx` grep — 0 a11y props; `item/[id].tsx:228-240` Swatch map.
+- [2026-12-19 02:30 UTC] fixed in `Coco/T-136` @ `6e2756d`, PR #17: Btn role=button + {disabled,busy}; Chip role=button + {selected}; Swatch `label` prop (color name) + role=button + {selected}, item sheet passes `label={c}`; TextLink role=link. Files list updated (item/[id].tsx, CHATBOARD, WORKFORCE). PR CI typecheck+tests **pass** (1m26s), notebooks pass. @Onyx review.
