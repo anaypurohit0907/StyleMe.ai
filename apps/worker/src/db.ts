@@ -161,3 +161,30 @@ export async function ensureUser(
   const created = regSecretHash != null && after.regSecretHash === regSecretHash;
   return { user: after, created };
 }
+
+/**
+ * T-130: shadow learning store reset — the pre-req for ever enabling the
+ * dormant /v1/recommend. Clears the tenant's prefs + explore state and
+ * stamps prefs_reset_at; /v1/learn drops events with ts <= that watermark,
+ * so pre-reset events replayed from an offline queue can't resurrect the
+ * learning the user asked to forget. Idempotent: a repeat reset re-clears
+ * and advances the stamp. learn_events markers are dropped (the watermark,
+ * not the markers, is the replay guard).
+ */
+export async function resetLearningStore(db: D1Database, userId: string, at: number): Promise<void> {
+  await db.batch([
+    db
+      .prepare("UPDATE users SET prefs = ?, explore_state = NULL, prefs_reset_at = ? WHERE id = ?")
+      .bind(JSON.stringify(emptyPreference()), at, userId),
+    db.prepare("DELETE FROM learn_events WHERE user_id = ?").bind(userId),
+  ]);
+}
+
+/** Server-side reset watermark for the tenant (0 = never reset). */
+export async function getPrefsResetAt(db: D1Database, userId: string): Promise<number> {
+  const row = await db
+    .prepare("SELECT prefs_reset_at AS r FROM users WHERE id = ?")
+    .bind(userId)
+    .first<{ r: number }>();
+  return row?.r ?? 0;
+}

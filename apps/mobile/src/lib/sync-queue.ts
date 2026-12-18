@@ -25,12 +25,19 @@
 import type { Garment, LaundryEvent, LearnEvent, WardrobeSync } from "@styleme/schema";
 import { metaGet, metaSet } from "./db";
 import { getDeviceId } from "./local";
-import { sendLaundry, sendLearn, syncWardrobe } from "./api";
+import { resetPrefs, sendLaundry, sendLearn, syncWardrobe } from "./api";
 
 const QUEUE_KEY = "syncQueue";
 /** Durable deletions: garment ids removed locally, not yet acked by the worker.
  * Upserts never prune — this store is the ONLY shrink path for the D1 wardrobe. */
 const DELETIONS_KEY = "syncDeletedIds";
+/**
+ * T-130: pending shadow-store reset (server time of the local "Reset what
+ * I've learned"). Durable like deletions; delivered on the NEXT drain before
+ * queued jobs — the server's prefs_reset_at watermark drops any pre-reset
+ * learn events regardless of arrival order, so first-delivery is safe.
+ */
+const PENDING_RESET_KEY = "syncPendingReset";
 const MAX_JOBS = 200;
 /** Wardrobe snapshots are capped by the worker contract; keep the newest. */
 const SYNC_CAP = 500;
@@ -132,6 +139,23 @@ export function enqueueWardrobe(garments: Garment[], ts: number): Promise<void> 
 }
 
 /**
+ * Record a learning reset durably (T-130). The worker reset is idempotent and
+ * the prefs_reset_at watermark guards replay, so double-enqueue or offline
+ * retries are harmless. Storage failures never break the local reset.
+ */
+export function enqueueLearningReset(): Promise<void> {
+  return serialized(async () => {
+    try {
+      await metaSet(PENDING_RESET_KEY, String(Date.now()));
+    } catch {
+      // Never break the local reset flow.
+      return;
+    }
+    void drain();
+  });
+}
+
+/**
  * Record a garment deletion durably and make sure it is en route to the
  * worker (T-125). Safe to call after the local row is gone: the id lives in
  * its own meta row until a delivered wardrobe snapshot acks it, surviving
@@ -213,13 +237,26 @@ export async function drain(): Promise<void> {
   if (draining) return;
   draining = true;
   let delivered: string[] = [];
+  let resetDelivered = false;
   try {
     const snapshot = await readQueue();
-    if (snapshot.length === 0) return;
+    const pendingReset = await metaGet(PENDING_RESET_KEY);
+    if (snapshot.length === 0 && !pendingReset) return;
     // T-076 review: only announce a drain that has something to send —
     // an empty drain must not flash the "Saving…" line.
     emitSync("draining");
     const deviceId = await getDeviceId();
+    // T-130: the shadow-store reset goes first — idempotent, and the
+    // server's watermark drops any pre-reset learn events that deliver
+    // after it, so first-position delivery is the safe order.
+    if (pendingReset) {
+      try {
+        await resetPrefs(deviceId);
+        resetDelivered = true;
+      } catch {
+        // Offline/auth-pending — the reset stays pending for the next drain.
+      }
+    }
     const deliveredDeletions = new Set<string>();
     for (const job of snapshot) {
       try {
@@ -235,8 +272,9 @@ export async function drain(): Promise<void> {
         // Offline or auth-pending — the job stays for the next drain.
       }
     }
-    if (delivered.length > 0) {
+    if (delivered.length > 0 || resetDelivered) {
       await serialized(async () => {
+        if (resetDelivered) await metaSet(PENDING_RESET_KEY, "");
         const current = await readQueue();
         const done = new Set(delivered);
         await writeQueue(current.filter((j) => !done.has(j.id)));
@@ -250,6 +288,6 @@ export async function drain(): Promise<void> {
     // Storage/network trouble — the queue survives for the next attempt.
   } finally {
     draining = false;
-    emitSync(delivered.length > 0 ? "saved" : "idle");
+    emitSync(delivered.length > 0 || resetDelivered ? "saved" : "idle");
   }
 }

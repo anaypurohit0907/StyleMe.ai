@@ -50,6 +50,10 @@ class Stmt {
       }
       return { results: [{ n }] };
     }
+    if (sql.startsWith("SELECT prefs_reset_at AS r FROM users WHERE id = ?")) {
+      const row = this.db.users.get(p0 as string) ?? null;
+      return { results: row ? [{ r: row.prefs_reset_at ?? 0 }] : [] };
+    }
     if (sql.startsWith("SELECT * FROM users")) {
       // Test hook: model a stale-read race window — one missed read.
       if (this.db.suppressUserGetOnce === p0) {
@@ -96,6 +100,15 @@ class Stmt {
       }
     } else if (sql.startsWith("DELETE FROM learn_events WHERE user_id = ? AND id = ?")) {
       if (this.db.learnEvents.delete(gkey(p[0] as string, p[1] as string))) changes = 1;
+    } else if (sql === "DELETE FROM learn_events WHERE user_id = ?") {
+      // T-130 reset: drop the tenant's dedupe markers (the prefs_reset_at
+      // watermark, not these rows, is the replay guard).
+      for (const key of [...this.db.learnEvents.keys()]) {
+        if (key.startsWith(`${p[0] as string} `)) {
+          this.db.learnEvents.delete(key);
+          changes++;
+        }
+      }
     } else if (sql.startsWith("INSERT INTO users")) {
       const id = p[0] as string;
       const existing = this.db.users.get(id);
@@ -111,6 +124,7 @@ class Stmt {
           locale: p[1],
           onboarding: p[2],
           tone: p[3],
+          prefs_reset_at: 0,
           prefs: p[4],
           explore_state: p[5],
           created_at: p[6],
@@ -134,8 +148,15 @@ class Stmt {
       }
       const u = this.db.users.get(p[2] as string);
       if (u) {
-        u.prefs = p[0];
-        u.explore_state = p[1];
+        if (sql.includes("prefs_reset_at")) {
+          // T-130 reset: prefs = ?, explore_state = NULL, prefs_reset_at = ?
+          u.prefs = p[0];
+          u.explore_state = null;
+          u.prefs_reset_at = p[1];
+        } else {
+          u.prefs = p[0];
+          u.explore_state = p[1];
+        }
       }
     } else if (sql.startsWith("INSERT INTO garments")) {
       // INSERT ... ON CONFLICT(user_id, id) DO UPDATE — mirrors src/db.ts:

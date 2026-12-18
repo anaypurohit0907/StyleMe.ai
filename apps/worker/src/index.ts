@@ -32,9 +32,11 @@ import { mintToken, verifyToken, generateRegistrationSecret, hashRegistrationSec
 import { d1RateLimit } from "./rate-limit";
 import {
   ensureUser,
+  getPrefsResetAt,
   getUser,
   listGarments,
   mapGarment,
+  resetLearningStore,
   setUserRegSecretHash,
   syncWardrobe,
   type UserRow,
@@ -307,6 +309,13 @@ app.post("/v1/learn", auth, async (c) => {
 
   const d = ev.data;
 
+  // T-130: pre-reset events die here — before the dedupe insert, before the
+  // apply. ts <= prefs_reset_at means the client minted this event before
+  // its "Reset what I've learned", so replaying it (offline queue retry
+  // landing after the reset) would resurrect forgotten learning.
+  const resetAt = await getPrefsResetAt(c.env.DB, userId);
+  if (resetAt > 0 && d.ts <= resetAt) return c.json({ ok: true, stale: true });
+
   // Idempotent delivery (T-041): a retried job id applies exactly once.
   // The dedupe row is written first, but the apply below runs in a
   // try/catch that DELETES the row on failure — a failed apply never
@@ -417,6 +426,23 @@ app.post("/v1/learn", auth, async (c) => {
     await forgetJob();
     throw err;
   }
+});
+
+// ---------------------------------------------------------------------------
+// /v1/prefs/reset — clear the shadow learning store (T-130)
+// ---------------------------------------------------------------------------
+
+// Pre-req for ever enabling the dormant /v1/recommend: the local "Reset
+// what I've learned" must reach the worker too, or a cloud rec would
+// contradict the user's explicit reset. Idempotent and tenant-scoped: the
+// UPDATE/DELETE bind userId, and a repeat call just re-clears + advances
+// prefs_reset_at (the watermark /v1/learn checks above).
+app.post("/v1/prefs/reset", auth, async (c) => {
+  const userId = c.get("userId");
+  if (!rateLimit(`prefs-reset:${userId}`, 5)) return c.json({ error: "rate limited" }, 429);
+  const now = Date.now();
+  await resetLearningStore(c.env.DB, userId, now);
+  return c.json({ ok: true, resetAt: now });
 });
 
 // ---------------------------------------------------------------------------
