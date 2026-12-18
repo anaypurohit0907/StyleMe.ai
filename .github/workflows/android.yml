@@ -6,10 +6,18 @@ on:
     branches: [main]
     paths:
       - "apps/mobile/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
+      - "turbo.json"
       - ".github/workflows/android.yml"
   pull_request:
     paths:
       - "apps/mobile/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
+      - "turbo.json"
       - ".github/workflows/android.yml"
 
 permissions:
