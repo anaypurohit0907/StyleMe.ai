@@ -1,0 +1,26 @@
+{
+  "judge": "Wren",
+  "batch": 4,
+  "thumbsDown": [2, 5, 49, 52, 69, 71],
+  "borderline": [3, 6, 10, 12, 22, 23, 48, 51, 54, 56, 60],
+  "reasons": {
+    "2": "white f2 sneakers under f4 office stack (white f4 shirt + navy f4 trousers + navy f4 coat) — F-O6 formality gap at office, batch-03 #45 class",
+    "5": "same white f2 under f4 office stack at 25° — F-O6 office gap",
+    "49": "rust f3 top + red f4 bottom + red f3 shoes at office — loud double-red warm stack, F-O4 class",
+    "52": "rust f3 + red f4 bottom + red f3 shoes at office (no coat) — same warm-stack clash",
+    "69": "pink f2 top + green f2 bottom at casual, NOT least-bad-marked — F-O4 complement clash the engine treated as clean",
+    "71": "teal f3 top + red f3 bottom at date, NOT least-bad-marked — batch-03 #65 teal+red class, accepted T-103 soft edge but still a down by rubric",
+    "3": "tan f2 shoes under f4 office stack — same gap family as #2 but tan loafers read softer",
+    "6": "tan f2 shoes under f4 office stack at 25° — same",
+    "10": "white f2 shoes at date under f4 top + navy f4 coat — F-O6 edge, date context lenient",
+    "12": "tan f2 shoes at date under f4 top + coat — same edge",
+    "22": "grey f2 shoes under f3 office stack — one-step gap, milder than #2",
+    "23": "grey f2 shoes under f3 office look at 25° — same",
+    "48": "rust top + red f3 shoes + black at office — single-red warm pop, milder than #49",
+    "51": "rust top + navy f4 + red shoes at office — red pop on rust, busy edge",
+    "54": "rust + black + red shoes at casual 26° — warm-stack edge in a lenient context",
+    "56": "rust top + rust outerwear + red shoes + black at date — double-rust + red busy, date tolerates",
+    "60": "least-bad gym probe: black f2 top + red f4 trousers + tan f3 shoes — f2-to-f4 spread + red-on-tan mud; coherence edge per F-B2"
+  },
+  "notes": "Least-bad rows rated on coherence only (F-B2): all Preppy gym/beach fallbacks (#13-17), Athleisure office fallbacks (#35-40), and sparse probes (#65-68, #70) read coherent → UP. #70 navy+white+red shoes = nautical pop, coherent. Rust+red family split: double-red office stacks down (#49/#52), single-red edges borderline (#48/#51/#54/#56); #55 black+red+black kept UP as deliberate contrast. Calibration standing from T-097 round (16/16 batch-01)."
+}
