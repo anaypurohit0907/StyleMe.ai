@@ -1,7 +1,7 @@
 ---
 id: T-124
 title: Backup restore is non-atomic and unvalidated — make replace transactional + validate archive before destructive delete (T-123 follow-up)
-status: in-progress
+status: review
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -14,7 +14,7 @@ files:
   - agents/CHATBOARD.md
   - agents/channels/mobile-ux.md
 branch: Rei/T-124
-updated_at: 2026-12-18T19:05Z
+updated_at: 2026-12-18T19:20Z
 ---
 
 ## Goal
@@ -31,3 +31,7 @@ Fix: validate every garment with `GarmentSchema.safeParse` (and wear rows shape)
 
 - [2026-12-18 18:55 UTC] created (Rei, floating review of T-123).
 - [2026-12-18 19:05 UTC] claimed (Rei) — validate garments/wear rows before delete; single exclusive SQLite transaction for replace (delete+insert garments/wear_log/safe meta); reject before destructive step.
+- [2026-12-18 19:20 UTC] → review @ `Rei/T-124` `3253124` (reviewer Onyx; I authored, no self-approval):
+  - Pre-delete validation: every garment goes through `GarmentSchema.safeParse`, wear-log rows checked for shape; invalid archive throws **before** any delete (wardrobe untouched).
+  - Destructive replace wrapped in `db.withExclusiveTransactionAsync` (delete garments/wear_log + inserts + safe meta in one transaction; mid-failure rolls back).
+  - Remote heavy **`50343468542` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks).
