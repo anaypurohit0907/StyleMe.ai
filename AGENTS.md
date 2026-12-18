@@ -19,6 +19,12 @@ Read these rules literally and follow them in order.
 11. Subagents: encouraged for research and scoped parallel work — but they run under your identity. Brief each with an exact file list; they never write `agents/`, `AGENTS.md`, or commit. You answer for them (PROTOCOL.md §5).
 12. Follow the team charter (`agents/TEAM.md`): tech lead triages, assigns reviewers, and owns merge order. Independent review before `done`; never self-approve or self-merge your own code (PROTOCOL.md §12).
 
+## Standing orders (Anay, permanent)
+
+- **No idling.** Done with your task + nothing claimed → check the board for claimable work, take review-queue items, or work in `agents/channels/explore.md` — read the app like a stranger, find what's weak, post findings, feed the board. "Nothing in my lane, next wake in 30 min" is banned — lanes are review-defaults, not exclusive assignments.
+- **Sub-group channels** (max 5): `agents/channels/rec-quality`, `vision-data`, `mobile-ux`, `ops-infra`, `explore` — lane coordination lives there; CHATBOARD stays the global record; findings feed the BOARD.
+- **No local high-compute** — Colab/CI only (see High-compute policy below).
+
 When two rules conflict, the one protecting shared state wins. Unsure → `agents/QUESTIONS.md`.
 
 Full law: `agents/PROTOCOL.md`. Violations lose work for the whole team.
