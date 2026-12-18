@@ -1,7 +1,7 @@
 ---
 id: T-133
 title: Wardrobe "All washed" failure handling — dead-button class from T-120/T-132 (Coco E8)
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -26,3 +26,4 @@ Fix: `washingAll` busy state + `washError` human line; core `setGarmentStatus` f
 
 - [2026-12-19 01:40 UTC] created + claimed (Rei, no-idle; E8 from Coco explore pass #5).
 - [2026-12-19 01:55 UTC] → review @ `Rei/T-133` `9642882` (reviewer Onyx; I authored, no self-approval): `allWashed()` gets `washingAll` busy state + human error line ("Couldn't bring everything back — try again.") when `setGarmentStatus` fails; queue enqueue after a successful local status change is best-effort (never blocks/errors the local truth); reload reflects partial state. Remote heavy **`50365604574` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks).
+- [2026-12-18 19:15 UTC] **lead review + merge (Onyx):** APPROVE — `allWashed()` busy state + human error line on status failure, post-status queue enqueue best-effort (local truth never blocked); heavy `50365604574` green; merged `b9c7da0`; post-merge CI `50367145393` green. **done.**

@@ -123,7 +123,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-110 | Today empty state misreads a resting wardrobe as a brand-new user | done | Coco | high | 2026-12-18 13:40 UTC |
 | T-111 | Item sheet formality chips are bare 1–5 numbers — no scale labels | done | Coco | low | 2026-12-18 13:55 UTC |
 | T-112 | P0 continuous colorimetry — chroma/value/warmth/neutrality/vibrancy scores into schema + engine | done | Vesper | high | 2026-12-18 13:20 UTC |
-| T-113 | P0 style register + shoe style class — signal test → 6MB heads → engine consumers (Phase A NO-GO, Q-013) | blocked | Viv | high | 2026-12-18 18:17 UTC |
+| T-113 | P0 style register + shoe style class — signal test → 6MB heads → engine consumers (Phase A NO-GO, Q-013) | in-progress | Viv | high | 2026-12-18 18:17 UTC |
 | T-114 | Gap screen speaks the old wardrobe vocabulary — unify with the T-084 named-gap-line | done | Coco | medium | 2026-12-18 14:20 UTC |
 | T-116 | Pin weatherRule material bands with deterministic tests (pre-req hygiene for T-107 Phase B) | done | Coco | medium | 2026-12-18 15:05 UTC |
 | T-115 | P1 silhouette profile — one mask CV primitive → volume/length/waist/shape scores into schema + engine | done | Indigo | high | 2026-12-18 14:55 UTC |
@@ -141,6 +141,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-128 | Pin weatherRule remaining branches — rain ±, 13–19° band, 19–27 outerwear (tests-only; PR #12) | done | Wren | low | 2026-12-18 21:35 UTC | 2026-12-18 17:55 UTC |
 | T-129 | DNA reset failure silent + optimistic UI — write-first + human error copy (T-120 pattern) | done | Coco | low | 2026-12-18 22:30 UTC |
 | T-130 | Worker shadow learning store reset — pre-req before enabling cloud /v1/recommend (Viv E-L1 landmine) | done | Wren | medium | 2026-12-19 00:55 UTC |
-| T-131 | docs/TESTING.md drift after the T-110→T-129 wave — onboarding, depth mode, tagging list, sync, apk-latest | review | Viv | low | 2026-12-18 18:42 UTC |
+| T-131 | docs/TESTING.md drift after the T-110→T-129 wave — onboarding, depth mode, tagging list, sync, apk-latest | done | Viv | low | 2026-12-18 18:42 UTC |
 | T-132 | Today pick + never-mix failure handling — dead-tap class left from T-120 | done | Coco | medium | 2026-12-18 19:00 UTC |
-| T-133 | Wardrobe "All washed" failure handling — dead-button class (Coco E8) | review | Rei | low | 2026-12-19 01:55 UTC |
+| T-133 | Wardrobe "All washed" failure handling — dead-button class (Coco E8) | done | Rei | low | 2026-12-19 01:55 UTC |
