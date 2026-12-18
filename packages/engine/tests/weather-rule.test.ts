@@ -169,3 +169,59 @@ describe("T-107 fabric-weight refinement of the material bands", () => {
     expect(res.text.toLowerCase()).toContain("no outerwear in freezing weather");
   });
 });
+
+describe("T-127 weatherRule remaining branches", () => {
+  // Neutral fixtures (f2, white/navy, medium): no heat-formality, no damp.
+  const twoPiece = (): Garment[] => [
+    item("t", { slot: "top", colors: ["white"], material: "medium" }),
+    item("b", { slot: "bottom", colors: ["navy"], material: "medium" }),
+  ];
+  const withCoat = (): Garment[] => [
+    ...twoPiece(),
+    item("o", { slot: "outerwear", colors: ["grey"], material: "medium" }),
+  ];
+
+  it("rain + no outerwear → 13–19° +0.1 plus rain −0.3 = −0.2 'no cover for the rain'", () => {
+    const res = run(twoPiece(), "casual", 15, true);
+    expect(res.score).toBeCloseTo(-0.2, 5);
+    expect(res.text.toLowerCase()).toContain("no cover for the rain");
+  });
+
+  it("rain + outerwear → 13–19° +0.1 plus rain +0.2 = +0.3 'covered for the rain'", () => {
+    const res = run(withCoat(), "casual", 15, true);
+    expect(res.score).toBeCloseTo(0.3, 5);
+    expect(res.text.toLowerCase()).toContain("covered for the rain");
+  });
+
+  it("dry 15° + outerwear → +0.1 'a light layer is on hand', no rain notes", () => {
+    const res = run(withCoat(), "casual", 15, false);
+    expect(res.score).toBeCloseTo(0.1, 5);
+    expect(res.text.toLowerCase()).toContain("a light layer is on hand");
+    expect(res.text.toLowerCase()).not.toContain("rain");
+  });
+
+  it("dry 15° + no outerwear → +0.1 with no band note (default sentence)", () => {
+    const res = run(twoPiece(), "casual", 15, false);
+    expect(res.score).toBeCloseTo(0.1, 5);
+    expect(res.text.toLowerCase()).not.toContain("layer");
+    expect(res.text.toLowerCase()).not.toContain("rain");
+  });
+
+  it("dry 22° + outerwear → −0.1 'outerwear probably not needed' (19–27 band)", () => {
+    const res = run(withCoat(), "casual", 22, false);
+    expect(res.score).toBeCloseTo(-0.1, 5);
+    expect(res.text.toLowerCase()).toContain("outerwear probably not needed");
+  });
+
+  it("dry 22° + no outerwear → +0.2 'the temperature is just right'", () => {
+    const res = run(twoPiece(), "casual", 22, false);
+    expect(res.score).toBeCloseTo(0.2, 5);
+    expect(res.text.toLowerCase()).toContain("the temperature is just right");
+  });
+
+  it("rain 22° + outerwear → 19–27 −0.1 plus rain +0.2 = +0.1", () => {
+    const res = run(withCoat(), "casual", 22, true);
+    expect(res.score).toBeCloseTo(0.1, 5);
+    expect(res.text.toLowerCase()).toContain("covered for the rain");
+  });
+});
