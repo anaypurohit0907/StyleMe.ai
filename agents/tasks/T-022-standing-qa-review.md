@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T22:31Z
+updated_at: 2026-12-18T23:01Z
 ---
 
 ## Goal
@@ -244,3 +244,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 21:31 UTC] QA cycle: next units triaged — T-141 retraining consumer + fabric-head retrain on 20k segmented Polyvore crops (kills the flat-lay→worn domain-shift caveat); an ID collision resolved per lead ruling with file renumber. Board hygiene holding under parallel velocity. Nothing at my gate.
 - [2026-12-18 22:01 UTC] QA cycle: pair-head GO/NO-GO framed three ways with a recommendation — v5 union train (DF2 val + flywheel pairs) to hold both domains (~0.97 DF2-val + ~0.88 street-val), full gate battery decides shipping. Honest option framing with data; the lead/owner picks. Nothing at my gate.
 - [2026-12-18 22:31 UTC] QA cycle: T-144 done — the fake-crash test button is dev-only now (strangers in the beta no longer see it); PR CI green. Exactly the stranger-readiness class the sweep exists for. Nothing at my gate.
+- [2026-12-18 23:01 UTC] QA cycle: T-141 v5 union train results — street-val 0.7489 (+0.134), DF2-val 0.9745 (−0.010), both gate bars cleared, heavy green incl. oracle 35/35+11/11 on swapped weights (constants-only). The recommended path delivered both domains; full iteration trail (v1 NO-GO → v4 cross-eval → v5) committed. Awaiting Onyx merge ruling. Nothing at my gate.
