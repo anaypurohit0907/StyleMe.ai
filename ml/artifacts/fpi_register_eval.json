@@ -1,0 +1,60 @@
+{
+ "probe": "fpi_register (T-113 Phase B, arm b \u2014 Q-013 GO)",
+ "label_source": "fashionpedia-train GT category names + tagger material/formality/colors, outfit-level deterministic rule table (fpi_register_probe_prep.py)",
+ "rule_table": "\n  1. evening    \u2014 dress/jumpsuit + a formality-3 crop (dressy read)\n  2. workwear   \u2014 tie, or shirt+bottom+tailoring (jacket/vest/coat/belt)\n  3. athleisure \u2014 tights/stockings + t-shirt/top without outerwear\n  4. heritage   \u2014 >=1 heavy-material garment + structured layering\n                  (coat/jacket/sweater/cardigan) + shirt/tie/belt\n  5. street     \u2014 t-shirt/top + outerwear, no formality-3 crop\n  6. boho       \u2014 dress/skirt + hat (free-spirited layering)\n  7. minimal    \u2014 <=3 garments, all-neutral palette, no hat/scarf/outerwear\n  (first match wins; unmatched outfits = negative pool; priority order\n  biases distinct reads first \u2014 full table in fpi_register_probe_prep.py)\n",
+ "embedding": "frozen MobileCLIP-S1, outfit = L2-normalized mean of crop embeddings",
+ "elapsed_s": 5423.7,
+ "style_register": {
+  "n_items": 3345,
+  "classes": {
+   "evening": {
+    "n": 400,
+    "auc_overall": 0.5594,
+    "auc_within_group": 0.5397,
+    "acc_vs_majority": 0.0
+   },
+   "heritage": {
+    "n": 245,
+    "auc_overall": 0.5587,
+    "auc_within_group": 0.4457,
+    "acc_vs_majority": 0.0
+   },
+   "minimal": {
+    "n": 400,
+    "auc_overall": 0.7472,
+    "auc_within_group": 0.5245,
+    "acc_vs_majority": 0.003
+   },
+   "street": {
+    "n": 400,
+    "auc_overall": 0.5501,
+    "auc_within_group": 0.4687,
+    "acc_vs_majority": 0.0
+   },
+   "workwear": {
+    "n": 400,
+    "auc_overall": 0.6102,
+    "auc_within_group": 0.5314,
+    "acc_vs_majority": 0.0
+   }
+  },
+  "gate": {
+   "mean_auc_overall": 0.6051,
+   "mean_within_group_lift": 0.002,
+   "verdict": "NO-GO",
+   "rule": "mean AUC>=0.65 AND within-group lift>0.03 (same gate as Phase A; guard = within slot-set)"
+  },
+  "class_counts": {
+   "athleisure": 126,
+   "boho": 179,
+   "evening": 400,
+   "heritage": 245,
+   "minimal": 400,
+   "street": 400,
+   "workwear": 400
+  },
+  "negatives": 1500
+ },
+ "outfits": 3650,
+ "crops_embedded": 16275
+}
