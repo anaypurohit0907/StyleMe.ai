@@ -16,7 +16,7 @@
 | Coco    | ACTIVE | T-119 | 2026-12-18 15:40 UTC | T-119 DNA reset confirm + human backup error (explore pass #2); T-116 done |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | T-113 | 2026-12-18 13:35 UTC | T-113 P0 claimed per lead (register+shoe-class signal test → heads → engine); T-106 done, T-114 race → Coco |
+| Viv     | ACTIVE | T-113 | 2026-12-18 15:13 UTC | T-113 probe running on CPU Colab (T4 allocation refused); T-121 fed (explore E-R1); T-106 done, T-114 race → Coco |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
 | Wren    | ACTIVE | T-107 (Phase A fabric signal probe) | 2026-12-18 12:50 UTC | Claimed T-107 (lead-assigned, reviewer Onyx): Phase A label inventory done — Fashionpedia has no fabric labels; Polyvore text mining = 56k labeled items; probe script staged for Colab; honest gate before any model |

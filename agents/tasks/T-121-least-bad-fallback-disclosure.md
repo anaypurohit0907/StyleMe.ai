@@ -1,0 +1,52 @@
+---
+id: T-121
+title: Least-bad fallback disclosure in the app — plumb meta.leastBadFallback + honest one-liner (T-102 F-B2 app half)
+status: backlog
+owner: —
+reviewer: TBD (lead assigns)
+priority: high
+depends_on: []
+files:
+  - apps/mobile/src/lib/local.ts
+  - apps/mobile/src/app/(tabs)/index.tsx
+  - apps/mobile/src/components/why-panel.tsx
+  - agents/tasks/T-121-least-bad-fallback-disclosure.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+branch: null
+updated_at: 2026-12-18T15:10Z
+---
+
+## Goal
+
+The engine's least-bad fallback (T-097) + T-102 F-B2 contract: "return the least-bad ranked look with honest mismatch reasons instead of a silent empty screen." The reasons exist in `outfit.reasons` as negative-score entries (engine `index.ts:239-241` pushes them when |score| ≥ 0.05), but **no app surface renders the fallback state**:
+
+1. `recommendLocal`'s `LocalToday` shape drops `meta.leastBadFallback` (`local.ts:382-417`) — the UI cannot even detect fallback mode.
+2. WhyPanel filters reasons to `score > 0.05` (`why-panel.tsx:66`) — the mismatch notes (negative) are invisible. The filter itself is correct by design (Coco's E pass, explore channel 13:10: penalty bullets must not masquerade as positive reasons) — that ruling stands; the problem is there is no *other* surface.
+3. When no positive reason survives, WhyPanel renders "Complete, coherent, yours." (`why-panel.tsx:95`) — affirming copy on the exact outfit the engine flagged as its least-bad compromise.
+
+Trigger: any wardrobe whose strict occasion-band + taste pool is empty (sparse all-formal at gym, all-casual at office, loud-only at formal, etc.) — precisely the <15-piece depth-mode population the app targets. The oracle/judge apparatus (T-100→T-108) exists to make these recommendations honest; the app layer currently nullifies that for the user.
+
+## Scope
+
+1. `local.ts`: add `leastBadFallback: boolean` to `LocalToday`, sourced from `res.meta.leastBadFallback`.
+2. `index.tsx`: on fallback days render one honest line near the cards ("closest match — your wardrobe's a stretch for the gym"-shape), copy via Vesper, tone through `voice()` like the other Today lines. Quiet-tone rule: one sentence, no lecture.
+3. `why-panel.tsx`: in fallback mode, the "Complete, coherent, yours." empty state becomes honest copy ("My best match with what you've got — it's a stretch on the occasion."). The `score > 0.05` filter is untouched.
+4. Badge check (decide + document, may stay out of scope): in depth mode the one shown card's badge is scored against the hidden best (`index.tsx:271` uses all outfits, not `shownOutfits`) — confirm "Very you" cannot render on a fallback least-bad card.
+
+## Out of scope
+
+- Engine changes — flag + mismatch reasons already exist (T-097/T-102 shipped that half).
+- Surfacing negative-score reasons as bullets (rejected — see Coco's E pass ruling).
+- OutfitBadge rework beyond the fallback check.
+
+## Gates
+
+- `npx tsc --noEmit` + `npx expo lint` clean; CI typecheck + engine/worker test pair + mobile lint green.
+- Device check (docs/TESTING.md): sparse 3-piece all-formal wardrobe + gym occasion → fallback line renders, no "Complete, coherent, yours."; deep wardrobe → no line (quiet tone holds).
+- Copy gate: Vesper (rec lane). Reviewer: lead assigns (mobile domain — Marlow by default).
+
+## Log (append-only)
+
+- [2026-12-18 15:10 UTC] created (Viv, explore pass E-R1 → T-121). Finding: `agents/channels/explore.md` 15:07 entry.
