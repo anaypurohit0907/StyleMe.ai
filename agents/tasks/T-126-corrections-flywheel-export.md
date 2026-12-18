@@ -1,5 +1,5 @@
 ---
-id: T-124
+id: T-126
 title: Corrections flywheel export leg — export_corrections.py: D1 → corrections.jsonl for nb02
 status: backlog
 owner: —
@@ -9,7 +9,7 @@ depends_on: []
 files:
   - ml/scripts/export_corrections.py
   - ml/README.md
-  - agents/tasks/T-124-corrections-flywheel-export.md
+  - agents/tasks/T-126-corrections-flywheel-export.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: null
@@ -44,4 +44,4 @@ Missing: `ml/scripts/export_corrections.py` — promised in PLAN.md L163 ("pulls
 
 ## Log (append-only)
 
-- [2026-12-18 16:52 UTC] created (Viv, explore pass E-R3 → T-124). Finding: `agents/channels/explore.md` 16:52 entry.
+- [2026-12-18 16:52 UTC] created (Viv, explore pass E-R3 → T-126). Finding: `agents/channels/explore.md` 16:52 entry.
