@@ -246,6 +246,23 @@ export default function Today() {
   if (!((owned.has("top") && owned.has("bottom")) || owned.has("dress"))) {
     missing.push("a top + bottom (or a dress)");
   }
+  // T-110: a resting wardrobe (in wash / being worn / retired) is not a
+  // brand-new user — name the real state instead of first-run copy.
+  const resting = garments.filter((g) => g.status === "in_wash" || g.status === "in_use");
+  const restingSlots = new Set(resting.map((g) => g.attrs.slot));
+  // True when a slot Today is missing exists in the wardrobe but is resting.
+  const missingResting =
+    (!owned.has("shoes") && restingSlots.has("shoes")) ||
+    (!((owned.has("top") && owned.has("bottom")) || owned.has("dress")) &&
+      (restingSlots.has("top") || restingSlots.has("bottom") || restingSlots.has("dress")));
+  const inWashCount = garments.filter((g) => g.status === "in_wash").length;
+  const inUseCount = garments.filter((g) => g.status === "in_use").length;
+  const retiredCount = garments.filter((g) => g.status === "retired").length;
+  const restingParts: string[] = [];
+  if (inWashCount > 0) restingParts.push(`${inWashCount} in the wash`);
+  if (inUseCount > 0) restingParts.push(`${inUseCount} being worn`);
+  if (retiredCount > 0) restingParts.push(`${retiredCount} retired`);
+  const hasResting = inWashCount + inUseCount > 0;
 
   const hour = new Date().getHours();
   const partKey =
@@ -363,12 +380,28 @@ export default function Today() {
 
         {!loading && !today && !error && (
           <Empty
-            title="Need a few more pieces."
+            title={
+              garments.length === 0
+                ? "Need a few more pieces."
+                : available.length === 0
+                  ? hasResting
+                    ? "Your pieces are resting."
+                    : "Nothing available right now."
+                  : "Need a few more pieces."
+            }
             body={
               available.length === 0
-                ? `Add your first top, bottom, and shoes. Photos stay on your phone.\n\n${voice("narrate_first_run", tone)}`
+                ? garments.length === 0
+                  ? `Add your first top, bottom, and shoes. Photos stay on your phone.\n\n${voice("narrate_first_run", tone)}`
+                  : `You have ${garments.length} piece${garments.length === 1 ? "" : "s"} — ${restingParts.join(", ")}.${
+                      hasResting
+                        ? " They'll be back in rotation soon."
+                        : " Add something new or unretire a piece in the wardrobe."
+                    }`
                 : missing.length > 0
-                  ? `Still missing: ${missing.join(" and ")}. Add those and 3 outfits appear.`
+                  ? missingResting
+                    ? `Still missing: ${missing.join(" and ")} — in the wash. Back in rotation soon.`
+                    : `Still missing: ${missing.join(" and ")}. Add those and 3 outfits appear.`
                   : __DEV__
                     ? "Those pieces don't form a complete outfit yet. Add shoes or a dress, or try the demo."
                     : "Those pieces don't form a complete outfit yet. Add shoes or a dress."
@@ -376,6 +409,13 @@ export default function Today() {
             action={
               <View style={{ gap: space.s, alignSelf: "stretch" }}>
                 <Btn label="Add clothes" onPress={() => router.push("/(tabs)/capture")} />
+                {garments.length > 0 && available.length === 0 && (
+                  <Btn
+                    label="Open wardrobe"
+                    variant="ghost"
+                    onPress={() => router.push("/(tabs)/wardrobe")}
+                  />
+                )}
                 {__DEV__ && <Btn label="Try a demo wardrobe" variant="ghost" onPress={() => void seedDemo()} />}
               </View>
             }
