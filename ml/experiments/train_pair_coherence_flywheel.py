@@ -309,32 +309,26 @@ def main() -> None:
             batch_k.clear()
             batch_i.clear()
 
-        def embed_key(k: str):
-            if k in dcache:
-                return dcache[k]
-            r = rows[k]
-            im = PILImage.open(df2 / "images" / os.path.basename(str(r.path))).convert("RGB")
-            import ast
+        def embed_keys_batchwise(keys: list[str]) -> None:
+            for k in keys:
+                if k in dcache:
+                    continue
+                r = rows[k]
+                im = PILImage.open(df2 / "images" / os.path.basename(str(r.path))).convert("RGB")
+                import ast
 
-            bb = r.b_box
-            x1, y1, x2, y2 = [float(v) for v in (ast.literal_eval(bb) if isinstance(bb, str) else bb)]
-            im = im.crop((max(0, x1), max(0, y1), x2, y2)).resize((256, 256))
-            batch_k.append(k)
-            batch_i.append(preprocess(im))
-            if len(batch_i) >= 64:
-                dflush()
-            return None
+                bb = r.b_box
+                x1, y1, x2, y2 = [float(v) for v in (ast.literal_eval(bb) if isinstance(bb, str) else bb)]
+                im = im.crop((max(0, x1), max(0, y1), x2, y2)).resize((256, 256))
+                batch_k.append(k)
+                batch_i.append(preprocess(im))
+                if len(batch_i) >= 64:
+                    dflush()
+            dflush()
 
-        # Pre-embed every garment referenced by train pairs; val pairs embed
-        # lazily pair-by-pair below.
         tr_pos = [(a, b) for ph, ps in pos_by_photo.items() if ph not in val_photos for a, b in ps]
         rng2.shuffle(tr_pos)
         tr_pos = tr_pos[:MAX_POSITIVE_PAIRS]
-        tr_keys = sorted({k for pr in tr_pos for k in pr})
-        for k in tr_keys:
-            embed_key(k)
-        dflush()
-
         tr_neg: list = []
         seen: set = set()
         while len(tr_neg) < len(tr_pos):
@@ -346,27 +340,6 @@ def main() -> None:
             seen.add((ka, kb))
             tr_neg.append((ka, kb))
 
-        def feat(a, b):
-            ea, eb = dcache.get(a), dcache.get(b)
-            if ea is None or eb is None:
-                ea = embed_key(a) or dcache.get(a)
-                eb = embed_key(b) or dcache.get(b)
-                dflush()
-                ea, eb = dcache.get(a), dcache.get(b)
-                if ea is None or eb is None:
-                    return None
-            return pair_features(ea, eb)
-
-        for a, b in tr_pos:
-            f = feat(a, b)
-            if f is not None:
-                df2_train_X.append(f)
-                df2_train_y.append(1)
-        for a, b in tr_neg:
-            f = feat(a, b)
-            if f is not None:
-                df2_train_X.append(f)
-                df2_train_y.append(0)
         va_pos = [(a, b) for ph, ps in pos_by_photo.items() if ph in val_photos for a, b in ps]
         rng2.shuffle(va_pos)
         va_pos = va_pos[:10_000]
@@ -380,20 +353,26 @@ def main() -> None:
                 continue
             seen.add((ka, kb))
             va_neg.append((ka, kb))
-        for a, b in va_pos + va_neg:
-            f = feat(a, b)
-            if f is not None:
-                df2_val_pairs.append((f, 1 if (a, b) in set(va_pos) else 0))
-        # relabel properly (set membership above is O(n) — do it directly)
-        df2_val_pairs = []
-        for a, b in va_pos:
-            f = feat(a, b)
-            if f is not None:
-                df2_val_pairs.append((f, 1))
-        for a, b in va_neg:
-            f = feat(a, b)
-            if f is not None:
-                df2_val_pairs.append((f, 0))
+
+        referenced = sorted({k for pr in tr_pos + tr_neg + va_pos + va_neg for k in pr})
+        print(f"DF2 arm: embedding {len(referenced)} referenced crops", flush=True)
+        embed_keys_batchwise(referenced)
+
+        for a, b in tr_pos:
+            ea, eb = dcache.get(a), dcache.get(b)
+            if ea is not None and eb is not None:
+                df2_train_X.append(pair_features(ea, eb))
+                df2_train_y.append(1)
+        for a, b in tr_neg:
+            ea, eb = dcache.get(a), dcache.get(b)
+            if ea is not None and eb is not None:
+                df2_train_X.append(pair_features(ea, eb))
+                df2_train_y.append(0)
+        for label, pairs in ((1, va_pos), (0, va_neg)):
+            for a, b in pairs:
+                ea, eb = dcache.get(a), dcache.get(b)
+                if ea is not None and eb is not None:
+                    df2_val_pairs.append((pair_features(ea, eb), label))
         print(f"DF2 arm: train {len(df2_train_y)} / val {len(df2_val_pairs)}", flush=True)
 
     def build(pairs: list, label: int, bucket: set[str]):
