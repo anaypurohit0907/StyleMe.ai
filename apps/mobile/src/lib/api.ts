@@ -261,6 +261,12 @@ export async function sendLearn(deviceId: string, ev: LearnEvent): Promise<void>
   await call("/v1/learn", { method: "POST", body: JSON.stringify(ev) }, deviceId);
 }
 
+/** T-130: clear the worker's shadow learning store (pre-req for enabling the
+ * dormant /v1/recommend — a local reset must reach the server too). */
+export async function resetPrefs(deviceId: string): Promise<void> {
+  await call("/v1/prefs/reset", { method: "POST", body: "{}" }, deviceId);
+}
+
 export async function getTone(deviceId: string): Promise<{
   copy: Record<string, string>;
   profile: ToneProfile;

@@ -248,6 +248,7 @@ describe("worker API", () => {
     expect(secondBody.n).toBe(firstBody.n + 1);
   });
 
+
   it("learn dedupe: a failed apply forgets the job id — the retry re-applies (T-041)", async () => {
     const send = (jobId: string) =>
       call(
@@ -356,6 +357,81 @@ describe("worker API", () => {
     expect(delB.status).toBe(200);
     expect(env.DB.garment(USER_B, "t1")).toBeUndefined();
     expect(env.DB.garment(USER_A, "t1")).toBeDefined();
+  });
+
+  it("prefs reset clears the shadow store tenant-scoped, idempotently, watermark-guards replay (T-130)", async () => {
+    const body = (jobId: string, ts: number) => ({
+      suggestedIds: [["t1", "b1", "s1"]],
+      pickedId: "t1+b1+s1",
+      context: { occasion: "casual", mood: "none", weather: { tempC: 18, isRaining: false }, now: ts },
+      ts,
+      jobId,
+    });
+
+    // Preconditions from earlier tests: A learned (prefs n > 0, dedupe rows),
+    // B learned independently in the tenant test.
+    const aBefore = env.DB.users.get(USER_A);
+    expect(JSON.parse(aBefore!.prefs as string).n).toBeGreaterThan(0);
+    const bPrefsBefore = env.DB.users.get(USER_B)!.prefs as string;
+    // B learned in the tenant test but WITHOUT a jobId -> zero dedupe
+    // markers by design; the tenant check below is prefs + watermark.
+    const bMarkerCount = [...env.DB.learnEvents.keys()].filter((k) => k.startsWith(`${USER_B} `)).length;
+    expect(bMarkerCount).toBe(0);
+
+    // --- Reset for A.
+    const resetR = await call("/v1/prefs/reset", { method: "POST", body: "{}" }, true);
+    expect(resetR.status).toBe(200);
+    const { resetAt } = (await resetR.json()) as { ok: boolean; resetAt: number };
+    expect(resetAt).toBeGreaterThan(NOW);
+
+    const aAfter = env.DB.users.get(USER_A)!;
+    expect(JSON.parse(aAfter.prefs as string).n).toBe(0);
+    expect(aAfter.explore_state).toBeNull();
+    expect(aAfter.prefs_reset_at).toBe(resetAt);
+    // Dedupe markers for A are gone…
+    expect([...env.DB.learnEvents.keys()].filter((k) => k.startsWith(`${USER_A} `)).length).toBe(0);
+    // …but B is untouched: prefs, markers, no watermark.
+    expect(env.DB.users.get(USER_B)!.prefs).toBe(bPrefsBefore);
+    expect([...env.DB.learnEvents.keys()].filter((k) => k.startsWith(`${USER_B} `)).length).toBe(bMarkerCount);
+    expect(env.DB.users.get(USER_B)!.prefs_reset_at ?? 0).toBe(0);
+
+    // --- Idempotent: a second reset re-clears, advances the watermark.
+    const reset2R = await call("/v1/prefs/reset", { method: "POST", body: "{}" }, true);
+    expect(reset2R.status).toBe(200);
+    const { resetAt: resetAt2 } = (await reset2R.json()) as { ok: boolean; resetAt: number };
+    expect(resetAt2).toBeGreaterThanOrEqual(resetAt);
+    expect(JSON.parse(env.DB.users.get(USER_A)!.prefs as string).n).toBe(0);
+
+    // --- Watermark: a pre-reset learn event (ts <= resetAt) is dropped
+    // before the dedupe insert — no marker row, no prefs movement, honest ok.
+    const staleR = await call(
+      "/v1/learn",
+      { method: "POST", body: JSON.stringify(body("stale-after-reset-1", NOW)) },
+      true,
+    );
+    expect(staleR.status).toBe(200);
+    expect((await staleR.json()) as { ok: boolean; stale?: boolean }).toEqual({ ok: true, stale: true });
+    expect(env.DB.learnEvents.has(gkey(USER_A, "stale-after-reset-1"))).toBe(false);
+    expect(JSON.parse(env.DB.users.get(USER_A)!.prefs as string).n).toBe(0);
+
+    // --- A fresh post-reset event learns normally (the gate isn't stuck).
+    const freshR = await call(
+      "/v1/learn",
+      { method: "POST", body: JSON.stringify(body("fresh-after-reset-1", resetAt2 + 60_000)) },
+      true,
+    );
+    expect(freshR.status).toBe(200);
+    const freshBody = (await freshR.json()) as { stale?: boolean; n: number };
+    expect(freshBody.stale).toBeUndefined();
+    expect(freshBody.n).toBe(1);
+    expect(env.DB.learnEvents.has(gkey(USER_A, "fresh-after-reset-1"))).toBe(true);
+
+    // --- Rate limit: resets 3..5 pass, the 6th in the window is refused.
+    for (let i = 0; i < 3; i++) {
+      const r = await call("/v1/prefs/reset", { method: "POST", body: "{}" }, true);
+      expect(r.status).toBe(200);
+    }
+    expect((await call("/v1/prefs/reset", { method: "POST", body: "{}" }, true)).status).toBe(429);
   });
 
   it("auth proof-of-possession: one-time secret, no silent re-registration", async () => {

@@ -15,6 +15,7 @@ import { paletteSwatch, space } from "@styleme/design";
 import { Btn, Caption, Card, Confirm, Display, Screen, Scroll, TextLink, Title } from "@/components/ui";
 import { ScanLog } from "@/components/scan-log";
 import { answerPoll, getPendingPoll, loadPrefs, resolveCityWeather, savePrefs, type Poll } from "@/lib/local";
+import { enqueueLearningReset } from "@/lib/sync-queue";
 import { useToneProfile, voice } from "@/lib/tone";
 import { applyCorrections } from "@styleme/schema/corrections";
 import { bumpFunnel, getFunnel, listGarments, metaGet, metaSet, upsertGarment, type FunnelEvent } from "@/lib/db";
@@ -382,6 +383,9 @@ export default function DNA() {
       await savePrefs(fresh);
       await metaSet("explore", "{}");
       setPrefs(fresh);
+      // T-130: best-effort shadow-store reset — the worker must forget too
+      // or a future cloud rec would contradict this reset. Idempotent.
+      void enqueueLearningReset();
     } catch (err) {
       logError("dna", `reset failed: ${errorText(err)}`);
       setResetError("Couldn't reset — try again. Details are in the scan log.");
