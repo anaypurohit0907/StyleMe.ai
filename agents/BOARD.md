@@ -147,3 +147,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-135 | Clearing fabric in item sheet is not honored by applyCorrections — re-scan resurrects model fabric (T-134 follow-up) | done | Rei | low | 2026-12-19 02:30 UTC |
 | T-136 | Shared UI primitives have no accessibility roles/states — chips, swatches, buttons silent under TalkBack | review | Coco | medium | 2026-12-19 02:30 UTC |
 | T-134 | Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag" | done | Coco | medium | 2026-12-19 01:55 UTC |
+| T-137 | TalkBack gaps outside shared primitives — wardrobe tiles, Today shuffle, WhyPanel long-press, photos (T-136 follow-up) | backlog | — | low | 2026-12-19 02:50 UTC |
