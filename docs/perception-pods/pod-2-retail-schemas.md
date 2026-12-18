@@ -45,3 +45,36 @@ label spaces those heads should predict.
 2. **Cheapest new dimensions retail hands us**: length (mask CV, easy, G8), denim wash (value histogram, easy), heel height (shoe-mask CV) — none need training data we don't already have.
 3. **Text-first intake**: Polyvore url_name/title fields (T-094, 251k items) already encode rise/wash/neckline/sleeve words — a pure text-parse could fill these attrs at intake with zero CV, worth a signal test before any head is built.
 4. **Deprioritize**: neckline (occlusion-hard, weak consumer), closure (no consumer).
+
+## Signal test — Polyvore metadata text-parse (run 2026-12-18, local, zero CV)
+
+Parsed 251,008 items (`url_name + title + description`, lowercased, substring
+match) against the retail axis vocabularies. **No training, no images, no
+compute policy violation — pure text.**
+
+| Axis | Items tagged | Coverage |
+|---|---|---|
+| fabric (20 words) | 94,828 | 37.8% |
+| shoe_class (20 words) | 38,334 | 15.3% — **61.9% within category=shoes** |
+| length (13) | 27,757 | 11.1% |
+| closure (9) | 29,208 | 11.6% |
+| style_register (21) | 23,070 | 9.2% |
+| embellishment (12) | 21,393 | 8.5% |
+| stretch (3) | 9,694 | 3.9% |
+| neckline (16) | 8,174 | 3.3% |
+| occasion (13) | 7,875 | 3.1% |
+| rise (8) | 5,268 | 2.1% |
+| denim wash (9) | 3,758 | 1.5% |
+| **≥1 axis word** | **140,895** | **56.1%** |
+
+Fabric coverage by category: bottoms 61.6%, shoes 61.1%, tops 56.7%,
+outerwear 36.4%, bags 26.1%. Top fabric words: leather 32.0k, lace 15.4k,
+cotton 15.3k, suede 10.1k, denim 8.8k. Precision spot-check (n=8, random):
+all true descriptors ("silk blend", "leather sole", "flannel", "chiffon
+maxi") — no false-positive class observed.
+
+**Implications:** (1) T-107's Phase-A fabric labels can bootstrap from this
+parse today — no CV dependency; (2) T-109's shoe-class head has 27.7k
+labeled shoe items waiting; (3) the register/length/embellishment axes have
+20k+ weak labels each. Recommend: intake text-parse ships with the fabric
+lane; heads train on flywheel crops using these as weak supervision.
