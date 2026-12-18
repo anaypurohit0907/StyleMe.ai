@@ -11,6 +11,7 @@ import { bumpFunnel, listGarments, logSuggestion, logWear, metaGet, upsertGarmen
 import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
 import { onAuthLocked } from "@/lib/api";
 import { useToneProfile, voice } from "@/lib/tone";
+import { errorText, logError } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
 import { drain, enqueueLearn, enqueueWardrobe } from "@/lib/sync-queue";
 import {
@@ -158,69 +159,98 @@ export default function Today() {
    */
   async function neverMix(pair: [ColorName, ColorName]) {
     const [colorA, colorB] = pair;
-    const prefs = await loadPrefs();
-    const dup = prefs.neverMix.some(
-      (m) =>
-        (m.colorA === colorA && m.colorB === colorB) ||
-        (m.colorA === colorB && m.colorB === colorA),
-    );
-    if (dup) {
-      showToast(`Already skipping ${colorA} + ${colorB} combos.`);
-      return;
-    }
-    await savePrefs({ ...prefs, neverMix: [...prefs.neverMix, { colorA, colorB }] });
-    void load();
-    showToast(`Never mixing ${colorA} + ${colorB} again.`, async () => {
-      const p = await loadPrefs();
-      await savePrefs({
-        ...p,
-        neverMix: p.neverMix.filter(
-          (m) =>
-            !(
-              (m.colorA === colorA && m.colorB === colorB) ||
-              (m.colorA === colorB && m.colorB === colorA)
-            ),
-        ),
-      });
+    try {
+      const prefs = await loadPrefs();
+      const dup = prefs.neverMix.some(
+        (m) =>
+          (m.colorA === colorA && m.colorB === colorB) ||
+          (m.colorA === colorB && m.colorB === colorA),
+      );
+      if (dup) {
+        showToast(`Already skipping ${colorA} + ${colorB} combos.`);
+        return;
+      }
+      await savePrefs({ ...prefs, neverMix: [...prefs.neverMix, { colorA, colorB }] });
       void load();
-    });
+      showToast(`Never mixing ${colorA} + ${colorB} again.`, async () => {
+        try {
+          const p = await loadPrefs();
+          await savePrefs({
+            ...p,
+            neverMix: p.neverMix.filter(
+              (m) =>
+                !(
+                  (m.colorA === colorA && m.colorB === colorB) ||
+                  (m.colorA === colorB && m.colorB === colorA)
+                ),
+            ),
+          });
+          void load();
+        } catch (err) {
+          logError("today", `never-mix undo failed: ${errorText(err)}`);
+        }
+      });
+    } catch (err) {
+      logError("today", `never-mix failed: ${errorText(err)}`);
+      showToast("Couldn't save that rule — try again. Details are in the scan log.");
+    }
   }
 
   /** Last-resort recovery when never-mix rules filter every candidate. */
   async function undoLastNeverMix() {
-    const prefs = await loadPrefs();
-    if (prefs.neverMix.length === 0) return;
-    await savePrefs({ ...prefs, neverMix: prefs.neverMix.slice(0, -1) });
-    void load();
+    try {
+      const prefs = await loadPrefs();
+      if (prefs.neverMix.length === 0) return;
+      await savePrefs({ ...prefs, neverMix: prefs.neverMix.slice(0, -1) });
+      void load();
+    } catch (err) {
+      logError("today", `undo-last-never-mix failed: ${errorText(err)}`);
+      showToast("Couldn't undo that rule — try again. Details are in the scan log.");
+    }
   }
 
   async function pick(outfit: ScoredOutfit) {
     if (!today) return;
-    const isFirstOutfit = (await getWearCount()) === 0;
     const offered = shownOutfits ?? [];
-    await recordPick(available, outfit, offered, today.context);
-    await logWear(outfit.garmentIds, occasion, nowMs());
-    // Learning loop: the pick is the strongest signal — queue it for the
-    // worker. Log exactly what was offered (depth mode shows one card).
-    await enqueueLearn({
-      suggestedIds: offered.map((o) => o.garmentIds),
-      pickedId: outfit.garmentIds.join("+"),
-      context: today.context,
-      ts: nowMs(),
-    });
-    // Confirmed: a short success haptic, not a celebration.
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    setFirstOutfit(isFirstOutfit);
-    await bumpFunnel("wear_logged");
-    if (isFirstOutfit) await bumpFunnel("first_wear");
-    setPicked(outfit);
-
-    const nextStreak = await getWearStreak();
-    setStreak(nextStreak);
-    // One tone-voiced milestone toast per streak per day, never on every pick.
-    if (await claimStreakCelebration(nextStreak.days)) {
-      await bumpFunnel("streak_milestone");
-      showToast(voice("streak", tone, "streak"));
+    try {
+      const isFirstOutfit = (await getWearCount()) === 0;
+      // T-132: core writes — a failure must surface, never look like a dead tap.
+      await recordPick(available, outfit, offered, today.context);
+      await logWear(outfit.garmentIds, occasion, nowMs());
+      // Best-effort side effects: a queue/funnel failure must not undo or
+      // hide a pick that already persisted locally.
+      try {
+        // Learning loop: the pick is the strongest signal — queue it for the
+        // worker. Log exactly what was offered (depth mode shows one card).
+        await enqueueLearn({
+          suggestedIds: offered.map((o) => o.garmentIds),
+          pickedId: outfit.garmentIds.join("+"),
+          context: today.context,
+          ts: nowMs(),
+        });
+        await bumpFunnel("wear_logged");
+        if (isFirstOutfit) await bumpFunnel("first_wear");
+      } catch (err) {
+        logError("today", `pick side-effects failed: ${errorText(err)}`);
+      }
+      // Confirmed: a short success haptic, not a celebration.
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      setFirstOutfit(isFirstOutfit);
+      setPicked(outfit);
+      try {
+        const nextStreak = await getWearStreak();
+        setStreak(nextStreak);
+        // One tone-voiced milestone toast per streak per day, never on every pick.
+        if (await claimStreakCelebration(nextStreak.days)) {
+          await bumpFunnel("streak_milestone");
+          showToast(voice("streak", tone, "streak"));
+        }
+      } catch (err) {
+        logError("today", `streak update failed: ${errorText(err)}`);
+      }
+    } catch (err) {
+      logError("today", `pick failed: ${errorText(err)}`);
+      showToast("Couldn't log that one — try again. Details are in the scan log.");
     }
   }
 
