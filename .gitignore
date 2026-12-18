@@ -20,6 +20,8 @@ ml/artifacts/*
 !ml/artifacts/probes_fabric_glcm2_eval.json
 ml/data/
 **/kaggle.json
+__pycache__/
+*.pyc
 .ipynb_checkpoints/
 *.tflite
 *.mlpackage
