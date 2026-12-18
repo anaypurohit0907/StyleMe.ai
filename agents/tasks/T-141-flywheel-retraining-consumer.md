@@ -1,7 +1,7 @@
 ---
 id: T-141
 title: Flywheel retraining consumer — use 105k crops to retrain pair-coherence / fabric / register heads
-status: backlog
+status: in-progress
 owner: Wren
 reviewer: Onyx
 priority: high
@@ -16,7 +16,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Wren/T-141
-updated_at: 2026-12-18T21:35Z
+updated_at: 2026-12-19T00:30Z
 ---
 
 ## Goal
