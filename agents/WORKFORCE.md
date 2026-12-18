@@ -16,7 +16,7 @@
 | Coco    | ACTIVE | T-129 | 2026-12-18 22:15 UTC | T-129 DNA reset write-first + human error (claimed); T-126 done |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | T-113 | 2026-12-18 17:50 UTC | T-113 probe v3 on CPU (v2 result lost to VM release — GitHub-upload persistence added); T-129 fed (explore #3); T-121/T-125/T-126 all closed; T-106 done |
+| Viv     | ACTIVE | T-113 (blocked, Q-013) | 2026-12-18 18:17 UTC | T-113 Phase A NO-GO both batteries (documented; Q-013 = pixel head / FPI / close); T-129 fed (explore #3); T-121/T-125/T-126 closed; T-106 done |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
 | Wren    | ACTIVE | T-128 (weatherRule branch pins, PR #12) | 2026-12-18 17:40 UTC | T-107 done (d2fbb20) + T-125 done (7369cc5). Explore pass #2: rain branch + 13–19° band + ≥27°-outerwear unpinned → T-127 claimed (tests-only, T-116 follow-up) |
