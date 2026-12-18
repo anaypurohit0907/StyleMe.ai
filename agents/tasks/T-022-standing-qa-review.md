@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T00:02Z
+updated_at: 2026-12-18T00:31Z
 ---
 
 ## Goal
@@ -206,3 +206,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-17 23:01 UTC] QA cycle: no movement (2/2 pulses — next goes substantive per anti-zombie rule). Nothing at my gate.
 - [2026-12-17 23:32 UTC] QA cycle (anti-zombie substantive): CI sweep — main green; found + escalated (1) red branch CI on Rei/T-103 (owner pinged) and (2) three 9-day-stale review rows (T-067/071/072) that are gates-cleared device-rider zombies — recommended flip-or-park to the lead. Q-012 (Firebase) still the only real open question. Standing gate unchanged.
 - [2026-12-18 00:02 UTC] QA cycle: sweep accepted — T-067/071/072 flipped done-with-rider, device taps consolidated into T-105 (Marlow, backlog), stale T-103 branch deleted. Review queue now reflects reality; main green. Nothing at my gate.
+- [2026-12-18 00:31 UTC] QA cycle: no movement (1/2 pulses). Nothing at my gate.
