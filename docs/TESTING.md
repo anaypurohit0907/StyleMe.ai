@@ -16,28 +16,33 @@ this one (Android rejects signature changes on update).
 
 ## First run (about 2 minutes)
 
-1. Name + city → vibe words → laundry habit.
+1. Name (optional) + city → vibe words.
 2. **Add** tab → photograph one piece per shot:
    - a top
    - a bottom
    - shoes
    - (or a dress + shoes)
 3. Auto-tags appear. Fix anything wrong, then **Add to wardrobe**.
-4. **Today** → 3 outfits. Tap **Wear this**.
+4. **Today** → one outfit (depth register: small wardrobes get a single strong look; 3 options from 15+ photo'd pieces). Tap **Wear this**.
 5. **Wardrobe** → tap an item → laundry / wash / edit tags.
-6. **Style DNA** → see what it learned.
+6. **Style DNA** → see what it learned; **Save a backup** / **Restore** (local file — restore validates the archive before replacing anything).
+7. Resetting what it learned asks for confirmation and names what clears (picks/taste/polls) vs stays (clothes, photos, corrections).
 
 ## What is real vs mock
 
 - **Tagging:** on-device MobileCLIP-S1 ONNX + linear probes for slot/formality,
-  classical CV for color, and a small MobileNetV3 subtype classifier
-  (t-shirt/shirt/shorts/etc., confidence-gated). No network needed.
+  classical CV for color, a small MobileNetV3 subtype classifier
+  (t-shirt/shirt/shorts/etc., confidence-gated), a GLCM/HSV fabric classifier
+  (denim/silk/leather/knit/…, pure-TS, auto-labeled only ≥0.75), a silhouette
+  profile measured from the cutout mask, and continuous colorimetry
+  (chroma/value/warmth/neutrality/vibrancy). No network needed.
   Patterned/multi-color pieces may need a correction — those corrections become
   training data for the next probe version.
 - **Recommendations:** the real `@styleme/engine` runs locally, offline.
 - **API:** `https://styleme-api.style-me.workers.dev` (Cloudflare Worker + D1)
-  is live for auth/sync/recommend. The app currently computes locally and can
-  sync later.
+  is live for auth/sync. Recommendations compute locally (offline-first); the
+  wardrobe (including deletions), picks/rejections, and laundry events sync to
+  the worker in the background whenever the queue drains.
 - **Photos:** stay on the phone. R2 photo backup is disabled.
 
 ## Scan log (for bug reports)
@@ -94,8 +99,10 @@ adb shell tail -f /sdcard/Android/data/com.o_anay.styleme/files/styleme.log
 
 ## Build / release
 
-Every push to `main` that touches `apps/mobile/**` builds a new arm64 release APK
-in GitHub Actions and replaces the `apk-latest` release asset.
+Every push to `main` that touches `apps/mobile/**` builds a new arm64 release
+APK as a GitHub Actions workflow artifact. The `apk-latest` release asset is
+updated only by the manual `publish.yml` workflow (downloads the exact verified
+run by `run_id`) — it can lag `main`.
 
 ## Device checks without a phone — Firebase App Testing agent (T-101, live 2026-12-18)
 
