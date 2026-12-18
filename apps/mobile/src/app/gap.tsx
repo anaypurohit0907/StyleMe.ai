@@ -8,6 +8,7 @@ import { Body, Btn, Caption, Card, Empty, Screen, Scroll, Title } from "@/compon
 import { listGarments } from "@/lib/db";
 import { useTheme } from "@/lib/theme";
 import { useToneProfile, voice } from "@/lib/tone";
+import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
 
 /** Text-only "what to add next". No commerce, no network, no photos. */
 export default function GapScreen() {
@@ -32,6 +33,8 @@ export default function GapScreen() {
     }, []),
   );
 
+  const unlock = unlockPhrase(depthRead(pieces, null));
+
   return (
     <Screen>
       <Scroll>
@@ -53,6 +56,14 @@ export default function GapScreen() {
           />
         ) : (
           <>
+            {/* T-114: one stylist across surfaces — the wardrobe meter's
+                unlock line leads, the gap cards stay as supporting detail. */}
+            {unlock ? (
+              <Card style={{ gap: space.xs, borderColor: t.accent }}>
+                <Caption>Your next unlock</Caption>
+                <Body>{unlock}</Body>
+              </Card>
+            ) : null}
             {gaps.map((gap, i) => (
               <Card
                 key={gap.id}
