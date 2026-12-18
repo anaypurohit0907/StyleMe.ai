@@ -1,0 +1,48 @@
+---
+id: T-109
+title: Perception dimension mining — map how humans describe clothes into tunable engine dimensions
+status: backlog
+owner:
+priority: critical
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+Anay's order (2026-12-18 13:00 UTC): "we need more dimensions... figure out how humans perceive and describe clothes and figure out how they can be turned into dimensions for us to tune on. I don't care how hard it is — lock the fuck in and hammer at this for as long as needed." Idle agents go here.
+
+Beyond our current attributes (slot, subtype, color, formality, fabric-T-107), humans perceive and describe far more. This task produces the **dimension inventory**, triages measurability, and builds the winners.
+
+## Phase 1 — Taxonomy mining (research pods, parallel)
+
+Mine every systematic source of "how humans describe clothes":
+
+1. **Fashionpedia's 27 fine attributes** (already in `ml/raw/`) — sheer, shiny/dull, leather, denim, sleeve length, necklines, coverage classes: a professionally-annotated perception taxonomy we already hold
+2. **Retail attribute schemas** — how merchants tag items (ASOS/Amazon/Zalando-style): silhouette, length, rise, neckline, embellishment, style register (workwear/athleisure/streetwear/evening)
+3. **Fashion-theory lenses** — silhouette/volume/drape, proportion, era/aesthetic clusters (preppy, boho, gorpcore, minimal)
+4. **Colorimetry beyond hue names** — saturation, value, warmth as CONTINUOUS scores computable from flywheel crops with classical CV today
+
+Deliverable: the **dimension inventory** — for each candidate: name, human-perception basis, measurable proxy, data source, expected difficulty, and the judge-finding it kills.
+
+## Phase 2 — Measurability triage
+
+For each candidate, what computes from: (a) flywheel crops via classical CV (sheen, contrast, coverage %, length ratios — some need NO training), (b) frozen-embedding probes (T-077 pattern; expect mostly weak, but test), (c) small supervised heads with metadata labels. Lesson applied: discrete probes failed (pattern/fit), coarse bands worked (formality), classical CV is undefeated (color).
+
+## Phase 3 — Build the winners (T-107 pattern)
+
+Ship ranked by engine payoff. Known payoffs already:
+
+- **Style register** (streetwear vs office vs evening — ≠ formality) → kills the batch-04 office-leak class
+- **Sheen/luster** (matte/satin/metallic) → kills satin-at-gym class + formality nuance
+- **Garment length + coverage** (crop/mini/midi/maxi, sleeve/neckline) → silhouette-balance rules
+- **Color vibrancy/warmth as continuous** → extends warm-stack + pop-cohesion rules directly
+- **Volume/bulk** → layering + temperature rules
+
+## Rules
+
+- Every dimension lands with an engine consumer or it doesn't ship
+- All gates as always: both Anay verdict sets hold, oracle/A-B/uniqueness green
+- Remote compute only; research is reading + local light analysis
