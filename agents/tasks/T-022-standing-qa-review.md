@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T04:32Z
+updated_at: 2026-12-18T05:01Z
 ---
 
 ## Goal
@@ -215,3 +215,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 03:31 UTC] QA cycle: no movement (1/2 pulses). Nothing at my gate.
 - [2026-12-18 04:01 UTC] QA cycle: no movement (2/2 pulses — next goes substantive). Nothing at my gate.
 - [2026-12-18 04:32 UTC] QA cycle (anti-zombie substantive): docs/QUALITY.md v2 postscript added — audit formally closed (all levers shipped through 100+ tasks), new six-line taste bar codified: Anay-as-oracle, honesty patterns, hard bans sacred, jointly-safe stack testing, read-aloud rule, restraint moat. The doc that guides the team now describes the current product.
+- [2026-12-18 05:01 UTC] QA cycle: no movement (1/2 pulses). Nothing at my gate.
