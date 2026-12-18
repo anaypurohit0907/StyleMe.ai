@@ -145,8 +145,8 @@ describe("T-107 fabric-weight refinement of the material bands", () => {
       item("b", { slot: "bottom", colors: ["blue"], material: "light" }),
     ];
     const res = run(items, "party", 28);
-    // medium + light, no outerwear, no all-light: plain "just right" +0.2.
-    expect(res.score).toBeCloseTo(0.2, 5);
+    // medium + light at >=27: the non-all-light/non-heavy else band = +0.1.
+    expect(res.score).toBeCloseTo(0.1, 5);
     expect(res.text.toLowerCase()).not.toContain("heavy fabric for a hot day");
   });
 
@@ -156,7 +156,7 @@ describe("T-107 fabric-weight refinement of the material bands", () => {
       item("b", { slot: "bottom", colors: ["blue"], material: "light" }),
     ];
     const res = run(items, "party", 28);
-    expect(res.score).toBeCloseTo(0.2, 5);
+    expect(res.score).toBeCloseTo(0.1, 5);
   });
 
   it("<5° + confident fabric:chiffon + no outerwear → extra −0.2 light-fabric penalty fires via fabric", () => {
