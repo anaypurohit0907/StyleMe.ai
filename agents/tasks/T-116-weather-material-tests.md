@@ -1,8 +1,8 @@
 ---
 id: T-116
 title: Pin weatherRule material bands with deterministic tests (pre-req hygiene for T-107 Phase B)
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer: Onyx
 priority: medium
 depends_on: []
@@ -13,8 +13,8 @@ files:
   - agents/channels/explore.md
   - packages/engine/tests/weather-rule.test.ts
   - packages/engine/src/rules.ts
-branch:
-updated_at: 2026-12-18T13:32Z
+branch: Coco/T-116
+updated_at: 2026-12-18T14:30Z
 ---
 
 ## Goal
