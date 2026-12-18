@@ -488,8 +488,8 @@ def process_fpi(tagger: Tagger, out: Path, limit: int, offset: int) -> None:
         crop = img.resize((SIZE, SIZE), Image.BICUBIC)
         label = label_crop(tagger, crop)
         reason = audit_reason(label, str(row.get("articleType", "")), row["_slot"])
-        rel = f"crops/{image_id}.png"
-        crop.save(crops_dir / f"{image_id}.png", format="PNG")
+        rel = f"crops/{image_id}.jpg"
+        crop.save(crops_dir / f"{image_id}.jpg", format="JPEG", quality=90)
         record = {
             "source": "fpi",
             "image_id": image_id,
@@ -683,8 +683,8 @@ def process_polyvore(tagger: Tagger, out: Path, limit: int, offset: int) -> None
         crop = img.resize((SIZE, SIZE), Image.BICUBIC)
         label = label_crop(tagger, crop)
         reason = audit_reason(label, cat, gt_slot)
-        rel = f"crops/{image_id}.png"
-        crop.save(crops_dir / f"{image_id}.png", format="PNG")
+        rel = f"crops/{image_id}.jpg"
+        crop.save(crops_dir / f"{image_id}.jpg", format="JPEG", quality=90)
         record = {
             "source": "polyvore",
             "image_id": image_id,
