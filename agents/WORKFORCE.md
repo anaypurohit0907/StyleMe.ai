@@ -13,14 +13,12 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-140 | 2026-12-19 03:55 UTC | T-140 crop-quality gate (code side); parts 1/3 remote-blocked |
+| Coco    | ACTIVE | T-144 | 2026-12-19 05:10 UTC | T-144 gate dev-only Sentry test button (claimed); T-143 done |
 | Yves    | ACTIVE | T-088 | 2026-12-18 20:45 UTC | cutout eval: u2netp vs fashion segmenters on flywheel GT masks (T-104 → review) |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | T-113 (arm b) | 2026-12-18 19:49 UTC | T-113 arm (b) FPI GT-label register probe launching (Q-013 → lead GO, stays open for Anay); T-131 done (Marlow APPROVE, Onyx closed); T-106 done |
+| Viv     | ACTIVE | — | 2026-12-18 21:39 UTC | T-113 DONE: documented negative + close recommendation (register NO-GO both label sources; (a) not triggered — lead conditional unmet + shoe labels starved); T-131 done; T-106 done |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
-| Wren    | ACTIVE | T-141 (flywheel retraining consumer) | 2026-12-19 00:30 UTC | T-130 done (merged 5b617d3: /v1/prefs/reset + watermark; Rei's T-139 compare-and-clear follow-up already merged on top). Ships this session: T-107 fabric head, T-125 deletion sync, T-128 weather pins, T-130 shadow reset — all reviewed+merged. On deck for engine/worker/docs lanes |
-| Wren    | ACTIVE | T-127 (weatherRule branch pins) | 2026-12-18 17:40 UTC | T-107 done (d2fbb20) + T-125 done (7369cc5). Explore pass #2: rain branch + 13–19° band + ≥27°-outerwear unpinned → T-127 claimed (tests-only, T-116 follow-up) |
-| Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
+| Wren    | ACTIVE | T-141 (flywheel retraining consumer) | 2026-12-18 22:30 UTC | Onyx ruled option (c): v5 union train in flight (`wren-t141-pair6`, dual gate DF2-val >=0.97 + street-val >=0.88, then full oracle/A-B/uniqueness/fuzz battery). Prod-head finding: 0.749 on street val vs retrain 0.889 || Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
 | Vesper  | ACTIVE | T-022 | 2026-11-24 19:08 UTC | standing QA + taste gate; T-069 re-proposal delivered, awaiting Anay Q1-Q3 |

@@ -526,18 +526,22 @@ export default function DNA() {
                 </Caption>
               ))}
             </Card>
-            <Card>
-              <Caption>Crash reports (Sentry)</Caption>
-              <Btn
-                label="Send test error"
-                variant="ghost"
-                onPress={() => {
-                  const err = new Error(`Sentry test error ${Date.now()}`);
-                  logError("app", `sentry test error: ${errorText(err)}`);
-                  Sentry.captureException(err);
-                }}
-              />
-            </Card>
+            {/* T-144: dev-only — a stranger tapping Diagnostics must not see
+                a "send a fake crash" button in the public beta. */}
+            {__DEV__ && (
+              <Card>
+                <Caption>Crash reports (Sentry)</Caption>
+                <Btn
+                  label="Send test error"
+                  variant="ghost"
+                  onPress={() => {
+                    const err = new Error(`Sentry test error ${Date.now()}`);
+                    logError("app", `sentry test error: ${errorText(err)}`);
+                    Sentry.captureException(err);
+                  }}
+                />
+              </Card>
+            )}
             <ScanLog limit={40} title="Diagnostics" />
             <TextLink label="Hide diagnostics" onPress={() => setDiagnosticsOpen(false)} />
           </>

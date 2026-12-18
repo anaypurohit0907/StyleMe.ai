@@ -123,7 +123,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-110 | Today empty state misreads a resting wardrobe as a brand-new user | done | Coco | high | 2026-12-18 13:40 UTC |
 | T-111 | Item sheet formality chips are bare 1–5 numbers — no scale labels | done | Coco | low | 2026-12-18 13:55 UTC |
 | T-112 | P0 continuous colorimetry — chroma/value/warmth/neutrality/vibrancy scores into schema + engine | done | Vesper | high | 2026-12-18 13:20 UTC |
-| T-113 | P0 style register + shoe style class — Phase B arm (b) FPI/GT-label probe running (Phase A NO-GO; Q-013 open for Anay override) | in-progress | Viv | high | 2026-12-18 19:49 UTC |
+| T-113 | P0 style register + shoe style class — closed documented negative (register NO-GO both label sources: text 0.5257, GT-composition 0.6051/lift 0.002; recommend close, (a) not triggered; Q-013 open for Anay) | done | Viv | high | 2026-12-18 21:39 UTC |
 | T-114 | Gap screen speaks the old wardrobe vocabulary — unify with the T-084 named-gap-line | done | Coco | medium | 2026-12-18 14:20 UTC |
 | T-116 | Pin weatherRule material bands with deterministic tests (pre-req hygiene for T-107 Phase B) | done | Coco | medium | 2026-12-18 15:05 UTC |
 | T-115 | P1 silhouette profile — one mask CV primitive → volume/length/waist/shape scores into schema + engine | done | Indigo | high | 2026-12-18 14:55 UTC |
@@ -152,4 +152,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-139 | Reset ack can clear a newer pending learning reset — compare-and-clear pending key (T-130 follow-up) | done | Rei | low | 2026-12-19 03:30 UTC |
 | T-140 | Flywheel follow-ups — DF2 val (Kaggle token), crop-quality gate, retraining consumer | done | Coco | medium | 2026-12-19 04:15 UTC |
 | T-141 | Flywheel retraining consumer — 105k crops → pair-coherence/fabric/register retrain | in-progress | Wren | high | 2026-12-19 00:30 UTC |
-| T-143 | Fashionpedia (masked) flywheel records lack mask_clean + fragmented counter in summary (T-140 follow-up) | backlog | — | low | 2026-12-19 04:30 UTC |
+| T-143 | Fashionpedia (masked) flywheel records lack mask_clean + fragmented counter in summary (T-140 follow-up) | done | Coco | low | 2026-12-19 04:55 UTC |
+| T-144 | "Send test error" debug button is visible to public-beta users in Diagnostics | done | Coco | low | 2026-12-18 22:35 UTC |
