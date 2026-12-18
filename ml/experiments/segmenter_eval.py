@@ -155,7 +155,8 @@ class SegFormerClothes:
     def mask(self, crop: Image.Image) -> np.ndarray:
         import torch
 
-        inputs = self.proc(images=crop, return_tensors="pt").to(self.device)
+        dev = next(self.model.parameters()).device
+        inputs = self.proc(images=crop, return_tensors="pt").to(dev)
         with torch.no_grad():
             logits = self.model(**inputs).logits
         up = torch.nn.functional.interpolate(
