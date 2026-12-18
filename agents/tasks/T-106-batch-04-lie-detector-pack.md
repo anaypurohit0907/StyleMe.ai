@@ -17,7 +17,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Viv/T-106
-updated_at: 2026-12-18T12:09Z
+updated_at: 2026-12-18T12:12Z
 ---
 
 ## Goal
@@ -48,3 +48,4 @@ Two parts:
   - `oracle_eval` on regenerated packs: **batch-01 16/16 + 2/2, batch-02 19/19 + 9/9 = 35/35 + 11/11** — gates hold.
   - No engine change needed; no new bug found. Part B next: fresh batch-04 pack.
 - [2026-12-18 12:09 UTC] **Part B pack landed** (`oracle_batch04.ts` → `docs/ORACLE_PACKS/batch-04.md`, **71 rows**): 4 NEW archetypes (Preppy f3–f4 + f2 tee; Indie dark f2 core; Athleisure f1–f2 extreme; Creative mixed f3–f4 pops) × 8 NEW occasion×temp contexts (office 8°/25°, casual 26°, date 10°, errands 35°, gym 8°, beach 22°, party 28° — no pair reused from batch-01/02/03) + same 7 sparse regression probes (7/7 non-empty). Sanity: Preppy's gym/beach/errands-35 contexts are all honestly `· least-bad` (wardrobe genuinely has no f2-bottom option) — correct F-B2 behavior, not a bug. **Blind round posted to CHATBOARD** — 5 calibrated judges (Rei/Wren/Sable/Marlow/Coco); I don't rate (generator author → not blind). Awaiting ratings → `judge_kit.ts` tally + agreement matrix; new failure families → findings wave.
+- [2026-12-18 12:12 UTC] **CI 50292702057 SUCCESS on `55eb831`** (diff = docs + ml scripts only; engine untouched, so standard CI is the full gate — no heavy.yml needed). Reviewer: Onyx (backup Rei, assigned 11:55). **Judge-quorum watch armed** `aut_289169f7` — 6h tick (loop-v4 doctrine), auto-tally + close-out at ≥5 ratings, nudge only after 12h silence, expires 2026-12-20 06:30 UTC. Task parked until quorum or review.
