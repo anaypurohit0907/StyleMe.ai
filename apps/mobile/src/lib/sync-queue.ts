@@ -6,6 +6,11 @@
  * snapshots, learn events, laundry events) as meta rows and drains it
  * best-effort whenever something is enqueued or Today reloads.
  *
+ * Deletions (T-125): upserts NEVER prune — the worker's wardrobe only grows
+ * through snapshots. `enqueueDeletion` is the single shrink path: ids live in
+ * a dedicated meta row until a delivered snapshot acks them, so a local
+ * delete reaches D1 even if the very next snapshot is hours away.
+ *
  * Overflow policy: the queue holds at most MAX_JOBS entries; on a long
  * offline streak the OLDEST jobs are dropped first (bounded storage beats
  * unbounded growth — signals are delayed, and after a long silence the
@@ -23,6 +28,9 @@ import { getDeviceId } from "./local";
 import { sendLaundry, sendLearn, syncWardrobe } from "./api";
 
 const QUEUE_KEY = "syncQueue";
+/** Durable deletions: garment ids removed locally, not yet acked by the worker.
+ * Upserts never prune — this store is the ONLY shrink path for the D1 wardrobe. */
+const DELETIONS_KEY = "syncDeletedIds";
 const MAX_JOBS = 200;
 /** Wardrobe snapshots are capped by the worker contract; keep the newest. */
 const SYNC_CAP = 500;
@@ -53,6 +61,22 @@ async function readQueue(): Promise<SyncJob[]> {
   }
 }
 
+async function readDeletions(): Promise<string[]> {
+  const raw = await metaGet(DELETIONS_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw) as string[];
+    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string" && x.length > 0) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeDeletions(ids: string[]): Promise<void> {
+  // Contract cap 500; on an absurd offline backlog keep the newest intent.
+  await metaSet(DELETIONS_KEY, JSON.stringify(ids.slice(-SYNC_CAP)));
+}
+
 async function writeQueue(jobs: SyncJob[]): Promise<void> {
   // listGarments is newest-first; so is the drop policy here (oldest first).
   await metaSet(QUEUE_KEY, JSON.stringify(jobs.slice(0, MAX_JOBS)));
@@ -81,7 +105,13 @@ export function enqueue(job: NewSyncJob): Promise<void> {
     ) as SyncJob;
     try {
       let jobs = await readQueue();
-      if (job.kind === "wardrobe") jobs = jobs.filter((j) => j.kind !== "wardrobe");
+      if (job.kind === "wardrobe") {
+        jobs = jobs.filter((j) => j.kind !== "wardrobe");
+        // T-125: every snapshot carries the undelivered deletions — the
+        // durable store is truth, so the field below stays [] and gets
+        // filled from the store here, inside the serialized mutation.
+        if (withId.kind === "wardrobe") withId.sync.deletions = (await readDeletions()).slice(-SYNC_CAP);
+      }
       jobs.unshift(withId); // newest first; writeQueue trims the oldest tail
       await writeQueue(jobs);
     } catch {
@@ -92,12 +122,55 @@ export function enqueue(job: NewSyncJob): Promise<void> {
   });
 }
 
-/** Queue the current wardrobe as a sync snapshot (upserts only; client-side
- * deletes ride T-017 when the item sheet wires deletions). Newest first. */
+/** Queue the current wardrobe as a sync snapshot (upserts only; deletions
+ * ride the durable deletion store — enqueue fills them). Newest first. */
 export function enqueueWardrobe(garments: Garment[], ts: number): Promise<void> {
   return enqueue({
     kind: "wardrobe",
     sync: { upserts: garments.slice(0, SYNC_CAP), deletions: [], ts },
+  });
+}
+
+/**
+ * Record a garment deletion durably and make sure it is en route to the
+ * worker (T-125). Safe to call after the local row is gone: the id lives in
+ * its own meta row until a delivered wardrobe snapshot acks it, surviving
+ * app kills exactly like upserts do. Storage failures never throw — the
+ * local delete stays the user-facing truth either way.
+ */
+export function enqueueDeletion(garmentId: string): Promise<void> {
+  return serialized(async () => {
+    try {
+      const ids = await readDeletions();
+      if (!ids.includes(garmentId)) {
+        await writeDeletions([...ids, garmentId]);
+      }
+      const jobs = await readQueue();
+      const pending = jobs.find((j) => j.kind === "wardrobe");
+      if (pending && pending.kind === "wardrobe") {
+        // Ride the pending snapshot: merge the store into its deletions.
+        const merged = [...new Set([...pending.sync.deletions, ...(await readDeletions())])].slice(-SYNC_CAP);
+        if (merged.length !== pending.sync.deletions.length) {
+          pending.sync.deletions = merged;
+          await writeQueue(jobs);
+        }
+      } else {
+        // No snapshot pending — a deletion-only job still shrinks the D1
+        // wardrobe (upserts: []). Inline enqueue body: calling enqueue()
+        // here would deadlock on the shared mutation chain.
+        const withId = {
+          kind: "wardrobe",
+          sync: { upserts: [] as Garment[], deletions: (await readDeletions()).slice(-SYNC_CAP), ts: Date.now() },
+          id: newJobId(),
+        } as SyncJob;
+        jobs.unshift(withId);
+        await writeQueue(jobs);
+      }
+    } catch {
+      // Queue/storage failure — never break the local delete.
+      return;
+    }
+    void drain();
   });
 }
 
@@ -147,11 +220,16 @@ export async function drain(): Promise<void> {
     // an empty drain must not flash the "Saving…" line.
     emitSync("draining");
     const deviceId = await getDeviceId();
+    const deliveredDeletions = new Set<string>();
     for (const job of snapshot) {
       try {
         if (job.kind === "learn") await sendLearn(deviceId, job.ev);
-        else if (job.kind === "wardrobe") await syncWardrobe(deviceId, job.sync);
-        else await sendLaundry(deviceId, job.ev);
+        else if (job.kind === "wardrobe") {
+          await syncWardrobe(deviceId, job.sync);
+          // Ack: these deletions reached the worker — clear them from the
+          // durable store in the same serialized mutation that drops the job.
+          for (const id of job.sync.deletions) deliveredDeletions.add(id);
+        } else await sendLaundry(deviceId, job.ev);
         delivered.push(job.id);
       } catch {
         // Offline or auth-pending — the job stays for the next drain.
@@ -162,6 +240,10 @@ export async function drain(): Promise<void> {
         const current = await readQueue();
         const done = new Set(delivered);
         await writeQueue(current.filter((j) => !done.has(j.id)));
+        if (deliveredDeletions.size > 0) {
+          const rest = (await readDeletions()).filter((x) => !deliveredDeletions.has(x));
+          await writeDeletions(rest);
+        }
       });
     }
   } catch {
