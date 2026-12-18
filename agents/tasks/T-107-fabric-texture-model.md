@@ -1,7 +1,7 @@
 ---
 id: T-107
 title: Small fabric/texture model — new attribute dimension for richer recommendations
-status: in-progress
+status: review
 owner: Wren
 reviewer: Onyx
 priority: high
