@@ -1,0 +1,72 @@
+{
+ "n_items": 8218,
+ "class_counts": {
+  "leather": 700,
+  "denim": 700,
+  "silk": 514,
+  "wool": 558,
+  "cotton": 531,
+  "suede": 700,
+  "knit": 548,
+  "lace": 700,
+  "velvet": 178,
+  "linen": 85,
+  "chiffon": 267,
+  "canvas": 174
+ },
+ "classes": {
+  "leather": {
+   "n": 700,
+   "auc_overall": 0.6948,
+   "auc_within_slot": 0.6967
+  },
+  "denim": {
+   "n": 700,
+   "auc_overall": 0.8307,
+   "auc_within_slot": 0.7938
+  },
+  "silk": {
+   "n": 514,
+   "auc_overall": 0.6037,
+   "auc_within_slot": 0.5808
+  },
+  "wool": {
+   "n": 558,
+   "auc_overall": 0.7349,
+   "auc_within_slot": 0.649
+  },
+  "cotton": {
+   "n": 531,
+   "auc_overall": 0.7035,
+   "auc_within_slot": 0.6473
+  },
+  "suede": {
+   "n": 700,
+   "auc_overall": 0.7853,
+   "auc_within_slot": 0.7515
+  },
+  "knit": {
+   "n": 548,
+   "auc_overall": 0.6963,
+   "auc_within_slot": 0.5821
+  },
+  "lace": {
+   "n": 700,
+   "auc_overall": 0.8455,
+   "auc_within_slot": 0.8515
+  },
+  "chiffon": {
+   "n": 267,
+   "auc_overall": 0.6943,
+   "auc_within_slot": 0.6385
+  }
+ },
+ "gate": {
+  "mean_auc_overall": 0.7321,
+  "mean_within_slot_lift": 0.1879,
+  "verdict": "GO",
+  "arm": "GLCM+HSV classical texture, logistic",
+  "baseline_frozen_embedding_mean_auc": 0.5597,
+  "elapsed_s": 151.8
+ }
+}
