@@ -15,7 +15,7 @@ import {
 } from "@/lib/db";
 import { diffCorrections } from "@styleme/schema/corrections";
 import { useTheme } from "@/lib/theme";
-import { enqueueLaundry } from "@/lib/sync-queue";
+import { enqueueDeletion, enqueueLaundry } from "@/lib/sync-queue";
 import { useToneProfile, voice } from "@/lib/tone";
 
 /** React purity lint: keep the impure clock call out of the component body. */
@@ -116,6 +116,9 @@ export default function ItemDetail() {
     setConfirmingDelete(false);
     try {
       await deleteGarment(id);
+      // T-125: the local row is gone; make sure D1 hears about it too.
+      // Best-effort like the rest of the queue — never blocks the back-nav.
+      void enqueueDeletion(id);
       router.back();
     } catch {
       setSaveError("Couldn't delete this piece — try again.");

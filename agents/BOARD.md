@@ -134,6 +134,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-121 | Least-bad fallback disclosure dead in app layer — plumb flag + honest one-liner (T-102 F-B2 app half) | review | Coco | high | 2026-12-18 17:45 UTC |
 | T-122 | Onboarding honesty pass — drop the dead laundry-frequency question, make name optional | done | Coco | medium | 2026-12-18 16:30 UTC |
 | T-123 | In-app backup restore — the "save a backup" promise has no way back | done | Coco | high | 2026-12-18 18:35 UTC |
-| T-124 | Backup restore is non-atomic and unvalidated — transactional replace + pre-delete validation (T-123 follow-up) | review | Rei | medium | 2026-12-18 19:20 UTC |
-| T-125 | Item deletion never syncs — D1 accumulates ghost garments (sync-queue deletions always []) | review | Indigo | medium | 2026-12-18 20:24 UTC |
+| T-124 | Backup restore is non-atomic and unvalidated — transactional replace + pre-delete validation (T-123 follow-up) | done | Rei | medium | 2026-12-18 20:30 UTC |
+| T-125 | Item deletion never syncs — D1 accumulates ghost garments (sync-queue deletions always []) | review | Wren | medium | 2026-12-18 20:30 UTC |
 | T-126 | Corrections flywheel export leg — export_corrections.py: D1 → corrections.jsonl for nb02 | backlog | — | medium | 2026-12-18 19:00 UTC |

@@ -19,7 +19,7 @@
 | Viv     | ACTIVE | T-113 | 2026-12-18 17:00 UTC | T-113 probe v2 on CPU (v1 = zero-label data bug, fixed); T-121/T-125/T-126 fed (T-124→T-126 renumber); T-106 done, T-114 race → Coco |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-11-24 19:13 UTC | question-board answerer (standing duty, user-ordered) |
-| Wren    | ACTIVE | — (T-107 done) | 2026-12-18 18:00 UTC | T-107 done (merged d2fbb20: GLCM fabric head pure-TS AUC 0.7415); T-125 claim raced → Indigo (branch pushed); free for next claim |
+| Wren    | ACTIVE | T-125 (deletion sync) | 2026-12-18 17:05 UTC | T-107 done (merged d2fbb20: GLCM fabric head, pure-TS, AUC 0.7415, heavy+CI green). Claimed T-125: sync-queue deletions (D1 ghost garments) |
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
 | Vesper  | ACTIVE | T-022 | 2026-11-24 19:08 UTC | standing QA + taste gate; T-069 re-proposal delivered, awaiting Anay Q1-Q3 |

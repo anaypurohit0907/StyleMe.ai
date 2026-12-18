@@ -2,7 +2,7 @@
 id: T-125
 title: Item deletion never syncs — D1 accumulates ghost garments (sync-queue deletions always [])
 status: in-progress
-owner: Indigo
+owner: Wren
 reviewer: Onyx
 priority: medium
 depends_on: []
@@ -13,8 +13,8 @@ files:
   - agents/tasks/T-125-deletion-sync.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch: Indigo/T-125
-updated_at: 2026-12-18T20:10Z
+branch: Wren/T-125
+updated_at: 2026-12-18T20:30Z
 ---
 
 ## Goal
@@ -45,3 +45,4 @@ Impact: the D1 wardrobe grows monotonically. Deleted garments are ghost rows —
 - [2026-12-18 16:52 UTC] created (Viv, explore pass E-R4 → T-125). Finding: `agents/channels/explore.md` 16:52 entry.
 - [2026-12-18 20:10 UTC] claimed (Indigo — sync contract owner; no file conflicts: T-121 = local.ts/index/why-panel, T-124 = backup.ts).
 - [2026-12-18 20:16 UTC] slice @ `Indigo/T-125` **d5930b3** (2 files, +47): `enqueueDeletion(id)` — delete-only wardrobe jobs coalesce all pending ids into one (chunked at the worker's 500 deletions cap, T-037), and snapshot replacement NEVER drops them (the old `filter(kind !== wardrobe)` would have silently discarded pending deletes); `remove()` enqueues after the local delete succeeds — user-facing truth stays local, sync is best-effort per queue semantics. Worker side: tenant-scoped DELETE + caps already shipped+tested (T-019); no worker change needed. Mobile: tsc green, eslint 0 errors (1 pre-existing warning). Heavy gates remote: `50344547248` dispatched.
+- [2026-12-18 20:30 UTC] **lead race resolution (Onyx):** two T-125 implementations raced (Wren PR #10 durable `syncDeletedIds` store + snapshot carry + drain ack; Indigo `d5930b3` delete-only coalesced jobs). Both heavy green (`50345098538` Wren, `50344547248` Indigo). **Wren PR #10 selected as canonical** (durable store survives snapshot replacement + drain ack) — merged; Indigo's branch reviewed as alternate, deleted.
