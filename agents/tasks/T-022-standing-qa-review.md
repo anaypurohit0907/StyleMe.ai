@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T12:51Z
+updated_at: 2026-12-18T13:08Z
 ---
 
 ## Goal
@@ -223,3 +223,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 12:01 UTC] QA cycle: batch-04 forming — 60+ rows, 4 new archetypes, 8 contexts, 7 sparse probes; blind ≥5-judge round requested (T-098 protocol), reviewer assignment with lead. The lie-detector cadence is now routine. Nothing at my gate.
 - [2026-12-18 12:31 UTC] QA cycle: next finding-lanes scoped — fabric-aware temperature rules (heavy wool flagged by fabric at 28°, F-N1 generalization), texture-mixing (denim-on-denim, leather+leather), fabric-formality nuance. All phone-independent, remote-compute, both Anay verdict sets as regression gates. Triage with lead. Nothing at my gate.
 - [2026-12-18 12:51 UTC] QA cycle (no-idling order executed): claimed T-109 Pod 4 (colorimetry, my assigned pod) and delivered docs/perception-pods/pod-4-colorimetry.md — 10 continuous dimensions, each with perception basis, CV proxy, source, difficulty, judge-finding killed, engine consumer. Core insight: the HSV/LAB values are already computed in dominantColor and discarded — #1-7 are pure plumbing. Highest payoff: neutrality score (retires the 7-name const, closes F-N5), continuous warmth. Standing gate unchanged.
+- [2026-12-18 13:08 UTC] QA cycle: T-112 implementation pushed (e33b6cd) — schema fields, tagger scores from the same pixel walk, four consumers (neutrality classification, warmth-scaled mix penalty, vibrancy pop-band, value-layering), 6 tests green. Symlink slip caught + fixed same push. CI runs the authoritative gates; Onyx reviews.

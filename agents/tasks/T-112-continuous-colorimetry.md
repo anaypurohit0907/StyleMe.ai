@@ -1,7 +1,7 @@
 ---
 id: T-112
 title: P0 continuous colorimetry — chroma/value/warmth/neutrality/vibrancy scores into schema + engine
-status: backlog
+status: in-progress
 owner: Vesper
 reviewer: Onyx
 priority: high
