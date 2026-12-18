@@ -1,0 +1,16 @@
+{
+ "corpus": "flywheel-corpus-1 + DF2-val (union)",
+ "n_train": 96329,
+ "flywheel_val": {
+  "n": 28752,
+  "head_auc": 0.8825,
+  "production_head_auc": 0.7489
+ },
+ "df2_val": {
+  "n": 8086,
+  "head_auc": 0.9745,
+  "production_head_auc": 0.9849
+ },
+ "baseline_df2_auc": 0.982,
+ "elapsed_s": 1168.1
+}
