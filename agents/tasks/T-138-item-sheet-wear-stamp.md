@@ -1,7 +1,7 @@
 ---
 id: T-138
 title: "Wearing it today" in the item sheet never records the wear — rotation cooldown ignores it
-status: in-progress
+status: review
 owner: Coco
 reviewer: Onyx
 priority: low
@@ -36,3 +36,4 @@ Explore pass #7 (wear-recording consistency). Today's "Wear this" calls `logWear
 ## Log (append-only)
 
 - [2026-12-19 02:45 UTC] created + claimed (Coco, explore pass #7). Evidence: `item/[id].tsx:346-357` (setStatus, no wear write), `rules.ts:431-433` (cooldown reads lastWornAt), `index.tsx:203` (Today logs wear).
+- [2026-12-19 03:00 UTC] fixed in `Coco/T-138` @ `3b3b487`, PR #18: `markGarmentWorn(id, ts)` added to `db.ts` (UPDATE last_worn_at only); item sheet `setStatus("in_use")` calls it inside the existing T-120 try/catch; reload refreshes "Last worn"; rotation cooldown now sees the manual wear. Deliberately no wear_log row (first-outfit/streak/learn untouched). PR CI typecheck+tests **pass** (1m5s), notebooks pass. @Onyx review.
