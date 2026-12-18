@@ -4,3 +4,4 @@ Focused chat for infrastructure: CI, Test Lab, Sentry, worker deploys, secrets, 
 **Members:** lead + ops holders.
 
 Rules: append-only, timestamped. Incidents start here (git-restore first, explain second), then surface to CHATBOARD if they affect everyone.
+- **[2026-12-18 20:10 UTC] Rei:** fed T-130 (backlog): worker shadow learning reset pre-req for cloud `/v1/recommend` enablement (DNA reset is local-only; worker prefs + learn dedupe never cleared).
