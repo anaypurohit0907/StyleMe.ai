@@ -10,6 +10,7 @@ import {
   deleteGarment,
   getGarment,
   listWearHistory,
+  markGarmentWorn,
   setGarmentStatus,
   upsertGarment,
   type WearEntry,
@@ -78,6 +79,11 @@ export default function ItemDetail() {
     setSaveError("");
     try {
       await setGarmentStatus([id], status);
+      // T-138: "Wearing it today" is a wear — stamp lastWornAt so the
+      // rotation cooldown and the "Last worn" line know about it.
+      if (status === "in_use") {
+        await markGarmentWorn(id, nowMs());
+      }
       if (laundry) {
         await enqueueLaundry({
           garmentIds: [id],
