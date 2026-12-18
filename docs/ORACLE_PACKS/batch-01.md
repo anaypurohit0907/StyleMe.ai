@@ -71,7 +71,7 @@ _Color, pattern, mixed formality — the hard case._
 | 43 | casual 22° | 🩷 pink top·f3; 🟦 navy bottom·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.81 | The color count stays clean. The formality sits right for casual. |
 | 44 | casual 22° | 🟧 orange dress·f3; 🟫 tan shoes·f2; 🟫 brown accessory·f3 | 2.73 | The color count stays clean. The formality sits right for casual. |
 | 45 | date 18° | 🟩 teal top·f2; 🟦 navy bottom·f3; 🟫 tan shoes·f2; 🟩 teal accessory·f3 | 2.72 | The color count stays clean. The formality sits right for date. |
-| 46 | party 14° | 🟧 rust top·f3; 🟨 yellow bottom·f3; 🟫 brown shoes·f4; 🟫 brown accessory·f3 | 2.42 | The color count stays clean, rust and yellow fight each other. The formality sits right for party. |
+| 46 | party 14° | 🟧 rust top·f3; 🟦 navy bottom·f3; 🟥 red shoes·f3; 🟫 brown accessory·f3 | 2.49 | The color count stays clean, tonal layering in the same family, rust and red fight each other. The formality sits right for party. |
 
 **Total outfits:** 46 across 4 wardrobes.
 
