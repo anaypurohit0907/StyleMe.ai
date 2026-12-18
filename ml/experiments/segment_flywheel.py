@@ -576,7 +576,14 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
                 continue
             seg = segs[j] if j < len(segs) else None
             try:
-                cropped = crop_garment(img, bboxes[j], seg or [])
+                # HF detection-datasets bboxes are absolute xyxy; crop_garment
+                # expects COCO xywh (T-104: first run had 0/40516 head==GT from
+                # passing xyxy straight through).
+                x1, y1, x2, y2 = [float(v) for v in bboxes[j][:4]]
+                if x2 - x1 < 8 or y2 - y1 < 8:
+                    n_skipped += 1
+                    continue
+                cropped = crop_garment(img, [x1, y1, x2 - x1, y2 - y1], seg or [])
             except Exception:  # noqa: BLE001
                 n_skipped += 1
                 continue
