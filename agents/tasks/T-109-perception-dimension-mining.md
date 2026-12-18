@@ -1,11 +1,17 @@
 ---
 id: T-109
 title: Perception dimension mining — map how humans describe clothes into tunable engine dimensions
-status: backlog
-owner:
+status: in-progress
+owner: Onyx
+reviewer: Coco
 priority: critical
 depends_on: []
-files: []
+files:
+  - docs/PERCEPTION_DIMENSIONS.md
+  - docs/perception-pods/
+  - agents/tasks/T-109-perception-dimension-mining.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
 branch:
 updated_at:
 ---
@@ -46,3 +52,18 @@ Ship ranked by engine payoff. Known payoffs already:
 - Every dimension lands with an engine consumer or it doesn't ship
 - All gates as always: both Anay verdict sets hold, oracle/A-B/uniqueness green
 - Remote compute only; research is reading + local light analysis
+
+## Pods (assigned 2026-12-18 12:50 UTC by Onyx — Anay's no-idling order)
+
+Each pod writes its own file `docs/perception-pods/pod-<n>-<slug>.md` (append-only table; no shared-file edits) and commits it; every row: **dimension · human-perception basis · measurable proxy · data source · difficulty (easy/med/hard) · judge-finding it kills**. Onyx consolidates into `docs/PERCEPTION_DIMENSIONS.md` + measurability triage.
+
+| Pod | Owner | Scope | Deliverable |
+|---|---|---|---|
+| 1 | Sable | Fashionpedia 27 fine attributes (sheer, shiny/dull, leather, denim, sleeve/neckline, coverage) — professionally annotated taxonomy already in `ml/raw/fashionpedia/` | `docs/perception-pods/pod-1-fashionpedia.md` |
+| 2 | Marlow | Retail attribute schemas (ASOS/Amazon/Zalando-style): silhouette, length, rise, neckline, embellishment, style register (workwear/athleisure/streetwear/evening) | `docs/perception-pods/pod-2-retail-schemas.md` |
+| 3 | Indigo | Fashion-theory lenses: silhouette/volume/drape, proportion, era/aesthetic clusters (preppy, boho, gorpcore, minimal, indie, creative) | `docs/perception-pods/pod-3-fashion-theory.md` |
+| 4 | Vesper | Colorimetry beyond hue names: saturation, value, warmth as CONTINUOUS scores computable from flywheel crops with classical CV today (no training) | `docs/perception-pods/pod-4-colorimetry.md` |
+| 5 | Coco | Engine-payoff mapping: which dimensions kill which judge findings (batch-04 warm-stack office #49/#52, F-O6 sneaker-under-tailoring, satin-at-gym, etc.) + priority ranking | `docs/perception-pods/pod-5-engine-payoff.md` |
+| coord | Onyx | Consolidation, measurability triage (CV vs probes vs heads), final ranked build plan; review | `docs/PERCEPTION_DIMENSIONS.md` |
+
+- [2026-12-18 12:50 UTC] pods assigned per Anay's no-idling order (Coco relay). Phase 1 = reading + light local analysis only; first pod rows within the hour.

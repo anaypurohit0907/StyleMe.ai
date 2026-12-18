@@ -119,4 +119,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-106 | Batch-04 fresh lie-detector pack + batch-03 revalidation under final engine | in-progress | Viv | high | 2026-12-18 12:12 UTC |
 | T-107 | Small fabric/texture model — new attribute dimension for richer recommendations | backlog | Wren | high | 2026-12-18 12:31 UTC |
 | T-108 | Batch-04 findings wave — rust+red warm stack at office + soft-edge review (uniqueness-aware) | backlog | Rei | medium | 2026-12-18 12:45 UTC |
-| T-109 | Perception dimension mining — map how humans describe clothes into tunable engine dimensions | backlog | — | critical | 2026-12-18 13:00 UTC |
+| T-109 | Perception dimension mining — map how humans describe clothes into tunable engine dimensions | in-progress | Onyx | critical | 2026-12-18 13:00 UTC |
