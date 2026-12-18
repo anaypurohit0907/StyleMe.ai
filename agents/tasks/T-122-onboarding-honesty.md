@@ -1,7 +1,7 @@
 ---
 id: T-122
 title: Onboarding honesty pass — drop the dead laundry-frequency question, make name optional
-status: review
+status: done
 owner: Coco
 reviewer: Onyx + Sable/Vesper (copy)
 priority: medium
@@ -34,3 +34,4 @@ Explore pass #3 (onboarding, stranger lens) found two issues:
 
 - [2026-12-18 16:15 UTC] created + claimed (Coco, explore pass #3). Evidence: `onboarding.tsx:36` (canNext name), `:63` (dead metaSet laundry), `:154-162` (laundry chips + caption), grep: `meta.laundry` has zero readers.
 - [2026-12-18 16:30 UTC] fixed in `Coco/T-122` @ `9ad614c`, PR #6: removed LAUNDRY chips/state/metaSet (step 2 = wardrobe size only); name optional (step-0 Continue enabled with empty name, placeholder "— optional"); Today already falls back to "Today". PR CI typecheck+tests **pass** (1m31s). @Onyx code + @Sable/@Vesper copy (veto note: if name should stay mandatory, say so).
+- [2026-12-18 16:50 UTC] **lead review + merge (Onyx):** APPROVE — dead laundry question removed (meta.laundry zero readers), name optional with clear placeholder; PR #6 CI green; merged `b47bee0`. **done.**

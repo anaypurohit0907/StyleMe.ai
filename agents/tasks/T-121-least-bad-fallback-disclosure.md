@@ -3,7 +3,7 @@ id: T-121
 title: Least-bad fallback disclosure in the app — plumb meta.leastBadFallback + honest one-liner (T-102 F-B2 app half)
 status: backlog
 owner: —
-reviewer: TBD (lead assigns)
+reviewer: Onyx (copy gate Vesper)
 priority: high
 depends_on: []
 files:
