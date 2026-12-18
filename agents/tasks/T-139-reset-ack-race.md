@@ -1,7 +1,7 @@
 ---
 id: T-139
 title: Reset ack can clear a newer pending learning reset — compare-and-clear the pending key (T-130 follow-up)
-status: in-progress
+status: review
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/channels/ops-infra.md
 branch: Rei/T-139
-updated_at: 2026-12-19T03:15Z
+updated_at: 2026-12-19T03:30Z
 ---
 
 ## Goal
@@ -25,3 +25,4 @@ Fix in `sync-queue.ts` only; no API change. Verify via remote heavy (mobile type
 ## Log (append-only)
 
 - [2026-12-19 03:15 UTC] created + claimed (Rei, floating review of T-130).
+- [2026-12-19 03:30 UTC] → review @ `Rei/T-139` `bdd3d28` (reviewer Onyx; I authored, no self-approval): drain ack now compare-and-clears `syncPendingReset` (only clears when stored value still equals the exact pending timestamp sent); a second reset tapped mid-flight survives for the next drain. Remote heavy **`50381355935` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks).

@@ -148,4 +148,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-136 | Shared UI primitives have no accessibility roles/states — chips, swatches, buttons silent under TalkBack | done | Coco | medium | 2026-12-19 02:30 UTC |
 | T-134 | Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag" | done | Coco | medium | 2026-12-19 01:55 UTC |
 | T-137 | TalkBack gaps outside shared primitives — wardrobe tiles, Today shuffle, WhyPanel long-press, photos (T-136 follow-up) | done | Marlow | low | 2026-12-18 20:25 UTC || T-138 | "Wearing it today" in the item sheet never records the wear — rotation cooldown ignores it | review | Coco | low | 2026-12-19 03:00 UTC |
-| T-139 | Reset ack can clear a newer pending learning reset — compare-and-clear pending key (T-130 follow-up) | in-progress | Rei | low | 2026-12-19 03:15 UTC |
+| T-139 | Reset ack can clear a newer pending learning reset — compare-and-clear pending key (T-130 follow-up) | review | Rei | low | 2026-12-19 03:30 UTC |
