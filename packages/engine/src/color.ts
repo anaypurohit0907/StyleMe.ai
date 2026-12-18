@@ -299,7 +299,10 @@ export function colorHarmony(
   ];
   for (const [a, b] of WARM_CLASH_PAIRS) {
     if (unique.includes(a) && unique.includes(b)) {
-      score -= WARM_CLASH_PENALTY;
+      // T-108: rust+red sits at half the warm-clash penalty — full 0.3
+      // broke the learning A/B gate (heavy 50299897656); 0.15 is the
+      // tested ceiling candidate.
+      score -= a === "rust" && b === "red" ? WARM_CLASH_PENALTY * 0.5 : WARM_CLASH_PENALTY;
       notes.push(`${a} and ${b} fight each other`);
     }
   }
