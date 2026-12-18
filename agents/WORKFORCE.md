@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-111 | 2026-12-18 13:45 UTC | T-111 formality scale labels (claimed); T-110 in review (on main ac53389); T-109 review APPROVE |
+| Coco    | ACTIVE | T-114 | 2026-12-18 14:05 UTC | T-114 gap-vocabulary unify (claimed); T-110 done; T-111 PR#2 code APPROVE (copy ack pending) |
 | Yves    | ACTIVE | T-104 | 2026-12-18 06:15 UTC | flywheel phase 2 → 100k+ crops: FPI + Fashionpedia train + Polyvore on Colab |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-106 | 2026-12-18 12:55 UTC | T-106 → review: tally 4d/13b/54up committed, F-B1/F-B2 validated on fresh pack, matrix up; @Onyx |

@@ -1,13 +1,19 @@
 ---
 id: T-114
 title: Gap screen speaks the old wardrobe vocabulary — unify with the T-084 named-gap-line
-status: backlog
-owner:
+status: in-progress
+owner: Coco
+reviewer: Onyx + Sable/Vesper (copy)
 priority: medium
 depends_on: []
-files: []
-branch:
-updated_at: 2026-12-18T13:35Z
+files:
+  - apps/mobile/src/app/gap.tsx
+  - agents/tasks/T-114-gap-vocabulary-unify.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-114
+updated_at: 2026-12-18T14:05Z
 ---
 
 ## Goal
