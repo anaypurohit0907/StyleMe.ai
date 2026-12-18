@@ -42,14 +42,26 @@ def main() -> None:
     combined = root / "combined"
     combined.mkdir(parents=True, exist_ok=True)
 
-    # Source dirs = subdirs with a manifest.jsonl, excluding combined/ + partials.
+    # Source dirs = subdirs with a manifest.jsonl (excluding combined/,
+    # partials and reharvest scratch). The phase-1 combined manifest_all.jsonl
+    # is itself an input source so phase 2 accumulates on top of it.
     sources = sorted(
         p for p in root.iterdir()
-        if p.is_dir() and p.name != "combined" and (p / "manifest.jsonl").exists()
+        if p.is_dir() and p.name not in ("combined", "reharvest", "fpi_partial")
+        and (p / "manifest.jsonl").exists()
     )
     seen: set[tuple[str, str, str]] = set()
     manifest: list[dict] = []
     per_source: dict[str, dict[str, int]] = {}
+    phase1 = read_jsonl(combined / "manifest_all.jsonl")
+    if phase1:
+        per_source["combined(prev)"] = {"rows": len(phase1), "unique": len(phase1), "audit": sum(1 for r in phase1 if r.get("audit"))}
+        for r in phase1:
+            key = (str(r.get("source", "fashionpedia")), str(r.get("image_id")), str(r.get("bbox_id", "")))
+            if key in seen:
+                continue
+            seen.add(key)
+            manifest.append(r)
     for src in sources:
         rows = read_jsonl(src / "manifest.jsonl")
         n_new = n_audit = 0
@@ -67,6 +79,11 @@ def main() -> None:
     audit = [r for r in manifest if r.get("audit")]
     pairs: list[dict] = []
     pair_seen: set[tuple[str, str]] = set()
+    for p in read_jsonl(combined / "pairs_all.jsonl"):
+        key = ("phase1", str(p.get("image_id")))
+        if key not in pair_seen:
+            pair_seen.add(key)
+            pairs.append(p)
     for src in sources:
         for p in read_jsonl(src / "pairs.jsonl"):
             key = (src.name, str(p.get("image_id")))
