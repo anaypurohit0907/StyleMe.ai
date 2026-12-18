@@ -32,3 +32,5 @@ Consume the T-104 flywheel dataset (105,747 crops / 20,831 pairs: Fashionpedia 5
 ## Gates (hard)
 
 - Held-out eval reported before any weights merge; pure-TS/ONNX envelope respected; oracle batch-01 16/16+2/2, batch-02 35/35+11/11, sparse 7/7; A/B ≥40%, uniqueness, fuzz; CI/heavy remote only.
+
+- [2026-12-19 01:20 UTC] **Config v1: NO-GO** — held-out AUC **0.889** vs 0.982 gate (63,671 train / 28,752 val pairs; 39,224 crops embedded, T4 486s). Weights NOT exported (honest gate held). Post-mortem: (1) v1 embedded RGBA mask crops via PIL convert("RGB") = **black surrounds**, but the app's `garmentInput` composites over **white** — domain mismatch with deployment; (2) pairs included ~40% audit-flagged junk crops (the exact class T-140's quality gate now routes out). v2 (`00b1857`): white-composite (deployment domain), audit-filtered pairs, plus **production-head cross-eval** on the same val split — decides whether the corpus is intrinsically harder (both heads low) or the retrain underperforms (production high). Run `wren-t141-pair2` live.
