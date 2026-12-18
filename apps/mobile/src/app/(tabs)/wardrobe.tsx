@@ -71,6 +71,8 @@ export default function Wardrobe() {
   const [target, setTarget] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [washingAll, setWashingAll] = useState(false);
+  const [washError, setWashError] = useState<string | null>(null);
   const [slot, setSlot] = useState<(typeof SLOTS)[number]>("all");
   const [status, setStatus] = useState<(typeof STATUSES)[number]>("all");
   const [color, setColor] = useState<(typeof COLORS)[number]>("all");
@@ -141,19 +143,35 @@ export default function Wardrobe() {
   async function allWashed() {
     const ids = garments.filter((g) => g.status === "in_wash").map((g) => g.id);
     if (ids.length === 0) return;
-    await setGarmentStatus(ids, "available");
+    setWashingAll(true);
+    setWashError(null);
+    try {
+      await setGarmentStatus(ids, "available");
+    } catch {
+      // T-133: local status is the user-facing truth — a failed write must
+      // not look like a dead button.
+      setWashError("Couldn't bring everything back — try again.");
+      setWashingAll(false);
+      return;
+    }
     // The worker caps LaundryEvent.garmentIds at 100 (T-037) — chunk so a
     // big wardrobe can't enqueue an event the worker always 400s on.
+    // Queue enqueue is best-effort after the local status succeeded.
     const LAUNDRY_CHUNK = 100;
-    for (let i = 0; i < ids.length; i += LAUNDRY_CHUNK) {
-      await enqueueLaundry({
-        garmentIds: ids.slice(i, i + LAUNDRY_CHUNK),
-        event: "washed",
-        expectedAvailableAt: null,
-        ts: nowMs(),
-      });
+    try {
+      for (let i = 0; i < ids.length; i += LAUNDRY_CHUNK) {
+        await enqueueLaundry({
+          garmentIds: ids.slice(i, i + LAUNDRY_CHUNK),
+          event: "washed",
+          expectedAvailableAt: null,
+          ts: nowMs(),
+        });
+      }
+    } catch {
+      // Queue failure never blocks the local state change; next drain retries.
     }
     await reload();
+    setWashingAll(false);
   }
 
   function clearFilters() {
@@ -216,7 +234,15 @@ export default function Wardrobe() {
         </View>
 
         {washedCount > 0 && (
-          <Btn label={`All washed (${washedCount})`} variant="ghost" onPress={() => void allWashed()} />
+          <>
+            <Btn
+              label={`All washed (${washedCount})`}
+              variant="ghost"
+              onPress={() => void allWashed()}
+              loading={washingAll}
+            />
+            {washError ? <Caption>{washError}</Caption> : null}
+          </>
         )}
 
         {loading ? (
