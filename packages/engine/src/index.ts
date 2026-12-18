@@ -409,5 +409,5 @@ function round3(n: number): number {
   return Math.round(n * 1000) / 1000;
 }
 export { cleanMask, type MaskCleanupResult } from "./mask";
-export { bytesToBase64, createStoredZip, type ZipEntry } from "./zip";
+export { base64ToBytes, bytesToBase64, createStoredZip, readStoredZip, type ZipEntry } from "./zip";
 export { TUNABLES, type EngineTunables } from "./tunables";

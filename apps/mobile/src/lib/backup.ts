@@ -9,8 +9,8 @@ import { File, Paths } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import type { Garment } from "@styleme/schema";
-import { getDb, listGarments, metaGet } from "./db";
-import { bytesToBase64, createStoredZip, type ZipEntry } from "@styleme/engine";
+import { getDb, listGarments, metaGet, metaSet, upsertGarment } from "./db";
+import { bytesToBase64, createStoredZip, readStoredZip, type ZipEntry } from "@styleme/engine";
 
 const SAFE_META_KEYS = [
   "name",
@@ -205,4 +205,114 @@ export function formatBackupSize(bytes: number): string {
   return bytes >= 1024 * 1024
     ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
     : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+function decodeUtf8(bytes: Uint8Array): string {
+  let out = "";
+  let i = 0;
+  while (i < bytes.length) {
+    const a = bytes[i++] ?? 0;
+    if (a < 0x80) {
+      out += String.fromCharCode(a);
+    } else if (a >= 0xc0 && a < 0xe0) {
+      const b = bytes[i++] ?? 0;
+      out += String.fromCharCode(((a & 0x1f) << 6) | (b & 0x3f));
+    } else if (a >= 0xe0 && a < 0xf0) {
+      const b = bytes[i++] ?? 0;
+      const c = bytes[i++] ?? 0;
+      out += String.fromCharCode(((a & 0x0f) << 12) | ((b & 0x3f) << 6) | (c & 0x3f));
+    } else {
+      const b = bytes[i++] ?? 0;
+      const c = bytes[i++] ?? 0;
+      const d = bytes[i++] ?? 0;
+      const cp = ((a & 0x07) << 18) | ((b & 0x3f) << 12) | ((c & 0x3f) << 6) | (d & 0x3f);
+      const s = cp - 0x10000;
+      out += String.fromCharCode(0xd800 + (s >> 10), 0xdc00 + (s & 0x3ff));
+    }
+  }
+  return out;
+}
+
+export interface RestoreResult {
+  garmentCount: number;
+  wearCount: number;
+  photoCount: number;
+  /** Manifest createdAt of the archive that was restored. */
+  restoredFrom: string;
+}
+
+/**
+ * T-123 — the way back. Parses a backup ZIP produced by `exportBackup`,
+ * replaces garments + wear log + whitelisted safe meta, and writes the photo
+ * entries into this install's document directory (photo refs are rewritten
+ * to the current container path — iOS container UUIDs change on reinstall).
+ */
+export async function restoreBackup(zipBytes: Uint8Array): Promise<RestoreResult> {
+  const entries = readStoredZip(zipBytes);
+  const wardrobeBytes = entries.get("wardrobe.json");
+  if (!wardrobeBytes) throw new Error("wardrobe.json missing from archive");
+  let payload: BackupPayload;
+  try {
+    payload = JSON.parse(decodeUtf8(wardrobeBytes)) as BackupPayload;
+  } catch {
+    throw new Error("wardrobe.json is not valid JSON");
+  }
+  if (!payload || payload.manifest?.app !== "StyleMe" || payload.manifest.schemaVersion !== 1) {
+    throw new Error("not a StyleMe backup (or a newer schema version)");
+  }
+  if (!Array.isArray(payload.garments) || !Array.isArray(payload.wearLog)) {
+    throw new Error("backup is missing garments or wear log");
+  }
+
+  const docDir = FileSystem.documentDirectory;
+  if (!docDir) throw new Error("no document directory");
+  const photoDir = `${docDir}garments/`;
+  await FileSystem.makeDirectoryAsync(photoDir, { intermediates: true }).catch(() => {});
+
+  const baseName = (uri: string): string => uri.split("/").pop() ?? "";
+  const garments: Garment[] = payload.garments.map((g) => ({
+    ...g,
+    photoRef: g.photoRef ? `${photoDir}${baseName(g.photoRef)}` : g.photoRef,
+    originalRef: g.originalRef ? `${photoDir}${baseName(g.originalRef)}` : g.originalRef,
+  }));
+
+  let photoCount = 0;
+  for (const photo of payload.manifest.photos ?? []) {
+    const data = entries.get(photo.file);
+    if (!data) continue;
+    const g = garments.find((x) => x.id === photo.garmentId);
+    const ref = g ? (photo.kind === "cutout" ? g.photoRef : g.originalRef) : null;
+    if (!ref) continue;
+    try {
+      await new File(ref).write(data);
+      photoCount++;
+    } catch {
+      // One photo write failure must not abort the restore.
+    }
+  }
+
+  const db = await getDb();
+  await db.runAsync("DELETE FROM garments");
+  await db.runAsync("DELETE FROM wear_log");
+  for (const g of garments) await upsertGarment(g);
+  for (const row of payload.wearLog) {
+    await db.runAsync(
+      "INSERT INTO wear_log (garment_ids, worn_at, occasion, ts) VALUES (?, ?, ?, ?)",
+      row.garment_ids,
+      row.worn_at,
+      row.occasion ?? null,
+      row.ts,
+    );
+  }
+  for (const key of SAFE_META_KEYS) {
+    const value = payload.meta?.[key];
+    if (typeof value === "string") await metaSet(key, value);
+  }
+
+  return {
+    garmentCount: garments.length,
+    wearCount: payload.wearLog.length,
+    photoCount,
+    restoredFrom: payload.manifest.createdAt,
+  };
 }
