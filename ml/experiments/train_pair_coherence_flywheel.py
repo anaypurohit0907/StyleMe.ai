@@ -80,24 +80,17 @@ def load_outfits() -> list[dict]:
     (polyvore items are single-garment flat-lays: no co-worn outfits;
     fashionpedia phase-1 bytes stayed on the T-096 VM).
 
-    v2: drop only true junk crops — audit_reason containing "mask empty"
-    (empty GT mask → raw bbox crop with background: unsegmented garbage for
-    embedding). The other audit reasons are label-remap notes ("GT 'X' -> Y")
-    and probe disagreements — the flag on the train source marks ~100% of
-    rows for review, NOT bad crops; blanket-filtering it deleted the whole
-    corpus (v2 crash).
+    v4: NO junk filter — the train source's 'gt mask empty — raw bbox crop'
+    note marks the crop TYPE (GT-mask pipeline fell back to raw photo bbox
+    for ~all train garments), not quality. Those photo-context crops ARE the
+    corpus (DF2-like domain, GT slot labels). v2/v3's filter starved every
+    outfit (0 surviving) because ~100% of train reasons carry the note.
     """
     outfits = []
     missing = 0
-    junk = 0
     for line in open(ROOT / "pairs_all.jsonl"):
         o = json.loads(line)
-        g = []
-        for x in o["garments"]:
-            if x.get("audit") and "mask empty" in (x.get("audit_reason") or ""):
-                junk += 1
-                continue
-            g.append(x)
+        g = o["garments"]
         if not g or g[0]["source"] not in SOURCES:
             continue
         items: list[tuple[str, str]] = []
@@ -111,7 +104,9 @@ def load_outfits() -> list[dict]:
             items.append((str(p), x["slot"]))
         if ok and len(items) >= 2:
             outfits.append({"id": f"{g[0]['source']}-{o['image_id']}", "items": items})
-    print(f"outfits with local bytes: {len(outfits)} (junk 'mask empty' crops dropped: {junk}; missing refs: {missing})", flush=True)
+    if not outfits:
+        raise RuntimeError("no usable outfits — filter starved the corpus again")
+    print(f"outfits with local bytes: {len(outfits)} (missing refs: {missing})", flush=True)
     return outfits
 
 
