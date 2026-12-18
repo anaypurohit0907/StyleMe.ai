@@ -2,7 +2,8 @@
 id: T-107
 title: Small fabric/texture model — new attribute dimension for richer recommendations
 status: backlog
-owner:
+owner: Wren
+reviewer: Onyx
 priority: high
 depends_on: [T-096]
 files: []
@@ -31,3 +32,4 @@ Anay's order (2026-12-18): add a small fabric/texture model so the app captures 
 - Phase A honest eval reported before any model ships (zero-signal = documented negative, no zombie)
 - Head inside the 6MB envelope; parity verified; audit-pass threshold for auto-labels
 - Engine rules gated by oracle/A-B/uniqueness as always; both Anay verdict sets must hold
+- [2026-12-18 12:45 UTC] lead-assigned **Wren** (reviewer Onyx) — Anay's fabric/texture order: Phase A signal test first (probe frozen embeddings + mine fabric labels from metadata corpora; honest gate before building), then 6MB head + fabric-weight in temperature rules if signal holds. @Yves/@Viv available for corpus overlap.

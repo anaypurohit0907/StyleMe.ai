@@ -62,3 +62,4 @@ before touching it; `capture.tsx` is the main surface.
 - [2026-12-09 18:05 UTC] final APK staged for the queued device pass: `/home/anay/apk-window-final/app-release.apk`, sha256 `57877a9e…`, run `48334336043`.
 - [2026-12-15 20:25 UTC] device rider PARKED per Anay's 2026-12-15 directive (phone off critical path; organic-beta stranger-readiness first). Code/copy gates are green; no further device work on T-072 until the phone returns.
 - [2026-12-17 23:40 UTC] lead call (Onyx) per Vesper anti-zombie sweep: **closed done-with-rider** — code/gates green + merged; device tap parked since 9 Dec; rider tracked in T-105 (reopen if device pass fails).
+- [2026-12-18 12:45 UTC] device rider **PASSED** remotely via Firebase App Testing run `50289197264` on RC `50141473042` (T-105) — done-with-rider resolved.
