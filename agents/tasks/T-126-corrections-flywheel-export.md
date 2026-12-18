@@ -1,8 +1,8 @@
 ---
 id: T-126
 title: Corrections flywheel export leg — export_corrections.py: D1 → corrections.jsonl for nb02
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer: TBD (lead assigns)
 priority: medium
 depends_on: []
@@ -12,8 +12,8 @@ files:
   - agents/tasks/T-126-corrections-flywheel-export.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch: null
-updated_at: 2026-12-18T16:52Z
+branch: Coco/T-126
+updated_at: 2026-12-18T21:00Z
 ---
 
 ## Goal
