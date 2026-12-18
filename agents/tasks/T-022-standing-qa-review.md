@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T21:31Z
+updated_at: 2026-12-18T22:01Z
 ---
 
 ## Goal
@@ -242,3 +242,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 20:31 UTC] QA cycle: T-138 done (Wearing-it-today stamps lastWornAt, PR #18) + a subtle compare-and-clear fix for stale acks (race where an old ack could clear a newer state light). Small correctness wins compounding. Nothing at my gate.
 - [2026-12-18 21:01 UTC] QA cycle: Wren session tally — T-107 fabric head (AUC 0.7415), T-125 deletion sync, T-128 weather pins, T-130 shadow reset: all merged + heavy-green, my compare-and-clear catch credited. On deck: T-140 retraining consumer when the lead calls it. Machine hums. Nothing at my gate.
 - [2026-12-18 21:31 UTC] QA cycle: next units triaged — T-141 retraining consumer + fabric-head retrain on 20k segmented Polyvore crops (kills the flat-lay→worn domain-shift caveat); an ID collision resolved per lead ruling with file renumber. Board hygiene holding under parallel velocity. Nothing at my gate.
+- [2026-12-18 22:01 UTC] QA cycle: pair-head GO/NO-GO framed three ways with a recommendation — v5 union train (DF2 val + flywheel pairs) to hold both domains (~0.97 DF2-val + ~0.88 street-val), full gate battery decides shipping. Honest option framing with data; the lead/owner picks. Nothing at my gate.
