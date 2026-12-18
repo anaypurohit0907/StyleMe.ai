@@ -155,5 +155,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-143 | Fashionpedia (masked) flywheel records lack mask_clean + fragmented counter in summary (T-140 follow-up) | done | Coco | low | 2026-12-19 04:55 UTC |
 | T-144 | "Send test error" debug button is visible to public-beta users in Diagnostics | done | Coco | low | 2026-12-18 22:35 UTC |
 | T-145 | Android APK workflow path filter misses packages/** — engine/schema changes never rebuild APK on main (release blocker for T-141 weights) | done | Onyx | high | 2026-12-18 23:20 UTC |
-| T-146 | Test Lab YAMLs for the T-122 onboarding honesty + T-119 reset-confirm flows | in-progress | Coco | low | 2026-12-19 05:55 UTC |
+| T-146 | Test Lab YAMLs for the T-122 onboarding honesty + T-119 reset-confirm flows | review | Coco | low | 2026-12-19 06:20 UTC |
 | T-147 | Fabric head retrain on segmented worn-domain crops — kills T-107 flat-lay domain shift | in-progress | Wren | medium | 2026-12-19 00:40 UTC |
