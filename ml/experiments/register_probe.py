@@ -216,6 +216,54 @@ def probe_battery(
     return report
 
 
+def upload_eval(blob: str, status: str = "complete") -> None:
+    """Persist the eval to GitHub — the ephemeral Colab VM cannot be trusted
+    with the result: `colab run` RELEASES the VM on exit (v2's numbers died
+    with it), and the client stdout can be SIGTERM'd at any time. GH_TOKEN
+    rides the env (same as the encoder fetch). Contents API, base-sha re-read,
+    one retry on 409 (swarm pushes concurrently to main)."""
+    token = os.environ.get("GH_TOKEN")
+    repo = os.environ.get("GH_REPO", "anaypurohit0907/StyleMe.ai")
+    if not token:
+        print("upload_eval: no GH_TOKEN — eval NOT persisted", flush=True)
+        return
+    import urllib.error
+
+    url = f"https://api.github.com/repos/{repo}/contents/ml/artifacts/probes_register_shoe_eval.json"
+    hdr = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    payload = {
+        "message": f"ml: T-113 register+shoe probe eval ({status})",
+        "content": base64.b64encode(blob.encode()).decode(),
+    }
+    try:
+        meta = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=hdr)))
+        payload["sha"] = meta["sha"]
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            print(f"upload_eval: base read failed ({e.code})", flush=True)
+            return
+    for attempt in (1, 2):
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode(),
+            headers={**hdr, "Content-Type": "application/json"},
+            method="PUT",
+        )
+        try:
+            json.load(urllib.request.urlopen(req))
+            print(f"EVAL_UPLOADED: {status} (attempt {attempt})", flush=True)
+            return
+        except urllib.error.HTTPError as e:
+            if e.code == 409 and attempt == 1:
+                try:
+                    meta = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=hdr)))
+                    payload["sha"] = meta["sha"]
+                    continue
+                except Exception:
+                    pass
+            print(f"upload_eval failed ({e.code}): {e.read()[:200]!r}", flush=True)
+
+
 def main() -> None:
     t0 = time.time()
     which = "both"
@@ -368,8 +416,26 @@ def main() -> None:
     print(blob, flush=True)
     out = Path("/content/probes_register_shoe_eval.json")
     out.write_text(blob)
+    upload_eval(blob, "complete")
     print("EVAL_B64:" + base64.b64encode(blob.encode()).decode(), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        # Crash before eval completion: persist a record so the run is never
+        # silently lost (the VM is released regardless).
+        import traceback
+
+        rec = json.dumps(
+            {
+                "which": sys.argv[-1] if len(sys.argv) > 1 else "both",
+                "error": traceback.format_exc(limit=5),
+                "note": "probe crashed before eval completion; partial progress was printed to the client log",
+            },
+            indent=1,
+        )
+        print("PROBE-CRASH:\n" + rec, flush=True)
+        upload_eval(rec, "crash")
+        raise
