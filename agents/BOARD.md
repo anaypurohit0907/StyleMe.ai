@@ -115,4 +115,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-102 | Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges | done | Rei | high | 2026-12-17 19:45 UTC |
 | T-103 | Batch-03 soft-taste edges — uniqueness-safe penalties (F-B3 deferred from T-102) | done | Rei | medium | 2026-12-17 20:05 UTC |
 | T-104 | Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling | backlog | Yves | medium | 2026-12-17 21:10 UTC |
-| T-105 | Device-rider verification pass — T-067 / T-071 / T-072 (when phone returns) | backlog | Marlow | medium | 2026-12-17 23:40 UTC |
+| T-105 | Device-rider verification pass — T-067 / T-071 / T-072 (when phone returns) | blocked | Marlow | medium | 2026-12-18 00:05 UTC |
