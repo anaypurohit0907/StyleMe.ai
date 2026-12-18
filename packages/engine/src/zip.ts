@@ -123,3 +123,80 @@ export function bytesToBase64(bytes: Uint8Array): string {
   }
   return out;
 }
+
+/** Base64 decoder for reading a backup ZIP picked through SAF (T-123). */
+export function base64ToBytes(input: string): Uint8Array {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  const clean = input.replace(/[^A-Za-z0-9+/=]/g, "");
+  const lookup = new Int16Array(128).fill(-1);
+  for (let i = 0; i < alphabet.length; i++) lookup[alphabet.charCodeAt(i)] = i;
+  const padding = clean.endsWith("==") ? 2 : clean.endsWith("=") ? 1 : 0;
+  const out = new Uint8Array(Math.max(0, Math.floor((clean.length * 3) / 4) - padding));
+  let o = 0;
+  for (let i = 0; i < clean.length; i += 4) {
+    const a = lookup[clean.charCodeAt(i)] ?? -1;
+    const b = lookup[clean.charCodeAt(i + 1)] ?? -1;
+    const c = lookup[clean.charCodeAt(i + 2)] ?? -1;
+    const d = lookup[clean.charCodeAt(i + 3)] ?? -1;
+    const n = ((a & 63) << 18) | ((b & 63) << 12) | ((c & 63) << 6) | (d & 63);
+    if (o < out.length) out[o++] = (n >> 16) & 255;
+    if (o < out.length) out[o++] = (n >> 8) & 255;
+    if (o < out.length) out[o++] = n & 255;
+  }
+  return out;
+}
+
+/**
+ * Minimal stored-ZIP reader — the inverse of `createStoredZip` (T-123 backup
+ * restore). Reads the end-of-central-directory, walks the central directory,
+ * slices each local entry, and verifies its CRC. Stored entries only: a
+ * deflated archive (made by another tool) is rejected with a clear error.
+ */
+export function readStoredZip(bytes: Uint8Array): Map<string, Uint8Array> {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const fail = (why: string): never => {
+    throw new Error(`Unsupported backup archive: ${why}`);
+  };
+  if (bytes.length < 22) fail("too small to be a zip");
+  // End-of-central-directory: scan backward over the (usually empty) comment.
+  let eocd = -1;
+  const floor = Math.max(0, bytes.length - 22 - 65535);
+  for (let i = bytes.length - 22; i >= floor; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) fail("no end-of-central-directory");
+  const count = view.getUint16(eocd + 10, true);
+  const centralOffset = view.getUint32(eocd + 16, true);
+  const entries = new Map<string, Uint8Array>();
+  let at = centralOffset;
+  for (let n = 0; n < count; n++) {
+    if (at + 46 > bytes.length || view.getUint32(at, true) !== 0x02014b50) {
+      fail("bad central directory");
+    }
+    const method = view.getUint16(at + 10, true);
+    const crc = view.getUint32(at + 16, true);
+    const size = view.getUint32(at + 24, true);
+    const nameLen = view.getUint16(at + 28, true);
+    const extraLen = view.getUint16(at + 30, true);
+    const commentLen = view.getUint16(at + 32, true);
+    const localOffset = view.getUint32(at + 42, true);
+    let name = "";
+    for (let i = 0; i < nameLen; i++) name += String.fromCharCode(bytes[at + 46 + i] ?? 0);
+    at += 46 + nameLen + extraLen + commentLen;
+    if (method !== 0) fail(`entry "${name}" is compressed (method ${method})`);
+    if (localOffset + 30 > bytes.length || view.getUint32(localOffset, true) !== 0x04034b50) {
+      fail(`bad local header for "${name}"`);
+    }
+    const lNameLen = view.getUint16(localOffset + 26, true);
+    const lExtraLen = view.getUint16(localOffset + 28, true);
+    const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+    if (dataStart + size > bytes.length) fail(`truncated entry "${name}"`);
+    const data = bytes.slice(dataStart, dataStart + size);
+    if (crc32(data) !== crc) fail(`CRC mismatch for "${name}"`);
+    entries.set(name, data);
+  }
+  return entries;
+}

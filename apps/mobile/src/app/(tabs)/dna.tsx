@@ -22,7 +22,9 @@ import { getVisionTagger } from "@/lib/vision";
 import { segmentGarment } from "@/lib/segment";
 import { errorText, log, logError, withTimeout } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
-import { exportBackup, formatBackupSize } from "@/lib/backup";
+import { exportBackup, formatBackupSize, restoreBackup } from "@/lib/backup";
+import * as FileSystem from "expo-file-system/legacy";
+import { base64ToBytes } from "@styleme/engine";
 
 const ITEM_TIMEOUT = 120_000;
 
@@ -90,6 +92,9 @@ export default function DNA() {
   const [backupBusy, setBackupBusy] = useState(false);
   const [backupMessage, setBackupMessage] = useState("");
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const [restoreCandidate, setRestoreCandidate] = useState<{ uri: string; name: string } | null>(null);
+  const [confirmingRestore, setConfirmingRestore] = useState(false);
   const [funnel, setFunnel] = useState<Partial<Record<FunnelEvent, number>>>({});
   const [city, setCity] = useState("");
   const [cityDraft, setCityDraft] = useState("");
@@ -261,6 +266,77 @@ export default function DNA() {
     }
   }
 
+  async function pickRestore() {
+    setBackupMessage("");
+    try {
+      const permission = await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
+      if (!permission.granted) return;
+      const listing = await FileSystem.readDirectoryAsync(permission.directoryUri);
+      const candidates = listing
+        .map((uri) => {
+          const raw = uri.split("/").pop() ?? "";
+          let name = raw;
+          try {
+            name = decodeURIComponent(raw);
+          } catch {
+            // keep raw
+          }
+          return { uri, name: name.split(":").pop() ?? name };
+        })
+        .filter((f) => /^styleme-backup-.*\.zip$/i.test(f.name))
+        .sort((a, b) => b.name.localeCompare(a.name));
+      if (candidates.length === 0) {
+        setBackupMessage("No StyleMe backup found in that folder.");
+        return;
+      }
+      setRestoreCandidate(candidates[0]!);
+      setConfirmingRestore(true);
+    } catch (err) {
+      logError("backup", `restore pick failed: ${errorText(err)}`);
+      setBackupMessage("Couldn't open that folder — try again. Details are in the scan log.");
+    }
+  }
+
+  async function doRestore() {
+    const candidate = restoreCandidate;
+    setConfirmingRestore(false);
+    setRestoreCandidate(null);
+    if (!candidate) return;
+    setRestoring(true);
+    setBackupMessage("");
+    try {
+      const b64 = await FileSystem.readAsStringAsync(candidate.uri, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+      const result = await restoreBackup(base64ToBytes(b64));
+      log(
+        "backup",
+        `restored ${result.garmentCount} garments, ${result.photoCount} photos, ${result.wearCount} wears from ${result.restoredFrom}`,
+      );
+      setBackupMessage(
+        `Restored ${result.garmentCount} pieces, ${result.photoCount} photos, ${result.wearCount} wears.`,
+      );
+      // Refresh the DNA screen from the restored local state.
+      const [next, counts, storedCity, garments] = await Promise.all([
+        loadPrefs(),
+        getFunnel(),
+        metaGet("city"),
+        listGarments(),
+      ]);
+      setPrefs(next);
+      setFunnel(counts);
+      setCity(storedCity ?? "");
+      setHasGarments(garments.length > 0);
+    } catch (err) {
+      logError("backup", `restore failed: ${errorText(err)}`);
+      setBackupMessage(
+        "Couldn't restore that backup — it may be damaged or from a newer version. Details are in the scan log.",
+      );
+    } finally {
+      setRestoring(false);
+    }
+  }
+
   function closeCityEditor() {
     setCityEditing(false);
     setCityDraft("");
@@ -415,10 +491,16 @@ export default function DNA() {
         <Card style={{ gap: space.s }}>
           <Caption>Your closet lives on this phone.</Caption>
           <Btn label="Save a backup" onPress={() => void saveBackup()} loading={backupBusy} />
+          <Btn
+            label="Restore from backup"
+            variant="ghost"
+            onPress={() => void pickRestore()}
+            loading={restoring}
+          />
           {backupMessage ? <Caption>{backupMessage}</Caption> : null}
           <Caption>
-            Local insurance, not sync. Restore by copying the backup back on this phone after a
-            reinstall.
+            Local insurance, not sync. Restore from a backup after a reinstall — it replaces what&apos;s
+            on this phone.
           </Caption>
         </Card>
 
@@ -461,6 +543,18 @@ export default function DNA() {
         danger
         onConfirm={() => void reset()}
         onCancel={() => setConfirmingReset(false)}
+      />
+      <Confirm
+        visible={confirmingRestore}
+        title="Restore from backup?"
+        body={`This replaces your wardrobe, photos, wear history, and learned taste on this phone with ${restoreCandidate?.name ?? "the backup"}.`}
+        confirmLabel="Restore"
+        danger
+        onConfirm={() => void doRestore()}
+        onCancel={() => {
+          setConfirmingRestore(false);
+          setRestoreCandidate(null);
+        }}
       />
     </Screen>
   );
