@@ -57,35 +57,52 @@ MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 SLOT_CONF_MIN = 0.5
 
-# Fashionpedia fine-grained category -> our 6-slot taxonomy. GT is the audit
-# side only: a disagreement between GT slot and tagger slot is a queue flag,
-# never a silent override.
-GT_SLOT_MAP: dict[str, str] = {
-    "shirt, blouse": "top",
-    "top, t-shirt, sweatshirt": "top",
-    "sweater": "top",
-    "cardigan": "outerwear",
-    "jacket": "outerwear",
-    "vest": "outerwear",
-    "pants": "bottom",
-    "shorts": "bottom",
-    "skirt": "bottom",
-    "dress": "dress",
-    "romper": "dress",
-    "coat": "outerwear",
-    "gloves": "accessory",
-    "scarf": "accessory",
-    "sock": "accessory",
-    "tights, leggings": "bottom",
-    "shoe": "shoes",
-    "bag, wallet": "accessory",
-    "hat": "accessory",
-    "tie": "accessory",
-    "belt": "accessory",
-    "sunglasses": "accessory",
-    "headband, head covering, hair accessory": "accessory",
-    "jewelry": "accessory",
+# Fashionpedia category -> our 6-slot taxonomy. GT is the audit side only:
+# a disagreement between GT slot and tagger slot is a queue flag, never a
+# silent override. Two shapes exist: raw parquet rows carry int ids from
+# test.json (0-28 garments; 29-45 are part annotations — sleeve, pocket,
+# neckline — skipped), HF `detection-datasets/fashionpedia` carries class
+# names (same map as notebook 04). Unknown names are parts -> skip.
+GT_SLOT_MAP_INT: dict[int, str] = {
+    0: "top", 1: "top", 2: "top", 3: "top",           # shirt/top/sweater/cardigan
+    4: "outerwear", 5: "outerwear", 9: "outerwear", 12: "outerwear",  # jacket/vest/coat/cape
+    6: "bottom", 7: "bottom", 8: "bottom", 21: "bottom",  # pants/shorts/skirt/tights
+    10: "dress", 11: "dress",                          # dress/jumpsuit
+    23: "shoes",
+    13: "accessory", 14: "accessory", 15: "accessory", 16: "accessory",
+    17: "accessory", 18: "accessory", 19: "accessory", 20: "accessory",
+    22: "accessory", 24: "accessory", 25: "accessory", 26: "accessory",
+    27: "accessory", 28: "accessory",
 }
+GT_SLOT_MAP_NAME: dict[str, str] = {
+    "shirt, blouse": "top", "top, t-shirt, sweatshirt": "top", "sweater": "top",
+    "cardigan": "top",
+    "jacket": "outerwear", "vest": "outerwear", "coat": "outerwear", "cape": "outerwear",
+    "pants": "bottom", "shorts": "bottom", "skirt": "bottom",
+    "dress, jumpsuit": "dress", "dress": "dress", "jumpsuit": "dress",
+    "shoe": "shoes",
+    "bag, wallet": "accessory", "belt": "accessory", "glasses": "accessory",
+    "hat": "accessory", "headband, head covering, hair accessory": "accessory",
+    "tie": "accessory", "glove": "accessory", "watch": "accessory",
+    "scarf": "accessory", "umbrella": "accessory",
+    "tights, stockings": "bottom", "sock": "accessory", "leg warmer": "accessory",
+}
+
+
+def resolve_gt(cat: object) -> tuple[str | None, bool]:
+    """(gt_slot, is_garment). Parts/unknown -> (None, False) = skip the crop."""
+    if not isinstance(cat, str):
+        try:
+            cat_int = int(cat)  # numpy int / int
+        except Exception:  # noqa: BLE001
+            return None, False
+        if cat_int in GT_SLOT_MAP_INT:
+            return GT_SLOT_MAP_INT[cat_int], True
+        return None, False  # 29-45 = part annotations
+    name = str(cat)
+    if name in GT_SLOT_MAP_NAME:
+        return GT_SLOT_MAP_NAME[name], True
+    return None, False  # unknown / part name
 
 
 def log(msg: str) -> None:
@@ -102,13 +119,19 @@ class Tagger:
         import onnxruntime as ort
 
         self.ort = ort
-        self.sess = ort.InferenceSession(str(ART / "mobileclip_s1_image.onnx"), providers=["CPUExecutionProvider"])
+        providers = (
+            ["CUDAExecutionProvider", "CPUExecutionProvider"]
+            if "CUDAExecutionProvider" in ort.get_available_providers()
+            else ["CPUExecutionProvider"]
+        )
+        self.providers = providers
+        self.sess = ort.InferenceSession(str(ART / "mobileclip_s1_image.onnx"), providers=providers)
         self.input_name = self.sess.get_inputs()[0].name
         self.prompt_emb = np.load(ART / "prompt_embeddings.npy").astype(np.float32)
         self.taxonomy = json.loads((ART / "taxonomy.json").read_text())
         self.probes = json.loads((ART / "probes.json").read_text())
-        self.slot_session = ort.InferenceSession(str(ART / "slot_product_mobilenet.onnx"), providers=["CPUExecutionProvider"])
-        self.subtype_session = ort.InferenceSession(str(ART / "subtype_mobilenet.onnx"), providers=["CPUExecutionProvider"])
+        self.slot_session = ort.InferenceSession(str(ART / "slot_product_mobilenet.onnx"), providers=providers)
+        self.subtype_session = ort.InferenceSession(str(ART / "subtype_mobilenet.onnx"), providers=providers)
         self.slot_meta = json.loads((ART / "slot_product_mobilenet.json").read_text())
         self.subtype_meta = json.loads((ART / "subtype_mobilenet.json").read_text())
         import yaml
@@ -213,16 +236,25 @@ def label_crop(tagger: Tagger, im: Image.Image) -> dict:
     }
 
 
-def audit_reason(label: dict, gt_category: str) -> str | None:
-    """Confidence gate + disagreement audit (guardrail: never auto-trust)."""
+def audit_reason(label: dict, gt_category: object, gt_slot: str | None = None) -> str | None:
+    """Confidence gate + disagreement audit (guardrail: never auto-trust).
+
+    T-104: when a GT slot exists it is the authoritative disagreement signal
+    (head != GT is the queue). The slot PROBE is noisy on flat-lay crops
+    (FPI smoke: probe==GT 28%, head==GT 92% — probe predicted dress/accessory
+    for everything), so probe-vs-head alone only flags when there is no GT
+    (worn/no-GT crops, where it caught the scarf->dress mislabels).
+    """
     reasons: list[str] = []
     if label["slot_conf"] < SLOT_CONF_MIN:
         reasons.append(f"slot conf {label['slot_conf']} < {SLOT_CONF_MIN}")
-    if label["slot_probe"] and label["slot_probe"] != label["slot"]:
+    if gt_slot is None:
+        gt_slot, _ = resolve_gt(gt_category)
+    if gt_slot:
+        if gt_slot != label["slot"]:
+            reasons.append(f"GT '{gt_category}' -> {gt_slot} != head {label['slot']}")
+    elif label["slot_probe"] and label["slot_probe"] != label["slot"]:
         reasons.append(f"probe slot {label['slot_probe']} != head {label['slot']}")
-    gt_slot = GT_SLOT_MAP.get(gt_category)
-    if gt_slot and gt_slot != label["slot"]:
-        reasons.append(f"GT '{gt_category}' -> {gt_slot} != head {label['slot']}")
     return "; ".join(reasons) if reasons else None
 
 
@@ -305,6 +337,10 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
         n_bbox = len(objs["bbox_id"])
         garments: list[dict] = []
         for j in range(n_bbox):
+            gt_slot, is_garment = resolve_gt(objs["category"][j])
+            if not is_garment:
+                n_skipped += 1  # part annotation (sleeve, pocket…) or unknown
+                continue
             try:
                 cropped = crop_garment(img, objs["bbox"][j], objs["segmentation"][j])
             except Exception:  # noqa: BLE001 — one bad bbox must not sink the image
@@ -315,7 +351,7 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
                 continue
             crop, masked = cropped
             label = label_crop(tagger, crop)
-            reason = audit_reason(label, str(objs["category"][j]))
+            reason = audit_reason(label, objs["category"][j], gt_slot)
             if not masked:
                 reason = (reason + "; " if reason else "") + "gt mask empty — raw bbox crop"
             bbox_id = str(objs["bbox_id"][j])
@@ -369,21 +405,352 @@ def process_fashionpedia(tagger: Tagger, out: Path, limit: int, offset: int) -> 
     log(f"done — {n_crops} crops, {n_audit} audit; outputs in {out}")
 
 
+# ---------------------------------------------------------------------------
+# FPI source — Fashion Product Images flat-lays (T-104)
+# ---------------------------------------------------------------------------
+
+FPI_CAT_SLOT: dict[str, str] = {
+    "shoes": "shoes",
+    "jewellery": "accessory",
+    "bags": "accessory",
+    "tops": "top",
+    "bottoms": "bottom",
+    "all-body": "dress",
+    "outerwear": "outerwear",
+    "sunglasses": "accessory",
+    "accessories": "accessory",
+    "hats": "accessory",
+    "scarves": "accessory",
+}
+
+
+def fpi_slot_of(row: dict) -> str | None:
+    """Same mapping as ml/experiments/train_slot_product.py slot_of."""
+    sub = str(row.get("subCategory", ""))
+    at = str(row.get("articleType", ""))
+    master = str(row.get("masterCategory", ""))
+    if master == "Footwear":
+        return "shoes"
+    if master == "Accessories":
+        return "accessory"
+    if at in ("Dresses", "Sarees"):
+        return "dress"
+    if at in ("Jackets", "Rain Jacket"):
+        return "outerwear"
+    if sub == "Topwear":
+        return "top"
+    if sub == "Bottomwear":
+        return "bottom"
+    return None
+
+
+def process_fpi(tagger: Tagger, out: Path, limit: int, offset: int) -> None:
+    """Flat-lay images: full-image crop (single garment), GT slot from styles.csv."""
+    import csv
+
+    out.mkdir(parents=True, exist_ok=True)
+    crops_dir = out / "crops"
+    crops_dir.mkdir(exist_ok=True)
+    manifest_path = out / "manifest.jsonl"
+    audit_path = out / "audit.jsonl"
+    done_path = out / "done.txt"
+    done = set(done_path.read_text().splitlines()) if done_path.exists() else set()
+    m_rows: list[str] = manifest_path.read_text().splitlines() if manifest_path.exists() else []
+    a_rows: list[str] = audit_path.read_text().splitlines() if audit_path.exists() else []
+    n_crops = n_audit = n_skipped = 0
+    t0 = time.time()
+
+    base = ROOT / "data" / "fashion-product"
+    img_dir = base / "images"
+    rows: list[dict] = []
+    with (base / "styles.csv").open(newline="", encoding="utf-8", errors="ignore") as fh:
+        for row in csv.DictReader(fh):
+            slot = fpi_slot_of(row)
+            if slot is None:
+                continue
+            if not (img_dir / f"{row['id']}.jpg").exists():
+                continue
+            row["_slot"] = slot
+            rows.append(row)
+    if offset:
+        rows = rows[offset:]
+    if limit:
+        rows = rows[:limit]
+    for i, row in enumerate(rows):
+        image_id = str(row["id"])
+        if image_id in done:
+            continue
+        try:
+            img = Image.open(img_dir / f"{image_id}.jpg").convert("RGB")
+        except Exception:  # noqa: BLE001 — corrupt file: skip
+            n_skipped += 1
+            continue
+        crop = img.resize((SIZE, SIZE), Image.BICUBIC)
+        label = label_crop(tagger, crop)
+        reason = audit_reason(label, str(row.get("articleType", "")), row["_slot"])
+        rel = f"crops/{image_id}.png"
+        crop.save(crops_dir / f"{image_id}.png", format="PNG")
+        record = {
+            "source": "fpi",
+            "image_id": image_id,
+            "gt_category": f"{row.get('masterCategory','')}/{row.get('subCategory','')}/{row.get('articleType','')}",
+            "gt_slot": row["_slot"],
+            **label,
+            "audit": bool(reason),
+            "audit_reason": reason,
+            "crop": rel,
+        }
+        m_rows.append(json.dumps(record))
+        if reason:
+            a_rows.append(json.dumps(record))
+            n_audit += 1
+        n_crops += 1
+        done.add(image_id)
+        if (i + 1) % 100 == 0:
+            done_path.write_text("\n".join(sorted(done)) + "\n")
+            manifest_path.write_text("\n".join(m_rows) + "\n")
+            audit_path.write_text("\n".join(a_rows) + "\n")
+            if (i + 1) % 1000 == 0:
+                log(f"[{i + 1}/{len(rows)}] {n_crops} crops, {n_audit} audit, {time.time() - t0:.0f}s")
+    done_path.write_text("\n".join(sorted(done)) + "\n")
+    manifest_path.write_text("\n".join(m_rows) + "\n")
+    audit_path.write_text("\n".join(a_rows) + "\n")
+    total_crops = len(m_rows)
+    total_audit = len(a_rows)
+    summary = (
+        f"# T-104 flywheel — fpi flat-lays\n\n"
+        f"- images done: {len(done)} (skipped {n_skipped} unreadable)\n"
+        f"- crops: {total_crops} (this chunk {n_crops})\n"
+        f"- audit queue: {total_audit} ({100 * total_audit / max(1, total_crops):.1f}%)\n"
+        f"- runtime: {time.time() - t0:.0f}s\n"
+        f"- license: non-commercial (eval/research use only)\n"
+    )
+    (out / "summary.md").write_text(summary)
+    log(summary)
+    log(f"done — {n_crops} crops, {n_audit} audit; outputs in {out}")
+
+
+# ---------------------------------------------------------------------------
+# Fashionpedia train — HF streaming (T-104)
+# ---------------------------------------------------------------------------
+
+def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: int) -> None:
+    """HF detection-datasets/fashionpedia train split, streamed (no full download)."""
+    from datasets import load_dataset
+    from itertools import islice
+
+    out.mkdir(parents=True, exist_ok=True)
+    crops_dir = out / "crops"
+    crops_dir.mkdir(exist_ok=True)
+    manifest_path = out / "manifest.jsonl"
+    pairs_path = out / "pairs.jsonl"
+    audit_path = out / "audit.jsonl"
+    done_path = out / "done.txt"
+    done = set(done_path.read_text().splitlines()) if done_path.exists() else set()
+    m_rows: list[str] = manifest_path.read_text().splitlines() if manifest_path.exists() else []
+    a_rows: list[str] = audit_path.read_text().splitlines() if audit_path.exists() else []
+    p_rows: list[str] = pairs_path.read_text().splitlines() if pairs_path.exists() else []
+    n_crops = n_audit = n_skipped = 0
+    t0 = time.time()
+
+    ds = load_dataset("detection-datasets/fashionpedia", split="train", streaming=True)
+    names = ds.features["objects"]["category"].feature.names
+    stream = islice(ds, offset, offset + limit if limit else None)
+    for i, ex in enumerate(stream):
+        image_id = str(ex.get("image_id", f"train_{offset + i}"))
+        if image_id in done:
+            continue
+        raw = ex["image"]
+        img = raw.convert("RGB") if isinstance(raw, Image.Image) else Image.open(io.BytesIO(raw)).convert("RGB")
+        objs = ex.get("objects") or {}
+        bboxes = objs.get("bbox") or []
+        cats = objs.get("category") or []
+        segs = objs.get("segmentation") or [None] * len(bboxes)
+        garments: list[dict] = []
+        for j in range(len(bboxes)):
+            cat_id = cats[j] if j < len(cats) else None
+            cat_name = names[int(cat_id)] if cat_id is not None and 0 <= int(cat_id) < len(names) else cat_id
+            gt_slot, is_garment = resolve_gt(cat_name)
+            if not is_garment:
+                n_skipped += 1
+                continue
+            seg = segs[j] if j < len(segs) else None
+            try:
+                cropped = crop_garment(img, bboxes[j], seg or [])
+            except Exception:  # noqa: BLE001
+                n_skipped += 1
+                continue
+            if cropped is None:
+                n_skipped += 1
+                continue
+            crop, masked = cropped
+            label = label_crop(tagger, crop)
+            reason = audit_reason(label, str(cat_name), gt_slot)
+            if not masked:
+                reason = (reason + "; " if reason else "") + "gt mask empty — raw bbox crop"
+            bbox_id = str(j)
+            rel = f"crops/{image_id}_{bbox_id}.png"
+            crop.save(crops_dir / f"{image_id}_{bbox_id}.png", format="PNG")
+            record = {
+                "source": "fashionpedia-train",
+                "image_id": image_id,
+                "bbox_id": bbox_id,
+                "gt_category": str(cat_name),
+                **label,
+                "audit": bool(reason),
+                "audit_reason": reason,
+                "crop": rel,
+            }
+            m_rows.append(json.dumps(record))
+            if reason:
+                a_rows.append(json.dumps(record))
+                n_audit += 1
+            garments.append(record)
+            n_crops += 1
+        if garments:
+            p_rows.append(json.dumps({"image_id": image_id, "garments": garments}))
+        done.add(image_id)
+        if (i + 1) % 25 == 0:
+            done_path.write_text("\n".join(sorted(done)) + "\n")
+            manifest_path.write_text("\n".join(m_rows) + "\n")
+            audit_path.write_text("\n".join(a_rows) + "\n")
+            pairs_path.write_text("\n".join(p_rows) + "\n")
+            if (i + 1) % 100 == 0:
+                log(f"[{i + 1}] {n_crops} crops, {n_audit} audit, {time.time() - t0:.0f}s")
+    done_path.write_text("\n".join(sorted(done)) + "\n")
+    manifest_path.write_text("\n".join(m_rows) + "\n")
+    audit_path.write_text("\n".join(a_rows) + "\n")
+    pairs_path.write_text("\n".join(p_rows) + "\n")
+    total_crops = len(m_rows)
+    total_audit = len(a_rows)
+    summary = (
+        f"# T-104 flywheel — fashionpedia train (streamed)\n\n"
+        f"- images done: {len(done)} (skipped {n_skipped} parts/bad bboxes)\n"
+        f"- crops: {total_crops} (this chunk {n_crops})\n"
+        f"- audit queue: {total_audit} ({100 * total_audit / max(1, total_crops):.1f}%)\n"
+        f"- runtime: {time.time() - t0:.0f}s\n"
+        f"- license: non-commercial (eval/research use only)\n"
+    )
+    (out / "summary.md").write_text(summary)
+    log(summary)
+    log(f"done — {n_crops} crops, {n_audit} audit; outputs in {out}")
+
+
+# ---------------------------------------------------------------------------
+# Polyvore item images — HF shards streamed (T-104)
+# ---------------------------------------------------------------------------
+
+def process_polyvore(tagger: Tagger, out: Path, limit: int, offset: int) -> None:
+    """HF owj0421/polyvore item images (full-image crop) + category -> slot."""
+    from datasets import load_dataset
+    from itertools import islice
+
+    out.mkdir(parents=True, exist_ok=True)
+    crops_dir = out / "crops"
+    crops_dir.mkdir(exist_ok=True)
+    manifest_path = out / "manifest.jsonl"
+    audit_path = out / "audit.jsonl"
+    done_path = out / "done.txt"
+    done = set(done_path.read_text().splitlines()) if done_path.exists() else set()
+    m_rows: list[str] = manifest_path.read_text().splitlines() if manifest_path.exists() else []
+    a_rows: list[str] = audit_path.read_text().splitlines() if audit_path.exists() else []
+    n_crops = n_audit = n_skipped = 0
+    t0 = time.time()
+
+    ds = load_dataset("owj0421/polyvore", split="train", streaming=True)
+    stream = islice(ds, offset, offset + limit if limit else None)
+    for i, ex in enumerate(stream):
+        image_id = str(ex.get("item_id", f"pv_{offset + i}"))
+        if image_id in done:
+            continue
+        cat = str(ex.get("category", ""))
+        gt_slot = FPI_CAT_SLOT.get(cat)
+        if gt_slot is None:
+            n_skipped += 1
+            done.add(image_id)
+            continue
+        raw = ex.get("image")
+        if raw is None:
+            n_skipped += 1
+            done.add(image_id)
+            continue
+        try:
+            img = raw.convert("RGB") if isinstance(raw, Image.Image) else Image.open(io.BytesIO(raw)).convert("RGB")
+        except Exception:  # noqa: BLE001
+            n_skipped += 1
+            done.add(image_id)
+            continue
+        crop = img.resize((SIZE, SIZE), Image.BICUBIC)
+        label = label_crop(tagger, crop)
+        reason = audit_reason(label, cat, gt_slot)
+        rel = f"crops/{image_id}.png"
+        crop.save(crops_dir / f"{image_id}.png", format="PNG")
+        record = {
+            "source": "polyvore",
+            "image_id": image_id,
+            "gt_category": cat,
+            "gt_slot": gt_slot,
+            **label,
+            "audit": bool(reason),
+            "audit_reason": reason,
+            "crop": rel,
+        }
+        m_rows.append(json.dumps(record))
+        if reason:
+            a_rows.append(json.dumps(record))
+            n_audit += 1
+        n_crops += 1
+        done.add(image_id)
+        if (i + 1) % 100 == 0:
+            done_path.write_text("\n".join(sorted(done)) + "\n")
+            manifest_path.write_text("\n".join(m_rows) + "\n")
+            audit_path.write_text("\n".join(a_rows) + "\n")
+            if (i + 1) % 1000 == 0:
+                log(f"[{i + 1}] {n_crops} crops, {n_audit} audit, {time.time() - t0:.0f}s")
+    done_path.write_text("\n".join(sorted(done)) + "\n")
+    manifest_path.write_text("\n".join(m_rows) + "\n")
+    audit_path.write_text("\n".join(a_rows) + "\n")
+    total_crops = len(m_rows)
+    total_audit = len(a_rows)
+    summary = (
+        f"# T-104 flywheel — polyvore items\n\n"
+        f"- items done: {len(done)} (skipped {n_skipped} unmapped/no-image)\n"
+        f"- crops: {total_crops} (this chunk {n_crops})\n"
+        f"- audit queue: {total_audit} ({100 * total_audit / max(1, total_crops):.1f}%)\n"
+        f"- runtime: {time.time() - t0:.0f}s\n"
+        f"- license: non-commercial (eval/research use only)\n"
+    )
+    (out / "summary.md").write_text(summary)
+    log(summary)
+    log(f"done — {n_crops} crops, {n_audit} audit; outputs in {out}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", default="fashionpedia", choices=["fashionpedia"])
+    parser.add_argument(
+        "--source",
+        default="fashionpedia",
+        choices=["fashionpedia", "fpi", "fashionpedia-train", "polyvore"],
+    )
     parser.add_argument("--limit", type=int, default=0, help="0 = all")
     parser.add_argument("--offset", type=int, default=0, help="resume window (image index)")
-    parser.add_argument("--sam", action="store_true", help="SAM refine (phase 2; unused for fashionpedia GT masks)")
+    parser.add_argument("--sam", action="store_true", help="SAM refine (unused: GT masks/polygons only)")
     args = parser.parse_args()
     if args.sam:
-        log("--sam ignored in phase 1 (fashionpedia ships GT masks); phase 2 wires it")
+        log("--sam ignored — all current sources ship GT bboxes/polygons")
     log(f"loading tagger artifacts from {ART} ...")
     tagger = Tagger()
+    log(f"ort providers: {tagger.providers}")
     out = ROOT / "flywheel" / args.source
     if args.source == "fashionpedia":
         process_fashionpedia(tagger, out, args.limit, args.offset)
-    else:  # pragma: no cover — phase 2 sources
+    elif args.source == "fpi":
+        process_fpi(tagger, out, args.limit, args.offset)
+    elif args.source == "fashionpedia-train":
+        process_fashionpedia_train(tagger, out, args.limit, args.offset)
+    elif args.source == "polyvore":
+        process_polyvore(tagger, out, args.limit, args.offset)
+    else:  # pragma: no cover
         raise SystemExit(f"source {args.source} not implemented yet")
 
 
