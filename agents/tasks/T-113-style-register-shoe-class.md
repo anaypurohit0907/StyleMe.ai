@@ -1,7 +1,7 @@
 ---
 id: T-113
 title: P0 style register + shoe style class — signal test → 6MB heads → engine consumers
-status: in-progress
+status: done
 owner: Viv
 reviewer: Onyx
 priority: high
