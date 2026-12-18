@@ -30,6 +30,14 @@ Gate (fabric-probe precedent, pattern/fit zero-signal lesson applies):
 `--which {both,register,shoe}` allows resuming one dimension if a session
 dies. Prints the eval JSON + "EVAL_B64:<base64>" to stdout (session-death-safe);
 writes ml/artifacts/probes_register_shoe_eval.json on the VM.
+
+v1 post-mortem (2026-12-18): first CPU run (60k rows) got ZERO labels on both
+batteries. Root cause: item text lives in the `text` field (row keys:
+image/category/text/item_ID), not url_name/title/description as v1 read; and
+retail product names are plural ("over-the-knee boots"), which v1's
+singular-only \b regexes would have missed anyway. v2: `text` field first in
+the join, optional trailing 's' per word, "footwear" category match,
+MAX_ROWS_SEEN 120k (8 shoe classes need the extra stream at ~62% label rate).
 """
 from __future__ import annotations
 
@@ -51,7 +59,7 @@ MAX_PER_CLASS = 700
 MIN_PER_CLASS = 200
 MAX_NEGATIVES = 3000
 MAX_NEGATIVES_SHOE = 3000
-MAX_ROWS_SEEN = 100000
+MAX_ROWS_SEEN = 120000
 SIZE = 256
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
@@ -68,10 +76,14 @@ REGISTER_VOCAB: list[tuple[str, tuple[str, ...]]] = [
     ("minimal", ("minimalist", "minimal", "capsule", "clean fit")),
     ("heritage", ("heritage", "vintage", "retro", "preppy", "college")),
 ]
-REGISTER_RE = [
-    (cls, re.compile(r"\b(?:" + "|".join(re.escape(w) for w in words) + r")\b"))
-    for cls, words in REGISTER_VOCAB
-]
+def _vocab_rx(words: tuple[str, ...]) -> re.Pattern:
+    # Optional trailing 's' per word/phrase: Polyvore item text is retail
+    # product names, which are usually plural ("leather ankle boots",
+    # "white sneakers"). \b alone would miss every plural.
+    return re.compile(r"\b(?:" + "|".join(re.escape(w) + r"s?" for w in words) + r")\b")
+
+
+REGISTER_RE = [(cls, _vocab_rx(words)) for cls, words in REGISTER_VOCAB]
 
 # --- D2 shoe class: retail shoe-facet vocab (Pod-2 axis #2), applied only to
 # shoe-category items. Ordered: first match wins.
@@ -85,10 +97,7 @@ SHOE_VOCAB: list[tuple[str, tuple[str, ...]]] = [
     ("sandal", ("sandal", "wedge")),
     ("slide", ("slide", "flip flop", "flip-flop", "mule", "clog")),
 ]
-SHOE_RE = [
-    (cls, re.compile(r"\b(?:" + "|".join(re.escape(w) for w in words) + r")\b"))
-    for cls, words in SHOE_VOCAB
-]
+SHOE_RE = [(cls, _vocab_rx(words)) for cls, words in SHOE_VOCAB]
 
 
 def pip_install() -> None:
@@ -140,7 +149,7 @@ def shoe_label(text: str) -> str | None:
 
 def is_shoe_category(category: str) -> bool:
     c = (category or "").lower()
-    return "shoe" in c or "boot" in c
+    return "shoe" in c or "boot" in c or "footwear" in c
 
 
 def probe_battery(
@@ -274,7 +283,7 @@ def main() -> None:
             print("all active caps reached — early stop", flush=True)
             break
         text = " ".join(
-            filter(None, [str(row.get(k) or "") for k in ("url_name", "title", "description")])
+            filter(None, [str(row.get(k) or "") for k in ("text", "title", "url_name", "description")])
         ).lower()
         category = str(row.get("category") or "")
 
