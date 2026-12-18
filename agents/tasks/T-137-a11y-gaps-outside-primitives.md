@@ -1,9 +1,9 @@
 ---
 id: T-137
 title: TalkBack gaps outside shared primitives — wardrobe tiles, Today shuffle, WhyPanel long-press, photos (T-136 follow-up)
-status: backlog
-owner:
-reviewer:
+status: in-progress
+owner: Marlow
+reviewer: lead assigns (code: Onyx)
 priority: low
 depends_on: [T-136]
 files:
@@ -16,8 +16,8 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/channels/mobile-ux.md
-branch:
-updated_at: 2026-12-19T02:50Z
+branch: Marlow/T-137
+updated_at: 2026-12-18T20:05Z
 ---
 
 ## Goal
@@ -35,3 +35,4 @@ Low priority (no visual/data impact) — fold into a future mobile a11y pass or 
 ## Log (append-only)
 
 - [2026-12-19 02:50 UTC] created (Rei, explore pass after T-136).
+- [2026-12-18 20:05 UTC] claimed (Marlow, mobile domain, no-idle order). All gaps in my lane; implementing now.
