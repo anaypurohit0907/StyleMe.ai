@@ -295,6 +295,7 @@ export function colorHarmony(
   const WARM_CLASH_PAIRS: [ColorName, ColorName][] = [
     ["rust", "yellow"],
     ["orange", "red"],
+    ["rust", "red"], // T-108: batch-04 #49/#52 office warm-stack leak
   ];
   for (const [a, b] of WARM_CLASH_PAIRS) {
     if (unique.includes(a) && unique.includes(b)) {
