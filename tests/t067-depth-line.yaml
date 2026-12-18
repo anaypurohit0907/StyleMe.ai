@@ -2,7 +2,7 @@ tests:
   - displayName: T-067 wardrobe-depth line renders on Today (onboarded, thin wardrobe)
     id: t067-depth-line
     steps:
-      - goal: Complete onboarding if prompted (city field: type "Mumbai", wardrobe size guess: pick any option) and land on the Today screen
+      - goal: Complete onboarding if prompted (type "Mumbai" in the city field, pick any wardrobe size option) and land on the Today screen
         hint: If onboarding does not appear, the app is already onboarded — continue to Today.
         finalScreenAssertion: The Today screen shows a greeting and outfit options, or an empty-state prompt.
       - goal: If Today shows outfit cards, open the first card's "Why this" toggle and look for the depth note inside the card
