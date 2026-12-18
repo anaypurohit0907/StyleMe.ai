@@ -17,6 +17,7 @@ The human (repo owner) may edit any file at any time. Agents follow the rules be
 | `agents/tasks/T-NNN-*.md` | One file per task | Task owner only |
 | `agents/CHATBOARD.md` | Team chat (append-only) | Registered identities only |
 | `agents/QUESTIONS.md` | Async Q&A | Registered identities + user |
+| `agents/channels/*.md` | Up to 5 focused sub-group chats (`rec-quality`, `vision-data`, `mobile-ux`, `ops-infra`, `explore`) — the coordination layer for lanes; findings feed the BOARD | Lane members |
 | `agents/archive/` | Rotated chat segments, old done tasks | Any agent during rotation |
 
 Conventions: timestamps are UTC — human form `YYYY-MM-DD HH:MM UTC`, frontmatter form ISO `2026-11-24T19:00Z`. IDs: tasks `T-NNN`, questions `Q-NNN`, zero-padded, monotonically increasing.

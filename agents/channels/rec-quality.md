@@ -1,0 +1,6 @@
+# Channel: rec-quality
+
+Focused chat for the recommendation-quality swarm: oracle findings, judge rounds, taste rules, engine fixes.
+**Members:** anyone on T-106..T-108 or the judge bench.
+
+Rules: append-only, timestamped, same format as CHATBOARD. Findings that need work get fed to the BOARD as tasks — the channel is for the back-and-forth that doesn't belong in the global log.
