@@ -8,8 +8,8 @@
 import { File, Paths } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
-import type { Garment } from "@styleme/schema";
-import { getDb, listGarments, metaGet, metaSet, upsertGarment } from "./db";
+import { GarmentSchema, type Garment } from "@styleme/schema";
+import { getDb, listGarments, metaGet } from "./db";
 import { bytesToBase64, createStoredZip, readStoredZip, type ZipEntry } from "@styleme/engine";
 
 const SAFE_META_KEYS = [
@@ -269,8 +269,28 @@ export async function restoreBackup(zipBytes: Uint8Array): Promise<RestoreResult
   const photoDir = `${docDir}garments/`;
   await FileSystem.makeDirectoryAsync(photoDir, { intermediates: true }).catch(() => {});
 
+  // T-124: validate the whole archive BEFORE the destructive replace — a
+  // malformed garment/wear row rejects here with the wardrobe untouched.
+  const validated: Garment[] = [];
+  for (const raw of payload.garments) {
+    const res = GarmentSchema.safeParse(raw);
+    if (!res.success) throw new Error("backup contains an invalid garment");
+    validated.push(res.data);
+  }
+  for (const row of payload.wearLog) {
+    if (
+      !row ||
+      typeof row.garment_ids !== "string" ||
+      typeof row.worn_at !== "number" ||
+      typeof row.ts !== "number" ||
+      (row.occasion !== null && row.occasion !== undefined && typeof row.occasion !== "string")
+    ) {
+      throw new Error("backup contains an invalid wear-log row");
+    }
+  }
+
   const baseName = (uri: string): string => uri.split("/").pop() ?? "";
-  const garments: Garment[] = payload.garments.map((g) => ({
+  const garments: Garment[] = validated.map((g) => ({
     ...g,
     photoRef: g.photoRef ? `${photoDir}${baseName(g.photoRef)}` : g.photoRef,
     originalRef: g.originalRef ? `${photoDir}${baseName(g.originalRef)}` : g.originalRef,
@@ -292,22 +312,52 @@ export async function restoreBackup(zipBytes: Uint8Array): Promise<RestoreResult
   }
 
   const db = await getDb();
-  await db.runAsync("DELETE FROM garments");
-  await db.runAsync("DELETE FROM wear_log");
-  for (const g of garments) await upsertGarment(g);
-  for (const row of payload.wearLog) {
-    await db.runAsync(
-      "INSERT INTO wear_log (garment_ids, worn_at, occasion, ts) VALUES (?, ?, ?, ?)",
-      row.garment_ids,
-      row.worn_at,
-      row.occasion ?? null,
-      row.ts,
-    );
-  }
-  for (const key of SAFE_META_KEYS) {
-    const value = payload.meta?.[key];
-    if (typeof value === "string") await metaSet(key, value);
-  }
+  // T-124: one exclusive transaction — a mid-restore failure rolls back to
+  // the prior wardrobe instead of leaving it wiped or half-restored.
+  await db.withExclusiveTransactionAsync(async (txn) => {
+    await txn.runAsync("DELETE FROM garments");
+    await txn.runAsync("DELETE FROM wear_log");
+    for (const g of garments) {
+      await txn.runAsync(
+        `INSERT INTO garments (id, attrs, status, photo_ref, original_ref, added_at, last_worn_at, corrections)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET
+           attrs = excluded.attrs,
+           status = excluded.status,
+           photo_ref = excluded.photo_ref,
+           original_ref = excluded.original_ref,
+           last_worn_at = excluded.last_worn_at,
+           corrections = excluded.corrections`,
+        g.id,
+        JSON.stringify(g.attrs),
+        g.status,
+        g.photoRef,
+        g.originalRef ?? null,
+        g.addedAt,
+        g.lastWornAt,
+        JSON.stringify(g.corrections),
+      );
+    }
+    for (const row of payload.wearLog) {
+      await txn.runAsync(
+        "INSERT INTO wear_log (garment_ids, worn_at, occasion, ts) VALUES (?, ?, ?, ?)",
+        row.garment_ids,
+        row.worn_at,
+        row.occasion ?? null,
+        row.ts,
+      );
+    }
+    for (const key of SAFE_META_KEYS) {
+      const value = payload.meta?.[key];
+      if (typeof value === "string") {
+        await txn.runAsync(
+          "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+          key,
+          value,
+        );
+      }
+    }
+  });
 
   return {
     garmentCount: garments.length,
