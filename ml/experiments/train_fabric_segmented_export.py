@@ -118,14 +118,15 @@ def rgb_to_hsv_vec(rgb01: np.ndarray) -> np.ndarray:
     mx = np.maximum(np.maximum(r, g), b)
     mn = np.minimum(np.minimum(r, g), b)
     d = mx - mn
+    safe_d = np.where(d > 0, d, 1.0)
     h = np.zeros_like(mx)
     m3 = d > 0
     is_r = (mx == r) & m3
     is_g = (mx == g) & m3 & ~is_r
     is_b = m3 & ~is_r & ~is_g
-    h = np.where(is_r, ((g - b) / d + np.where(g < b, 6.0, 0.0)) * 60.0, h)
-    h = np.where(is_g, (b - r) / d * 60.0 + 120.0, h)
-    h = np.where(is_b, (r - g) / d * 60.0 + 240.0, h)
+    h = np.where(is_r, ((g - b) / safe_d + np.where(g < b, 6.0, 0.0)) * 60.0, h)
+    h = np.where(is_g, (b - r) / safe_d * 60.0 + 120.0, h)
+    h = np.where(is_b, (r - g) / safe_d * 60.0 + 240.0, h)
     s = np.where(mx > 0, d / np.where(mx > 0, mx, 1.0), 0.0)
     return np.stack([h / 360.0, s, mx], axis=-1)
 
@@ -284,6 +285,7 @@ def main() -> None:
         img.convert("RGB").save(p, quality=92)
         flat_items.append((str(p), cls))
     print(f"flat-lay staged: {len(flat_items)} (seen {n_seen})", flush=True)
+    flat_items = [(p, c) for p, c in flat_items if c in keep or c == "__none__"]
     flat_train = [(p, c) for p, c in flat_items if not p.endswith("__val")]
     flat_classes = [c for c in keep] + ["__none__"]
     # flat val: hold out 20% of flat items per class
@@ -331,31 +333,42 @@ def main() -> None:
     scaler = StandardScaler().fit(Xtr)
     clf = LogisticRegression(max_iter=4000, C=1.0).fit(scaler.transform(Xtr), ytr)
 
-    def ovr_auc(clf_X, clf_y, probs_fn):
+    def mean_ovr(y_keep_encoded: np.ndarray, P: np.ndarray) -> float:
+        """Mean one-vs-rest AUC over keep-classes; P columns follow keep order."""
         aucs = []
-        for ci, cls in enumerate(keep):
-            ybin = (clf_y == ci).astype(int)
+        for ci in range(len(keep)):
+            ybin = (y_keep_encoded == ci).astype(int)
             if ybin.sum() >= 30 and 0 < ybin.sum() < len(ybin):
-                aucs.append(roc_auc_score(ybin, probs_fn(ci)))
+                aucs.append(roc_auc_score(ybin, P[:, ci]))
         return float(np.mean(aucs)) if aucs else 0.0
 
-    # Union head evals
+    # Union head evals (clf classes_: 0..len(keep)-1 = keep order, then none).
     Xsv = np.stack(Xseg_va)
-    ysv = encode(yseg_va)
-    seg_auc_new = ovr_auc(Xsv, ysv, lambda ci: clf.predict_proba(scaler.transform(Xsv))[:, ci])
-    Xfv = np.stack(Xflat_va)
-    yfv = encode(yflat_va)
-    flat_auc_new = ovr_auc(Xfv, yfv, lambda ci: clf.predict_proba(scaler.transform(Xfv))[:, ci])
+    ysv_keep = np.array([keep.index(c) for c in yseg_va])
+    P_new_seg = clf.predict_proba(scaler.transform(Xsv))[:, : len(keep)]
+    seg_auc_new = mean_ovr(ysv_keep, P_new_seg)
 
-    # Shipped head on the SAME segmented val (the domain delta)
+    Xfv = np.stack(Xflat_va)
+    yfv_keep = np.array([keep.index(c) for c in yflat_va if c in keep])
+    Xfv_keep = [x for x, c in zip(Xflat_va, yflat_va) if c in keep]
+    if Xfv_keep:
+        Xfv = np.stack(Xfv_keep)
+    P_new_flat = clf.predict_proba(scaler.transform(Xfv))[:, : len(keep)]
+    flat_auc_new = mean_ovr(yfv_keep, P_new_flat)
+
+    # Shipped head on the SAME segmented val (the domain delta). Map keep
+    # classes to the SHIPPED model's class order — coef rows are alphabetical
+    # in the shipped export, NOT keep order.
     sh_classes, sh_mean, sh_scale, sh_coef, sh_inter, sh_auc_flat = load_shipped_head()
 
-    def shipped_probs(X, ci):
-        z = ((X - sh_mean) / sh_scale) @ sh_coef[ci] + sh_inter[ci]
+    def shipped_probs(X, si: int):
+        z = ((X - sh_mean) / sh_scale) @ sh_coef[si] + sh_inter[si]
         mx = z.max()
         e = np.exp(z - mx)
-        return e[ci] / e.sum()
-    seg_auc_shipped = ovr_auc(Xsv, np.array([sh_classes.index(c) for c in yseg_va]), lambda ci: shipped_probs(Xsv, ci))
+        return e[si] / e.sum()
+
+    P_ship_seg = np.stack([shipped_probs(Xsv, sh_classes.index(c)) for c in keep], axis=1)
+    seg_auc_shipped = mean_ovr(ysv_keep, P_ship_seg)
 
     report = {
         "spec": "v2-parity, union segmented+flat-lay",
