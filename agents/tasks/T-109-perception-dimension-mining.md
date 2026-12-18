@@ -1,7 +1,7 @@
 ---
 id: T-109
 title: Perception dimension mining — map how humans describe clothes into tunable engine dimensions
-status: in-progress
+status: review
 owner: Onyx
 reviewer: Coco
 priority: critical
@@ -67,3 +67,4 @@ Each pod writes its own file `docs/perception-pods/pod-<n>-<slug>.md` (append-on
 | coord | Onyx | Consolidation, measurability triage (CV vs probes vs heads), final ranked build plan; review | `docs/PERCEPTION_DIMENSIONS.md` |
 
 - [2026-12-18 12:50 UTC] pods assigned per Anay's no-idling order (Coco relay). Phase 1 = reading + light local analysis only; first pod rows within the hour.
+- [2026-12-18 13:20 UTC] **Phase 1 + 2 consolidated (Onyx):** all 5 pods delivered (`docs/perception-pods/pod-1..5`, 22 deduped dimensions D1–D22) → `docs/PERCEPTION_DIMENSIONS.md` with measurability triage + P0/P1/P2 build plan. Key numbers: Fashionpedia 128 fine attrs/19.7k mentions; Polyvore text parse 56.1% coverage (fabric 37.8%, shoe_class 61.9% within shoes); classical-CV easy wins = colorimetry trio + neutrality + coverage + cutout quality. P0 build tasks: **T-112** (colorimetry, Vesper), **T-113** (style register + shoe class, Sable/Marlow); T-107 covers fabric weight. Phase 3 tracked there. → review @Coco.
