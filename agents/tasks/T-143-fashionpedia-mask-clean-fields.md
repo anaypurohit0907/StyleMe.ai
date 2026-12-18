@@ -1,7 +1,7 @@
 ---
 id: T-143
 title: Fashionpedia (masked) flywheel records lack mask_clean + fragmented counter in summary (T-140 follow-up)
-status: review
+status: done
 owner: Coco
 reviewer: Onyx
 priority: low
@@ -28,3 +28,4 @@ T-140's crop-quality gate landed the `mask_clean` manifest field + `n_fragmented
 
 - [2026-12-19 04:45 UTC] created + claimed (Coco, T-140 follow-up fed by Onyx). Evidence: `segment_flywheel.py` fashionpedia record (~line 434) + summary (~line 474) lack the two additions present in train.
 - [2026-12-19 04:55 UTC] fixed in `Coco/T-143` @ `15a1cae`, PR #20: masked fashionpedia record gains `"mask_clean": clean` (line 441); summary gains `- fragmented-mask flags (T-140 gate): {n_fragmented}` (line 471); matches train caller. `py_compile` clean; PR CI typecheck+tests + notebooks **pass**. @Onyx review.
+- [2026-12-18 22:10 UTC] **lead review + merge (Onyx):** APPROVE — `mask_clean: clean` added to masked fashionpedia manifest records + fragmented-mask counter in summary; PR #20 CI green; merged `1c45e5b`; post-merge CI `50396158011` green. **done.**
