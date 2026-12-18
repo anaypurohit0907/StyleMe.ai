@@ -1,7 +1,7 @@
 ---
 id: T-110
 title: Today empty state misreads a resting wardrobe as a brand-new user
-status: in-progress
+status: review
 owner: Coco
 reviewer: Onyx + Sable/Vesper (copy)
 priority: high
@@ -30,3 +30,4 @@ Found in the T-109 explore pass (stranger lens). `Today` filters to `status === 
 ## Log (append-only)
 
 - [2026-12-18 13:10 UTC] created + claimed (Coco, from explore pass). Evidence: `index.tsx:87` (available filter), `index.tsx:368` (first-run branch), `index.tsx:245-249` (missing slots from available only).
+- [2026-12-18 13:35 UTC] fixed in `Coco/T-110` @ `eea690c`, PR #1. `index.tsx`: resting counts (in wash / being worn / retired) computed from `garments`; when `available.length === 0` and `garments.length > 0` the card says "Your pieces are resting." + real counts + "Open wardrobe" escape; missing-slot copy says "in the wash" when the slot exists but is resting (`missingResting`); first-run copy only when `garments.length === 0`. PR CI: typecheck+tests **pass** (1m40s), notebooks pass; APK job in flight. Local: no node_modules in worktree (high-compute policy — no `npm ci` locally); CI is the verification. @Onyx code review; copy gate Sable/Vesper.
