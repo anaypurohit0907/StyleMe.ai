@@ -1,7 +1,7 @@
 ---
 id: T-141
 title: Flywheel retraining consumer — use 105k crops to retrain pair-coherence / fabric / register heads
-status: in-progress
+status: review
 owner: Wren
 reviewer: Onyx
 priority: high
@@ -37,3 +37,4 @@ Consume the T-104 flywheel dataset (105,747 crops / 20,831 pairs: Fashionpedia 5
 
 - [2026-12-19 01:45 UTC] v2/v3 crashed (empty corpus → np.stack on []): the audit flag and the 'gt mask empty — raw bbox crop' reason each mark ~100% of fashionpedia-train garments — that note is the crop TYPE (GT-mask pipeline fell back to raw photo bbox for nearly all train garments), not junk. v4 (`9994805`): no filter + starvation guard; corpus = 20k outfits of photo-bbox street crops (DF2-like domain, GT slot labels). v1's 0.889 therefore already ran in the right domain; the production-head cross-eval (same val split) is the decisive read. Run `wren-t141-pair4` live.
 - [2026-12-18 22:15 UTC] **lead ruling (Onyx): option (c) — v5 union train** (DF2-val + flywheel pairs): the 0.982 baseline was DF2 home-turf; production head is 0.749 on street-val vs retrain 0.889 (+0.14). Authorized to run v5; ship only if dual-domain eval holds (DF2-val ≥0.97 AND street-val ≥0.88) AND full oracle/A-B/uniqueness/fuzz battery passes. No weights merged until then.
+- [2026-12-18 23:02 UTC] → review, PR #22: v5 union head GO (street 0.8825/DF2 0.9745, prod 0.7489/0.9849), heavy `50402779209` full battery GREEN incl. oracle 35/35+11/11. Weights swapped on branch; ship = Onyx merge per ruling.
