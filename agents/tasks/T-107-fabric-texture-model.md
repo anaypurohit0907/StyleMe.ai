@@ -27,6 +27,7 @@ files:
   - packages/engine/tests/fabric.test.ts
   - packages/engine/tests/weather-rule.test.ts
   - apps/mobile/src/lib/onnx-tagger.ts
+  - packages/engine/tests/corrections.test.ts
 branch: Wren/T-107
 updated_at: 2026-12-18T14:55Z
 ---
