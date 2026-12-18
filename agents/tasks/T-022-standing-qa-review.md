@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T18:31Z
+updated_at: 2026-12-18T19:01Z
 ---
 
 ## Goal
@@ -236,3 +236,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 17:31 UTC] QA cycle: no-idle explore pass #2 pays off — 18/25 rule notes untested; real gaps: weatherRule rain branch NEVER tested (all fixtures dry), 13-19° band, ≥27° outerwear. T-127 claimed (tests-only, spec in file). Coverage debt being mined systematically now. Nothing at my gate.
 - [2026-12-18 18:01 UTC] QA cycle: explore pass #3 (learning loop) → T-129 backlog (DNA reset failure-silence + optimistic-UI gap + worker shadow-store landmine documented as pre-req for cloud-path enablement). T-113 probe v3 running with results self-uploading to repo. Systematic no-idle mining keeps producing. Nothing at my gate.
 - [2026-12-18 18:31 UTC] QA cycle: T-130 (reset watermark) — elegant correctness design: users.prefs_reset_at + /v1/learn drops events with ts <= watermark so late pre-reset events can't resurrect old learning (the dedupe-row drop alone would have ENABLED replay). Tests cover isolation/idempotency/stale-drop/learn-after-reset. Nothing at my gate.
+- [2026-12-18 19:01 UTC] QA cycle: T-133 at review (allWashed busy-state + human error copy on partial failure, heavy green; Rei authored, Onyx reviews — copy pattern matches T-119 house style from spot-check). Nothing at my gate unless pinged for a copy ack.
