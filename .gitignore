@@ -14,7 +14,8 @@ apps/mobile/android/
 apps/mobile/ios/
 # ML
 ml/raw/
-ml/artifacts/
+ml/artifacts/*
+!ml/artifacts/probes_fabric_eval.json
 ml/data/
 **/kaggle.json
 .ipynb_checkpoints/
