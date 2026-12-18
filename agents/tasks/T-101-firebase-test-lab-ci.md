@@ -1,7 +1,7 @@
 ---
 id: T-101
 title: Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live)
-status: in-progress
+status: done
 owner: Onyx
 reviewer: Coco
 priority: high
@@ -47,3 +47,4 @@ Build a workflow (or android.yml job) that:
 - [2026-12-17 18:45 UTC] first dispatch `50124196271` FAILED: `firebase test is not a Firebase command` (firebase-tools 16 has no classic test cmd; resolved project `fulstack-addon-course` from token). Pivoted workflow to `firebase apptesting:execute` (FIREBASE_TOKEN-compatible) + `tests/smoke.yaml` natural-language launch smoke; auto-resolves project + Android app id via `firebase apps:list`. Re-running on RC `50117391350`; preview opt-in + Android app registration may still need Anay.
 - [2026-12-17 18:50 UTC] second dispatch `50127384736` FAILED cleanly: workflow downloads APK + resolves project `fulstack-addon-course` from FIREBASE_TOKEN, but **no Android app registered** in that project (`firebase apps:list ANDROID` empty) → blocked on Anay: (a) register StyleMe Android app (package `com.o_anay.styleme`) + opt into App Testing agent preview in Firebase console, or (b) add GCP service-account key secret for classic `gcloud firebase test android run`, or (c) tell us which project/app id to use. Asked in Q-012.
 - [2026-12-18 06:10 UTC] **Q-012 resolved** — Anay registered Firebase project `styleme-1f63b` + Android app `1:90619267312:android:e830529b67f5f6ca5b9a35` + App Testing preview opt-in. Workflow updated: defaults project/app id (fallback list still works); dispatching first `apptesting:execute` smoke on RC `50141473042`.
+- [2026-12-18 06:20 UTC] **done** — first green end-to-end CI Test Lab run **`50237048695`** on RC `50141473042`: App Testing agent uploaded APK to `styleme-1f63b` / `com.o_anay.styleme`, ran `tests/smoke.yaml` on remote device `shiba` API 34 → **Automated test(s) passed** in ~2.5 min; results artifact uploaded. Phone-free path documented in `docs/TESTING.md`.

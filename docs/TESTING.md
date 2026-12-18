@@ -97,9 +97,21 @@ adb shell tail -f /sdcard/Android/data/com.o_anay.styleme/files/styleme.log
 Every push to `main` that touches `apps/mobile/**` builds a new arm64 release APK
 in GitHub Actions and replaces the `apk-latest` release asset.
 
-## Device checks without a phone — currently blocked
+## Device checks without a phone — Firebase App Testing agent (T-101, live 2026-12-18)
 
-No working emulator lane as of 2026-11-25. Evidence (T-046):
+Phone-free device verification now works via **Firebase App Testing agent** (natural-language YAML tests on a real remote device):
+
+- Workflow: `.github/workflows/testlab.yml` (downloads the exact `styleme-arm64-release` APK from a verified `android.yml` run, uploads it to Firebase App Distribution, runs `tests/*.yaml` on `model=shiba,version=34`).
+- Prereqs (already configured): Firebase project `styleme-1f63b`, Android app `com.o_anay.styleme` (`1:90619267312:android:e830529b67f5f6ca5b9a35`), App Testing preview opt-in, GitHub secret `FIREBASE_TOKEN`.
+- Trigger:
+  ```bash
+  gh workflow run testlab.yml --ref main -f run_id=<android.yml run_id>
+  ```
+- Tests live in `tests/*.yaml` (`tests:` → `displayName`, `id`, `steps: [{ goal, hint?, finalScreenAssertion }]`). One test = one device run; preview quota 200 tests/month; 5-minute limit per test.
+- First green run: **`50237048695`** on RC `50141473042` — `launch-smoke` passed on a remote device (2.5 min).
+- Results: `testlab-results-<run_id>` workflow artifact + Firebase console link in the run log.
+
+The classic emulator lane remains unavailable as of 2026-11-25 (evidence T-046):
 
 - **Local host**: QEMU segfaults 60–90 s into every boot — API 34 and 36, all
   GPU/accel/CPU workarounds, 1–2 GB RAM.
