@@ -62,7 +62,7 @@ def mask_from_polygons(segs, w, h):
     return mask
 
 
-def build_eval_set(limit: int, per_slot: int = 120):
+def build_eval_set(limit: int, per_slot: int = 120, raw_crop: bool = False):
     """Fashionpedia val crops + GT masks at 256px (deterministic sample)."""
     import pyarrow.parquet as pq
 
@@ -100,10 +100,14 @@ def build_eval_set(limit: int, per_slot: int = 120):
         gm = full_mask[y0:y1, x0:x1]
         if not gm.any():
             continue
-        alpha = Image.fromarray((gm * 255).astype(np.uint8), mode="L")
-        comp = Image.new("RGBA", region.size, (255, 255, 255, 255))
-        comp.paste(region, (0, 0), alpha)
-        crop = comp.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC)
+        if raw_crop:
+            # Real capture condition: background stays in the frame.
+            crop = region.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC)
+        else:
+            alpha = Image.fromarray((gm * 255).astype(np.uint8), mode="L")
+            comp = Image.new("RGBA", region.size, (255, 255, 255, 255))
+            comp.paste(region, (0, 0), alpha)
+            crop = comp.convert("RGB").resize((SIZE, SIZE), Image.BICUBIC)
         gt = np.asarray(
             Image.fromarray((gm * 255).astype(np.uint8)).resize((SIZE, SIZE), Image.BILINEAR)
         ) > 127
@@ -202,8 +206,9 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--per-slot", type=int, default=120)
     parser.add_argument("--latency-n", type=int, default=40)
+    parser.add_argument("--raw-crop", action="store_true", help="keep background (real capture condition)")
     args = parser.parse_args()
-    eval_set = build_eval_set(args.limit, args.per_slot)
+    eval_set = build_eval_set(args.limit, args.per_slot, args.raw_crop)
     print(f"eval set: {len(eval_set)} crops", flush=True)
     results = {}
 
@@ -271,7 +276,7 @@ def main() -> None:
         }
         print(model.name, results[model.name], flush=True)
 
-    out = ROOT / "segmenter_eval.json"
+    out = ROOT / ("segmenter_eval_raw.json" if args.raw_crop else "segmenter_eval.json")
     out.write_text(json.dumps(results, indent=1))
     print("wrote", out)
 
