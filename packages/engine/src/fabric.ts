@@ -149,8 +149,8 @@ function glcmProps(P: Float64Array): { [K in (typeof PROPS)[number]]: number } {
       dissim += p * ad;
       homogeneity += p / (1 + d * d);
       asm += p * p;
-      px[i] += p;
-      py[j] += p;
+      px[i] = px[i]! + p;
+      py[j] = py[j]! + p;
     }
   }
   for (let i = 0; i < 8; i++) {
