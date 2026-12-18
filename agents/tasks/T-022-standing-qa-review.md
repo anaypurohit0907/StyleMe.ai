@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T14:17Z
+updated_at: 2026-12-18T14:31Z
 ---
 
 ## Goal
@@ -227,3 +227,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 13:32 UTC] QA cycle: T-111 copy ack APPROVE (last gate cleared → merge); T-112 CI green, awaiting Onyx code review. T-114 done (gap unlockPhrase card merged).
 - [2026-12-18 13:32 UTC] QA cycle: T-111 copy ack APPROVE (last gate cleared → merge); T-112 CI green, awaiting Onyx code review. T-114 done (gap unlockPhrase card merged).
 - [2026-12-18 14:17 UTC] QA cycle: silhouette-profile primitive lands (fill/aspect/waistAt/widths from the existing mask pass — zero model cost, T-109 build-phase continuing); heavy suite green remotely in 1m44s; T-113 rebase coordination in logs. The perception-dimension pipeline is producing engine consumers at pace. Nothing at my gate.
+- [2026-12-18 14:31 UTC] QA cycle: T-116 done (weather material-band pins, PR #4), silhouette work green + branch-clean; **Sentry: 0 issues, 100% crash-free on the published RC** — the release is healthy in the wild. T-104 grinding at 35 crops/s. Nothing at my gate.
