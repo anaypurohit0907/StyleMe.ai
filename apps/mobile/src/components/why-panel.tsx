@@ -74,6 +74,7 @@ export function WhyPanel({
     <View style={{ gap: space.s }}>
       <Pressable
         onPress={() => setOpen((x) => !x)}
+        accessibilityRole="button"
         accessibilityLabel={open ? "Hide the reasons" : voice("why_these", tone)}
         style={({ pressed }) => [p.toggle, pressed && { opacity: 0.6 }]}>
         <Text style={p.toggleText}>{open ? "Hide the why" : voice("why_these", tone)}</Text>
@@ -88,7 +89,17 @@ export function WhyPanel({
                   const pair = neverMixPairFor(outfit, byId);
                   if (pair) onNeverMix(pair);
                 }}
-                accessibilityLabel={`Reason: ${r.text}. Press and hold to ban this outfit's loudest color pair.`}
+                accessibilityRole="button"
+                accessibilityLabel={`Reason: ${r.text}. Ban this outfit's loudest color pair from the actions menu.`}
+                // T-137: long-press is invisible to TalkBack — expose it as
+                // a named custom action instead.
+                accessibilityActions={[{ name: "longpress", label: "Ban this outfit's loudest color pair" }]}
+                onAccessibilityAction={(e) => {
+                  if (e.nativeEvent.action === "longpress") {
+                    const pair = neverMixPairFor(outfit, byId);
+                    if (pair) onNeverMix(pair);
+                  }
+                }}
                 style={({ pressed }) => [p.reason, pressed && { opacity: 0.6 }]}>
                 <Text style={p.reasonText}>{r.text}</Text>
               </Pressable>
@@ -109,7 +120,7 @@ export function Toast({ message, onUndo }: { message: string; onUndo?: () => voi
     <View style={t.wrap}>
       <Text style={t.message}>{message}</Text>
       {onUndo && (
-        <Pressable onPress={onUndo} hitSlop={12}>
+        <Pressable onPress={onUndo} hitSlop={12} accessibilityRole="button" accessibilityLabel="Undo">
           <Text style={t.undo}>Undo</Text>
         </Pressable>
       )}

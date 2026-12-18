@@ -283,7 +283,11 @@ export default function Capture() {
         <Scroll>
           <Title>Check this one.</Title>
           <Caption>{gateNote ?? "We're not sure about this one — check it or retake."}</Caption>
-          <Image source={{ uri }} style={[s.preview, { backgroundColor: t.surfaceAlt }]} />
+          <Image
+            source={{ uri }}
+            style={[s.preview, { backgroundColor: t.surfaceAlt }]}
+            accessibilityLabel="Photo of the piece you captured"
+          />
           {cutoutNote ? <Caption>{cutoutNote}</Caption> : null}
 
           <Card style={{ gap: space.s }}>

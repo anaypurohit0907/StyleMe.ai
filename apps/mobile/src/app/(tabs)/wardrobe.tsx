@@ -41,6 +41,12 @@ function Tile({ g, index }: { g: Garment; index: number }) {
         onPress={() => router.push(`/item/${g.id}`)}
         onPressIn={fb.onPressIn}
         onPressOut={fb.onPressOut}
+        // T-137: TalkBack reads one coherent control — slot, colors, and
+        // status, not loose child text.
+        accessibilityRole="button"
+        accessibilityLabel={`${g.attrs.slot}, ${g.attrs.colors.join(" / ")}${
+          g.status !== "available" ? `, ${STATUS_LABEL[g.status]}` : ""
+        }`}
         style={[s.tile, { backgroundColor: t.surface, borderColor: t.line }, fb.style]}>
         {g.photoRef ? (
           <Image source={{ uri: g.photoRef }} style={[s.img, { borderColor: t.line }]} />

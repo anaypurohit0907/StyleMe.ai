@@ -512,7 +512,12 @@ export default function Today() {
                       />
                     );
                   return g.photoRef ? (
-                    <Image key={id} source={{ uri: g.photoRef }} style={[s.thumb, { borderColor: t.line }]} />
+                    <Image
+                      key={id}
+                      source={{ uri: g.photoRef }}
+                      style={[s.thumb, { borderColor: t.line }]}
+                      accessibilityLabel={`Your ${g.attrs.slot}`}
+                    />
                   ) : (
                     <View
                       key={id}
@@ -554,7 +559,12 @@ export default function Today() {
         ))}
 
         {today && today.outfits.length > 0 && (
-          <Pressable onPress={rejectAndShuffle} style={s.notToday}>
+          <Pressable
+            onPress={rejectAndShuffle}
+            // T-137: a real control, not loose text — role + explicit label.
+            accessibilityRole="button"
+            accessibilityLabel="None of these? Shuffle for other options."
+            style={s.notToday}>
             <Caption>
               {depthMode ? "None of these? Shuffle for another." : "None of these? Shuffle the 3 options."}
             </Caption>

@@ -185,7 +185,11 @@ export default function ItemDetail() {
           {draft.subtype ? ` · ${draft.subtype}` : ""}
         </Caption>
         {g.photoRef ? (
-          <Image source={{ uri: g.photoRef }} style={s.img} />
+          <Image
+            source={{ uri: g.photoRef }}
+            style={s.img}
+            accessibilityLabel={`Photo of your ${g.attrs.slot}`}
+          />
         ) : (
           <View style={[s.img, { backgroundColor: paletteSwatch[draft.colors[0]] ?? t.surfaceAlt }]} />
         )}
@@ -203,6 +207,7 @@ export default function ItemDetail() {
             onChangeText={(v) => patch({ nickname: v.slice(0, 64) })}
             placeholder="Give it a name — optional"
             placeholderTextColor={t.inkFaint}
+            accessibilityLabel="Name, optional"
             style={[s.input, { backgroundColor: t.surface, borderColor: t.line, color: t.ink }]}
           />
         </Card>
@@ -306,6 +311,7 @@ export default function ItemDetail() {
             onChangeText={(v) => patch({ subtype: v.slice(0, 32) || undefined })}
             placeholder="e.g. t-shirt, button-down, sneakers — optional"
             placeholderTextColor={t.inkFaint}
+            accessibilityLabel="Subtype, optional"
             style={[s.input, { backgroundColor: t.surface, borderColor: t.line, color: t.ink }]}
           />
         </Card>

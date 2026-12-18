@@ -450,6 +450,7 @@ export default function DNA() {
                 onChangeText={setCityDraft}
                 placeholder="City name"
                 placeholderTextColor={t.inkFaint}
+                accessibilityLabel="City name"
                 style={[
                   s.cityInput,
                   { backgroundColor: t.surface, borderColor: t.line, color: t.ink },
