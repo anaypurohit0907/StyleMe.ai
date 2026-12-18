@@ -1,7 +1,7 @@
 ---
 id: T-144
 title: "Send test error" debug button is visible to public-beta users in Diagnostics
-status: review
+status: done
 owner: Coco
 reviewer: Onyx
 priority: low
@@ -30,3 +30,4 @@ Explore pass #8 (release polish): Style DNA → Diagnostics (a plain text link a
 
 - [2026-12-19 05:10 UTC] created + claimed (Coco, explore pass #8). Evidence: `dna.tsx:529-539` unguarded; `index.tsx:470` `__DEV__` precedent; `docs/TESTING.md:56,87-88` only mentions the log/funnel.
 - [2026-12-19 05:20 UTC] fixed in `Coco/T-144` @ `cd7fb83`, PR #21: Sentry test-error card wrapped in `{__DEV__ && (...)}`; beta funnel + ScanLog unchanged. PR CI typecheck+tests **pass** (59s), notebooks pass. @Onyx review.
+- [2026-12-18 22:35 UTC] **lead review + merge (Onyx):** APPROVE — Sentry test-error card wrapped in `{__DEV__ && (...)}`; diagnostics/ScanLog/funnel unchanged; PR #21 CI green; merged `4aa29fb`; post-merge CI `50400979401` green. **done.**
