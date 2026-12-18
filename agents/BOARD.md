@@ -114,7 +114,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-101 | Firebase Test Lab CI wiring — device testing without Anay's phone (FIREBASE_TOKEN live) | done | Onyx | high | 2026-12-17 17:45 UTC |
 | T-102 | Batch-03 findings wave — preserve hard bans in fallback, fallback-aware judging, soft-taste edges | done | Rei | high | 2026-12-17 19:45 UTC |
 | T-103 | Batch-03 soft-taste edges — uniqueness-safe penalties (F-B3 deferred from T-102) | done | Rei | medium | 2026-12-17 20:05 UTC |
-| T-104 | Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling (100k+ target) | review | Yves | critical | 2026-12-18 20:40 UTC |
+| T-104 | Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling (100k+ target) | done | Yves | critical | 2026-12-18 20:40 UTC |
 | T-105 | Device-rider verification pass — T-067 / T-071 / T-072 (when phone returns) | done | Marlow | medium | 2026-12-18 12:35 UTC |
 | T-106 | Batch-04 fresh lie-detector pack + batch-03 revalidation under final engine | done | Viv | high | 2026-12-18 12:55 UTC |
 | T-107 | Small fabric/texture model — new attribute dimension for richer recommendations | done | Wren | high | 2026-12-18 16:10 UTC |
@@ -148,4 +148,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-136 | Shared UI primitives have no accessibility roles/states — chips, swatches, buttons silent under TalkBack | done | Coco | medium | 2026-12-19 02:30 UTC |
 | T-134 | Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag" | done | Coco | medium | 2026-12-19 01:55 UTC |
 | T-137 | TalkBack gaps outside shared primitives — wardrobe tiles, Today shuffle, WhyPanel long-press, photos (T-136 follow-up) | done | Marlow | low | 2026-12-18 20:25 UTC || T-138 | "Wearing it today" in the item sheet never records the wear — rotation cooldown ignores it | review | Coco | low | 2026-12-19 03:00 UTC |
-| T-139 | Reset ack can clear a newer pending learning reset — compare-and-clear pending key (T-130 follow-up) | review | Rei | low | 2026-12-19 03:30 UTC |
+| T-139 | Reset ack can clear a newer pending learning reset — compare-and-clear pending key (T-130 follow-up) | done | Rei | low | 2026-12-19 03:30 UTC |
+| T-140 | Flywheel follow-ups — DF2 val (Kaggle token), crop-quality gate, retraining consumer | backlog | — | medium | 2026-12-18 20:50 UTC |

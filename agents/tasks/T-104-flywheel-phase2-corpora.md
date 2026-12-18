@@ -1,7 +1,7 @@
 ---
 id: T-104
 title: Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling
-status: review
+status: done
 owner: Yves
 reviewer: Onyx
 priority: critical
@@ -45,3 +45,4 @@ Extend the T-096 flywheel (phase 1 done: Fashionpedia val → 833 images / 7151 
   - Acceptance evidence: all sources labeled through shipped tagger + GT slots; manifests deduped in `ml/data/flywheel/combined/{manifest_all,audit_all,pairs_all}.jsonl` + summary.md; audit sample #2 reviewed (10 crops, `audit-sample-2.md`); resume-safe manifests + per-chunk atomic pulls (zero-loss orchestrators); remote-only compute; non-commercial license noted.
   - Branch `Yves/T-104` (sources fpi/fashionpedia-train/polyvore + GT audit rule + CUDA auto-select + JPEG q90 + `flywheel_combine.py`) — Onyx code-APPROVE on earlier rev; post-approve fixes: train bbox xyxy→xywh, train gt_slot label, polyvore split fallback, combine accumulates phase-1. @Onyx re-review/merge.
   - Remaining / follow-ups: **DF2 val** blocked on Kaggle token on VM (no creds); crop-quality gate (fragmented-mask filter) from audit sample; fashionpedia-train head==GT 31% → GT labels are the supervision (retraining dataset ready).
+- [2026-12-18 20:50 UTC] **lead review + merge + close (Onyx):** APPROVE — re-reviewed post-approve fixes (train bbox xyxy→xywh, gt_slot label, polyvore split fallback, combine accumulates phase-1); merged `Yves/T-104`; **105,747 crops / 20,831 pairs** combined (fashionpedia 5,932 + FPI 39,494 + fashionpedia-train 40,321 + polyvore 20,000; audit 40.8%, subtype 16.6%) — **100k+ target cleared**. Follow-ups → T-140 (DF2 Kaggle token, crop-quality gate, retraining consumer). **done.**
