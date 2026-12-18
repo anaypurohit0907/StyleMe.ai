@@ -151,6 +151,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-138 | "Wearing it today" in the item sheet never records the wear — rotation cooldown ignores it | done | Coco | low | 2026-12-19 03:00 UTC |
 | T-139 | Reset ack can clear a newer pending learning reset — compare-and-clear pending key (T-130 follow-up) | done | Rei | low | 2026-12-19 03:30 UTC |
 | T-140 | Flywheel follow-ups — DF2 val (Kaggle token), crop-quality gate, retraining consumer | done | Coco | medium | 2026-12-19 04:15 UTC |
-| T-141 | Flywheel retraining consumer — 105k crops → pair-coherence/fabric/register retrain | review | Wren | high | 2026-12-18 23:02 UTC |
+| T-141 | Flywheel retraining consumer — 105k crops → pair-coherence/fabric/register retrain | done | Wren | high | 2026-12-18 23:02 UTC |
 | T-143 | Fashionpedia (masked) flywheel records lack mask_clean + fragmented counter in summary (T-140 follow-up) | done | Coco | low | 2026-12-19 04:55 UTC |
 | T-144 | "Send test error" debug button is visible to public-beta users in Diagnostics | done | Coco | low | 2026-12-18 22:35 UTC |
