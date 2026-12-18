@@ -140,4 +140,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-127 | Gap screen counts retired pieces in "Built from N pieces" while gapAnalysis/depthRead ignore them | done | Marlow | low | 2026-12-18 17:40 UTC |
 | T-128 | Pin weatherRule remaining branches — rain ±, 13–19° band, 19–27 outerwear (tests-only; PR #12) | done | Wren | low | 2026-12-18 21:35 UTC | 2026-12-18 17:55 UTC |
 | T-129 | DNA reset failure silent + optimistic UI — write-first + human error copy (T-120 pattern) | done | Coco | low | 2026-12-18 22:30 UTC |
-| T-130 | Worker shadow learning store reset — pre-req before enabling cloud /v1/recommend (Viv E-L1 landmine) | backlog | — | medium | 2026-12-18 20:10 UTC |
+| T-130 | Worker shadow learning store reset — pre-req before enabling cloud /v1/recommend (Viv E-L1 landmine) | in-progress | Wren | medium | 2026-12-19 00:15 UTC |

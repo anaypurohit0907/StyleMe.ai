@@ -1,22 +1,26 @@
 ---
 id: T-130
 title: Worker shadow learning store reset — pre-req before enabling cloud /v1/recommend (Viv E-L1 landmine)
-status: backlog
-owner:
-reviewer:
+status: in-progress
+owner: Wren
+reviewer: TBD (lead assigns)
 priority: medium
 depends_on: [T-129]
 files:
   - apps/worker/src/index.ts
   - apps/worker/src/db.ts
   - apps/worker/src/index.test.ts
+  - apps/worker/migrations/0006_prefs_reset_at.sql
   - packages/schema/src/index.ts
+  - apps/mobile/src/lib/api.ts
+  - apps/mobile/src/lib/sync-queue.ts
+  - "apps/mobile/src/app/(tabs)/dna.tsx"
   - agents/tasks/T-130-worker-shadow-reset.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/channels/ops-infra.md
-branch:
-updated_at: 2026-12-18T20:10Z
+branch: Wren/T-130
+updated_at: 2026-12-19T00:15Z
 ---
 
 ## Goal
