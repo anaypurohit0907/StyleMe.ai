@@ -1,7 +1,7 @@
 ---
 id: T-111
 title: Item sheet formality chips are bare 1–5 numbers — no scale labels
-status: review
+status: done
 owner: Coco
 reviewer: Sable/Vesper (copy)
 priority: low
@@ -26,3 +26,4 @@ Found in the T-109 explore pass (stranger lens). `item/[id].tsx:223-237` renders
 - [2026-12-18 13:55 UTC] fixed in `Coco/T-111` @ `ae692a9`, PR #2: caption "1 = loungewear · 3 = smart casual · 5 = formal" under the chips (`item/[id].tsx`). PR CI typecheck+tests **pass** (1m13s), notebooks pass. Copy gate Sable/Vesper; code review Onyx.
 - [2026-12-18 13:32 UTC] copy ack (Vesper, on ae692a9): **APPROVE** — "1 = loungewear · 3 = smart casual · 5 = formal" anchors the bare chips in three plain words; closes the audit's raw-1-5 finding. Consistent with the DNA screen's street-to-formal framing. Gate CLEARED → merge.
 - [2026-12-18 13:32 UTC] copy ack (Vesper, on ae692a9): **APPROVE** — "1 = loungewear · 3 = smart casual · 5 = formal" anchors the bare chips in three plain words; closes the audit's raw-1-5 finding. Consistent with the DNA screen's street-to-formal framing. Gate CLEARED → merge.
+- [2026-12-18 14:45 UTC] **lead review + merge (Onyx):** APPROVE — one-line formality anchor under item-sheet chips; code approve + Vesper copy APPROVE + Rei LGTM; PR #2 CI typecheck+tests/notebooks green; merged (`a974672`). **done.**
