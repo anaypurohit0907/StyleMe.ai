@@ -25,6 +25,14 @@ on:
         description: "Test Lab device matrix entry"
         required: false
         default: "model=shiba,version=34,locale=en_US,orientation=portrait"
+      test_file_pattern:
+        description: "Optional regex filter on test YAML filenames (e.g. t071)"
+        required: false
+        default: ""
+      test_name_pattern:
+        description: "Optional regex filter on test display names"
+        required: false
+        default: ""
 
 permissions:
   actions: read
@@ -107,12 +115,16 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf /tmp/testlab-results && mkdir -p /tmp/testlab-results
+          extra=()
+          if [ -n "${{ inputs.test_file_pattern }}" ]; then extra+=(--test-file-pattern "${{ inputs.test_file_pattern }}"); fi
+          if [ -n "${{ inputs.test_name_pattern }}" ]; then extra+=(--test-name-pattern "${{ inputs.test_name_pattern }}"); fi
           if firebase apptesting:execute "${{ steps.apk.outputs.apk }}" \
             --token "$FIREBASE_TOKEN" \
             --project "$PROJECT" \
             --app "$APP_ID" \
             --test-dir ./tests \
-            --test-devices "${{ inputs.device }}" 2>&1 | tee /tmp/testlab.log; then
+            --test-devices "${{ inputs.device }}" \
+            "${extra[@]}" 2>&1 | tee /tmp/testlab.log; then
             echo "## App Testing smoke: PASS" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "## App Testing smoke: FAILED" >> "$GITHUB_STEP_SUMMARY"
