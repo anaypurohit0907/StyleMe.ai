@@ -1,7 +1,7 @@
 ---
 id: T-107
 title: Small fabric/texture model — new attribute dimension for richer recommendations
-status: review
+status: done
 owner: Wren
 reviewer: Onyx
 priority: high
@@ -73,3 +73,4 @@ Anay's order (2026-12-18): add a small fabric/texture model so the app captures 
   - **Architecture consequence (Phase B reshapes):** GLCM+logistic needs **no ONNX head at all** — graycomatrix (8 levels, d=1/2/4, 4 angles → 72 stats) + 9 HSV moments + logistic weights are pure-TS-portable, `pair-head-weights.ts` pattern. On-device cost trivial (128px gray pass over the crop). The 6MB-envelope requirement only applies if arm (a) MobileNet substantially beats 0.732 when a GPU frees; GLCM is the presumptive winner and ships as TS constants.
   - Phase B sequence once reviewed: (1) `fabric` schema attribute + confidence, GLCM extractor + logistic weights as shared TS, tagger wiring + tag-editor surface; (2) fabric-WEIGHT consumption in temperature rules — **blocked on T-116 pins** (unowned; now a hard Phase B pre-req); (3) fine-fabric rules (denim-on-denim etc.) gated by oracle/A-B/uniqueness as always; (4) domain-shift check on worn flywheel crops before auto-label ships (flat-lay labels ≠ worn-crop domain).
 - [2026-12-18 16:50 UTC] **lead review (Onyx, PR #7) — REQUEST CHANGES (blocking typecheck + 1 gap):** heavy `50326439391` FAILED typecheck: `corrections.ts(102,12) TS2678` — `CorrectionSchema.field` enum in `packages/schema/src/index.ts` lacks `"fabric"`; add it. Plus Rei's finding: `corrections.ts fieldValue()` needs `if (field === "fabric") return attrs.fabric?.class ?? "";` + test (currently `[object Object]`). Also confirm CI checks appear on PR #7 after push. Code review otherwise APPROVE (parity tests, weights, weatherRule consumer, legacy no-op).
+- [2026-12-18 18:00 UTC] **lead review + merge + close (Onyx):** APPROVE — pure-TS GLCM+HSV fabric classifier (27 features, held-out mean OvR AUC 0.7415; parity test fixed via BigInt LCG), schema `fabric` attr + corrections (enum + fieldValue + test), mobile tagger wiring (0.75 floor, absent below), weatherRule effective-material consumer (0.6 floor, legacy byte-identical); heavy `50339469367` green on branch; merged `d2fbb20`; oracle **35/35+11/11**; post-merge CI `50341257876` green. Branch cleaned (§7). **done.**

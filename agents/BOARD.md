@@ -117,7 +117,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-104 | Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling (100k+ target) | in-progress | Yves | critical | 2026-12-18 06:15 UTC |
 | T-105 | Device-rider verification pass — T-067 / T-071 / T-072 (when phone returns) | done | Marlow | medium | 2026-12-18 12:35 UTC |
 | T-106 | Batch-04 fresh lie-detector pack + batch-03 revalidation under final engine | done | Viv | high | 2026-12-18 12:55 UTC |
-| T-107 | Small fabric/texture model — new attribute dimension for richer recommendations | review | Wren | high | 2026-12-18 16:10 UTC |
+| T-107 | Small fabric/texture model — new attribute dimension for richer recommendations | done | Wren | high | 2026-12-18 16:10 UTC |
 | T-108 | Batch-04 findings wave — rust+red warm stack at office + soft-edge review (uniqueness-aware) | done | Rei | medium | 2026-12-18 13:40 UTC |
 | T-109 | Perception dimension mining — map how humans describe clothes into tunable engine dimensions | done | Onyx | critical | 2026-12-18 13:40 UTC |
 | T-110 | Today empty state misreads a resting wardrobe as a brand-new user | done | Coco | high | 2026-12-18 13:40 UTC |
