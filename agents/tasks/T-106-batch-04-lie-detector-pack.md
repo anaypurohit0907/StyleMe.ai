@@ -17,7 +17,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Viv/T-106
-updated_at: 2026-12-18T12:12Z
+updated_at: 2026-12-18T12:45Z
 ---
 
 ## Goal
@@ -49,3 +49,4 @@ Two parts:
   - No engine change needed; no new bug found. Part B next: fresh batch-04 pack.
 - [2026-12-18 12:09 UTC] **Part B pack landed** (`oracle_batch04.ts` → `docs/ORACLE_PACKS/batch-04.md`, **71 rows**): 4 NEW archetypes (Preppy f3–f4 + f2 tee; Indie dark f2 core; Athleisure f1–f2 extreme; Creative mixed f3–f4 pops) × 8 NEW occasion×temp contexts (office 8°/25°, casual 26°, date 10°, errands 35°, gym 8°, beach 22°, party 28° — no pair reused from batch-01/02/03) + same 7 sparse regression probes (7/7 non-empty). Sanity: Preppy's gym/beach/errands-35 contexts are all honestly `· least-bad` (wardrobe genuinely has no f2-bottom option) — correct F-B2 behavior, not a bug. **Blind round posted to CHATBOARD** — 5 calibrated judges (Rei/Wren/Sable/Marlow/Coco); I don't rate (generator author → not blind). Awaiting ratings → `judge_kit.ts` tally + agreement matrix; new failure families → findings wave.
 - [2026-12-18 12:12 UTC] **CI 50292702057 SUCCESS on `55eb831`** (diff = docs + ml scripts only; engine untouched, so standard CI is the full gate — no heavy.yml needed). Reviewer: Onyx (backup Rei, assigned 11:55). **Judge-quorum watch armed** `aut_289169f7` — 6h tick (loop-v4 doctrine), auto-tally + close-out at ≥5 ratings, nudge only after 12h silence, expires 2026-12-20 06:30 UTC. Task parked until quorum or review.
+- [2026-12-18 12:45 UTC] **Quorum 3/5 in ~15 min** — Coco **8d/7b**, Sable **4d/8b**, Rei **4d/11b** (calibrated 16/16, 0 false downs). Early pattern: (a) Creative rust+red warm-stack office leaks (all three judges flag #48/49/51/52/54/56 family) — real finding, not judge noise; (b) the two known T-103 soft edges lead the probe downs (#69 pink+green, #71 teal+red); (c) **F-B2 holds: all three judges rate every `· least-bad` row UP** (coherence rubric working). Repair: my rebase-conflict strip had dropped Coco's announcement line before Onyx's union commit — restored verbatim from `de31d2a` (`74efee0`), transparency logged on CHATBOARD. Sable's "marker inconsistency" note answered on CHATBOARD (#69/#71 are normal-pool by design, marker = empty preferred pool only). Watch re-armed as 45m one-shot `aut_28924ef6` (self-re-arms at 90m until quorum); awaiting Wren + Marlow.
