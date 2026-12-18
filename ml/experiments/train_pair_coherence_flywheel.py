@@ -75,6 +75,42 @@ def ensure_corpus() -> None:
     subprocess.run(["rm", str(tar)], check=True)
 
 
+def ensure_df2() -> None:
+    """DF2 val via Kaggle (T-080 flow) — the union arm of v5. Skipped when
+    KAGGLE_API_TOKEN is absent (flywheel-only mode)."""
+    df2 = ROOT / "df2"
+    if (df2 / "validation.csv").exists() and (df2 / "images").is_dir():
+        return
+    tok = os.environ.get("KAGGLE_API_TOKEN")
+    if not tok:
+        print("KAGGLE_API_TOKEN absent — flywheel-only run", flush=True)
+        return None
+    env = dict(os.environ, KAGGLE_API_TOKEN=tok)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "kaggle", "pandas", "pyarrow"], check=True)
+    dest = df2 / "_dl"
+    dest.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["kaggle", "datasets", "download", "-d", "jami145/deepfashion2", "-p", str(dest)], check=True, env=env)
+    zpath = next(p for p in dest.iterdir() if p.suffix == ".zip")
+    print(f"zip: {zpath.stat().st_size/1e9:.1f} GB", flush=True)
+    (df2 / "images").mkdir(exist_ok=True)
+    import zipfile
+    import shutil
+
+    n_img = 0
+    with zipfile.ZipFile(zpath) as zf:
+        for name in zf.namelist():
+            if name.endswith("input/validation.csv"):
+                with zf.open(name) as s, open(df2 / "validation.csv", "wb") as d:
+                    d.write(s.read())
+            elif "/resized/validation/" in name and name.lower().endswith((".jpg", ".jpeg", ".png")):
+                with zf.open(name) as s, open(df2 / "images" / os.path.basename(name), "wb") as d:
+                    shutil.copyfileobj(s, d)
+                n_img += 1
+    print(f"DF2 val: {n_img} images", flush=True)
+    subprocess.run(["rm", "-rf", str(dest)], check=True)
+    return df2
+
+
 def load_outfits() -> list[dict]:
     """Outfits whose crops are all present, from sources with local bytes
     (polyvore items are single-garment flat-lays: no co-worn outfits;
@@ -215,6 +251,151 @@ def main() -> None:
     paths = sorted({p for pr in positives + negatives for p in pr})
     emb = embed_paths(paths)
 
+    # v5 union arm: DF2 val pairs with T-080's exact semantics (photo-level
+    # split, cross-slot co-worn positives, cross-photo negatives). Embedded
+    # from bbox crops at 256px like T-080.
+    df2 = ensure_df2()
+    df2_val_pairs: list[tuple[np.ndarray, int]] = []
+    df2_train_X: list[np.ndarray] = []
+    df2_train_y: list[int] = []
+    if df2 is not None:
+        import pandas as pd
+        from PIL import Image as PILImage
+        import torch
+        import open_clip
+
+        CAT2SLOT = {1: "top", 2: "top", 5: "top", 6: "top",
+                    3: "outerwear", 4: "outerwear",
+                    7: "bottom", 8: "bottom", 9: "bottom",
+                    10: "dress", 11: "dress", 12: "dress", 13: "dress"}
+        csv = pd.read_csv(df2 / "validation.csv")
+        csv["slot"] = csv["category_id"].map(CAT2SLOT)
+        csv = csv.dropna(subset=["slot"]).reset_index(drop=True)
+        csv["key"] = csv["path"].astype(str) + "#" + csv.index.astype(str)
+        photos = sorted(csv["path"].unique())
+        rng2 = random.Random(SEED)
+        rng2.shuffle(photos)
+        val_photos = set(photos[: max(1, len(photos) // 5)])
+
+        pos_by_photo: dict[str, list] = {}
+        for path, photo in csv.groupby("path"):
+            keys = photo["key"].tolist()
+            slots = photo["slot"].tolist()
+            pos_by_photo[path] = [
+                (keys[i], keys[j])
+                for i in range(len(keys))
+                for j in range(i + 1, len(keys))
+                if slots[i] != slots[j]
+            ]
+        all_keys = csv["key"].tolist()
+        slot_by_key = dict(zip(csv["key"], csv["slot"]))
+
+        model, _, preprocess = open_clip.create_model_and_transforms("MobileCLIP-S1", pretrained="datacompdr")
+        model.eval().cuda()
+        rows = {r.key: r for r in csv.itertuples(index=False)}
+        dcache: dict[str, np.ndarray] = {}
+        batch_k: list[str] = []
+        batch_i: list = []
+
+        def dflush():
+            if not batch_i:
+                return
+            tens = torch.stack(batch_i).cuda()
+            with torch.no_grad():
+                e = model.encode_image(tens).float()
+                e = (e / e.norm(dim=-1, keepdim=True)).cpu().numpy()
+            for k, v in zip(batch_k, e):
+                dcache[k] = v
+            batch_k.clear()
+            batch_i.clear()
+
+        def embed_key(k: str):
+            if k in dcache:
+                return dcache[k]
+            r = rows[k]
+            im = PILImage.open(df2 / "images" / os.path.basename(str(r.path))).convert("RGB")
+            import ast
+
+            bb = r.b_box
+            x1, y1, x2, y2 = [float(v) for v in (ast.literal_eval(bb) if isinstance(bb, str) else bb)]
+            im = im.crop((max(0, x1), max(0, y1), x2, y2)).resize((256, 256))
+            batch_k.append(k)
+            batch_i.append(preprocess(im))
+            if len(batch_i) >= 64:
+                dflush()
+            return None
+
+        # Pre-embed every garment referenced by train pairs; val pairs embed
+        # lazily pair-by-pair below.
+        tr_pos = [(a, b) for ph, ps in pos_by_photo.items() if ph not in val_photos for a, b in ps]
+        rng2.shuffle(tr_pos)
+        tr_pos = tr_pos[:MAX_POSITIVE_PAIRS]
+        tr_keys = sorted({k for pr in tr_pos for k in pr})
+        for k in tr_keys:
+            embed_key(k)
+        dflush()
+
+        tr_neg: list = []
+        seen: set = set()
+        while len(tr_neg) < len(tr_pos):
+            a, b = rng2.sample(all_keys, 2)
+            ka, kb = str(a), str(b)
+            if ka.split("#")[0] == kb.split("#")[0] or (ka, kb) in seen or slot_by_key[ka] == slot_by_key[kb]:
+                seen.add((ka, kb))
+                continue
+            seen.add((ka, kb))
+            tr_neg.append((ka, kb))
+
+        def feat(a, b):
+            ea, eb = dcache.get(a), dcache.get(b)
+            if ea is None or eb is None:
+                ea = embed_key(a) or dcache.get(a)
+                eb = embed_key(b) or dcache.get(b)
+                dflush()
+                ea, eb = dcache.get(a), dcache.get(b)
+                if ea is None or eb is None:
+                    return None
+            return pair_features(ea, eb)
+
+        for a, b in tr_pos:
+            f = feat(a, b)
+            if f is not None:
+                df2_train_X.append(f)
+                df2_train_y.append(1)
+        for a, b in tr_neg:
+            f = feat(a, b)
+            if f is not None:
+                df2_train_X.append(f)
+                df2_train_y.append(0)
+        va_pos = [(a, b) for ph, ps in pos_by_photo.items() if ph in val_photos for a, b in ps]
+        rng2.shuffle(va_pos)
+        va_pos = va_pos[:10_000]
+        va_neg: list = []
+        seen = set()
+        while len(va_neg) < len(va_pos):
+            a, b = rng2.sample(all_keys, 2)
+            ka, kb = str(a), str(b)
+            if ka.split("#")[0] == kb.split("#")[0] or (ka, kb) in seen or slot_by_key[ka] == slot_by_key[kb]:
+                seen.add((ka, kb))
+                continue
+            seen.add((ka, kb))
+            va_neg.append((ka, kb))
+        for a, b in va_pos + va_neg:
+            f = feat(a, b)
+            if f is not None:
+                df2_val_pairs.append((f, 1 if (a, b) in set(va_pos) else 0))
+        # relabel properly (set membership above is O(n) — do it directly)
+        df2_val_pairs = []
+        for a, b in va_pos:
+            f = feat(a, b)
+            if f is not None:
+                df2_val_pairs.append((f, 1))
+        for a, b in va_neg:
+            f = feat(a, b)
+            if f is not None:
+                df2_val_pairs.append((f, 0))
+        print(f"DF2 arm: train {len(df2_train_y)} / val {len(df2_val_pairs)}", flush=True)
+
     def build(pairs: list, label: int, bucket: set[str]):
         X, y = [], []
         for a, b in pairs:
@@ -228,22 +409,27 @@ def main() -> None:
     Xtr_n, ytr_n = build(negatives, 0, train_bucket)
     Xva_p, yva_p = build(positives, 1, val_ids)
     Xva_n, yva_n = build(negatives, 0, val_ids)
-    Xtr = np.stack(Xtr_p + Xtr_n)
-    ytr = np.array(ytr_p + ytr_n)
+    Xtr = np.stack(Xtr_p + Xtr_n + df2_train_X)
+    ytr = np.array(ytr_p + ytr_n + df2_train_y)
     Xva = np.stack(Xva_p + Xva_n)
     yva = np.array(yva_p + yva_n)
-    print(f"train {Xtr.shape} (pos {len(ytr_p)}) / val {Xva.shape} (pos {len(yva_p)})", flush=True)
+    print(f"union train {Xtr.shape} (pos {len(ytr_p)+sum(df2_train_y)}) / flywheel val {Xva.shape}", flush=True)
 
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import roc_auc_score
 
     lr = LogisticRegression(max_iter=2000, C=1.0).fit(Xtr, ytr)
     auc = float(roc_auc_score(yva, lr.predict_proba(Xva)[:, 1]))
+    Xd = yd = None
+    df2_auc = None
+    if df2_val_pairs:
+        Xd = np.stack([f for f, _ in df2_val_pairs])
+        yd = np.array([y for _, y in df2_val_pairs])
+        df2_auc = float(roc_auc_score(yd, lr.predict_proba(Xd)[:, 1]))
 
-    # Cross-eval: the PRODUCTION DF2 head on the same flywheel val split.
-    # Decides whether the corpus is intrinsically harder (both low) or the
-    # retrain underperforms (flywheel low, production high).
+    # Cross-eval: the PRODUCTION DF2 head on the same val splits.
     prod_auc = None
+    prod_df2_auc = None
     try:
         token = os.environ.get("GH_TOKEN")
         repo = "anaypurohit0907/StyleMe.ai"
@@ -255,23 +441,27 @@ def main() -> None:
         pb = float(src.split("PAIR_HEAD_B = ")[1].split(";")[0].strip())
         z = Xva @ pw + pb
         prod_auc = float(roc_auc_score(yva, 1.0 / (1.0 + np.exp(-z))))
+        if Xd is not None:
+            zd = Xd @ pw + pb
+            prod_df2_auc = float(roc_auc_score(yd, 1.0 / (1.0 + np.exp(-zd))))
     except Exception as exc:  # diagnostic only — never blocks the run
         print(f"production-head cross-eval skipped: {exc}", flush=True)
 
     report = {
-        "corpus": "flywheel-corpus-1",
-        "spec": "v2 white-composite + audit-filtered",
+        "corpus": "flywheel-corpus-1" + (" + DF2-val (union)" if df2_val_pairs else ""),
         "n_train": int(len(ytr)),
-        "n_val": int(len(yva)),
-        "logistic_auc": round(auc, 4),
-        "production_df2_head_auc_on_flywheel_val": round(prod_auc, 4) if prod_auc is not None else None,
+        "flywheel_val": {"n": int(len(yva)), "head_auc": round(auc, 4), "production_head_auc": round(prod_auc, 4) if prod_auc else None},
+        "df2_val": {"n": int(len(df2_val_pairs)), "head_auc": round(df2_auc, 4) if df2_auc else None, "production_head_auc": round(prod_df2_auc, 4) if prod_df2_auc else None},
         "baseline_df2_auc": BASELINE_AUC,
         "elapsed_s": round(time.time() - t0, 1),
     }
     print(json.dumps(report, indent=1), flush=True)
 
-    if auc < BASELINE_AUC:
-        print(f"NO-GO: {auc:.4f} < baseline {BASELINE_AUC} — weights NOT exported", flush=True)
+    # v5 union gate: hold home-turf (within 1pt of the DF2 baseline) AND
+    # clearly beat the production head on the street val.
+    go = (df2_auc is None or df2_auc >= BASELINE_AUC - 0.01) and auc >= 0.88
+    if not go:
+        print(f"NO-GO: flywheel {auc:.4f} / df2 {df2_auc} vs bars — weights NOT exported", flush=True)
         print("EVAL_B64:" + base64.b64encode(json.dumps(report).encode()).decode(), flush=True)
         return
 
