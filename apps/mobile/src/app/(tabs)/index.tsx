@@ -338,6 +338,13 @@ export default function Today() {
           <Caption key={`${a}|${b}`}>Skipped {a} + {b} combos — you said never.</Caption>
         ))}
 
+        {/* T-121: disclose the least-bad fallback — one honest line, quiet tone. */}
+        {today?.leastBadFallback && (shownOutfits?.length ?? 0) > 0 && (
+          <Caption>
+            {voice("narrate_fallback", tone, "fallback").replace("{occasion}", occasion)}
+          </Caption>
+        )}
+
         {streak.days >= 2 && (
           <Card
             style={{
@@ -446,7 +453,9 @@ export default function Today() {
             <Card style={{ gap: space.m }}>
               <View style={s.rowBetween}>
                 <Caption>Option {i + 1}</Caption>
-                {photoCovered(outfit) && <OutfitBadge score={outfit.score} best={bestScore} />}
+                {photoCovered(outfit) && !today?.leastBadFallback && (
+                  <OutfitBadge score={outfit.score} best={bestScore} />
+                )}
               </View>
               <View style={s.thumbs}>
                 {outfit.garmentIds.map((id) => {
@@ -474,7 +483,12 @@ export default function Today() {
                   );
                 })}
               </View>
-              <WhyPanel outfit={outfit} byId={byId} onNeverMix={(pair) => void neverMix(pair)} />
+              <WhyPanel
+                outfit={outfit}
+                byId={byId}
+                onNeverMix={(pair) => void neverMix(pair)}
+                fallback={today?.leastBadFallback ?? false}
+              />
               {depthMode && target !== null && i === 0 && (
                 <View style={{ gap: space.s }}>
                   <Caption>{voice("depth_line", tone)}</Caption>

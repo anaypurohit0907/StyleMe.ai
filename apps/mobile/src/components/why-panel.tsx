@@ -55,10 +55,14 @@ export function WhyPanel({
   outfit,
   byId,
   onNeverMix,
+  fallback = false,
 }: {
   outfit: ScoredOutfit;
   byId: Map<string, Garment>;
   onNeverMix: (pair: [ColorName, ColorName]) => void;
+  /** T-121: true when the engine returned its least-bad fallback — the
+   * empty-reasons state must not affirm a compromise outfit. */
+  fallback?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const tone = useToneProfile();
@@ -92,7 +96,9 @@ export function WhyPanel({
             <Text style={p.hint}>Press and hold a reason to ban this outfit&apos;s loudest color pair.</Text>
           </View>
         ) : (
-          <Text style={p.reasonText}>Complete, coherent, yours.</Text>
+          <Text style={p.reasonText}>
+            {fallback ? voice("narrate_fallback_why", tone, "fallback-why") : "Complete, coherent, yours."}
+          </Text>
         ))}
     </View>
   );
