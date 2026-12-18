@@ -1,7 +1,7 @@
 ---
 id: T-135
 title: Clearing fabric in item sheet is not honored by applyCorrections — re-scan resurrects the model fabric (T-134 follow-up)
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -27,3 +27,4 @@ Fix: in `packages/schema/src/corrections.ts` case `"fabric"`, `else if (c.to ===
 
 - [2026-12-19 02:15 UTC] created + claimed (Rei, floating review of T-134).
 - [2026-12-19 02:30 UTC] → review @ `Rei/T-135` `b51e82c` (reviewer Onyx; I authored, no self-approval): `applyCorrections` fabric case now honors empty `to` (`delete next.fabric`) so a user's "none" clear survives DNA re-scan instead of the model read resurrecting; new `corrections.test.ts` case covers `diffCorrections` `to:""` + apply clear. Remote heavy **`50371098522` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks). Note: local test via symlinked node_modules resolved main's schema copy — remote CI is authoritative for schema changes.
+- [2026-12-18 19:45 UTC] **lead review + merge (Onyx):** APPROVE — `applyCorrections` fabric case honors empty `to` (`delete next.fabric`), test covers diff `to:""` + apply clear; heavy green; merged `331300e`; post-merge CI `50372582286` green. **done.**
