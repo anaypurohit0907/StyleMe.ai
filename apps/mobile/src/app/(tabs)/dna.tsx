@@ -12,7 +12,7 @@ import { useFocusEffect } from "expo-router";
 import type { PreferenceVector } from "@styleme/schema";
 import { emptyPreference } from "@styleme/schema";
 import { paletteSwatch, space } from "@styleme/design";
-import { Btn, Caption, Card, Display, Screen, Scroll, TextLink, Title } from "@/components/ui";
+import { Btn, Caption, Card, Confirm, Display, Screen, Scroll, TextLink, Title } from "@/components/ui";
 import { ScanLog } from "@/components/scan-log";
 import { answerPoll, getPendingPoll, loadPrefs, resolveCityWeather, savePrefs, type Poll } from "@/lib/local";
 import { useToneProfile, voice } from "@/lib/tone";
@@ -89,6 +89,7 @@ export default function DNA() {
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
   const [backupBusy, setBackupBusy] = useState(false);
   const [backupMessage, setBackupMessage] = useState("");
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const [funnel, setFunnel] = useState<Partial<Record<FunnelEvent, number>>>({});
   const [city, setCity] = useState("");
   const [cityDraft, setCityDraft] = useState("");
@@ -253,7 +254,8 @@ export default function DNA() {
       log("backup", `saved ${result.fileName} (${result.bytes} bytes)`);
     } catch (err) {
       logError("backup", `failed: ${errorText(err)}`);
-      setBackupMessage(`Backup failed: ${errorText(err)}`);
+      // Strangers read this, not the log — details stay in the scan log.
+      setBackupMessage("Backup failed — try again. Details are in the scan log.");
     } finally {
       setBackupBusy(false);
     }
@@ -295,10 +297,15 @@ export default function DNA() {
   }
 
   async function reset() {
+    setConfirmingReset(false);
     const fresh = emptyPreference();
     setPrefs(fresh);
-    await savePrefs(fresh);
-    await metaSet("explore", "{}");
+    try {
+      await savePrefs(fresh);
+      await metaSet("explore", "{}");
+    } catch (err) {
+      logError("dna", `reset failed: ${errorText(err)}`);
+    }
   }
 
   return (
@@ -403,7 +410,7 @@ export default function DNA() {
             {retagLine ? <Caption>{retagLine}</Caption> : null}
           </>
         )}
-        <Btn label="Reset what I've learned" variant="danger" onPress={() => void reset()} />
+        <Btn label="Reset what I've learned" variant="danger" onPress={() => setConfirmingReset(true)} />
 
         <Card style={{ gap: space.s }}>
           <Caption>Your closet lives on this phone.</Caption>
@@ -446,6 +453,15 @@ export default function DNA() {
           <TextLink label="Diagnostics" onPress={() => setDiagnosticsOpen(true)} />
         )}
       </Scroll>
+      <Confirm
+        visible={confirmingReset}
+        title="Reset what I've learned?"
+        body="Your picks, learned taste, and poll answers are cleared. Your clothes, photos, and corrections stay on this phone."
+        confirmLabel="Reset"
+        danger
+        onConfirm={() => void reset()}
+        onCancel={() => setConfirmingReset(false)}
+      />
     </Screen>
   );
 }
