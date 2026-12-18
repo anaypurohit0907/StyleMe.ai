@@ -37,6 +37,17 @@ function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+/** T-121: occasion enum → phrase that reads in a sentence ("for a casual day"). */
+const FALLBACK_OCCASION_PHRASE: Record<Occasion, string> = {
+  office: "the office",
+  casual: "a casual day",
+  date: "a date",
+  party: "a party",
+  gym: "the gym",
+  beach: "the beach",
+  errands: "errands",
+};
+
 export default function Today() {
   const router = useRouter();
   const tone = useToneProfile();
@@ -341,7 +352,10 @@ export default function Today() {
         {/* T-121: disclose the least-bad fallback — one honest line, quiet tone. */}
         {today?.leastBadFallback && (shownOutfits?.length ?? 0) > 0 && (
           <Caption>
-            {voice("narrate_fallback", tone, "fallback").replace("{occasion}", occasion)}
+            {voice("narrate_fallback", tone, "fallback").replace(
+              "{occasion}",
+              FALLBACK_OCCASION_PHRASE[occasion],
+            )}
           </Caption>
         )}
 
