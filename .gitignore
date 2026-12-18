@@ -19,6 +19,7 @@ ml/artifacts/*
 !ml/artifacts/probes_fabric_glcm_eval.json
 !ml/artifacts/probes_fabric_glcm2_eval.json
 !ml/artifacts/probes_register_shoe_eval.json
+!ml/artifacts/fpi_register_eval.json
 ml/data/
 **/kaggle.json
 __pycache__/

@@ -8,6 +8,9 @@ priority: high
 depends_on: [T-109]
 files:
   - ml/experiments/register_probe.py
+  - ml/experiments/fpi_register_probe.py
+  - ml/experiments/fpi_register_probe_prep.py
+  - .gitignore
   - ml/experiments/train_register_head.py
   - packages/schema/src/index.ts
   - packages/engine/src/rules.ts
