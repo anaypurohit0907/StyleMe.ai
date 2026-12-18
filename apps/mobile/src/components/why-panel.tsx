@@ -95,7 +95,7 @@ export function WhyPanel({
                 // a named custom action instead.
                 accessibilityActions={[{ name: "longpress", label: "Ban this outfit's loudest color pair" }]}
                 onAccessibilityAction={(e) => {
-                  if (e.nativeEvent.action === "longpress") {
+                  if (e.nativeEvent.actionName === "longpress") {
                     const pair = neverMixPairFor(outfit, byId);
                     if (pair) onNeverMix(pair);
                   }
