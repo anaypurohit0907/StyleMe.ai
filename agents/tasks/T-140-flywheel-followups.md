@@ -1,8 +1,8 @@
 ---
 id: T-140
 title: Flywheel follow-ups — DF2 val (Kaggle token), crop-quality gate, retraining consumer
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer: Onyx
 priority: medium
 depends_on: [T-104]
@@ -12,8 +12,8 @@ files:
   - agents/BOARD.md
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-18T20:50Z
+branch: Coco/T-140
+updated_at: 2026-12-19T03:55Z
 ---
 
 ## Goal
