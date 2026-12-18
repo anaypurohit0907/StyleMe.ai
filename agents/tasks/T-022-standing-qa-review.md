@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T19:31Z
+updated_at: 2026-12-18T20:01Z
 ---
 
 ## Goal
@@ -238,3 +238,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 18:31 UTC] QA cycle: T-130 (reset watermark) — elegant correctness design: users.prefs_reset_at + /v1/learn drops events with ts <= watermark so late pre-reset events can't resurrect old learning (the dedupe-row drop alone would have ENABLED replay). Tests cover isolation/idempotency/stale-drop/learn-after-reset. Nothing at my gate.
 - [2026-12-18 19:01 UTC] QA cycle: T-133 at review (allWashed busy-state + human error copy on partial failure, heavy green; Rei authored, Onyx reviews — copy pattern matches T-119 house style from spot-check). Nothing at my gate unless pinged for a copy ack.
 - [2026-12-18 19:31 UTC] QA cycle: T-134 done (item sheet edits season/material/subtype/fabric, PR #16). T-104 milestone: 85,747 crops / 10,832 pairs combined, Polyvore shards launched toward 100k+. The corpora compounding as ordered. Nothing at my gate.
+- [2026-12-18 20:01 UTC] QA cycle: T-136 done (TalkBack roles/states on the whole kit — the audit's zero-a11y finding fully closed, PR #17). Unlabeled TextInputs noted for a future a11y pass backlog. Q-013 open for Anay. Nothing at my gate.
