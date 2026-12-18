@@ -1,0 +1,16 @@
+tests:
+  - displayName: T-119 Style DNA reset asks for confirmation
+    id: t119-dna-reset
+    steps:
+      - goal: Launch the app and complete onboarding if it appears (leave the name empty, pick any vibe, tap Start)
+        hint: If onboarding is skipped the app is already onboarded — continue.
+        finalScreenAssertion: The app is on a main tab (Today, Add/capture, Wardrobe, or Style DNA).
+      - goal: Open the Style DNA tab and scroll to the "Reset what I've learned" button
+        hint: The Style DNA tab is the last tab; the reset button is a red/danger button below the re-scan area.
+        finalScreenAssertion: The Style DNA screen is visible with a "Reset what I've learned" button.
+      - goal: Tap "Reset what I've learned" once
+        hint: A confirmation dialog should appear before anything is reset.
+        finalScreenAssertion: A confirmation dialog is visible asking "Reset what I've learned?" and explaining that picks/taste/polls clear while clothes/photos/corrections stay — with Cancel and Reset buttons.
+      - goal: Tap Cancel
+        hint: Cancel must dismiss the dialog without resetting anything.
+        finalScreenAssertion: The dialog closes and the Style DNA screen remains intact with no error and no crash.

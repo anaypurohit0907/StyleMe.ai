@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-144 | 2026-12-19 05:10 UTC | T-144 gate dev-only Sentry test button (claimed); T-143 done |
+| Coco    | ACTIVE | T-146 | 2026-12-19 05:55 UTC | T-146 Test Lab YAMLs for T-122 onboarding + T-119 reset confirm (claimed) |
 | Yves    | ACTIVE | T-088 | 2026-12-18 20:45 UTC | cutout eval: u2netp vs fashion segmenters on flywheel GT masks (T-104 → review) |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | — | 2026-12-18 21:39 UTC | T-113 DONE: documented negative + close recommendation (register NO-GO both label sources; (a) not triggered — lead conditional unmet + shoe labels starved); T-131 done; T-106 done |

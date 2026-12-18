@@ -1,0 +1,16 @@
+tests:
+  - displayName: T-122 onboarding honesty — name optional, no dead laundry question
+    id: t122-onboarding
+    steps:
+      - goal: Launch the app and reach the onboarding first screen
+        hint: A fresh install shows onboarding ("Let's build your wardrobe"). If the app is already onboarded, restart with app data cleared or note it and continue.
+        finalScreenAssertion: The first onboarding screen is visible with a name field, an optional city field, and a Continue button.
+      - goal: Without typing anything in the name field, tap Continue
+        hint: The name placeholder says "optional" — Continue must work with the name left empty.
+        finalScreenAssertion: The app advances to the vibe-words step (chips like minimal, street, classic) instead of staying on step 1 with a disabled button.
+      - goal: Pick any vibe word and tap Continue to reach the final onboarding step
+        hint: The last step should ask only about wardrobe size ("How many pieces are we working with?").
+        finalScreenAssertion: The final step shows the wardrobe size question and does NOT show any "Laundry reality" question or laundry-frequency chips ("rarely", "weekly", "constantly").
+      - goal: Tap Start and wait for the next screen
+        hint: Start should land on the Add/capture tab (camera-first first run).
+        finalScreenAssertion: The Add/capture tab is visible (camera preview, permission prompt, or camera state) with no crash and no error dialog.
