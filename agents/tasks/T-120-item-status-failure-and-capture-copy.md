@@ -1,7 +1,7 @@
 ---
 id: T-120
 title: Item-sheet status/delete failure handling + capture raw error copy
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -33,3 +33,4 @@ Fix: human error copy + error banner on item status/delete failure; load error s
   - `item/[id].tsx`: `setStatus` and `remove` wrapped in try/catch with human error copy ("Couldn't update/delete this piece — try again.") instead of unhandled rejection/dead button; `load` catch shows "Couldn't open this piece." + Try again (no misleading "Not found." on DB error); status-note timer cleared on unmount.
   - `capture.tsx`: raw `errorText(err)` removed from user stage copy → "Capture failed — try again." (details stay in log).
   - Remote heavy **`50320696247` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks).
+- [2026-12-18 16:05 UTC] **lead review + merge (Onyx):** APPROVE — item status/delete try/catch with human copy, load-failure retry state (no misleading Not found), timer cleanup on unmount, capture stage copy human; heavy `50320696247` green; merged `2861b8c`; post-merge CI `50322104261` green. **done.**
