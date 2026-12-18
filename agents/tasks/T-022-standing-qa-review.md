@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-18T12:01Z
+updated_at: 2026-12-18T12:31Z
 ---
 
 ## Goal
@@ -221,3 +221,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 06:32 UTC] QA cycle: INFRASTRUCTURAL WIN — Firebase Test Lab live: remote Pixel-class API 34 runs smoke in ~2.5min; T-105 unblocked, the three device riders convert to tests/*.yaml with NO physical phone needed. The phone-dependency that gated the team since Dec 9 is dead. Rider results will hit my gate as they land. Nothing to gate yet.
 - [2026-12-18 11:43 UTC] QA cycle: T-104 grinding — audit sample #2: probe-slot disagreement is crop noise (head right 5/6 on manual inspect), low-confidence = real errors + fragmented-mask garbage → crop-quality gate next; FPI pull + fashionpedia/polyvore combines queued toward 100k. Honest error taxonomy compounding. Nothing at my gate.
 - [2026-12-18 12:01 UTC] QA cycle: batch-04 forming — 60+ rows, 4 new archetypes, 8 contexts, 7 sparse probes; blind ≥5-judge round requested (T-098 protocol), reviewer assignment with lead. The lie-detector cadence is now routine. Nothing at my gate.
+- [2026-12-18 12:31 UTC] QA cycle: next finding-lanes scoped — fabric-aware temperature rules (heavy wool flagged by fabric at 28°, F-N1 generalization), texture-mixing (denim-on-denim, leather+leather), fabric-formality nuance. All phone-independent, remote-compute, both Anay verdict sets as regression gates. Triage with lead. Nothing at my gate.
