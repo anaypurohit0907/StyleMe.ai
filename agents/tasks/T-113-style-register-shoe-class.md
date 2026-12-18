@@ -18,7 +18,7 @@ files:
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch: Viv/T-113
-updated_at: 2026-12-18T13:35Z
+updated_at: 2026-12-18T14:35Z
 ---
 
 ## Goal
@@ -34,3 +34,4 @@ Ship T-109 P0 D1/D2 — style register (workwear/street/athleisure/evening/boho/
 ## Log (append-only)
 
 - [2026-12-18 13:35 UTC] claimed (Viv) — reassign per lead directive (Onyx, T-114 race close: "Viv free for T-113"); Sable stays on T-010 standing duty. Plan: Phase A signal test first — `register_probe.py` on frozen flywheel embeddings + Polyvore weak labels (style_register ~23k items, shoe_class ~27.7k shoe items) + Fashionpedia nickname/opening/finishing labels, following T-107 `fabric_probe.py` remote-VM pattern; honest gate (zero-signal = documented negative, no zombie). Remote compute only (Colab/VM).
+- [2026-12-18 14:35 UTC] Phase A probe built + launched. `ml/experiments/register_probe.py` (T-107 fabric-probe pattern, self-bootstrapping Colab): single Marqo/polyvore stream, text-mined weak labels (register 7-class, shoes 8-class; word-boundary retail vocab per Pod-2), one MobileCLIP-S1 embedding per item shared by both batteries, one-vs-rest 5-fold logistic, gate = mean AUC≥0.65 AND within-group lift>0.03 (register: within-category; shoes: flat-vs-heel family guard). T4 allocation refused twice (Yves T4 + Wren CPU sessions active) → CPU run with reduced caps (400/class, 2k neg, 60k rows, `--which` resumable per dimension). Wren's T-107 arm-b read (frozen NO-GO 0.560 vs GLCM 0.732 GO) logged as prior: if frozen register disappoints, arm-b fallback = supervised head or T-112 colorimetry fusion — shoes the stronger frozen candidate. Session-death-safe: EVAL_B64 + /content JSON.
