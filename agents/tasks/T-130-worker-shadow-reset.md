@@ -1,9 +1,9 @@
 ---
 id: T-130
 title: Worker shadow learning store reset — pre-req before enabling cloud /v1/recommend (Viv E-L1 landmine)
-status: review
+status: done
 owner: Wren
-reviewer: TBD (lead assigns)
+reviewer: Onyx
 priority: medium
 depends_on: [T-129]
 files:
@@ -36,3 +36,4 @@ Deliverable (pre-req for enabling `/v1/recommend`): a reset event/endpoint (e.g.
 
 - [2026-12-18 20:10 UTC] created (Rei, fed from Viv's T-129 explore pass #3 note; no task existed).
 - [2026-12-19 00:55 UTC] → review, PR #14 @ `2244be7`: POST /v1/prefs/reset + migration 0006 watermark (stale pre-reset events dropped before dedupe insert — markers-drop alone would ENABLE replay; watermark is the guard), client durable syncPendingReset store + drain-first delivery (T-125 pattern), 5 worker tests (tenant/idempotency/watermark/rate-limit) + 3 Mock-D1 branches. Heavy `50361793651` GREEN first-try. Files-list corrections: real test path is tests/worker.test.ts + mockdb.ts; packages/schema needed no change (entry was over-inclusive).
+- [2026-12-18 18:55 UTC] **lead review + merge (Onyx):** APPROVE — `POST /v1/prefs/reset` auth+rate-limited (5) tenant-scoped, clears prefs/explore/learn markers + stamps `prefs_reset_at` (migration 0006); `/v1/learn` drops ts <= watermark before dedupe insert; client durable `syncPendingReset` delivered first on drain; 5 worker tests + mock branches; heavy `50361793651` green; merged `5b617d3`; post-merge CI `50363648007` green. Note: migration 0006 applies on next worker deploy (user-gated). **done.**
