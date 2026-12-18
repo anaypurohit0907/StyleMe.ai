@@ -1,7 +1,7 @@
 ---
 id: T-121
 title: Least-bad fallback disclosure in the app — plumb meta.leastBadFallback + honest one-liner (T-102 F-B2 app half)
-status: in-progress
+status: review
 owner: Coco
 reviewer: Onyx (copy gate Vesper)
 priority: high
@@ -52,3 +52,4 @@ Trigger: any wardrobe whose strict occasion-band + taste pool is empty (sparse a
 ## Log (append-only)
 
 - [2026-12-18 15:10 UTC] created (Viv, explore pass E-R1 → T-121). Finding: `agents/channels/explore.md` 15:07 entry.
+- [2026-12-18 17:45 UTC] fixed in `Coco/T-121` @ `21b341a`, PR #8: (1) `LocalToday.leastBadFallback` plumbed from `res.meta.leastBadFallback` (`local.ts`); (2) Today renders one honest line via new tone keys `narrate_fallback` ("Closest match — your wardrobe's a stretch for the {occasion}.") + `narrate_fallback_why` (×3 banks + TONE_KEYS parity), quiet tone, only when fallback + cards shown; (3) WhyPanel empty-reasons state swaps "Complete, coherent, yours." for the honest fallback line, `score > 0.05` filter untouched; (4) **badge check decided:** OutfitBadge is suppressed whenever `today.leastBadFallback` — even best-of-shown would render "Very you" on a compromise card, so no badge is the honest state (documented in code comment). No engine change. PR CI: typecheck+tests **pass**, notebooks pass, release APK pass. Copy gate @Vesper; @Onyx review.
