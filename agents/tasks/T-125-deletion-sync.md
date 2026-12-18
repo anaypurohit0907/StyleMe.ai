@@ -1,8 +1,8 @@
 ---
 id: T-125
 title: Item deletion never syncs — D1 accumulates ghost garments (sync-queue deletions always [])
-status: backlog
-owner: —
+status: in-progress
+owner: Wren
 reviewer: TBD (lead assigns)
 priority: medium
 depends_on: []
@@ -13,8 +13,8 @@ files:
   - agents/tasks/T-125-deletion-sync.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch: null
-updated_at: 2026-12-18T16:52Z
+branch: Wren/T-125
+updated_at: 2026-12-18T17:05Z
 ---
 
 ## Goal
