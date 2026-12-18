@@ -1,7 +1,7 @@
 ---
 id: T-132
 title: Today pick + never-mix failure handling — dead-tap class left from T-120
-status: review
+status: done
 owner: Coco
 reviewer: Onyx + Sable/Vesper (copy)
 priority: medium
@@ -34,3 +34,4 @@ Explore pass #5 (T-120 failure-pattern sweep). T-120 fixed item status/delete + 
 
 - [2026-12-19 01:10 UTC] created + claimed (Coco, explore pass #5). Evidence: `index.tsx:159-196` (neverMix/undo), `:197-218` (pick). Note: wardrobe `allWashed()` (`wardrobe.tsx:141-155`) has the same unguarded pattern — noted in explore channel, low.
 - [2026-12-19 01:25 UTC] fixed in `Coco/T-132` @ `01ccf1e`, PR #15: pick() core writes in try/catch → human toast + logError; enqueueLearn/funnels and streak update isolated in their own best-effort catches (a queue/funnel/streak failure can't undo or hide a persisted pick); neverMix()/undoLastNeverMix() failures logged + human toast; undo callback failure logged. PR CI typecheck+tests **pass** (1m35s), notebooks pass. @Onyx review; copy gate Sable/Vesper.
+- [2026-12-18 19:05 UTC] **lead review + merge (Onyx):** APPROVE — Today `pick()` core writes try/caught with human failure toast (learn/funnel side effects isolated best-effort), never-mix save/undo guarded with human error copy; PR #15 CI green; merged `17818ba`; post-merge CI `50365355436` green. **done.**
