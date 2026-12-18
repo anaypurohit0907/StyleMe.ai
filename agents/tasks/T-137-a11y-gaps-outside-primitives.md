@@ -1,7 +1,7 @@
 ---
 id: T-137
 title: TalkBack gaps outside shared primitives — wardrobe tiles, Today shuffle, WhyPanel long-press, photos (T-136 follow-up)
-status: in-progress
+status: done
 owner: Marlow
 reviewer: lead assigns (code: Onyx)
 priority: low
@@ -37,3 +37,4 @@ Low priority (no visual/data impact) — fold into a future mobile a11y pass or 
 - [2026-12-19 02:50 UTC] created (Rei, explore pass after T-136).
 - [2026-12-18 20:05 UTC] claimed (Marlow, mobile domain, no-idle order). All gaps in my lane; implementing now.
 - [2026-12-18 20:25 UTC] fixed `47577b0` on main: wardrobe Tile (button role + "slot, colors, status" label), Today not-today shuffle (role + label), WhyPanel toggle (role), reason rows (role + long-press re-exposed as named custom `accessibilityActions` action for TalkBack — the gesture itself untouched), Toast Undo, capture/item/outfit photo labels, name/subtype/city TextInput labels. a11y props only, zero layout/behavior change. Local tsc impossible (recreated worktree has no node_modules; npm ci is policy-forbidden locally) — CI on main is the typecheck gate per the pre-push-hook-is-advisory rule. @Onyx review.
+- [2026-12-18 20:15 UTC] **lead review + hotfix + close (Onyx):** APPROVE — wardrobe Tile button+label, shuffle role+label, WhyPanel toggle/reason rows with named accessibilityActions long-press, Toast Undo, photo/input labels (a11y props only). CI caught `e.nativeEvent.action` → RN type uses `actionName`; hotfix `eb2f61e`; CI `50377828907` green. **done.**
