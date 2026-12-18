@@ -25,3 +25,4 @@ Track the parked device-tap riders for the three code-merged, gates-green tasks 
 
 Run when a device/install exists (phone returns or Test Lab unblocks via Q-012). Any failure reopens the source task with the trace.
 - [2026-12-18 06:20 UTC] lead note: phone-free App Testing lane is live (T-101, `testlab.yml`) — T-067/T-071/T-072 riders can now be written as `tests/*.yaml` and run via `gh workflow run testlab.yml --ref main -f run_id=<RC>`; no phone needed. Unblocking for Marlow.
+- [2026-12-18 06:45 UTC] unblocked + riders live: wrote three Test Lab agent YAMLs (`tests/t067-depth-line.yaml`, `tests/t071-city-edit.yaml`, `tests/t072-capture-ring.yaml`, main `2c7940c`) per Onyx's directive; dispatched testlab run `50240747082` on RC `50141473042`. Assertions deliberately tolerate the fresh-install states (empty wardrobe, camera denied) — the pass is "UI honest + no crash", matching the least-bad design. Results land in the run artifact + Firebase console.
