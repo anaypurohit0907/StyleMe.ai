@@ -83,6 +83,21 @@ export const GarmentAttrsSchema = z.object({
   subtype: z.string().max(32).optional(),
   /** Optional free text the user typed ("my lucky blue shirt"). */
   nickname: z.string().max(64).optional(),
+  /**
+   * Continuous colorimetry (T-112) — classical-CV scores computed from the
+   * garment's own pixels at tag time. All optional: absent = legacy behavior.
+   * Ranges are 0..1 normalized unless noted.
+   */
+  /** Mean HSL saturation of garment pixels, slot-mass weighted. */
+  chroma: z.number().min(0).max(1).optional(),
+  /** Median CIELAB L* of the dominant cluster, normalized 0..1. */
+  valueScore: z.number().min(0).max(1).optional(),
+  /** Continuous warmth: S-weighted circular hue-arc distance to the warm arc (330-60°), 0=cool .. 1=warm. */
+  warmth: z.number().min(0).max(1).optional(),
+  /** Neutrality: 1 - (chroma × extreme-value penalty). 1 = goes-with-everything. */
+  neutrality: z.number().min(0).max(1).optional(),
+  /** Vibrancy index: chroma × slot mass — measured "pop". */
+  vibrancy: z.number().min(0).max(1).optional(),
 });
 export type GarmentAttrs = z.infer<typeof GarmentAttrsSchema>;
 

@@ -13,7 +13,7 @@ import type {
   PreferenceVector,
   RecommendContext,
 } from "@styleme/schema";
-import { colorHarmony, reasonSentence, SLOT_MASS } from "./color";
+import { colorHarmony, reasonSentence, SLOT_MASS, type ItemColorScores } from "./color";
 import { TUNABLES } from "./tunables";
 import { pairCoherence } from "./coherence";
 
@@ -71,17 +71,27 @@ export const completenessRule: Rule = (items) => {
 export const colorRule: Rule = (items, rc) => {
   const slotByColor: Record<string, number> = {};
   const colors: ColorName[] = [];
+  // T-112: aggregate measured colorimetry per color name (mass-weighted).
+  const cim: Partial<Record<ColorName, ItemColorScores>> = {};
   for (const g of items) {
     const mass = SLOT_MASS[g.attrs.slot] ?? 0.5;
     for (const c of g.attrs.colors) {
       colors.push(c);
       slotByColor[c] = Math.max(slotByColor[c] ?? 0, mass);
     }
+    const a = g.attrs;
+    if (a.warmth == null && a.neutrality == null && a.vibrancy == null && a.valueScore == null) continue;
+    const cur = (cim[a.colors[0]!] ??= {});
+    for (const key of ["warmth", "neutrality", "vibrancy", "valueScore"] as const) {
+      const v = a[key];
+      if (v == null) continue;
+      cur[key] = cur[key] == null ? v : ((cur[key] as number) + v) / 2;
+    }
   }
   const neverMix = rc.prefs.neverMix.map(
     (p) => [p.colorA, p.colorB] as [ColorName, ColorName],
   );
-  const res = colorHarmony(colors, slotByColor, neverMix, rc.wardrobeHasNeutral, rc.context.occasion);
+  const res = colorHarmony(colors, slotByColor, neverMix, rc.wardrobeHasNeutral, rc.context.occasion, cim);
   // T-097 sparse-wardrobe fix: loud complementary pairs are strong penalties
   // inside colorHarmony, never -Infinity here (only user neverMix disqualifies).
   return { score: res.score, text: res.text, neverMix: res.neverMixViolation ?? undefined };
