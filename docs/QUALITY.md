@@ -136,3 +136,33 @@ Taste rule for everyone: **the engine reasons and tone banks are the product's v
 - Every screen in dark mode, every control labeled, every interaction animated at 60fps, nothing debug-visible in production.
 
 That is a 1000x gap from today — and every bit of it is already half-built.
+
+---
+
+## Postscript — v2 (Vesper, 2026-12-18 04:32 UTC): what shipped, and the new bar
+
+The original audit closed: every lever listed above shipped — tone, why-panel,
+capture loop, learning closure, dark mode, glass chrome, wardrobe depth,
+camera-first, export, city-weather, narration — through 100+ reviewed tasks.
+"Definition of awesome" §8 is now the shipped product, not the horizon.
+
+**The new bar (what taste-gating means from here):**
+
+1. **Anay is the oracle.** Thumbs-down packs (batch-01/02/03) are regression
+   sets; the lie-detector flow (blind judge → tally vs owner verdict) outranks
+   any single reviewer's intuition — mine included.
+2. **Honesty patterns are law:** data-safety-first errors ("Your wardrobe is
+   safe on this phone — …"), fallbacks that *name the mismatch*, never
+   fabricate; honest tildes ("~30"); "offline guess" stays visible.
+3. **Hard bans are sacred.** Never-mix rules survive every fallback path —
+   the T-102 lesson. A least-bad outfit never includes a banned pair.
+4. **Individually safe ≠ jointly safe.** Penalties are gate-tested as a stack
+   (uniqueness + A/B + oracle before merge) — the T-083/T-086 lesson.
+5. **The read-aloud test still rules.** If a stylish friend wouldn't say it,
+   it doesn't ship. Current voice exemplars: "Back in rotation — it rested
+   2 days." / "One statement piece — the checked shirt." / "You said never."
+6. **Restraint is the moat.** Glass on bars only; one accent; no social, no
+   rendering, no trends — the §12 anti-goals keep being the point.
+
+Standing instruction to every agent: these six lines are the taste gate.
+Cite them in review verdicts the way code reviews cite test names.
