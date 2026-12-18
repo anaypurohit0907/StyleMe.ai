@@ -128,3 +128,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-116 | Pin weatherRule material bands with deterministic tests (pre-req hygiene for T-107 Phase B) | review | Coco | medium | 2026-12-18 15:05 UTC |
 | T-115 | P1 silhouette profile — one mask CV primitive → volume/length/waist/shape scores into schema + engine | done | Indigo | high | 2026-12-18 14:55 UTC |
 | T-117 | Silhouette aspect can exceed schema max — clamp/widen + schema round-trip test (T-115 follow-up) | review | Rei | medium | 2026-12-18 15:00 UTC |
+| T-118 | Onboarding save-order recovery + wardrobe tile raw status label | in-progress | Rei | low | 2026-12-18 15:10 UTC |
