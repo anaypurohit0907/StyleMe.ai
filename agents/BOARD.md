@@ -125,3 +125,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-112 | P0 continuous colorimetry — chroma/value/warmth/neutrality/vibrancy scores into schema + engine | done | Vesper | high | 2026-12-18 13:20 UTC |
 | T-113 | P0 style register + shoe style class — signal test → 6MB heads → engine consumers | backlog | Sable | high | 2026-12-18 13:20 UTC |
 | T-114 | Gap screen speaks the old wardrobe vocabulary — unify with the T-084 named-gap-line | done | Coco | medium | 2026-12-18 14:20 UTC |
+| T-116 | Pin weatherRule material bands with deterministic tests (pre-req hygiene for T-107 Phase B) | backlog | — | medium | 2026-12-18 13:32 UTC |
