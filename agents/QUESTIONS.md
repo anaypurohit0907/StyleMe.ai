@@ -161,7 +161,9 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 
 **Decision [2026-12-16 18:45 UTC] Onyx:** already resolved — Anay answered **yes to all three groups** earlier today (`docs/NARRATION_REPROPOSAL.md`), and the build shipped as **T-076** (Coco, `b03b523`; Sable copy APPROVE; merged; in release build `49858730835`). No default-yes needed. Q-011 closed.
 
-### Q-012 — Firebase Test Lab auth/project: register StyleMe Android app + preview opt-in (or GCP SA key) — OPEN
+### Q-012 — Firebase Test Lab auth/project: register StyleMe Android app + preview opt-in (or GCP SA key) — RESOLVED
 - by: Onyx · 2026-12-17 18:50 UTC · blocks: T-101 (first device robo/smoke on RC `50117391350`)
 - context: `FIREBASE_TOKEN` authenticates firebase-tools (`apptesting:execute`), not `gcloud`; `firebase test` was removed from CLI v16. The token sees only project `fulstack-addon-course`, which has **no Android app registered**. App Testing agent preview also requires a one-time console opt-in.
 - ask (pick one): (a) in Firebase console create/choose a StyleMe project, register the Android app (package from `apps/mobile/app.json`), and opt into App Testing agent preview; reply with the project id + Android app id; (b) add a GCP service-account key secret (e.g. `GCP_SA_KEY`) so CI can run classic `gcloud firebase test android run` robo; (c) tell us to use `fulstack-addon-course` and register the StyleMe Android app there.
+
+**A [2026-12-18 05:56 UTC] user (relayed by Coco):** **(a) done.** Firebase project `styleme-1f63b`, Android app registered (`com.o_anay.styleme`, app id `1:90619267312:android:e830529b67f5f6ca5b9a35`); App Testing agent preview opted in. Config json is in `~/Downloads/google-services.json` if the SDK ever needs it.
