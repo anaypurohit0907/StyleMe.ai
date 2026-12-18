@@ -13,6 +13,7 @@
  *  - Case 2 puts the heavy material on an accessory so weatherRule's
  *    `materials.includes("heavy")` branch is exercised without the body
  *    heat penalty (−0.6) masking the exact −0.4.
+ *  - reasonSentence capitalizes the first note, so text pins compare lowercased.
  *  - No autumn-family colors in the ≥27° fixtures → no autumn damp.
  */
 import { describe, expect, it } from "vitest";
@@ -55,7 +56,7 @@ describe("T-116 weatherRule material bands", () => {
     ];
     const res = run(items, "party", 28);
     expect(res.score).toBeCloseTo(0.3, 5);
-    expect(res.text).toContain("breathable fabrics for the heat");
+    expect(res.text.toLowerCase()).toContain("breathable fabrics for the heat");
   });
 
   it("≥27° + heavy present → −0.4 'heavy fabric for a hot day'", () => {
@@ -68,7 +69,7 @@ describe("T-116 weatherRule material bands", () => {
     ];
     const res = run(items, "party", 28);
     expect(res.score).toBeCloseTo(-0.4, 5);
-    expect(res.text).toContain("heavy fabric for a hot day");
+    expect(res.text.toLowerCase()).toContain("heavy fabric for a hot day");
   });
 
   it("5–13° + no outerwear + medium/heavy → +0.15 'fabrics warm enough for the day'", () => {
@@ -78,7 +79,7 @@ describe("T-116 weatherRule material bands", () => {
     ];
     const res = run(items, "casual", 10);
     expect(res.score).toBeCloseTo(0.15, 5);
-    expect(res.text).toContain("fabrics warm enough for the day");
+    expect(res.text.toLowerCase()).toContain("fabrics warm enough for the day");
   });
 
   it("5–13° + no outerwear + all light → −0.15 'you might run cold'", () => {
@@ -88,7 +89,7 @@ describe("T-116 weatherRule material bands", () => {
     ];
     const res = run(items, "casual", 10);
     expect(res.score).toBeCloseTo(-0.15, 5);
-    expect(res.text).toContain("you might run cold");
+    expect(res.text.toLowerCase()).toContain("you might run cold");
   });
 
   it("<5° + light + no outerwear → −0.8 no-outerwear plus extra −0.2 light-fabric penalty", () => {
@@ -98,7 +99,7 @@ describe("T-116 weatherRule material bands", () => {
     ];
     const res = run(items, "casual", 2);
     expect(res.score).toBeCloseTo(-1.0, 5);
-    expect(res.text).toContain("no outerwear in freezing weather");
+    expect(res.text.toLowerCase()).toContain("no outerwear in freezing weather");
   });
 
   it("<5° + outerwear → +0.5 'layered for the cold' and no light-fabric penalty", () => {
@@ -108,7 +109,7 @@ describe("T-116 weatherRule material bands", () => {
     ];
     const res = run(items, "casual", 2);
     expect(res.score).toBeCloseTo(0.5, 5);
-    expect(res.text).toContain("layered for the cold");
-    expect(res.text).not.toContain("you might run cold");
+    expect(res.text.toLowerCase()).toContain("layered for the cold");
+    expect(res.text.toLowerCase()).not.toContain("you might run cold");
   });
 });
