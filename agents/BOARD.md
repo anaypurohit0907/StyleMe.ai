@@ -132,3 +132,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-119 | Style DNA safety pass — confirm the one-tap learned-reset, human backup error copy | done | Coco | medium | 2026-12-18 15:50 UTC |
 | T-120 | Item-sheet status/delete failure handling + capture raw error copy | done | Rei | low | 2026-12-18 16:05 UTC |
 | T-121 | Least-bad fallback disclosure dead in app layer — plumb flag + honest one-liner (T-102 F-B2 app half) | backlog | — | high | 2026-12-18 15:13 UTC |
+| T-122 | Onboarding honesty pass — drop the dead laundry-frequency question, make name optional | in-progress | Coco | medium | 2026-12-18 16:15 UTC |
