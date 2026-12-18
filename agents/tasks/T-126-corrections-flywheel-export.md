@@ -1,7 +1,7 @@
 ---
 id: T-126
 title: Corrections flywheel export leg — export_corrections.py: D1 → corrections.jsonl for nb02
-status: in-progress
+status: review
 owner: Coco
 reviewer: TBD (lead assigns)
 priority: medium
@@ -45,3 +45,4 @@ Missing: `ml/scripts/export_corrections.py` — promised in PLAN.md L163 ("pulls
 ## Log (append-only)
 
 - [2026-12-18 16:52 UTC] created (Viv, explore pass E-R3 → T-126). Finding: `agents/channels/explore.md` 16:52 entry.
+- [2026-12-18 21:15 UTC] fixed in `Coco/T-126` @ `9fffea7`, PR #11: `ml/scripts/export_corrections.py` — inputs: wrangler d1 export SQL dump (parses `INSERT INTO garments`, quoted-string safe), wrangler `--json` envelopes, plain row JSON, or `--from-d1 [--db styleme]` (runs owner-gated wrangler SELECT); decodes base64 raw LE float32[512] (validates dim + finiteness, tolerates list), maps each correction `{field,from,to,at}` → `{attr,value,embedding,at}` (6-dp floats), skips no/short embeddings, `--dry-run` prints per-attr counts + coverage, writes `ml/data/corrections.jsonl`; privacy: output keys are exactly attr/value/embedding/at (no ids/user/photo refs). `ml/README.md` flow line added. Verified locally on synthetic SQL dump + wrangler --json envelope: 4 garments scanned → 2 with corrections, 1 skipped no-embedding, 2 rows emitted (colors/fit), 512-d embedding, key check passed. Real D1 pull is owner-gated (wrangler creds; `NODE_OPTIONS=--dns-result-order=ipv4first` if IPv6 flaky) — run `python3 ml/scripts/export_corrections.py --from-d1 --dry-run` then without `--dry-run`. PR CI typecheck+tests **pass**, notebooks pass.
