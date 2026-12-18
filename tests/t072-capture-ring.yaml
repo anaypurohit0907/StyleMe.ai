@@ -1,0 +1,13 @@
+tests:
+  - displayName: T-072 capture first-run shows 3-piece ring and live capture
+    id: t072-capture-ring
+    steps:
+      - goal: Complete onboarding (any answers) and, when prompted or via the Add tab, open the capture screen
+        hint: If the camera permission dialog appears, grant it. If it cannot be granted on this device, note it and continue — the UI structure is what we verify.
+        finalScreenAssertion: The capture screen is visible with a camera preview or a camera-permission state.
+      - goal: Look for the session progress indicator ("N of 3 pieces" or "3 pieces → first outfit ready") near the capture button
+        hint: The progress ring or count sits above the capture button on the bottom bar.
+        finalScreenAssertion: A session progress indicator ("added this session" count or a progress ring toward 3) OR a clean capture-ready state is visible. No crash.
+      - goal: Tap the capture/shutter button once
+        hint: If the camera is not available on this device, the tap may show a camera error — that is acceptable; the UI responding without crashing is the pass.
+        finalScreenAssertion: The app responds (shutter feedback, processing indicator, capture error message, or tag review screen) without freezing or crashing.

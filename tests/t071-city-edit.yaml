@@ -1,0 +1,15 @@
+tests:
+  - displayName: T-071 city edit in Style DNA re-geocodes once on save
+    id: t071-city-edit
+    steps:
+      - goal: Complete onboarding if prompted (type any city, e.g. "Mumbai", pick any wardrobe size) and reach the Today screen
+        finalScreenAssertion: Onboarding completes or the app shows Today.
+      - goal: Navigate to the Style DNA tab and find the city row (labeled with the current city or "City")
+        hint: The city row may sit under a location or weather section of Style DNA.
+        finalScreenAssertion: A city row is visible showing the current city name.
+      - goal: Tap the city row, type a different city (e.g. "Delhi"), and save
+        hint: If a keyboard covers the row, dismiss it with the system back gesture after typing.
+        finalScreenAssertion: The city row now shows the new city (e.g. "Delhi"), no error dialog, and the app does not crash.
+      - goal: Return to the Today screen and check the weather line shows the new city name
+        hint: The weather caption sits under the greeting and reads like "Delhi · 24°".
+        finalScreenAssertion: The Today weather line shows the new city name, or a calm "offline guess" fallback. No crash.

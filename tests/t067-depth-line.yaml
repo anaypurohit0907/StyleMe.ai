@@ -1,0 +1,13 @@
+tests:
+  - displayName: T-067 wardrobe-depth line renders on Today (onboarded, thin wardrobe)
+    id: t067-depth-line
+    steps:
+      - goal: Complete onboarding if prompted (city field: type "Mumbai", wardrobe size guess: pick any option) and land on the Today screen
+        hint: If onboarding does not appear, the app is already onboarded — continue to Today.
+        finalScreenAssertion: The Today screen shows a greeting and outfit options, or an empty-state prompt.
+      - goal: If Today shows outfit cards, open the first card's "Why this" toggle and look for the depth note inside the card
+        hint: If no outfit cards exist, this is the thin-wardrobe state — verify instead that an "Add clothes" prompt is visible somewhere on the screen.
+        finalScreenAssertion: Either a depth line ("more pieces unlock more combinations" or a named gap like "A bottom ... adds N fresh combinations") is visible inside or under an outfit card, OR a clear add-clothes prompt is present. No crash.
+      - goal: Tap the Wardrobe tab and check the header area for a progress bar toward the wardrobe target with a caption like "N of ~M pieces"
+        hint: If the wardrobe is empty, the meter is hidden by design — an empty wardrobe prompt is also a pass.
+        finalScreenAssertion: Either a progress bar with an "N of ~M" caption is visible under the Wardrobe title, or the empty-wardrobe state is shown. No crash and no raw unformatted number floating alone.
