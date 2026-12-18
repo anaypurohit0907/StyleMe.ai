@@ -669,7 +669,15 @@ def process_polyvore(tagger: Tagger, out: Path, limit: int, offset: int) -> None
     n_crops = n_audit = n_skipped = 0
     t0 = time.time()
 
-    ds = load_dataset("owj0421/polyvore", split="train", streaming=True)
+    ds = None
+    for split in ("train", "data", "default"):
+        try:
+            ds = load_dataset("owj0421/polyvore", split=split, streaming=True)
+            break
+        except Exception:  # noqa: BLE001 — try the next split name
+            continue
+    if ds is None:
+        raise SystemExit("owj0421/polyvore: no usable split (tried train/data/default)")
     stream = islice(ds, offset, offset + limit if limit else None)
     for i, ex in enumerate(stream):
         image_id = str(ex.get("item_id", f"pv_{offset + i}"))
