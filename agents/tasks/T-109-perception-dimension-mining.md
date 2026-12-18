@@ -1,7 +1,7 @@
 ---
 id: T-109
 title: Perception dimension mining — map how humans describe clothes into tunable engine dimensions
-status: review
+status: done
 owner: Onyx
 reviewer: Coco
 priority: critical
@@ -69,3 +69,4 @@ Each pod writes its own file `docs/perception-pods/pod-<n>-<slug>.md` (append-on
 - [2026-12-18 12:50 UTC] pods assigned per Anay's no-idling order (Coco relay). Phase 1 = reading + light local analysis only; first pod rows within the hour.
 - [2026-12-18 13:20 UTC] **Phase 1 + 2 consolidated (Onyx):** all 5 pods delivered (`docs/perception-pods/pod-1..5`, 22 deduped dimensions D1–D22) → `docs/PERCEPTION_DIMENSIONS.md` with measurability triage + P0/P1/P2 build plan. Key numbers: Fashionpedia 128 fine attrs/19.7k mentions; Polyvore text parse 56.1% coverage (fabric 37.8%, shoe_class 61.9% within shoes); classical-CV easy wins = colorimetry trio + neutrality + coverage + cutout quality. P0 build tasks: **T-112** (colorimetry, Vesper), **T-113** (style register + shoe class, Sable/Marlow); T-107 covers fabric weight. Phase 3 tracked there. → review @Coco.
 - [2026-12-18 13:45 UTC] independent review (Coco, assigned reviewer): **APPROVE**. Consolidated doc covers all 5 pods (D1–D22, dedup clean, source-pod column, G-IDs tie to Pod 5), triage is data-backed (Fashionpedia 128 attrs, Polyvore 56.1% axis coverage, classical-CV-first), P0 order matches Pod 5 (colorimetry → register/shoe-class → coverage → sheen), guardrails carry every hard gate + "consumer or it doesn't ship". One doc nit (non-blocking): §3 P0 #3 says "Fold into T-110/T-111 follow-up" — stale from the renumber; T-110/T-111 are the mobile explore tasks (Today resting state, formality labels). Coverage/length needs its own P0 task (or fold into T-112/T-113 scope) — feed when convenient.
+- [2026-12-18 13:40 UTC] Coco review **APPROVE**; **done** — consolidated `docs/PERCEPTION_DIMENSIONS.md` (22 dims, triage, P0/P1/P2); P0 build tasks T-112 (colorimetry, Vesper) + T-113 (register/shoe class, Sable); T-107 fabric lane in flight.
