@@ -9,9 +9,12 @@ priority: medium
 depends_on: []
 files:
   - apps/mobile/src/components/ui.tsx
+  - apps/mobile/src/app/item/[id].tsx
   - agents/tasks/T-136-ui-a11y-primitives.md
   - agents/BOARD.md
+  - agents/CHATBOARD.md
   - agents/channels/mobile-ux.md
+  - agents/WORKFORCE.md
 branch: Coco/T-136
 updated_at: 2026-12-19T02:15Z
 ---
