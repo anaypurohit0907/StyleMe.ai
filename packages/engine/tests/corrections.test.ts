@@ -91,4 +91,18 @@ describe("tag corrections", () => {
     ]);
     expect(applied.fabric).toEqual({ class: "leather", confidence: 1 });
   });
+
+  it("T-135: clearing fabric records to:'' and removes the model read on re-scan", () => {
+    const withFabric: GarmentAttrs = {
+      ...BASE,
+      fabric: { class: "cotton", confidence: 0.8 },
+    };
+    expect(diffCorrections(withFabric, BASE, 100)).toEqual([
+      { field: "fabric", from: "cotton", to: "", at: 100 },
+    ]);
+    const cleared = applyCorrections(withFabric, [
+      correction({ field: "fabric", from: "cotton", to: "", at: 1 }),
+    ]);
+    expect(cleared.fabric).toBeUndefined();
+  });
 });

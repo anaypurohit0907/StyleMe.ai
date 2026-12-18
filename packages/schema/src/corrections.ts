@@ -103,12 +103,16 @@ export function applyCorrections(attrs: GarmentAttrs, corrections: Correction[])
         break;
       case "fabric": {
         // T-107: user corrections carry class only; confidence 1 = human
-        // override outranks the classifier.
+        // override outranks the classifier. T-135: empty `to` = the user
+        // cleared fabric ("none") — honor it on re-scan instead of letting
+        // the model read resurrect.
         if (FABRIC_CLASS_SET.has(c.to)) {
           next.fabric = {
             class: c.to as FabricClass,
             confidence: 1,
           };
+        } else if (c.to === "") {
+          delete next.fabric;
         }
         break;
       }
