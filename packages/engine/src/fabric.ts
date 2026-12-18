@@ -4,8 +4,8 @@
  * Pure-TS classical texture features (GLCM co-occurrence + HSV moments) +
  * multinomial logistic weights exported from
  * ml/experiments/train_fabric_glcm_export.py (held-out mean OvR AUC in the
- * weights header). No ONNX runtime, no model files — ~81 features + a
- * (classes x 81) weight matrix, the pair-head-weights pattern.
+ * weights header). No ONNX runtime, no model files — 27 features + a
+ * (classes x 27) weight matrix, the pair-head-weights pattern.
  *
  * PARITY CONTRACT with the training pipeline (v2 spec,
  * ml/experiments/fabric_glcm_eval.py):
@@ -194,7 +194,7 @@ function rgbToHsv(r: number, g: number, b: number): [number, number, number] {
   return [h / 360, mx === 0 ? 0 : d / mx, mx];
 }
 
-/** v2 81-dim feature vector from RGBA pixels. */
+/** v2 27-dim feature vector from RGBA pixels. */
 export function fabricFeatures(rgba: Uint8Array, w: number, h: number): number[] {
   if (w < 4 || h < 4) throw new Error("fabric: crop too small");
   const g = grayLevels(rgba, w, h);
