@@ -39,6 +39,8 @@ function fieldValue(attrs: GarmentAttrs, field: CorrectableField): string {
   if (field === "formality") return String(attrs.formality);
   if (field === "subtype") return attrs.subtype ?? "";
   if (field === "nickname") return attrs.nickname ?? "";
+  // T-107: fabric is an object; diff on its class so corrections record reads.
+  if (field === "fabric") return attrs.fabric?.class ?? "";
   return String(attrs[field]);
 }
 

@@ -153,6 +153,7 @@ export const CorrectionSchema = z.object({
     "material",
     "subtype",
     "nickname",
+    "fabric",
   ]),
   from: z.string().max(64),
   to: z.string().max(64),
