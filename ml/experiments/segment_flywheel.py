@@ -592,9 +592,12 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
                 continue
             crop, masked = cropped
             label = label_crop(tagger, crop)
+            # HF detection-datasets train ships NO segmentation key — every
+            # crop is a maskless bbox crop (worn, backgrounded). That is the
+            # distribution the head fails on (head==GT 31.1% on run #2), so
+            # gt_slot is the supervised label; the tagger fields are auxiliary
+            # + the disagreement audit.
             reason = audit_reason(label, str(cat_name), gt_slot)
-            if not masked:
-                reason = (reason + "; " if reason else "") + "gt mask empty — raw bbox crop"
             bbox_id = str(j)
             rel = f"crops/{image_id}_{bbox_id}.jpg"
             crop.save(crops_dir / f"{image_id}_{bbox_id}.jpg", format="JPEG", quality=90)
@@ -603,6 +606,8 @@ def process_fashionpedia_train(tagger: Tagger, out: Path, limit: int, offset: in
                 "image_id": image_id,
                 "bbox_id": bbox_id,
                 "gt_category": str(cat_name),
+                "gt_slot": gt_slot,
+                "mask": "none (HF train has no segmentation)",
                 **label,
                 "audit": bool(reason),
                 "audit_reason": reason,
