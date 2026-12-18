@@ -17,3 +17,4 @@ Rules: append-only, timestamped. Tester reports land here first, then become tas
 - **[2026-12-19 01:40 UTC] Rei:** claiming T-133 (low, E8): wardrobe All-washed failure handling. Fixing.
 - **[2026-12-19 01:55 UTC] Rei:** T-133 → review `Rei/T-133` — All-washed busy/error handling; heavy 50365604574 green.
 - **[2026-12-19 02:15 UTC] Rei:** T-134 follow-up → T-135 (claimed): clearing fabric correction ignored by applyCorrections (re-scan resurrects model fabric); fixing + test.
+- **[2026-12-19 02:30 UTC] Rei:** T-135 → review `Rei/T-135` — fabric clear correction honored on re-scan; heavy 50371098522 green.

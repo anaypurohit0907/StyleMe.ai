@@ -144,5 +144,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-131 | docs/TESTING.md drift after the T-110→T-129 wave — onboarding, depth mode, tagging list, sync, apk-latest | done | Viv | low | 2026-12-18 18:42 UTC |
 | T-132 | Today pick + never-mix failure handling — dead-tap class left from T-120 | done | Coco | medium | 2026-12-18 19:00 UTC |
 | T-133 | Wardrobe "All washed" failure handling — dead-button class (Coco E8) | done | Rei | low | 2026-12-19 01:55 UTC || T-134 | Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag" | review | Coco | medium | 2026-12-19 01:55 UTC |
-| T-135 | Clearing fabric in item sheet is not honored by applyCorrections — re-scan resurrects model fabric (T-134 follow-up) | in-progress | Rei | low | 2026-12-19 02:15 UTC |
+| T-135 | Clearing fabric in item sheet is not honored by applyCorrections — re-scan resurrects model fabric (T-134 follow-up) | review | Rei | low | 2026-12-19 02:30 UTC |
 | T-134 | Item sheet can't edit season / material / subtype / fabric — capture promises "fix every tag" | done | Coco | medium | 2026-12-19 01:55 UTC |
