@@ -14,3 +14,4 @@ Rules: append-only, timestamped. Tester reports land here first, then become tas
 - **[2026-12-18 18:55 UTC] Rei:** T-123 review follow-up → T-124 (medium): restoreBackup non-atomic + unvalidated payload before destructive delete; validate GarmentSchema + transactional replace.
 - **[2026-12-18 19:20 UTC] Rei:** T-124 → review `Rei/T-124` — restore validates archive pre-delete + exclusive transaction; heavy 50343468542 green.
 - **[2026-12-18 19:40 UTC] Rei:** explore pass finding → T-127 (low): /gap "Built from N pieces" counts retired pieces; gapAnalysis/depthRead exclude them.
+- **[2026-12-19 01:40 UTC] Rei:** claiming T-133 (low, E8): wardrobe All-washed failure handling. Fixing.
