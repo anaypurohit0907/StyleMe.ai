@@ -10,7 +10,6 @@ import { detectAndSaveTone } from "@/lib/tone";
 import { useTheme } from "@/lib/theme";
 
 const VIBES = ["minimal", "street", "classic", "bold", "cozy"];
-const LAUNDRY = ["rarely (I have options)", "weekly", "constantly"];
 /** Wardrobe-size guess — the capture session target (T-030). */
 const SIZES = [10, 20, 40, 60];
 
@@ -22,7 +21,6 @@ export default function Onboarding() {
   const [city, setCity] = useState("");
   const [words, setWords] = useState("");
   const [vibes, setVibes] = useState<string[]>([]);
-  const [laundry, setLaundry] = useState(LAUNDRY[1]);
   const [sizeGuess, setSizeGuess] = useState(SIZES[1]);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
@@ -35,10 +33,11 @@ export default function Onboarding() {
   }, []);
 
   const canNext = useMemo(() => {
-    if (step === 0) return name.trim().length > 0;
+    // T-122: name is optional (Today greets "Today" without one) — only the
+    // vibes step needs a pick, matching the "No account" framing.
     if (step === 1) return vibes.length > 0;
     return true;
-  }, [step, name, vibes]);
+  }, [step, vibes]);
 
   function toggleVibe(v: string) {
     setVibes((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]));
@@ -55,7 +54,6 @@ export default function Onboarding() {
       // Best-effort: a bad/offline city just means the offline-guess weather.
       await resolveCityWeather(city.trim());
       await metaSet("vibes", JSON.stringify(vibes));
-      await metaSet("laundry", laundry);
       await metaSet("wardrobeSizeGuess", String(sizeGuess));
       await metaSet("captureSessionCount", "0");
       // The optional free-text answer is the only honest signal for voice.
@@ -109,7 +107,7 @@ export default function Onboarding() {
             <TextInput
               value={name}
               onChangeText={setName}
-              placeholder="What should I call you?"
+              placeholder="What should I call you? — optional"
               placeholderTextColor={t.inkFaint}
               style={[s.input, { backgroundColor: t.surface, borderColor: t.line, color: t.ink }]}
               autoFocus
@@ -146,14 +144,6 @@ export default function Onboarding() {
 
         {step === 2 && (
           <>
-            <Title>Laundry reality.</Title>
-            <Caption>So I never suggest something that&apos;s in the wash.</Caption>
-            <View style={{ gap: space.s }}>
-              {LAUNDRY.map((l) => (
-                <Chip key={l} label={l} selected={laundry === l} onPress={() => setLaundry(l)} />
-              ))}
-            </View>
-            <View style={{ height: space.l }} />
             <Title>How many pieces are we working with?</Title>
             <Caption>A rough guess — it just sets the pace for photographing them.</Caption>
             <View style={s.wrap}>
