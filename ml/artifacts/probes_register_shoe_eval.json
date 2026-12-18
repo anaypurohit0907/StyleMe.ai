@@ -1,0 +1,97 @@
+{
+ "which": "both",
+ "elapsed_s": 1949.7,
+ "style_register": {
+  "n_items": 4572,
+  "classes": {
+   "athleisure": {
+    "n": 262,
+    "auc_overall": 0.5371,
+    "auc_within_group": null,
+    "acc_vs_majority": 0.0
+   },
+   "evening": {
+    "n": 500,
+    "auc_overall": 0.5226,
+    "auc_within_group": 0.5178,
+    "acc_vs_majority": 0.0
+   },
+   "workwear": {
+    "n": 310,
+    "auc_overall": 0.5033,
+    "auc_within_group": null,
+    "acc_vs_majority": 0.0
+   },
+   "street": {
+    "n": 500,
+    "auc_overall": 0.5287,
+    "auc_within_group": 0.4979,
+    "acc_vs_majority": 0.0
+   },
+   "boho": {
+    "n": 500,
+    "auc_overall": 0.5682,
+    "auc_within_group": 0.5151,
+    "acc_vs_majority": 0.0
+   },
+   "heritage": {
+    "n": 500,
+    "auc_overall": 0.4945,
+    "auc_within_group": 0.5109,
+    "acc_vs_majority": 0.0
+   }
+  },
+  "gate": {
+   "mean_auc_overall": 0.5257,
+   "mean_within_group_lift": 0.0104,
+   "verdict": "NO-GO",
+   "rule": "mean AUC>=0.65 AND within-group lift>0.03 (proxy guard, fabric-probe precedent)"
+  },
+  "class_counts": {
+   "athleisure": 262,
+   "evening": 500,
+   "workwear": 310,
+   "street": 500,
+   "boho": 500,
+   "minimal": 32,
+   "heritage": 500
+  },
+  "negatives": 2000
+ },
+ "shoe_class": {
+  "n_items": 1860,
+  "classes": {
+   "boot": {
+    "n": 500,
+    "auc_overall": 0.5552,
+    "auc_within_group": null,
+    "acc_vs_majority": 0.0
+   },
+   "heel": {
+    "n": 228,
+    "auc_overall": 0.5657,
+    "auc_within_group": null,
+    "acc_vs_majority": 0.0
+   }
+  },
+  "gate": {
+   "mean_auc_overall": 0.5604,
+   "mean_within_group_lift": 0.0,
+   "verdict": "NO-GO",
+   "rule": "mean AUC>=0.65 AND within-group lift>0.03 (proxy guard, fabric-probe precedent)"
+  },
+  "class_counts": {
+   "boot": 500,
+   "oxford_derby": 49,
+   "loafer": 34,
+   "sneaker": 22,
+   "trainer": 70,
+   "heel": 228,
+   "sandal": 90,
+   "slide": 48
+  },
+  "negatives": 1132
+ },
+ "rows_seen": 94096,
+ "embeddings": 6566
+}
