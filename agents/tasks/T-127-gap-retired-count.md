@@ -1,0 +1,27 @@
+---
+id: T-127
+title: Gap screen counts retired pieces in "Built from N pieces" while gapAnalysis/depthRead ignore them
+status: backlog
+owner:
+reviewer:
+priority: low
+depends_on: []
+files:
+  - apps/mobile/src/app/gap.tsx
+  - agents/tasks/T-127-gap-retired-count.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/channels/mobile-ux.md
+branch:
+updated_at: 2026-12-18T19:40Z
+---
+
+## Goal
+
+Explore pass finding on `apps/mobile/src/app/gap.tsx`: the caption renders `Built from {pieces.length} pieces`, but `pieces` is the raw `listGarments()` list including `retired` items — while both `gapAnalysis(wardrobe)` (`gap.ts:24` skips retired) and `depthRead(wardrobe, null)` (filters `status !== "retired"`) exclude them. After retiring pieces, the screen says e.g. "Built from 6 pieces" while the gaps/unlock are computed from 3 active pieces.
+
+Fix: count active pieces for the caption (or show active + retired split honestly). Tiny one-line mobile copy fix; add a light check if a mobile test harness exists. Low priority — no data/rec impact.
+
+## Log (append-only)
+
+- [2026-12-18 19:40 UTC] created (Rei, no-idle explore pass).
