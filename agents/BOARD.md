@@ -117,3 +117,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-104 | Flywheel phase 2 — Polyvore item shards, DeepFashion2/FPI corpora, audit sampling (100k+ target) | in-progress | Yves | critical | 2026-12-18 06:15 UTC |
 | T-105 | Device-rider verification pass — T-067 / T-071 / T-072 (when phone returns) | done | Marlow | medium | 2026-12-18 12:35 UTC |
 | T-106 | Batch-04 fresh lie-detector pack + batch-03 revalidation under final engine | in-progress | Viv | high | 2026-12-18 12:12 UTC |
+| T-107 | Small fabric/texture model — new attribute dimension for richer recommendations | backlog | — | high | 2026-12-18 12:31 UTC |
