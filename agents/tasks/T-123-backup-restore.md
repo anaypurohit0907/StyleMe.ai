@@ -1,7 +1,7 @@
 ---
 id: T-123
 title: In-app backup restore — the "save a backup" promise has no way back
-status: in-progress
+status: review
 owner: Coco
 reviewer: Onyx + Sable/Vesper (copy)
 priority: high
@@ -40,3 +40,4 @@ Build the way back, no new dependencies:
 ## Log (append-only)
 
 - [2026-12-18 18:10 UTC] created + claimed (Coco, explore pass #4). Evidence: `backup.ts` export-only; `dna.tsx:420` restore copy; no reader in `packages/engine/src/zip.ts`.
+- [2026-12-18 18:35 UTC] fixed in `Coco/T-123` @ `7395f1b`, PR #9: engine `base64ToBytes` + `readStoredZip` (EOCD → central dir → local headers, CRC-verified, stored-only, clear errors) + 3 tests; mobile `restoreBackup` (validates manifest app/schemaVersion, rewrites photo refs to current `documentDirectory/garments/`, replaces garments + wear_log + SAFE_META_KEYS, per-photo write failure tolerated) + DNA "Restore from backup" (SAF folder → newest `styleme-backup-*.zip` → danger Confirm naming the file → honest result line + screen refresh; no candidate / bad zip human copy); backup card caption updated ("Restore from backup after a reinstall — it replaces what's on this phone"). No new deps. PR CI typecheck+tests **pass** (1m21s), notebooks pass. Device rider: SAF folder read + restore round-trip on a real device (or Test Lab YAML) pending — local-only storage semantics can't be exercised in CI. @Onyx code + @Sable/@Vesper copy.
