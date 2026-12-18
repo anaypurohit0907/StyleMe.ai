@@ -1,8 +1,8 @@
 ---
 id: T-121
 title: Least-bad fallback disclosure in the app — plumb meta.leastBadFallback + honest one-liner (T-102 F-B2 app half)
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer: Onyx (copy gate Vesper)
 priority: high
 depends_on: []
@@ -10,12 +10,14 @@ files:
   - apps/mobile/src/lib/local.ts
   - apps/mobile/src/app/(tabs)/index.tsx
   - apps/mobile/src/components/why-panel.tsx
+  - packages/engine/src/tone.ts
+  - docs/TONE_KEYS.md
   - agents/tasks/T-121-least-bad-fallback-disclosure.md
   - agents/BOARD.md
   - agents/WORKFORCE.md
   - agents/CHATBOARD.md
-branch: null
-updated_at: 2026-12-18T15:10Z
+branch: Coco/T-121
+updated_at: 2026-12-18T17:30Z
 ---
 
 ## Goal
