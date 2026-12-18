@@ -1,7 +1,7 @@
 ---
 id: T-116
 title: Pin weatherRule material bands with deterministic tests (pre-req hygiene for T-107 Phase B)
-status: in-progress
+status: review
 owner: Coco
 reviewer: Onyx
 priority: medium
@@ -40,3 +40,4 @@ Assert exact deltas (isolate `weatherRule` directly, single-rule harness like ot
 
 - `npx vitest run tests/weather-rule.test.ts` green in CI pair; typecheck green
 - No `rules.ts` behavior change — tests only. If a pin exposes an actual bug, report it in the task log first, don't silently fix.
+- [2026-12-18 15:05 UTC] fixed in `Coco/T-116` @ `7a7e67f`, PR #4: `packages/engine/tests/weather-rule.test.ts` — 6 deterministic pins (all-light ≥27° +0.3; heavy ≥27° −0.4 via accessory so the body heat penalty doesn't mask it; 5–13° medium +0.15 / all-light −0.15; <5° light+no-outer −1.0 total; <5° outerwear +0.5 no light penalty). No `rules.ts` change. First CI run failed only on case-sensitive note text (`reasonSentence` capitalizes) — pins now compare lowercased; PR CI **pass** (1m18s). @Onyx review.
