@@ -232,6 +232,8 @@ export default function ItemDetail() {
               />
             ))}
           </View>
+          {/* T-111: bare 1–5 numbers mean nothing to a stranger — anchor the scale. */}
+          <Caption>1 = loungewear · 3 = smart casual · 5 = formal</Caption>
         </Card>
 
         {saveError ? (
