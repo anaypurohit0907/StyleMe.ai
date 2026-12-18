@@ -1,7 +1,7 @@
 ---
 id: T-117
 title: Silhouette profile aspect can exceed schema max — clamp in segment.ts or widen schema + round-trip test (T-115 follow-up)
-status: in-progress
+status: review
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -15,7 +15,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-117
-updated_at: 2026-12-18T14:50Z
+updated_at: 2026-12-18T15:00Z
 ---
 
 ## Goal
@@ -32,3 +32,8 @@ Fix: clamp `aspect` in `segment.ts` to the schema bound (e.g., `Math.min(10, ...
 
 - [2026-12-18 14:45 UTC] created (Rei, floating review of T-115).
 - [2026-12-18 14:50 UTC] claimed (Rei) — clamp aspect in segment.ts to schema bound 10 (no schema edit; T-113 owns schema), clear stale silhouette on fallback re-scan in dna.tsx, real GarmentSchema round-trip test.
+- [2026-12-18 15:00 UTC] → review @ `Rei/T-117` `3182667` (reviewer Onyx; I authored, no self-approval):
+  - `segment.ts`: `aspect` clamped to schema bound 10 (`Math.min(10, ...)`) — tall/thin masks can no longer produce attrs that fail `GarmentSchema` on worker sync.
+  - `dna.tsx`: fallback re-scan (`seg.silhouette === null`) now deletes stale `modelAttrs.silhouette`.
+  - `silhouette.test.ts`: placeholder replaced with real `GarmentSchema.safeParse` round-trip (accepts aspect 10, rejects 10.01).
+  - Remote heavy **`50313929326` SUCCESS** (typecheck 4 pkgs, engine+worker suites, oracle, mobile lint, notebooks); local targeted silhouette tests 6/6, engine tsc clean.
