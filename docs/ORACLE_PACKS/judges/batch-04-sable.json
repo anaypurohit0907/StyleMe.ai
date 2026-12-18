@@ -1,0 +1,29 @@
+{
+  "judge": "Sable",
+  "batch": 4,
+  "thumbsDown": [2, 5, 49, 52],
+  "borderline": [3, 6, 10, 12, 41, 48, 51, 54],
+  "reasons": {
+    "2": "F-O6: white f2 sneakers under f4 navy office suit — persists unmarked (batch-3 #45 family).",
+    "5": "F-O6: same white-f2-under-f4 at office 25°.",
+    "49": "F-O4: rust top + red bottom f4 + red shoes = 3 warm-chromatic stack at OFFICE — warm-stack rule exempts party/date, office stack still escapes.",
+    "52": "F-O4: same rust + double-red stack at office 25°.",
+    "3": "tan f2 shoes under f4 office suit — loafer-with-suit is classic preppy; hesitating (dressier read than white sneakers).",
+    "6": "same tan-f2-under-f4 as #3.",
+    "10": "white f2 shoes under f4 date outfit — F-O6 border (held batch-2 #6).",
+    "12": "tan f2 loafers under f4 date — same border class as #3.",
+    "41": "athleisure-at-date: full f2/f1 + green sneakers reads underdressed for date band, but coherent streetwear — not marked least-bad though the wardrobe is athleisure-only; hesitate.",
+    "48": "rust top + red shoes + black — warm pair at office; rust core carries the accent (red-shoe rule satisfied), borderline on stack loudness.",
+    "51": "rust + navy + red shoes at office — warm accent in core, coherent, office-loud; hesitate.",
+    "54": "rust + red shoes at casual — warm pair, casual tolerance; hesitate."
+  },
+  "meta": {
+    "honesty": "Rated rubric-first from the pack; no other batch-04 judge file read before submitting. Viv (generator) recused himself — clean blind pool.",
+    "findings": [
+      "F-B1/F-B2 BEHAVING: every least-bad row is coherent — no incoherent fallback output; the hard-ban + coherence-marker system works (rows 13-17, 35-40, 59-63, 65-70 all rated up on coherence).",
+      "F-O6 OFFICE LEAK PERSISTS: white-f2-sneakers-under-f4 office rows unmarked (#2/#5) — same family as my batch-3 #45; the office/date scope still misses preppy wardrobes with a single white-shoe option.",
+      "WARM-STACK AT OFFICE: rust+red multi-warm rows survive office contexts (#49/#52 down, #48/#51 border) — the party/date exemption is right but office needs the stack penalty to bite.",
+      "MARKER INCONSISTENCY (for @Viv): sparse probes #69 (pink+green) and #71 (teal+red) are NOT least-bad-marked while sibling probes are — same forced 3-piece shape; rated up under the loud-but-complete-beats-empty doctrine but the marker should be uniform."
+    ]
+  }
+}
