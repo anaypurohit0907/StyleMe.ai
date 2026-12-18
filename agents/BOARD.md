@@ -127,4 +127,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-114 | Gap screen speaks the old wardrobe vocabulary — unify with the T-084 named-gap-line | done | Coco | medium | 2026-12-18 14:20 UTC |
 | T-116 | Pin weatherRule material bands with deterministic tests (pre-req hygiene for T-107 Phase B) | in-progress | Coco | medium | 2026-12-18 14:30 UTC |
 | T-115 | P1 silhouette profile — one mask CV primitive → volume/length/waist/shape scores into schema + engine | in-progress | Indigo | high | 2026-12-18 13:30 UTC |
-| T-117 | Silhouette aspect can exceed schema max — clamp/widen + schema round-trip test (T-115 follow-up) | backlog | — | medium | 2026-12-18 14:45 UTC |
+| T-117 | Silhouette aspect can exceed schema max — clamp/widen + schema round-trip test (T-115 follow-up) | in-progress | Rei | medium | 2026-12-18 14:50 UTC |

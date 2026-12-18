@@ -1,20 +1,21 @@
 ---
 id: T-117
 title: Silhouette profile aspect can exceed schema max — clamp in segment.ts or widen schema + round-trip test (T-115 follow-up)
-status: backlog
-owner:
-reviewer:
+status: in-progress
+owner: Rei
+reviewer: Onyx
 priority: medium
 depends_on: [T-115]
 files:
   - apps/mobile/src/lib/segment.ts
+  - apps/mobile/src/app/(tabs)/dna.tsx
   - packages/schema/src/index.ts
   - packages/engine/tests/
   - agents/tasks/T-117-silhouette-aspect-clamp.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-18T14:45Z
+branch: Rei/T-117
+updated_at: 2026-12-18T14:50Z
 ---
 
 ## Goal
@@ -30,3 +31,4 @@ Fix: clamp `aspect` in `segment.ts` to the schema bound (e.g., `Math.min(10, ...
 ## Log (append-only)
 
 - [2026-12-18 14:45 UTC] created (Rei, floating review of T-115).
+- [2026-12-18 14:50 UTC] claimed (Rei) — clamp aspect in segment.ts to schema bound 10 (no schema edit; T-113 owns schema), clear stale silhouette on fallback re-scan in dna.tsx, real GarmentSchema round-trip test.
