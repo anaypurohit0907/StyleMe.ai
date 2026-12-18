@@ -52,7 +52,9 @@ function Tile({ g, index }: { g: Garment; index: number }) {
             {g.attrs.slot} · {g.attrs.colors.join(" / ")}
           </Caption>
           {g.status !== "available" && (
-            <Caption>{g.status === "in_wash" ? "in wash" : g.status}</Caption>
+            // T-118: shared label map — "in_use" reads as "wearing" like the
+            // filter chip and item sheet, never a raw enum.
+            <Caption>{STATUS_LABEL[g.status]}</Caption>
           )}
         </View>
       </AnimatedPressable>

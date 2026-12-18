@@ -58,7 +58,6 @@ export default function Onboarding() {
       await metaSet("laundry", laundry);
       await metaSet("wardrobeSizeGuess", String(sizeGuess));
       await metaSet("captureSessionCount", "0");
-      await metaSet("onboarded", "1");
       // The optional free-text answer is the only honest signal for voice.
       await detectAndSaveTone([words, name]);
 
@@ -72,6 +71,10 @@ export default function Onboarding() {
       prefs.formalityCenter = Math.max(1, Math.min(5, center));
       await savePrefs(prefs);
       await bumpFunnel("onboarding_complete");
+      // T-118: mark onboarding complete LAST — if any earlier write throws,
+      // the catch lets the user retry; an early flag would skip onboarding on
+      // the next launch with unseeded prefs/name.
+      await metaSet("onboarded", "1");
       // Camera-first first run (T-072): land in Add with the camera armed.
       router.replace("/(tabs)/capture");
       void deviceId;
