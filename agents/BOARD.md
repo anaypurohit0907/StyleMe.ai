@@ -160,11 +160,10 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-148 | D8 coverage/length — mask area fraction + bbox aspect + silhouette width-profile (P0 perception wave) | review | Rei | high | 2026-12-19 04:25 UTC |
 | T-149 | D9 sheen/luster — classical specular-ratio proxy (matte/satin/metallic) (P0 perception wave) | done | Wren | high | 2026-12-19 03:45 UTC |
 | T-150 | D17 accessory mass/statement level — cutout area × vibrancy × sheen (P1) | review | Marlow | medium | 2026-12-19 05:25 UTC |
-| T-151 | D13 pattern scale/boldness — FFT frequency + edge density (P1) | review | Coco | medium | 2026-12-19 05:05 UTC |
-| T-152 | D18 continuous formality — regression/probe signal test (P1) | backlog | — | medium | 2026-12-19 05:20 UTC |
+| T-151 | D13 pattern scale/boldness — FFT frequency + edge density (P1) | done | Coco | medium | 2026-12-19 05:35 UTC |
+| T-157 | D18 continuous formality — regression/probe signal test (P1) | backlog | — | medium | 2026-12-19 05:35 UTC |
 | T-153 | D15 denim wash + distress — value histogram + edge density (P1) | in-progress | Sable | medium | 2026-12-19 05:35 UTC |
 | T-154 | D16 heel height / shoe construction — shoe-mask aspect + heel contrast (P1) | backlog | — | medium | 2026-12-19 05:20 UTC |
 | T-155 | D20 runtime cutout quality gate — coverage + edge roughness/fragmentation (P1) | review | Coco | medium | 2026-12-19 06:10 UTC |
 | T-156 | Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops) | in-progress | Yves | high | 2026-12-19 04:25 UTC |
-| T-156 | Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops) | in-progress | Yves | high | 2026-12-18 21:30 UTC |
 | T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | in-progress | Coco | critical | 2026-12-19 06:20 UTC |
