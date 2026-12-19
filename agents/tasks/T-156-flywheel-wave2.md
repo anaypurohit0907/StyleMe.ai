@@ -33,3 +33,4 @@ any Kaggle dependency. Remaining public sources in hand:
 
 - [2026-12-19 04:25 UTC] claimed (Yves, no-idle after T-104/T-088 merged). Wave 2: polyvore 20k→60k (+40k) then fashionpedia-train 10k→30k imgs (+~80k). Single chained orchestrator, atomic pulls, auto VM recovery.
 - [2026-12-19 05:20 UTC] orchestrator bug fixed (ssh inside `while read` ate the jobs file — `ssh -n`); job 1 (polyvore 20k→25k, +5,000 pulled ✓), job 2 (polyvore 25000) running; 15 jobs queued (poly 25k–55k + train 10k–27.5k). VM auto-recovery active; next check 06:20 UTC.
+- [2026-12-19 06:25 UTC] polyvore at 35,000 local (jobs 20k/25k/30k/35k done; note: offset-30000 job's pull came back empty — its 5k crops need a one-line rerun after the wave). VM recycled after ~2h; orchestrator auto-creating fresh session + restage for job 40000. Train jobs (10k–27.5k) still queued.
