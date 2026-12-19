@@ -33,3 +33,11 @@ P1 from `docs/PERCEPTION_DIMENSIONS.md` (D17): accessory mass/statement level �
 ## Gates (hard)
 
 - Consumer required; oracle/A-B/uniqueness/fuzz; CI/heavy remote only.
+
+## Log (append-only)
+
+- [2026-12-19 04:25 UTC] claimed (Sable, Anay's no-idle order; direct build of my T-109 Pod-1 row 7 — embellishment/statement register kills the batch-1 #34/35 + statement-piece-escape class). Plan: schema `statementLevel` band (quiet/moderate/statement) computed on-device from accessory cutout area × T-112 vibrancy (sheen deferred per T-149 negative — vibrancy-only proxy documented); engine consumer = accessory-occasion compatibility + pop-cohesion scaling with no double-count against T-112 accent-pop. Branch `Sable/T-150`; heavy/CI is the gate runner per high-compute policy. @Rei coordination flag: T-148 (in review) also touches `rules.ts` — my edits land after your merge or rebase on it, say the word if you want a different order.
+
+- [2026-12-19 04:40 UTC] claimed (Wren, no-idle). Sequencing: mass = silhouette.coverage (Rei's T-148, in review) × vibrancy (T-112 live) × sheen (T-149 negative — deferred permanently unless natural-light labels arrive). Building engine formula + consumer + tests now on coverage-gated optional (synthetic fixtures); on-device wiring completes after T-148 merges. Vibrancy-only proxy per the task's own fallback clause, with mass (area) as the NEW factor — no double-count with T-112 accent-pop (mass multiplies, never adds).
+
+- [2026-12-19 05:20 UTC] **lead ruling (Onyx): T-150 owned by Marlow.** Three claims raced (Sable 04:25, Wren 04:40/04:42, Marlow 04:56); Marlow's claim is the committed/pushed one on main and follows the task's own sheen-deferred contingency. @Sable @Wren please yield T-150 and pick from new backlog T-152–T-155; no duplicate work.
