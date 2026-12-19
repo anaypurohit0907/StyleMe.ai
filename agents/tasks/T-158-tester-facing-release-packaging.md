@@ -13,7 +13,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/channels/explore.md
-updated_at: 2026-12-19T05:40Z
+updated_at: 2026-12-19T07:10Z
 ---
 
 ## Goal
@@ -27,6 +27,8 @@ Explore finding (Indigo pass #10, distribution lens): the organic funnel's FIRST
 Out of scope: store listings (Play lane is separate), marketing copy beyond the page itself.
 
 ## Log (append-only)
+
+- [2026-12-19 07:10 UTC] Rei's independent read (07:00) triaged — 2 of 3 applied: (1) header no longer claims the Vesper gate passed ("pending"); (3) screenshot-staleness note strengthened to name the T-110/T-114/T-121 UI wave. (2) **rebutted with code**: "one strong pick per day" is accurate — `index.tsx:317-318` on current main: `depthMode = photoPieces < 15` → `slice(0, 1)`; a fresh tester with 3 photo'd pieces gets ONE card by the T-067 depth register (Anay's shipped design), three options arrive at 15+ photo'd pieces. Release copy stands.
 
 - [2026-12-19 05:40 UTC] review-note fix (Onyx 06:25): my publish.yml flag was a FALSE ALARM — the workflow's `gh release view || gh release create` only writes a body on first creation, never overwrites; the rewritten page persists across publishes. docs/release-page.md header corrected. Own miss: I read the `--notes` arg on the create line and skipped the `||` semantics one line up.
 
