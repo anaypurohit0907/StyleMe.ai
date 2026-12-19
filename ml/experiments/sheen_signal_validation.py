@@ -85,17 +85,18 @@ def srgb_to_lab_L(rgb01: np.ndarray) -> np.ndarray:
 
 
 def specular_ratio(img: Image.Image) -> tuple[float, float]:
-    """(ratio, median L*) over garment pixels: RGBA composited over white
-    but ONLY opaque-source pixels counted (alpha < 200 excluded — the
-    deployment mask semantics from garmentInput's opaque walk)."""
-    if img.mode != "RGBA":
-        img = img.convert("RGBA")
-    a = np.asarray(img, dtype=np.uint8)
-    alpha = a[..., 3]
-    m = alpha >= 200
+    """(ratio, median L*) over garment pixels. The flywheel crops are
+    re-encoded JPGs with WHITE backgrounds (segmentation composited at save
+    time), so near-white pixels are background — without excluding them the
+    top-1% L* measures crop fill-ratio, not sheen (v1's AUC-0.422 inversion).
+    Background = all RGB channels >= 246 (flat re-encode white; real flash
+    highlights on colored garments rarely hit uniform 246+ in all channels)."""
+    a = np.asarray(img.convert("RGB"), dtype=np.uint8)
+    rgb = a.astype(np.float64) / 255.0
+    bg = (a[..., 0] >= 246) & (a[..., 1] >= 246) & (a[..., 2] >= 246)
+    m = ~bg
     if m.sum() < 100:
         return float("nan"), float("nan")
-    rgb = a[..., :3].astype(np.float64) / 255.0
     L = srgb_to_lab_L(rgb)[m]
     L.sort()
     k = max(1, int(len(L) * 0.01))
