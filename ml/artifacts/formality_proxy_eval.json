@@ -1,0 +1,27 @@
+{
+  "task": "T-157 D18 continuous formality classical-proxy signal test",
+  "labels": "Polyvore owj text keywords (formal vs casual), noisy weak supervision",
+  "n_joined": 3023,
+  "n_scored": 3023,
+  "n_skipped_unreadable": 0,
+  "n_train": 2109,
+  "n_test": 914,
+  "test_positive_rate": 0.4562,
+  "features": [
+    "darkness",
+    "saturation",
+    "neutral_frac",
+    "edge_density",
+    "contrast"
+  ],
+  "per_feature_test_auc_direction_free": {
+    "darkness": 0.5362,
+    "saturation": 0.5635,
+    "neutral_frac": 0.5619,
+    "edge_density": 0.512,
+    "contrast": 0.5214
+  },
+  "logistic_test_auc": 0.6074,
+  "logistic_test_spearman": 0.1388,
+  "gate_auc_0.65": false
+}
