@@ -299,7 +299,11 @@ def upload_eval(blob: str, status: str = "complete") -> None:
 
 def main() -> None:
     t0 = time.time()
-    log("T-152 MobileCLIP-S1 LoRA fine-tune (T-113 labeled pack + self-distillation, memory-light)")
+    try:
+        PROGRESS_LOG.write_text("")
+    except Exception:
+        pass
+    log("T-152 MobileCLIP-S1 LoRA fine-tune (T-113 labeled pack + self-distillation, memory-light) v3")
     pip_install()
     import numpy as np
     import torch
