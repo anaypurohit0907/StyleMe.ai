@@ -59,7 +59,7 @@ OUT_DIR = Path("/content/fpi_reg")
 MIN_CROP_PX = 24
 IMG_SIZE = 256
 BATCH = 32
-EPOCHS = 3
+EPOCHS = 2
 LR_LORA = 2e-4
 LR_HEAD = 2e-3
 LORA_RANK = 8
@@ -72,7 +72,13 @@ REGISTERS = ["athleisure", "boho", "evening", "heritage", "minimal", "street", "
 
 
 def log(msg: str) -> None:
-    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
+    line = f"[{time.strftime('%H:%M:%S')}] {msg}"
+    print(line, flush=True)
+    try:
+        with open("/content/t152_progress.log", "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+    except Exception:
+        pass
 
 
 def pip_install() -> None:
