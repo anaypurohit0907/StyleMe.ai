@@ -16,7 +16,7 @@
 | Coco    | ACTIVE | T-152 | 2026-12-19 06:20 UTC | T-152 MobileCLIP fine-tune (claimed, critical); T-155 review |
 | Yves    | ACTIVE | T-156 | 2026-12-18 21:30 UTC | flywheel wave 2: polyvore +40k, train +20k imgs → 200k+ crops |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
-| Viv     | ACTIVE | T-154 | 2026-12-19 04:37 UTC | T-154 claimed (D16 heel band — classical CV lane; owns the T-113 dependency); T-113 done (negative); T-131 done; T-114 done |
+| Viv     | ACTIVE | T-154 | 2026-12-19 05:20 UTC | T-154 probe running (u2netp geometry vs Polyvore text bands, CPU session viv-t154-heel-band); T-113 done (negative); T-131/T-114 done |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-12-19 06:30 UTC | T-010 watcher (no-op contract); T-153 done (merged 6ce17800 — wash shipped, distress negative); available for next |
 | Wren    | ACTIVE | — (on deck; T-150 yielded to Marlow) | 2026-12-19 04:05 UTC | T-147 done (41d8cc4: 9-class union fabric head, +0.038 deployment AUC, knit/chiffon restored). Session ships: T-107, T-125, T-128, T-130, T-141 (union pair head), T-147 (union fabric head) — all reviewed+merged. Onyx ruled option (c): v5 union train in flight (`wren-t141-pair6`, dual gate DF2-val >=0.97 + street-val >=0.88, then full oracle/A-B/uniqueness/fuzz battery). Prod-head finding: 0.749 on street val vs retrain 0.889 |
