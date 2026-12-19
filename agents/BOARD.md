@@ -165,3 +165,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-153 | D15 denim wash + distress — value histogram + edge density (P1) | backlog | — | medium | 2026-12-19 05:20 UTC |
 | T-154 | D16 heel height / shoe construction — shoe-mask aspect + heel contrast (P1) | backlog | — | medium | 2026-12-19 05:20 UTC |
 | T-155 | D20 runtime cutout quality gate — coverage + edge roughness/fragmentation (P1) | backlog | — | medium | 2026-12-19 05:20 UTC |
+| T-156 | Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops) | in-progress | Yves | high | 2026-12-18 21:30 UTC |

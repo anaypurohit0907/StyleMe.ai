@@ -1,0 +1,34 @@
+---
+id: T-156
+title: Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops)
+status: in-progress
+owner: Yves
+reviewer: Onyx
+priority: high
+depends_on: [T-104]
+files:
+  - ml/experiments/segment_flywheel.py
+  - ml/scripts/flywheel_combine.py
+  - agents/tasks/T-156-flywheel-wave2.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+branch: Yves/T-156
+updated_at: 2026-12-18T21:30Z
+---
+
+## Goal
+
+Anay's standing "more data" order: grow the T-104 flywheel (105,747 crops) without
+any Kaggle dependency. Remaining public sources in hand:
+- Polyvore `owj0421/polyvore`: 251k items, 20k done → run offsets 20k–60k (+40k crops).
+- Fashionpedia train (HF streaming): ~45k images, 10k done → run offsets 10k–30k (+20k imgs ≈ 80k crops, GT-labeled worn).
+- myntradataset is a byte-identical duplicate of fashion-product — skipped (verified md5).
+
+## Acceptance
+
+- Chunks pulled+merged via atomic per-chunk pulls (orchestrator pattern from T-104), combined manifest ≥ 200k crops with GT slots, summary + vision-data post, no regressions to existing combined rows.
+
+## Log (append-only)
+
+- [2026-12-18 21:30 UTC] claimed (Yves, no-idle after T-104/T-088 merged). Wave 2: polyvore 20k→60k (+40k) then fashionpedia-train 10k→30k imgs (+~80k). Single chained orchestrator, atomic pulls, auto VM recovery.
