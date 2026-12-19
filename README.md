@@ -1,10 +1,12 @@
 # StyleMe.ai
 
-[![Android APK](https://github.com/anaypurohit0907/StyleMe.ai/actions/workflows/android.yml/badge.svg)](https://github.com/anaypurohit0907/StyleMe.ai/actions/workflows/android.yml)
+**Try it on your phone → [Download the Android APK](https://github.com/anaypurohit0907/StyleMe.ai/releases/tag/apk-latest)** *(2-minute side-load, photos stay on your phone)*
 
 Outfit recommendations from first principles — not trends.
 
 Photograph your clothes once. The app tags each piece **on-device**, keeps the photos on your phone, and gives you **three outfits a day** for the weather, occasion, and mood. It learns from which one you pick, and never suggests something that's in the wash.
+
+[![Android APK](https://github.com/anaypurohit0907/StyleMe.ai/actions/workflows/android.yml/badge.svg)](https://github.com/anaypurohit0907/StyleMe.ai/actions/workflows/android.yml)
 
 ## Repo layout
 

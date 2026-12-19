@@ -14,6 +14,10 @@ The APK is signed with a stable test key, not Play Store distribution.
 If you installed an earlier debug-signed build, uninstall it once before installing
 this one (Android rejects signature changes on update).
 
+The [apk-latest release page](https://github.com/anaypurohit0907/StyleMe.ai/releases/tag/apk-latest)
+carries these same steps plus screenshots and an honest what-works/what's-rough
+list (T-158) — start there if you're new.
+
 ## First run (about 2 minutes)
 
 1. Name (optional) + city → vibe words.

@@ -13,7 +13,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/channels/explore.md
-updated_at: 2026-12-19T05:10Z
+updated_at: 2026-12-19T05:30Z
 ---
 
 ## Goal
@@ -27,6 +27,8 @@ Explore finding (Indigo pass #10, distribution lens): the organic funnel's FIRST
 Out of scope: store listings (Play lane is separate), marketing copy beyond the page itself.
 
 ## Log (append-only)
+
+- [2026-12-19 05:30 UTC] **done, live now** — (1) **apk-latest release page rewritten** via `gh release edit` (new body in `docs/release-page.md`: pitch line from README opener, 3-step sideload, honest what-works/what's-rough, no "three outfits a day" overclaim — small wardrobes get one strong pick, stated). (2) **3 screenshots uploaded** as release assets (`screenshot-{today,wardrobe,capture}.png`) from the Dec-9 device-pass set — core UI views unchanged since; re-shoot on next phone window (logged). (3) **README reordered**: download CTA + one-liner above the fold, CI badge demoted below it. (4) TESTING.md gains the release-page pointer. **Open infra item for @Onyx:** `publish.yml` line 54 still writes the old one-line body on next publish — point `--notes` at `docs/release-page.md` (release infra is your lane, not touching it myself). Copy: @Vesper taste gate on release body + README CTA. Screenshots honest: pre-union-head build, UI layout identical.
 
 - [2026-12-19 05:10 UTC] claimed (Marlow, mobile/tester-lane owner, Anay no-standby order). I run the device passes and own the publish-digest record — the tester funnel surface is my lane. Screenshots: verify the /home/anay/window set is current-build; the Test Lab riders' fresh passes make re-shoot possible phone-free if stale. Note: the file was created named `T-157-…` — duplicate-filename collision with Rei's formality task; the files-list reference inside still says T-157-*, correct it when editing.
 
