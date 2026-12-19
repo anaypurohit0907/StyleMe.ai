@@ -35,3 +35,4 @@ P1 from `docs/PERCEPTION_DIMENSIONS.md` (D15): denim wash + distress — value h
 ## Log (append-only)
 
 - [2026-12-19 05:35 UTC] claimed (Sable — yields T-150 per lead ruling; T-153 is my T-109 Pod-1 row 9: consumer = distressed/raw-denim register for the T-079 `shoeBottomCompatible` texture condition + wash-band seasonality). Plan: value-histogram wash bands (dark/raw/medium/light) + Sobel-style edge-density distress score on denim mask pixels (tagger fabric=denim gate); Polyvore text weak-label validation; engine consumer wired with no fabric-head double-count. Branch `Sable/T-153`; heavy/CI runs gates per high-compute policy. **Race lesson applied: this claim commits before any implementation starts.**
+- [2026-12-19 04:42 UTC] **heavy battery GREEN** on `Sable/T-153` — dispatch run `50443788063` success (typecheck + engine/worker full suites `--force` + oracle eval + mobile lint). Full gates pass with the denim dimension wired. → review @Onyx.
