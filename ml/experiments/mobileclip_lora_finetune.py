@@ -1,103 +1,74 @@
 #!/usr/bin/env python3
-"""T-152 — MobileCLIP-S1 image-tower LoRA fine-tune on flywheel crops (remote T4).
+"""T-152 — MobileCLIP-S1 image-tower LoRA fine-tune (Option B, remote T4).
 
 Anay's unlock (2026-12-19): "no need to freeze MobileCLIP — retrain it to make
 it better." Every encoder-bound dimension (style register 0.526→NO-GO, sheen
 NO-GO, fabric 0.679 classical patch, pair-head street 0.749) died on frozen
 MobileCLIP-S1 embeddings. This script fine-tunes the IMAGE tower with LoRA
-(Option B: rank-8 adapters on the FastViT attention projections — base weights
-intact, mergeable into the same fp32 ONNX, zero runtime change) using the
-flywheel's GT-labeled worn crops, and validates against the exact gates that
-failed on the frozen encoder.
+(rank-8 adapters on the FastViT attention q/kv/proj linears — base weights
+intact, mergeable into the same fp32 ONNX, zero runtime change) and validates
+against the exact gate that failed on the frozen encoder.
 
-Data: HF `detection-datasets/fashionpedia` train stream (worn street looks,
-GT category names) — streamed, capped at MAX_IMAGES; garment crops per image
-= one "outfit". Labels:
-  - slot: GT category name → 6-slot taxonomy (GT_SLOT_MAP, same as T-104)
-  - style register: outfit-level deterministic rule table over GT category
-    names (simplified from T-113 `fpi_register_probe_prep.py` — the stream
-    has no tagger material/colors fields): evening, workwear, athleisure,
-    heritage, street, boho, minimal; unmatched = "__none__" negatives.
+Data: the T-113 arm-b labeled outfit pack (`/content/t113_fpi_register.tar`,
+built by `fpi_register_probe_prep.py`: 3,650 outfits / 16,275 fashionpedia-train
+GT crops with outfit-level style-register labels + slot sets). The same pack
+gave frozen MobileCLIP-S1 register mean OvR AUC **0.6051** (T-113 NO-GO) — so
+the fine-tuned result is directly comparable to the failed baseline.
 
-Training: LoRA (rank 8, alpha 16) on attention qkv/proj linears of the image
-tower + two auxiliary heads (slot 6-way, register 7-way) on the 512-d pooled
-features. Only LoRA params + heads train; everything else frozen.
+Training: LoRA (rank 8, alpha 16) on attention linears + a 7-way register head
+on the 512-d pooled features, with a cosine self-distillation term against the
+FROZEN image tower (prevents catastrophic forgetting while adapting to
+register). Only LoRA params + head train. 3 epochs on ~14k train crops.
 
-Gates (printed + artifact uploaded to ml/artifacts/mobileclip_lora_eval.json):
-  1. REGISTER (the unlock): outfit-level mean embeddings → 5-fold OvR logistic
-     AUC on held-out outfits; GO = fine-tuned mean AUC >= 0.65 AND within-group
-     lift > 0.03 AND improvement over frozen baseline >= +0.05.
-  2. SLOT RETENTION: fine-tuned slot-head val accuracy >= frozen linear-probe
-     val accuracy − 0.02 (no forgetting the shipped job).
-  3. On GO: LoRA merged into base weights, fp32 ONNX exported (same 512-d
-     interface); upload/download for the next vision release. On NO-GO: eval
-     artifact persisted as a documented negative, nothing ships.
+Gates (printed + uploaded to ml/artifacts/mobileclip_lora_eval_t113.json):
+  1. REGISTER (the unlock): held-out outfits (15% by md5(image_id)), 5-fold
+     OvR logistic battery identical to T-113. GO = fine mean AUC >= 0.65 AND
+     within-group lift > 0.03 AND delta vs frozen baseline >= +0.05.
+  2. RETENTION: mean cosine(frozen, fine-tuned) on held-out crops >= 0.85
+     (the tower keeps its general visual geometry).
+  3. On GO: LoRA merged into base weights, fp32 ONNX exported (same
+     pixels→features interface as notebook 01 cell 16) for the next release.
 
 Run (heavy remote compute — Colab T4 only):
 
-    colab run --gpu T4 --keep --session coco-t152-mobileclip --timeout 10800 \
-      --env GH_TOKEN=$(gh auth token) \
-      ml/experiments/mobileclip_lora_finetune.py
+    colab upload -s coco-t152-mobileclip /tmp/opencode/t113_fpi_register.tar \
+      /content/t113_fpi_register.tar
+    colab exec -s coco-t152-mobileclip --timeout 7200 \
+      --file ml/experiments/mobileclip_lora_finetune.py
 
-Session-death-safe: progress prints each N steps; eval blob printed as
-EVAL_B64 and uploaded via the GitHub contents API on success AND crash.
+Session-death-safe: progress prints; eval blob printed as EVAL_B64 and
+uploaded via the GitHub contents API on success AND crash.
 """
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import math
 import os
-import signal
 import subprocess
 import sys
+import tarfile
 import time
 import urllib.request
 from pathlib import Path
 
-os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "30")
-os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "30")
-
 SEED = 20261219
-MAX_IMAGES = 2100  # safe cap: HF stream hangs at the ~2150 shard boundary (observed twice)
-MAX_CROPS = 9000
+TAR_PATH = Path("/content/t113_fpi_register.tar")
+OUT_DIR = Path("/content/fpi_reg")
 MIN_CROP_PX = 24
 IMG_SIZE = 256
 BATCH = 32
-EPOCHS = 1
-LR_LORA = 1e-4
-LR_HEAD = 1e-3
+EPOCHS = 3
+LR_LORA = 2e-4
+LR_HEAD = 2e-3
 LORA_RANK = 8
 LORA_ALPHA = 16
-REG_LOSS_W = 0.5
+DISTILL_W = 0.5
 MIN_PER_CLASS = 20
-SLOTS = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"]
-REGISTERS = ["evening", "workwear", "athleisure", "heritage", "street", "boho", "minimal"]
-
-GT_SLOT_MAP = {
-    "shirt, blouse": "top", "top, t-shirt, sweatshirt": "top", "sweater": "top",
-    "cardigan": "top",
-    "jacket": "outerwear", "vest": "outerwear", "coat": "outerwear", "cape": "outerwear",
-    "pants": "bottom", "shorts": "bottom", "skirt": "bottom",
-    "dress, jumpsuit": "dress", "dress": "dress", "jumpsuit": "dress",
-    "shoe": "shoes",
-    "bag, wallet": "accessory", "belt": "accessory", "glasses": "accessory",
-    "hat": "accessory", "headband, head covering, hair accessory": "accessory",
-    "tie": "accessory", "glove": "accessory", "watch": "accessory",
-    "scarf": "accessory", "umbrella": "accessory",
-    "tights, stockings": "bottom", "sock": "accessory", "leg warmer": "accessory",
-}
-
-RULE_TABLE = (
-    "GT-category-only adaptation of T-113 fpi_register_probe_prep rules (no tagger fields on stream): "
-    "1 evening — dress/jumpsuit and no t-shirt/top; "
-    "2 workwear — tie, or shirt+bottom+(jacket|coat|vest|belt); "
-    "3 athleisure — (tights/stockings or shorts) + (top, t-shirt, sweatshirt) and no outerwear; "
-    "4 heritage — outerwear (coat/jacket) + shirt + (sweater/cardigan or pants); "
-    "5 street — t-shirt/top + outerwear; "
-    "6 boho — (dress|skirt) + hat; "
-    "7 minimal — <=3 garments, no outerwear/accessory; first match wins, unmatched = __none__"
-)
+VAL_PCT = 15
+ARTIFACT = "ml/artifacts/mobileclip_lora_eval_t113.json"
+REGISTERS = ["athleisure", "boho", "evening", "heritage", "minimal", "street", "workwear"]
 
 
 def log(msg: str) -> None:
@@ -105,143 +76,59 @@ def log(msg: str) -> None:
 
 
 def pip_install() -> None:
-    pkgs = ["-q", "open-clip-torch", "datasets", "scikit-learn", "pillow", "onnx"]
+    pkgs = ["-q", "open-clip-torch", "scikit-learn", "pillow", "onnx"]
     log("pip " + " ".join(pkgs))
     subprocess.run([sys.executable, "-m", "pip", "install", *pkgs], check=True)
 
 
-def register_of(names: list[str]) -> str:
-    """Deterministic outfit-level register label from GT category names."""
-    cats = set(names)
-    slots = [GT_SLOT_MAP[c] for c in cats if c in GT_SLOT_MAP]
-    has = lambda *xs: any(x in cats for x in xs)
-    outer = has("jacket", "coat", "vest", "cape")
-    tshirt = has("top, t-shirt, sweatshirt")
-    shirt = has("shirt, blouse")
-    bottom = has("pants", "shorts", "skirt")
-    dress = has("dress, jumpsuit", "dress", "jumpsuit")
-    if dress and not tshirt:
-        return "evening"
-    if has("tie") or (shirt and bottom and has("jacket", "coat", "vest", "belt")):
-        return "workwear"
-    if (has("tights, stockings", "shorts") and tshirt) and not outer:
-        return "athleisure"
-    if has("coat", "jacket") and shirt and has("sweater", "cardigan", "pants"):
-        return "heritage"
-    if tshirt and outer:
-        return "street"
-    if (dress or has("skirt")) and has("hat"):
-        return "boho"
-    if 0 < len(slots) <= 3 and not outer and "accessory" not in slots:
-        return "minimal"
-    return "__none__"
-
-
-class _StreamTimeout(Exception):
-    pass
-
-
-def _alarm(_sig, _frame):
-    raise _StreamTimeout()
-
-
-def _next_with_timeout(it, seconds: int = 45):
-    """Guard HF-stream shard stalls: SIGALRM breaks a hung next() (Linux/Colab)."""
-    old = signal.signal(signal.SIGALRM, _alarm)
-    signal.alarm(seconds)
-    try:
-        return next(it)
-    finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, old)
-
-
-def stream_data(preprocess, seed: int):
-    """Stream HF fashionpedia train → list of {image_id, register, slots, crops(PIL)}.
-
-    A hung shard fetch is broken by a 45s SIGALRM guard and the stream resumes
-    via `ds.skip(i+1)` (drops only the stalled example).
-    """
-    from datasets import load_dataset
+def load_tar_data(preprocess):
+    """T-113 labeled outfit pack → list of {image_id, register, slots, tensors}."""
     from PIL import Image
-    import io
 
-    ds = load_dataset("detection-datasets/fashionpedia", split="train", streaming=True)
-    names = ds.features["objects"]["category"].feature.names
-    it = iter(ds)
-
+    if not TAR_PATH.exists():
+        raise SystemExit(f"missing {TAR_PATH} — colab upload the T-113 tar first")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if not (OUT_DIR / "labels.jsonl").exists():
+        log(f"extracting {TAR_PATH} ...")
+        with tarfile.open(TAR_PATH) as t:
+            t.extractall(OUT_DIR, filter="data")
+    rows = [json.loads(line) for line in (OUT_DIR / "labels.jsonl").read_text().splitlines() if line]
     outfits = []
-    n_crops = 0
-    i = -1
-    stalls = 0
-    while i + 1 < MAX_IMAGES and n_crops < MAX_CROPS:
-        try:
-            ex = _next_with_timeout(it)
-        except StopIteration:
-            break
-        except _StreamTimeout:
-            stalls += 1
-            log(f"stream stall at example {i + 1} — skipping and resuming (stalls={stalls})")
-            if stalls > 15:
-                log("too many stalls — stopping stream with data collected so far")
-                break
-            i += 1
-            ds = load_dataset("detection-datasets/fashionpedia", split="train", streaming=True).skip(i + 1)
-            it = iter(ds)
-            continue
-        i += 1
-        image_id = str(ex.get("image_id", f"img_{i}"))
-        objs = ex.get("objects") or {}
-        bboxes = objs.get("bbox") or []
-        cats = objs.get("category") or []
-        raw = ex.get("image")
-        try:
-            img = raw.convert("RGB") if isinstance(raw, Image.Image) else Image.open(io.BytesIO(raw)).convert("RGB")
-        except Exception:
-            continue
-        crop_imgs: list[Image.Image] = []
-        crop_slots: list[str] = []
-        cat_names: list[str] = []
-        for j in range(len(bboxes)):
-            cat_id = cats[j] if j < len(cats) else None
-            if cat_id is None or not (0 <= int(cat_id) < len(names)):
-                continue
-            name = names[int(cat_id)]
-            cat_names.append(name)
-            slot = GT_SLOT_MAP.get(name)
-            if slot is None:
-                continue
-            x1, y1, x2, y2 = [float(v) for v in bboxes[j][:4]]
-            if x2 - x1 < MIN_CROP_PX or y2 - y1 < MIN_CROP_PX:
-                continue
-            box = (max(0, int(x1)), max(0, int(y1)), min(img.width, int(x2)), min(img.height, int(y2)))
-            if box[2] - box[0] < MIN_CROP_PX or box[3] - box[1] < MIN_CROP_PX:
+    n_skip = 0
+    for i, row in enumerate(rows):
+        tensors = []
+        for name in row.get("crops") or []:
+            p = OUT_DIR / "crops" / name
+            if not p.exists():
+                n_skip += 1
                 continue
             try:
-                crop = img.crop(box).resize((IMG_SIZE, IMG_SIZE))
-                tensor = preprocess(crop)
+                img = Image.open(p).convert("RGB").resize((IMG_SIZE, IMG_SIZE), Image.BILINEAR)
+                tensors.append(preprocess(img))
             except Exception:
-                continue
-            crop_imgs.append(tensor)
-            crop_slots.append(slot)
-            n_crops += 1
-            if n_crops >= MAX_CROPS:
-                break
-        if not crop_imgs:
+                n_skip += 1
+        if not tensors:
             continue
         outfits.append(
             {
-                "image_id": image_id,
-                "register": register_of(cat_names),
-                "slots": sorted(set(crop_slots)),
-                "tensors": crop_imgs,
-                "slot_labels": crop_slots,
+                "image_id": str(row.get("image_id", i)),
+                "register": row.get("register") or "__none__",
+                "slots": list(row.get("slots") or []),
+                "tensors": tensors,
             }
         )
-        if len(outfits) % 100 == 0:
-            log(f"streamed outfits={len(outfits)} crops={n_crops} examples={i}")
-    log(f"data ready: {len(outfits)} outfits, {n_crops} crops (stalls={stalls})")
+        if len(outfits) % 500 == 0:
+            log(f"loaded outfits={len(outfits)} skipped_crops={n_skip}")
+    log(f"data ready: {len(outfits)} outfits, {sum(len(o['tensors']) for o in outfits)} crops ({n_skip} skipped)")
     return outfits
+
+
+def split_outfits(outfits):
+    train, val = [], []
+    for o in outfits:
+        h = int(hashlib.md5(o["image_id"].encode()).hexdigest(), 16) % 100
+        (val if h < VAL_PCT else train).append(o)
+    return train, val
 
 
 def inject_lora(model, rank: int, alpha: int) -> int:
@@ -297,8 +184,8 @@ def embed_outfits(model, outfits, device):
             v = vecs.mean(dim=0).cpu().numpy()
             feats.append(v / (np.linalg.norm(v) + 1e-9))
             ys.append(o["register"])
-            groups.append("|".join(o["slots"]) or "other")
-    return outfits, np.stack(feats), np.array(ys), np.array(groups)
+            groups.append("|".join(sorted(o["slots"])) or "other")
+    return np.stack(feats), np.array(ys), np.array(groups)
 
 
 def probe_battery(name: str, classes: list[str], X, y, group, min_per_class: int) -> dict:
@@ -359,10 +246,10 @@ def upload_eval(blob: str, status: str = "complete") -> None:
         return
     import urllib.error
 
-    url = f"https://api.github.com/repos/{repo}/contents/ml/artifacts/mobileclip_lora_eval.json"
+    url = f"https://api.github.com/repos/{repo}/contents/{ARTIFACT}"
     hdr = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     payload = {
-        "message": f"ml: T-152 MobileCLIP LoRA fine-tune eval ({status})",
+        "message": f"ml: T-152 MobileCLIP LoRA fine-tune eval (T-113 labels, {status})",
         "content": base64.b64encode(blob.encode()).decode(),
     }
     try:
@@ -396,7 +283,7 @@ def upload_eval(blob: str, status: str = "complete") -> None:
 
 def main() -> None:
     t0 = time.time()
-    log("T-152 MobileCLIP-S1 LoRA fine-tune")
+    log("T-152 MobileCLIP-S1 LoRA fine-tune (T-113 labeled pack + self-distillation)")
     pip_install()
     import numpy as np
     import torch
@@ -415,125 +302,116 @@ def main() -> None:
     IMG_SIZE = int(_size[0]) if isinstance(_size, (tuple, list)) else int(_size)
     log(f"image size={IMG_SIZE}")
 
-    outfits = stream_data(preprocess, SEED)
-    # Deterministic image-level split (no outfit leaks across train/val).
-    train_outfits, val_outfits = [], []
-    for o in outfits:
-        h = sum(ord(c) for c in o["image_id"]) % 100
-        (val_outfits if h < 15 else train_outfits).append(o)
+    outfits = load_tar_data(preprocess)
+    train_outfits, val_outfits = split_outfits(outfits)
     log(f"split: train={len(train_outfits)} val={len(val_outfits)} outfits")
 
-    # Frozen baseline embeddings for the register battery + slot probe.
-    _, X_base, y_base, g_base = embed_outfits(model, val_outfits, device)
+    # Frozen baseline: register battery on held-out outfits (expect ≈ T-113's 0.6051).
+    X_base, y_base, g_base = embed_outfits(model, val_outfits, device)
     classes = sorted(set(y_base.tolist()) - {"__none__"})
     base_register = probe_battery("baseline", classes, X_base, y_base, g_base, MIN_PER_CLASS)
-    log(f"baseline register mean AUC={base_register['gate']['mean_auc_overall']}")
+    log(f"baseline register mean AUC={base_register['gate']['mean_auc_overall']} (T-113 full-pack was 0.6051)")
 
-    from sklearn.linear_model import LogisticRegression
-
-    slot_to_idx = {s: i for i, s in enumerate(SLOTS)}
-    # Frozen slot linear probe on val crops (retention reference).
-    val_crop_x, val_crop_y = [], []
+    # Precompute frozen teacher features for train crops (self-distillation target).
+    train_items = []
+    teacher = []
+    reg_to_idx = {r: i for i, r in enumerate(REGISTERS)}
     with torch.no_grad():
-        for o in val_outfits:
+        for o in train_outfits:
+            ri = reg_to_idx.get(o["register"], -1)
             batch = torch.stack(o["tensors"]).to(device)
             with torch.autocast(device_type="cuda", dtype=torch.float16):
-                vecs = model.visual(batch).float().cpu().numpy()
-            for v, s in zip(vecs, o["slot_labels"]):
-                val_crop_x.append(v / (np.linalg.norm(v) + 1e-9))
-                val_crop_y.append(slot_to_idx[s])
-    Xv = np.stack(val_crop_x)
-    yv = np.array(val_crop_y)
-    # Split val crops half for probe fit / half for eval to avoid optimistic bias.
-    rng = np.random.default_rng(SEED)
-    perm = rng.permutation(len(yv))
-    fit_idx, ev_idx = perm[: len(perm) // 2], perm[len(perm) // 2 :]
-    frozen_slot_probe = LogisticRegression(max_iter=2000, C=1.0).fit(Xv[fit_idx], yv[fit_idx])
-    frozen_slot_acc = float((frozen_slot_probe.predict(Xv[ev_idx]) == yv[ev_idx]).mean())
-    log(f"frozen slot linear-probe val acc={frozen_slot_acc:.3f}")
+                vecs = model.visual(batch).float()
+            vecs = torch.nn.functional.normalize(vecs, dim=-1).cpu()
+            for k, t in enumerate(o["tensors"]):
+                train_items.append((t, ri))
+                teacher.append(vecs[k])
+    log(f"train crops={len(train_items)} labeled={sum(1 for _, r in train_items if r >= 0)}")
 
-    # LoRA injection + heads.
+    # LoRA injection + register head.
     n_lora = inject_lora(model, LORA_RANK, LORA_ALPHA)
-    slot_head = torch.nn.Linear(512, len(SLOTS)).to(device)
     reg_head = torch.nn.Linear(512, len(REGISTERS)).to(device)
-    reg_to_idx = {r: i for i, r in enumerate(REGISTERS)}
-    params = [p for p in model.parameters() if p.requires_grad] + list(slot_head.parameters()) + list(reg_head.parameters())
     opt = torch.optim.AdamW(
         [
             {"params": [p for p in model.parameters() if p.requires_grad], "lr": LR_LORA},
-            {"params": list(slot_head.parameters()) + list(reg_head.parameters()), "lr": LR_HEAD},
+            {"params": list(reg_head.parameters()), "lr": LR_HEAD},
         ],
         weight_decay=0.01,
     )
 
-    # Flatten training crops into (tensor, slot, register_idx).
-    train_items = []
-    for o in train_outfits:
-        ri = reg_to_idx.get(o["register"], -1)
-        for t, s in zip(o["tensors"], o["slot_labels"]):
-            train_items.append((t, slot_to_idx[s], ri))
-    log(f"train crops={len(train_items)} steps/epoch={math.ceil(len(train_items)/BATCH)}")
-    rng.shuffle(train_items)
-
+    rng = np.random.default_rng(SEED)
+    order = rng.permutation(len(train_items))
+    steps_per_epoch = math.ceil(len(order) / BATCH)
+    log(f"steps/epoch={steps_per_epoch} epochs={EPOCHS}")
     model.train()
     step = 0
     for epoch in range(EPOCHS):
-        for b0 in range(0, len(train_items), BATCH):
-            batch = train_items[b0 : b0 + BATCH]
-            imgs = torch.stack([b[0] for b in batch]).to(device)
-            ys = torch.tensor([b[1] for b in batch], device=device)
-            rs = torch.tensor([b[2] for b in batch], device=device)
+        for b0 in range(0, len(order), BATCH):
+            idx = order[b0 : b0 + BATCH]
+            imgs = torch.stack([train_items[i][0] for i in idx]).to(device)
+            rs = torch.tensor([train_items[i][1] for i in idx], device=device)
+            t_feat = torch.stack([teacher[i] for i in idx]).to(device)
             opt.zero_grad()
             with torch.autocast(device_type="cuda", dtype=torch.float16):
                 feats = model.visual(imgs).float()
-                slot_logits = slot_head(feats)
-                reg_logits = reg_head(feats)
-                loss = torch.nn.functional.cross_entropy(slot_logits, ys)
+                loss = DISTILL_W * (1.0 - torch.nn.functional.cosine_similarity(feats, t_feat, dim=-1)).mean()
                 mask = rs >= 0
                 if mask.any():
-                    loss = loss + REG_LOSS_W * torch.nn.functional.cross_entropy(reg_logits[mask], rs[mask])
+                    logits = reg_head(feats[mask])
+                    loss = loss + torch.nn.functional.cross_entropy(logits, rs[mask])
             loss.backward()
             opt.step()
             step += 1
             if step % 50 == 0:
-                acc = float((slot_logits.argmax(1) == ys).float().mean())
-                log(f"epoch={epoch} step={step} loss={float(loss):.3f} slot_acc={acc:.3f} elapsed={time.time()-t0:.0f}s")
+                log(f"epoch={epoch} step={step}/{steps_per_epoch * EPOCHS} loss={float(loss):.3f} elapsed={time.time()-t0:.0f}s")
         log(f"epoch {epoch} done in {time.time()-t0:.0f}s")
 
-    # ---- Eval: register battery + slot retention ----
+    # ---- Eval: register battery + retention cosine ----
     model.eval()
-    _, X_ft, y_ft, g_ft = embed_outfits(model, val_outfits, device)
+    X_ft, y_ft, g_ft = embed_outfits(model, val_outfits, device)
     ft_register = probe_battery("fine-tuned", classes, X_ft, y_ft, g_ft, MIN_PER_CLASS)
     base_auc = base_register["gate"]["mean_auc_overall"]
     ft_auc = ft_register["gate"]["mean_auc_overall"]
     ft_lift = ft_register["gate"]["mean_within_group_lift"]
     register_go = ft_auc >= 0.65 and ft_lift > 0.03 and (ft_auc - base_auc) >= 0.05
 
+    # Retention: mean cosine(frozen, fine) over held-out crops. Snapshot the
+    # LoRA B matrices, zero them (exact frozen tower), embed, restore, embed.
+    saved_b = {}
+    for name, mod in model.visual.named_modules():
+        if mod.__class__.__name__ == "LoRALinear":
+            saved_b[name] = mod.B.data.clone()
+            mod.B.data.zero_()
+    frozen_by_outfit = []
     with torch.no_grad():
-        ft_slot_preds = []
         for o in val_outfits:
             batch = torch.stack(o["tensors"]).to(device)
             with torch.autocast(device_type="cuda", dtype=torch.float16):
-                feats = model.visual(batch).float()
-            ft_slot_preds.extend(slot_head(feats).argmax(1).cpu().numpy().tolist())
-    # align to Xv order (val_outfits order) — reuse ev_idx on the same ordering
-    ft_slot_acc = float((np.array(ft_slot_preds)[ev_idx] == yv[ev_idx]).mean())
-    slot_ok = ft_slot_acc >= frozen_slot_acc - 0.02
-    verdict = "GO" if (register_go and slot_ok) else "NO-GO"
+                frozen_by_outfit.append(
+                    torch.nn.functional.normalize(model.visual(batch).float(), dim=-1).cpu()
+                )
+    for name, mod in model.visual.named_modules():
+        if mod.__class__.__name__ == "LoRALinear":
+            mod.B.data.copy_(saved_b[name])
+    cos_vals = []
+    with torch.no_grad():
+        for k, o in enumerate(val_outfits):
+            batch = torch.stack(o["tensors"]).to(device)
+            with torch.autocast(device_type="cuda", dtype=torch.float16):
+                fine_feat = torch.nn.functional.normalize(model.visual(batch).float(), dim=-1).cpu()
+            cos_vals.extend(
+                torch.nn.functional.cosine_similarity(fine_feat, frozen_by_outfit[k], dim=-1).tolist()
+            )
+    mean_cos = float(np.mean(cos_vals)) if cos_vals else 0.0
+    retention_ok = mean_cos >= 0.85
+    verdict = "GO" if (register_go and retention_ok) else "NO-GO"
 
     result = {
-        "task": "T-152 MobileCLIP-S1 LoRA fine-tune (Option B)",
-        "approach": f"LoRA rank={LORA_RANK} alpha={LORA_ALPHA} on {n_lora} image-tower attention linears + slot/register heads",
-        "data": {"source": "HF detection-datasets/fashionpedia train (streamed)", "outfits": len(outfits), "train": len(train_outfits), "val": len(val_outfits), "crops": sum(len(o["tensors"]) for o in outfits)},
-        "rule_table": RULE_TABLE,
+        "task": "T-152 MobileCLIP-S1 LoRA fine-tune (Option B, T-113 labeled pack)",
+        "approach": f"LoRA rank={LORA_RANK} alpha={LORA_ALPHA} on {n_lora} attention linears + register head + cosine self-distillation (w={DISTILL_W}), {EPOCHS} epochs",
+        "data": {"source": "T-113 fpi_register tar (fashionpedia-train GT crops + rule-table register labels)", "outfits": len(outfits), "train": len(train_outfits), "val": len(val_outfits), "crops": sum(len(o["tensors"]) for o in outfits)},
         "register_baseline": base_register,
         "register_finetuned": ft_register,
-        "slot_retention": {
-            "frozen_linear_probe_val_acc": round(frozen_slot_acc, 4),
-            "finetuned_head_val_acc": round(ft_slot_acc, 4),
-            "gate": "fine >= frozen - 0.02",
-            "pass": bool(slot_ok),
-        },
         "register_gate": {
             "baseline_mean_auc": base_auc,
             "finetuned_mean_auc": ft_auc,
@@ -542,20 +420,18 @@ def main() -> None:
             "pass": bool(register_go),
             "rule": "fine AUC>=0.65 AND lift>0.03 AND delta>=+0.05",
         },
+        "retention": {"mean_crop_cosine_frozen_vs_fine": round(mean_cos, 4), "gate": ">= 0.85", "pass": bool(retention_ok)},
         "verdict": verdict,
         "elapsed_s": round(time.time() - t0, 1),
     }
 
     if verdict == "GO":
-        # Merge LoRA into base weights (zero runtime change) + export fp32 ONNX.
         with torch.no_grad():
             for name, mod in list(model.visual.named_modules()):
                 if mod.__class__.__name__ == "LoRALinear":
                     merged = mod.base.weight + (mod.B @ mod.A) * mod.scale
                     mod.base.weight.copy_(merged)
         log("LoRA merged into base weights")
-        # Same export path as notebook 01 cell 16 (pixels -> features, folded
-        # external data, 1x3xIMG_SIZE input) so the app bundle swap is drop-in.
         dummy = torch.randn(1, 3, IMG_SIZE, IMG_SIZE)
         onnx_path = "/content/mobileclip_s1_image_ft.onnx"
         try:
@@ -590,7 +466,7 @@ def main() -> None:
 
     blob = json.dumps(result, indent=1)
     log(blob)
-    Path("/content/mobileclip_lora_eval.json").write_text(blob)
+    Path("/content/mobileclip_lora_eval_t113.json").write_text(blob)
     upload_eval(blob, "complete")
     log("EVAL_B64:" + base64.b64encode(blob.encode()).decode())
 
@@ -603,7 +479,7 @@ if __name__ == "__main__":
 
         tb = traceback.format_exc()
         log("CRASH:\n" + tb)
-        crash = {"task": "T-152 MobileCLIP-S1 LoRA fine-tune", "status": "crashed", "traceback": tb[-3000:]}
+        crash = {"task": "T-152 MobileCLIP-S1 LoRA fine-tune (T-113 pack)", "status": "crashed", "traceback": tb[-3000:]}
         blob = json.dumps(crash, indent=1)
         try:
             upload_eval(blob, "crashed")
