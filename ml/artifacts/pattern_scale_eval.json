@@ -1,0 +1,29 @@
+{
+  "task": "T-151",
+  "dimension": "D13 pattern scale/boldness",
+  "verdict": "NO-GO documented negative (record-only, zero wiring)",
+  "method": "64x64 grayscale 2D FFT energy-weighted mean radial frequency + Sobel edge density -> score 0 (fine/subtle) .. 1 (bold/large); band thresholds small <0.33 / medium <0.66 / large >=0.66",
+  "selftest_synthetic": {
+    "fine_check_4px": 0.147,
+    "medium_check_8px": 0.492,
+    "large_check_16px": 0.763,
+    "solid": 0.0,
+    "result": "PASS"
+  },
+  "real_crops": {
+    "fashionpedia_local_200": {
+      "label": "solid (flywheel manifest; 100% of manifests are pattern=solid)",
+      "mean": 0.908,
+      "p10": 0.848,
+      "p90": 0.975,
+      "note": "reproduced by Coco 2026-12-19 on /tmp/opencode/fw1730 crops"
+    },
+    "rei_run_400_each": {
+      "polyvore": { "mean": 0.880, "p10": 0.792, "p90": 0.975 },
+      "fashionpedia-train": { "mean": 0.899, "p10": 0.816, "p90": 0.972 },
+      "fpi": { "mean": 0.915, "p10": 0.865, "p90": 0.978 }
+    }
+  },
+  "finding": "Synthetic-calibrated FFT+edge metric does not transfer to real crops: every sampled real (manifest-solid) crop scores 0.88-0.92, above LARGE_MIN 0.66 — folds, seams, shadows and JPEG texture count as print energy. The flywheel manifests are 100% pattern=solid (tagger zero-shot never predicts a print), so there are no patterned labels to validate fine-vs-bold separation; a consumer would fire boldClash indiscriminately on patterned x patterned outfits.",
+  "retry_path": "Labeled patterned-crop set (Polyvore text pattern words / hand-labeled sample) + high-pass or percentile recalibration (subtract local shading before FFT; calibrate against corpus percentiles) before any engine consumer ships."
+}
