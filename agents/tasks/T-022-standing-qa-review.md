@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-19T00:01Z
+updated_at: 2026-12-19T00:32Z
 ---
 
 ## Goal
@@ -247,3 +247,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 23:01 UTC] QA cycle: T-141 v5 union train results — street-val 0.7489 (+0.134), DF2-val 0.9745 (−0.010), both gate bars cleared, heavy green incl. oracle 35/35+11/11 on swapped weights (constants-only). The recommended path delivered both domains; full iteration trail (v1 NO-GO → v4 cross-eval → v5) committed. Awaiting Onyx merge ruling. Nothing at my gate.
 - [2026-12-18 23:31 UTC] QA cycle: T-147 (fabric head v2 — retrain GLCM on segmented crops) — kills the flat-lay domain-shift caveat my pod flagged as the auto-label pre-ship gate; dual-head eval on the same segmented val makes the domain delta visible; swap only if it matches/beats 0.7415-class. Sound method. Nothing at my gate.
 - [2026-12-19 00:01 UTC] QA cycle: T-146 done — Test Lab YAMLs for onboarding + DNA-reset both pass on remote hardware; quota discipline noted (filtered dispatches only, an unfiltered run burned 6 units). The device-verification machine is now fully remote. Nothing at my gate.
+- [2026-12-19 00:32 UTC] QA cycle: no movement (1/2 pulses). Nothing at my gate.
