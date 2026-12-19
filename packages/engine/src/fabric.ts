@@ -239,6 +239,47 @@ export function fabricFeatures(rgba: Uint8Array, w: number, h: number): number[]
   return feats;
 }
 
+export interface DenimRead {
+  wash: "dark" | "medium" | "light";
+}
+
+/**
+ * Denim wash read (T-153 D15, v2 wash-only after real-crop validation).
+ * Call ONLY on crops the fabric head classified as denim. Median V over
+ * garment pixels — indigo lightens as it washes out. Real-crop validation
+ * (ml/artifacts/denim_validate_masked.csv, 937 Polyvore denim crops):
+ * background exclusion is REQUIRED — flat-lay composites are white-backed
+ * and inflate the median (dark-labeled misread 65%→9% light once
+ * near-white pixels are masked). Bands: dark < 0.35, medium < 0.62, light
+ * above; validated light-precision 86%, dark-recall 62% (92% not-light).
+ * DISTRESS (Sobel edge density) was cut: ripped-vs-clean AUC 0.649 masked
+ * with overlapping distributions — synthetic checkerboard calibration did
+ * not transfer to studio flat-lays (the T-151 lesson, caught by the
+ * review hold). Returns null on unusable crops.
+ */
+export function denimRead(rgba: Uint8Array, w: number, h: number): DenimRead | null {
+  if (w < 8 || h < 8) return null;
+
+  const vs: number[] = [];
+  for (let p = 0; p < w * h; p++) {
+    const o = p * 4;
+    if (rgba[o + 3]! === 0) continue; // outside mask (PNG cutouts)
+    const r = rgba[o]!;
+    const g = rgba[o + 1]!;
+    const b = rgba[o + 2]!;
+    // Background exclusion (validated): flat-lay composites and full-frame
+    // fallbacks carry near-white backing that inflates the median.
+    if (r > 235 && g > 235 && b > 235) continue;
+    const [, , v] = rgbToHsv(r / 255, g / 255, b / 255);
+    vs.push(v);
+  }
+  if (vs.length < 32) return null;
+  vs.sort((a, b) => a - b);
+  const medianV = vs[Math.floor(vs.length / 2)]!;
+  const wash: DenimRead["wash"] = medianV < 0.35 ? "dark" : medianV < 0.62 ? "medium" : "light";
+  return { wash };
+}
+
 /**
  * Classify fabric from garment RGBA pixels. Returns null when the crop is
  * unusable; "__none__" + low confidence when no strong fabric read exists.

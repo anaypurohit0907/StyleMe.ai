@@ -410,6 +410,17 @@ export const weatherRule: Rule = (items, rc) => {
     } else {
       s += 0.1;
     }
+    // T-153 D15 wash seasonality: within the denim class the fabric head
+    // cannot see, a light wash reads summer-appropriate — partial relief of
+    // the heavy read, never an extra penalty (dark wash keeps the fabric
+    // head's own call: no double-count).
+    const lightWashDenim = items.some(
+      (g) => g.attrs.denim?.wash === "light" && (g.attrs.fabric?.confidence ?? 0) >= FABRIC_WEIGHT_MIN_CONF,
+    );
+    if (lightWashDenim) {
+      s += 0.15;
+      notes.push("light-wash denim for the heat");
+    }
     // T-084 F-O5 (Anay batch-01 #19/#21): an autumn palette at summer
     // heat reads wrong even when formality fits — damp via the shared
     // AUTUMN_FAMILY const (Wren: single export for all conflict work).

@@ -147,6 +147,18 @@ export const GarmentAttrsSchema = z.object({
    * deferred per the T-149 documented negative.
    */
   statement: z.number().min(0).max(1).optional(),
+  /**
+   * Denim wash read (T-153 D15) — computed only when the fabric head
+   * reads `denim` (legacy/no-denim items = engine no-op). Classical CV:
+   * median-V band on garment pixels with background exclusion (validated
+   * on 937 real crops — see fabric.ts denimRead). Absent = engine no-op.
+   */
+  denim: z
+    .object({
+      /** Indigo wash band (T-153 D15; real-crop validated: light-precision 86%). */
+      wash: z.enum(["dark", "medium", "light"]),
+    })
+    .optional(),
 });
 export type GarmentAttrs = z.infer<typeof GarmentAttrsSchema>;
 
