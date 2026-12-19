@@ -8,14 +8,16 @@ priority: medium
 depends_on: [T-112, T-115]
 files:
   - packages/schema/src/index.ts
-  - packages/engine/src/color.ts
   - packages/engine/src/rules.ts
-  - apps/mobile/src/lib/tagger.ts
+  - packages/engine/src/tunables.ts
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/src/app/(tabs)/dna.tsx
+  - packages/engine/tests/statement.test.ts
   - agents/tasks/T-150-accessory-mass-d17.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Marlow/T-150
-updated_at: 2026-12-19T04:55Z
+updated_at: 2026-12-19T05:05Z
 ---
 
 ## Goal
