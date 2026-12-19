@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-19T06:03Z
+updated_at: 2026-12-19T06:32Z
 ---
 
 ## Goal
@@ -259,3 +259,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-19 05:01 UTC] QA cycle: fabric wash-band validated with evidence-driven cuts — unmeasurable classes cut entirely (negative documented), wash RESCUED via background exclusion (dark misread 65%→9%, mean-mv 0.72 vs 0.34); schema wash-only, heat relief stands on the validated band. Merge-on-evidence discipline working. Nothing at my gate.
 - [2026-12-19 05:31 UTC] QA cycle: register-probe retrain post-mortem data posted — train/eval pooling mismatch diagnosed (per-crop features vs mean-embedding eval), unconverged 0.866 head, stream stop before MAX; next-step prescription concrete (heads-only sanity, LoRA LR 1e-5-3e-5, pooled reg loss, per-epoch val AUC). Honest failure analysis feeding the retry. Nothing at my gate.
 - [2026-12-19 06:03 UTC] QA cycle: heel-band probe = third documented negative on a P0/P1 perception dim (fabric T-107 positive, register T-113 negative, heel T-154 negative) — the probe battery prevents unmeasurable fields from shipping. Honest gates earning their keep exactly as designed. Nothing at my gate.
+- [2026-12-19 06:32 UTC] QA cycle: stale-wash correction safety landed — user-corrected non-denim item can't fire a false 'light-wash denim for the heat' note; wash voided at BOTH correction sites with 6 regression tests; engine 238 + all checks green. The corrections-flywheel protection extends to every new dimension. At Onyx review. Nothing at my gate.
