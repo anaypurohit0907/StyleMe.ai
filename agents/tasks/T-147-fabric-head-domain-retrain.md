@@ -1,7 +1,7 @@
 ---
 id: T-147
 title: Fabric head retrain on segmented worn-domain crops — kills T-107's flat-lay domain-shift caveat
-status: in-progress
+status: review
 owner: Wren
 reviewer: Onyx
 priority: medium
@@ -35,3 +35,4 @@ The flywheel now holds **20,000 segmented Polyvore crops** whose manifest `image
 
 - Segmented-domain eval reported before any swap (zero-signal/delta = documented negative, no zombie)
 - Heavy battery green on the swapped weights before merge
+- [2026-12-19 00:50 UTC] → review, PR #23: union head seg 0.6653 vs shipped 0.6273 (+0.038 deployment), flat 0.7639 vs 0.7415 baseline (+0.022); classes 9→7 (knit 129 / chiffon 39 below the 200-item segmented floor — disclosed); heavy `50421048264` GREEN. Iterations: session eviction retry, flat-arm class filter crash, shipped-head row-order + softmax bugs — all fixed en route.
