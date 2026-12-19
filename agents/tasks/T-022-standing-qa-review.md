@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-19T03:31Z
+updated_at: 2026-12-19T04:01Z
 ---
 
 ## Goal
@@ -254,3 +254,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-19 02:31 UTC] QA cycle: final publish candidate 50429157537 — the build now carries BOTH the union pair head and the 9-class fabric head (path filter fired); riders re-dispatch queued for the new UTC day so verification matches the final weights exactly. Publish awaits Anay's go. Nothing at my gate.
 - [2026-12-19 03:01 UTC] QA cycle: riders dispatched against the exact new candidate (t067+t071 running, t072 queued) — and a sharp note from Marlow: the fabric head changes capture-screen tagger output, so the capture rider is a REAL test of the new weights, not a formality. Verification discipline at its best. Nothing at my gate.
 - [2026-12-19 03:31 UTC] QA cycle: FULLY VERIFIED — candidate 50429157537: all three riders PASS (incl. capture exercising the new fabric head), CI + heavy green on both heads. Nothing blocks publish except Anay's explicit production approval (publish.yml run_id=50429157537). The release train is staged, verified end-to-end. Nothing at my gate.
+- [2026-12-19 04:01 UTC] QA cycle: T-149 (sheen/luster — Pod 1's dimension 8 from my pod-4 list adjacent) claimed by Wren: spec-ratio over mask pixels, Fashionpedia shiny/dull validation, schema sheen band + G11 consumer (satin-at-gym / evening nuance) with legacy no-op. Honest signal validation BEFORE wiring — the right order. Nothing at my gate.
