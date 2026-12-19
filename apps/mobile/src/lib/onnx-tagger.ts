@@ -8,7 +8,7 @@ import { Asset } from "expo-asset";
 import { File } from "expo-file-system";
 import jpeg from "jpeg-js";
 import type { ColorName, Fit, GarmentAttrs, Pattern, Slot } from "@styleme/schema";
-import { classifyFabric } from "@styleme/engine";
+import { classifyFabric, denimRead } from "@styleme/engine";
 import { paletteSwatch } from "@styleme/design";
 import { decodePngRgba } from "./png";
 import { errorText, log, logError, logWarn } from "./pipeline-log";
@@ -605,6 +605,22 @@ class OnnxTagger implements VisionTagger {
         logWarn("tag", `fabric classifier unavailable: ${errorText(err)}`);
       }
 
+      // T-153 D15: denim wash band on the same pixels — only when the
+      // fabric head cleared its floor with class denim (same-gate policy:
+      // no independent denim trigger). Absent = legacy no-op in the engine.
+      let denim: GarmentAttrs["denim"];
+      if (fabric?.class === "denim") {
+        try {
+          const d = denimRead(img.data, img.width, img.height);
+          if (d) {
+            denim = d;
+            log("tag", `denim wash=${d.wash}`);
+          }
+        } catch (err) {
+          logWarn("tag", `denim read unavailable: ${errorText(err)}`);
+        }
+      }
+
       log(
         "tag",
         `done ${Date.now() - start}ms slot=${slot} subtype=${subtype ?? "-"} color=${color} formality=${formality} pattern=${pattern} fit=${fit} season=${season}`,
@@ -623,6 +639,7 @@ class OnnxTagger implements VisionTagger {
         season,
         material,
         fabric,
+        denim,
         subtype,
       };
     } catch (e) {
