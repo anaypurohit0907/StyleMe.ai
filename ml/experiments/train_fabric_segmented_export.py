@@ -361,13 +361,13 @@ def main() -> None:
     # in the shipped export, NOT keep order.
     sh_classes, sh_mean, sh_scale, sh_coef, sh_inter, sh_auc_flat = load_shipped_head()
 
-    def shipped_probs(X, si: int):
-        z = ((X - sh_mean) / sh_scale) @ sh_coef[si] + sh_inter[si]
-        mx = z.max()
-        e = np.exp(z - mx)
-        return e[si] / e.sum()
+    def shipped_softmax(X):
+        Z = ((X - sh_mean) / sh_scale) @ sh_coef.T + sh_inter
+        Z = Z - Z.max(axis=1, keepdims=True)
+        E = np.exp(Z)
+        return E / E.sum(axis=1, keepdims=True)
 
-    P_ship_seg = np.stack([shipped_probs(Xsv, sh_classes.index(c)) for c in keep], axis=1)
+    P_ship_seg = shipped_softmax(Xsv)[:, [sh_classes.index(c) for c in keep]]
     seg_auc_shipped = mean_ovr(ysv_keep, P_ship_seg)
 
     report = {
