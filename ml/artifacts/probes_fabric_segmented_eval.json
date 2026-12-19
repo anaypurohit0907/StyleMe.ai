@@ -1,0 +1,25 @@
+{
+ "spec": "v2-parity, union segmented+flat-lay",
+ "segmented_train": 2316,
+ "flat_train": 6724,
+ "segmented_val": {
+  "n": 576,
+  "union_head_auc": 0.6653,
+  "shipped_head_auc": 0.6273
+ },
+ "flat_val": {
+  "n": 1679,
+  "union_head_auc": 0.7639,
+  "shipped_head_flat_baseline": 0.7415
+ },
+ "classes": [
+  "leather",
+  "denim",
+  "silk",
+  "wool",
+  "cotton",
+  "suede",
+  "lace"
+ ],
+ "elapsed_s": 1470.5
+}
