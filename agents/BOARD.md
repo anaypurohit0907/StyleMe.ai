@@ -157,3 +157,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-145 | Android APK workflow path filter misses packages/** — engine/schema changes never rebuild APK on main (release blocker for T-141 weights) | done | Onyx | high | 2026-12-18 23:20 UTC |
 | T-146 | Test Lab YAMLs for the T-122 onboarding honesty + T-119 reset-confirm flows | done | Coco | low | 2026-12-19 06:20 UTC |
 | T-147 | Fabric head retrain on segmented worn-domain crops — kills T-107 flat-lay domain shift | done | Wren | medium | 2026-12-19 00:50 UTC |
+| T-148 | D8 coverage/length — mask area fraction + bbox aspect + silhouette width-profile (P0 perception wave) | backlog | — | high | 2026-12-19 03:45 UTC |
+| T-149 | D9 sheen/luster — classical specular-ratio proxy (matte/satin/metallic) (P0 perception wave) | backlog | — | high | 2026-12-19 03:45 UTC |
+| T-150 | D17 accessory mass/statement level — cutout area × vibrancy × sheen (P1) | backlog | — | medium | 2026-12-19 03:45 UTC |
+| T-151 | D13 pattern scale/boldness — FFT frequency + edge density (P1) | backlog | — | medium | 2026-12-19 03:45 UTC |
