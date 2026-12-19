@@ -1,8 +1,8 @@
 ---
 id: T-149
 title: D9 sheen/luster — classical specular-ratio proxy (top-1% L* − median L*) for matte/satin/metallic
-status: backlog
-owner: —
+status: in-progress
+owner: Marlow
 reviewer: Onyx
 priority: high
 depends_on: [T-107, T-147]
@@ -15,8 +15,8 @@ files:
   - agents/tasks/T-149-sheen-luster-d9.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-19T03:45Z
+branch: Marlow/T-149
+updated_at: 2026-12-19T04:05Z
 ---
 
 ## Goal
