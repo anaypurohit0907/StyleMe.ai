@@ -278,6 +278,40 @@ export const patternRule: Rule = (items, rc) => {
 };
 
 // ---------------------------------------------------------------------------
+// 5.5 Statement mass (T-150, D17)
+// ---------------------------------------------------------------------------
+
+/** Occasions where a big bright accessory reads loud. */
+const STATEMENT_QUIET: ReadonlySet<Occasion> = new Set(["office", "errands", "gym", "casual"]);
+
+/**
+ * T-150: accessory statement mass — measured cutout area × chroma. One rule
+ * for the whole dimension: quiet occasions penalize loud statements on a
+ * curve (never a gate), party rewards them, date/beach stay neutral. Absent
+ * `statement` (legacy items, non-accessories) = silent no-op. Orthogonal to
+ * `accentPop` (that scores complementary hue *pairs* inside colorHarmony;
+ * this scores one accessory's visual mass against the occasion).
+ */
+export const statementRule: Rule = (items, rc) => {
+  const st = Math.max(
+    0,
+    ...items.map((g) => (g.attrs.slot === "accessory" ? g.attrs.statement ?? 0 : 0)),
+  );
+  if (st < 0.05) return { score: 0, text: "" };
+  if (rc.context.occasion === "party") {
+    // Evening nuance: the statement piece IS the point at a party.
+    const score = Math.round(TUNABLES.statementEvening * st * 1000) / 1000;
+    return { score, text: st >= 0.5 ? "The statement piece carries the party look." : "" };
+  }
+  if (STATEMENT_QUIET.has(rc.context.occasion) && st > 0.5) {
+    // Curve, not gate: scales with how far past the quiet threshold it reads.
+    const score = -Math.round(TUNABLES.statementLoud * ((st - 0.5) / 0.5) * 1000) / 1000;
+    return { score, text: "A big bright piece reads loud for this." };
+  }
+  return { score: 0, text: "" };
+};
+
+// ---------------------------------------------------------------------------
 // 6. Weather fit
 // ---------------------------------------------------------------------------
 
@@ -929,6 +963,7 @@ export interface EngineWeights {
   rotation: number;
   preference: number;
   occasion: number;
+  statement: number;
 }
 
 export const DEFAULT_WEIGHTS: EngineWeights = {
@@ -940,6 +975,7 @@ export const DEFAULT_WEIGHTS: EngineWeights = {
   rotation: 0.7,
   preference: 0.8,
   occasion: 1.0,
+  statement: 0.4,
 };
 
 export const RULES: { name: string; weightKey: keyof EngineWeights; fn: Rule }[] = [
@@ -951,6 +987,7 @@ export const RULES: { name: string; weightKey: keyof EngineWeights; fn: Rule }[]
   { name: "rotation", weightKey: "rotation", fn: rotationRule },
   { name: "preference", weightKey: "preference", fn: preferenceRule },
   { name: "occasion", weightKey: "occasion", fn: occasionRule },
+  { name: "statement", weightKey: "statement", fn: statementRule },
 ];
 
 // T-095: pair-coherence is a soft additive signal, not a weighted rule —

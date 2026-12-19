@@ -29,6 +29,10 @@ export interface EngineTunables {
   tonalLayering: number;
   /** formalityRule: smart-casual deliberate twist bonus. */
   twistBonus: number;
+  /** T-150: statement accessory at a quiet occasion — max loud penalty. */
+  statementLoud: number;
+  /** T-150: statement accessory at party — max evening bonus. */
+  statementEvening: number;
 }
 
 export const TUNABLES: EngineTunables = {
@@ -43,4 +47,6 @@ export const TUNABLES: EngineTunables = {
   accentPop: 0.1,
   tonalLayering: 0.1,
   twistBonus: 0.1,
+  statementLoud: 0.3,
+  statementEvening: 0.2,
 };

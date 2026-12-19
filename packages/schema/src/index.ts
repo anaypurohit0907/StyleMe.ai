@@ -135,6 +135,13 @@ export const GarmentAttrsSchema = z.object({
       widths: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1), z.number().min(0).max(1)]),
     })
     .optional(),
+  /**
+   * Accessory statement mass (T-150, D17) — cutout area × chroma, 0..1.
+   * A chunky bright necklace reads ~0.5+, a slim dark watch ~0.05. Absent
+   * on legacy items and non-accessories = engine no-op. Sheen factor
+   * deferred per the T-149 documented negative.
+   */
+  statement: z.number().min(0).max(1).optional(),
 });
 export type GarmentAttrs = z.infer<typeof GarmentAttrsSchema>;
 

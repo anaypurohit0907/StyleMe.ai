@@ -137,6 +137,14 @@ export default function Capture() {
         : { attrs: await tagger.tag(source), slotConfidence: 0 };
       // T-115: attach the measured silhouette before any save/review path.
       if (silhouette) tagged.attrs.silhouette = silhouette;
+      // T-150: accessory statement mass — cutout area × chroma (sheen factor
+      // deferred per the T-149 negative). Silhouette presence gates on a
+      // good mask: a fallback's coverage reads full-frame and would inflate.
+      if (silhouette && tagged.attrs.slot === "accessory" && tagged.attrs.chroma != null) {
+        const areaNorm = Math.min(1, coverage / 0.35);
+        tagged.attrs.statement =
+          Math.round(Math.min(1, areaNorm * tagged.attrs.chroma) * 100) / 100;
+      }
       log(
         "capture",
         `tags slot=${tagged.attrs.slot} subtype=${tagged.attrs.subtype ?? "-"} color=${tagged.attrs.colors.join(",")} conf=${tagged.slotConfidence.toFixed(2)} cov=${coverage.toFixed(2)}`,
