@@ -413,9 +413,14 @@ export const weatherRule: Rule = (items, rc) => {
     // T-153 D15 wash seasonality: within the denim class the fabric head
     // cannot see, a light wash reads summer-appropriate — partial relief of
     // the heavy read, never an extra penalty (dark wash keeps the fabric
-    // head's own call: no double-count).
+    // head's own call: no double-count). T-159: gate on the class too — a
+    // stale attrs.denim (surviving a fabric correction or re-scan) must not
+    // fire on a non-denim item (mirrors the tagger's same-gate policy).
     const lightWashDenim = items.some(
-      (g) => g.attrs.denim?.wash === "light" && (g.attrs.fabric?.confidence ?? 0) >= FABRIC_WEIGHT_MIN_CONF,
+      (g) =>
+        g.attrs.denim?.wash === "light" &&
+        g.attrs.fabric?.class === "denim" &&
+        (g.attrs.fabric?.confidence ?? 0) >= FABRIC_WEIGHT_MIN_CONF,
     );
     if (lightWashDenim) {
       s += 0.15;

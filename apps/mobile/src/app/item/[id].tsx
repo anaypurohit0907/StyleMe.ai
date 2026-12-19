@@ -156,6 +156,12 @@ export default function ItemDetail() {
     setDraft((cur) => (cur ? { ...cur, ...p } : cur));
   }
 
+  // T-159: the wash band is only valid while the fabric class is denim —
+  // moving the class off denim (or clearing it) voids the stale read.
+  function setFabric(f: GarmentAttrs["fabric"]) {
+    patch(f && f.class === "denim" ? { fabric: f } : { fabric: f, denim: undefined });
+  }
+
   function toggleColor(c: string) {
     setDraft((cur) => {
       if (!cur) return cur;
@@ -328,14 +334,14 @@ export default function ItemDetail() {
             <Chip
               label="none"
               selected={!draft.fabric || draft.fabric.class === "__none__"}
-              onPress={() => patch({ fabric: undefined })}
+              onPress={() => setFabric(undefined)}
             />
             {FABRIC_CLASSES.map((v) => (
               <Chip
                 key={v}
                 label={v}
                 selected={draft.fabric?.class === v}
-                onPress={() => patch({ fabric: { class: v, confidence: 1 } })}
+                onPress={() => setFabric({ class: v, confidence: 1 })}
               />
             ))}
           </View>

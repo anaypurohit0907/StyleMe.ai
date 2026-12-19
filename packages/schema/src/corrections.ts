@@ -111,6 +111,9 @@ export function applyCorrections(attrs: GarmentAttrs, corrections: Correction[])
             class: c.to as FabricClass,
             confidence: 1,
           };
+          // T-159: the wash band was measured under class denim — a
+          // correction moving the class off denim voids the stale read.
+          if (c.to !== "denim") delete next.denim;
         } else if (c.to === "") {
           delete next.fabric;
         }
