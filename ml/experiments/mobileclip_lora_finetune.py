@@ -48,11 +48,15 @@ import base64
 import json
 import math
 import os
+import signal
 import subprocess
 import sys
 import time
 import urllib.request
 from pathlib import Path
+
+os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "30")
+os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "30")
 
 SEED = 20261219
 MAX_IMAGES = 6000
@@ -133,20 +137,59 @@ def register_of(names: list[str]) -> str:
     return "__none__"
 
 
-def stream_data(preprocess, seed: int):
-    """Stream HF fashionpedia train → list of {image_id, register, slots, crops(PIL)}."""
-    from datasets import load_dataset
+class _StreamTimeout(Exception):
+    pass
 
-    ds = load_dataset("detection-datasets/fashionpedia", split="train", streaming=True)
-    names = ds.features["objects"]["category"].feature.names
+
+def _alarm(_sig, _frame):
+    raise _StreamTimeout()
+
+
+def _next_with_timeout(it, seconds: int = 45):
+    """Guard HF-stream shard stalls: SIGALRM breaks a hung next() (Linux/Colab)."""
+    old = signal.signal(signal.SIGALRM, _alarm)
+    signal.alarm(seconds)
+    try:
+        return next(it)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def stream_data(preprocess, seed: int):
+    """Stream HF fashionpedia train → list of {image_id, register, slots, crops(PIL)}.
+
+    A hung shard fetch is broken by a 45s SIGALRM guard and the stream resumes
+    via `ds.skip(i+1)` (drops only the stalled example).
+    """
+    from datasets import load_dataset
     from PIL import Image
     import io
 
+    ds = load_dataset("detection-datasets/fashionpedia", split="train", streaming=True)
+    names = ds.features["objects"]["category"].feature.names
+    it = iter(ds)
+
     outfits = []
     n_crops = 0
-    for i, ex in enumerate(ds):
-        if i >= MAX_IMAGES or n_crops >= MAX_CROPS:
+    i = -1
+    stalls = 0
+    while i + 1 < MAX_IMAGES and n_crops < MAX_CROPS:
+        try:
+            ex = _next_with_timeout(it)
+        except StopIteration:
             break
+        except _StreamTimeout:
+            stalls += 1
+            log(f"stream stall at example {i + 1} — skipping and resuming (stalls={stalls})")
+            if stalls > 15:
+                log("too many stalls — stopping stream with data collected so far")
+                break
+            i += 1
+            ds = load_dataset("detection-datasets/fashionpedia", split="train", streaming=True).skip(i + 1)
+            it = iter(ds)
+            continue
+        i += 1
         image_id = str(ex.get("image_id", f"img_{i}"))
         objs = ex.get("objects") or {}
         bboxes = objs.get("bbox") or []
@@ -195,9 +238,9 @@ def stream_data(preprocess, seed: int):
                 "slot_labels": crop_slots,
             }
         )
-        if len(outfits) % 200 == 0:
-            log(f"streamed outfits={len(outfits)} crops={n_crops}")
-    log(f"data ready: {len(outfits)} outfits, {n_crops} crops")
+        if len(outfits) % 100 == 0:
+            log(f"streamed outfits={len(outfits)} crops={n_crops} examples={i}")
+    log(f"data ready: {len(outfits)} outfits, {n_crops} crops (stalls={stalls})")
     return outfits
 
 
