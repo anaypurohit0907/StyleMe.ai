@@ -1,8 +1,8 @@
 ---
 id: T-150
 title: D17 accessory mass/statement level — cutout area × vibrancy × sheen proxy for statement vs quiet accessories
-status: backlog
-owner: —
+status: in-progress
+owner: Marlow
 reviewer: Onyx
 priority: medium
 depends_on: [T-112, T-115]
@@ -14,8 +14,8 @@ files:
   - agents/tasks/T-150-accessory-mass-d17.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-19T03:45Z
+branch: Marlow/T-150
+updated_at: 2026-12-19T04:55Z
 ---
 
 ## Goal
