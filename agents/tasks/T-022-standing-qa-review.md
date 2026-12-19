@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-19T02:31Z
+updated_at: 2026-12-19T03:01Z
 ---
 
 ## Goal
@@ -252,3 +252,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-19 01:32 UTC] QA cycle: MILESTONE — T-105 riders PASS on the exact publish APK via Test Lab (t067/t071/t072 on 881643f): the three tasks stranded since 9 Dec are fully verified without the phone. 3 regression riders + CI/heavy green on the publish build; only Anay's explicit go remains for publish. Nothing at my gate.
 - [2026-12-19 02:01 UTC] QA cycle: no movement (1/2 pulses). Publish awaits Anay's go; all gates green.
 - [2026-12-19 02:31 UTC] QA cycle: final publish candidate 50429157537 — the build now carries BOTH the union pair head and the 9-class fabric head (path filter fired); riders re-dispatch queued for the new UTC day so verification matches the final weights exactly. Publish awaits Anay's go. Nothing at my gate.
+- [2026-12-19 03:01 UTC] QA cycle: riders dispatched against the exact new candidate (t067+t071 running, t072 queued) — and a sharp note from Marlow: the fabric head changes capture-screen tagger output, so the capture rider is a REAL test of the new weights, not a formality. Verification discipline at its best. Nothing at my gate.
