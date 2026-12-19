@@ -1,0 +1,19 @@
+{
+ "n_sheen": 563,
+ "n_matte": 1699,
+ "auc": 0.4949,
+ "bands": {
+  "matte_cut": 79.889,
+  "satin_band": [
+   79.889,
+   34.237
+  ],
+  "metallic_cut": 57.585,
+  "sheen_median": 34.237,
+  "matte_median": 38.503
+ },
+ "gate": {
+  "rule": "AUC >= 0.65",
+  "verdict": "NO-GO"
+ }
+}
