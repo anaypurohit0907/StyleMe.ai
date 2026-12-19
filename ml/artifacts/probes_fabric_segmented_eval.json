@@ -1,0 +1,60 @@
+{
+ "spec": "v2-parity, union segmented+flat-lay",
+ "segmented_train": 2452,
+ "flat_train": 7377,
+ "segmented_val": {
+  "n": 608,
+  "union_head_auc": 0.6786,
+  "shipped_head_auc": 0.6404,
+  "per_class_union": {
+   "leather": 0.7353,
+   "denim": 0.7756,
+   "silk": 0.6039,
+   "wool": 0.6811,
+   "cotton": 0.6215,
+   "suede": 0.7134,
+   "knit": null,
+   "lace": 0.6193,
+   "chiffon": null
+  },
+  "per_class_shipped": {
+   "leather": 0.597,
+   "denim": 0.6946,
+   "silk": 0.6018,
+   "wool": 0.6865,
+   "cotton": 0.6251,
+   "suede": 0.6932,
+   "knit": null,
+   "lace": 0.5845,
+   "chiffon": null
+  }
+ },
+ "flat_val": {
+  "n": 1841,
+  "union_head_auc": 0.7322,
+  "shipped_head_flat_baseline": 0.7415,
+  "per_class_union": {
+   "leather": 0.7103,
+   "denim": 0.848,
+   "silk": 0.6108,
+   "wool": 0.707,
+   "cotton": 0.669,
+   "suede": 0.8074,
+   "knit": 0.6623,
+   "lace": 0.8575,
+   "chiffon": 0.7178
+  }
+ },
+ "classes": [
+  "leather",
+  "denim",
+  "silk",
+  "wool",
+  "cotton",
+  "suede",
+  "knit",
+  "lace",
+  "chiffon"
+ ],
+ "elapsed_s": 1777.2
+}
