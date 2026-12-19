@@ -1,0 +1,5 @@
+{
+ "probe": "heel_band (T-154 D16 signal gate)",
+ "error": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_1300/669790010.py\", line 344, in <cell line: 0>\n    main()\n    ~~~~^^\n  File \"/tmp/ipykernel_1300/669790010.py\", line 290, in main\n    feats = mask_features(img, sess, in_name)\n  File \"/tmp/ipykernel_1300/669790010.py\", line 123, in mask_features\n    ys, xs = np.where(mask)\n    ^^^^^^\nValueError: too many values to unpack (expected 2)\n",
+ "note": "probe crashed before eval completion; partial progress was printed to the client log"
+}
