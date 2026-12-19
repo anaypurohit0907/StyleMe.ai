@@ -238,7 +238,11 @@ def main() -> None:
         if cls and per_class.get(cls, 0) < MAX_PER_CLASS:
             per_class[cls] = per_class.get(cls, 0) + 1
             seg_items.append((path, cls))
-    keep = [c for c in FABRIC_CLASSES if per_class.get(c, 0) >= MIN_PER_CLASS]
+    # Lead ruling (Onyx, PR #23 review): ship at the SHIPPED head's exact
+    # 9-class coverage — knit (548 flat-lay) and chiffon (267 flat-lay) have
+    # enough union data; the 200-item floor applies to the UNION, not the
+    # segmented subset alone.
+    keep = ["leather", "denim", "silk", "wool", "cotton", "suede", "knit", "lace", "chiffon"]
     seg_items = [(p, c) for p, c in seg_items if c in keep]
     from collections import Counter
     print("segmented labeled:", dict(Counter(c for _, c in seg_items)), flush=True)
@@ -333,20 +337,26 @@ def main() -> None:
     scaler = StandardScaler().fit(Xtr)
     clf = LogisticRegression(max_iter=4000, C=1.0).fit(scaler.transform(Xtr), ytr)
 
-    def mean_ovr(y_keep_encoded: np.ndarray, P: np.ndarray) -> float:
-        """Mean one-vs-rest AUC over keep-classes; P columns follow keep order."""
+    def mean_ovr(y_keep_encoded: np.ndarray, P: np.ndarray) -> tuple[float, dict]:
+        """Mean one-vs-rest AUC over keep-classes + per-class table (lead's
+        review ask); P columns follow keep order."""
         aucs = []
+        per_class: dict[str, float] = {}
         for ci in range(len(keep)):
             ybin = (y_keep_encoded == ci).astype(int)
             if ybin.sum() >= 30 and 0 < ybin.sum() < len(ybin):
-                aucs.append(roc_auc_score(ybin, P[:, ci]))
-        return float(np.mean(aucs)) if aucs else 0.0
+                a = roc_auc_score(ybin, P[:, ci])
+                aucs.append(a)
+                per_class[keep[ci]] = round(float(a), 4)
+            else:
+                per_class[keep[ci]] = None
+        return (float(np.mean(aucs)) if aucs else 0.0), per_class
 
     # Union head evals (clf classes_: 0..len(keep)-1 = keep order, then none).
     Xsv = np.stack(Xseg_va)
     ysv_keep = np.array([keep.index(c) for c in yseg_va])
     P_new_seg = clf.predict_proba(scaler.transform(Xsv))[:, : len(keep)]
-    seg_auc_new = mean_ovr(ysv_keep, P_new_seg)
+    seg_auc_new, seg_per_class_new = mean_ovr(ysv_keep, P_new_seg)
 
     Xfv = np.stack(Xflat_va)
     yfv_keep = np.array([keep.index(c) for c in yflat_va if c in keep])
@@ -354,7 +364,7 @@ def main() -> None:
     if Xfv_keep:
         Xfv = np.stack(Xfv_keep)
     P_new_flat = clf.predict_proba(scaler.transform(Xfv))[:, : len(keep)]
-    flat_auc_new = mean_ovr(yfv_keep, P_new_flat)
+    flat_auc_new, flat_per_class_new = mean_ovr(yfv_keep, P_new_flat)
 
     # Shipped head on the SAME segmented val (the domain delta). Map keep
     # classes to the SHIPPED model's class order — coef rows are alphabetical
@@ -368,14 +378,14 @@ def main() -> None:
         return E / E.sum(axis=1, keepdims=True)
 
     P_ship_seg = shipped_softmax(Xsv)[:, [sh_classes.index(c) for c in keep]]
-    seg_auc_shipped = mean_ovr(ysv_keep, P_ship_seg)
+    seg_auc_shipped, seg_per_class_shipped = mean_ovr(ysv_keep, P_ship_seg)
 
     report = {
         "spec": "v2-parity, union segmented+flat-lay",
         "segmented_train": int(len(yseg_tr)),
         "flat_train": int(len(yflat_tr)),
-        "segmented_val": {"n": int(len(yseg_va)), "union_head_auc": round(seg_auc_new, 4), "shipped_head_auc": round(seg_auc_shipped, 4)},
-        "flat_val": {"n": int(len(yflat_va)), "union_head_auc": round(flat_auc_new, 4), "shipped_head_flat_baseline": round(sh_auc_flat, 4)},
+        "segmented_val": {"n": int(len(yseg_va)), "union_head_auc": round(seg_auc_new, 4), "shipped_head_auc": round(seg_auc_shipped, 4), "per_class_union": seg_per_class_new, "per_class_shipped": seg_per_class_shipped},
+        "flat_val": {"n": int(len(yflat_va)), "union_head_auc": round(flat_auc_new, 4), "shipped_head_flat_baseline": round(sh_auc_flat, 4), "per_class_union": flat_per_class_new},
         "classes": keep,
         "elapsed_s": round(time.time() - t0, 1),
     }
