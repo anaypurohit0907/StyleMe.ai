@@ -59,8 +59,8 @@ os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "30")
 os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "30")
 
 SEED = 20261219
-MAX_IMAGES = 6000
-MAX_CROPS = 26000
+MAX_IMAGES = 2100  # safe cap: HF stream hangs at the ~2150 shard boundary (observed twice)
+MAX_CROPS = 9000
 MIN_CROP_PX = 24
 IMG_SIZE = 256
 BATCH = 32
@@ -70,7 +70,7 @@ LR_HEAD = 1e-3
 LORA_RANK = 8
 LORA_ALPHA = 16
 REG_LOSS_W = 0.5
-MIN_PER_CLASS = 30
+MIN_PER_CLASS = 20
 SLOTS = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"]
 REGISTERS = ["evening", "workwear", "athleisure", "heritage", "street", "boho", "minimal"]
 
@@ -419,8 +419,8 @@ def main() -> None:
     # Deterministic image-level split (no outfit leaks across train/val).
     train_outfits, val_outfits = [], []
     for o in outfits:
-        h = sum(ord(c) for c in o["image_id"]) % 10
-        (val_outfits if h == 0 else train_outfits).append(o)
+        h = sum(ord(c) for c in o["image_id"]) % 100
+        (val_outfits if h < 15 else train_outfits).append(o)
     log(f"split: train={len(train_outfits)} val={len(val_outfits)} outfits")
 
     # Frozen baseline embeddings for the register battery + slot probe.
