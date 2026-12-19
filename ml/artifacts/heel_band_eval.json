@@ -1,5 +1,34 @@
 {
  "probe": "heel_band (T-154 D16 signal gate)",
- "error": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_1300/669790010.py\", line 344, in <cell line: 0>\n    main()\n    ~~~~^^\n  File \"/tmp/ipykernel_1300/669790010.py\", line 290, in main\n    feats = mask_features(img, sess, in_name)\n  File \"/tmp/ipykernel_1300/669790010.py\", line 123, in mask_features\n    ys, xs = np.where(mask)\n    ^^^^^^\nValueError: too many values to unpack (expected 2)\n",
- "note": "probe crashed before eval completion; partial progress was printed to the client log"
+ "label_source": "Marqo/polyvore shoe-category retail text -> band vocab (low/high/flat; T-113 weak-label source)",
+ "mask": "u2netp 320px (on-device parity: ImageNet norm, min-max, 0.5 threshold, largest CC)",
+ "features": [
+  "aspect",
+  "heelGap",
+  "edgeSlopeAbs",
+  "bottomFill"
+ ],
+ "elapsed_s": 1975.4,
+ "band_counts": {
+  "low": 11,
+  "high": 500,
+  "flat": 161
+ },
+ "negatives": 1500,
+ "shoe_rows_seen": 4496,
+ "heel_band": {
+  "n_items": 2000,
+  "bands": {
+   "high": {
+    "n": 500,
+    "auc": 0.6195
+   }
+  },
+  "gate": {
+   "mean_auc": 0.6195,
+   "verdict": "NO-GO",
+   "rule": "mean OvR AUC>=0.65 over bands with n>=200 (T-113 battery gate)"
+  }
+ },
+ "ordinal_spearman": 0.2652
 }
