@@ -1,0 +1,98 @@
+{
+ "task": "T-152 MobileCLIP-S1 LoRA fine-tune (Option B)",
+ "approach": "LoRA rank=8 alpha=16 on 8 image-tower attention linears + slot/register heads",
+ "data": {
+  "source": "HF detection-datasets/fashionpedia train (streamed)",
+  "outfits": 2099,
+  "train": 1036,
+  "val": 1063,
+  "crops": 7887
+ },
+ "rule_table": "GT-category-only adaptation of T-113 fpi_register_probe_prep rules (no tagger fields on stream): 1 evening \u2014 dress/jumpsuit and no t-shirt/top; 2 workwear \u2014 tie, or shirt+bottom+(jacket|coat|vest|belt); 3 athleisure \u2014 (tights/stockings or shorts) + (top, t-shirt, sweatshirt) and no outerwear; 4 heritage \u2014 outerwear (coat/jacket) + shirt + (sweater/cardigan or pants); 5 street \u2014 t-shirt/top + outerwear; 6 boho \u2014 (dress|skirt) + hat; 7 minimal \u2014 <=3 garments, no outerwear/accessory; first match wins, unmatched = __none__",
+ "register_baseline": {
+  "n_items": 1063,
+  "classes": {
+   "athleisure": {
+    "n": 78,
+    "auc_overall": 0.8939,
+    "auc_within_group": 0.7566
+   },
+   "evening": {
+    "n": 484,
+    "auc_overall": 0.923,
+    "auc_within_group": null
+   },
+   "minimal": {
+    "n": 137,
+    "auc_overall": 0.8267,
+    "auc_within_group": 0.4889
+   },
+   "street": {
+    "n": 110,
+    "auc_overall": 0.858,
+    "auc_within_group": 0.4914
+   },
+   "workwear": {
+    "n": 54,
+    "auc_overall": 0.8984,
+    "auc_within_group": 0.8147
+   }
+  },
+  "gate": {
+   "mean_auc_overall": 0.88,
+   "mean_within_group_lift": 0.1379,
+   "rule": "mean AUC>=0.65 AND within-group lift>0.03"
+  }
+ },
+ "register_finetuned": {
+  "n_items": 1063,
+  "classes": {
+   "athleisure": {
+    "n": 78,
+    "auc_overall": 0.7256,
+    "auc_within_group": 0.619
+   },
+   "evening": {
+    "n": 484,
+    "auc_overall": 0.8363,
+    "auc_within_group": null
+   },
+   "minimal": {
+    "n": 137,
+    "auc_overall": 0.6972,
+    "auc_within_group": 0.5728
+   },
+   "street": {
+    "n": 110,
+    "auc_overall": 0.7873,
+    "auc_within_group": 0.3999
+   },
+   "workwear": {
+    "n": 54,
+    "auc_overall": 0.8335,
+    "auc_within_group": 0.7133
+   }
+  },
+  "gate": {
+   "mean_auc_overall": 0.776,
+   "mean_within_group_lift": 0.0763,
+   "rule": "mean AUC>=0.65 AND within-group lift>0.03"
+  }
+ },
+ "slot_retention": {
+  "frozen_linear_probe_val_acc": 0.8656,
+  "finetuned_head_val_acc": 0.5015,
+  "gate": "fine >= frozen - 0.02",
+  "pass": false
+ },
+ "register_gate": {
+  "baseline_mean_auc": 0.88,
+  "finetuned_mean_auc": 0.776,
+  "delta": -0.104,
+  "within_group_lift": 0.0763,
+  "pass": false,
+  "rule": "fine AUC>=0.65 AND lift>0.03 AND delta>=+0.05"
+ },
+ "verdict": "NO-GO",
+ "elapsed_s": 301.6
+}
