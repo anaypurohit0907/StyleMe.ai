@@ -168,4 +168,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-159 | T-153 stale-wash hazard — heat consumer gates on fabric class; clear stale attrs.denim on fabric correction | review | Viv | medium | 2026-12-19 06:31 UTC |
 | T-155 | D20 runtime cutout quality gate — coverage + edge roughness/fragmentation (P1) | done | Coco | medium | 2026-12-19 06:10 UTC |
 | T-156 | Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops) | in-progress | Yves | high | 2026-12-19 04:25 UTC |
-| T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | in-progress | Coco | critical | 2026-12-19 06:20 UTC |
+| T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | review | Coco | critical | 2026-12-19 07:05 UTC |
