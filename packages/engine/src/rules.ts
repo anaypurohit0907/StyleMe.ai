@@ -16,6 +16,7 @@ import type {
 } from "@styleme/schema";
 import { colorHarmony, reasonSentence, SLOT_MASS, type ItemColorScores } from "./color";
 import { TUNABLES } from "./tunables";
+import { coverageLength } from "./silhouette";
 import { pairCoherence } from "./coherence";
 
 export interface RuleScore {
@@ -396,6 +397,32 @@ export const weatherRule: Rule = (items, rc) => {
       if (beachHeat && heavyWarm >= 1 && darkNeutral >= 2) s -= 0.5;
       notes.push("an autumn palette at summer heat");
     }
+  }
+
+  // T-148 D8 coverage/length consumer (legacy no-op when silhouette absent):
+  // long/covered body pieces read wrong in heat and at beach/gym; cropped
+  // pieces read wrong in the cold.
+  const bodyReads = items
+    .filter((g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress")
+    .map((g) => ({ slot: g.attrs.slot, read: coverageLength(g.attrs) }))
+    .filter((x): x is { slot: Garment["attrs"]["slot"]; read: NonNullable<ReturnType<typeof coverageLength>> } => x.read !== null);
+  const longBody = bodyReads.filter((x) => x.read.band === "long").length;
+  const croppedBody = bodyReads.filter((x) => x.read.band === "cropped").length;
+  if (tempC >= 26 && longBody > 0) {
+    s -= 0.25;
+    notes.push("long or covered pieces in the heat");
+  }
+  if (
+    (rc.context.occasion === "beach" || rc.context.occasion === "gym") &&
+    longBody > 0 &&
+    tempC < 26
+  ) {
+    s -= 0.2;
+    notes.push(`long or covered pieces for the ${rc.context.occasion}`);
+  }
+  if (tempC < 13 && croppedBody > 0) {
+    s -= 0.15;
+    notes.push("cropped pieces in the cold");
   }
 
   if (isRaining && !hasOuter) {

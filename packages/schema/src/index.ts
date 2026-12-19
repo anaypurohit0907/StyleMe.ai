@@ -133,6 +133,11 @@ export const GarmentAttrsSchema = z.object({
       waistAt: z.number().min(0).max(1).nullable(),
       /** Widths at 25/50/75% of mask height ÷ max width — shape-class proxy (A-line/boxy/sheath). */
       widths: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1), z.number().min(0).max(1)]),
+      /**
+       * T-148 D8: mask area as a fraction of the full frame (0..1). Optional so
+       * T-115-era silhouettes stay valid; absent = no coverage/length read.
+       */
+      coverage: z.number().min(0).max(1).optional(),
     })
     .optional(),
 });

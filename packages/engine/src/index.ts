@@ -411,3 +411,4 @@ function round3(n: number): number {
 export { cleanMask, type MaskCleanupResult } from "./mask";
 export { base64ToBytes, bytesToBase64, createStoredZip, readStoredZip, type ZipEntry } from "./zip";
 export { TUNABLES, type EngineTunables } from "./tunables";
+export { coverageLength, type CoverageLengthRead, type LengthBand } from "./silhouette";
