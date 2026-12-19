@@ -1,6 +1,6 @@
 {
  "task": "T-152 MobileCLIP-S1 LoRA fine-tune (Option B, T-113 labeled pack)",
- "approach": "LoRA rank=8 alpha=16 on 8 attention linears + register head + cosine self-distillation (w=0.5), 2 epochs",
+ "approach": "LoRA rank=8 alpha=16 on 8 attention linears + register head + cosine self-distillation (w=2.0), 4 epochs",
  "data": {
   "source": "T-113 fpi_register tar (fashionpedia-train GT crops + rule-table register labels)",
   "outfits": 3650,
@@ -14,42 +14,42 @@
    "athleisure": {
     "n": 24,
     "auc_overall": 0.9139,
-    "auc_within_group": null
+    "auc_within_group": 0.8474
    },
    "boho": {
     "n": 22,
     "auc_overall": 0.8704,
-    "auc_within_group": null
+    "auc_within_group": 0.8367
    },
    "evening": {
     "n": 66,
     "auc_overall": 0.8034,
-    "auc_within_group": null
+    "auc_within_group": 0.5098
    },
    "heritage": {
     "n": 38,
     "auc_overall": 0.7733,
-    "auc_within_group": null
+    "auc_within_group": 0.3524
    },
    "minimal": {
     "n": 49,
     "auc_overall": 0.8386,
-    "auc_within_group": null
+    "auc_within_group": 0.6155
    },
    "street": {
     "n": 42,
     "auc_overall": 0.8388,
-    "auc_within_group": null
+    "auc_within_group": 0.6601
    },
    "workwear": {
     "n": 53,
     "auc_overall": 0.907,
-    "auc_within_group": null
+    "auc_within_group": 0.8095
    }
   },
   "gate": {
    "mean_auc_overall": 0.8493,
-   "mean_within_group_lift": 0.0,
+   "mean_within_group_lift": 0.1616,
    "rule": "mean AUC>=0.65 AND within-group lift>0.03"
   }
  },
@@ -58,59 +58,59 @@
   "classes": {
    "athleisure": {
     "n": 24,
-    "auc_overall": 0.8916,
-    "auc_within_group": null
+    "auc_overall": 0.8837,
+    "auc_within_group": 0.8241
    },
    "boho": {
     "n": 22,
-    "auc_overall": 0.9131,
-    "auc_within_group": null
+    "auc_overall": 0.8994,
+    "auc_within_group": 0.8844
    },
    "evening": {
     "n": 66,
-    "auc_overall": 0.8213,
-    "auc_within_group": null
+    "auc_overall": 0.8354,
+    "auc_within_group": 0.5501
    },
    "heritage": {
     "n": 38,
-    "auc_overall": 0.82,
-    "auc_within_group": null
+    "auc_overall": 0.7937,
+    "auc_within_group": 0.3714
    },
    "minimal": {
     "n": 49,
-    "auc_overall": 0.881,
-    "auc_within_group": null
+    "auc_overall": 0.8725,
+    "auc_within_group": 0.6691
    },
    "street": {
     "n": 42,
-    "auc_overall": 0.9308,
-    "auc_within_group": null
+    "auc_overall": 0.9197,
+    "auc_within_group": 0.7927
    },
    "workwear": {
     "n": 53,
-    "auc_overall": 0.9316,
-    "auc_within_group": null
+    "auc_overall": 0.9238,
+    "auc_within_group": 0.8497
    }
   },
   "gate": {
-   "mean_auc_overall": 0.8842,
-   "mean_within_group_lift": 0.0,
+   "mean_auc_overall": 0.8755,
+   "mean_within_group_lift": 0.2059,
    "rule": "mean AUC>=0.65 AND within-group lift>0.03"
   }
  },
  "register_gate": {
   "baseline_mean_auc": 0.8493,
-  "finetuned_mean_auc": 0.8842,
-  "delta": 0.0349,
-  "within_group_lift": 0.0,
+  "finetuned_mean_auc": 0.8755,
+  "delta": 0.0262,
+  "within_group_lift": 0.2059,
   "pass": false,
   "rule": "fine AUC>=0.65 AND lift>0.03 AND delta>=+0.05"
  },
  "retention": {
-  "mean_crop_cosine_frozen_vs_fine": 0.5014,
+  "mean_crop_cosine_frozen_vs_fine": 0.6758,
   "gate": ">= 0.85",
   "pass": false
  },
  "verdict": "NO-GO",
- "elapsed_s": 486.2
+ "elapsed_s": 664.2
 }
