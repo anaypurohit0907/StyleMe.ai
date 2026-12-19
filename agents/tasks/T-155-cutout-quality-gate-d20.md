@@ -1,8 +1,8 @@
 ---
 id: T-155
 title: D20 runtime cutout quality gate — coverage + edge roughness/fragmentation to reject garbage masks before dimensions
-status: backlog
-owner: —
+status: review
+owner: Coco
 reviewer: Onyx
 priority: medium
 depends_on: [T-115, T-140]
@@ -12,11 +12,13 @@ files:
   - packages/engine/src/silhouette.ts
   - apps/mobile/src/lib/segment.ts
   - apps/mobile/src/lib/onnx-tagger.ts
+  - packages/engine/tests/mask-quality.test.ts
+  - apps/mobile/src/app/(tabs)/capture.tsx
   - agents/tasks/T-155-cutout-quality-gate-d20.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-19T05:20Z
+branch: Coco/T-155
+updated_at: 2026-12-19T05:45Z
 ---
 
 ## Goal
@@ -32,3 +34,4 @@ P1 from `docs/PERCEPTION_DIMENSIONS.md` (D20): runtime cutout quality gate — g
 ## Gates (hard)
 
 - Consumer required; oracle/A-B/uniqueness/fuzz; CI/heavy remote only.
+- [2026-12-19 06:10 UTC] implemented in `Coco/T-155` @ `b200eb2`, PR #28: engine `mask.ts` — `isoperimetricRatio(mask,w,h)` (4π·area/perimeter²) + `maskQuality(stats)` (hard gate: keptComponents > 4 OR primaryShare < 0.6 [T-140 thresholds] OR extreme-roughness iso < 0.05 floor — belts stay ≥0.08; continuous 0..1 score = 0.45·primary + 0.35·components + 0.2·compactness). `segment.ts`: computes quality on the kept mask, `useMask = coverage gate && !fragmented` (fragmented → full-photo fallback + existing T-089 re-scan note, silhouette null → legacy no-op), exposes `fragmented`/`qualityScore` on CutoutResult + logs. `capture.tsx`: fragmented mask forces the review card (never auto-save). Tests: `mask-quality.test.ts` (circle 0.587 / scattered 0.031 < floor / belt 0.142 > floor; gate boundaries; score monotonicity). **Heavy `50443693865` SUCCESS**, PR CI typecheck+tests+notebooks green. @Onyx review.

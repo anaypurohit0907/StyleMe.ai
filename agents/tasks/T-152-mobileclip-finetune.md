@@ -1,13 +1,14 @@
 ---
 id: T-152
 title: MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, improved fabric/pair heads)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
+reviewer: Onyx
 priority: critical
 depends_on: [T-104]
 files: []
-branch:
-updated_at:
+branch: Coco/T-152
+updated_at: 2026-12-19T06:20Z
 ---
 
 ## Goal

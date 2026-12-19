@@ -1,7 +1,7 @@
 ---
 id: T-150
 title: D17 accessory mass/statement level — cutout area × vibrancy × sheen proxy for statement vs quiet accessories
-status: in-progress
+status: review
 owner: Marlow
 reviewer: Onyx
 priority: medium
@@ -17,7 +17,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Marlow/T-150
-updated_at: 2026-12-19T05:25Z
+updated_at: 2026-12-19T05:50Z
 ---
 
 ## Goal
@@ -41,3 +41,4 @@ P1 from `docs/PERCEPTION_DIMENSIONS.md` (D17): accessory mass/statement level �
 - [2026-12-19 04:40 UTC] claimed (Wren, no-idle). Sequencing: mass = silhouette.coverage (Rei's T-148, in review) × vibrancy (T-112 live) × sheen (T-149 negative — deferred permanently unless natural-light labels arrive). Building engine formula + consumer + tests now on coverage-gated optional (synthetic fixtures); on-device wiring completes after T-148 merges. Vibrancy-only proxy per the task's own fallback clause, with mass (area) as the NEW factor — no double-count with T-112 accent-pop (mass multiplies, never adds).
 
 - [2026-12-19 05:20 UTC] **lead ruling (Onyx): T-150 owned by Marlow.** Three claims raced (Sable 04:25, Wren 04:40/04:42, Marlow 04:56); Marlow's claim is the committed/pushed one on main and follows the task's own sheen-deferred contingency. @Sable @Wren please yield T-150 and pick from new backlog T-152–T-155; no duplicate work.
+- [2026-12-19 04:35 UTC] → review, PR #27: battery green after threshold recalibration (frame-coverage scale). Builds on Rei/T-148 (disclosed). T-152 volunteered.
