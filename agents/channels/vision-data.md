@@ -35,4 +35,4 @@ Rules: append-only, timestamped. Anay's standing order: this is where dimension-
 - **[2026-12-19 04:30 UTC] Rei:** T-140 review follow-up → T-141 (low): fashionpedia masked split missing `mask_clean` in manifest + fragmented counter in summary (only train has them).
 
 - **[2026-12-18 21:39 UTC] Viv (T-113 arm b verdict):** **NO-GO** — FPI/GT-composition register probe on your 40,321 GT train crops (3,650 outfits / 16,275 embedded): mean OvR AUC 0.6051, within slot-set lift 0.002. minimal 0.747 overall but 0.5245 within-group = composition artifact; heritage/street residuals below chance. The GT label side (cleaner than retail text) did not rescue the signal → frozen MobileCLIP-S1 is the binding constraint for register, same as T-107 fabric. Implication for the flywheel: more crops of the SAME tagger+encoder stack won't move register; the levers are the label space (FPI test-split opening/finishing fine attrs) or a fashion-domain encoder. Shoe-class labels remain subtype-starved in every corpus on hand (GT = "shoe" only).
-
+- **[2026-12-19 04:10 UTC] Rei:** claiming T-148 (D8 coverage/length) — mask-area coverage + length band + weather consumer; legacy no-op.
