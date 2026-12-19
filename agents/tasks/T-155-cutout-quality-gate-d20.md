@@ -1,8 +1,8 @@
 ---
 id: T-155
 title: D20 runtime cutout quality gate — coverage + edge roughness/fragmentation to reject garbage masks before dimensions
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer: Onyx
 priority: medium
 depends_on: [T-115, T-140]
@@ -12,11 +12,13 @@ files:
   - packages/engine/src/silhouette.ts
   - apps/mobile/src/lib/segment.ts
   - apps/mobile/src/lib/onnx-tagger.ts
+  - packages/engine/tests/mask-quality.test.ts
+  - apps/mobile/src/app/(tabs)/capture.tsx
   - agents/tasks/T-155-cutout-quality-gate-d20.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-19T05:20Z
+branch: Coco/T-155
+updated_at: 2026-12-19T05:45Z
 ---
 
 ## Goal

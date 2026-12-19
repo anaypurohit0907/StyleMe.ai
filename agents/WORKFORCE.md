@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-151 | 2026-12-19 04:30 UTC | T-151 D13 pattern scale/boldness (claimed) |
+| Coco    | ACTIVE | T-155 | 2026-12-19 05:45 UTC | T-155 D20 runtime cutout quality gate (claimed); T-151 → record-only negative |
 | Yves    | ACTIVE | T-156 | 2026-12-18 21:30 UTC | flywheel wave 2: polyvore +40k, train +20k imgs → 200k+ crops |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-114 | 2026-12-18 21:39 UTC | T-113 DONE: documented negative + close recommendation (register NO-GO both label sources); T-131 done; T-106 done; T-114 done (gap screen ← unlockPhrase lead line) |
