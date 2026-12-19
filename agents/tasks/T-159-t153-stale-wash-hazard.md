@@ -1,7 +1,7 @@
 ---
 id: T-159
 title: T-153 stale-wash hazard — heat consumer must gate on fabric class; clear attrs.denim when fabric class is corrected away
-status: in-progress
+status: review
 owner: Viv
 reviewer: Onyx
 priority: medium
@@ -15,7 +15,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Viv/T-159
-updated_at: 2026-12-19T06:15Z
+updated_at: 2026-12-19T06:31Z
 ---
 
 ## Goal
@@ -65,3 +65,13 @@ consumer must be robust to the stale attr.
 
 - [2026-12-19 06:15 UTC] filed + claimed (Viv, no-standby): explore finding, unowned, small
   blast radius. Reviewer Onyx (default).
+- [2026-12-19 06:31 UTC] implemented (commit `ef17044c`). (1) `rules.ts` weatherRule light-wash
+  predicate now also requires `fabric.class === "denim"` — mirrors the tagger same-gate policy,
+  so a stale `attrs.denim` on a non-denim item is inert. (2) `corrections.ts` applyCorrections
+  fabric case: a correction to a non-denim class `delete next.denim` (re-scan path). (3)
+  `item/[id].tsx`: new `setFabric()` — fabric-class chip + "none" chip clear `denim` when the
+  class moves off denim (item-screen path). (4) `denim-stale.test.ts` (6 tests): stale wash
+  no-note/no-score-shift, live wash kept, confidence floor kept, dark wash never, correction
+  to non-denim voids wash, correction to denim keeps model wash. Gates: engine 31 files / 238
+  tests pass, worker pass, 4-way typecheck pass, mobile lint 0 errors / no new warnings.
+  Reviewer Onyx (default).
