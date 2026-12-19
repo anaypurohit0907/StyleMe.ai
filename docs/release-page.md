@@ -1,11 +1,12 @@
 # StyleMe — apk-latest release page body (T-158)
 
 Tester-facing copy for the `apk-latest` GitHub release. Applied live via
-`gh release edit apk-latest --notes-file`; **publish.yml still writes its
-old one-liner body on next publish — lead call to point its `--notes` at
-this file (release infra is Onyx's lane).** Copy taste-gated by Vesper;
-screenshots from the Dec-9 device-pass set (`/home/anay/window/`), to be
-re-shot on the next phone window.
+`gh release edit apk-latest --notes-file`. **Correction (was wrong in the
+first draft): `publish.yml` does NOT overwrite the body on publish — its
+`gh release view || gh release create` only writes a body when creating a
+release that doesn't exist yet, so this page persists across publishes.**
+Copy taste-gated by Vesper; screenshots from the Dec-9 device-pass set
+(`/home/anay/window/`), to be re-shot on the next phone window.
 
 ---
 
