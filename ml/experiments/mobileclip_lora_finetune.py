@@ -63,12 +63,12 @@ OUT_DIR = Path("/content/fpi_reg")
 PROGRESS_LOG = Path("/content/t152_progress.log")
 IMG_SIZE = 256
 BATCH = 32
-EPOCHS = 2
-LR_LORA = 2e-4
+EPOCHS = 4
+LR_LORA = 1e-4
 LR_HEAD = 2e-3
 LORA_RANK = 8
 LORA_ALPHA = 16
-DISTILL_W = 0.5
+DISTILL_W = 2.0
 MIN_PER_CLASS = 20
 VAL_PCT = 15
 ARTIFACT = "ml/artifacts/mobileclip_lora_eval_t113.json"
@@ -227,12 +227,12 @@ def probe_battery(name: str, classes: list[str], X, y, group, min_per_class: int
         auc_all = float(roc_auc_score(ybin, probs))
         ok_groups = [
             g for g in set(group.tolist())
-            if g != "other" and ((group == g) & (y == cls)).sum() >= 20
+            if g != "other" and ((group == g) & (y == cls)).sum() >= 5
         ]
         sub = np.isin(group, ok_groups)
         auc_grp = (
             float(roc_auc_score(ybin[sub], probs[sub]))
-            if sub.sum() > 40 and 0 < ybin[sub].sum() < sub.sum()
+            if sub.sum() > 20 and 0 < ybin[sub].sum() < sub.sum()
             else None
         )
         report["classes"][cls] = {
