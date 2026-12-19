@@ -34,3 +34,4 @@ __pycache__/
 *.onnx
 *.onnx.data
 !ml/artifacts/formality_proxy_eval.json
+!ml/artifacts/heel_band_eval.json
