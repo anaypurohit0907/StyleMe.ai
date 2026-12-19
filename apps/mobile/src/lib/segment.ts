@@ -41,6 +41,8 @@ export interface SilhouetteProfile {
   waistAt: number | null;
   /** Widths at 25/50/75% of mask height ÷ max width — shape-class proxy. */
   widths: [number, number, number];
+  /** T-148 D8: mask area as a fraction of the full frame (0..1). */
+  coverage: number;
 }
 
 export interface CutoutResult {
@@ -269,10 +271,12 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
       aspect: Math.min(10, Math.round((bh / Math.max(1, bw)) * 100) / 100),
       waistAt: waistAt === null ? null : Math.round(waistAt * 100) / 100,
       widths: [at(0.25), at(0.5), at(0.75)].map((v) => Math.round(v * 100) / 100) as [number, number, number],
+      // T-148 D8: mask area fraction of the full frame (coverage/length proxy).
+      coverage: Math.round((kept / Math.max(1, width * height)) * 100) / 100,
     };
     log(
       "cutout",
-      `silhouette fill=${silhouette.fill.toFixed(2)} aspect=${silhouette.aspect} waist=${silhouette.waistAt ?? "-"} w=[${silhouette.widths.join(",")}]`,
+      `silhouette fill=${silhouette.fill.toFixed(2)} aspect=${silhouette.aspect} waist=${silhouette.waistAt ?? "-"} w=[${silhouette.widths.join(",")}] cov=${silhouette.coverage}`,
     );
   }
   log(
