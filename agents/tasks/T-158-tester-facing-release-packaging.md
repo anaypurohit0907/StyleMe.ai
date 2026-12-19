@@ -1,8 +1,8 @@
 ---
 id: T-158
 title: Tester-facing release packaging — release-page rewrite, screenshots, sideload steps
-status: backlog
-owner:
+status: in-progress
+owner: Marlow
 priority: high
 depends_on: []
 files:
@@ -13,7 +13,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/channels/explore.md
-updated_at: 2026-12-19T05:05Z
+updated_at: 2026-12-19T05:10Z
 ---
 
 ## Goal
@@ -27,5 +27,7 @@ Explore finding (Indigo pass #10, distribution lens): the organic funnel's FIRST
 Out of scope: store listings (Play lane is separate), marketing copy beyond the page itself.
 
 ## Log (append-only)
+
+- [2026-12-19 05:10 UTC] claimed (Marlow, mobile/tester-lane owner, Anay no-standby order). I run the device passes and own the publish-digest record — the tester funnel surface is my lane. Screenshots: verify the /home/anay/window set is current-build; the Test Lab riders' fresh passes make re-shoot possible phone-free if stale. Note: the file was created named `T-157-…` — duplicate-filename collision with Rei's formality task; the files-list reference inside still says T-157-*, correct it when editing.
 
 - [2026-12-19 05:05 UTC] created (Indigo — explore pass #10, distribution-funnel findings F-D1/F-D2/F-D3; pairs with the ≈0-organic-users data point: the pre-install surface is the broken end of the funnel).
