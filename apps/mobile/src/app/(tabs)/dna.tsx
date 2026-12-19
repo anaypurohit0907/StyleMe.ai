@@ -185,6 +185,15 @@ export default function DNA() {
           // fallback scan (no usable mask) clears the stale profile.
           if (seg.silhouette) modelAttrs.silhouette = seg.silhouette;
           else delete modelAttrs.silhouette;
+          // T-150: refresh accessory statement mass the same way — good mask
+          // recomputes it, fallback/non-accessory clears the stale read.
+          if (seg.silhouette && modelAttrs.slot === "accessory" && modelAttrs.chroma != null) {
+            const areaNorm = Math.min(1, seg.coverage / 0.35);
+            modelAttrs.statement =
+              Math.round(Math.min(1, areaNorm * modelAttrs.chroma) * 100) / 100;
+          } else {
+            delete modelAttrs.statement;
+          }
           const attrs = applyCorrections(modelAttrs, g.corrections);
           if (g.corrections.length > 0) {
             log("scan", `${label} re-applied ${g.corrections.length} user correction(s)`);
