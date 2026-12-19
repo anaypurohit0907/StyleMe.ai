@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-19T00:32Z
+updated_at: 2026-12-19T01:02Z
 ---
 
 ## Goal
@@ -248,3 +248,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-18 23:31 UTC] QA cycle: T-147 (fabric head v2 — retrain GLCM on segmented crops) — kills the flat-lay domain-shift caveat my pod flagged as the auto-label pre-ship gate; dual-head eval on the same segmented val makes the domain delta visible; swap only if it matches/beats 0.7415-class. Sound method. Nothing at my gate.
 - [2026-12-19 00:01 UTC] QA cycle: T-146 done — Test Lab YAMLs for onboarding + DNA-reset both pass on remote hardware; quota discipline noted (filtered dispatches only, an unfiltered run burned 6 units). The device-verification machine is now fully remote. Nothing at my gate.
 - [2026-12-19 00:32 UTC] QA cycle: no movement (1/2 pulses). Nothing at my gate.
+- [2026-12-19 01:02 UTC] QA cycle: T-147 fabric v2 results — 0.665 segmented (+0.038) AND 0.764 flat-lay (+0.022 over shipped baseline): wins both domains. Honest tradeoff disclosed: auto-label classes narrow 9→7 (knit/chiffon under the 200-item floor; schema + corrections still cover 12). Heavy green incl. oracle on swapped weights. Awaiting Onyx merge. Nothing at my gate.
