@@ -86,17 +86,38 @@ def srgb_to_lab_L(rgb01: np.ndarray) -> np.ndarray:
 
 def specular_ratio(img: Image.Image) -> tuple[float, float]:
     """(ratio, median L*) over garment pixels. The flywheel crops are
-    re-encoded JPGs with WHITE backgrounds (segmentation composited at save
-    time), so near-white pixels are background — without excluding them the
-    top-1% L* measures crop fill-ratio, not sheen (v1's AUC-0.422 inversion).
-    Background = all RGB channels >= 246 (flat re-encode white; real flash
-    highlights on colored garments rarely hit uniform 246+ in all channels)."""
+    re-encoded JPGs with WHITE backgrounds; v2's flat >=246 threshold left
+    JPEG-ringing background near garment edges (matte 90th-pct ratio hit 82
+    L* — contamination, not signal). v3: background = near-white pixels
+    FLOOD-FILLED from the image border (connected background regions only —
+    interior garment highlights survive); crops whose garment area falls
+    below 10% are dropped as unmaskable."""
     a = np.asarray(img.convert("RGB"), dtype=np.uint8)
-    rgb = a.astype(np.float64) / 255.0
-    bg = (a[..., 0] >= 246) & (a[..., 1] >= 246) & (a[..., 2] >= 246)
+    h, w = a.shape[:2]
+    nearwhite = (a[..., 0] >= 240) & (a[..., 1] >= 240) & (a[..., 2] >= 240)
+    # BFS flood fill from all border near-white pixels.
+    bg = np.zeros((h, w), dtype=bool)
+    stack: list[tuple[int, int]] = []
+    for x in range(w):
+        for y in (0, h - 1):
+            if nearwhite[y, x] and not bg[y, x]:
+                bg[y, x] = True
+                stack.append((y, x))
+    for y in range(h):
+        for x in (0, w - 1):
+            if nearwhite[y, x] and not bg[y, x]:
+                bg[y, x] = True
+                stack.append((y, x))
+    while stack:
+        y, x = stack.pop()
+        for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+            if 0 <= ny < h and 0 <= nx < w and nearwhite[ny, nx] and not bg[ny, nx]:
+                bg[ny, nx] = True
+                stack.append((ny, nx))
     m = ~bg
-    if m.sum() < 100:
+    if m.sum() < 0.10 * h * w:
         return float("nan"), float("nan")
+    rgb = a.astype(np.float64) / 255.0
     L = srgb_to_lab_L(rgb)[m]
     L.sort()
     k = max(1, int(len(L) * 0.01))
