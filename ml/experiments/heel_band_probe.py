@@ -102,7 +102,10 @@ def mask_features(img: Image.Image, sess, in_name: str) -> dict | None:
     x = np.asarray(small, dtype=np.float32) / 255.0
     x = (x - MEAN) / STD
     x = x.transpose(2, 0, 1)[None]
-    raw = sess.run(None, {in_name: x})[0][0]
+    out = np.asarray(sess.run(None, {in_name: x})[0], dtype=np.float32).reshape(-1)
+    if out.size != SEG * SEG:  # segment.ts parity: exact plane size
+        return None
+    raw = out.reshape(SEG, SEG)
     span = float(raw.max() - raw.min()) or 1.0
     norm = (raw - raw.min()) / span
     mask = norm > 0.5
