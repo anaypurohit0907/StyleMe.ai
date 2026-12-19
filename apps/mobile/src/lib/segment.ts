@@ -12,7 +12,7 @@ import { Directory, File, Paths } from "expo-file-system";
 import { manipulateAsync, SaveFormat } from "expo-image-manipulator";
 import jpeg from "jpeg-js";
 import type { InferenceSession } from "onnxruntime-react-native";
-import { cleanMask } from "@styleme/engine";
+import { cleanMask, isoperimetricRatio, maskQuality } from "@styleme/engine";
 import { encodePngRgba } from "./png";
 import { errorText, log, logWarn, withTimeout } from "./pipeline-log";
 
@@ -52,6 +52,10 @@ export interface CutoutResult {
   usedMask: boolean;
   /** Width/height profile of the mask (T-115); null when the mask was unusable. */
   silhouette: SilhouetteProfile | null;
+  /** T-155: true when the mask was too fragmented to trust (gate → fallback). */
+  fragmented: boolean;
+  /** T-155: continuous 0..1 mask quality score (1 = clean compact garment). */
+  qualityScore: number;
 }
 
 let sessionPromise: Promise<InferenceSession> | null = null;
@@ -223,8 +227,20 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
   const coverage = kept / mask.length;
   const bbox = maxX >= 0 ? `${minX},${minY} ${maxX},${maxY}` : "none";
 
-  // Bad mask (whole frame or almost nothing): keep the original as fallback.
-  const useMask = coverage > 0.03 && coverage < 0.92;
+  // T-155 (D20) runtime cutout quality gate: fragmented masks (many detached
+  // blobs or a minority primary component — T-140 thresholds) or extreme
+  // boundary roughness must not feed cutouts or dimensions.
+  const iso = isoperimetricRatio(mask, width, height);
+  const primaryShare = cleaned.keptArea > 0 ? cleaned.primaryArea / cleaned.keptArea : 0;
+  const mq = maskQuality({
+    coverage,
+    keptComponents: cleaned.keptComponents,
+    primaryShare,
+    isoperimetric: iso,
+  });
+
+  // Bad mask (whole frame, almost nothing, or fragmented): keep the original as fallback.
+  const useMask = coverage > 0.03 && coverage < 0.92 && !mq.fragmented;
 
   // T-115: silhouette profile from the same kept-pixel pass — one classical
   // primitive serving volume (fill), length (aspect), waist and shape.
@@ -279,6 +295,10 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
     "cutout",
     `mask min=${min.toFixed(2)} max=${max.toFixed(2)} cov=${coverage.toFixed(3)} bbox=${bbox} useMask=${useMask}`,
   );
+  log(
+    "cutout",
+    `mask quality score=${mq.score.toFixed(2)} fragmented=${mq.fragmented} comps=${cleaned.keptComponents} primaryShare=${primaryShare.toFixed(2)} iso=${iso.toFixed(2)}`,
+  );
 
   const composite = Date.now();
   const cutout = new Uint8Array(width * height * 4);
@@ -304,5 +324,12 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
   log("cutout", `png written (${Date.now() - writePngStart}ms) ${shortUri(cutoutUri)}`);
 
   log("cutout", `done ${id} total=${Date.now() - start}ms cov=${coverage.toFixed(3)}`);
-  return { cutoutUri, coverage, usedMask: useMask, silhouette };
+  return {
+    cutoutUri,
+    coverage,
+    usedMask: useMask,
+    silhouette,
+    fragmented: mq.fragmented,
+    qualityScore: mq.score,
+  };
 }

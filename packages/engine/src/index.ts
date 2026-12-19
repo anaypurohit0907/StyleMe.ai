@@ -408,6 +408,16 @@ export function blendWeights(
 function round3(n: number): number {
   return Math.round(n * 1000) / 1000;
 }
-export { cleanMask, type MaskCleanupResult } from "./mask";
+export {
+  cleanMask,
+  isoperimetricRatio,
+  MASK_MAX_COMPONENTS,
+  MASK_MIN_ISOPERIMETRIC,
+  MASK_MIN_PRIMARY_SHARE,
+  maskQuality,
+  type MaskCleanupResult,
+  type MaskQuality,
+  type MaskQualityStats,
+} from "./mask";
 export { base64ToBytes, bytesToBase64, createStoredZip, readStoredZip, type ZipEntry } from "./zip";
 export { TUNABLES, type EngineTunables } from "./tunables";

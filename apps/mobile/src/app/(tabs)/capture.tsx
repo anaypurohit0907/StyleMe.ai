@@ -106,11 +106,13 @@ export default function Capture() {
       setOriginalUri(photo.uri);
       let coverage = 0;
       let silhouette: import("@/lib/segment").SilhouetteProfile | null = null;
+      let fragmented = false;
       let source = photo.uri;
       try {
         setStage(voice("narrate_capture_finding", tone));
         const seg = await segmentGarment(photo.uri, id);
         coverage = seg.coverage;
+        fragmented = seg.fragmented;
         source = seg.cutoutUri;
         // T-115: silhouette profile rides the attrs (absent = legacy no-op).
         silhouette = seg.silhouette;
@@ -142,8 +144,13 @@ export default function Capture() {
         `tags slot=${tagged.attrs.slot} subtype=${tagged.attrs.subtype ?? "-"} color=${tagged.attrs.colors.join(",")} conf=${tagged.slotConfidence.toFixed(2)} cov=${coverage.toFixed(2)}`,
       );
       // Anay 2026-12-09: low confidence never auto-saves, even flagged.
+      // T-155: a fragmented mask (quality gate) also forces the review card —
+      // never auto-save a piece whose cutout/dimensions can't be trusted.
       const confident =
-        tagged.slotConfidence >= SLOT_CONF_MIN && coverage >= COVERAGE_MIN && coverage <= COVERAGE_MAX;
+        tagged.slotConfidence >= SLOT_CONF_MIN &&
+        coverage >= COVERAGE_MIN &&
+        coverage <= COVERAGE_MAX &&
+        !fragmented;
       setStage(taggedLine);
       if (confident) {
         await saveDraft(id, tagged.attrs, source, photo.uri);
