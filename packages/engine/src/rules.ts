@@ -992,3 +992,71 @@ export function coherenceAdjustment(items: Garment[]): { score: number; text?: s
   if (res.score === 0) return { score: 0 };
   return { score: (res.score - 0.5) * 0.4, text: res.text };
 }
+
+// ---------------------------------------------------------------------------
+// T-150 (D17): accessory statement-mass — soft additive, post-rule-loop like
+// coherenceAdjustment. Both inputs are optional metadata (silhouette.coverage
+// needs capture wiring; vibrancy is T-112), so legacy records no-op at
+// exactly 0 and this never takes a fixed seat in the weighted registry.
+// ---------------------------------------------------------------------------
+
+/** Occasions where a bold statement accessory reads as a mismatch. */
+const QUIET_OCCASIONS: ReadonlySet<Occasion> = new Set(["office", "gym", "errands"] as const);
+
+/** Statement level of one accessory: physical mass × color punch.
+ * Mass is the dominant factor with a 0.35 floor — a big neutral tote is
+ * still substantial; vibrancy scales the rest (a big bright necklace reads
+ * louder than a big beige belt). Both 0..1 → statement 0..1. */
+export function accessoryStatement(g: Garment): number | null {
+  const cov = g.attrs.silhouette?.coverage;
+  const vib = g.attrs.vibrancy;
+  if (cov == null || vib == null) return null;
+  return cov * (0.35 + 0.65 * vib);
+}
+
+/**
+ * D17 consumers (reorder-nudge magnitudes, gates-safe):
+ *  1. Accessory-occasion: a statement accessory (>=0.5) at a quiet occasion
+ *     reads mismatched (-0.15); at a party, an accessory that stays quiet
+ *     (<0.15) misses the moment (-0.1) — only when one exists; bare outfits
+ *     are never punished here.
+ *  2. Pop coherence: exactly one accessory, statement >=0.5, and every body
+ *     piece neutral (neutrality >=0.75) → the deliberate "one statement
+ *     piece carries the look" read (+0.1). Uses vibrancy THROUGH mass as a
+ *     coherence reward — never a second color-clash penalty, so no
+ *     double-count with colorRule/T-112.
+ */
+export function accessoryMassAdjustment(
+  items: Garment[],
+  occasion: Occasion,
+): { score: number; text?: string } {
+  const accessories = items.filter((g) => g.attrs.slot === "accessory");
+  const statements = accessories
+    .map((g) => ({ g, s: accessoryStatement(g) }))
+    .filter((x): x is { g: Garment; s: number } => x.s != null);
+  if (statements.length === 0) return { score: 0 };
+
+  const max = statements.reduce((m, x) => Math.max(m, x.s), 0);
+
+  // Consumer 1: occasion fit of the loudest accessory.
+  if (QUIET_OCCASIONS.has(occasion) && max >= 0.5) {
+    return { score: -0.15, text: "a statement piece for a quiet day" };
+  }
+  if (occasion === "party" && max < 0.15) {
+    return { score: -0.1, text: "the party look could use its statement piece" };
+  }
+
+  // Consumer 2: single-statement-over-neutrals coherence bonus.
+  if (
+    statements.length === 1 &&
+    accessories.length === 1 &&
+    statements[0]!.s >= 0.5 &&
+    items
+      .filter((g) => ["top", "bottom", "dress", "outerwear"].includes(g.attrs.slot))
+      .every((g) => (g.attrs.neutrality ?? 0) >= 0.75)
+  ) {
+    return { score: 0.1, text: "one statement piece carries the look" };
+  }
+
+  return { score: 0 };
+}

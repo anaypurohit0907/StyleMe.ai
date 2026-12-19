@@ -27,6 +27,7 @@ import {
   OCCASION_BANDS,
   RULES,
   coherenceAdjustment,
+  accessoryMassAdjustment,
   shoeBottomCompatible,
   occasionCompatible,
   hardOccasionBan,
@@ -249,6 +250,14 @@ export function recommend(input: RecommendInput): RecommendResult {
       total += coh.score;
       if (Math.abs(coh.score) >= 0.05) {
         reasons.push({ rule: "coherence", score: round3(coh.score), text: coh.text ?? "" });
+      }
+
+      // T-150 (D17): accessory statement-mass consumers — same soft-additive
+      // pattern; exact no-op without silhouette.coverage + vibrancy.
+      const mass = accessoryMassAdjustment(items, context.occasion);
+      total += mass.score;
+      if (Math.abs(mass.score) >= 0.05) {
+        reasons.push({ rule: "accessory-mass", score: round3(mass.score), text: mass.text ?? "" });
       }
 
       // Personal never-mix is already inside colorRule (-Infinity → disqualified).
