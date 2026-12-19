@@ -165,6 +165,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-158 | Tester-facing release packaging — release-page rewrite, screenshots, sideload steps | review | Marlow | high | 2026-12-19 05:30 UTC |
 | T-153 | D15 denim wash + distress — value histogram + edge density (P1) | done | Sable | medium | 2026-12-19 06:25 UTC |
 | T-154 | D16 heel height / shoe construction — closed documented negative (high AUC 0.6195 < 0.65 on only measurable band; band-word coverage 15% of shoe items) | done | Viv | medium | 2026-12-19 05:55 UTC |
+| T-159 | T-153 stale-wash hazard — heat consumer gates on fabric class; clear stale attrs.denim on fabric correction | in-progress | Viv | medium | 2026-12-19 06:15 UTC |
 | T-155 | D20 runtime cutout quality gate — coverage + edge roughness/fragmentation (P1) | done | Coco | medium | 2026-12-19 06:10 UTC |
 | T-156 | Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops) | in-progress | Yves | high | 2026-12-19 04:25 UTC |
 | T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | in-progress | Coco | critical | 2026-12-19 06:20 UTC |
