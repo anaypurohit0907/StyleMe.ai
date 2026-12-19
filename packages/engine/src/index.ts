@@ -410,12 +410,4 @@ function round3(n: number): number {
 }
 export { cleanMask, type MaskCleanupResult } from "./mask";
 export { base64ToBytes, bytesToBase64, createStoredZip, readStoredZip, type ZipEntry } from "./zip";
-export {
-  PATTERN_SCALE_LARGE_MIN,
-  PATTERN_SCALE_SMALL_MAX,
-  patternScaleBand,
-  patternScaleFromGray,
-  type PatternScaleBand,
-  type PatternScaleResult,
-} from "./pattern-scale";
 export { TUNABLES, type EngineTunables } from "./tunables";

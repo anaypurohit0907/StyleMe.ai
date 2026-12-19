@@ -106,6 +106,12 @@ def main() -> int:
                 continue
             path = crop if os.path.isabs(crop) else os.path.join(args.crops, crop)
             if not os.path.exists(path):
+                # Manifests often store `crops/<file>` relative to the source
+                # dir — try the basename inside --crops, then manifest-relative.
+                alt = os.path.join(args.crops, os.path.basename(crop))
+                alt2 = os.path.join(os.path.dirname(args.manifest), crop)
+                path = alt if os.path.exists(alt) else alt2
+            if not os.path.exists(path):
                 continue
             try:
                 res = score_image(path)

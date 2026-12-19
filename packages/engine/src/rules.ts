@@ -15,7 +15,6 @@ import type {
   RecommendContext,
 } from "@styleme/schema";
 import { colorHarmony, reasonSentence, SLOT_MASS, type ItemColorScores } from "./color";
-import { PATTERN_SCALE_LARGE_MIN } from "./pattern-scale";
 import { TUNABLES } from "./tunables";
 import { pairCoherence } from "./coherence";
 
@@ -269,25 +268,12 @@ export const patternRule: Rule = (items, rc) => {
   for (const other of dominant.slice(1)) {
     if (other.attrs.colors.some((c) => pa.attrs.colors.includes(c))) shared = true;
   }
-  // T-151 D13: print SCALE — two bold/large prints fight even over a shared
-  // base color. Legacy items carry no `patternScale` → boldClash stays false
-  // and scoring is unchanged (legacy no-op).
-  const boldPrints = dominant.filter(
-    (g) =>
-      typeof g.attrs.patternScale === "number" && g.attrs.patternScale >= PATTERN_SCALE_LARGE_MIN,
-  ).length;
-  const boldClash = boldPrints >= 2;
   let s = shared ? 0.1 : -0.3;
-  if (boldClash) s -= TUNABLES.patternBoldClash;
   s += 0.2 * rc.prefs.patternMixing; // personal tolerance
   if (dominant.length > 2) s -= 0.3;
   return {
     score: s,
-    text: boldClash
-      ? "Two bold prints are fighting — one is enough."
-      : shared
-        ? "The patterns share a base color."
-        : "The patterns are fighting each other.",
+    text: shared ? "The patterns share a base color." : "The patterns are fighting each other.",
   };
 };
 
