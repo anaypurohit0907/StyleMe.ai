@@ -29,6 +29,8 @@ export interface EngineTunables {
   tonalLayering: number;
   /** formalityRule: smart-casual deliberate twist bonus. */
   twistBonus: number;
+  /** T-151 D13: two bold/large prints in one outfit penalty. */
+  patternBoldClash: number;
 }
 
 export const TUNABLES: EngineTunables = {
@@ -43,4 +45,5 @@ export const TUNABLES: EngineTunables = {
   accentPop: 0.1,
   tonalLayering: 0.1,
   twistBonus: 0.1,
+  patternBoldClash: 0.2,
 };

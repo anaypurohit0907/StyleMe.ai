@@ -8,7 +8,7 @@ import { Asset } from "expo-asset";
 import { File } from "expo-file-system";
 import jpeg from "jpeg-js";
 import type { ColorName, Fit, GarmentAttrs, Pattern, Slot } from "@styleme/schema";
-import { classifyFabric } from "@styleme/engine";
+import { classifyFabric, patternScaleFromGray } from "@styleme/engine";
 import { paletteSwatch } from "@styleme/design";
 import { decodePngRgba } from "./png";
 import { errorText, log, logError, logWarn } from "./pipeline-log";
@@ -309,6 +309,39 @@ function colorimetryFromImage(img: RgbaImage, slot: Slot): ColorimetryScores {
   );
 }
 
+/**
+ * T-151 D13: pattern scale/boldness from the same crop region — samples a
+ * 64×64 luminance grid (alpha composited over white) and runs the engine's
+ * classical FFT + edge-density metric.
+ */
+function patternScaleFromImage(img: RgbaImage): number {
+  const { data: src, width: w, height: h, hasAlpha, box } = img;
+  let x0 = Math.floor(w * 0.2);
+  let x1 = Math.floor(w * 0.8);
+  let y0 = Math.floor(h * 0.2);
+  let y1 = Math.floor(h * 0.8);
+  if (hasAlpha && box) {
+    x0 = box.x0;
+    y0 = box.y0;
+    x1 = box.x1 + 1;
+    y1 = box.y1 + 1;
+  }
+  const n = 64;
+  const gray = new Float32Array(n * n);
+  for (let gy = 0; gy < n; gy++) {
+    const sy = Math.max(0, Math.min(h - 1, Math.floor(y0 + ((y1 - y0) * gy) / n)));
+    for (let gx = 0; gx < n; gx++) {
+      const sx = Math.max(0, Math.min(w - 1, Math.floor(x0 + ((x1 - x0) * gx) / n)));
+      const i = (sy * w + sx) * 4;
+      const a = hasAlpha ? (src[i + 3] ?? 255) / 255 : 1;
+      const lum =
+        (0.299 * (src[i] ?? 0) + 0.587 * (src[i + 1] ?? 0) + 0.114 * (src[i + 2] ?? 0)) / 255;
+      gray[gy * n + gx] = lum * a + (1 - a);
+    }
+  }
+  return patternScaleFromGray(gray).score;
+}
+
 function dominantColor(img: RgbaImage): ColorName {
   const { data: src, width: w, height: h, hasAlpha, box } = img;
   let x0 = Math.floor(w * 0.2);
@@ -586,6 +619,9 @@ class OnnxTagger implements VisionTagger {
         if (formal.has(subtype)) formality = Math.max(formality, 3);
       }
       const pattern = (zeroShot(e, "pattern") ?? "solid") as Pattern;
+      // T-151 D13: measured print scale/boldness (classical CV, no training).
+      const pScale = patternScaleFromImage(img);
+      log("tag", `patternScale=${pScale.toFixed(2)} pattern=${pattern}`);
       const fit = (zeroShot(e, "fit") ?? "regular") as Fit;
       const season = (zeroShot(e, "seasons") ?? "all") as GarmentAttrs["season"];
       const material = (zeroShot(e, "materials") ?? "medium") as GarmentAttrs["material"];
@@ -619,6 +655,7 @@ class OnnxTagger implements VisionTagger {
         warmth: cs.warmth,
         neutrality: cs.neutrality,
         vibrancy: cs.vibrancy,
+        patternScale: pScale,
         formality,
         season,
         material,

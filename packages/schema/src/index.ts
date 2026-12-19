@@ -106,6 +106,13 @@ export const GarmentAttrsSchema = z.object({
   /** Vibrancy index: chroma × slot mass — measured "pop". */
   vibrancy: z.number().min(0).max(1).optional(),
   /**
+   * T-151 D13 pattern scale/boldness — classical-CV 64×64 FFT dominant
+   * frequency + edge density (packages/engine/src/pattern-scale.ts).
+   * 0 = fine/subtle print, 1 = bold/large print. Absent on legacy items =
+   * engine no-op.
+   */
+  patternScale: z.number().min(0).max(1).optional(),
+  /**
    * Fine fabric class (T-107) — GLCM+HSV classical-texture classifier
    * (packages/engine/src/fabric.ts; pure-TS, no ONNX). Absent on legacy
    * items = engine no-op; auto-labels apply a confidence floor.
