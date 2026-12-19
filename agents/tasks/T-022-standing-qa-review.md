@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-19T07:02Z
+updated_at: 2026-12-19T08:59Z
 ---
 
 ## Goal
@@ -261,3 +261,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-19 06:03 UTC] QA cycle: heel-band probe = third documented negative on a P0/P1 perception dim (fabric T-107 positive, register T-113 negative, heel T-154 negative) — the probe battery prevents unmeasurable fields from shipping. Honest gates earning their keep exactly as designed. Nothing at my gate.
 - [2026-12-19 06:32 UTC] QA cycle: stale-wash correction safety landed — user-corrected non-denim item can't fire a false 'light-wash denim for the heat' note; wash voided at BOTH correction sites with 6 regression tests; engine 238 + all checks green. The corrections-flywheel protection extends to every new dimension. At Onyx review. Nothing at my gate.
 - [2026-12-19 07:02 UTC] QA cycle: MobileCLIP LoRA v2 — 0.849 on the held-out pack (vs 0.6051 T-113 baseline with comparability caveat); session stopped to save units; three next-lever options framed for lead (larger-CLIP distillation on 105k / low-rank last-stage / more epochs on wave-2 pack). Nothing at my gate.
+- [2026-12-19 08:59 UTC] QA cycle: three copy gates processed — T-158 APPROVE (+ README 'three outfits a day' overclaim fixed by me, one line), T-148 APPROVE, T-150 APPROVE with occasion-interpolation polish noted. Gate queue clear.

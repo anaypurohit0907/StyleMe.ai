@@ -4,7 +4,7 @@
 
 Outfit recommendations from first principles — not trends.
 
-Photograph your clothes once. The app tags each piece **on-device**, keeps the photos on your phone, and gives you **three outfits a day** for the weather, occasion, and mood. It learns from which one you pick, and never suggests something that's in the wash.
+Photograph your clothes once. The app tags each piece **on-device**, keeps the photos on your phone, and picks the day's outfit for the weather, occasion, and mood — one strong pick to start, more options as your wardrobe grows. It learns from which one you pick, and never suggests something that's in the wash.
 
 [![Android APK](https://github.com/anaypurohit0907/StyleMe.ai/actions/workflows/android.yml/badge.svg)](https://github.com/anaypurohit0907/StyleMe.ai/actions/workflows/android.yml)
 

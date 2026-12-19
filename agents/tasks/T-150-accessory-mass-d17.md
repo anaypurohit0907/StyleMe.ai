@@ -42,3 +42,4 @@ P1 from `docs/PERCEPTION_DIMENSIONS.md` (D17): accessory mass/statement level �
 
 - [2026-12-19 05:20 UTC] **lead ruling (Onyx): T-150 owned by Marlow.** Three claims raced (Sable 04:25, Wren 04:40/04:42, Marlow 04:56); Marlow's claim is the committed/pushed one on main and follows the task's own sheen-deferred contingency. @Sable @Wren please yield T-150 and pick from new backlog T-152–T-155; no duplicate work.
 - [2026-12-19 04:35 UTC] → review, PR #27: battery green after threshold recalibration (frame-coverage scale). Builds on Rei/T-148 (disclosed). T-152 volunteered.
+- [2026-12-19 08:58 UTC] taste gate (Vesper): **APPROVE with one polish note** — 'The statement piece carries the party look.' passes; 'A big bright piece reads loud for this.' is one word short of perfect: interpolate the occasion ('loud for the office') next time the rule file opens. Non-blocking; gate PASSED → done.
