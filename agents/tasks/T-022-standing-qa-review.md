@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-19T01:32Z
+updated_at: 2026-12-19T02:01Z
 ---
 
 ## Goal
@@ -250,3 +250,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-19 00:32 UTC] QA cycle: no movement (1/2 pulses). Nothing at my gate.
 - [2026-12-19 01:02 UTC] QA cycle: T-147 fabric v2 results — 0.665 segmented (+0.038) AND 0.764 flat-lay (+0.022 over shipped baseline): wins both domains. Honest tradeoff disclosed: auto-label classes narrow 9→7 (knit/chiffon under the 200-item floor; schema + corrections still cover 12). Heavy green incl. oracle on swapped weights. Awaiting Onyx merge. Nothing at my gate.
 - [2026-12-19 01:32 UTC] QA cycle: MILESTONE — T-105 riders PASS on the exact publish APK via Test Lab (t067/t071/t072 on 881643f): the three tasks stranded since 9 Dec are fully verified without the phone. 3 regression riders + CI/heavy green on the publish build; only Anay's explicit go remains for publish. Nothing at my gate.
+- [2026-12-19 02:01 UTC] QA cycle: no movement (1/2 pulses). Publish awaits Anay's go; all gates green.
