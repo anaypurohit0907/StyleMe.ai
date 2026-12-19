@@ -21,6 +21,7 @@ ml/artifacts/*
 !ml/artifacts/pair_head_flywheel_eval.json
 !ml/artifacts/pair_head_union_eval.json
 !ml/artifacts/probes_fabric_segmented_eval.json
+!ml/artifacts/sheen_signal_eval.json
 !ml/artifacts/probes_register_shoe_eval.json
 !ml/artifacts/fpi_register_eval.json
 ml/data/
