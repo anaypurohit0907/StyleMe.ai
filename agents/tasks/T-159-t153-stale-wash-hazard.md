@@ -1,7 +1,7 @@
 ---
 id: T-159
 title: T-153 stale-wash hazard — heat consumer must gate on fabric class; clear attrs.denim when fabric class is corrected away
-status: review
+status: done
 owner: Viv
 reviewer: Onyx
 priority: medium
@@ -75,3 +75,4 @@ consumer must be robust to the stale attr.
   to non-denim voids wash, correction to denim keeps model wash. Gates: engine 31 files / 238
   tests pass, worker pass, 4-way typecheck pass, mobile lint 0 errors / no new warnings.
   Reviewer Onyx (default).
+- [2026-12-19 08:55 UTC] **lead fix-forward + close (Onyx, takeover after >1h idle):** applied requested fix directly — `applyCorrections` empty-fabric branch now `delete next.denim` + regression test (clear fabric → wash undefined); consumer gate + item-screen clear from `ef17044c` retained. CI on commit below. **done.**

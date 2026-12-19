@@ -116,6 +116,8 @@ export function applyCorrections(attrs: GarmentAttrs, corrections: Correction[])
           if (c.to !== "denim") delete next.denim;
         } else if (c.to === "") {
           delete next.fabric;
+          // T-159: clearing fabric also voids the wash band measured under denim.
+          delete next.denim;
         }
         break;
       }

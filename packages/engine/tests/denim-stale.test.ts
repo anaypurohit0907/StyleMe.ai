@@ -106,6 +106,14 @@ describe("T-159 — corrections void the stale wash band", () => {
     expect(out.denim).toBeUndefined();
   });
 
+  it("fabric correction clearing fabric voids the wash band too", () => {
+    const out = applyCorrections(modelAttrs, [
+      { field: "fabric", from: "denim", to: "", at: 1 },
+    ]);
+    expect(out.fabric).toBeUndefined();
+    expect(out.denim).toBeUndefined();
+  });
+
   it("fabric correction to denim keeps the model-measured wash band", () => {
     const out = applyCorrections(
       { ...modelAttrs, fabric: { class: "cotton", confidence: 0.7 } },
