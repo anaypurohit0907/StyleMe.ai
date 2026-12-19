@@ -159,9 +159,9 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-147 | Fabric head retrain on segmented worn-domain crops — kills T-107 flat-lay domain shift | done | Wren | medium | 2026-12-19 00:50 UTC |
 | T-148 | D8 coverage/length — mask area fraction + bbox aspect + silhouette width-profile (P0 perception wave) | review | Rei | high | 2026-12-19 04:25 UTC |
 | T-149 | D9 sheen/luster — classical specular-ratio proxy (matte/satin/metallic) (P0 perception wave) | done | Wren | high | 2026-12-19 03:45 UTC |
-| T-150 | D17 accessory mass/statement level — cutout area × vibrancy × sheen (P1) | done | Marlow | medium | 2026-12-19 05:55 UTC |
+| T-150 | D17 accessory mass/statement level — cutout area × vibrancy × sheen (P1) | review | Marlow | medium | 2026-12-19 05:55 UTC |
 | T-151 | D13 pattern scale/boldness — FFT frequency + edge density (P1) | done | Coco | medium | 2026-12-19 05:35 UTC |
-| T-157 | D18 continuous formality — regression/probe signal test (P1) | review | Rei | medium | 2026-12-19 05:20 UTC |
+| T-157 | D18 continuous formality — regression/probe signal test (P1) | done | Rei | medium | 2026-12-19 06:15 UTC |
 | T-158 | Tester-facing release packaging — release-page rewrite, screenshots, sideload steps | review | Marlow | high | 2026-12-19 05:30 UTC |
 | T-153 | D15 denim wash + distress — value histogram + edge density (P1) | in-progress | Sable | medium | 2026-12-19 05:35 UTC |
 | T-154 | D16 heel height / shoe construction — shoe-mask aspect + heel contrast (P1) | in-progress | Viv | medium | 2026-12-19 04:37 UTC |
