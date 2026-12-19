@@ -328,15 +328,29 @@ function patternScaleFromImage(img: RgbaImage): number {
   }
   const n = 64;
   const gray = new Float32Array(n * n);
+  const lumAt = (px: number, py: number): number => {
+    const sx = Math.max(0, Math.min(w - 1, px));
+    const sy = Math.max(0, Math.min(h - 1, py));
+    const i = (sy * w + sx) * 4;
+    const a = hasAlpha ? (src[i + 3] ?? 255) / 255 : 1;
+    const lum =
+      (0.299 * (src[i] ?? 0) + 0.587 * (src[i + 1] ?? 0) + 0.114 * (src[i + 2] ?? 0)) / 255;
+    return lum * a + (1 - a);
+  };
   for (let gy = 0; gy < n; gy++) {
-    const sy = Math.max(0, Math.min(h - 1, Math.floor(y0 + ((y1 - y0) * gy) / n)));
+    const cy0 = y0 + ((y1 - y0) * gy) / n;
+    const cy1 = y0 + ((y1 - y0) * (gy + 1)) / n;
+    const pyA = Math.floor(cy0 + (cy1 - cy0) * 0.25);
+    const pyB = Math.floor(cy0 + (cy1 - cy0) * 0.75);
     for (let gx = 0; gx < n; gx++) {
-      const sx = Math.max(0, Math.min(w - 1, Math.floor(x0 + ((x1 - x0) * gx) / n)));
-      const i = (sy * w + sx) * 4;
-      const a = hasAlpha ? (src[i + 3] ?? 255) / 255 : 1;
-      const lum =
-        (0.299 * (src[i] ?? 0) + 0.587 * (src[i + 1] ?? 0) + 0.114 * (src[i + 2] ?? 0)) / 255;
-      gray[gy * n + gx] = lum * a + (1 - a);
+      const cx0 = x0 + ((x1 - x0) * gx) / n;
+      const cx1 = x0 + ((x1 - x0) * (gx + 1)) / n;
+      const pxA = Math.floor(cx0 + (cx1 - cx0) * 0.25);
+      const pxB = Math.floor(cx0 + (cx1 - cx0) * 0.75);
+      // 2×2 box-average sample (Rei review): closer to the eval's bilinear
+      // downscale than nearest-neighbour, so calibrated thresholds match.
+      gray[gy * n + gx] =
+        (lumAt(pxA, pyA) + lumAt(pxB, pyA) + lumAt(pxA, pyB) + lumAt(pxB, pyB)) / 4;
     }
   }
   return patternScaleFromGray(gray).score;

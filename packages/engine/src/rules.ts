@@ -15,6 +15,7 @@ import type {
   RecommendContext,
 } from "@styleme/schema";
 import { colorHarmony, reasonSentence, SLOT_MASS, type ItemColorScores } from "./color";
+import { PATTERN_SCALE_LARGE_MIN } from "./pattern-scale";
 import { TUNABLES } from "./tunables";
 import { pairCoherence } from "./coherence";
 
@@ -272,7 +273,8 @@ export const patternRule: Rule = (items, rc) => {
   // base color. Legacy items carry no `patternScale` → boldClash stays false
   // and scoring is unchanged (legacy no-op).
   const boldPrints = dominant.filter(
-    (g) => typeof g.attrs.patternScale === "number" && g.attrs.patternScale >= 0.66,
+    (g) =>
+      typeof g.attrs.patternScale === "number" && g.attrs.patternScale >= PATTERN_SCALE_LARGE_MIN,
   ).length;
   const boldClash = boldPrints >= 2;
   let s = shared ? 0.1 : -0.3;
