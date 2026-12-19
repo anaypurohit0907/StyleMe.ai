@@ -15,10 +15,13 @@ GT crops with outfit-level style-register labels + slot sets). The same pack
 gave frozen MobileCLIP-S1 register mean OvR AUC **0.6051** (T-113 NO-GO) — so
 the fine-tuned result is directly comparable to the failed baseline.
 
+Memory-light pipeline: crops stay on disk; only paths are held in RAM and
+preprocessed per batch (16k float32 tensors would be ~12.8 GB — thrash trap).
+
 Training: LoRA (rank 8, alpha 16) on attention linears + a 7-way register head
 on the 512-d pooled features, with a cosine self-distillation term against the
 FROZEN image tower (prevents catastrophic forgetting while adapting to
-register). Only LoRA params + head train. 3 epochs on ~14k train crops.
+register). Only LoRA params + head train. 2 epochs on ~14k train crops.
 
 Gates (printed + uploaded to ml/artifacts/mobileclip_lora_eval_t113.json):
   1. REGISTER (the unlock): held-out outfits (15% by md5(image_id)), 5-fold
@@ -31,13 +34,14 @@ Gates (printed + uploaded to ml/artifacts/mobileclip_lora_eval_t113.json):
 
 Run (heavy remote compute — Colab T4 only):
 
-    colab upload -s coco-t152-mobileclip /tmp/opencode/t113_fpi_register.tar \
+    colab upload -s coco-t152-v2 /tmp/opencode/t113_fpi_register.tar \
       /content/t113_fpi_register.tar
-    colab exec -s coco-t152-mobileclip --timeout 7200 \
-      --file ml/experiments/mobileclip_lora_finetune.py
+    colab exec -s coco-t152-v2 --timeout 7200 \
+      --env GH_TOKEN=$(gh auth token) --file ml/experiments/mobileclip_lora_finetune.py
 
-Session-death-safe: progress prints; eval blob printed as EVAL_B64 and
-uploaded via the GitHub contents API on success AND crash.
+Session-death-safe: progress lines go to stdout + /content/t152_progress.log;
+eval blob printed as EVAL_B64 and uploaded via the GitHub contents API on
+success AND crash.
 """
 from __future__ import annotations
 
@@ -56,7 +60,7 @@ from pathlib import Path
 SEED = 20261219
 TAR_PATH = Path("/content/t113_fpi_register.tar")
 OUT_DIR = Path("/content/fpi_reg")
-MIN_CROP_PX = 24
+PROGRESS_LOG = Path("/content/t152_progress.log")
 IMG_SIZE = 256
 BATCH = 32
 EPOCHS = 2
@@ -75,7 +79,7 @@ def log(msg: str) -> None:
     line = f"[{time.strftime('%H:%M:%S')}] {msg}"
     print(line, flush=True)
     try:
-        with open("/content/t152_progress.log", "a", encoding="utf-8") as fh:
+        with open(PROGRESS_LOG, "a", encoding="utf-8") as fh:
             fh.write(line + "\n")
     except Exception:
         pass
@@ -87,10 +91,8 @@ def pip_install() -> None:
     subprocess.run([sys.executable, "-m", "pip", "install", *pkgs], check=True)
 
 
-def load_tar_data(preprocess):
-    """T-113 labeled outfit pack → list of {image_id, register, slots, tensors}."""
-    from PIL import Image
-
+def load_tar_data():
+    """T-113 labeled outfit pack → list of {image_id, register, slots, crop_paths}."""
     if not TAR_PATH.exists():
         raise SystemExit(f"missing {TAR_PATH} — colab upload the T-113 tar first")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -102,31 +104,39 @@ def load_tar_data(preprocess):
     outfits = []
     n_skip = 0
     for i, row in enumerate(rows):
-        tensors = []
+        paths = []
         for name in row.get("crops") or []:
             p = OUT_DIR / "crops" / name
-            if not p.exists():
+            if p.exists():
+                paths.append(str(p))
+            else:
                 n_skip += 1
-                continue
-            try:
-                img = Image.open(p).convert("RGB").resize((IMG_SIZE, IMG_SIZE), Image.BILINEAR)
-                tensors.append(preprocess(img))
-            except Exception:
-                n_skip += 1
-        if not tensors:
+        if not paths:
             continue
         outfits.append(
             {
                 "image_id": str(row.get("image_id", i)),
                 "register": row.get("register") or "__none__",
                 "slots": list(row.get("slots") or []),
-                "tensors": tensors,
+                "crop_paths": paths,
             }
         )
         if len(outfits) % 500 == 0:
-            log(f"loaded outfits={len(outfits)} skipped_crops={n_skip}")
-    log(f"data ready: {len(outfits)} outfits, {sum(len(o['tensors']) for o in outfits)} crops ({n_skip} skipped)")
+            log(f"indexed outfits={len(outfits)} skipped_crops={n_skip}")
+    log(f"data ready: {len(outfits)} outfits, {sum(len(o['crop_paths']) for o in outfits)} crops ({n_skip} skipped)")
     return outfits
+
+
+def load_images(paths: list[str], preprocess, device):
+    """Preprocess crop paths into a batch tensor (on-the-fly, memory-light)."""
+    import torch
+    from PIL import Image
+
+    tensors = []
+    for p in paths:
+        img = Image.open(p).convert("RGB").resize((IMG_SIZE, IMG_SIZE), Image.BILINEAR)
+        tensors.append(preprocess(img))
+    return torch.stack(tensors).to(device)
 
 
 def split_outfits(outfits):
@@ -175,7 +185,7 @@ def inject_lora(model, rank: int, alpha: int) -> int:
     return len(targets)
 
 
-def embed_outfits(model, outfits, device):
+def embed_outfits(model, outfits, preprocess, device):
     """Outfit-level L2-normalized mean embeddings + labels (eval order)."""
     import numpy as np
     import torch
@@ -184,7 +194,7 @@ def embed_outfits(model, outfits, device):
     feats, ys, groups = [], [], []
     with torch.no_grad():
         for o in outfits:
-            batch = torch.stack(o["tensors"]).to(device)
+            batch = load_images(o["crop_paths"], preprocess, device)
             with torch.autocast(device_type="cuda", dtype=torch.float16):
                 vecs = model.visual(batch).float()
             v = vecs.mean(dim=0).cpu().numpy()
@@ -289,7 +299,7 @@ def upload_eval(blob: str, status: str = "complete") -> None:
 
 def main() -> None:
     t0 = time.time()
-    log("T-152 MobileCLIP-S1 LoRA fine-tune (T-113 labeled pack + self-distillation)")
+    log("T-152 MobileCLIP-S1 LoRA fine-tune (T-113 labeled pack + self-distillation, memory-light)")
     pip_install()
     import numpy as np
     import torch
@@ -308,30 +318,34 @@ def main() -> None:
     IMG_SIZE = int(_size[0]) if isinstance(_size, (tuple, list)) else int(_size)
     log(f"image size={IMG_SIZE}")
 
-    outfits = load_tar_data(preprocess)
+    outfits = load_tar_data()
     train_outfits, val_outfits = split_outfits(outfits)
     log(f"split: train={len(train_outfits)} val={len(val_outfits)} outfits")
 
     # Frozen baseline: register battery on held-out outfits (expect ≈ T-113's 0.6051).
-    X_base, y_base, g_base = embed_outfits(model, val_outfits, device)
+    X_base, y_base, g_base = embed_outfits(model, val_outfits, preprocess, device)
     classes = sorted(set(y_base.tolist()) - {"__none__"})
     base_register = probe_battery("baseline", classes, X_base, y_base, g_base, MIN_PER_CLASS)
     log(f"baseline register mean AUC={base_register['gate']['mean_auc_overall']} (T-113 full-pack was 0.6051)")
 
-    # Precompute frozen teacher features for train crops (self-distillation target).
-    train_items = []
-    teacher = []
+    # Flatten train crops as (path, reg_idx) + precompute frozen teacher features
+    # in path batches (float16 on CPU: 14k × 512 × 2B ≈ 14 MB).
     reg_to_idx = {r: i for i, r in enumerate(REGISTERS)}
+    train_items = []
+    for o in train_outfits:
+        ri = reg_to_idx.get(o["register"], -1)
+        for p in o["crop_paths"]:
+            train_items.append((p, ri))
+    teacher = torch.empty((len(train_items), 512), dtype=torch.float16)
     with torch.no_grad():
-        for o in train_outfits:
-            ri = reg_to_idx.get(o["register"], -1)
-            batch = torch.stack(o["tensors"]).to(device)
+        for b0 in range(0, len(train_items), 64):
+            chunk = train_items[b0 : b0 + 64]
+            batch = load_images([p for p, _ in chunk], preprocess, device)
             with torch.autocast(device_type="cuda", dtype=torch.float16):
                 vecs = model.visual(batch).float()
-            vecs = torch.nn.functional.normalize(vecs, dim=-1).cpu()
-            for k, t in enumerate(o["tensors"]):
-                train_items.append((t, ri))
-                teacher.append(vecs[k])
+            teacher[b0 : b0 + len(chunk)] = torch.nn.functional.normalize(vecs, dim=-1).cpu().half()
+            if (b0 // 64) % 40 == 0:
+                log(f"teacher features {b0 + len(chunk)}/{len(train_items)}")
     log(f"train crops={len(train_items)} labeled={sum(1 for _, r in train_items if r >= 0)}")
 
     # LoRA injection + register head.
@@ -354,13 +368,15 @@ def main() -> None:
     for epoch in range(EPOCHS):
         for b0 in range(0, len(order), BATCH):
             idx = order[b0 : b0 + BATCH]
-            imgs = torch.stack([train_items[i][0] for i in idx]).to(device)
+            imgs = load_images([train_items[i][0] for i in idx], preprocess, device)
             rs = torch.tensor([train_items[i][1] for i in idx], device=device)
-            t_feat = torch.stack([teacher[i] for i in idx]).to(device)
+            t_feat = teacher[idx].float().to(device)
             opt.zero_grad()
             with torch.autocast(device_type="cuda", dtype=torch.float16):
                 feats = model.visual(imgs).float()
-                loss = DISTILL_W * (1.0 - torch.nn.functional.cosine_similarity(feats, t_feat, dim=-1)).mean()
+                loss = DISTILL_W * (
+                    1.0 - torch.nn.functional.cosine_similarity(feats, t_feat, dim=-1)
+                ).mean()
                 mask = rs >= 0
                 if mask.any():
                     logits = reg_head(feats[mask])
@@ -374,15 +390,15 @@ def main() -> None:
 
     # ---- Eval: register battery + retention cosine ----
     model.eval()
-    X_ft, y_ft, g_ft = embed_outfits(model, val_outfits, device)
+    X_ft, y_ft, g_ft = embed_outfits(model, val_outfits, preprocess, device)
     ft_register = probe_battery("fine-tuned", classes, X_ft, y_ft, g_ft, MIN_PER_CLASS)
     base_auc = base_register["gate"]["mean_auc_overall"]
     ft_auc = ft_register["gate"]["mean_auc_overall"]
     ft_lift = ft_register["gate"]["mean_within_group_lift"]
     register_go = ft_auc >= 0.65 and ft_lift > 0.03 and (ft_auc - base_auc) >= 0.05
 
-    # Retention: mean cosine(frozen, fine) over held-out crops. Snapshot the
-    # LoRA B matrices, zero them (exact frozen tower), embed, restore, embed.
+    # Retention: mean cosine(frozen, fine) over held-out crops. Snapshot LoRA B,
+    # zero it (exact frozen tower), embed, restore, embed.
     saved_b = {}
     for name, mod in model.visual.named_modules():
         if mod.__class__.__name__ == "LoRALinear":
@@ -391,7 +407,7 @@ def main() -> None:
     frozen_by_outfit = []
     with torch.no_grad():
         for o in val_outfits:
-            batch = torch.stack(o["tensors"]).to(device)
+            batch = load_images(o["crop_paths"], preprocess, device)
             with torch.autocast(device_type="cuda", dtype=torch.float16):
                 frozen_by_outfit.append(
                     torch.nn.functional.normalize(model.visual(batch).float(), dim=-1).cpu()
@@ -402,7 +418,7 @@ def main() -> None:
     cos_vals = []
     with torch.no_grad():
         for k, o in enumerate(val_outfits):
-            batch = torch.stack(o["tensors"]).to(device)
+            batch = load_images(o["crop_paths"], preprocess, device)
             with torch.autocast(device_type="cuda", dtype=torch.float16):
                 fine_feat = torch.nn.functional.normalize(model.visual(batch).float(), dim=-1).cpu()
             cos_vals.extend(
@@ -415,7 +431,7 @@ def main() -> None:
     result = {
         "task": "T-152 MobileCLIP-S1 LoRA fine-tune (Option B, T-113 labeled pack)",
         "approach": f"LoRA rank={LORA_RANK} alpha={LORA_ALPHA} on {n_lora} attention linears + register head + cosine self-distillation (w={DISTILL_W}), {EPOCHS} epochs",
-        "data": {"source": "T-113 fpi_register tar (fashionpedia-train GT crops + rule-table register labels)", "outfits": len(outfits), "train": len(train_outfits), "val": len(val_outfits), "crops": sum(len(o["tensors"]) for o in outfits)},
+        "data": {"source": "T-113 fpi_register tar (fashionpedia-train GT crops + rule-table register labels)", "outfits": len(outfits), "train": len(train_outfits), "val": len(val_outfits), "crops": sum(len(o["crop_paths"]) for o in outfits)},
         "register_baseline": base_register,
         "register_finetuned": ft_register,
         "register_gate": {
