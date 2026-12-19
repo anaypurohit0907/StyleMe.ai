@@ -1015,12 +1015,16 @@ export function accessoryStatement(g: Garment): number | null {
 }
 
 /**
- * D17 consumers (reorder-nudge magnitudes, gates-safe):
- *  1. Accessory-occasion: a statement accessory (>=0.5) at a quiet occasion
+ * D17 consumers (reorder-nudge magnitudes, gates-safe). Calibration note:
+ * silhouette.coverage is the mask fraction of the FRAME — accessories sit
+ * around 0.05-0.3 (a necklace is a small object in its crop), so statement
+ * = coverage × (0.35 + 0.65·vibrancy) lands roughly 0.02-0.28; thresholds
+ * are set on that scale.
+ *  1. Accessory-occasion: a statement accessory (>=0.2) at a quiet occasion
  *     reads mismatched (-0.15); at a party, an accessory that stays quiet
- *     (<0.15) misses the moment (-0.1) — only when one exists; bare outfits
+ *     (<0.05) misses the moment (-0.1) — only when one exists; bare outfits
  *     are never punished here.
- *  2. Pop coherence: exactly one accessory, statement >=0.5, and every body
+ *  2. Pop coherence: exactly one accessory, statement >=0.2, and every body
  *     piece neutral (neutrality >=0.75) → the deliberate "one statement
  *     piece carries the look" read (+0.1). Uses vibrancy THROUGH mass as a
  *     coherence reward — never a second color-clash penalty, so no
@@ -1039,10 +1043,10 @@ export function accessoryMassAdjustment(
   const max = statements.reduce((m, x) => Math.max(m, x.s), 0);
 
   // Consumer 1: occasion fit of the loudest accessory.
-  if (QUIET_OCCASIONS.has(occasion) && max >= 0.5) {
+  if (QUIET_OCCASIONS.has(occasion) && max >= 0.2) {
     return { score: -0.15, text: "a statement piece for a quiet day" };
   }
-  if (occasion === "party" && max < 0.15) {
+  if (occasion === "party" && max < 0.05) {
     return { score: -0.1, text: "the party look could use its statement piece" };
   }
 
@@ -1050,7 +1054,7 @@ export function accessoryMassAdjustment(
   if (
     statements.length === 1 &&
     accessories.length === 1 &&
-    statements[0]!.s >= 0.5 &&
+    statements[0]!.s >= 0.2 &&
     items
       .filter((g) => ["top", "bottom", "dress", "outerwear"].includes(g.attrs.slot))
       .every((g) => (g.attrs.neutrality ?? 0) >= 0.75)
