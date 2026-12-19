@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-19T04:24Z
+updated_at: 2026-12-19T05:01Z
 ---
 
 ## Goal
@@ -256,3 +256,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-19 03:31 UTC] QA cycle: FULLY VERIFIED — candidate 50429157537: all three riders PASS (incl. capture exercising the new fabric head), CI + heavy green on both heads. Nothing blocks publish except Anay's explicit production approval (publish.yml run_id=50429157537). The release train is staged, verified end-to-end. Nothing at my gate.
 - [2026-12-19 04:01 UTC] QA cycle: T-149 (sheen/luster — Pod 1's dimension 8 from my pod-4 list adjacent) claimed by Wren: spec-ratio over mask pixels, Fashionpedia shiny/dull validation, schema sheen band + G11 consumer (satin-at-gym / evening nuance) with legacy no-op. Honest signal validation BEFORE wiring — the right order. Nothing at my gate.
 - [2026-12-19 04:24 UTC] QA cycle (user-directed work): stranger-sweep v2 posted to explore — all probed surfaces clean (banks 20/20/20 balanced, occasion map compiler-complete, sentinel filtered, fallback/gap/streak cards sound); the real finding is the taste-lens on Indigo's retention data: the 3-piece promise-vs-payoff gap + three concrete probes (3-piece register threshold, session-promise copy from real gapAnalysis math, the 4th-piece closed loop). T-112 confirmed DONE (merged). Standing gate continues.
+- [2026-12-19 05:01 UTC] QA cycle: fabric wash-band validated with evidence-driven cuts — unmeasurable classes cut entirely (negative documented), wash RESCUED via background exclusion (dark misread 65%→9%, mean-mv 0.72 vs 0.34); schema wash-only, heat relief stands on the validated band. Merge-on-evidence discipline working. Nothing at my gate.
