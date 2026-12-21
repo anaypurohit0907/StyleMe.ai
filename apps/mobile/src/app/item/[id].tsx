@@ -98,7 +98,8 @@ export default function ItemDetail() {
     }
   }
 
-  async function setStatus(status: GarmentStatus, laundry?: "in_wash" | "washed") {    if (!id) return;
+  async function setStatus(status: GarmentStatus, laundry?: "in_wash" | "washed") {
+    if (!id) return;
     setSaveError("");
     try {
       await setGarmentStatus([id], status);
