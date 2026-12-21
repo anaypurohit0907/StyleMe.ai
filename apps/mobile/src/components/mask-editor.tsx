@@ -121,7 +121,9 @@ export function MaskEditor({
   // gridSnap is the published copy the render reads, refreshed after every
   // changed stroke and undo.
   const [initGrid] = useState(() => editMask.slice());
-  const gridRef = useRef(initGrid);
+  // T-168b typecheck: undoStack yields Uint8Array<ArrayBufferLike>; keep the
+  // ref generic-compatible (TS 5.7 typed-array generics).
+  const gridRef = useRef<Uint8Array<ArrayBufferLike>>(initGrid);
   const [gridSnap, setGridSnap] = useState<Uint8Array>(editMask);
 
   const [mode, setMode] = useState<0 | 1>(initialMode === "erase" ? 0 : 1);
