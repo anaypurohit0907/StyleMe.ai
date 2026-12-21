@@ -100,7 +100,7 @@ export function SubtypePicker({
                 accessibilityRole="button"
                 accessibilityLabel={`Use custom garment type ${trimmed}`}
                 style={[s.option, { borderColor: t.line }]}>
-                <Text style={[s.optionLabel, { color: t.ink }]}>Use "{trimmed}"</Text>
+                <Text style={[s.optionLabel, { color: t.ink }]}>{`Use "${trimmed}"`}</Text>
                 <Text style={[s.optionHint, { color: t.inkFaint }]}>custom</Text>
               </Pressable>
             ) : null}
