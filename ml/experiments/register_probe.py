@@ -296,8 +296,8 @@ def main() -> None:
 
     def embed(img: Image.Image) -> np.ndarray:
         img = img.convert("RGB").resize((SIZE, SIZE), Image.BILINEAR)
+        # T-161: MobileCLIP-S1 expects raw 0..1 (no mean/std normalization).
         x = np.asarray(img, dtype=np.float32) / 255.0
-        x = (x - MEAN) / STD
         x = x.transpose(2, 0, 1)[None]
         out = sess.run(None, {in_name: x})[0][0]
         return out / (np.linalg.norm(out) + 1e-9)

@@ -23,6 +23,10 @@ function ort(): OrtModule {
 
 const SIZE = 256;
 const SUBTYPE_SIZE = 224;
+// ImageNet normalization — used ONLY by the MobileNet slot/subtype heads
+// (trained with torchvision Normalize(0.485.., 0.229..)).
+// T-161: MobileCLIP-S1 takes RAW 0..1 input (open_clip preprocess is
+// Normalize(mean=0, std=1)); clipInput() below feeds it unnormalized.
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
 
@@ -412,6 +416,83 @@ function garmentInput(img: RgbaImage, size: number): Float32Array {
   return out;
 }
 
+/**
+ * T-161: MobileCLIP-S1 input — white-composited, bbox-centred square crop,
+ * bilinear sampled, RAW 0..1 (no mean/std; open_clip preprocess is
+ * Normalize(0,0,0 / 1,1,1) + bilinear resize + center crop). The MobileNet
+ * slot/subtype heads keep using garmentInput() with ImageNet normalization.
+ */
+function whitePixel(data: Uint8Array, w: number, h: number, x: number, y: number): [number, number, number] {
+  if (x < 0 || y < 0 || x >= w || y >= h) return [255, 255, 255];
+  const i = (y * w + x) * 4;
+  const a = (data[i + 3] ?? 0) / 255;
+  return [
+    (data[i] ?? 0) * a + 255 * (1 - a),
+    (data[i + 1] ?? 0) * a + 255 * (1 - a),
+    (data[i + 2] ?? 0) * a + 255 * (1 - a),
+  ];
+}
+
+function clipInput(img: RgbaImage, size: number): Float32Array {
+  const { data, width: w, height: h, box } = img;
+  const out = new Float32Array(3 * size * size);
+  const plane = size * size;
+  if (!img.hasAlpha || !box) {
+    // JPEG fallback (no alpha): bilinear stretch of the full frame, raw 0..1.
+    for (let y = 0; y < size; y++) {
+      const fy = Math.max(0, Math.min(h - 1, ((y + 0.5) * h) / size - 0.5));
+      const y0 = Math.floor(fy);
+      const y1 = Math.min(h - 1, y0 + 1);
+      const wy = fy - y0;
+      for (let x = 0; x < size; x++) {
+        const fx = Math.max(0, Math.min(w - 1, ((x + 0.5) * w) / size - 0.5));
+        const x0 = Math.floor(fx);
+        const x1 = Math.min(w - 1, x0 + 1);
+        const wx = fx - x0;
+        const di = y * size + x;
+        for (let c = 0; c < 3; c++) {
+          const p00 = data[(y0 * w + x0) * 4 + c] ?? 0;
+          const p10 = data[(y0 * w + x1) * 4 + c] ?? 0;
+          const p01 = data[(y1 * w + x0) * 4 + c] ?? 0;
+          const p11 = data[(y1 * w + x1) * 4 + c] ?? 0;
+          const top = p00 * (1 - wx) + p10 * wx;
+          const bot = p01 * (1 - wx) + p11 * wx;
+          out[c * plane + di] = (top * (1 - wy) + bot * wy) / 255;
+        }
+      }
+    }
+    return out;
+  }
+  const bw = box.x1 - box.x0 + 1;
+  const bh = box.y1 - box.y0 + 1;
+  const side = Math.max(16, Math.max(bw, bh) * 1.08);
+  const cx = (box.x0 + box.x1 + 1) / 2;
+  const cy = (box.y0 + box.y1 + 1) / 2;
+  const left = cx - side / 2;
+  const top = cy - side / 2;
+  for (let y = 0; y < size; y++) {
+    const fy = top + ((y + 0.5) * side) / size - 0.5;
+    const y0 = Math.floor(fy);
+    const wy = fy - y0;
+    for (let x = 0; x < size; x++) {
+      const fx = left + ((x + 0.5) * side) / size - 0.5;
+      const x0 = Math.floor(fx);
+      const wx = fx - x0;
+      const p00 = whitePixel(data, w, h, x0, y0);
+      const p10 = whitePixel(data, w, h, x0 + 1, y0);
+      const p01 = whitePixel(data, w, h, x0, y0 + 1);
+      const p11 = whitePixel(data, w, h, x0 + 1, y0 + 1);
+      const di = y * size + x;
+      for (let c = 0; c < 3; c++) {
+        const topv = p00[c]! * (1 - wx) + p10[c]! * wx;
+        const botv = p01[c]! * (1 - wx) + p11[c]! * wx;
+        out[c * plane + di] = (topv * (1 - wy) + botv * wy) / 255;
+      }
+    }
+  }
+  return out;
+}
+
 async function decode(uri: string): Promise<RgbaImage> {
   const bytes = await new File(uri).bytes();
   if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
@@ -531,7 +612,8 @@ class OnnxTagger implements VisionTagger {
         "tag",
         `decoded ${img.width}x${img.height} alpha=${img.hasAlpha} bbox=${img.box ? `${img.box.x0},${img.box.y0} ${img.box.x1},${img.box.y1}` : "full"} (${Date.now() - decodeStart}ms)`,
       );
-      const input = garmentInput(img, SIZE);
+      // T-161: MobileCLIP input is RAW 0..1 (not ImageNet-normalized).
+      const input = clipInput(img, SIZE);
       const tensor = new (ort().Tensor)("float32", input, [1, 3, SIZE, SIZE]);
       const out = await session.run({ pixels: tensor });
       const first = Object.values(out)[0];

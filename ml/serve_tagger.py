@@ -96,13 +96,15 @@ def apply_probe(embedding: np.ndarray, group: str) -> str | None:
 
 
 def preprocess(data_uri: str) -> tuple[np.ndarray, Image.Image]:
+    # T-161: MobileCLIP-S1 expects RAW 0..1 input (open_clip preprocess is
+    # Normalize(mean=0, std=1)); ImageNet MEAN/STD is only for the MobileNet
+    # slot/subtype heads below. Do NOT normalize here.
     if "," not in data_uri:
         raise ValueError("expected data URI")
     raw = base64.b64decode(data_uri.split(",", 1)[1])
     im = Image.open(io.BytesIO(raw)).convert("RGB")
-    small = im.resize((SIZE, SIZE), Image.BICUBIC)
+    small = im.resize((SIZE, SIZE), Image.BILINEAR)
     arr = np.asarray(small, dtype=np.float32) / 255.0
-    arr = (arr - MEAN) / STD
     return np.transpose(arr, (2, 0, 1))[None].astype(np.float32), im
 
 

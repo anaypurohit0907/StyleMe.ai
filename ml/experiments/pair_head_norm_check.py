@@ -39,10 +39,9 @@ TAR = Path("/content/t161_pack.tar")
 OUT = Path("/content/t161_pack")
 ARTIFACT = "ml/artifacts/pair_head_norm_check.json"
 IMG = 256
-# open_clip MobileCLIP-S1 preprocess (CLIP norm) — what every trainer used.
-CLIP_MEAN = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
-CLIP_STD = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
-# onnx-tagger.ts / serve_tagger.py (current on-device path).
+# T-161: open_clip MobileCLIP-S1 preprocess is RAW 0..1 (Normalize mean=0/std=1,
+# bilinear resize 256 + center crop) — what every trainer used.
+# onnx-tagger.ts / serve_tagger.py (current on-device path) feeds ImageNet norm.
 IN_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 IN_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
@@ -115,49 +114,52 @@ def main() -> None:
     in_name = sess.get_inputs()[0].name
     log(f"providers={sess.get_providers()}")
 
-    crops = sorted({p for row in pairs for p in (row["a"], row["b"])})
-    log(f"unique crops={len(crops)}")
+    all_crops = sorted({p for row in pairs for p in (row["a"], row["b"])})
+    # ONNX model has a fixed batch dim of 1; cap crops for a bounded CPU run.
+    crops = all_crops[:600]
+    crop_set = set(crops)
+    pairs = [row for row in pairs if row["a"] in crop_set and row["b"] in crop_set]
+    log(f"unique crops={len(crops)} (of {len(all_crops)}), pairs kept={len(pairs)}")
 
-    def embed(path: Path, style: str) -> np.ndarray:
+    def make_input(path: Path, style: str) -> np.ndarray:
         img = Image.open(path).convert("RGB")
-        if style == "clip":
-            # open_clip preprocess: Resize(256, bicubic, antialias) + CenterCrop(256)
+        if style == "raw":
+            # open_clip preprocess: bilinear resize 256 + center crop 256 + ToTensor (0..1, NO norm)
             s = min(img.size)
             if s != IMG:
                 scale = IMG / s
-                img = img.resize((round(img.width * scale), round(img.height * scale)), Image.BICUBIC)
+                img = img.resize((round(img.width * scale), round(img.height * scale)), Image.BILINEAR)
             left = (img.width - IMG) // 2
             top = (img.height - IMG) // 2
             img = img.crop((left, top, left + IMG, top + IMG))
-            mean, std = CLIP_MEAN, CLIP_STD
+            x = np.asarray(img, dtype=np.float32) / 255.0
         else:
             # onnx-tagger.ts resizeRgba: nearest-neighbour stretch + ImageNet norm
             img = img.resize((IMG, IMG), Image.NEAREST)
-            mean, std = IN_MEAN, IN_STD
-        x = np.asarray(img, dtype=np.float32) / 255.0
-        x = (x - mean) / std
-        x = x.transpose(2, 0, 1)[None].astype(np.float32)
-        out = sess.run(None, {in_name: x})[0][0]
-        return out / (np.linalg.norm(out) + 1e-9)
+            x = np.asarray(img, dtype=np.float32) / 255.0
+            x = (x - IN_MEAN) / IN_STD
+        return x.transpose(2, 0, 1).astype(np.float32)
 
-    embs = {"clip": {}, "imagenet": {}}
+    embs = {"raw": {}, "imagenet": {}}
     t0 = time.time()
-    for style in ("clip", "imagenet"):
+    for style in ("raw", "imagenet"):
         for i, name in enumerate(crops):
-            embs[style][name] = embed(OUT / "crops" / name, style)
-            if (i + 1) % 400 == 0:
+            batch = make_input(OUT / "crops" / name, style)[None]
+            v = np.asarray(sess.run(None, {in_name: batch})[0][0], dtype=np.float64)
+            embs[style][name] = v / (np.linalg.norm(v) + 1e-9)
+            if (i + 1) % 100 == 0:
                 log(f"[{style}] embedded {i+1}/{len(crops)} {time.time()-t0:.0f}s")
-    cos = [float(np.dot(embs["clip"][n], embs["imagenet"][n])) for n in crops]
-    log(f"mean crop cosine clip-vs-imagenet={np.mean(cos):.4f} min={np.min(cos):.4f}")
+    cos = [float(np.dot(embs["raw"][n], embs["imagenet"][n])) for n in crops]
+    log(f"mean crop cosine raw-vs-imagenet={np.mean(cos):.4f} min={np.min(cos):.4f}")
 
     y = np.array([row["label"] for row in pairs])
     result = {
         "task": "T-161 pair-head preprocessing norm check",
         "pack": {"pairs": len(pairs), "positives": int(y.sum()), "crops": len(crops)},
-        "crop_embedding_cosine_clip_vs_imagenet": {"mean": round(float(np.mean(cos)), 4), "min": round(float(np.min(cos)), 4)},
-        "note": "weights = shipped T-141 union pair-head; pairs sampled from flywheel combined pairs (not the held-out eval split — relative comparison between norms is the signal)",
+        "crop_embedding_cosine_raw_vs_imagenet": {"mean": round(float(np.mean(cos)), 4), "min": round(float(np.min(cos)), 4)},
+        "note": "weights = shipped T-141 union pair-head; raw = open_clip/trainer contract (T-161), imagenet = current on-device path; pairs sampled from flywheel combined pairs (relative comparison is the signal)",
     }
-    for style in ("clip", "imagenet"):
+    for style in ("raw", "imagenet"):
         z = []
         for row in pairs:
             e1 = embs[style][row["a"]]
@@ -167,7 +169,7 @@ def main() -> None:
         auc = float(roc_auc_score(y, z))
         result[f"pair_head_auc_{style}_norm"] = round(auc, 4)
         log(f"pair-head AUC [{style} norm] = {auc:.4f}")
-    result["delta_imagenet_minus_clip"] = round(result["pair_head_auc_imagenet_norm"] - result["pair_head_auc_clip_norm"], 4)
+    result["delta_imagenet_minus_raw"] = round(result["pair_head_auc_imagenet_norm"] - result["pair_head_auc_raw_norm"], 4)
     blob = json.dumps(result, indent=1)
     log(blob)
     Path("/content/pair_head_norm_check.json").write_text(blob)
