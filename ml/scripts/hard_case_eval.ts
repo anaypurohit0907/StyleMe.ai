@@ -19,6 +19,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { emptyPreference, type Garment, type GarmentAttrs, type Occasion, type Slot } from "@styleme/schema";
 import { colorRule, formalityRule, hardOccasionBan, heatFormalityPenalty, occasionCompatible, occasionTastePenalty, tasteCompatible } from "../../packages/engine/src/rules";
+import { coherenceAdjustment } from "../../packages/engine/src/rules";
+import { registerPenalty } from "../../packages/engine/src/register";
 
 export const PACK_PATH = "docs/ORACLE_PACKS/hard-cases/pack.json";
 const PACK_URL = new URL("../../docs/ORACLE_PACKS/hard-cases/pack.json", import.meta.url);
@@ -27,6 +29,10 @@ export interface PackPiece {
   color: string;
   slot: string;
   formality: number;
+  /** T-181: b64 float32[512] — derived from the shipped head weights at
+   * build time (build_hard_case_pack.ts synthEmbedding*), so rows observe
+   * embedding-gated signals across head retrains. */
+  embedding?: string;
 }
 
 export interface PackCase {
@@ -70,6 +76,9 @@ export interface CaseDiagnostics {
   colorText: string;
   formalityScore: number;
   formalityText: string;
+  /** T-181: embedding-gated signals, reported for every case (0 without data). */
+  coherenceAdjust: number;
+  registerPenalty: number;
   passed: boolean;
   detail: string;
 }
@@ -94,6 +103,7 @@ export function makeItems(c: PackCase): Garment[] {
     addedAt: 0,
     lastWornAt: null,
     corrections: [],
+    ...(p.embedding ? { embedding: p.embedding } : {}),
   }));
 }
 
@@ -113,6 +123,8 @@ export function evaluateCase(c: PackCase): CaseDiagnostics {
     colorText: "",
     formalityScore: 0,
     formalityText: "",
+    coherenceAdjust: 0,
+    registerPenalty: 0,
     passed: true,
     detail: "",
   };
@@ -141,10 +153,36 @@ export function evaluateCase(c: PackCase): CaseDiagnostics {
   const color = colorRule(items, rc);
   const formality = formalityRule(items, rc);
   const colorClash = COLOR_CLASH_RE.test(color.text);
+  // T-181: the embedding-gated soft signals, evaluated on every case —
+  // legacy rows carry no embeddings and read exactly 0; the new
+  // embedding-coherence/register rows pin their composed magnitudes.
+  const coh = coherenceAdjustment(items);
+  const reg = registerPenalty(items, occasion);
 
   let passed = false;
   let detail = "";
-  if (c.expectation === "block") {
+  if (c.failureClass === "embedding-coherence-fire") {
+    // Low-coherence pairs must produce a meaningful negative adjustment —
+    // observes the pair head through the exact recommend() path.
+    passed = coh.score <= -0.05;
+    detail = `coherence=${coh.score.toFixed(3)} (need <= -0.05) text="${coh.text ?? ""}"`;
+  } else if (c.failureClass === "embedding-coherence-clean") {
+    // High-coherence pairs: no phantom penalty; classic signals stay finite.
+    passed = coh.score > -0.05 && Number.isFinite(formality.score) && !hardBan;
+    detail = `coherence=${coh.score.toFixed(3)} (need > -0.05)`;
+  } else if (c.failureClass === "embedding-register-fire") {
+    // E-W2 pin: evening-register embeddings at a hot gym fire BOTH the
+    // formality-heat rule (F-O1 class) and the register penalty — the
+    // composed stack is the number the lead's cap-vs-suspenders ruling
+    // lands on. Pass requires BOTH signals to fire.
+    passed = reg.penalty >= 0.05 && heat.penalty >= 0.5;
+    detail = `registerPen=${reg.penalty.toFixed(3)} heatPen=${heat.penalty.toFixed(3)} composed=${(reg.penalty + heat.penalty).toFixed(3)} note="${reg.note ?? ""}" — E-W2 pin`;
+  } else if (c.failureClass === "embedding-register-clean") {
+    // Minimal-register embeddings at the same context: register must stay
+    // silent — a registerScale tune that leaks noise fires here.
+    passed = reg.penalty === 0;
+    detail = `registerPen=${reg.penalty.toFixed(3)} (need 0)`;
+  } else if (c.expectation === "block") {
     passed = hardBan || !compatible || !tasteOk || taste.penalty >= 1;
     detail = `hardBan=${hardBan} compatible=${compatible} tasteOk=${tasteOk} tastePen=${taste.penalty.toFixed(2)}`;
   } else if (c.failureClass === "heat-formality") {
@@ -183,6 +221,8 @@ export function evaluateCase(c: PackCase): CaseDiagnostics {
     colorText: color.text,
     formalityScore: Math.round(formality.score * 1000) / 1000,
     formalityText: formality.text,
+    coherenceAdjust: Math.round(coh.score * 1000) / 1000,
+    registerPenalty: Math.round(reg.penalty * 1000) / 1000,
     passed,
     detail,
   };
