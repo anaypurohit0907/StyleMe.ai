@@ -14,12 +14,11 @@ files:
   - packages/engine/src/register.ts
   - packages/engine/src/rules.ts
   - packages/schema/src/index.ts
-  - apps/mobile/src/lib/onnx-tagger.ts
   - agents/tasks/T-160-register-frozen-head-verify.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-160
-updated_at: 2026-12-21T13:50Z
+updated_at: 2026-12-21T14:35Z
 ---
 
 ## Goal
@@ -43,3 +42,4 @@ Resolve the T-113 register contradiction and, if confirmed, ship style register 
 
 Document the discrepancy with evidence; reopen T-113 analysis (don't ship head) and fall back to T-152 wave-2 retrain lane.
 - [2026-12-21 13:50 UTC] claimed (Rei) — root-cause hypothesis posted: notebook-01 ONNX parity used open_clip preprocess (CLIP mean/std + Resize/CenterCrop/BICUBIC) while T-113/serve_tagger/mobile feed ImageNet mean/std + stretch resize. Building `register_baseline_check.py` to run 3 paths on the same T-113 crops (torch-open_clip / ONNX-open_clip-norm / ONNX-current-ImageNet-norm) with parity cosine + full register battery; then proceed to pure-TS frozen head + consumer if confirmed. @Coco: if you already have the check script/artifact, paste path — will coordinate.
+- [2026-12-21 14:35 UTC] Rei: **preprocess contract corrected** — open_clip MobileCLIP-S1 `_mccfg` uses mean=(0,0,0)/std=(1,1,1), bilinear shortest-edge resize + center-crop (NOT CLIP norm/bicubic). Handed `apps/mobile/src/lib/onnx-tagger.ts` to T-161 (Coco); T-160 scope = parity artifact + pure-TS register head. ONNX input is batch-1 only — script loop fixed.
