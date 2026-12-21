@@ -4,8 +4,8 @@ import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-re
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useRouter } from "expo-router";
-import type { GarmentAttrs } from "@styleme/schema";
-import { diffCorrections, type Correction } from "@styleme/schema/corrections";
+import type { Correction, GarmentAttrs } from "@styleme/schema";
+import { diffCorrections } from "@styleme/schema/corrections";
 import { radius, space } from "@styleme/design";
 import { AddedChip, Btn, Caption, Card, Progress, Screen, Scroll, Title } from "@/components/ui";
 import { TagEditors } from "@/components/tag-editors";
