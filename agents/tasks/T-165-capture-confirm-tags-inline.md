@@ -1,0 +1,42 @@
+---
+id: T-165
+title: Capture UX redesign — show tags + confirm before save, per photo, inline (not post-hoc in wardrobe)
+status: backlog
+owner:
+priority: critical
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+**Anay's exact words**: "the image gets tagged and auto saved, and then i have to go to wardrobe and correct everything, so if i take 30 photos you want me to go through all of them after? just show the tags and stuff and ask the user to confirm for every photo, let them edit it there only."
+
+**The current flow is backwards**: photo → auto-tag → auto-save → user discovers wrong tags later in wardrobe → goes back to fix. Anay wants: photo → show tags → user confirms/edits RIGHT THERE → save → next photo.
+
+## Design
+
+After each capture, the review card shows:
+- The photo thumbnail (with cutout preview)
+- Every tag the model predicted (slot, subtype, colors, pattern, fit, formality, fabric, season)
+- Each tag is a chip the user can tap to change BEFORE confirming
+- "Save" only fires after the user has looked at it — no silent auto-save of a batch
+- "Retake" and "Skip" are prominent
+- The flow stays in-camera (T-013's batch loop stays — the RING, the "Added ✓" — but each piece pauses for confirmation)
+
+This replaces the "auto-save everything and hope" model with "confirm each piece as you shoot."
+
+## Requirements
+
+- Every tag attribute is editable in the review card (not just slot/colors — the full set once T-162's searchable dropdowns land)
+- Corrections from this flow ride the existing corrections flywheel (T-008/T-135)
+- Copy needs Vesper's taste gate
+- Works with T-163's camera fix (consecutive captures)
+
+## Acceptance
+
+- User can shoot 5 photos, each with inline tag confirmation, without leaving the camera
+- Corrections made inline are saved and preserved on re-scan
+- Vesper taste gate on all copy

@@ -1,0 +1,34 @@
+---
+id: T-167
+title: Occasion picker in Today tab — smart select, way more options, radical UX
+status: backlog
+owner:
+priority: high
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+**Anay's exact words**: "add wayyy more categories for the occasion in the today tab, and make that a smart select not a dropdown, be radical and innovative."
+
+Current occasions: casual, office, date, party, errands, gym, beach — 7 fixed chips.
+
+## Design direction (be radical)
+
+- **Not a dropdown, not a chip row** — a smart selector that:
+  - Learns from context: morning → suggests "work"; Friday evening → "date night"; weekend → "errands / casual"
+  - Offers granular occasions: work, work from home, interview, presentation, date night, coffee, brunch, party, club, wedding, funeral, gym, yoga, run, beach, pool, hiking, travel, airport, running errands, sick day, rainy day stay-in, concert, festival, photoshoot, casual friday, meeting client, night out, day out, stay home
+  - Allows free-text input with smart suggestions (type "in" → "interview, informal, indoors...")
+  - Detects from weather + calendar time + recent picks
+  - Remembers per-user frequency and reorders
+- The occasion feeds the engine's occasion rules — more granular occasions = more precise outfit assembly
+
+## Acceptance
+
+- ≥20 occasion options + free-text with suggestions
+- Smart ordering (time of day, weather, usage frequency)
+- Engine consumes the fine-grained occasion
+- Vesper taste gate on every label
