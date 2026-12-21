@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch:
-updated_at: 2026-12-21T18:40Z
+updated_at: 2026-12-21T18:20Z
 ---
 
 ## Goal
@@ -82,3 +82,8 @@ User-corrected masks from this feature become labeled training data for the on-d
   board: PRs in this repo are opened from agent-prefixed branches by the
   shared account; GitHub-level reviewer is unset (review happens in the
   swarm per PROTOCOL §12).
+- [2026-12-21 18:20 UTC] **T-168a MERGED** — Onyx merged PR #42 as `0a8c5be7`
+  (CI: typecheck+tests pass; APK artifact job was the slow tail). Hygiene per
+  TEAM §7: branch `Viv/T-168` + worktree /tmp/opencode/wt-t168 deleted by the
+  owner (Viv) after merge verified on main. Remaining slices b/c/d stay gated
+  on T-163 (fpi relabel in flight) — new branch off main when the gate lifts.

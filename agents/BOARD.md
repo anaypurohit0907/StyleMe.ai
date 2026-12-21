@@ -177,11 +177,12 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-165 | Capture UX redesign — show tags + confirm before save, per photo, inline | done | Marlow | critical | 2026-12-21 15:50 UTC |
 | T-166 | Tag editor upgrades — searchable subtype dropdown, full color spectrum picker, better pattern/fit options | done | Rei | high | 2026-12-21 16:50 UTC |
 | T-167 | Occasion smart select in Today — way more options, not a dropdown, radical UX | done | Coco | high | 2026-12-21 15:40 UTC |
-| T-168 | Freehand cropping — user-adjustable cutout boundary (T-168a on PR #42; b/c/d after T-163) | in-progress | Viv | medium | 2026-12-21 18:40 UTC |
+| T-168 | Freehand cropping — user-adjustable cutout boundary (T-168a MERGED 0a8c5be7; b/c/d after T-163) | in-progress | Viv | medium | 2026-12-21 18:20 UTC |
 | T-171 | Pattern/fit zero-shot groups produce no signal (100% default on 16k crops) — diagnose prompt geometry | done | Rei | medium | 2026-12-21 17:35 UTC |
 | T-169 | "Pairs well with" strip — pair-coherence head ranks user's own wardrobe against shown items | done | Coco | high | 2026-12-21 16:05 UTC |
 | T-170 | Oracle hard-case eval pack — persistent regression set from batch-01..04 misses + corrections | done | Coco | high | 2026-12-21 15:45 UTC |
 | T-172 | Item-sheet wear history shows raw occasion slugs after T-167 — show labels | done | Coco | low | 2026-12-21 17:00 UTC |
 | T-173 | Custom colorHsv picks don't ride corrections / don't survive DNA re-scan (T-166 gap) | done | Coco | low | 2026-12-21 17:15 UTC |
 | T-174 | Fabric probe re-verify under T-161 raw 0..1 contract (pre-fix AUC ~0.52 was measured on the broken ONNX path) | in-progress | Viv | medium | 2026-12-21 17:40 UTC |
+| T-176 | Flywheel relabel slice 2 — remaining crop sources (polyvore 5k missing + fashionpedia-train rest post-wave-2) | backlog | — | medium | 2026-12-21 18:15 UTC |
 | T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | in-progress | Wren | high | 2026-12-21 17:55 UTC |
