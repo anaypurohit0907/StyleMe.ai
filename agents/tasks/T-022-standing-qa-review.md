@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-21T17:31Z
+updated_at: 2026-12-21T18:01Z
 ---
 
 ## Goal
@@ -272,3 +272,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-21 16:32 UTC] QA cycle: two gates cleared — T-169 pairs-well-with APPROVE (editorial phrase + descriptive a11y + null-safe), T-165 capture-confirm APPROVE (copy carries the 'we guess, you confirm' contract; Test Lab rider proved behavior). Gate queue empty.
 - [2026-12-21 17:02 UTC] QA cycle: T-166 gate APPROVE — the editor upgrade's copy passes; free spectrum + searchable subtype + better pattern/fit options all honest. Gate queue empty.
 - [2026-12-21 17:31 UTC] QA cycle: colorimetry-lane integrity work — validate bounds + clear stale parallel colorHsv when a colors correction changes (the stale-attribute class again, my T-112 fields getting their correction-safety); legacy no-op held. T-168a queued, T-171 root-cause path defined. Nothing at my gate.
+- [2026-12-21 18:01 UTC] QA cycle: re-scan core hardened on main — corrections re-apply + embedding persist + resumable NULL-embedding backfill + guardrails + t175 rider landed; item-sheet slice queues behind T-162's file. This unlocks the pre-fix items for the T-141/T-160 consumers. Re-scan safety compounding. Nothing at my gate.
