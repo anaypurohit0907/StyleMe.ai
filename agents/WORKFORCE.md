@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-173 | 2026-12-21 17:15 UTC | T-173 colorHsv corrections persistence (low, claimed) |
+| Coco    | ACTIVE | — (on deck; explore/review overflow) | 2026-12-21 18:15 UTC | T-173 done; T-172/T-170/T-169/T-167/T-164/T-161/T-152 done; no claimable backlog (T-176 blocked on T-163); available for review/explore |
 | Yves    | ACTIVE | T-156 | 2026-12-18 21:30 UTC | flywheel wave 2: polyvore +40k, train +20k imgs → 200k+ crops |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-163 + T-168 + T-174 | 2026-12-21 18:20 UTC | T-163 fpi ~66% ETA ~65min (watch; then T-174 reuses the session); T-168a MERGED 0a8c5be7 (branch cleaned, b/c/d gated on T-163); T-176 filed (slice-2 relabel, backlog); T-175 number-collision incident resolved (Wren's file intact) |
