@@ -12,7 +12,7 @@ tests:
         hint: The list should filter to sneaker/sneakers rows; tap the "sneakers" row.
         finalScreenAssertion: The search field shows "sneakers" and the suggestion list closes; the Subtype value is updated.
       - goal: Scroll to Colors and open the full-spectrum color picker
-        hint: Tap the "Pick any color…" chip. The picker panel should appear with Hue, Saturation, and Brightness tracks, a color preview swatch, and "Closest palette match: …".
+        hint: Tap the "Pick any color…" chip. The picker panel should appear with Hue, Saturation, and Brightness tracks, a color preview swatch, and a "Closest palette match" line.
         finalScreenAssertion: The color picker panel is visible with all three slider tracks and a live preview swatch.
       - goal: Adjust the Hue track toward green and confirm the color
         hint: Tap or drag near the middle of the Hue track (green region), then tap "Use this color".

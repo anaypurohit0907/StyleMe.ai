@@ -12,5 +12,5 @@ tests:
         hint: Tap "Add to wardrobe" in the footer (no scrolling needed). Wait for the camera screen to return.
         finalScreenAssertion: The camera screen returns with the capture progress advanced; no error message.
       - goal: Take a second photo and confirm the compact review + sticky footer are still the default
-        hint: Tap Capture once and wait for the review card. This is the shot-30-of-30 check: the summary and Save/Retake/Skip footer must be visible without scrolling again.
+        hint: Tap Capture once and wait for the review card. This is the shot-30-of-30 check — the summary and Save/Retake/Skip footer must be visible without scrolling again.
         finalScreenAssertion: The compact summary, "Edit tags" button, and sticky "Add to wardrobe"/"Retake"/"Skip this piece" footer are visible without scrolling; then tap "Skip this piece" and confirm the camera returns without saving.
