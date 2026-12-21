@@ -212,6 +212,13 @@ def arm_fpi(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
     import kagglehub
     from PIL import Image
 
+    # Repo-established auth: kaggle.json lives on Drive (uploaded once —
+    # see ml/scripts/download_data.py setup_kaggle_auth). kagglehub honors
+    # KAGGLE_CONFIG_DIR; env KAGGLE_USERNAME/KAGGLE_KEY also work.
+    for cand in ("/content/drive/MyDrive/StyleMe",):
+        if os.path.exists(os.path.join(cand, "kaggle.json")):
+            os.environ.setdefault("KAGGLE_CONFIG_DIR", cand)
+            break
     path = kagglehub.dataset_download("paramaggarwal/fashion-product-images-small")
     base = None
     for cand in (path, os.path.join(path, "fashion-product-images-small")):
@@ -275,7 +282,20 @@ def main() -> None:
     if os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"):
         arm_fpi(by_class)
     else:
-        print("arm C (FPI): no Kaggle creds — shoe/top classes will be thin", flush=True)
+        # Fresh colab-run VMs have no Drive mount; try it non-interactively —
+        # if the CLI's OAuth carries, arm C runs; else skip gracefully.
+        try:
+            from google.colab import drive  # type: ignore
+
+            drive.mount("/content/drive", timeout_ms=8000)
+        except Exception as e:  # noqa: BLE001
+            print(f"(drive mount unavailable: {e})", flush=True)
+        if os.path.exists("/content/drive/MyDrive/StyleMe/kaggle.json") or (
+            os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY")
+        ):
+            arm_fpi(by_class)
+        else:
+            print("arm C (FPI): no Kaggle auth on VM — skipping; t-shirt/kurta/casual-shoe will be thin; arms A+B still cover ~13 classes", flush=True)
 
     kept = {c: v for c, v in by_class.items() if len(v) >= MIN_EVAL}
     labels = sorted(c for c in kept if len(kept[c]) >= MIN_TRAIN)
