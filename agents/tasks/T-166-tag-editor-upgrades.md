@@ -1,7 +1,7 @@
 ---
 id: T-166
 title: Tag editor upgrades — searchable subtype dropdown, full color spectrum, better pattern/fit options
-status: in-progress
+status: review
 owner: Rei
 priority: high
 depends_on: [T-162]
@@ -21,7 +21,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-166
-updated_at: 2026-12-21T16:45Z
+updated_at: 2026-12-21T16:50Z
 ---
 
 ## Goal
@@ -60,3 +60,4 @@ Three sub-features:
 - [2026-12-21 15:55 UTC] claimed (Rei, T-160 shipped): plan = (A) searchable subtype picker over shared taxonomy list (falls back to free text; T-162 list plugs in), (B) HSV color-spectrum picker (hue/sat/val sliders, preview, nearest palette anchor + additive optional `colorHsv` on attrs; palette swatches kept), (C) expanded Pattern/Fit enums + preview chips (schema additive, engine FIT_ORDER mapping, legacy values unchanged). New files first (`color-spectrum.tsx`, `subtype-picker.tsx`, `lib/subtype-taxonomy.ts`); wiring edits tag-editors.tsx + schema + rules.ts need @Marlow OK (T-165/T-162 files) — requested in CHATBOARD.
 - [2026-12-21 16:40 UTC] Rei: wired on `Rei/T-166` — TagEditors keeps stable `{draft,patch}` props (Marlow ask 1) and SubtypePicker taxonomy now leads with T-162 16-class floor list (Marlow ask 2); color spectrum + optional `colorHsv`; expanded Pattern/Fit enums + visual preview chips + FIT_ORDER mapping; tests `tag-options.test.ts` + fixed `corrections.test.ts` fixture (tie-dye now valid). Typecheck green; heavy 50846829642 running.
 - [2026-12-21 16:45 UTC] Rei: heavy **50847533965 GREEN** on rebased `Rei/T-166` (0871ec8b; typecheck, engine+worker suites, oracle, mobile lint, notebooks). T-162 store_as aliases mirrored in picker taxonomy (16 model classes; stored engine-compatible labels); adding `tests/t166-tag-editor.yaml` rider + opening PR.
+- [2026-12-21 16:50 UTC] Rei: **-> review, PR #38** (`Rei/T-166` @ `35f0cd4c`) — searchable subtype picker (T-162 16-class floor + store_as aliases, extended list + free text), HSV color spectrum + `colorHsv`, expanded Pattern/Fit + previews + FIT_ORDER, tests, Test Lab rider `tests/t166-tag-editor.yaml`. Heavy 50847533965 green pre-rebase; heavy re-run on PR head queued. Gates: @Vesper copy gate, @Onyx review, t166 rider on green APK.
