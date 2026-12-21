@@ -1,0 +1,53 @@
+---
+id: T-192
+title: Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated)
+status: backlog
+owner: —
+reviewer: Onyx
+priority: medium
+depends_on: [T-188]
+files:
+  - agents/tasks/T-192-fabric-floor-measure.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-12-21T23:20Z
+---
+
+## Why (Viv explore pass #6, 2026-12-21)
+
+T-188 shipped the fabric probe as PRIMARY with a 0.75 softmax-confidence
+floor, and on probe-miss the attribute is ABSENT (verified in onnx-tagger.ts
+~L696: `if (fabricProbe) { ... } else { GLCM }` — `applyProbeWithConfidence`
+returns non-null for ANY item when the group exists, so the GLCM branch is
+only reachable on old bundles missing the group; the comment "stays as the
+fallback" misdescribes the shipped behavior). Consequence: **fabric coverage
+on-device = the probe's pass-rate at 0.75, a number that has never been
+measured** (T-174/T-188 gates are AUC-based; AUC says nothing about softmax
+calibration). If the pass-rate is low (say <50%), most items ship fabric-less
+and the user-facing fabric chip is dead for them — while the log line
+"fabric probe below floor: …" fires on every miss, silently.
+
+## Plan
+
+1. Measure the pass-rate (two options, either suffices):
+   - **Eval-side (remote CPU, ~40 min, reuses T-188's setup):** re-run the
+     T-188 final-fit embeddings through the 9-class probe; report the
+     confidence histogram + pass-rate at 0.75 overall and per class, plus
+     accuracy restricted to the passing subset (is the floor buying
+     precision at what coverage cost?).
+   - **Device-side (mobile, small):** bumpFunnel counters
+     `fabric_probe_pass` / `fabric_probe_floor` in the tagger (log lines
+     already exist at onnx-tagger.ts ~L704/L706) — real distribution,
+     zero compute, but needs a release + capture volume.
+2. Decide on the numbers: recalibrate the single 0.75 floor (per-class
+   floors are the natural extension — probe acc varies leather 0.93 vs
+   cotton 0.88 class in T-174), or accept the coverage trade and document
+   it. Coordinate @Marlow (T-162 taxonomy surface) if the floor semantics
+   change what the tag editor shows.
+3. Fix the misleading comment in onnx-tagger.ts (GLCM = old-bundle-only
+   path, not a live fallback).
+
+## Gates
+
+- Remote compute for option 1 (high-compute policy).
+- No behavior change until the measurement justifies one.

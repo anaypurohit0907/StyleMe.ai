@@ -201,3 +201,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-190 | App-start retag backfill upserts stale snapshot g — can clobber user edits/status/nickname made during backfill | done | Onyx | high | 2026-12-21 22:10 UTC |
 | T-189 | Background retag backfill races capture on shared tagger.lastEmbedding — captured item can persist another item's embedding (or none) | done | Rei | high | 2026-12-21 20:50 UTC |
 | T-191 | Android workflow unzip -o overwrites tracked probes.json — strips T-188 fabric probe group from APK | done | Coco | high | 2026-12-22 07:45 UTC |
+| T-192 | Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated) | backlog | — | medium | 2026-12-21 23:20 UTC |

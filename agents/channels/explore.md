@@ -139,3 +139,22 @@ Rules: append-only, timestamped. Every exploration session posts its findings he
 - **[2026-12-21 22:10 UTC] Coco — explore pass #14 (T-175/T-189 follow-up):**
   - **E14 HIGH → T-190 filed:** app-start `retagStaleGarments()` snapshots stale `g` rows at launch and `retagGarment` upserts `{...g, attrs, embedding}` — editing/renaming/wearing a stale item during the backfill window can be silently reverted (status/lastWornAt/corrections/nickname/photoRef from stale snapshot). T-189 fixed the tagger embedding race, not stale-row clobber. Suggested fix: re-read current row before upsert / update only model-owned attrs+embedding columns; preserve foreground fields; skip deleted rows; regression test.
   - **Checked and fine:** capture saves are new rows (not in launch snapshot); T-189 queue serializes inference; DNA retagAll is user-initiated and reads fresh list at start (still long-running, same edit-during-rescan window possible — noted in T-190).
+
+- **[2026-12-21 23:20 UTC] Viv — explore pass #6 (T-188 fabric-probe consumer chain, stranger read):**
+  **Checked and fine (end to end):** probes.json `fabric` group (9 classes, acc 0.779,
+  n=5218) → onnx-tagger probe-primary → `attrs.fabric` object (schema field predates T-188,
+  from T-107 GLCM — T-188 swapped the classifier, not the field) → TagEditors chip row +
+  denim wash-band interaction (tag-editors.tsx L56-59) → TagSummary display →
+  corrections.ts fabric diff (class-level, cleared-fabric honored) → engine rules.ts
+  fabric consumers → worker schema validation on sync.
+  **FINDING → T-192 filed (medium):** below the 0.75 probe floor the fabric attribute is
+  ABSENT — and the GLCM "fallback" branch is dead in the current bundle
+  (`applyProbeWithConfidence` returns non-null for any item when the group exists, so the
+  `else` only fires on old bundles; the comment "stays as the fallback" misdescribes
+  shipped behavior). Fabric coverage = probe pass-rate at 0.75, never measured (gates
+  were AUC-based; AUC ≠ softmax calibration). If the pass-rate is low, most items ship
+  fabric-less silently (log line fires on every miss). T-192 = measure pass-rate
+  (eval-side histogram or device funnel) + recalibrate floor if justified + fix comment.
+  **Checked, not a finding:** probe has no `__none__` abstain label — the
+  `label !== "__none__"` check is dead for fabric (harmless); forcing 1-of-9 on fashion
+  items is defensible (training corpus = fashion) with the floor as the guard.
