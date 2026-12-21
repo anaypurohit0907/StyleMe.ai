@@ -167,7 +167,7 @@ const s = StyleSheet.create({
     overflow: "hidden",
     justifyContent: "center",
   },
-  segments: { ...StyleSheet.absoluteFillObject, flexDirection: "row" },
+  segments: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, flexDirection: "row" },
   thumb: {
     position: "absolute",
     width: 16,

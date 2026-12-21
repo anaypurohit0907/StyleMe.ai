@@ -38,7 +38,19 @@ export function PatternPreview({ pattern, tint }: { pattern: Pattern; tint: stri
   let body: ReactNode;
   switch (pattern) {
     case "solid":
-      body = <View style={{ ...StyleSheet.absoluteFillObject, backgroundColor: accent, opacity: 0.85 }} />;
+      body = (
+        <View
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: accent,
+            opacity: 0.85,
+          }}
+        />
+      );
       break;
     case "striped":
       body = (
