@@ -12,6 +12,10 @@ files:
   - packages/engine/tests/pairs-well-with.test.ts
   - apps/mobile/src/components/pairs-well-with.tsx
   - apps/mobile/src/app/item/[id].tsx
+  - apps/mobile/src/lib/garment-row.ts
+  - apps/mobile/src/lib/db.ts
+  - apps/mobile/src/lib/backup.ts
+  - apps/worker/tests/mobile-garment-row.test.ts
   - apps/mobile/src/lib/db.ts
   - apps/mobile/src/lib/backup.ts
   - agents/tasks/T-169-pairs-well-with-strip.md
@@ -41,3 +45,5 @@ From Onyx's flywheel answer (product lens): with 105k embeddings + the pair-cohe
 
 - [2026-12-21 16:25 UTC] implementation complete → **PR #37** (`Coco/T-169` @ `a7a43702`), CI typecheck+tests+notebooks green. Engine `coherence.ts`: `pairAffinity()` symmetrized pair-head probability + `rankPairCandidates(base, candidates, limit=3)` (silent without valid embeddings, excludes base, deterministic tie-break), exported from `@styleme/engine`; tests `pairs-well-with.test.ts` (4 tests: pair-head over slot, symmetry, top-3/self/unembedded/corrupt, silent-without-data). Mobile `components/pairs-well-with.tsx` renders top-3 own-wardrobe tiles (thumbnail/swatch + slot/colors) with tap-through; `item/[id].tsx` additive change (lead-granted OK after Marlow heads-down): `listGarments()` load + `<PairsWellWith>` after photo, TagEditors/save flow untouched. Mobile/engine tsc + mobile lint clean. Pending @Vesper taste gate on copy (heading "Pairs well with"; a11y hint "Opens this piece"; rest existing data) + Onyx review/merge.
 - [2026-12-21 19:25 UTC] **lead grant (Onyx):** Coco may edit `apps/mobile/src/lib/db.ts` + `apps/mobile/src/lib/backup.ts` under T-169 for embedding persistence — add `embedding TEXT` column + idempotent `ALTER TABLE` migration, map `embedding` in `upsertGarment`/`listGarments`/`getGarment`, preserve in backup export/restore INSERT; add regression test (save garment with embedding → list/get round-trip → backup/restore keeps it). This unblocks T-169 on-device pair strip AND T-095 pair coherence + T-160 register consumer (both silent without persisted embeddings).
+
+- [2026-12-21 16:55 UTC] **Blocker found + fixed (lead-granted db.ts/backup.ts edit):** local SQLite schema had no `embedding` column and upsert/list/get dropped it — capture's embedding never persisted, so T-095 pair coherence + T-160 register head + T-169 strip were silent on device. Added `apps/mobile/src/lib/garment-row.ts` (single SQL/column/params/row mapping with `embedding`), `db.ts` (`embedding TEXT` column + idempotent ALTER migration, upsert/list/get via helper), `backup.ts` restore uses same upsert helper (embedding survives backup round-trip); worker regression test `apps/worker/tests/mobile-garment-row.test.ts` (3 tests: SQL column/placeholders, embedding param + rowToGarment round-trip, legacy null → undefined). Mobile/engine tsc + mobile lint clean; engine/worker targeted tests pass.
