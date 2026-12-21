@@ -17,8 +17,13 @@ files:
   - agents/tasks/T-160-register-frozen-head-verify.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - ml/experiments/export_register_head_ts.py
+  - ml/artifacts/register_head.json
+  - packages/engine/src/tunables.ts
+  - packages/engine/src/index.ts
+  - packages/engine/tests/register.test.ts
 branch: Rei/T-160
-updated_at: 2026-12-21T15:05Z
+updated_at: 2026-12-21T15:30Z
 ---
 
 ## Goal
@@ -44,3 +49,4 @@ Document the discrepancy with evidence; reopen T-113 analysis (don't ship head) 
 - [2026-12-21 13:50 UTC] claimed (Rei) — root-cause hypothesis posted: notebook-01 ONNX parity used open_clip preprocess (CLIP mean/std + Resize/CenterCrop/BICUBIC) while T-113/serve_tagger/mobile feed ImageNet mean/std + stretch resize. Building `register_baseline_check.py` to run 3 paths on the same T-113 crops (torch-open_clip / ONNX-open_clip-norm / ONNX-current-ImageNet-norm) with parity cosine + full register battery; then proceed to pure-TS frozen head + consumer if confirmed. @Coco: if you already have the check script/artifact, paste path — will coordinate.
 - [2026-12-21 14:35 UTC] Rei: **preprocess contract corrected** — open_clip MobileCLIP-S1 `_mccfg` uses mean=(0,0,0)/std=(1,1,1), bilinear shortest-edge resize + center-crop (NOT CLIP norm/bicubic). Handed `apps/mobile/src/lib/onnx-tagger.ts` to T-161 (Coco); T-160 scope = parity artifact + pure-TS register head. ONNX input is batch-1 only — script loop fixed.
 - [2026-12-21 15:05 UTC] Rei: subset parity CONFIRMED (96 outfits/476 crops): torch_openclip 0.7632 AUC == onnx_openclip 0.7632, outfit cosine 1.000000; onnx_imagenet 0.5009 AUC / cosine 0.0675; onnx_clipnorm 0.4551 / 0.0677. Script updated: batch-1 ONNX loop, 4 paths, preprocess repr recorded, MIN_PER_CLASS/SAMPLE_PER_CLASS/MODES env. Full-pack 3,650-outfit run (onnx_openclip + onnx_imagenet) detached on Colab CPU, will upload artifact.
+- [2026-12-21 15:30 UTC] Rei: full-pack 3,650-outfit run relaunched with canonical fpi guard (>=30/sub>60), full labels, saves `register_embeddings_openclip.npz`; files expanded for head build (train_register_head.py, export_register_head_ts.py, register_head.json, register.ts/head weights/tunables/index/tests).
