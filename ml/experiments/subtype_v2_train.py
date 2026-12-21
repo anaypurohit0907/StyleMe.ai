@@ -346,6 +346,22 @@ def main() -> None:
             "slot_by_label": {c: SLOT_BY_PARENT[CLASSES[c][0]] for c in labels},
             "parent_by_label": {c: CLASSES[c][0] for c in labels},
             "parent_fallback": PARENT_FALLBACK,
+            # T-162 consumer audit (Viv 2026-12-21): engine rules match exact
+            # subtype strings (SMART_SHOE "heels"/"loafers"/"oxfords",
+            # ATHLETIC_BOTTOM "joggers"/"sweatpants", OCCASION_SUBTYPES
+            # "sneakers"/"running shoes" + the office "running shoes" literal).
+            # Model labels stay singular/canonical; the TAGGER stores the
+            # engine-compatible alias so every consumer keeps firing without
+            # a rules.ts PR. New fine classes with no engine consumer map to
+            # themselves (safe — sets only ADD smartness when present).
+            "store_as": {
+                "sneaker": "sneakers",
+                "heel": "heels",
+                "boot": "boots",
+                "sandal": "sandals",
+                "casual shoe": "casual shoes",
+                "midi/maxi dress": "dress",
+            },
             "acc": round(macro, 4),
             "input": [1, 3, IMG, IMG],
             "normalize": {"mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225]},
