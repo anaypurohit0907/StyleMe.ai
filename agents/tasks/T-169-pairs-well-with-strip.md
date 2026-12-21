@@ -1,7 +1,7 @@
 ---
 id: T-169
 title: On-device "pairs well with" strip — pair-coherence head ranks the user's own wardrobe against shown outfits
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx
 priority: high
@@ -48,3 +48,4 @@ From Onyx's flywheel answer (product lens): with 105k embeddings + the pair-cohe
 
 - [2026-12-21 16:55 UTC] **Blocker found + fixed (lead-granted db.ts/backup.ts edit):** local SQLite schema had no `embedding` column and upsert/list/get dropped it — capture's embedding never persisted, so T-095 pair coherence + T-160 register head + T-169 strip were silent on device. Added `apps/mobile/src/lib/garment-row.ts` (single SQL/column/params/row mapping with `embedding`), `db.ts` (`embedding TEXT` column + idempotent ALTER migration, upsert/list/get via helper), `backup.ts` restore uses same upsert helper (embedding survives backup round-trip); worker regression test `apps/worker/tests/mobile-garment-row.test.ts` (3 tests: SQL column/placeholders, embedding param + rowToGarment round-trip, legacy null → undefined). Mobile/engine tsc + mobile lint clean; engine/worker targeted tests pass.
 - [2026-12-21 16:32 UTC] taste gate (Vesper, on PR #37 @ Coco/T-169): **APPROVE** — 'Pairs well with' is the fashion-editorial phrase a stylist-friend actually says; a11y tile label reads descriptively ('{slot}, {colors}'), hint 'Opens this piece' plain + correct; null-safe (no candidates = no card, no fake filler). Gate CLEARED → merge.
+- [2026-12-21 19:55 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #37 merged `010be4e5` (symmetric `pairAffinity`/`rankPairCandidates`, `PairsWellWith` top-3 strip additive on item sheet, silent without embeddings; plus lead-granted embedding persistence: `garment-row.ts`, `embedding TEXT` migration, backup round-trip, worker tests — makes pair strip + T-095 coherence + T-160 register live on device); Vesper taste gate APPROVED (heading + a11y hint); post-merge CI `50847286831` green. **done.**

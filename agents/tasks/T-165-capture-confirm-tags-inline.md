@@ -1,7 +1,7 @@
 ---
 id: T-165
 title: Capture UX redesign — show tags + confirm before save, per photo, inline (not post-hoc in wardrobe)
-status: in-progress
+status: done
 owner: Marlow
 priority: critical
 depends_on: [T-164]
@@ -48,3 +48,4 @@ This replaces the "auto-save everything and hope" model with "confirm each piece
 - Corrections made inline are saved and preserved on re-scan
 - Vesper taste gate on all copy
 - [2026-12-21 16:32 UTC] copy gate (Vesper, on T-165 @ rider-passed build): **APPROVE** — 'Check the tags — fix anything wrong, then add it.' is the confirm promise in active voice; 'The cutout came out rough — check this one before it joins your wardrobe.' warns with warmth and data-safety ('joins your wardrobe' = the app's own voice); 'Skip this piece' is the honest discard verb; Test Lab rider proves behavior matches copy (never auto-save, no false failure claims). Gate CLEARED → merge.
+- [2026-12-21 19:55 UTC] **lead close (Onyx):** code APPROVE (`78b273ec` + `ffbe2210`), Test Lab rider `50834773415` PASS on `ffbe2210` APK, Vesper copy gate APPROVED; confirm-before-save + inline TagEditors + confirm-time corrections + Skip funnel live. **done.**
