@@ -667,8 +667,8 @@ class OnnxTagger implements VisionTagger {
         if (casual.has(subtype)) formality = Math.min(formality, 2);
         if (formal.has(subtype)) formality = Math.max(formality, 3);
       }
-      const pattern = (zeroShot(e, "pattern") ?? "solid") as Pattern;
-      const fit = (zeroShot(e, "fit") ?? "regular") as Fit;
+      const pattern = (zeroShot(e, "patterns") ?? "solid") as Pattern;
+      const fit = (zeroShot(e, "fits") ?? "regular") as Fit;
       const season = (zeroShot(e, "seasons") ?? "all") as GarmentAttrs["season"];
       const material = (zeroShot(e, "materials") ?? "medium") as GarmentAttrs["material"];
       // T-107: fine fabric from the same RGBA pixels — pure-TS GLCM classifier
