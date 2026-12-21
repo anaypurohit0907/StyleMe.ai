@@ -8,12 +8,13 @@
  * else — a "not today" dismissal carries no negative signal, to avoid
  * punishing outfits on bad-mood days).
  */
-import type {
-  LearnEvent,
-  PreferenceVector,
-  RecommendContext,
-  ScoredOutfit,
-  Garment,
+import {
+  occasionFamily,
+  type LearnEvent,
+  type PreferenceVector,
+  type RecommendContext,
+  type ScoredOutfit,
+  type Garment,
 } from "@styleme/schema";
 
 export const EWA_ALPHA = 0.15;
@@ -80,10 +81,11 @@ export function updatePreference(prefs: PreferenceVector, ev: PickInput): Prefer
       const patterns = g.map((x) => x.attrs.pattern);
       const mixed = new Set(patterns.filter((p) => p !== "solid")).size >= 2;
       if (direction === 1) {
+        const family = occasionFamily(ev.occasion);
         const occasionWeight =
-          ev.occasion === "party" || ev.occasion === "date"
+          family === "party" || family === "date"
             ? 0.7
-            : ev.occasion === "office"
+            : family === "office"
               ? 0.3
               : 0.5;
         next.patternMixing = clamp(

@@ -6,7 +6,7 @@
  * grey, navy, tan, brown) — navy/tan/brown are "power neutrals" per
  * standard styling doctrine.
  */
-import type { ColorName, Occasion } from "@styleme/schema";
+import { occasionFamily, type ColorName, type Occasion } from "@styleme/schema";
 import { TUNABLES } from "./tunables";
 
 export interface ColorDef {
@@ -259,7 +259,7 @@ export function colorHarmony(
   const coolOther = chromatic.some(
     (c) => c !== "red" && PALETTE[c]!.temp === "cool",
   );
-  if (redAccent && coolOther && occasion !== "party") {
+  if (redAccent && coolOther && (occasion === undefined || occasionFamily(occasion) !== "party")) {
     score -= RED_ACCENT_POP_PENALTY;
     if (!notes.some((n) => n.includes("isolated warm pop"))) {
       notes.push("an isolated warm pop over a cool base");
@@ -277,7 +277,8 @@ export function colorHarmony(
     redAccent &&
     !coolOther &&
     chromatic.length === 1 &&
-    (occasion === "date" || occasion === "office")
+    occasion !== undefined &&
+    (occasionFamily(occasion) === "date" || occasionFamily(occasion) === "office")
   ) {
     score -= 0.5;
     notes.push("a red accent pop on a neutral base reads off for the occasion");
@@ -356,7 +357,8 @@ export function colorHarmony(
     notes.push("too many warm tones stacked");
   }
   if (
-    (occasion !== "party" || (unique.includes("orange") && unique.includes("red"))) &&
+    ((occasion === undefined || occasionFamily(occasion) !== "party") ||
+      (unique.includes("orange") && unique.includes("red"))) &&
     warm.length >= 2 &&
     (unique.includes("brown") || unique.includes("tan"))
   ) {
@@ -366,7 +368,7 @@ export function colorHarmony(
   // T-097 F-N4 (softened in sparse-wardrobe fix): loud complementary
   // families take a strong penalty, never disqualify. Party is the color-play
   // occasion; date allows all but teal+red (harsh enough to penalize there).
-  if (occasion !== undefined && occasion !== "party") {
+  if (occasion !== undefined && occasionFamily(occasion) !== "party") {
     const LOUD_PAIRS: [ColorName, ColorName][] = [
       ["pink", "green"],
       ["orange", "green"],
@@ -374,7 +376,7 @@ export function colorHarmony(
       ["teal", "red"],
     ];
     for (const [a, b] of LOUD_PAIRS) {
-      if (occasion === "date" && !(a === "teal" && b === "red")) continue;
+      if (occasionFamily(occasion) === "date" && !(a === "teal" && b === "red")) continue;
       if (unique.includes(a) && unique.includes(b)) {
         score -= LOUD_COMPLEMENT_PENALTY;
         notes.push(`${a} and ${b} read as a loud complementary clash`);

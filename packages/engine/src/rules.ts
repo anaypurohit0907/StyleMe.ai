@@ -5,14 +5,17 @@
  * user-facing "why" (tone-agnostic — the tone engine rewords it later).
  * A score of -Infinity is a hard disqualification.
  */
-import type {
-  ColorName,
-  FabricClass,
-  Fit,
-  Garment,
-  Occasion,
-  PreferenceVector,
-  RecommendContext,
+import {
+  OCCASION_KEYS,
+  occasionFamily,
+  type ColorName,
+  type FabricClass,
+  type Fit,
+  type Garment,
+  type Occasion,
+  type OccasionFamily,
+  type PreferenceVector,
+  type RecommendContext,
 } from "@styleme/schema";
 import { colorHarmony, reasonSentence, SLOT_MASS, type ItemColorScores } from "./color";
 import { TUNABLES } from "./tunables";
@@ -39,7 +42,10 @@ export type Rule = (items: Garment[], rc: RuleCtx) => RuleScore;
 // Occasion bands: [min, max, center]
 // ---------------------------------------------------------------------------
 
-export const OCCASION_BANDS: Record<Occasion, { min: number; max: number; center: number }> = {
+export const OCCASION_FAMILY_BANDS: Record<
+  OccasionFamily,
+  { min: number; max: number; center: number }
+> = {
   office: { min: 3, max: 5, center: 4 },
   date: { min: 2, max: 4, center: 3 },
   party: { min: 2, max: 5, center: 3.5 },
@@ -48,6 +54,17 @@ export const OCCASION_BANDS: Record<Occasion, { min: number; max: number; center
   gym: { min: 1, max: 2, center: 1.5 },
   casual: { min: 1, max: 3, center: 2 },
 };
+
+/** T-167: every fine-grained occasion inherits its family's formality band. */
+export const OCCASION_BANDS: Record<Occasion, { min: number; max: number; center: number }> =
+  Object.fromEntries(
+    OCCASION_KEYS.map((o) => [o, OCCASION_FAMILY_BANDS[occasionFamily(o)]]),
+  ) as Record<Occasion, { min: number; max: number; center: number }>;
+
+/** Human-readable occasion words for reason sentences ("work from home"). */
+function occasionWords(occasion: Occasion): string {
+  return occasion.replace(/-/g, " ");
+}
 
 // ---------------------------------------------------------------------------
 // 1. Completeness (hard)
@@ -114,6 +131,8 @@ const MOOD_FORMALITY_NUDGE: Record<string, number> = {
 
 export const formalityRule: Rule = (items, rc) => {
   const band = OCCASION_BANDS[rc.context.occasion];
+  const family = occasionFamily(rc.context.occasion);
+  const words = occasionWords(rc.context.occasion);
   // Blend occasion center with the user's learned center of gravity, plus a
   // light mood nudge — "focused" dresses up a touch, "chill" dresses down.
   const center =
@@ -156,7 +175,7 @@ export const formalityRule: Rule = (items, rc) => {
   const shoes = items.find((g) => g.attrs.slot === "shoes");
   const bottom = items.find((g) => g.attrs.slot === "bottom");
   const chasm =
-    rc.context.occasion === "office" &&
+    family === "office" &&
     !!shoes &&
     !!bottom &&
     shoes.attrs.formality <= 1 &&
@@ -167,7 +186,7 @@ export const formalityRule: Rule = (items, rc) => {
 
   // T-097 F-N2: a two-step shoe-body formality drop reads off at date
   // (batch-02 #26 borderline) — soft penalty, not candidate rejection.
-  if (rc.context.occasion === "date" && shoes) {
+  if (family === "date" && shoes) {
     const bodyItems = items.filter(
       (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
     );
@@ -193,17 +212,17 @@ export const formalityRule: Rule = (items, rc) => {
     score += TUNABLES.twistBonus;
     return {
       score,
-      text: `One deliberate twist keeps the ${rc.context.occasion} look interesting.${tasteNote}`,
+      text: `One deliberate twist keeps the ${words} look interesting.${tasteNote}`,
     };
   }
   if (chasm) {
     return {
       score,
-      text: `Sneakers with dress trousers read as a mismatch for ${rc.context.occasion}.${tasteNote}`,
+      text: `Sneakers with dress trousers read as a mismatch for ${words}.${tasteNote}`,
     };
   }
-  if (avgDev <= 0.75) return { score, text: `The formality sits right for ${rc.context.occasion}.${tasteNote}` };
-  return { score, text: `The formality leans away from ${rc.context.occasion}.${tasteNote}` };
+  if (avgDev <= 0.75) return { score, text: `The formality sits right for ${words}.${tasteNote}` };
+  return { score, text: `The formality leans away from ${words}.${tasteNote}` };
 };
 
 // ---------------------------------------------------------------------------
@@ -242,7 +261,7 @@ export const silhouetteRule: Rule = (items, rc) => {
   let s = SILHOUETTE_SCORE[key] ?? 0;
   if (key === "slim|slim") {
     // slim+slim is intentional for office/gym, loose elsewhere.
-    s = rc.context.occasion === "office" || rc.context.occasion === "gym" ? 0.3 : 0.0;
+    s = occasionFamily(rc.context.occasion) === "office" || occasionFamily(rc.context.occasion) === "gym" ? 0.3 : 0.0;
   }
   const text =
     top.attrs.fit === bottom.attrs.fit
@@ -283,7 +302,7 @@ export const patternRule: Rule = (items, rc) => {
 // ---------------------------------------------------------------------------
 
 /** Occasions where a big bright accessory reads loud. */
-const STATEMENT_QUIET: ReadonlySet<Occasion> = new Set(["office", "errands", "gym", "casual"]);
+const STATEMENT_QUIET: ReadonlySet<OccasionFamily> = new Set(["office", "errands", "gym", "casual"]);
 
 /**
  * T-150: accessory statement mass — measured cutout area × chroma. One rule
@@ -299,12 +318,13 @@ export const statementRule: Rule = (items, rc) => {
     ...items.map((g) => (g.attrs.slot === "accessory" ? g.attrs.statement ?? 0 : 0)),
   );
   if (st < 0.05) return { score: 0, text: "" };
-  if (rc.context.occasion === "party") {
+  const family = occasionFamily(rc.context.occasion);
+  if (family === "party") {
     // Evening nuance: the statement piece IS the point at a party.
     const score = Math.round(TUNABLES.statementEvening * st * 1000) / 1000;
     return { score, text: st >= 0.5 ? "The statement piece carries the party look." : "" };
   }
-  if (STATEMENT_QUIET.has(rc.context.occasion) && st > 0.5) {
+  if (STATEMENT_QUIET.has(family) && st > 0.5) {
     // Curve, not gate: scales with how far past the quiet threshold it reads.
     const score = -Math.round(TUNABLES.statementLoud * ((st - 0.5) / 0.5) * 1000) / 1000;
     return { score, text: "A big bright piece reads loud for this." };
@@ -441,7 +461,7 @@ export const weatherRule: Rule = (items, rc) => {
     const darkNeutral = items.filter((g) =>
       g.attrs.colors.some((c) => c === "black" || c === "grey" || c === "navy"),
     ).length;
-    const beachHeat = rc.context.occasion === "beach";
+    const beachHeat = occasionFamily(rc.context.occasion) === "beach";
     if (autumnal >= 2 || (beachHeat && heavyWarm >= 1 && darkNeutral >= 2)) {
       s -= TUNABLES.autumnDamp;
       if (beachHeat && heavyWarm >= 1 && darkNeutral >= 2) s -= 0.5;
@@ -463,12 +483,12 @@ export const weatherRule: Rule = (items, rc) => {
     notes.push("long or covered pieces in the heat");
   }
   if (
-    (rc.context.occasion === "beach" || rc.context.occasion === "gym") &&
+    (occasionFamily(rc.context.occasion) === "beach" || occasionFamily(rc.context.occasion) === "gym") &&
     longBody > 0 &&
     tempC < 26
   ) {
     s -= 0.2;
-    notes.push(`long or covered pieces for the ${rc.context.occasion}`);
+    notes.push(`long or covered pieces for ${occasionWords(rc.context.occasion)}`);
   }
   if (tempC < 13 && croppedBody > 0) {
     s -= 0.15;
@@ -585,15 +605,16 @@ export function shoeBottomCompatible(items: Garment[]): boolean {
  * gym/beach. Fallback relaxes only band + taste preferences.
  */
 export function hardOccasionBan(items: Garment[], occasion: Occasion): boolean {
+  const family = occasionFamily(occasion);
   let dressFormality: number | null = null;
   for (const g of items) {
     if (g.attrs.slot === "dress") dressFormality = g.attrs.formality;
   }
-  if (occasion === "gym" && dressFormality !== null) return true;
-  if (occasion === "beach" && dressFormality !== null && dressFormality > 2) return true;
+  if (family === "gym" && dressFormality !== null) return true;
+  if (family === "beach" && dressFormality !== null && dressFormality > 2) return true;
   // T-078 F4: smart shoes never belong at gym/beach, regardless of the
   // outfit's average formality (dress shoes + shorts + tee averaged in-band).
-  if (occasion === "gym" || occasion === "beach") {
+  if (family === "gym" || family === "beach") {
     const shoes = items.find((g) => g.attrs.slot === "shoes");
     if (shoes) {
       const smart = shoes.attrs.subtype
@@ -631,7 +652,7 @@ export function occasionCompatible(items: Garment[], occasion: Occasion, tempC?:
   // T-084 F-O2 (Anay batch-01 #10/#11/#32): party carries a dressed FLOOR
   // on the body look — casual shoes must not drag an f4 dress below it,
   // and a tee-and-shorts average never limps in on accessory weight.
-  if (occasion === "party") {
+  if (occasionFamily(occasion) === "party") {
     if (bodyAvg < 3) return false;
     // Sable's consensus point: Anay's #10/#11/#32 reasoning NAMED the
     // shoes — the floor is unconditional on the shoe slot too, not just
@@ -657,13 +678,14 @@ const TASTE_LOUD_PAIRS: [ColorName, ColorName][] = [
 ];
 
 function hasTasteLoudPair(items: Garment[], occasion: Occasion): boolean {
-  if (occasion === "party") return false;
+  const family = occasionFamily(occasion);
+  if (family === "party") return false;
   const colors = new Set(items.flatMap((g) => g.attrs.colors));
   return TASTE_LOUD_PAIRS.some(
     ([a, b]) =>
       colors.has(a) &&
       colors.has(b) &&
-      (occasion !== "date" || (a === "teal" && b === "red")),
+      (family !== "date" || (a === "teal" && b === "red")),
   );
 }
 
@@ -684,13 +706,14 @@ export function tasteCompatible(
   );
   const bodyAvg = body.length > 0 ? body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length : 0;
   const shoes = items.find((g) => g.attrs.slot === "shoes");
-  if (occasion === "office") {
+  const family = occasionFamily(occasion);
+  if (family === "office") {
     if (body.length > 0 && bodyAvg < 3) return false;
     if (body.length > 0 && bodyAvg > 4) return false;
     if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) return false;
   }
-  if (occasion === "casual" && body.length > 0 && bodyAvg >= 4) return false;
-  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
+  if (family === "casual" && body.length > 0 && bodyAvg >= 4) return false;
+  if (family === "errands" && tempC !== undefined && tempC >= 28) {
     for (const g of items) {
       if (
         g.attrs.formality > 2 &&
@@ -701,7 +724,7 @@ export function tasteCompatible(
     }
     if (hasTasteLoudPair(items, occasion)) return false;
   }
-  if (occasion === "gym" || occasion === "beach") {
+  if (family === "gym" || family === "beach") {
     for (const g of items) {
       if (
         g.attrs.formality > 2 &&
@@ -732,8 +755,9 @@ export function occasionTastePenalty(
   };
   const dressyBody = body.length > 0 && bodyAvg >= 4;
   const sneakerDrag = !!shoes && dressyBody && shoes.attrs.formality <= 2 && bodyAvg - shoes.attrs.formality >= 2;
+  const family = occasionFamily(occasion);
 
-  if (occasion === "office") {
+  if (family === "office") {
     if (body.length > 0 && bodyAvg < 3) {
       penalty += (3 - bodyAvg) * 1.6;
       pushNote("too casual for the office");
@@ -751,7 +775,7 @@ export function occasionTastePenalty(
       pushNote("evening heels read too formal for the office");
     }
   }
-  if (occasion === "casual" && body.length > 0 && bodyAvg >= 4) {
+  if (family === "casual" && body.length > 0 && bodyAvg >= 4) {
     penalty += (bodyAvg - 3) * 1.6;
     pushNote("too dressy for casual");
     if (sneakerDrag) {
@@ -759,7 +783,7 @@ export function occasionTastePenalty(
       pushNote("sneakers drag a dressy body down");
     }
   }
-  if (occasion === "errands" && tempC !== undefined && tempC >= 28) {
+  if (family === "errands" && tempC !== undefined && tempC >= 28) {
     for (const g of items) {
       if (
         g.attrs.formality > 2 &&
@@ -778,14 +802,14 @@ export function occasionTastePenalty(
       pushNote("loud complementary clash for hot errands");
     }
   }
-  if (occasion === "gym" || occasion === "beach") {
+  if (family === "gym" || family === "beach") {
     for (const g of items) {
       if (
         g.attrs.formality > 2 &&
         (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress" || g.attrs.slot === "shoes")
       ) {
         penalty += (g.attrs.formality - 2) * 1.0;
-        pushNote(`dressed-up pieces for ${occasion}`);
+        pushNote(`dressed-up pieces for ${occasionWords(occasion)}`);
       }
     }
     if (sneakerDrag) {
@@ -794,7 +818,7 @@ export function occasionTastePenalty(
     }
     if (hasTasteLoudPair(items, occasion)) {
       penalty += 3.5;
-      pushNote(`loud complementary clash for ${occasion}`);
+      pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
     }
   }
   return { penalty, notes };
@@ -834,9 +858,10 @@ export function heatFormalityPenalty(
   // ramps 22→28°.
   const gymHeat = clamp01((tempC - 20) / 4);
   const beachHeat = clamp01((tempC - 22) / 6);
+  const family = occasionFamily(occasion);
 
   if (tempC >= 26) {
-    const outdoor = occasion !== "party" && occasion !== "office" && occasion !== "date";
+    const outdoor = family !== "party" && family !== "office" && family !== "date";
     for (const g of items) {
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
       if (body) {
@@ -878,7 +903,7 @@ export function heatFormalityPenalty(
   }
 
   // T-090 per-slot beach ceiling, now on the beachHeat curve (full at 28°+).
-  if (occasion === "beach" && beachHeat > 0) {
+  if (family === "beach" && beachHeat > 0) {
     for (const g of items) {
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
       if (body && g.attrs.formality > 2) {
@@ -906,7 +931,7 @@ export function heatFormalityPenalty(
   }
 
   // T-090 per-slot gym ceiling on the gymHeat curve (full at 24°+, starts >20°).
-  if (occasion === "gym" && gymHeat > 0) {
+  if (family === "gym" && gymHeat > 0) {
     for (const g of items) {
       const body = g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress";
       if (body && (g.attrs.formality > 2 || g.attrs.material === "heavy")) {
@@ -960,8 +985,9 @@ const OCCASION_SUBTYPES: Partial<Record<Occasion, Partial<Record<string, Set<str
 };
 
 export const occasionRule: Rule = (items, rc) => {
-  const table = OCCASION_SUBTYPES[rc.context.occasion];
+  const table = OCCASION_SUBTYPES[occasionFamily(rc.context.occasion)];
   if (!table) return { score: 0, text: "Nothing here is occasion-locked." };
+  const words = occasionWords(rc.context.occasion);
 
   let s = 0;
   const good: string[] = [];
@@ -980,9 +1006,9 @@ export const occasionRule: Rule = (items, rc) => {
   s = Math.max(-0.7, Math.min(0.7, s));
   const text =
     good.length > 0
-      ? `Built for ${rc.context.occasion} — ${listWords(good)} fit right in.`
+      ? `Built for ${words} — ${listWords(good)} fit right in.`
       : bad.length > 0
-        ? `Not quite ${rc.context.occasion} pieces.`
+        ? `Not quite ${words} pieces.`
         : "Nothing here is occasion-locked.";
   return { score: s, text };
 };

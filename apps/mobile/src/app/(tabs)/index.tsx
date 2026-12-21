@@ -4,15 +4,27 @@ import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated"
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useRouter } from "expo-router";
 import type { ColorName, Garment, Occasion, ScoredOutfit } from "@styleme/schema";
-import { occasionLabel, occasions, paletteSwatch, radius, space } from "@styleme/design";
-import { Btn, Caption, Card, Chip, Confirm, Display, Empty, Screen, Scroll, Title } from "@/components/ui";
+import { paletteSwatch, radius, space } from "@styleme/design";
+import { Btn, Caption, Card, Confirm, Display, Empty, Screen, Scroll, Title } from "@/components/ui";
+import { OccasionPicker } from "@/components/occasion-picker";
 import { OutfitBadge, Toast, WhyPanel } from "@/components/why-panel";
-import { bumpFunnel, listGarments, logSuggestion, logWear, metaGet, upsertGarment } from "@/lib/db";
+import { bumpFunnel, listGarments, logSuggestion, logWear, metaGet, metaSet, upsertGarment } from "@/lib/db";
 import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
 import { onAuthLocked } from "@/lib/api";
 import { useToneProfile, voice } from "@/lib/tone";
 import { errorText, logError } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
+import {
+  OCCASION_PHRASE,
+  currentClock,
+  defaultOccasion,
+  emptyHistory,
+  parseOccasionHistory,
+  parseStoredOccasion,
+  recordOccasionPick,
+  type OccasionClock,
+  type OccasionHistory,
+} from "@/lib/occasion";
 import { drain, enqueueLearn, enqueueWardrobe } from "@/lib/sync-queue";
 import {
   claimStreakCelebration,
@@ -38,17 +50,6 @@ function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-/** T-121: occasion enum → phrase that reads in a sentence ("for a casual day"). */
-const FALLBACK_OCCASION_PHRASE: Record<Occasion, string> = {
-  office: "the office",
-  casual: "a casual day",
-  date: "a date",
-  party: "a party",
-  gym: "the gym",
-  beach: "the beach",
-  errands: "errands",
-};
-
 export default function Today() {
   const router = useRouter();
   const tone = useToneProfile();
@@ -57,6 +58,8 @@ export default function Today() {
   const [garments, setGarments] = useState<Garment[]>([]);
   const [available, setAvailable] = useState<Garment[]>([]);
   const [occasion, setOccasion] = useState<Occasion>("casual");
+  const [clock, setClock] = useState<OccasionClock>({ hour: 9, weekday: 1 });
+  const [occasionHistory, setOccasionHistory] = useState<OccasionHistory>(emptyHistory);
   const [weather, setWeather] = useState<Weather>({ tempC: 18, isRaining: false });
   const [today, setToday] = useState<LocalToday | null>(null);
   const [loading, setLoading] = useState(true);
@@ -101,6 +104,16 @@ export default function Today() {
       setAvailable(free);
       const w = await getWeather();
       setWeather(w);
+      const nowClock = currentClock(w);
+      setClock(nowClock);
+      const history = parseOccasionHistory(
+        await metaGet("occasionRecent"),
+        await metaGet("occasionFreq"),
+      );
+      setOccasionHistory(history);
+      const storedOccasion = parseStoredOccasion(await metaGet("lastOccasion"));
+      const nextOccasion = storedOccasion ?? defaultOccasion(nowClock, history);
+      if (nextOccasion !== occasion) setOccasion(nextOccasion);
       setName(await metaGet("name"));
       setTarget(await sessionTargetOrNull());
       setStreak(await getWearStreak());
@@ -207,6 +220,21 @@ export default function Today() {
       logError("today", `undo-last-never-mix failed: ${errorText(err)}`);
       showToast("Couldn't undo that rule — try again. Details are in the scan log.");
     }
+  }
+
+  function chooseOccasion(next: Occasion) {
+    setOccasion(next);
+    const nextHistory = recordOccasionPick(occasionHistory, next);
+    setOccasionHistory(nextHistory);
+    void (async () => {
+      try {
+        await metaSet("lastOccasion", next);
+        await metaSet("occasionRecent", JSON.stringify(nextHistory.recent));
+        await metaSet("occasionFreq", JSON.stringify(nextHistory.freq));
+      } catch (err) {
+        logError("today", `occasion history save failed: ${errorText(err)}`);
+      }
+    })();
   }
 
   async function pick(outfit: ScoredOutfit) {
@@ -364,16 +392,12 @@ export default function Today() {
           <Btn label="Shuffle" variant="ghost" onPress={() => setSeed((x) => x + 1)} />
         </View>
 
-        <View style={s.chips}>
-          {occasions.map((o) => (
-            <Chip
-              key={o}
-              label={occasionLabel[o] ?? o}
-              selected={occasion === o}
-              onPress={() => setOccasion(o)}
-            />
-          ))}
-        </View>
+        <OccasionPicker
+          value={occasion}
+          onChange={chooseOccasion}
+          clock={clock}
+          history={occasionHistory}
+        />
 
         {today?.skippedNeverMix.map(([a, b]) => (
           <Caption key={`${a}|${b}`}>Skipped {a} + {b} combos — you said never.</Caption>
@@ -384,7 +408,7 @@ export default function Today() {
           <Caption>
             {voice("narrate_fallback", tone, "fallback").replace(
               "{occasion}",
-              FALLBACK_OCCASION_PHRASE[occasion],
+              OCCASION_PHRASE[occasion],
             )}
           </Caption>
         )}
@@ -602,7 +626,6 @@ export default function Today() {
 
 const s = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", gap: space.m },
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: space.s },
   rowBetween: { flexDirection: "row", justifyContent: "space-between" },
   thumbs: { flexDirection: "row", gap: space.s },
   thumb: { flex: 1, aspectRatio: 0.8, borderRadius: radius.sm, borderWidth: StyleSheet.hairlineWidth },
