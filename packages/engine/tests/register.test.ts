@@ -141,7 +141,7 @@ describe("T-160 style register", () => {
     }
   });
 
-  it("flows through occasionTastePenalty as a soft penalty + honest note", () => {
+  it("occasionTastePenalty is untouched by embeddings (register is a separate soft adjustment)", () => {
     const plain = [garment("t", "top"), garment("b", "bottom"), garment("s", "shoes")];
     const ath = classDirection("athleisure");
     const embedded = [
@@ -149,16 +149,41 @@ describe("T-160 style register", () => {
       garment("b", "bottom", ath),
       garment("s", "shoes", ath),
     ];
-    const read = styleRegister(embedded)!;
-    const base = occasionTastePenalty(plain, "office");
-    const withReg = occasionTastePenalty(embedded, "office");
-    expect(read.confidence).toBeGreaterThan(0.5);
-    // Deterministic: if the crafted direction's top class is penalized at
-    // office, the penalty must rise; otherwise it must stay equal.
+    expect(occasionTastePenalty(embedded, "office")).toEqual(occasionTastePenalty(plain, "office"));
+  });
+
+  it("end-to-end: recommend() surfaces a negative register reason on embedded wardrobes only", async () => {
+    const { recommend } = await import("../src/index");
+    const { emptyPreference } = await import("@styleme/schema");
+    const ath = classDirection("athleisure");
+    const mk = (id: string, slot: Garment["attrs"]["slot"], e?: Float32Array): Garment => ({
+      ...garment(id, slot, e),
+      attrs: { ...garment(id, slot, e).attrs, formality: 3 },
+    });
+    const wardrobe = [
+      mk("t", "top", ath),
+      mk("b", "bottom", ath),
+      mk("s", "shoes", ath),
+    ];
+    const ctx = {
+      occasion: "office" as const,
+      mood: "none" as const,
+      now: Date.UTC(2026, 11, 21),
+      weather: { tempC: 20, isRaining: false },
+    };
+    const res = recommend({ userId: "register-e2e", wardrobe, context: ctx, prefs: emptyPreference() });
+    expect(res.outfits.length).toBeGreaterThan(0);
+    const read = styleRegister(wardrobe)!;
     const expected = registerPenaltyFromRead(read, "office");
-    expect(withReg.penalty).toBeCloseTo(base.penalty + expected.penalty, 6);
-    if (expected.penalty > 0) {
-      expect(withReg.notes).toContain(expected.note);
-    }
+    expect(expected.penalty).toBeGreaterThan(0);
+    const withReason = res.outfits.filter((o) => o.reasons.some((r) => r.rule === "register"));
+    expect(withReason.length).toBeGreaterThan(0);
+    const reason = withReason[0]!.reasons.find((r) => r.rule === "register")!;
+    expect(reason.score).toBeLessThan(0);
+    expect(reason.text).toContain(expected.register!);
+    // Bare wardrobe (no embeddings): no register reason anywhere.
+    const bare = wardrobe.map((g) => ({ ...g, embedding: undefined }));
+    const res2 = recommend({ userId: "register-e2e-bare", wardrobe: bare, context: ctx, prefs: emptyPreference() });
+    expect(res2.outfits.every((o) => !o.reasons.some((r) => r.rule === "register"))).toBe(true);
   });
 });

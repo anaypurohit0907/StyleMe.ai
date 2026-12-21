@@ -18,7 +18,6 @@ import { colorHarmony, reasonSentence, SLOT_MASS, type ItemColorScores } from ".
 import { TUNABLES } from "./tunables";
 import { coverageLength } from "./silhouette";
 import { pairCoherence } from "./coherence";
-import { registerPenalty } from "./register";
 
 export interface RuleScore {
   score: number;
@@ -797,13 +796,6 @@ export function occasionTastePenalty(
       penalty += 3.5;
       pushNote(`loud complementary clash for ${occasion}`);
     }
-  }
-  // T-160 (D1): style-register mismatch beside the formality/color taste
-  // penalties — soft, confidence-weighted, silent without embeddings.
-  const reg = registerPenalty(items, occasion, tempC);
-  if (reg.penalty > 0) {
-    penalty += reg.penalty;
-    if (reg.note) pushNote(reg.note);
   }
   return { penalty, notes };
 }
