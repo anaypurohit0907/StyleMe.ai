@@ -379,8 +379,11 @@ export default function Capture() {
               flywheel on save. */}
           {editingTags ? (
             <>
-              <TagEditors draft={attrs} patch={patchAttrs} />
+              {/* T-185: collapse toggle stays above the editors — same spot
+                  as Edit tags — so Done editing never requires scrolling
+                  past the full ~55-control editor stack. */}
               <Btn label="Done editing" variant="ghost" onPress={() => setEditingTags(false)} />
+              <TagEditors draft={attrs} patch={patchAttrs} />
             </>
           ) : (
             <>
