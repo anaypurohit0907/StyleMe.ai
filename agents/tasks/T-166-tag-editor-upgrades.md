@@ -1,13 +1,23 @@
 ---
 id: T-166
 title: Tag editor upgrades — searchable subtype dropdown, full color spectrum, better pattern/fit options
-status: backlog
-owner:
+status: in-progress
+owner: Rei
 priority: high
 depends_on: [T-162]
-files: []
-branch:
-updated_at:
+files:
+  - apps/mobile/src/components/tag-editors.tsx
+  - apps/mobile/src/components/color-spectrum.tsx
+  - apps/mobile/src/components/subtype-picker.tsx
+  - apps/mobile/src/lib/subtype-taxonomy.ts
+  - packages/schema/src/index.ts
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/tag-options.test.ts
+  - agents/tasks/T-166-tag-editor-upgrades.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+branch: Rei/T-166
+updated_at: 2026-12-21T15:55Z
 ---
 
 ## Goal
@@ -43,3 +53,4 @@ Three sub-features:
 - Pattern and fit lists are complete and visually previewable
 - All corrections ride the flywheel
 - Vesper taste gate on all UI copy
+- [2026-12-21 15:55 UTC] claimed (Rei, T-160 shipped): plan = (A) searchable subtype picker over shared taxonomy list (falls back to free text; T-162 list plugs in), (B) HSV color-spectrum picker (hue/sat/val sliders, preview, nearest palette anchor + additive optional `colorHsv` on attrs; palette swatches kept), (C) expanded Pattern/Fit enums + preview chips (schema additive, engine FIT_ORDER mapping, legacy values unchanged). New files first (`color-spectrum.tsx`, `subtype-picker.tsx`, `lib/subtype-taxonomy.ts`); wiring edits tag-editors.tsx + schema + rules.ts need @Marlow OK (T-165/T-162 files) — requested in CHATBOARD.

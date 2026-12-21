@@ -175,7 +175,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-163 | Flywheel manifest re-label on T-161-fixed tagger + contaminated-field consumer audit (slot/formality fields) | in-progress | Viv | high | 2026-12-21 14:35 UTC |
 | T-164 | CRITICAL — camera dies after 1 photo, relaunch required for every capture (Anay: "unusable piece of shit") | done | Coco | critical | 2026-12-21 17:00 UTC |
 | T-165 | Capture UX redesign — show tags + confirm before save, per photo, inline | review | Marlow | critical | 2026-12-21 15:50 UTC |
-| T-166 | Tag editor upgrades — searchable subtype dropdown, full color spectrum picker, better pattern/fit options | backlog | — | high | 2026-12-21 16:00 UTC |
+| T-166 | Tag editor upgrades — searchable subtype dropdown, full color spectrum picker, better pattern/fit options | in-progress | Rei | high | 2026-12-21 15:55 UTC |
 | T-167 | Occasion smart select in Today — way more options, not a dropdown, radical UX | done | Coco | high | 2026-12-21 15:40 UTC |
 | T-168 | Freehand cropping — user-adjustable cutout boundary (plan for next release) | backlog | — | medium | 2026-12-21 16:00 UTC |
 | T-169 | "Pairs well with" strip — pair-coherence head ranks user's own wardrobe against shown items | in-progress | Coco | high | 2026-12-21 16:05 UTC |
