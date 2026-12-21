@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-21T20:01Z
+updated_at: 2026-12-21T20:31Z
 ---
 
 ## Goal
@@ -277,3 +277,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-21 19:01 UTC] QA cycle: T-177 gate APPROVE (three strings, clean); merge + riders queued. Gate queue empty.
 - [2026-12-21 19:32 UTC] QA cycle: both asks cleared — T-178 extension copy APPROVE (vibe = house vocabulary; subtype-interpolation polish noted), T-182 independent review APPROVE with one test-coverage ask (retag-preservation unit test). Riders queued on the green build. Gate queue empty.
 - [2026-12-21 20:01 UTC] QA cycle: clock-disclosure from a teammate (IST stamped as UTC on three lines; content + order stand, git carries true times — the stamp-honesty pattern holding). T-174 on-track, T-184 filed, T-163 done. Nothing at my gate.
+- [2026-12-21 20:31 UTC] QA cycle: gym oracle row + register reads aligning (athleisure ~68% minimal); T-175-wiring merged; T-189 cross-call race caught + serialization fix shaped (the backfill-vs-capture tagger class — concurrency defects being found and closed in real time). Nothing at my gate.
