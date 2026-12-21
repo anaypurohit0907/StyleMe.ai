@@ -14,7 +14,7 @@ files:
   - agents/tasks/T-163-flywheel-relabel-norm.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T15:58Z
+updated_at: 2026-12-21T16:33Z
 ---
 
 ## Goal
@@ -83,3 +83,30 @@ Consumers of the contaminated labels (audit, Viv 2026-12-21):
   re-provisioned, relaunched). Outputs: `ml/artifacts/flywheel_relabel_fpi.json` + `_rows.jsonl`.
   Slice 1 (`viv-t163-relabel`) still running, unaffected (loaded the pre-generalization script
   at start; same default env).
+- [2026-12-21 16:33 UTC] **SLICE 1 COMPLETE + SPLICED.** 16,275/16,275 labeled, 0 fails,
+  76 min on CPU. Contamination vs the LIVE manifest (current consumer baseline):
+  - **season 77.5%** — old values collapsed to 'cool' 95% (15,481/16,275): the double-
+    normalized embeddings produced a degenerate zero-shot argmax; fixed pipeline gives a
+    real spread (all 7,710 / warm 5,056 / cool 3,509). Genuine norm artifact.
+  - **material 69.9%** — encoder zero-shot ("materials" group). MY ERROR in the original
+    audit: I classified material as classical-CV-clean; label_crop derives it from the
+    embedding. Contaminated, now fixed.
+  - **formality 5.1%** — encoder probe + subtype clamp. Modest.
+  - **slot 5.8%** — slot is the MobileNet head output (correct contract, deterministic);
+    flips = baseline drift (live manifest/crops are post-wave-2, not T-113-era). 887/951
+    flipped crops already carried audit_reason (guardrail had flagged them). GT-slot
+    accuracy unchanged: 0.327 -> 0.324.
+  - **pattern 0% / fit 0%** — old AND new are 100% default ('solid'/'regular'): the
+    pattern/fit zero-shot groups never discriminate. Quality finding for the prompt/
+    probe design (separate task candidate).
+  - **subtype 2.6% / colors 0.5%** — correct contracts (MobileNet / classical CV); kept
+    OLD values, not spliced (drift, not fix).
+  - REPORT CAVEAT: flywheel_relabel_slice1.json's invariant_field_flips (colors/material
+    = 1.0) is VOID — my slice-1 sidecar omitted those two fields (packaging bug; the fpi
+    sidecar includes them, so the fpi report's check is valid). Corrected numbers above
+    come from a direct live-manifest join.
+  **Splice:** 16,275 rows updated IN PLACE in ml/data/flywheel/fashionpedia-train/
+  manifest.jsonl (113,340 rows; fields slot/slot_conf/slot_probe/slot_zero_shot/
+  formality/pattern/fit/season/material; colors/subtype/gt_* untouched; atomic
+  temp+rename). Local data dir is gitignored — nothing to push for the data itself.
+- [2026-12-21 16:33 UTC] fpi slice at 6,750/39,494 (17%), 0 fails, ETA ~160 min.
