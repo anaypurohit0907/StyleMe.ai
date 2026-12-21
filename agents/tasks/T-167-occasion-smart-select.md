@@ -46,3 +46,7 @@ Current occasions: casual, office, date, party, errands, gym, beach — 7 fixed 
 - Smart ordering (time of day, weather, usage frequency)
 - Engine consumes the fine-grained occasion
 - Vesper taste gate on every label
+
+## Log (append-only)
+
+- [2026-12-21 17:45 UTC] implementation complete → **PR #34** (`Coco/T-167` @ `7f2c3688`), CI typecheck+tests+notebooks green. Schema: 33-key `OCCASION_KEYS` + `OCCASION_FAMILY`/`occasionFamily()` (7 original keys unchanged, new occasions map to families: work/interview/presentation/client-meeting/funeral→office; coffee/brunch/date-night→date; night-out/club/wedding/concert/photoshoot→party; pool→beach; travel/airport→errands; yoga/run/hiking→gym; wfh/casual-friday/festival/day-out/stay-home/sick-day/rainy-day→casual). Engine rules/color/preference use family so bands, party floor, gym/beach bans, statement quiet, taste/color rules generalize; hyphenated keys humanized in reason text; new `occasion-smart-select.test.ts` (6 tests: taxonomy completeness, family parity, color parity, reason text, all 33 recommend non-empty). Mobile: `lib/occasion.ts` (synonyms, free-text resolver, context/history ranking), `components/occasion-picker.tsx` (plan composer: typeahead, Right now tiles, Recent, grouped browse), Today chip row replaced, history persisted (`lastOccasion`/`occasionRecent`/`occasionFreq`), fallback phrase uses `OCCASION_PHRASE`. Design labels for all 33. Pending: @Rei/@Marlow OK on shared schema/rules touch (asked 17:25), @Vesper taste gate on labels/copy, Onyx review/merge.
