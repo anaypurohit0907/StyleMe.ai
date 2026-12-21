@@ -114,8 +114,12 @@ def main() -> None:
     in_name = sess.get_inputs()[0].name
     log(f"providers={sess.get_providers()}")
 
-    crops = sorted({p for row in pairs for p in (row["a"], row["b"])})
-    log(f"unique crops={len(crops)}")
+    all_crops = sorted({p for row in pairs for p in (row["a"], row["b"])})
+    # ONNX model has a fixed batch dim of 1; cap crops for a bounded CPU run.
+    crops = all_crops[:600]
+    crop_set = set(crops)
+    pairs = [row for row in pairs if row["a"] in crop_set and row["b"] in crop_set]
+    log(f"unique crops={len(crops)} (of {len(all_crops)}), pairs kept={len(pairs)}")
 
     def make_input(path: Path, style: str) -> np.ndarray:
         img = Image.open(path).convert("RGB")
@@ -139,15 +143,12 @@ def main() -> None:
     embs = {"raw": {}, "imagenet": {}}
     t0 = time.time()
     for style in ("raw", "imagenet"):
-        for b0 in range(0, len(crops), 16):
-            chunk = crops[b0 : b0 + 16]
-            batch = np.stack([make_input(OUT / "crops" / name, style) for name in chunk])
-            outs = sess.run(None, {in_name: batch})[0]
-            for name, v in zip(chunk, outs):
-                v = np.asarray(v, dtype=np.float64)
-                embs[style][name] = v / (np.linalg.norm(v) + 1e-9)
-            if (b0 // 16) % 10 == 0:
-                log(f"[{style}] embedded {min(b0+16, len(crops))}/{len(crops)} {time.time()-t0:.0f}s")
+        for i, name in enumerate(crops):
+            batch = make_input(OUT / "crops" / name, style)[None]
+            v = np.asarray(sess.run(None, {in_name: batch})[0][0], dtype=np.float64)
+            embs[style][name] = v / (np.linalg.norm(v) + 1e-9)
+            if (i + 1) % 100 == 0:
+                log(f"[{style}] embedded {i+1}/{len(crops)} {time.time()-t0:.0f}s")
     cos = [float(np.dot(embs["raw"][n], embs["imagenet"][n])) for n in crops]
     log(f"mean crop cosine raw-vs-imagenet={np.mean(cos):.4f} min={np.min(cos):.4f}")
 
