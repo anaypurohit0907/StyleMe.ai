@@ -35,6 +35,7 @@ import {
   type RuleCtx,
 } from "./rules";
 import { colorHarmony, isNeutral } from "./color";
+import { registerPenalty } from "./register";
 import { exploreScore, hashSeed, mulberry32, outfitSignature, type SignatureState } from "./explore";
 
 export { DEFAULT_WEIGHTS, OCCASION_BANDS };
@@ -57,6 +58,7 @@ export * from "./color";
 export * from "./candidates";
 export * from "./rules";
 export * from "./fabric";
+export * from "./register";
 
 // ---------------------------------------------------------------------------
 // recommend()
@@ -249,6 +251,16 @@ export function recommend(input: RecommendInput): RecommendResult {
       total += coh.score;
       if (Math.abs(coh.score) >= 0.05) {
         reasons.push({ rule: "coherence", score: round3(coh.score), text: coh.text ?? "" });
+      }
+
+      // T-160 (D1): style-register mismatch penalty — soft, confidence-
+      // weighted, silent without embeddings (old wardrobes unchanged).
+      const reg = registerPenalty(items, rc.context.occasion, rc.context.weather.tempC);
+      if (reg.penalty > 0) {
+        total -= reg.penalty;
+        if (reg.penalty >= 0.05) {
+          reasons.push({ rule: "register", score: round3(-reg.penalty), text: reg.note ?? "" });
+        }
       }
 
       // Personal never-mix is already inside colorRule (-Infinity → disqualified).

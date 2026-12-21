@@ -1,0 +1,267 @@
+{
+ "task": "T-160 register baseline check \u2014 ONNX vs torch parity + preprocessing",
+ "pack": "T-113 fpi_register prep pack (3650 outfits / 16275 crops; 3345 scored after >=200/class + __none__ mask)",
+ "open_clip_preprocess": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(256, 256))\n    MaybeConvertMode()\n    MaybeToTensor()\n    Normalize(mean=(0.0, 0.0, 0.0), std=(1.0, 1.0, 1.0))\n)",
+ "paths": {
+  "torch_openclip": "open_clip MobileCLIP-S1 torch + preprocess (0/1 ToTensor, bilinear shortest-edge Resize + CenterCrop 256)",
+  "onnx_openclip": "ONNX mobileclip_s1_image.onnx fed the exact open_clip preprocess tensor (notebook-01 parity input), batch-1",
+  "onnx_imagenet": "ONNX fed T-113/mobile preprocessing (ImageNet mean/std, stretch-resize 256 BILINEAR)",
+  "onnx_clipnorm": "ONNX fed CLIP mean/std + bicubic Resize(256)+CenterCrop (earlier hypothesis control)"
+ },
+ "parity_mean_outfit_cosine": {
+  "note": "measured on 96-outfit/476-crop subset (12/class, 4 modes) \u2014 deterministic same-tensor parity; full-pack battery below reproduces torch 0.8808 on ONNX",
+  "torch_openclip_vs_onnx_openclip": 1.0,
+  "torch_openclip_vs_onnx_imagenet": 0.067529,
+  "torch_openclip_vs_onnx_clipnorm": 0.06767,
+  "onnx_openclip_vs_onnx_imagenet": 0.067529,
+  "onnx_openclip_vs_onnx_clipnorm": 0.06767,
+  "onnx_imagenet_vs_onnx_clipnorm": 0.947248
+ },
+ "batteries": {
+  "onnx_openclip_full": {
+   "n_items": 3345,
+   "min_per_class": 200,
+   "classes": {
+    "evening": {
+     "n": 400,
+     "auc_overall": 0.8406,
+     "auc_within_group": 0.6695
+    },
+    "heritage": {
+     "n": 245,
+     "auc_overall": 0.8765,
+     "auc_within_group": 0.7455
+    },
+    "minimal": {
+     "n": 400,
+     "auc_overall": 0.8992,
+     "auc_within_group": 0.6233
+    },
+    "street": {
+     "n": 400,
+     "auc_overall": 0.8742,
+     "auc_within_group": 0.6849
+    },
+    "workwear": {
+     "n": 400,
+     "auc_overall": 0.9178,
+     "auc_within_group": 0.8604
+    }
+   },
+   "gate": {
+    "mean_auc_overall": 0.8817,
+    "mean_within_group_lift": 0.2167,
+    "rule": "mean AUC>=0.65 AND within-group lift>0.03",
+    "verdict": "GO"
+   },
+   "n_outfits": 3650,
+   "n_scored": 3345
+  },
+  "subset_controls": {
+   "note": "96 outfits / 476 crops, 12 per class (MIN_PER_CLASS=5); relative ordering is the signal",
+   "torch_openclip": {
+    "n_items": 96,
+    "min_per_class": 5,
+    "classes": {
+     "athleisure": {
+      "n": 12,
+      "auc_overall": 0.8244,
+      "auc_within_group": null
+     },
+     "boho": {
+      "n": 12,
+      "auc_overall": 0.8522,
+      "auc_within_group": null
+     },
+     "evening": {
+      "n": 12,
+      "auc_overall": 0.8075,
+      "auc_within_group": null
+     },
+     "heritage": {
+      "n": 12,
+      "auc_overall": 0.627,
+      "auc_within_group": null
+     },
+     "minimal": {
+      "n": 12,
+      "auc_overall": 0.749,
+      "auc_within_group": null
+     },
+     "street": {
+      "n": 12,
+      "auc_overall": 0.5873,
+      "auc_within_group": null
+     },
+     "workwear": {
+      "n": 12,
+      "auc_overall": 0.8948,
+      "auc_within_group": null
+     }
+    },
+    "gate": {
+     "mean_auc_overall": 0.7632,
+     "mean_within_group_lift": 0.0,
+     "rule": "mean AUC>=0.65 AND within-group lift>0.03",
+     "verdict": "NO-GO"
+    },
+    "n_outfits": 96,
+    "n_scored": 96
+   },
+   "onnx_openclip": {
+    "n_items": 96,
+    "min_per_class": 5,
+    "classes": {
+     "athleisure": {
+      "n": 12,
+      "auc_overall": 0.8244,
+      "auc_within_group": null
+     },
+     "boho": {
+      "n": 12,
+      "auc_overall": 0.8522,
+      "auc_within_group": null
+     },
+     "evening": {
+      "n": 12,
+      "auc_overall": 0.8075,
+      "auc_within_group": null
+     },
+     "heritage": {
+      "n": 12,
+      "auc_overall": 0.627,
+      "auc_within_group": null
+     },
+     "minimal": {
+      "n": 12,
+      "auc_overall": 0.749,
+      "auc_within_group": null
+     },
+     "street": {
+      "n": 12,
+      "auc_overall": 0.5873,
+      "auc_within_group": null
+     },
+     "workwear": {
+      "n": 12,
+      "auc_overall": 0.8948,
+      "auc_within_group": null
+     }
+    },
+    "gate": {
+     "mean_auc_overall": 0.7632,
+     "mean_within_group_lift": 0.0,
+     "rule": "mean AUC>=0.65 AND within-group lift>0.03",
+     "verdict": "NO-GO"
+    },
+    "n_outfits": 96,
+    "n_scored": 96
+   },
+   "onnx_imagenet": {
+    "n_items": 96,
+    "min_per_class": 5,
+    "classes": {
+     "athleisure": {
+      "n": 12,
+      "auc_overall": 0.6687,
+      "auc_within_group": null
+     },
+     "boho": {
+      "n": 12,
+      "auc_overall": 0.378,
+      "auc_within_group": null
+     },
+     "evening": {
+      "n": 12,
+      "auc_overall": 0.38,
+      "auc_within_group": null
+     },
+     "heritage": {
+      "n": 12,
+      "auc_overall": 0.4663,
+      "auc_within_group": null
+     },
+     "minimal": {
+      "n": 12,
+      "auc_overall": 0.6974,
+      "auc_within_group": null
+     },
+     "street": {
+      "n": 12,
+      "auc_overall": 0.5446,
+      "auc_within_group": null
+     },
+     "workwear": {
+      "n": 12,
+      "auc_overall": 0.371,
+      "auc_within_group": null
+     }
+    },
+    "gate": {
+     "mean_auc_overall": 0.5009,
+     "mean_within_group_lift": 0.0,
+     "rule": "mean AUC>=0.65 AND within-group lift>0.03",
+     "verdict": "NO-GO"
+    },
+    "n_outfits": 96,
+    "n_scored": 96
+   },
+   "onnx_clipnorm": {
+    "n_items": 96,
+    "min_per_class": 5,
+    "classes": {
+     "athleisure": {
+      "n": 12,
+      "auc_overall": 0.5417,
+      "auc_within_group": null
+     },
+     "boho": {
+      "n": 12,
+      "auc_overall": 0.4306,
+      "auc_within_group": null
+     },
+     "evening": {
+      "n": 12,
+      "auc_overall": 0.4038,
+      "auc_within_group": null
+     },
+     "heritage": {
+      "n": 12,
+      "auc_overall": 0.5129,
+      "auc_within_group": null
+     },
+     "minimal": {
+      "n": 12,
+      "auc_overall": 0.495,
+      "auc_within_group": null
+     },
+     "street": {
+      "n": 12,
+      "auc_overall": 0.3879,
+      "auc_within_group": null
+     },
+     "workwear": {
+      "n": 12,
+      "auc_overall": 0.4137,
+      "auc_within_group": null
+     }
+    },
+    "gate": {
+     "mean_auc_overall": 0.4551,
+     "mean_within_group_lift": 0.0,
+     "rule": "mean AUC>=0.65 AND within-group lift>0.03",
+     "verdict": "NO-GO"
+    },
+    "n_outfits": 96,
+    "n_scored": 96
+   }
+  },
+  "t113_arm_b_reference": {
+   "note": "pre-fix T-113 arm-b full-pack ONNX+ImageNet battery from ml/artifacts/fpi_register_eval.json (n_scored 3345): mean AUC 0.6051 / lift 0.002 \u2014 reproduced as a preprocessing artifact",
+   "mean_auc_overall": 0.6051,
+   "mean_within_group_lift": 0.002
+  }
+ },
+ "verdict": "CONFIRMED \u2014 shipped ONNX encoder matches open_clip torch exactly when fed the real MobileCLIP preprocess (raw 0..1, bilinear shortest-edge Resize + CenterCrop 256): full-pack register battery 0.8817 AUC / 0.2167 lift (GO), matching torch 0.8808 / 0.2168. ImageNet-norm+stretch (0.5009 subset / 0.6051 full) and CLIP-norm+bicubic (0.4551 subset) are near-orthogonal to the trained embedding space (cosine ~0.067). T-113 register NO-GO was a pipeline artifact; frozen MobileCLIP-S1 reads register.",
+ "elapsed_s": 4678.0
+}
