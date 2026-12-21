@@ -38,3 +38,5 @@ __pycache__/
 !ml/artifacts/register_config_parity.json
 !ml/artifacts/flywheel_relabel_slice1.json
 !ml/artifacts/flywheel_relabel_slice1_rows.jsonl
+!ml/artifacts/register_baseline_check.json
+!ml/artifacts/register_head.json
