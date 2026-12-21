@@ -1,15 +1,21 @@
 ---
 id: T-192
 title: Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated)
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer: Onyx
 priority: medium
 depends_on: [T-188]
 files:
+  - ml/experiments/fabric_probe.py
+  - ml/artifacts/fabric_probe_floor_eval.json
+  - apps/mobile/src/lib/onnx-tagger.ts
   - agents/tasks/T-192-fabric-floor-measure.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-192
+updated_at: 2026-12-21T23:35Z
 updated_at: 2026-12-21T23:20Z
 ---
 
