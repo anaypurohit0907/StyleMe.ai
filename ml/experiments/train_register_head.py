@@ -127,7 +127,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--emb", default="/content/register_embeddings_openclip.npz")
     ap.add_argument("--out", default="/content/register_head.json")
-    ap.add_argument("--no-upload", action="store_true", default=bool(os.environ.get("NO_UPLOAD")))
+    ap.add_argument("--no-upload", action="store_true", default=os.environ.get("NO_UPLOAD", "").lower() in ("1", "true", "yes"))
     args, _ = ap.parse_known_args()
     t0 = time.time()
     data = np.load(args.emb, allow_pickle=True)

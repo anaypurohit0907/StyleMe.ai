@@ -146,7 +146,7 @@ def main() -> None:
     ap.add_argument("--sample-per-class", type=int, default=int(os.environ.get("SAMPLE_PER_CLASS", "0")), help="quick parity check: cap outfits per register class (incl __none__)")
     ap.add_argument("--min-per-class", type=int, default=int(os.environ.get("MIN_PER_CLASS", "200")))
     ap.add_argument("--modes", default=os.environ.get("MODES", "torch_openclip,onnx_openclip,onnx_imagenet,onnx_clipnorm"))
-    ap.add_argument("--no-upload", action="store_true", default=bool(os.environ.get("NO_UPLOAD")))
+    ap.add_argument("--no-upload", action="store_true", default=os.environ.get("NO_UPLOAD", "").lower() in ("1", "true", "yes"))
     args, _ = ap.parse_known_args()
     t0 = time.time()
     work = Path(args.work)
