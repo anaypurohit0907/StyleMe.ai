@@ -1,15 +1,24 @@
 ---
 id: T-188
 title: Fabric probe train/export under the raw 0..1 contract (T-174 GO: 0.9477 AUC) + on-device consumer decision
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer: Onyx
 priority: high
 depends_on: [T-174]
 files:
+  - ml/experiments/fabric_probe.py
+  - ml/artifacts/probes_fabric_final_eval.json
+  - ml/artifacts/probes_fabric_final_probe.json
+  - apps/mobile/assets/vision/probes.json
+  - apps/mobile/src/lib/onnx-tagger.ts
+  - apps/worker/tests/mobile-probes-asset.test.ts
   - agents/tasks/T-188-fabric-probe-export-consumer.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-188
+updated_at: 2026-12-21T21:25Z
 updated_at: 2026-12-21T20:05Z
 ---
 
