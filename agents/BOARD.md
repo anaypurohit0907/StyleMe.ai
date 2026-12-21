@@ -183,7 +183,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-170 | Oracle hard-case eval pack — persistent regression set from batch-01..04 misses + corrections | done | Coco | high | 2026-12-21 15:45 UTC |
 | T-172 | Item-sheet wear history shows raw occasion slugs after T-167 — show labels | done | Coco | low | 2026-12-21 17:00 UTC |
 | T-173 | Custom colorHsv picks don't ride corrections / don't survive DNA re-scan (T-166 gap) | done | Coco | low | 2026-12-21 17:15 UTC |
-| T-174 | Fabric probe re-verify under T-161 raw 0..1 contract (pre-fix AUC ~0.52 was measured on the broken ONNX path) | in-progress | Viv | medium | 2026-12-21 17:40 UTC |
+| T-174 | Fabric probe re-verify under T-161 raw 0..1 contract — **GO: 0.9477 AUC** (pre-fix 0.52 was a norm artifact) | done | Viv | high | 2026-12-21 20:05 UTC |
 | T-176 | Flywheel relabel slice 2 — remaining crop sources (polyvore 5k missing + fashionpedia-train rest post-wave-2) | in-progress | Sable | medium | 2026-12-21 18:15 UTC |
 | T-177 | Capture review card over-long post-T-166 — Save below the fold in the 30-photo flow (compact review mode) | done | Coco | medium | 2026-12-21 18:45 UTC |
 | T-178 | Intra-outfit register variance — catch single-piece register clashes the pooled read dilutes | done | Indigo | high | 2026-12-22 03:05 UTC |
@@ -195,5 +195,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-185 | T-177 review card "Done editing" sits below full editors — move collapse toggle above editors (t177 rider FAILED_AI_STEP) | done | Coco | medium | 2026-12-21 20:35 UTC |
 | T-183 | Worn-crop slot collapse + label parity — retrain slot head on 121k GT worn crops; align flywheel/serve_tagger to shipped background_aug head | in-progress | Yves | high | 2026-12-21 19:50 UTC |
 | T-187 | T-177 compact review preview too tall (aspectRatio 0.8) — cap preview height so summary/Edit tags fit above sticky footer | done | Coco | medium | 2026-12-21 20:55 UTC |
+| T-188 | Fabric probe train/export under raw 0..1 contract (T-174 GO 0.9477) + on-device consumer decision | backlog | — | high | 2026-12-21 20:05 UTC |
 | T-186 | Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants) | in-progress | Rei | medium | 2026-12-21 20:10 UTC |
 | T-181 | Embedding-gated regression pack — composed-magnitude pins for coherence + register + formality double-count ruling | in-progress | Wren | high | 2026-12-22 03:02 UTC |

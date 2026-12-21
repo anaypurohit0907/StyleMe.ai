@@ -1,0 +1,71 @@
+{
+ "n_items": 8218,
+ "class_counts": {
+  "leather": 700,
+  "denim": 700,
+  "silk": 514,
+  "wool": 558,
+  "cotton": 531,
+  "suede": 700,
+  "knit": 548,
+  "lace": 700,
+  "velvet": 178,
+  "linen": 85,
+  "chiffon": 267,
+  "canvas": 174
+ },
+ "classes": {
+  "leather": {
+   "n": 700,
+   "auc_overall": 0.9369,
+   "auc_within_slot": 0.9195
+  },
+  "denim": {
+   "n": 700,
+   "auc_overall": 0.9858,
+   "auc_within_slot": 0.9754
+  },
+  "silk": {
+   "n": 514,
+   "auc_overall": 0.905,
+   "auc_within_slot": 0.8541
+  },
+  "wool": {
+   "n": 558,
+   "auc_overall": 0.9546,
+   "auc_within_slot": 0.9273
+  },
+  "cotton": {
+   "n": 531,
+   "auc_overall": 0.8835,
+   "auc_within_slot": 0.8149
+  },
+  "suede": {
+   "n": 700,
+   "auc_overall": 0.9716,
+   "auc_within_slot": 0.9528
+  },
+  "knit": {
+   "n": 548,
+   "auc_overall": 0.9562,
+   "auc_within_slot": 0.9315
+  },
+  "lace": {
+   "n": 700,
+   "auc_overall": 0.972,
+   "auc_within_slot": 0.9765
+  },
+  "chiffon": {
+   "n": 267,
+   "auc_overall": 0.9635,
+   "auc_within_slot": 0.9177
+  }
+ },
+ "gate": {
+  "mean_auc_overall": 0.9477,
+  "mean_within_slot_lift": 0.4189,
+  "verdict": "GO",
+  "rule": "mean AUC>=0.65 AND within-slot lift>0.03 (slot-proxy guard)",
+  "elapsed_s": 2458.6
+ }
+}

@@ -43,3 +43,4 @@ __pycache__/
 !ml/artifacts/flywheel_relabel_fpi.json
 !ml/artifacts/flywheel_relabel_fpi_rows.jsonl
 !ml/artifacts/pattern_fit_signal_check.json
+!ml/artifacts/probes_fabric_eval_t174.json

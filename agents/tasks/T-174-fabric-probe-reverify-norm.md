@@ -1,7 +1,7 @@
 ---
 id: T-174
 title: Fabric probe re-verify under the T-161 raw 0..1 contract (pre-fix AUC ~0.52 measured on broken ONNX path)
-status: in-progress
+status: done
 owner: Viv
 reviewer: Onyx
 priority: medium
@@ -13,7 +13,7 @@ files:
   - .gitignore
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T18:20Z
+updated_at: 2026-12-21T20:05Z
 ---
 
 ## Why
@@ -74,3 +74,25 @@ the manifest labels — but the fabric probe's true AUC under the correct contra
   timeout-kill/resume cycle first — the script resumes from the rows file, so
   the session stays busy until truly done). Watch automation carries the
   relaunch; script `/tmp/opencode/fabric_probe.py` verified == main.
+- [2026-12-21 20:05 UTC] **VERDICT: GO — under the T-161 raw 0..1 contract the
+  fabric signal is STRONG.** Run: 8,218 items (whole Marqo/polyvore stream,
+  caps 400/class + 2,000 negatives, same as T-113 Phase A), 9 classes kept
+  (velvet 178 / linen 85 / canvas 174 below the 200 floor, reported only),
+  2,458s CPU (41 min; onnxruntime fell back CPU — no GPU on the session;
+  HF fetch unauthenticated, fine). Per-class AUC (overall / within-slot):
+  leather 0.937/0.920, denim 0.986/0.975, silk 0.905/0.854, wool 0.955/0.927,
+  cotton 0.883/0.815, suede 0.972/0.953, knit 0.956/0.932, lace 0.972/0.976,
+  chiffon 0.963/0.918. **Gate: mean AUC 0.9477 (needs ≥0.65) AND mean
+  within-slot lift 0.4189 (needs >0.03) → GO on both, by a huge margin.**
+  **Reading: T-107 Phase A's frozen "0.560 no signal" was 100% the norm
+  artifact** — the encoder carries real fabric texture signal once fed the
+  correct raw 0..1 + bilinear center-crop input; within-slot separation
+  holds (the slot-proxy guard is satisfied: no class is a slot artifact).
+  Artifact: ml/artifacts/probes_fabric_eval_t174.json (committed; gitignore
+  negation added). **GO branch → filed T-188** (train final OVR probes on
+  full data + export probes.json `fabric` group {labels, W [n][512]
+  label-major, b, acc, n} + on-device consumer decision, coordinate @Marlow
+  T-162). No zombie risk: the probe ships only if T-188's export + consumer
+  pass review.
+- [2026-12-21 20:05 UTC] `viv-t163-fpi` Colab session is now FREE (posted
+  handoff on CHATBOARD for @Sable T-176 / anyone); watch automation deleted.
