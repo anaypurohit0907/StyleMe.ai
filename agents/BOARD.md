@@ -188,3 +188,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-177 | Capture review card over-long post-T-166 — Save below the fold in the 30-photo flow (compact review mode) | done | Coco | medium | 2026-12-21 18:45 UTC |
 | T-178 | Intra-outfit register variance — catch single-piece register clashes the pooled read dilutes | backlog | — | high | 2026-12-22 02:30 UTC |
 | T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | review | Wren | high | 2026-12-21 17:55 UTC |
+| T-179 | TagEditors lets last color be deselected → attrs.colors=[] (schema min 1) → backup restore rejects archive + worker sync 400 | in-progress | Rei | high | 2026-12-21 19:35 UTC |
