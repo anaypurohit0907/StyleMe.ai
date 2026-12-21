@@ -8,15 +8,31 @@
  * review card reuses it so "confirm each piece as you shoot" edits the same
  * widgets the user already knows from the item sheet.
  */
-import { StyleSheet, TextInput, View } from "react-native";
-import { FabricClassSchema, type Fit, type GarmentAttrs, type Material, type Pattern, type Season, type Slot } from "@styleme/schema";
-import { paletteSwatch, radius, space } from "@styleme/design";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import {
+  FabricClassSchema,
+  FitSchema,
+  PatternSchema,
+  type ColorName,
+  type Fit,
+  type GarmentAttrs,
+  type Material,
+  type Pattern,
+  type Season,
+  type Slot,
+} from "@styleme/schema";
+import { paletteSwatch, space } from "@styleme/design";
 import { Caption, Card, Chip, Swatch } from "@/components/ui";
-import { useTheme } from "@/lib/theme";
+import { ColorSpectrumPicker } from "@/components/color-spectrum";
+import { SubtypePicker } from "@/components/subtype-picker";
+import { FitPreview, PatternPreview, PreviewChip } from "@/components/tag-previews";
+import { hexToRgb, rgbToHsv, type Hsv } from "@/lib/color-spectrum";
 
 export const SLOTS: Slot[] = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"];
-export const PATTERNS: Pattern[] = ["solid", "striped", "check", "floral", "graphic", "animal", "other"];
-export const FITS: Fit[] = ["slim", "regular", "relaxed", "oversized"];
+// T-166: single source = schema enums (expanded pattern/fit vocabularies).
+export const PATTERNS: Pattern[] = [...PatternSchema.options];
+export const FITS: Fit[] = [...FitSchema.options];
 export const SEASONS: Season[] = ["warm", "cool", "all"];
 export const MATERIALS: Material[] = ["light", "medium", "heavy"];
 export const FABRIC_CLASSES = FabricClassSchema.options.filter((c) => c !== "__none__");
@@ -24,18 +40,18 @@ export const COLOR_NAMES = Object.keys(paletteSwatch);
 
 const s = StyleSheet.create({
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: space.s, alignItems: "center" },
-  input: {
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: radius.md,
-    paddingHorizontal: space.m,
-    paddingVertical: space.s,
-  },
 });
 
 type Patch = (p: Partial<GarmentAttrs>) => void;
 
+/** Palette anchor hex -> HSV (for parallel colorHsv bookkeeping). */
+function hsvForAnchor(name: string): Hsv {
+  const [r, g, b] = hexToRgb(paletteSwatch[name] ?? "#000000");
+  return rgbToHsv(r, g, b);
+}
+
 export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch }): React.JSX.Element {
-  const t = useTheme();
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   /** T-159: the wash band is only valid while the fabric class is denim —
    *  moving the class off denim (or clearing it) voids the stale read.
@@ -46,9 +62,63 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
 
   function toggleColor(c: string) {
     // Verbatim item-sheet semantics: newest color wins, keep the LAST 2.
+    // T-166: keep optional colorHsv parallel when it is present.
     const has = draft.colors.includes(c as never);
-    const next = has ? draft.colors.filter((x) => x !== c) : [...draft.colors, c].slice(-2);
-    patch({ colors: next as GarmentAttrs["colors"] });
+    const baseHsv: Hsv[] | null = draft.colorHsv
+      ? draft.colorHsv.map((x) => ({ h: x.h, s: x.s, v: x.v }))
+      : null;
+    if (has) {
+      const idx = draft.colors.indexOf(c as never);
+      const next = draft.colors.filter((x) => x !== c);
+      if (baseHsv) {
+        const nextHsv = baseHsv.filter((_, i) => i !== idx);
+        patch({
+          colors: next as GarmentAttrs["colors"],
+          ...(nextHsv.length > 0 ? { colorHsv: nextHsv } : { colorHsv: undefined }),
+        });
+      } else {
+        patch({ colors: next as GarmentAttrs["colors"] });
+      }
+      return;
+    }
+    const next = [...draft.colors, c].slice(-2);
+    if (baseHsv) {
+      patch({
+        colors: next as GarmentAttrs["colors"],
+        colorHsv: [...baseHsv, hsvForAnchor(c)].slice(-2),
+      });
+    } else {
+      patch({ colors: next as GarmentAttrs["colors"] });
+    }
+  }
+
+  /** T-166: full-spectrum pick — store the precise HSV + its nearest anchor. */
+  function pickCustomColor(hsv: Hsv, anchorName: string) {
+    const anchor = anchorName as ColorName;
+    const aligned: Hsv[] = draft.colors.map((c, i) => {
+      const existing = draft.colorHsv?.[i];
+      return existing ? { h: existing.h, s: existing.s, v: existing.v } : hsvForAnchor(c);
+    });
+    const idx = draft.colors.indexOf(anchor);
+    let nextColors: string[];
+    let nextHsv: Hsv[];
+    if (idx >= 0) {
+      nextColors = [...draft.colors];
+      nextHsv = [...aligned];
+      nextHsv[idx] = hsv;
+    } else {
+      nextColors = [...draft.colors, anchor].slice(-2);
+      nextHsv = [...aligned, hsv].slice(-2);
+    }
+    patch({
+      colors: nextColors as GarmentAttrs["colors"],
+      colorHsv: nextHsv.map((x) => ({
+        h: Math.round(x.h * 10) / 10,
+        s: Math.round(x.s * 1000) / 1000,
+        v: Math.round(x.v * 1000) / 1000,
+      })),
+    });
+    setPickerOpen(false);
   }
 
   return (
@@ -75,18 +145,51 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
             />
           ))}
         </View>
+        <View style={s.wrap}>
+          <Chip
+            label={pickerOpen ? "Hide color picker" : "Pick any color…"}
+            selected={pickerOpen}
+            onPress={() => setPickerOpen((v) => !v)}
+          />
+        </View>
+        {draft.colorHsv && draft.colorHsv.length > 0 ? (
+          <Caption>Custom shade saved — outfit rules match its closest palette color.</Caption>
+        ) : null}
+        {pickerOpen ? (
+          <ColorSpectrumPicker
+            initial={draft.colorHsv?.[draft.colorHsv.length - 1]}
+            onPick={pickCustomColor}
+            onClose={() => setPickerOpen(false)}
+          />
+        ) : null}
       </Card>
 
       <Card style={{ gap: space.s }}>
-        <Caption>Pattern / fit</Caption>
+        <Caption>Pattern</Caption>
         <View style={s.wrap}>
           {PATTERNS.map((v) => (
-            <Chip key={v} label={v} selected={draft.pattern === v} onPress={() => patch({ pattern: v })} />
+            <PreviewChip
+              key={v}
+              label={v}
+              selected={draft.pattern === v}
+              onPress={() => patch({ pattern: v })}>
+              <PatternPreview
+                pattern={v}
+                tint={paletteSwatch[draft.colors[0] ?? "grey"] ?? "#808082"}
+              />
+            </PreviewChip>
           ))}
         </View>
+        <Caption>Fit</Caption>
         <View style={s.wrap}>
           {FITS.map((v) => (
-            <Chip key={v} label={v} selected={draft.fit === v} onPress={() => patch({ fit: v })} />
+            <PreviewChip
+              key={v}
+              label={v}
+              selected={draft.fit === v}
+              onPress={() => patch({ fit: v })}>
+              <FitPreview fit={v} />
+            </PreviewChip>
           ))}
         </View>
       </Card>
@@ -132,14 +235,12 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
 
       <Card style={{ gap: space.s }}>
         <Caption>Subtype</Caption>
-        <TextInput
-          value={draft.subtype ?? ""}
-          onChangeText={(v) => patch({ subtype: v.slice(0, 32) || undefined })}
-          placeholder="e.g. t-shirt, button-down, sneakers — optional"
-          placeholderTextColor={t.inkFaint}
-          accessibilityLabel="Subtype, optional"
-          style={[s.input, { backgroundColor: t.surface, borderColor: t.line, color: t.ink }]}
+        <SubtypePicker
+          value={draft.subtype}
+          onChange={(v) => patch({ subtype: v })}
+          slot={draft.slot}
         />
+        <Caption>Type to search — model classes first; anything you type is kept.</Caption>
       </Card>
 
       <Card style={{ gap: space.s }}>

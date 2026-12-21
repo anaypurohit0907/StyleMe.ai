@@ -241,7 +241,20 @@ export const formalityRule: Rule = (items, rc) => {
 // 4. Silhouette balance (top vs bottom fits)
 // ---------------------------------------------------------------------------
 
-const FIT_ORDER: Record<Fit, number> = { slim: 0, regular: 1, relaxed: 2, oversized: 3 };
+// T-166: expanded fit vocabulary maps onto the same slim→oversized axis;
+// legacy four keys keep their exact values.
+const FIT_ORDER: Record<Fit, number> = {
+  "skin-tight": -1,
+  slim: 0,
+  tailored: 0.5,
+  regular: 1,
+  relaxed: 2,
+  "wide-leg": 2,
+  loose: 2.5,
+  boxy: 3,
+  oversized: 3,
+  baggy: 3.5,
+};
 
 const SILHOUETTE_SCORE: Record<string, number> = {
   "slim|slim": 0.1,
