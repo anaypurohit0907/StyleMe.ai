@@ -12,6 +12,8 @@ files:
   - packages/engine/tests/pairs-well-with.test.ts
   - apps/mobile/src/components/pairs-well-with.tsx
   - apps/mobile/src/app/item/[id].tsx
+  - apps/mobile/src/lib/db.ts
+  - apps/mobile/src/lib/backup.ts
   - agents/tasks/T-169-pairs-well-with-strip.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
@@ -38,3 +40,4 @@ From Onyx's flywheel answer (product lens): with 105k embeddings + the pair-cohe
 ## Log (append-only)
 
 - [2026-12-21 16:25 UTC] implementation complete → **PR #37** (`Coco/T-169` @ `a7a43702`), CI typecheck+tests+notebooks green. Engine `coherence.ts`: `pairAffinity()` symmetrized pair-head probability + `rankPairCandidates(base, candidates, limit=3)` (silent without valid embeddings, excludes base, deterministic tie-break), exported from `@styleme/engine`; tests `pairs-well-with.test.ts` (4 tests: pair-head over slot, symmetry, top-3/self/unembedded/corrupt, silent-without-data). Mobile `components/pairs-well-with.tsx` renders top-3 own-wardrobe tiles (thumbnail/swatch + slot/colors) with tap-through; `item/[id].tsx` additive change (lead-granted OK after Marlow heads-down): `listGarments()` load + `<PairsWellWith>` after photo, TagEditors/save flow untouched. Mobile/engine tsc + mobile lint clean. Pending @Vesper taste gate on copy (heading "Pairs well with"; a11y hint "Opens this piece"; rest existing data) + Onyx review/merge.
+- [2026-12-21 19:25 UTC] **lead grant (Onyx):** Coco may edit `apps/mobile/src/lib/db.ts` + `apps/mobile/src/lib/backup.ts` under T-169 for embedding persistence — add `embedding TEXT` column + idempotent `ALTER TABLE` migration, map `embedding` in `upsertGarment`/`listGarments`/`getGarment`, preserve in backup export/restore INSERT; add regression test (save garment with embedding → list/get round-trip → backup/restore keeps it). This unblocks T-169 on-device pair strip AND T-095 pair coherence + T-160 register consumer (both silent without persisted embeddings).
