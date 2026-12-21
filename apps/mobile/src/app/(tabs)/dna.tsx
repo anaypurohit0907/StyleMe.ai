@@ -18,7 +18,7 @@ import { answerPoll, getPendingPoll, loadPrefs, resolveCityWeather, savePrefs, t
 import { enqueueLearningReset } from "@/lib/sync-queue";
 import { useToneProfile, voice } from "@/lib/tone";
 import { applyCorrections } from "@styleme/schema/corrections";
-import { bumpFunnel, getFunnel, listGarments, metaGet, metaSet, upsertGarment, type FunnelEvent } from "@/lib/db";
+import { bumpFunnel, getFunnel, getGarment, listGarments, metaGet, metaSet, upsertGarment, type FunnelEvent } from "@/lib/db";
 import { getVisionTagger } from "@/lib/vision";
 import { segmentGarment } from "@/lib/segment";
 import { errorText, log, logError, withTimeout } from "@/lib/pipeline-log";
@@ -146,6 +146,7 @@ export default function DNA() {
     setRetagLine("");
     const scanStart = Date.now();
     let correctionsKept = 0;
+    let skipped = 0;
     try {
       log("scan", "re-scan requested");
       const garments = await listGarments();
@@ -202,15 +203,27 @@ export default function DNA() {
           // persist it; keep the row's old embedding if the tagger produced
           // none (mock path).
           const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding ?? g.embedding;
+          // T-189-followup: the segment+tag can outlive user actions —
+          // re-read the CURRENT row before upserting or a delete gets
+          // resurrected and a concurrent edit overwritten with snapshot
+          // data. Skip deleted items; keep fresh reads only for rows that
+          // still exist.
+          const current = await getGarment(g.id);
+          if (!current) {
+            // Deleted while we tagged — never resurrect it.
+            skipped++;
+            log("scan", `${label} skipped — item deleted during re-scan`);
+            continue;
+          }
           if (g.corrections.length > 0) {
             log("scan", `${label} re-applied ${g.corrections.length} user correction(s)`);
             correctionsKept += g.corrections.length;
           }
           await upsertGarment({
-            ...g,
-            attrs,
+            ...current,
+            attrs: applyCorrections(modelAttrs, current.corrections),
             photoRef: seg.cutoutUri,
-            originalRef: g.originalRef ?? source,
+            originalRef: current.originalRef ?? source,
             ...(embedding ? { embedding } : {}),
           });
           // T-076: past-tense per item — what it checked, what changed.

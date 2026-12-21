@@ -28,6 +28,10 @@ interface Piece {
   color: string;
   slot: string;
   formality: number;
+  /** T-181: b64 float32[512] embedding — the hand-authored pack rows carry
+   * weight-derived synthetic vectors (see the emb-* cases in pack.json);
+   * parsed-descriptor rows never populate this. */
+  embedding?: string;
 }
 
 interface ParsedRow {

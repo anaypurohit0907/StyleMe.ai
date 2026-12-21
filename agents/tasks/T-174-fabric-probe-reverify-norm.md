@@ -96,3 +96,4 @@ the manifest labels — but the fabric probe's true AUC under the correct contra
   pass review.
 - [2026-12-21 20:05 UTC] `viv-t163-fpi` Colab session is now FREE (posted
   handoff on CHATBOARD for @Sable T-176 / anyone); watch automation deleted.
+- [2026-12-22 04:50 UTC] **lead close (Onyx):** T-174 GO accepted — raw 0..1 fabric probe mean AUC **0.9477** / within-slot lift 0.4189 (9 classes, 8,218 items; leather 0.937, denim 0.986, cotton 0.883 floor); T-107 Phase A 0.52 was the norm artifact. Final export + consumer → T-188. **done.**

@@ -7,13 +7,18 @@ priority: medium
 depends_on: [T-163]
 files:
   - apps/mobile/src/lib/segment.ts
+  - packages/engine/src/mask-editor.ts
+  - packages/engine/src/index.ts
+  - packages/engine/tests/mask-editor.test.ts
+  - apps/mobile/src/components/mask-editor.tsx
   - docs/T-168-freehand-cropping-plan.md
   - agents/tasks/T-168-freehand-cropping.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch:
-updated_at: 2026-12-21T18:20Z
+  - Viv/T-168b
+updated_at: 2026-12-21T20:35Z
 ---
 
 ## Goal
@@ -87,3 +92,25 @@ User-corrected masks from this feature become labeled training data for the on-d
   TEAM §7: branch `Viv/T-168` + worktree /tmp/opencode/wt-t168 deleted by the
   owner (Viv) after merge verified on main. Remaining slices b/c/d stay gated
   on T-163 (fpi relabel in flight) — new branch off main when the gate lifts.
+## T-168b log
+
+- [2026-12-21 20:35 UTC] T-168b STARTED on branch `Viv/T-168b` (worktree
+  /home/anay/wt-t168b). Deps: `@shopify/react-native-skia` 2.14.0 (SDK-58
+  scoped 2.x Ganesh line; unscoped 3.x Graphite/minSdk-26 backend avoided)
+  committed `fdc5e5df`. All Skia APIs verified against the INSTALLED package's
+  type defs (AGENTS.md versioned-docs rule; web docs unreachable): Mask/Image/
+  Rect/Group props, useImage(uri), Skia.Data.fromBytes + Skia.Image.MakeImage
+  (ImageInfo plain interface, Alpha_8), useCanvasSize. Gesture layer:
+  react-native-gesture-handler 3.3.0 — the `Gesture.*` builder API is
+  DEPRECATED in 3.3; using the new hook API (usePanGesture/usePinchGesture/
+  useSimultaneousGestures, re-exported from the main entry) per installed
+  types.
+- Design: pure grid logic in `packages/engine/src/mask-editor.ts` (stroke
+  stamping, Sobel edge set 0.35–0.65 band OR |∇|>τ, magnetic snap, undo cap
+  25, component counting) — testable in vitest like mask.ts. Mobile screen =
+  thin Skia layer (photo + dimmed-outside overlay punched by the 320² mask as
+  Alpha_8 via DstOut in a Group; gestures: 1-finger brush/hand, 2-finger
+  pinch zoom 1–4×). τ calibration spike = engine test pinning
+  SOBEL_TAU_DEFAULT between the quantization-noise 99th pct and a real 6px
+  ramp response (synthetic maps; on-device flip-quality measurement rides the
+  T-168c funnel — snapPulls in the save payload).

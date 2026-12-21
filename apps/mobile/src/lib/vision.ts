@@ -90,11 +90,52 @@ export const mockTagger: VisionTagger = {
   },
 };
 
-let active: VisionTagger = mockTagger;
+/**
+ * T-189: serialize tagger calls on one shared instance.
+ *
+ * The app-start retag backfill (T-175), DNA re-scan, and capture all share
+ * `getVisionTagger()`. OnnxTagger.tag() clears/sets `lastEmbedding` mid-call
+ * and awaits several heads before resolving; interleaved calls would both
+ * race native inference and let one call's embedding overwrite another's.
+ * A promise queue makes tag()/tagWithConfidence() strictly sequential, so a
+ * caller's snapshot of `lastEmbedding` right after its awaited call is its
+ * own embedding. `lastEmbedding` is forwarded via getter for existing
+ * readers (capture/dna/retag).
+ */
+function serializeTagger(inner: VisionTagger): VisionTagger {
+  let chain: Promise<void> = Promise.resolve();
+  const run = <T>(fn: () => Promise<T>): Promise<T> => {
+    const next = chain.then(fn, fn);
+    chain = next.then(
+      () => undefined,
+      () => undefined,
+    );
+    return next;
+  };
+  const wrapped: VisionTagger & { lastEmbedding?: string } = {
+    name: inner.name,
+    tag: (uri: string) => run(() => inner.tag(uri)),
+    ...(inner.tagWithConfidence
+      ? {
+          tagWithConfidence: (uri: string) =>
+            run(() => inner.tagWithConfidence!(uri)),
+        }
+      : {}),
+  };
+  Object.defineProperty(wrapped, "lastEmbedding", {
+    get() {
+      return (inner as { lastEmbedding?: string }).lastEmbedding;
+    },
+    enumerable: true,
+  });
+  return wrapped;
+}
+
+let active: VisionTagger = serializeTagger(mockTagger);
 
 /** Swap in the real tagger once the TFLite bundle is wired up. */
 export function setVisionTagger(t: VisionTagger): void {
-  active = t;
+  active = serializeTagger(t);
 }
 
 export function getVisionTagger(): VisionTagger {

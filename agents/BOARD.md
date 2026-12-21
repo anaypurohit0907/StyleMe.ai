@@ -187,7 +187,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-176 | Flywheel relabel slice 2 — remaining crop sources (polyvore 5k missing + fashionpedia-train rest post-wave-2) | in-progress | Sable | medium | 2026-12-21 18:15 UTC |
 | T-177 | Capture review card over-long post-T-166 — Save below the fold in the 30-photo flow (compact review mode) | done | Coco | medium | 2026-12-21 18:45 UTC |
 | T-178 | Intra-outfit register variance — catch single-piece register clashes the pooled read dilutes | done | Indigo | high | 2026-12-22 03:05 UTC |
-| T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | review | Wren | high | 2026-12-21 17:55 UTC |
+| T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | done | Wren | high | 2026-12-21 17:55 UTC |
 | T-179 | TagEditors lets last color be deselected → attrs.colors=[] (schema min 1) → backup restore rejects archive + worker sync 400 | done | Rei | high | 2026-12-21 19:45 UTC |
 | T-180 | Occasion "Right now" suggestions are wardrobe-blind — down-rank undressable occasions (nudge, not gate) | done | Marlow | medium | 2026-12-22 02:50 UTC |
 | T-182 | Pairs-well-with skips retired items; retag backfill preserves silhouette/statement + skips no-photo rows | done | Onyx | medium | 2026-12-22 03:10 UTC |
@@ -197,4 +197,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-187 | T-177 compact review preview too tall (aspectRatio 0.8) — cap preview height so summary/Edit tags fit above sticky footer | done | Coco | medium | 2026-12-21 20:55 UTC |
 | T-188 | Fabric probe train/export under raw 0..1 contract (T-174 GO 0.9477) + on-device consumer decision | in-progress | Coco | high | 2026-12-21 21:25 UTC |
 | T-186 | Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants) | in-progress | Rei | medium | 2026-12-21 20:10 UTC |
-| T-181 | Embedding-gated regression pack — composed-magnitude pins for coherence + register + formality double-count ruling | in-progress | Wren | high | 2026-12-22 03:02 UTC |
+| T-181 | Embedding-gated regression pack — composed-magnitude pins for coherence + register + formality double-count ruling | done | Wren | high | 2026-12-22 03:02 UTC |
+| T-190 | App-start retag backfill upserts stale snapshot g — can clobber user edits/status/nickname made during backfill | done | Onyx | high | 2026-12-21 22:10 UTC |
+| T-189 | Background retag backfill races capture on shared tagger.lastEmbedding — captured item can persist another item's embedding (or none) | done | Rei | high | 2026-12-21 20:50 UTC |

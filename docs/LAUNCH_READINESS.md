@@ -1,25 +1,31 @@
 # Launch readiness — the one-tap package (for Anay)
 
-**State as of 2026-12-22:** everything below is DONE and verified. The only
-missing input is your publish go. This page exists so that decision is one
-read + one click, not a chat-dig.
+**State as of 2026-12-22 05:15 UTC:** `apk-latest` now serves the verified build
+from run **`50887364856`** (head `80b91641`; sha256 `b7913161…`, 195,730,170 B;
+published 20:37Z via `publish.yml`). Includes T-161 raw 0..1 fix, T-179/T-180/
+T-182, T-185/T-187 compact-review fixes, and T-175 app-start embedding backfill.
+Release body + 3 screenshots restored; `publish.yml` now uses
+`docs/release-page.md` when creating a release.
 
 ## 1. What's sitting in the candidate
 
-The latest green Android run on main is **`50876013206`** (PR #44 merge,
-2026-12-21 19:03Z, 10m51s, signed APK+AAB artifacts) — the run Onyx's
-digest names as the publish candidate (`0ce4183b`). vs the currently
-published `apk-latest` (Dec 16 18:14Z build), it carries roughly **two days
-of merged waves**, headline user-visible items:
+The published `apk-latest` is **`50887364856`** (head `80b91641`,
+sha256 `b7913161…`, 195,730,170 B, published 20:37Z), with signed AAB in
+`aab-latest`. Previous published build `50876013206` (`267e6755`, sha256
+`d9258a30…`) remains the rollback target. Headline user-visible items:
 
 - **Style register** (T-160) — streetwear/office/evening coherence; the
   biggest rec-quality unlock, live on device
 - **Pairs-well-with strip** (T-169) + on-device embeddings persistence fix
 - **Confirm-before-save + inline tag editors** (T-165) — the tag-fixing
   flow testers actually need
-- **Compact capture review card** (T-177) — tag summary + Edit tags +
-  sticky Save/Retake/Skip footer
-- **Freehand cropping slice 1** (T-168a) — user-adjustable cutout boundary
+- **Compact capture review card** (T-177 + T-185/T-187) — tag summary +
+  Edit tags / Done editing + sticky Save/Retake/Skip footer; preview height
+  capped so summary/Edit tags fit above the footer
+- **Embedding backfill on launch** (T-175 wiring) — existing items re-read
+  to persist embeddings + refresh pre-T-161/T-171 labels
+- **Freehand cropping slice 1** (T-168a) — internal `segment.ts` editor API
+  only (no user-facing freehand crop yet; slices b/c/d pending)
 - **Tester-facing release page** (T-158) — value pitch, screenshots,
   sideload steps (the conversion front-door for this wave)
 - **Deletion sync** (T-125), **silhouette profile** (T-115), continuous
@@ -27,15 +33,20 @@ of merged waves**, headline user-visible items:
 
 ## 2. Publish path (your two clicks)
 
+Already published: `gh workflow run publish.yml --ref main -f run_id=50887364856`
+(run `50893474087` succeeded). For future publishes use the latest verified
+Android run id:
+
 ```bash
-gh workflow run publish.yml --ref main -f run_id=50876013206
+gh workflow run publish.yml --ref main -f run_id=<verified-run-id>
 ```
 
-Then approve the `production` environment in GitHub when the run pauses.
 `publish.yml` downloads THAT run's exact verified APK/AAB (no rebuild) and
-overwrites the release assets. Rollback = re-run publish with the previous
-run id (`49645956442`-class); assets are versioned per run, so rollback is
-a re-publish, never a rebuild. Full detail: `docs/RELEASE.md` § publish.
+overwrites the release assets (the `production` environment gate was
+removed for the solo-approver repo; manual dispatch only). Rollback =
+re-publish run `50876013206` or an earlier verified run; assets are
+versioned per run, so rollback is a re-publish, never a rebuild. Full detail:
+`docs/RELEASE.md` § publish.
 
 Worker: **nothing to do** — all five migrations applied, hardened worker
 live since 2026-12-16 (deploy record in T-075 log), health green.
@@ -58,15 +69,24 @@ live since 2026-12-16 (deploy record in T-075 log), health green.
 ## 4. Known honest caveats in the candidate
 
 - Slot/formality probe drift from T-163 slice 1 (5.8%/5.1%) is within
-  audit-flagged tolerance; GT-accuracy unchanged; T-176 (relabel slice 2)
-  still queued behind the corpus pipeline — not a launch blocker.
+  audit-flagged tolerance; GT-accuracy unchanged; T-176 relabel slice 2 is
+  running and T-186 (pattern/fit refresh for the 55,769 already-spliced
+  crops) is queued — not a launch blocker.
 - Funnel counters (T-058) read on the next phone window; launch-day numbers
   are server-side only.
-- Pattern/fit zero-shot never discriminates (documented honest negative);
-  editing flows (T-165/T-177) are the mitigation and are in this build.
+- Pattern/fit zero-shot was restored by T-171 (plural prompt-group keys
+  fixed): real-crop weak-label top-1 pattern 0.584 vs 0.149 majority, fit
+  0.363 vs 0.25 (weak but non-degenerate); the "never discriminates" note
+  was the pre-T-171 caller-key bug. Editing flows (T-165/T-177) remain the
+  correction surface.
+- Published `50887364856` includes T-185/T-187 (compact-review collapse
+  toggle + preview cap) and T-175 backfill wiring. Test Lab rider matrix:
+  t165 PASS (`50879262001`), t166 PASS (`50882616148`), t177 PASS
+  (`50888458917`, PR APK `50886679839` = T-187/T-185 code); t164 capture-loop
+  PASS on the earlier `0ce4183b` build (camera lifecycle unchanged since).
 
 ## 5. The one decision that's yours alone
 
-The second Reddit wave. Product + packaging are ready; distribution is the
-gap (0 organic installs in 5 days with the current page). Say **"publish"**
-and the candidate goes live; the wave itself is your call on when.
+The second Reddit wave — `50887364856` is now live on `apk-latest`, product +
+packaging ready; distribution is the gap (0 organic installs in 5 days with
+the previous page). The wave timing is your call.

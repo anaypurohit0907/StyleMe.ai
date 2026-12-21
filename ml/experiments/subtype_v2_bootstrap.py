@@ -34,6 +34,7 @@ import json
 import os
 import random
 import re
+import sys
 
 IMG = 224
 MIN_TRAIN = 500
@@ -123,8 +124,20 @@ FPI_PATH_CLASS = [
 ]
 
 FP_CAT_CLASS = {
-    "dress": "dress", "pants": "trousers", "skirt": "skirt",
-    "shorts": "shorts", "jacket": "jacket", "coat": "coat",
+    # Fashionpedia ClassLabel ints (dataset_infos.json order — verified):
+    # 0 shirt,blouse / 2 sweater / 3 cardigan / 4 jacket / 6 pants /
+    # 7 shorts / 8 skirt / 9 coat / 10 dress. Categories 13+ are
+    # part-annotations (collar/lapel/pocket — Yves's 87%-parts gotcha); the
+    # mixed "top,t-shirt,sweatshirt" pool (1) stays OUT to avoid label noise.
+    0: "blouse",
+    2: "sweater",
+    3: "cardigan",
+    4: "jacket",
+    6: "trousers",
+    7: "shorts",
+    8: "skirt",
+    9: "coat",
+    10: "dress",
 }
 
 
@@ -139,33 +152,56 @@ def pip_install() -> None:
     import subprocess
     import sys
 
-    pkgs = ["-q", "datasets", "kagglehub", "onnx", "onnxruntime", "pillow", "scikit-learn"]
+    pkgs = ["-q", "datasets", "kagglehub", "onnx", "onnxruntime", "pillow", "scikit-learn", "pyarrow", "huggingface_hub"]
     print("pip " + " ".join(pkgs), flush=True)
     subprocess.run([sys.executable, "-m", "pip", "install", *pkgs], check=True)
 
 
+def _stream_parquet_rows(repo: str, shards: int, want_rows: int, files: list[str] | None = None):
+    """Direct parquet streaming — the load_dataset metadata resolve silently
+    kills the executing process on current Colab VM images (7 dispatches died
+    there, authenticated or not). hf_hub_download of the specific shard files
+    + pyarrow iter_batches bypasses it; rows decode lazily, RAM stays bounded.
+    `files` overrides the default data-NNNNN-of-NNNNN naming (fashionpedia
+    shards carry content-hash suffixes)."""
+    import pyarrow.parquet as pq
+    from huggingface_hub import hf_hub_download, list_repo_files
+
+    names = files
+    if names is None:
+        names = [f"data/data-{s:05d}-of-{shards:05d}.parquet" for s in range(shards)]
+    n = 0
+    for fname in names:
+        try:
+            path = hf_hub_download(repo_id=repo, repo_type="dataset", filename=fname)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ({fname} fetch failed: {str(e)[:80]})", flush=True)
+            continue
+        pf = pq.ParquetFile(path)
+        for batch in pf.iter_batches(batch_size=64):
+            cols = {name: batch.column(name).to_pylist() for name in batch.schema.names}
+            for i in range(batch.num_rows):
+                yield i + n, {name: vals[i] for name, vals in cols.items()}
+            n += batch.num_rows
+            if n >= want_rows:
+                return
+
+
 def arm_polyvore(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
-    from datasets import load_dataset
+    """Arm A — Marqo/polyvore via direct parquet shards (text + image cols)."""
     from PIL import Image
 
-    dd = load_dataset("Marqo/polyvore", streaming=True)
-    split = next(iter(dd)) if hasattr(dd, "keys") else None
-    ds = dd[split] if split else dd
     counts: collections.Counter = collections.Counter()
-    n = 0
-    for row in ds:
-        n += 1
-        if n > 400_000:
-            break
+    for _, row in _stream_parquet_rows("Marqo/polyvore", shards=6, want_rows=400_000):
         text = " ".join(filter(None, [str(row.get(k) or "") for k in ("title", "text")])).lower()
         lab = poly_label(text)
         if not lab or lab not in CLASSES or counts[lab] >= cap:
             continue
-        img = row.get("image")
-        if img is None:
+        raw = row.get("image")
+        if raw is None:
             continue
         try:
-            im = img.convert("RGB") if isinstance(img, Image.Image) else Image.open(io.BytesIO(img)).convert("RGB")
+            im = Image.open(io.BytesIO(raw)).convert("RGB") if isinstance(raw, (bytes, bytearray)) else raw.convert("RGB")
         except Exception:
             continue
         by_class[lab].append(im)
@@ -175,29 +211,38 @@ def arm_polyvore(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
 
 
 def arm_fashionpedia(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
-    from datasets import load_dataset
+    """Arm B — detection-datasets/fashionpedia via direct parquet shards
+    (hashed filenames), bbox crops. Schema verified on the val shard:
+    objects.category = ClassLabel INTS (dataset_infos.json order),
+    objects.bbox = [x1, y1, x2, y2] corners, image = {bytes, path} struct."""
+    from huggingface_hub import list_repo_files
     from PIL import Image
 
-    ds = load_dataset("detection-datasets/fashionpedia", split="train", streaming=True)
-    names = ds.features["objects"]["category"].feature.names
-    cat_to_class = {i: FP_CAT_CLASS[n] for i, n in enumerate(names) if n in FP_CAT_CLASS}
+    files = sorted(
+        f for f in list_repo_files("detection-datasets/fashionpedia", repo_type="dataset")
+        if f.startswith("data/train-") and f.endswith(".parquet")
+    )
     counts: collections.Counter = collections.Counter()
-    n = 0
-    for ex in ds:
-        n += 1
-        if n > 60_000:
-            break
-        raw = ex["image"]
-        img = raw.convert("RGB") if isinstance(raw, Image.Image) else Image.open(io.BytesIO(raw)).convert("RGB")
-        objs = ex.get("objects") or {}
-        for bi, cat_idx in enumerate(objs.get("category") or []):
-            cls = cat_to_class.get(int(cat_idx))
-            if not cls or counts[cls] >= cap:
+    for _, row in _stream_parquet_rows("detection-datasets/fashionpedia", shards=7, want_rows=60_000, files=files):
+        img_struct = row.get("image")
+        raw = img_struct.get("bytes") if isinstance(img_struct, dict) else img_struct
+        if not raw:
+            continue
+        try:
+            img = Image.open(io.BytesIO(raw)).convert("RGB")
+        except Exception:
+            continue
+        objs = row.get("objects") or {}
+        cats = objs.get("category") or [] if isinstance(objs, dict) else []
+        bboxes = objs.get("bbox") or [] if isinstance(objs, dict) else []
+        for bi, cat in enumerate(cats):
+            cls = FP_CAT_CLASS.get(int(cat))
+            if not cls or counts[cls] >= cap or bi >= len(bboxes):
                 continue
-            x, y, w, h = (objs["bbox"][bi] if isinstance(objs["bbox"][bi], list) else list(objs["bbox"][bi]))
-            if w < 24 or h < 24:
+            x1, y1, x2, y2 = [float(v) for v in bboxes[bi]]
+            if x2 - x1 < 24 or y2 - y1 < 24:
                 continue
-            crop = img.crop((x, y, x + w, y + h))
+            crop = img.crop((x1, y1, x2, y2))
             if crop.width < 24 or crop.height < 24:
                 continue
             by_class[cls].append(crop)
@@ -255,9 +300,14 @@ def arm_fpi(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--selftest", action="store_true")
-    args = ap.parse_args()
+    # Exec-channel safe: `colab exec` runs this in the IPython kernel where
+    # sys.argv carries kernel flags — argparse would exit(2). Detect and skip.
+    if "IPython" in sys.modules:
+        args = argparse.Namespace(selftest=False)
+    else:
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--selftest", action="store_true")
+        args = ap.parse_args()
 
     if args.selftest:
         assert poly_label("t-shirt dress") == "dress"
@@ -279,8 +329,12 @@ def main() -> None:
     from torchvision import models
 
     by_class: dict[str, list] = collections.defaultdict(list)
-    arm_polyvore(by_class)
+    # Order matters (dispatch #6 lesson): fashionpedia's stream is the proven
+    # path (Yves's orchestrator runs it daily) — bank its crops FIRST, then
+    # attempt the guarded polyvore arm, then FPI. A dead arm A can never cost
+    # the classes already in by_class.
     arm_fashionpedia(by_class)
+    arm_polyvore(by_class)
     if os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"):
         arm_fpi(by_class)
     else:

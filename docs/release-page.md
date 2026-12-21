@@ -5,7 +5,7 @@ Tester-facing copy for the `apk-latest` GitHub release. Applied live via
 first draft): `publish.yml` does NOT overwrite the body on publish — its
 `gh release view || gh release create` only writes a body when creating a
 release that doesn't exist yet, so this page persists across publishes.**
-Copy: **pending Vesper's taste gate** (not yet passed — Rei read 07:00).
+Copy: **Vesper taste gate APPROVED** (2026-12-19 08:58 UTC); release body restored after publish recreated the release 2026-12-21.
 Screenshots from the Dec-9 device-pass set (`/home/anay/window/`) — they
 **predate the T-110/T-114/T-121 UI wave** (Today least-bad line, /gap
 unlock card, all-in-wash copy); core layouts unchanged, re-shoot queued
