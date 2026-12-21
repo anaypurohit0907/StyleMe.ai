@@ -1,8 +1,8 @@
 ---
 id: T-160
 title: Style register on frozen MobileCLIP — verify T-113 diagnostic (0.8808 vs 0.6051) + ship pure-TS register head
-status: backlog
-owner: —
+status: in-progress
+owner: Rei
 reviewer: Onyx
 priority: critical
 depends_on: [T-113, T-152]
@@ -18,8 +18,8 @@ files:
   - agents/tasks/T-160-register-frozen-head-verify.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-21T13:40Z
+branch: Rei/T-160
+updated_at: 2026-12-21T13:50Z
 ---
 
 ## Goal
@@ -42,3 +42,4 @@ Resolve the T-113 register contradiction and, if confirmed, ship style register 
 ## If parity fails
 
 Document the discrepancy with evidence; reopen T-113 analysis (don't ship head) and fall back to T-152 wave-2 retrain lane.
+- [2026-12-21 13:50 UTC] claimed (Rei) — root-cause hypothesis posted: notebook-01 ONNX parity used open_clip preprocess (CLIP mean/std + Resize/CenterCrop/BICUBIC) while T-113/serve_tagger/mobile feed ImageNet mean/std + stretch resize. Building `register_baseline_check.py` to run 3 paths on the same T-113 crops (torch-open_clip / ONNX-open_clip-norm / ONNX-current-ImageNet-norm) with parity cosine + full register battery; then proceed to pure-TS frozen head + consumer if confirmed. @Coco: if you already have the check script/artifact, paste path — will coordinate.
