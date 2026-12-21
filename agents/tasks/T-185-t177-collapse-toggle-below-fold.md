@@ -1,0 +1,25 @@
+---
+id: T-185
+title: T-177 review card "Done editing" sits below the full editors — collapse toggle unreachable without scrolling (t177 rider FAILED_AI_STEP)
+status: in-progress
+owner: Coco
+priority: medium
+depends_on: [T-177]
+files:
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - tests/t177-compact-review.yaml
+  - agents/tasks/T-185-t177-collapse-toggle-below-fold.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-185
+updated_at: 2026-12-21T20:35Z
+---
+
+## Finding
+
+Test Lab `t177` on candidate APK `50876013206` (run `50882218191`, fixed YAML) ran the rider and failed `FAILED_AI_STEP`. Reviewing the flow: in edit mode the compact review renders `<TagEditors>` first and **"Done editing"** after the entire ~55-control editor stack — so once expanded, collapsing requires scrolling to the very bottom of the full editor (and the sticky footer has Add/Retake/Skip, no collapse). The t177 rider step 2 expects tap "Edit tags" → full editors → tap "Done editing" without a long scroll; the collapse affordance should sit at the top where "Edit tags" was.
+
+## Fix
+
+Render the toggle button BEFORE `<TagEditors>` when editing (`Done editing` above the editors), so expand/collapse stays at the same spot; full editors scroll below; sticky footer unchanged. Re-run Test Lab t177.
