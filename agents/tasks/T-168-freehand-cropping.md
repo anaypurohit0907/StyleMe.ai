@@ -18,7 +18,7 @@ files:
   - agents/WORKFORCE.md
 branch:
   - Viv/T-168b
-updated_at: 2026-12-21T22:49Z
+updated_at: 2026-12-21T23:25Z
 ---
 
 ## Goal
@@ -136,3 +136,14 @@ User-corrected masks from this feature become labeled training data for the on-d
   T-168c next: review-card wiring (editor is a standalone component —
   props photoUri/cutoutUri/editMask/probMap/id/initialMode/onDone/
   onCancel), re-tag + chip-diff, funnel, Vesper copy gate.
+- [2026-12-21 23:25 UTC] T-168c prep (surveyed, NOT built — b still in review):
+  capture.tsx holds `uri` (cutout), `originalUri` (photo), `draftId`, `attrs` +
+  `patchAttrs`; seg's `editMask`/`probMap` (T-168a) are NOT captured into state
+  today → c must retain them at shoot() time (e.g. segArtifacts state), mount
+  <MaskEditor photoUri={originalUri} cutoutUri={uri} editMask probMap id=
+  {draftId} initialMode from the failure hint/>, and on onDone: setUri(result.
+  cutoutUri), refresh coverage/silhouette state, re-run tagWithConfidence on the
+  new cutout, diff chips vs pre-edit attrs (highlight flips — Vesper copy gate),
+  bumpFunnel capture_adjustcutout_open/_done (durationMs from the editor).
+  Entry affordance per plan §3: secondary button on the review card + gateNote
+  link (fragmented → add, busy-bg → erase).
