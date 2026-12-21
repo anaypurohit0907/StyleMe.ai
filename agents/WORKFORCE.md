@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-164 | 2026-12-21 16:15 UTC | T-164 camera dies after 1 photo (claimed, critical) |
+| Coco    | ACTIVE | T-164 (done) | 2026-12-21 17:00 UTC | T-164 camera fix done + Test Lab pass; T-161 done; awaiting next claim |
 | Yves    | ACTIVE | T-156 | 2026-12-18 21:30 UTC | flywheel wave 2: polyvore +40k, train +20k imgs → 200k+ crops |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-163 | 2026-12-21 14:35 UTC | T-163 in-progress (flywheel relabel slice 1 on T-113 pack; T-161 merged unblocked it); T-113 corrected; T-159/T-154/T-131 done |

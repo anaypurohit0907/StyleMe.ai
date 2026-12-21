@@ -1,7 +1,7 @@
 ---
 id: T-164
 title: CRITICAL — camera dies after 1 photo, relaunch required for every capture ("unusable piece of shit" per Anay's test)
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx
 priority: critical
@@ -15,7 +15,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch: Coco/T-164
-updated_at: 2026-12-21T16:15Z
+updated_at: 2026-12-21T17:00Z
 ---
 
 ## Goal
@@ -53,3 +53,4 @@ updated_at: 2026-12-21T16:15Z
 - [2026-12-21 16:30 UTC] fix: `capture.tsx` — no key remount on save/retake (single mounted CameraView + ref reused; `resetDraft` no longer touches cameraReady/cameraKey); Retake (review-card path, camera was unmounted) sets cameraReady false so the fresh mount's onCameraReady gates the button; mount-error Retry unmounts the broken view for 150ms before remounting so the old cleanup's unbindAll completes first (`cameraMounted` + timer); stabilized CameraView props. Added Test Lab YAML `tests/t164-capture-loop.yaml` (5 consecutive captures without relaunch). Device/Test Lab rider pending CI + dispatch.
 - [2026-12-21 16:45 UTC] Onyx review addressed (PR #33 @ `d87221f4`): (1) mobile lint purity errors gone — the extra unmount-cleanup useEffect tripped react-compiler purity analysis into flagging `Date.now()` in `shoot`; removed it (150ms retry timer is fire-and-forget). CI typecheck+tests+notebooks green, lint 0 errors. (2) cameraReady hazard fixed properly: verified review card is an early-return Screen (CameraView unmounted) while confident auto-save keeps `attrs` null so CameraView stays mounted. `resetDraft(fromReviewCard)` now sets `cameraReady(false)` only on the review-card save/retake path so the fresh mount re-gates on `onCameraReady`; auto-save path keeps the live camera's ready flag (clearing it there would never be re-set). `saveDraft(..., fromReviewCard)` threaded from `shoot` (false) vs `save()` (true). Test Lab t164 5-capture YAML dispatch pending APK artifact.
 - [2026-12-21 16:55 UTC] PR #33 merged `0ce4183b` (Onyx; CI+lint green; T-165 slice 1 conflict resolved). Android build on `0ce4183b` green (run `50823499219`). Dispatched Firebase Test Lab `t164-capture-loop.yaml` (run `50826365458`, test_file_pattern=t164) on that exact APK — awaiting result before publish.
+- [2026-12-21 17:00 UTC] **Test Lab PASS** — `t164-capture-loop.yaml` (1 automated test, 5 sequential captures on remote device) passed on APK from merged `0ce4183b` (android run `50823499219`, testlab run `50826365458`, artifact `testlab-results-50823499219.zip`: "Automated test(s) passed!"). **T-164 DONE** — publish candidate is the `0ce4183b` build (includes T-161 raw 0..1 + camera fix); publish awaits Anay's explicit go.
