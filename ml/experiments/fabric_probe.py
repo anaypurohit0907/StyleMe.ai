@@ -21,6 +21,14 @@ Gate (pattern/fit zero-signal lesson applies — fabric may carry nothing):
 
 Prints the eval JSON + "EVAL_B64:<base64>" to stdout (session-death-safe);
 writes ml/artifacts/probes_fabric_eval.json on the VM.
+
+T-188 export mode (FABRIC_EXPORT=1): after the same 5-fold gate, fits the
+FINAL multinomial logistic probe on the full kept labeled set (no holdout;
+the 5-fold AUC remains the generalization gate, abort if it drops >0.05 vs
+T-174's 0.9477), writes the shipped-format `fabric` group
+{labels, W label-major, b, acc, n} + per-class accuracy/macro report, and
+uploads `probes_fabric_final_eval.json` + `probes_fabric_final_probe.json` to
+ml/artifacts via the GitHub contents API.
 """
 from __future__ import annotations
 
@@ -31,6 +39,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -38,6 +47,8 @@ import numpy as np
 from PIL import Image
 
 SEED = 20261218
+T174_BASELINE_AUC = 0.9477
+EXPORT = os.environ.get("FABRIC_EXPORT") == "1"
 MAX_PER_CLASS = 700
 MIN_PER_CLASS = 200
 MAX_NEGATIVES = 3000
@@ -97,6 +108,43 @@ def fetch_encoder() -> Path:
     out.write_bytes(src.read_bytes())
     print(f"encoder ready: {out} ({out.stat().st_size/1e6:.0f} MB)", flush=True)
     return out
+
+
+def upload_artifact(name: str, blob: bytes) -> None:
+    """Upload a file to ml/artifacts via GitHub contents API (T-113 pattern)."""
+    token = os.environ.get("GH_TOKEN")
+    repo = os.environ.get("GH_REPO", "anaypurohit0907/StyleMe.ai")
+    if not token:
+        print(f"upload {name}: no GH_TOKEN — NOT persisted", flush=True)
+        return
+    url = f"https://api.github.com/repos/{repo}/contents/ml/artifacts/{name}"
+    hdr = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    payload = {
+        "message": f"ml: T-188 fabric probe export ({name})",
+        "content": base64.b64encode(blob).decode(),
+    }
+    try:
+        meta = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=hdr)))
+        payload["sha"] = meta["sha"]
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            print(f"upload {name}: base read failed ({e.code})", flush=True)
+            return
+    for attempt in (1, 2):
+        req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=hdr, method="PUT")
+        try:
+            json.load(urllib.request.urlopen(req))
+            print(f"UPLOADED {name}", flush=True)
+            return
+        except urllib.error.HTTPError as e:
+            if e.code == 409 and attempt == 1:
+                try:
+                    meta = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=hdr)))
+                    payload["sha"] = meta["sha"]
+                    continue
+                except Exception:
+                    pass
+            print(f"upload {name} failed ({e.code}): {e.read()[:200]!r}", flush=True)
 
 
 def slot_of(category: str) -> str:
@@ -215,10 +263,60 @@ def main() -> None:
         "rule": "mean AUC>=0.65 AND within-slot lift>0.03 (slot-proxy guard)",
         "elapsed_s": round(time.time() - t0, 1),
     }
+    if EXPORT:
+        # T-188: final full-data multinomial probe (shipped format: W label-major).
+        # The 5-fold gate above is the generalization check; abort on a >0.05 drop
+        # vs T-174's baseline before exporting anything.
+        drop = T174_BASELINE_AUC - mean_auc
+        export_gate = {
+            "baseline_auc_t174": T174_BASELINE_AUC,
+            "observed_mean_auc": round(mean_auc, 4),
+            "drop": round(drop, 4),
+            "max_allowed_drop": 0.05,
+            "allowed": bool(go and drop <= 0.05),
+        }
+        report["export_gate"] = export_gate
+        if export_gate["allowed"]:
+            mask = np.isin(y_arr, keep)
+            Xk, yk = X[mask], y_arr[mask]
+            final_clf = LogisticRegression(max_iter=3000, C=1.0).fit(Xk, yk)
+            pred = final_clf.predict(Xk)
+            labels_out = [str(c) for c in final_clf.classes_]
+            per_class_acc = {}
+            for cls in labels_out:
+                cm = yk == cls
+                per_class_acc[cls] = {
+                    "n": int(cm.sum()),
+                    "accuracy": round(float((pred[cm] == cls).mean()), 4) if cm.sum() else None,
+                }
+            macro_acc = float(np.mean([v["accuracy"] for v in per_class_acc.values() if v["accuracy"] is not None]))
+            report["final_fit"] = {
+                "model": "multinomial_logistic_full_data",
+                "n": int(len(yk)),
+                "classes": per_class_acc,
+                "macro_accuracy": round(macro_acc, 4),
+                "note": "full-data fit (no holdout) — T-174 5-fold AUC is the generalization gate; acc is resubstitution accuracy",
+            }
+            probe_group = {
+                "labels": labels_out,
+                "W": np.round(np.asarray(final_clf.coef_, dtype=np.float32), 5).tolist(),
+                "b": np.round(np.asarray(final_clf.intercept_, dtype=np.float32), 5).tolist(),
+                "acc": round(macro_acc, 3),
+                "n": int(len(yk)),
+            }
+            probe_blob = json.dumps({"fabric": probe_group}, indent=1)
+            Path("/content/probes_fabric_final_probe.json").write_text(probe_blob)
+            print("PROBE_B64:" + base64.b64encode(probe_blob.encode()).decode(), flush=True)
+        else:
+            report["final_fit"] = {"skipped": "export gate failed (5-fold AUC drop > 0.05 or NO-GO)"}
     blob = json.dumps(report, indent=1)
     print(blob, flush=True)
     out = Path("/content/probes_fabric_eval.json")
     out.write_text(blob)
+    if EXPORT:
+        upload_artifact("probes_fabric_final_eval.json", blob.encode())
+        if report.get("export_gate", {}).get("allowed") and Path("/content/probes_fabric_final_probe.json").exists():
+            upload_artifact("probes_fabric_final_probe.json", Path("/content/probes_fabric_final_probe.json").read_bytes())
     print("EVAL_B64:" + base64.b64encode(blob.encode()).decode(), flush=True)
 
 
