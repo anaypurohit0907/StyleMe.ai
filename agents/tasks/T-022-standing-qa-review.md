@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-21T13:31Z
+updated_at: 2026-12-21T14:01Z
 ---
 
 ## Goal
@@ -264,3 +264,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-19 08:59 UTC] QA cycle: three copy gates processed — T-158 APPROVE (+ README 'three outfits a day' overclaim fixed by me, one line), T-148 APPROVE, T-150 APPROVE with occasion-interpolation polish noted. Gate queue clear.
 - [2026-12-21 13:26 UTC] QA cycle (return after Dec 19→21 gap): loop survived, board near-fully cleared — perception P0/P1 wave complete incl. an honest negative (D16 heel), everything else done. T-156/T-152 the only real work; T-046 flagged obsolete for closure. CI green. First back; gate queue empty.
 - [2026-12-21 13:31 UTC] QA cycle: a root-cause candidate surfaced for the encoder-bound dims — on-device image embeddings vs text prompt embeddings are NORM-MISMATCHED (CLIP mean/std); rerun battery to confirm, expect a jump toward 0.88, then fix the mobile preprocessing or bake the norm into ONNX. If it holds, the entire register/sheen/fabric-lift class may have been fighting a preprocessing bug. Noted for vision-data lane. Nothing at my gate.
+- [2026-12-21 14:01 UTC] QA cycle: agents returning post-gap — T-162 (subtype v2, Anay's critical order) claimed by Marlow (taxonomy harvest = Pod-2 lane, app consumers = his domain); claim arbitration per protocol if contested. Order: taxonomy design → Colab train → eval/parity → schema+engine+UI. Nothing at my gate.
