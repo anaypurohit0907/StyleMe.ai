@@ -1,0 +1,475 @@
+/**
+ * T-168b: freehand cutout editor.
+ *
+ * The 320×320 mask grid (model's own probability-grid space) is the single
+ * source of truth: every stroke mutates it, the preview re-renders it as an
+ * Alpha_8 layer that punches the "kept" region out of a dimmed overlay, and
+ * save upsamples it through the model path's exact resizeMask op
+ * (recompositeFromMask) so edit-save semantics can't drift.
+ *
+ * Interaction: 1-finger = brush (or pan in Pan mode), 2-finger pinch = zoom
+ * 1×–4× around the focal point. Magnetic edge snap (engine `snapToEdge`)
+ * pulls a stamp to the nearest u2netp edge pixel within SNAP_RADIUS.
+ *
+ * Pure grid logic (strokes, edge set, snap, undo, components) lives in
+ * @styleme/engine/mask-editor — this file is the thin Skia/gesture layer.
+ */
+import { useCallback, useMemo, useRef, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  AlphaType,
+  Canvas,
+  ColorType,
+  Group,
+  Image as SkiaImage,
+  Rect,
+  Skia,
+  useCanvasSize,
+  useImage,
+} from "@shopify/react-native-skia";
+import type { SkImage } from "@shopify/react-native-skia";
+import {
+  GestureDetector,
+  usePanGesture,
+  usePinchGesture,
+  useSimultaneousGestures,
+} from "react-native-gesture-handler";
+import type {
+  PanGestureEvent,
+  PinchGestureActiveEvent,
+} from "react-native-gesture-handler";
+import {
+  BRUSH_L,
+  BRUSH_M,
+  BRUSH_S,
+  MASK_EDITOR_SIZE,
+  SNAP_RADIUS,
+  buildEdgeSet,
+  snapToEdge,
+  stampStroke,
+  UndoStack,
+  type SnapPoint,
+} from "@styleme/engine";
+import {
+  recompositeFromMask,
+  type EditComposited,
+} from "@/lib/segment";
+import { Btn, Caption, Chip, Screen } from "@/components/ui";
+import { space } from "@styleme/design";
+import { useTheme } from "@/lib/theme";
+import { errorText } from "@/lib/pipeline-log";
+
+const SIZE = MASK_EDITOR_SIZE;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+/** Hold before Peek engages (ms) — a deliberate compare, not a tap accident. */
+const PEEK_MS = 350;
+
+export interface MaskEditorResult extends EditComposited {
+  /** The edited 320² grid; the caller owns it (do not mutate after onDone). */
+  grid: Uint8Array;
+  /** Touch-down strokes that changed at least one cell. */
+  nStrokes: number;
+  /** Time in the editor, ms — the <10 s acceptance number (funnel, T-168c). */
+  durationMs: number;
+  /** Stamps magnetically pulled to an edge (snap quality signal, T-168c). */
+  snapPulls: number;
+}
+
+interface MaskEditorProps {
+  /** Full photo (prepared ≤1024 dims) — canvas background and source. */
+  photoUri: string;
+  /** Pre-edit cutout — the hold-to-compare reference. */
+  cutoutUri: string;
+  /** Model's 320² binary mask (1 = kept). */
+  editMask: Uint8Array;
+  /** u2netp 320² confidence map (per-image min-max normalized). */
+  probMap: Float32Array;
+  /** Draft id — the recomposited PNG overwrites cutouts/<id>.png. */
+  id: string;
+  /** Initial polarity (plan §3: fragmented → add, busy background → erase). */
+  initialMode?: "add" | "erase";
+  onDone: (result: MaskEditorResult) => void;
+  onCancel: () => void;
+}
+
+/** Keep the image rect inside the canvas along one axis. */
+function clampOffset(off: number, dim: number, img: number): number {
+  if (img <= dim) return (dim - img) / 2; // centered, no pan while fitted
+  return Math.min(0, Math.max(dim - img, off));
+}
+
+export function MaskEditor({
+  photoUri,
+  cutoutUri,
+  editMask,
+  probMap,
+  id,
+  initialMode = "add",
+  onDone,
+  onCancel,
+}: MaskEditorProps) {
+  const t = useTheme();
+  const insets = useSafeAreaInsets();
+  const photo = useImage(photoUri);
+  const peekImg = useImage(cutoutUri);
+  const { ref: canvasRef, size: canvas } = useCanvasSize();
+
+  // Single source of truth: the working 320² grid. The ref is the mutable
+  // stroke buffer (in-place stamping at touch frequency, no state churn);
+  // gridSnap is the published copy the render reads, refreshed after every
+  // changed stroke and undo.
+  const [initGrid] = useState(() => editMask.slice());
+  const gridRef = useRef(initGrid);
+  const [gridSnap, setGridSnap] = useState<Uint8Array>(editMask);
+
+  const [mode, setMode] = useState<0 | 1>(initialMode === "erase" ? 0 : 1);
+  const [brush, setBrush] = useState<"s" | "m" | "l">("m");
+  const [tool, setTool] = useState<"brush" | "hand">("brush");
+  const [snapOn, setSnapOn] = useState(true);
+  const [peeking, setPeeking] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  // Zoom/pan viewport: scale around the contain-fit rect + offsets.
+  const [view, setView] = useState({ scale: 1, ox: 0, oy: 0 });
+
+  const [undoStack] = useState(() => new UndoStack());
+  const strokeRef = useRef({ active: false, lastX: 0, lastY: 0, changed: false, n: 0 });
+  const snapPullsRef = useRef(0);
+  const [startTime] = useState(() => Date.now());
+  const pinchBase = useRef<{ scale: number; ox: number; oy: number } | null>(null);
+  const panBase = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const peekTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Edge set precomputed once per photo (102k px — milliseconds).
+  const edges = useMemo(() => buildEdgeSet(probMap, SIZE).edges, [probMap]);
+
+  // --- viewport math ------------------------------------------------------
+  const cw = canvas.width;
+  const ch = canvas.height;
+  const pw = photo ? photo.width() : 0;
+  const ph = photo ? photo.height() : 0;
+  const contain =
+    cw > 0 && ch > 0 && pw > 0 && ph > 0 ? Math.min(cw / pw, ch / ph) : 0;
+  const baseW = pw * contain;
+  const baseH = ph * contain;
+  const imgW = baseW * view.scale;
+  const imgH = baseH * view.scale;
+  const rx = clampOffset((cw - imgW) / 2 + view.ox, cw, imgW);
+  const ry = clampOffset((ch - imgH) / 2 + view.oy, ch, imgH);
+
+  // --- mask layer (320² grid → Alpha_8 Skia image) -------------------------
+  const maskImage = useMemo<SkImage | null>(() => {
+    const g = gridSnap;
+    const bytes = new Uint8Array(SIZE * SIZE);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = g[i] === 1 ? 255 : 0;
+    const data = Skia.Data.fromBytes(bytes);
+    const info = {
+      alphaType: AlphaType.Unpremul,
+      colorType: ColorType.Alpha_8,
+      width: SIZE,
+      height: SIZE,
+    };
+    return Skia.Image.MakeImage(info, data, SIZE);
+  }, [gridSnap]);
+
+  /** Publish the mutable stroke buffer to the render (new array → memo hit). */
+  const publish = useCallback(() => {
+    setGridSnap(gridRef.current.slice());
+  }, []);
+
+  // --- painting -------------------------------------------------------------
+  const brushRadius = useCallback((): number => {
+    const preset = brush === "s" ? BRUSH_S : brush === "l" ? BRUSH_L : BRUSH_M;
+    // Presets are grid px at zoom 1×; dividing keeps a constant on-screen
+    // brush size (zoom in → finer strokes in image space).
+    return Math.max(1, preset / view.scale);
+  }, [brush, view.scale]);
+
+  const toGrid = useCallback(
+    (px: number, py: number): SnapPoint | null => {
+      if (imgW <= 0 || imgH <= 0) return null;
+      const lx = (px - rx) / imgW;
+      const ly = (py - ry) / imgH;
+      if (lx < 0 || ly < 0 || lx >= 1 || ly >= 1) return null;
+      return { x: lx * SIZE, y: ly * SIZE };
+    },
+    [imgW, imgH, rx, ry],
+  );
+
+  const paintTo = useCallback(
+    (p: SnapPoint) => {
+      const s = strokeRef.current;
+      let cx = p.x;
+      let cy = p.y;
+      if (snapOn) {
+        const hit = snapToEdge(edges, SIZE, p.x, p.y, SNAP_RADIUS);
+        if (hit) {
+          cx = hit.x;
+          cy = hit.y;
+          snapPullsRef.current += 1;
+        }
+      }
+      const n = stampStroke(gridRef.current, SIZE, s.lastX, s.lastY, cx, cy, brushRadius(), mode);
+      if (n > 0) {
+        s.changed = true;
+        s.n += 1;
+        publish();
+      }
+    },
+    [edges, mode, snapOn, brushRadius, publish],
+  );
+
+  // --- gestures -------------------------------------------------------------
+  const pan = usePanGesture({
+    minDistance: 0,
+    maxPointers: 1,
+    onBegin: (e: PanGestureEvent) => {
+      if (tool === "hand") {
+        panBase.current = { x: e.x, y: e.y, ox: view.ox, oy: view.oy };
+        return;
+      }
+      const p = toGrid(e.x, e.y);
+      if (!p) return;
+      undoStack.push(gridRef.current.slice());
+      const s = strokeRef.current;
+      s.active = true;
+      s.lastX = p.x;
+      s.lastY = p.y;
+      s.changed = false;
+      paintTo(p);
+    },
+    onUpdate: (e: PanGestureEvent) => {
+      if (tool === "hand") {
+        const b = panBase.current;
+        if (!b) return;
+        setView((v) => ({ ...v, ox: b.ox + (e.x - b.x), oy: b.oy + (e.y - b.y) }));
+        return;
+      }
+      if (!strokeRef.current.active) return;
+      const p = toGrid(e.x, e.y);
+      if (!p) return;
+      paintTo(p);
+      // Track the finger (not the snapped point) so connector segments stay
+      // continuous under magnetic pull.
+      strokeRef.current.lastX = p.x;
+      strokeRef.current.lastY = p.y;
+    },
+    onFinalize: () => {
+      if (tool === "hand") {
+        panBase.current = null;
+        return;
+      }
+      const s = strokeRef.current;
+      if (!s.active) return;
+      s.active = false;
+      if (!s.changed) undoStack.pop(); // no-op stroke → drop the snapshot
+    },
+  });
+
+  const pinch = usePinchGesture({
+    onBegin: () => {
+      pinchBase.current = { scale: view.scale, ox: view.ox, oy: view.oy };
+    },
+    onUpdate: (e: PinchGestureActiveEvent) => {
+      const b = pinchBase.current;
+      if (!b) return;
+      const ns = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, b.scale * e.scale));
+      // Zoom around the focal point: the image point under the fingers stays
+      // put (derived from the gesture-start rect, so per-frame updates don't
+      // compound drift).
+      const k = ns / b.scale;
+      const rect0x = (cw - baseW * b.scale) / 2 + b.ox;
+      const rect0y = (ch - baseH * b.scale) / 2 + b.oy;
+      setView({
+        scale: ns,
+        ox: (e.focalX - rect0x) * (1 - k),
+        oy: (e.focalY - rect0y) * (1 - k),
+      });
+    },
+    onFinalize: () => {
+      pinchBase.current = null;
+    },
+  });
+
+  const gesture = useSimultaneousGestures(pan, pinch);
+
+  // --- actions ----------------------------------------------------------------
+  const undo = useCallback(() => {
+    const g = undoStack.pop();
+    if (!g) return;
+    gridRef.current = g;
+    publish();
+  }, [undoStack, publish]);
+
+  const save = useCallback(async () => {
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const out = await recompositeFromMask(photoUri, gridRef.current, id);
+      onDone({
+        ...out,
+        grid: gridRef.current,
+        nStrokes: strokeRef.current.n,
+        durationMs: Date.now() - startTime,
+        snapPulls: snapPullsRef.current,
+      });
+    } catch (err) {
+      setSaveError(errorText(err));
+    } finally {
+      setSaving(false);
+    }
+  }, [photoUri, id, onDone, startTime]);
+
+  const peekIn = useCallback(() => {
+    peekTimer.current = setTimeout(() => setPeeking(true), PEEK_MS);
+  }, []);
+  const peekOut = useCallback(() => {
+    if (peekTimer.current) clearTimeout(peekTimer.current);
+    peekTimer.current = null;
+    setPeeking(false);
+  }, []);
+
+  // --- render ------------------------------------------------------------------
+  const hint = peeking
+    ? "Original cutout — release to keep editing."
+    : tool === "hand"
+      ? "Drag to pan, pinch to zoom. Switch back to Brush to paint."
+      : mode === 1
+        ? "Paint to ADD to the cutout. Pinch to zoom, hold Peek to compare."
+        : "Paint to ERASE from the cutout. Pinch to zoom, hold Peek to compare.";
+
+  return (
+    <Screen>
+      {/* Toolbar: polarity + brush size on row 1, tool/snap/undo on row 2. */}
+      <View
+        style={[
+          s.toolbar,
+          { backgroundColor: t.surface, borderBottomColor: t.line },
+        ]}>
+        <View style={s.row}>
+          <Chip label="Add" selected={mode === 1} onPress={() => setMode(1)} />
+          <Chip label="Erase" selected={mode === 0} onPress={() => setMode(0)} />
+          <Chip label="S" selected={brush === "s"} onPress={() => setBrush("s")} />
+          <Chip label="M" selected={brush === "m"} onPress={() => setBrush("m")} />
+          <Chip label="L" selected={brush === "l"} onPress={() => setBrush("l")} />
+        </View>
+        <View style={s.row}>
+          <Chip label="Brush" selected={tool === "brush"} onPress={() => setTool("brush")} />
+          <Chip label="Pan" selected={tool === "hand"} onPress={() => setTool("hand")} />
+          <Chip
+            label={snapOn ? "Snap on" : "Snap off"}
+            selected={snapOn}
+            onPress={() => setSnapOn((v) => !v)}
+          />
+          <Chip label="Undo" selected={false} onPress={undo} />
+          <Text style={[s.zoomLabel, { color: t.inkFaint }]}>
+            {view.scale.toFixed(1)}×
+          </Text>
+        </View>
+      </View>
+
+      <View style={s.canvasWrap}>
+        <GestureDetector gesture={gesture}>
+          <Canvas ref={canvasRef} style={s.canvas}>
+            {photo ? (
+              <SkiaImage image={photo} x={rx} y={ry} width={imgW} height={imgH} />
+            ) : null}
+            {/* Dim the frame, then punch the kept region out of the dim —
+                photo + mask as an alpha hole (plan §5). The Group isolates
+                the DstOut blend so it erases the dim, never the photo. */}
+            {maskImage && !peeking ? (
+              <Group>
+                <Rect x={0} y={0} width={cw} height={ch} color="#000000" opacity={0.45} />
+                <SkiaImage
+                  image={maskImage}
+                  x={rx}
+                  y={ry}
+                  width={imgW}
+                  height={imgH}
+                  blendMode="dstOut"
+                />
+              </Group>
+            ) : null}
+            {peeking && peekImg ? (
+              <SkiaImage image={peekImg} x={rx} y={ry} width={imgW} height={imgH} />
+            ) : null}
+          </Canvas>
+        </GestureDetector>
+        <View style={[s.hint, { backgroundColor: t.surfaceAlt }]} pointerEvents="none">
+          <Caption>{hint}</Caption>
+        </View>
+        <Pressable
+          onPressIn={peekIn}
+          onPressOut={peekOut}
+          accessibilityRole="button"
+          accessibilityLabel="Hold to compare with the original cutout"
+          style={[s.peek, { backgroundColor: t.surface, borderColor: t.line }]}>
+          <Text style={{ color: t.ink }}>Peek</Text>
+        </Pressable>
+      </View>
+
+      <View
+        style={[
+          s.footer,
+          { backgroundColor: t.surface, borderTopColor: t.line },
+          { paddingBottom: Math.max(insets.bottom, space.s) },
+        ]}>
+        {saveError ? <Caption>{saveError}</Caption> : null}
+        <Btn label="Save cutout" onPress={() => void save()} loading={saving} />
+        <Btn label="Cancel" variant="ghost" onPress={onCancel} />
+      </View>
+    </Screen>
+  );
+}
+
+const s = StyleSheet.create({
+  toolbar: {
+    flexDirection: "column",
+    gap: space.xs,
+    paddingHorizontal: space.m,
+    paddingTop: space.s,
+    paddingBottom: space.s,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  row: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: space.xs,
+    alignItems: "center",
+  },
+  zoomLabel: {
+    marginLeft: "auto",
+    fontSize: 12,
+  },
+  canvasWrap: {
+    flex: 1,
+  },
+  canvas: {
+    flex: 1,
+  },
+  hint: {
+    position: "absolute",
+    top: space.s,
+    left: space.m,
+    right: space.m,
+    borderRadius: 8,
+    paddingHorizontal: space.s,
+    paddingVertical: space.xs,
+  },
+  peek: {
+    position: "absolute",
+    right: space.m,
+    bottom: space.m,
+    borderRadius: 20,
+    paddingHorizontal: space.m,
+    paddingVertical: space.s,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  footer: {
+    gap: space.s,
+    paddingHorizontal: space.m,
+    paddingTop: space.m,
+  },
+});
