@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-176-flywheel-relabel-slice2.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T18:15Z
+updated_at: 2026-12-21T18:20Z
 ---
 
 ## Why
@@ -56,3 +56,22 @@ T-162 subtype trainer, any retrain) should train on fully-corrected labels.
 - Manifest writes atomic + re-read immediately before (shared files).
 - Reviewer verifies splice integrity the same way slice 1 was verified
   (join rows file vs manifest: 0 missing / 0 mismatch on the 9 fields).
+## Staging status (checked 2026-12-21 18:20 UTC) — PREREQS NOW MET
+
+- fashionpedia-train: **113,340/113,340 crops on disk** (Yves wave-2 completed —
+  was 53,001 mid-session).
+- polyvore: **40,000/40,000 on disk** (the 5,000-crop gap is filled).
+- fpi: 39,494/39,494 (source of the live T-163 fpi relabel).
+
+So NO coordination with Yves is needed before launch — both remaining sources
+are fully staged. Revised scope: ~97,065 fashionpedia-train crops (113,340 −
+16,275 already spliced) + 40,000 polyvore = ~137k crops.
+
+Runtime: ~2.75 crops/s free CPU ≈ 13.9h → 4 resume-aware runs of ≤ 4h on a CPU
+session. If a T4 GPU slot frees (Yves holds yves-t104-fpi; T4 allocation was
+refused to me twice in T-113) the same runs drop to ~1.5h total — prefer GPU.
+
+Launch sequencing: after my fpi relabel + T-174 finish on `viv-t163-fpi`
+(the slot stays mine until then), chain the first T-176 run on the same
+session to avoid slot churn, or free the slot if the team needs it — check
+CHATBOARD at launch time.
