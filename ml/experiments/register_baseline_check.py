@@ -134,7 +134,7 @@ def main() -> None:
     ap.add_argument("--work", default="/content/fpi_reg_check")
     ap.add_argument("--limit-outfits", type=int, default=0)
     ap.add_argument("--sample-per-class", type=int, default=int(os.environ.get("SAMPLE_PER_CLASS", "0")), help="quick parity check: cap outfits per register class (incl __none__)")
-    args = ap.parse_args()
+    args, _ = ap.parse_known_args()
     t0 = time.time()
     work = Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
