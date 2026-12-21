@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Image, Linking, Platform, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
@@ -22,6 +22,9 @@ const SLOT_CONF_MIN = 0.6;
 const COVERAGE_MIN = 0.08;
 const COVERAGE_MAX = 0.65;
 const FLASH_MS = 1600;
+/** Stable CameraView style — a fresh object every render counts as a prop
+ * update and triggers expo-camera's OnViewDidUpdateProps recreate path. */
+const CAMERA_STYLE = { flex: 1 } as const;
 
 export default function Capture() {
   const router = useRouter();
@@ -40,7 +43,12 @@ export default function Capture() {
   const [cutoutNote, setCutoutNote] = useState("");
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
-  const [cameraKey, setCameraKey] = useState(0);
+  // T-164: CameraView stays mounted across captures (no key remount — see
+  // resetDraft). cameraMounted only flips false briefly for the mount-error
+  // retry so the old native view's cleanup (cameraProvider.unbindAll()) runs
+  // before the new view binds.
+  const [cameraMounted, setCameraMounted] = useState(true);
+  const remountTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [sessionCount, setSessionCount] = useState(0);
   const sessionCountRef = useRef(0);
   const [gateNote, setGateNote] = useState<string | null>(null);
@@ -161,7 +169,7 @@ export default function Capture() {
         !fragmented;
       setStage(taggedLine);
       if (confident) {
-        await saveDraft(id, tagged.attrs, source, photo.uri);
+        await saveDraft(id, tagged.attrs, source, photo.uri, false);
       } else {
         // Let "Tagged — check me." breathe ~1.2s before the review card,
         // so the narration line isn't a flash (skip when reduce-motion).
@@ -184,7 +192,13 @@ export default function Capture() {
     }
   }
 
-  function resetDraft() {
+  function resetDraft(fromReviewCard: boolean) {
+    // The review card is a separate Screen — CameraView was unmounted while it
+    // showed. Clearing the draft remounts a fresh CameraView, so gate the
+    // shutter until its onCameraReady fires. On the confident auto-save path
+    // (no review card) the same CameraView stays mounted and live; clearing
+    // cameraReady there would never be re-set.
+    if (fromReviewCard) setCameraReady(false);
     setUri(null);
     setOriginalUri(null);
     setDraftId(null);
@@ -193,16 +207,49 @@ export default function Capture() {
     setGateNote(null);
     setStage("");
     setSaveError(null);
-    setCameraReady(false);
-    // Force a fresh CameraView so onCameraReady fires after every save/retake.
-    setCameraKey((k) => k + 1);
+    // T-164 root cause: remounting CameraView via key after each save raced the
+    // old instance's OnViewDestroys -> cleanupCamera() -> cameraProvider.unbindAll()
+    // against the new instance's bind, leaving ImageCapture unbound — every
+    // later takePictureAsync failed ("Failed to capture image") until relaunch.
+    // Keep the same mounted CameraView + ref on the auto-save path; only the
+    // review-card path remounts (and re-gates on onCameraReady above).
   }
+
+  function retake() {
+    void bumpFunnel("capture_retake");
+    // Review card unmounts CameraView; resetDraft re-gates on onCameraReady.
+    resetDraft(true);
+  }
+
+  const onCameraReady = useCallback(() => {
+    setCameraError(null);
+    setCameraReady(true);
+  }, []);
+
+  const onCameraMountError = useCallback((event: { message: string }) => {
+    setCameraReady(false);
+    setCameraError(event.message);
+  }, []);
+
+  const retryCamera = useCallback(() => {
+    setCameraError(null);
+    setCameraReady(false);
+    // Unmount the broken view first so its native cleanup (unbindAll) completes
+    // before a fresh CameraView binds — remounting in place races the unbind.
+    setCameraMounted(false);
+    if (remountTimer.current) clearTimeout(remountTimer.current);
+    remountTimer.current = setTimeout(() => {
+      remountTimer.current = null;
+      setCameraMounted(true);
+    }, 150);
+  }, []);
 
   async function saveDraft(
     id: string,
     nextAttrs: GarmentAttrs,
     photoUri: string,
     original: string | null,
+    fromReviewCard: boolean,
   ) {
     setBusy(true);
     setStage("Saving…");
@@ -222,8 +269,9 @@ export default function Capture() {
       setSessionCount(next);
       void metaSet("captureSessionCount", String(next));
       setFlash({ thumb: photoUri });
-      // The camera branch remounts CameraView — it isn't ready until onCameraReady fires again.
-      resetDraft();
+      // T-164: clear the draft (review card remount re-gates; auto-save keeps
+      // the live CameraView — see resetDraft).
+      resetDraft(fromReviewCard);
     } catch (err) {
       logError("capture", `save FAILED: ${errorText(err)}`);
       // Keep the draft on screen so the user can retry without losing the shot.
@@ -241,7 +289,7 @@ export default function Capture() {
 
   async function save() {
     if (!uri || !attrs || !draftId) return;
-    await saveDraft(draftId, attrs, uri, originalUri);
+    await saveDraft(draftId, attrs, uri, originalUri, true);
   }
 
   if (Platform.OS === "web") {
@@ -321,14 +369,7 @@ export default function Capture() {
             </Card>
           ) : null}
           <Btn label="Add to wardrobe" onPress={() => void save()} loading={busy} />
-          <Btn
-            label="Retake"
-            variant="ghost"
-            onPress={() => {
-              void bumpFunnel("capture_retake");
-              resetDraft();
-            }}
-          />
+          <Btn label="Retake" variant="ghost" onPress={() => retake()} />
         </Scroll>
       </Screen>
     );
@@ -336,20 +377,15 @@ export default function Capture() {
 
   return (
     <Screen style={{ padding: 0 }}>
-      <CameraView
-        key={cameraKey}
-        ref={cameraRef}
-        style={{ flex: 1 }}
-        facing="back"
-        onCameraReady={() => {
-          setCameraError(null);
-          setCameraReady(true);
-        }}
-        onMountError={(event) => {
-          setCameraReady(false);
-          setCameraError(event.message);
-        }}
-      />
+      {cameraMounted ? (
+        <CameraView
+          ref={cameraRef}
+          style={CAMERA_STYLE}
+          facing="back"
+          onCameraReady={onCameraReady}
+          onMountError={onCameraMountError}
+        />
+      ) : null}
       <View pointerEvents="none" style={s.guide} />
       {flash ? (
         <Animated.View
@@ -370,14 +406,7 @@ export default function Capture() {
           <ActivityIndicator color={t.accent} size="large" />
           <Caption>{cameraError ? `Camera didn't start: ${cameraError}` : "Starting camera…"}</Caption>
           {cameraError && (
-            <Btn
-              label="Retry camera"
-              variant="ghost"
-              onPress={() => {
-                setCameraError(null);
-                setCameraKey((k) => k + 1);
-              }}
-            />
+            <Btn label="Retry camera" variant="ghost" onPress={retryCamera} />
           )}
         </View>
       )}

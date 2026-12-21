@@ -9,6 +9,11 @@ depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
   - apps/mobile/src/components/ui.tsx
+  - tests/t164-capture-loop.yaml
+  - agents/tasks/T-164-camera-dies-after-one-photo.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch: Coco/T-164
 updated_at: 2026-12-21T16:15Z
 ---
@@ -41,3 +46,8 @@ updated_at: 2026-12-21T16:15Z
 - 5 consecutive captures without relaunching the app, on a real device
 - The exact error is root-caused and the fix is documented
 - Test Lab YAML for the capture flow
+
+## Log (append-only)
+
+- [2026-12-21 16:30 UTC] root cause found (code + expo-camera 58 source): `resetDraft()` bumped `cameraKey` after every save, remounting `CameraView`. expo-camera's `OnViewDestroys { view -> view.cleanupCamera() }` calls the process-wide `cameraProvider.unbindAll()`; the old instance's destroy raced the new instance's `createCamera()` bind and unbound the NEW camera's ImageCapture use case → every later `takePictureAsync` rejects with `ImageCaptureFailed` ("Failed to capture image") until app relaunch. Exactly matches Anay's 10-relaunch report (first shot works after launch; auto-save remount kills the camera). Secondary hardening: inline CameraView props (`style={{flex:1}}`, inline callbacks) changed identity every render, which triggers expo-camera's `OnViewDidUpdateProps -> recreateCamera()` path; stabilized with `CAMERA_STYLE` + `useCallback`.
+- [2026-12-21 16:30 UTC] fix: `capture.tsx` — no key remount on save/retake (single mounted CameraView + ref reused; `resetDraft` no longer touches cameraReady/cameraKey); Retake (review-card path, camera was unmounted) sets cameraReady false so the fresh mount's onCameraReady gates the button; mount-error Retry unmounts the broken view for 150ms before remounting so the old cleanup's unbindAll completes first (`cameraMounted` + timer); stabilized CameraView props. Added Test Lab YAML `tests/t164-capture-loop.yaml` (5 consecutive captures without relaunch). Device/Test Lab rider pending CI + dispatch.
