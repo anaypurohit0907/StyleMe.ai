@@ -14,7 +14,7 @@ files:
   - agents/tasks/T-163-flywheel-relabel-norm.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T16:33Z
+updated_at: 2026-12-22T00:45Z
 ---
 
 ## Goal
@@ -110,3 +110,36 @@ Consumers of the contaminated labels (audit, Viv 2026-12-21):
   formality/pattern/fit/season/material; colors/subtype/gt_* untouched; atomic
   temp+rename). Local data dir is gitignored — nothing to push for the data itself.
 - [2026-12-21 16:33 UTC] fpi slice at 6,750/39,494 (17%), 0 fails, ETA ~160 min.
+- [2026-12-22 00:45 UTC] **FPI SLICE COMPLETE + SPLICED.** Run: 39,494/39,494
+  crops, 0 failed, 0 resumed, 11,457s (3.18h CPU — finished inside the 4h
+  cap, no relaunch needed). Artifact ml/artifacts/flywheel_relabel_fpi.json
+  + _rows.jsonl (self-uploaded).
+  **Flip rates vs old (fpi):** season **94.6%** (old was 94.8% collapsed
+  'cool' — the norm artifact, now warm 21,027 / all 17,405 / cool 1,062),
+  material **74.9%**, formality **12.0%** (1: 34,618→31,111; 3: 4,876→6,561;
+  4 appears: +1,822), slot **0.73%** (288; top moves outerwear→top 112,
+  dress→top 55), pattern/fit **0%** (both 100%-default in both pipelines —
+  T-171 caller-key bug, Rei's).
+  **Parity check (fpi sidecar VALID this time — includes colors/material):**
+  colors 0.81% (321, borderline near-color swaps: tan↔pink 38/34,
+  white↔cream 29) ✓ ~0; subtype 3.6% (1,422) — investigated, PASS: old
+  tagger-pass version drift, NOT a collapse — 987 of the flips are
+  NULL→sweater (old pass left subtypes NULL at 74.7%; new pass fills them),
+  251 button-down→None, rest small bidirectional churn; every class
+  preserved (sweater 5,023→5,960, button-down 2,758→2,562, trousers
+  2,115→2,106). Same story as slice 1's 2.6%.
+  **CAVEAT (flagged for T-156 consumers):** new fpi material is **95.5%
+  'medium'** (37,700) vs slice 1's heavy-dominant spread (heavy 49.7% /
+  light 29.7% / medium 20.6%). Plausibly a domain effect (fpi = flat-lay
+  product shots vs outfit crops), but low-entropy — treat fpi material as
+  weak-signal until a margin/cosine-spread signal check says otherwise.
+  Old fpi material (55% light) was norm-corrupt anyway, so new > old.
+  **Splice:** 39,494 rows IN PLACE in ml/data/flywheel/fpi/manifest.jsonl
+  (fields slot/slot_conf/slot_probe/slot_zero_shot/formality/pattern/fit/
+  season/material; colors/subtype/gt_* untouched; atomic temp+rename).
+  Verified: 0 missing / 0 mismatch across all 9 fields, 39,494/39,494.
+  **T-163 status: slice 1 (16,275) + fpi (39,494) = 55,769 crops spliced and
+  verified. Remainder (≈137k) is T-176 (staging complete, executable).**
+- [2026-12-22 00:45 UTC] T-174 (fabric probe re-verify) launched on the same
+  now-free `viv-t163-fpi` session (colab exec background, 90min cap,
+  self-bootstrapping, T-161-fixed script). Watch carries its completion.
