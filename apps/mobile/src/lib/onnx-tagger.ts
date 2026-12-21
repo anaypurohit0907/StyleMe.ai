@@ -9,6 +9,7 @@ import { File } from "expo-file-system";
 import jpeg from "jpeg-js";
 import type { ColorName, Fit, GarmentAttrs, Pattern, Slot } from "@styleme/schema";
 import { classifyFabric, denimRead } from "@styleme/engine";
+import { bumpFunnel } from "./db";
 import { paletteSwatch } from "@styleme/design";
 import { decodePngRgba } from "./png";
 import { errorText, log, logError, logWarn } from "./pipeline-log";
@@ -703,8 +704,10 @@ class OnnxTagger implements VisionTagger {
             confidence: fabricProbe.confidence,
           };
           log("tag", `fabric probe ${fabric.class} conf=${fabric.confidence.toFixed(2)}`);
+          void bumpFunnel("fabric_probe_pass");
         } else {
           log("tag", `fabric probe below floor: ${fabricProbe.label} conf=${fabricProbe.confidence.toFixed(2)}`);
+          void bumpFunnel("fabric_probe_floor");
         }
       } else {
         try {
