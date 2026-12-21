@@ -31,6 +31,13 @@ export function mergeRetag(
   freshAttrs: GarmentAttrs,
   embedding: string | undefined,
 ): Garment {
-  const attrs = applyCorrections(preserveDerivedAttrs(freshAttrs, current.attrs), current.corrections);
+  const base = preserveDerivedAttrs(freshAttrs, current.attrs);
+  // T-190 review (Coco): carry nickname explicitly when the fresh read lacks
+  // it (legacy rows may hold a nickname without a nickname correction).
+  const withNickname =
+    base.nickname === undefined && current.attrs.nickname !== undefined
+      ? { ...base, nickname: current.attrs.nickname }
+      : base;
+  const attrs = applyCorrections(withNickname, current.corrections);
   return { ...current, attrs, ...(embedding ? { embedding } : {}) };
 }

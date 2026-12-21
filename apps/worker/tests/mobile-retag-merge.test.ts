@@ -69,6 +69,8 @@ describe("T-182 retag derived-field preservation", () => {
     expect(next.attrs.colors).toEqual(['silver']);
     expect(next.attrs.silhouette).toEqual(current.attrs.silhouette);
     expect(next.attrs.statement).toBe(0.4);
+    // T-190 review: nickname carried even without a nickname correction.
+    expect(next.attrs.nickname).toBe('favorite');
     // Latest correction re-applied over the fresh model read.
     expect(next.attrs.slot).toBe('accessory');
   });
