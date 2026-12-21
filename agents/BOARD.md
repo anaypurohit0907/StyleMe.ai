@@ -187,7 +187,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-176 | Flywheel relabel slice 2 — remaining crop sources (polyvore 5k missing + fashionpedia-train rest post-wave-2) | in-progress | Sable | medium | 2026-12-21 18:15 UTC |
 | T-177 | Capture review card over-long post-T-166 — Save below the fold in the 30-photo flow (compact review mode) | done | Coco | medium | 2026-12-21 18:45 UTC |
 | T-178 | Intra-outfit register variance — catch single-piece register clashes the pooled read dilutes | done | Indigo | high | 2026-12-22 03:05 UTC |
-| T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | review | Wren | high | 2026-12-21 17:55 UTC |
+| T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | done | Wren | high | 2026-12-21 17:55 UTC |
 | T-179 | TagEditors lets last color be deselected → attrs.colors=[] (schema min 1) → backup restore rejects archive + worker sync 400 | done | Rei | high | 2026-12-21 19:45 UTC |
 | T-180 | Occasion "Right now" suggestions are wardrobe-blind — down-rank undressable occasions (nudge, not gate) | done | Marlow | medium | 2026-12-22 02:50 UTC |
 | T-182 | Pairs-well-with skips retired items; retag backfill preserves silhouette/statement + skips no-photo rows | done | Onyx | medium | 2026-12-22 03:10 UTC |
