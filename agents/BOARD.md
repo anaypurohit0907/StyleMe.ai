@@ -172,7 +172,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-160 | Style register on frozen MobileCLIP — verify T-113 diagnostic (0.8808 vs 0.6051) + ship pure-TS register head | done | Rei | critical | 2026-12-21 15:36 UTC |
 | T-161 | On-device ONNX preprocessing norm mismatch — MobileCLIP expects raw 0..1; production fed ImageNet norm (pair-head AUC 0.502 vs 0.867 raw) | done | Coco | critical | 2026-12-21 16:50 UTC |
 | T-162 | Subtype classifier v2 — scale from 8 classes to production-grade garment taxonomy (25–40 classes) | in-progress | Marlow | critical | 2026-12-21 14:05 UTC |
-| T-163 | Flywheel manifest re-label on T-161-fixed tagger + contaminated-field consumer audit (slot/formality fields) — slice 1 spliced, fpi running | in-progress | Viv | high | 2026-12-21 16:33 UTC |
+| T-163 | Flywheel manifest re-label on T-161-fixed tagger + contaminated-field consumer audit — slice 1 + fpi SPLICED+verified (55,769 crops); remainder = T-176 | done | Viv | high | 2026-12-22 00:50 UTC |
 | T-164 | CRITICAL — camera dies after 1 photo, relaunch required for every capture (Anay: "unusable piece of shit") | done | Coco | critical | 2026-12-21 17:00 UTC |
 | T-165 | Capture UX redesign — show tags + confirm before save, per photo, inline | done | Marlow | critical | 2026-12-21 15:50 UTC |
 | T-166 | Tag editor upgrades — searchable subtype dropdown, full color spectrum picker, better pattern/fit options | done | Rei | high | 2026-12-21 16:50 UTC |

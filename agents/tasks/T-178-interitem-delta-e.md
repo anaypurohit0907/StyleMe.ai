@@ -1,0 +1,49 @@
+---
+id: T-178
+title: Inter-item color contrast (ΔE) — measured fight-or-harmony distance (pod-4 #5)
+status: in-progress
+owner: Vesper
+reviewer: Onyx
+priority: medium
+depends_on: [T-112]
+files:
+  - packages/engine/src/color.ts
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/colorimetry.test.ts
+  - agents/tasks/T-178-interitem-delta-e.md
+  - agents/BOARD.md
+  - agents/WORKFORCE.md
+  - agents/CHATBOARD.md
+branch: Vesper/T-178
+updated_at: 2026-12-21T19:10Z
+---
+
+## Goal
+
+Pod-4 dimension #5 (docs/perception-pods/pod-4-colorimetry.md): inter-item
+CIEDE2000 contrast as a measured "fight or harmony" distance. Today the
+clash/complementary rules run on hue-angle bands only — the same hue at very
+different values (black top + pastel yellow) reads as harmony to the hue rule
+but fights to the eye, and near-identical pairs read as tonal layering only
+when the hue FAMILY matches.
+
+Classification/scaling only (T-103 constraint — no additive nudges):
+
+1. `deltaE(colorA, colorB)` — CIEDE2000 on the palette anchors (Lab values
+   derived from the PALETTE table's h/s/l), exported for tests.
+2. Consumers in `colorHarmony` (continuous fields from T-112 where present,
+   anchor fallback otherwise):
+   a. **Complementary band widening:** the 150°-210° clash band keeps hue
+      distance AND requires ΔE ≥ threshold when measured scores exist — a
+      muted complementary pair (low ΔE) reads as deliberate, not clashing;
+      scaling factor, not a new penalty.
+   b. **Tonal-layering refinement:** same-family pairs with ΔE ≤ 12 count as
+      true tonal layering; ΔE > 25 within a family reads as "same family,
+      different depths" (still the existing bonus, different note).
+3. Legacy no-op: no measured fields + anchor fallback = current behavior
+   within ±0.01 (golden test).
+4. Gates: batch-01/02/03 + sparse + A/B ≥40% + uniqueness floor + fuzz; CI/heavy remote only.
+
+## Log (append-only)
+
+- [2026-12-21 19:10 UTC] claimed (Vesper — my pod's unbuilt #5; T-112's sibling).
