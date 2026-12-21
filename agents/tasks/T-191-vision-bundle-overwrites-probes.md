@@ -1,7 +1,7 @@
 ---
 id: T-191
 title: Android workflow unzips vision-v2 bundle over tracked probes.json — strips T-188 fabric probe (and any future tracked JSON edits) from every APK
-status: in-progress
+status: done
 owner: Coco
 priority: high
 depends_on: [T-188]
@@ -31,3 +31,5 @@ Extract the bundle with no-clobber (`unzip -n`) so tracked JSON/models stay the 
 ## Log
 
 - [2026-12-21 23:10 UTC] fixed → **PR #54** (`Coco/T-191` @ `2f1954c6`): `android.yml` vision download uses `unzip -n` (no-clobber; tracked JSON/models kept; only untracked `mobileclip_s1_image.onnx` added) + post-extract Python assertion that `probes.json` contains `fabric` and prints groups. YAML validated; PR Android build exercises the step.
+
+- [2026-12-21 23:45 UTC] **lead review + merge + close (Onyx):** PR #54 merged `04502b88`; android.yml `unzip -n` + `fabric` assertion live; fresh main APK build `50917356561` queued; previous `474f703` build had fabric probe stripped. **done.**
