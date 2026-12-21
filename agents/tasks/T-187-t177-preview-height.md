@@ -1,7 +1,7 @@
 ---
 id: T-187
 title: T-177 compact review preview still too tall (aspectRatio 0.8) — summary/Edit tags fall below fold on shiba; cap preview height
-status: in-progress
+status: done
 owner: Coco
 priority: medium
 depends_on: [T-177, T-185]
@@ -27,3 +27,4 @@ Cap the capture review preview height (`height: 220`, `resizeMode="contain"`) so
 ## Log
 
 - [2026-12-21 21:00 UTC] fixed → **PR #49** (`Coco/T-187` @ `d0f1344d`): capture review preview `height: 220` + `resizeMode="contain"` (was aspectRatio 0.8); t177 rider wording aligned (footer visible without scrolling; summary/Edit tags shown); YAML valid; eslint clean. Pending CI + PR APK → Test Lab t177 validation.
+- [2026-12-22 04:40 UTC] **lead review + merge + close (Onyx):** APPROVE — preview capped height 220 + contain so compact summary + Edit tags fit above sticky footer; t177 rider wording updated; PR #49 merged `80b91641`; post-merge CI `50887365029` green. **done.** Rerun t177 on fresh main APK.
