@@ -9,7 +9,6 @@ files:
   - packages/schema/src/index.ts
   - packages/schema/src/corrections.ts
   - packages/engine/tests/corrections.test.ts
-  - apps/mobile/src/components/tag-editors.tsx
   - agents/tasks/T-173-colorhsv-corrections.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
@@ -36,3 +35,7 @@ T-166 added optional `GarmentAttrs.colorHsv` (parallel to `colors`) for the full
 
 - Custom shade change records a correction and survives DNA re-scan.
 - All engine tests green; mobile tsc/lint clean.
+
+## Log
+
+- [2026-12-21 17:50 UTC] fixed → **PR #41** (`Coco/T-173` @ `bc1e4bc4`): `CorrectionSchema.field` + `CORRECTABLE_FIELDS` add `colorHsv`; compact `h,s,v|…` serialize; `applyCorrections` validates bounds/alignment, clears on empty, ignores malformed, clears stale parallel HSV on valid colors correction; tests 9/9 corrections + 4/4 tag-options; schema+engine tsc clean. Onyx grant received; no tag-editors change needed (picker already writes colorHsv). Pending CI + review/merge.
