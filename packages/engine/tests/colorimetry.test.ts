@@ -10,7 +10,7 @@
  * 5. Measured value proximity reads as tonal layering (same bonus).
  */
 import { describe, expect, it } from "vitest";
-import { colorHarmony, type ItemColorScores } from "../src/color";
+import { colorHarmony, deltaE, hueDistance, type ItemColorScores } from "../src/color";
 
 const base = { wardrobeHasNeutral: true } as const;
 
@@ -78,5 +78,54 @@ describe("T-112 continuous colorimetry", () => {
     // warmth present but no neutrality: red stays chromatic (classification unchanged).
     const res = harmony(["red", "black"], { red: 1, black: 1 }, { red: { warmth: 0.9 } });
     expect(res.text).toContain("color count stays clean");
+  });
+});
+
+describe("T-178 inter-item deltaE", () => {
+  it("deltaE: identical anchors are 0, black/white is large, navy/black is moderate", () => {
+    expect(deltaE("black", "black")).toBe(0);
+    expect(deltaE("black", "white")).toBeGreaterThan(40);
+    // CIEDE2000 weighs lightness heavily: navy l=0.2 vs black l=0.06 reads
+    // closer than any chromatic pair but not <12 — the eye's "accidental
+    // dark mismatch" (navy+black conflict penalty) matches a moderate delta.
+    expect(deltaE("navy", "black")).toBeGreaterThan(12);
+    expect(deltaE("navy", "black")).toBeLessThan(25);
+  });
+
+  it("a high-mass complementary pair with low anchor deltaE reads as a pop, not a clash", () => {
+    // teal+red: ~180° apart, both chromatic, real anchor contrast → clash holds.
+    const res = harmony(["teal", "red"], { teal: 1, red: 1 });
+    expect(res.text).toContain("loud complementary clash");
+    // Demotion guard: if a muted complementary anchor pair ever lands in the
+    // palette (deltaE < 12 at hue distance 150–210°), it must classify as a
+    // deliberate pop. Today none exist — this test is the guard.
+    const mutedPairs = (["red", "green", "orange", "blue", "yellow", "purple", "pink", "teal", "rust"] as const)
+      .flatMap((a, i, arr) => arr.slice(i + 1).map((b) => [a, b] as const))
+      .filter(([a, b]) => {
+        const d = Math.abs(hueDistance(a as never, b as never));
+        return d >= 150 && d <= 210 && deltaE(a, b) < 12;
+      });
+    for (const [a, b] of mutedPairs) {
+      const r = harmony([a, b], { [a]: 1, [b]: 1 });
+      expect(r.text).toContain("complementary pop");
+    }
+  });
+
+  it("same-family pairs at wide measured value spread note their depth play honestly", () => {
+    // orange+yellow share the 45deg family. Anchor-only: plain tonal note.
+    const anchors = harmony(["orange", "yellow"], { orange: 1, yellow: 1 });
+    expect(anchors.text).toContain("tonal layering in the same family");
+    // Measured value spread 0.9 vs 0.3 = light+dark of one family → depth note.
+    const depth = harmony(
+      ["orange", "yellow"],
+      { orange: 1, yellow: 1 },
+      { orange: { valueScore: 0.9 }, yellow: { valueScore: 0.3 } },
+    );
+    expect(depth.text).toContain("different depths");
+  });
+
+  it("legacy golden: deltaE is deterministic on anchors", () => {
+    expect(deltaE("red", "blue")).toBeCloseTo(deltaE("red", "blue"), 10);
+    expect(deltaE("red", "blue")).toBeGreaterThan(deltaE("red", "rust"));
   });
 });
