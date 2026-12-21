@@ -10,7 +10,7 @@ import * as SplashScreen from "expo-splash-screen";
 import * as Sentry from "@sentry/react-native";
 import { getDb, metaGet } from "@/lib/db";
 import { setVisionTagger } from "@/lib/vision";
-import { initPipelineLog, log, logError, logFileHint, errorText } from "@/lib/pipeline-log";
+import { initPipelineLog, log, logError, logFileHint, logWarn, errorText } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
 import { BlurTargetProvider } from "@/lib/blur-target";
 
@@ -70,6 +70,19 @@ function Gate() {
           }
         }
         onboarded = (await metaGet("onboarded")) !== null;
+        // T-175: one-time background backfill — items captured before
+        // embedding persistence (T-169) and the raw-0..1 fix (T-161) keep
+        // NULL embeddings and stale pattern/fit; the pair strip, style
+        // register and coherence stay silent on them until re-read. Runs
+        // offline, resumable, per-item idempotent — every launch cheaply
+        // no-ops when nothing is stale. Fire-and-forget: never blocks the
+        // splash or the first frame.
+        if (onboarded) {
+          const { retagStaleGarments } = require("@/lib/retag") as typeof import("@/lib/retag");
+          void retagStaleGarments().catch((err: unknown) => {
+            logWarn("app", `retag backfill failed: ${errorText(err)}`);
+          });
+        }
       } catch (err) {
         // T-074: a storage/db failure here must never trap the splash screen.
         logError("app", `startup FAILED: ${errorText(err)}`);
