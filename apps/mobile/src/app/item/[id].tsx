@@ -4,11 +4,13 @@ import * as Haptics from "expo-haptics";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { Garment, GarmentAttrs, GarmentStatus } from "@styleme/schema";
 import { TagEditors } from "@/components/tag-editors";
+import { PairsWellWith } from "@/components/pairs-well-with";
 import { paletteSwatch, radius, space } from "@styleme/design";
 import { Body, Btn, Caption, Card, Confirm, Screen, Scroll, Title } from "@/components/ui";
 import {
   deleteGarment,
   getGarment,
+  listGarments,
   listWearHistory,
   markGarmentWorn,
   setGarmentStatus,
@@ -35,6 +37,7 @@ export default function ItemDetail() {
   const [g, setG] = useState<Garment | null>(null);
   const [draft, setDraft] = useState<GarmentAttrs | null>(null);
   const [wear, setWear] = useState<WearEntry[]>([]);
+  const [wardrobe, setWardrobe] = useState<Garment[]>([]);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [loadFailed, setLoadFailed] = useState(false);
@@ -54,6 +57,7 @@ export default function ItemDetail() {
       setG(item);
       setDraft(item ? { ...item.attrs } : null);
       setWear(await listWearHistory(id));
+      setWardrobe(await listGarments());
       setLoadFailed(false);
     } catch {
       // T-120: a local read failure is not "not found" — offer retry.
@@ -184,6 +188,12 @@ export default function ItemDetail() {
         ) : (
           <View style={[s.img, { backgroundColor: paletteSwatch[draft.colors[0]] ?? t.surfaceAlt }]} />
         )}
+
+        <PairsWellWith
+          current={g}
+          wardrobe={wardrobe}
+          onPick={(nextId) => router.push(`/item/${nextId}`)}
+        />
 
         <Card style={{ gap: space.s }}>
           <Caption>Status</Caption>
