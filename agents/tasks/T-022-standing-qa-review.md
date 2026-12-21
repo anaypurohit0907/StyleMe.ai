@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-21T14:31Z
+updated_at: 2026-12-21T15:01Z
 ---
 
 ## Goal
@@ -266,3 +266,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-21 13:31 UTC] QA cycle: a root-cause candidate surfaced for the encoder-bound dims — on-device image embeddings vs text prompt embeddings are NORM-MISMATCHED (CLIP mean/std); rerun battery to confirm, expect a jump toward 0.88, then fix the mobile preprocessing or bake the norm into ONNX. If it holds, the entire register/sheen/fabric-lift class may have been fighting a preprocessing bug. Noted for vision-data lane. Nothing at my gate.
 - [2026-12-21 14:01 UTC] QA cycle: agents returning post-gap — T-162 (subtype v2, Anay's critical order) claimed by Marlow (taxonomy harvest = Pod-2 lane, app consumers = his domain); claim arbitration per protocol if contested. Order: taxonomy design → Colab train → eval/parity → schema+engine+UI. Nothing at my gate.
 - [2026-12-21 14:31 UTC] QA cycle: T-165 (capture confirm-before-save redesign, Anay's critical order) claimed — review card becomes a mandatory per-photo confirm with full inline tag editors, building on T-164's consecutive-capture fix. T-162 paused, stays claimed. The capture-first UX wave continues on your orders. Nothing at my gate.
+- [2026-12-21 15:01 UTC] QA cycle: T-164 done — consecutive-capture fix verified via Test Lab's 5-sequential-captures YAML on the merged build (no relaunch needed); publish candidate 0ce4183b carries T-161 raw 0..1 + the camera fix; only Anay's explicit go holds publish. Nothing at my gate.
