@@ -368,6 +368,7 @@ export default function Capture() {
           <Caption>{gateNote ?? "Check the tags — fix anything wrong, then add it."}</Caption>
           <Image
             source={{ uri }}
+            resizeMode="contain"
             style={[s.preview, { backgroundColor: t.surfaceAlt }]}
             accessibilityLabel="Photo of the piece you captured"
           />
@@ -518,7 +519,9 @@ export default function Capture() {
 }
 
 const s = StyleSheet.create({
-  preview: { width: "100%", aspectRatio: 0.8, borderRadius: radius.md },
+  // T-187: capped preview height so compact summary + Edit tags fit above the
+  // sticky footer on a standard phone (was aspectRatio 0.8 ≈ 450dp tall).
+  preview: { width: "100%", height: 220, borderRadius: radius.md },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: space.s, alignItems: "center" },
   guide: {
     position: "absolute",
