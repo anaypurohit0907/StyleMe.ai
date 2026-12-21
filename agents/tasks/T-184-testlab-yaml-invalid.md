@@ -23,3 +23,7 @@ Running Test Lab `t177` on candidate APK `50876013206` (run `50880997140`) faile
 ## Fix
 
 Remove the offending `: ` from the two plain scalars (use `—`/phrasing), verify every `tests/*.yaml` parses, and rerun Test Lab `t177` + `t166` on the candidate APK.
+
+## Log
+
+- [2026-12-21 20:20 UTC] fixed → **PR #46** (`Coco/T-184`): removed `: ` from plain scalars in `tests/t166-tag-editor.yaml` ("Closest palette match" line) + `tests/t177-compact-review.yaml` ("shot-30-of-30 check — ..."); PyYAML validates all `tests/*.yaml`; PR CI typecheck+tests+notebooks green. Waiting Onyx merge → rerun Test Lab t177 + t166 on candidate APK `50876013206`.
