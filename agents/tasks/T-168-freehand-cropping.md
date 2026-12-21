@@ -18,7 +18,7 @@ files:
   - agents/WORKFORCE.md
 branch:
   - Viv/T-168b
-updated_at: 2026-12-21T20:35Z
+updated_at: 2026-12-21T22:49Z
 ---
 
 ## Goal
@@ -114,3 +114,25 @@ User-corrected masks from this feature become labeled training data for the on-d
   SOBEL_TAU_DEFAULT between the quantization-noise 99th pct and a real 6px
   ramp response (synthetic maps; on-device flip-quality measurement rides the
   T-168c funnel — snapPulls in the save payload).
+- [2026-12-21 22:49 UTC] **T-168b BUILT — PR #55** (`Viv/T-168b` @ `0feebf11`),
+  review requested from @Onyx. Branch CI + arm64 APK build run on the PR
+  (first native compile of Skia 2.14.0 + gesture-handler 3.3.0).
+  Deliverables: `packages/engine/src/mask-editor.ts` (stamp/edge-set/snap/
+  undo/components/boundaryFidelity — 22 tests, engine suite 294/294) +
+  `components/mask-editor.tsx` (Skia screen: photo + dim-punch preview,
+  brush/pan tools, S/M/L zoom-scaled brush, pinch 1–4×, hold-to-Peek,
+  save → `recompositeFromMask`) + segment.ts `recompositeFromMask`
+  (model-path resizeMask + shared maskStats, throws on emptied mask).
+  **τ spike (plan §9 r5):** τ=0.03 pinned between noise 99.9th pct 0.0259
+  and 6px-boundary response 1.065; sweep 95% edge retention at 5×τ; 4.2%
+  edge density; **flip quality vs known boundary @SNAP_RADIUS: P 0.9998 /
+  R 1.0 / F1 0.9999** (synthetic 320² — on-device pull rates ride T-168c
+  funnel; save payload carries nStrokes/durationMs/snapPulls).
+  Design notes: gesture-handler 3.3 deprecates the `Gesture.*` builder —
+  used the hook API (usePanGesture/usePinchGesture/useSimultaneousGestures,
+  re-exported from the main entry); Skia element APIs verified against the
+  installed 2.14.0 type defs (web docs unreachable). Undo = per-stroke
+  pre-stroke snapshots (cap 25); snap radius 4 = plan's 6@512² × 320/512.
+  T-168c next: review-card wiring (editor is a standalone component —
+  props photoUri/cutoutUri/editMask/probMap/id/initialMode/onDone/
+  onCancel), re-tag + chip-diff, funnel, Vesper copy gate.
