@@ -44,10 +44,13 @@ ART = ROOT / "artifacts"
 ART.mkdir(parents=True, exist_ok=True)
 SIZE = 224
 SEED = 0
-EPOCHS = 6
 BATCH = 64
-CAP_PER_CLASS_WORN = 9000
-CAP_PER_CLASS_FPI = 2500
+FAST = os.environ.get("SLOT_WORN_FAST") == "1"
+CAP_PER_CLASS_WORN = 1500 if FAST else 9000
+CAP_PER_CLASS_FPI = 500 if FAST else 2500
+VAL_CAP_WORN = 2500 if FAST else 100000
+VAL_CAP_FPI = 1500 if FAST else 100000
+EPOCHS = 2 if FAST else 6
 LABELS = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"]
 LABEL_TO_ID = {label: i for i, label in enumerate(LABELS)}
 MEAN = [0.485, 0.456, 0.406]
@@ -180,9 +183,9 @@ def main() -> None:
     log(f"device: {device}")
 
     worn_tr = load_source("fashionpedia-train", CAP_PER_CLASS_WORN, "train")
-    worn_va = load_source("fashionpedia-train", 100000, "val")
+    worn_va = load_source("fashionpedia-train", VAL_CAP_WORN, "val")
     fpi_tr = load_source("fpi", CAP_PER_CLASS_FPI, "train")
-    fpi_va = load_source("fpi", 100000, "val")
+    fpi_va = load_source("fpi", VAL_CAP_FPI, "val")
 
     # Train mix: worn + FPI composited on synthetic surfaces (shuffled).
     train_rows = worn_tr + fpi_tr
