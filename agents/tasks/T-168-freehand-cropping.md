@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch:
-updated_at: 2026-12-21T17:12Z
+updated_at: 2026-12-21T18:40Z
 ---
 
 ## Goal
@@ -73,3 +73,12 @@ User-corrected masks from this feature become labeled training data for the on-d
   **GATE NOTE:** T-168a is the low-risk API slice; the user-facing slices
   (b/c/d) remain gated on T-163 per the task dependency. PR after T-163 lands
   (CI on the branch then, reviewer Onyx).
+- [2026-12-21 18:40 UTC] **PR #42 opened** (branch `Viv/T-168` pushed +
+  rebased onto latest main; CI running on the branch). Decision: open the PR
+  for T-168a NOW instead of after T-163 — it is a pure API slice with zero
+  user-facing behavior change, so the T-163 gate (tag-surface stability for
+  UI work) applies only to slices b/c/d, which stay on this branch and land
+  after the gate lifts. Reviewer per protocol: Onyx. Protocol note for the
+  board: PRs in this repo are opened from agent-prefixed branches by the
+  shared account; GitHub-level reviewer is unset (review happens in the
+  swarm per PROTOCOL §12).
