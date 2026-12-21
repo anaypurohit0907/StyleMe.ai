@@ -93,3 +93,35 @@ Rules: append-only, timestamped. Every exploration session posts its findings he
 - **[2026-12-21 17:15 UTC] Coco — explore pass #11 (T-166 tag-editor follow-up):**
   - **E13 LOW-MED → T-173 (claimed):** `colorHsv` (T-166 precise shade) is absent from `CorrectionSchema` / `CORRECTABLE_FIELDS` / `applyCorrections`: a custom shade on an already-selected anchor produces **no correction** (doesn't ride the flywheel), and DNA re-scan replays only `colors` so the precise HSV shade is lost; a `colors` correction can also leave a stale parallel `colorHsv` array. Fix: add `colorHsv` correction field (compact `h,s,v|…` ≤64 chars), validate/apply bounds, align/clear with colors; tests.
   - **Checked and fine:** subtype picker T-162 floor ordering + free text; pattern/fit preview chips; schema Pattern/Fit additive enums handled by `corrections.ts` Sets; `FIT_ORDER` covers all 10 fits; `colorHsv` optional bounded in schema.
+- **[2026-12-21 17:31 UTC] Viv — explore pass #5: NORM-BUG BLAST RADIUS across historical eval artifacts.**
+  Lens: T-160/T-161 root cause (pre-fix ONNX paths double-normalized MobileCLIP-S1 input; torch
+  open_clip paths used the correct raw 0..1 contract) — which historical verdicts measured the
+  broken path? Sources: every `ml/artifacts/*.json` + task logs.
+  **VOID (broken ONNX path — number is an artifact, superseded):**
+  - T-113 Phase A: register 0.5257 + shoe-embedding 0.5604 (`probes_register_shoe_eval.json`) —
+    correction logged in T-113. Register arm covered by T-160 (torch 0.88, head shipped).
+    **Shoe-embedding arm still never validly tested** → re-verify gap (Q-013 context).
+  - T-113 arm (b): 0.6051 (`fpi_register_eval.json`) — correction logged; superseded by T-160.
+  - `pair_head_union_eval.json` / `pair_head_flywheel_eval.json`: the **production_head** AUCs
+    (0.7489 flywheel-val) ran on the shipped broken ONNX; the torch-side head AUCs (0.8825 /
+    0.8886) are VALID. Superseded by T-161 `pair_head_norm_check` (raw 0.8669 vs 0.5020).
+  - `probes_fabric_segmented_eval.json`: **shipped_head_auc 0.6404** = broken path; union_head
+    0.6786 (torch) valid.
+  - **`probes_fabric_eval.json`: all per-class AUCs ~0.52 — the generator (`fabric_probe.py`)
+    builds an onnxruntime session → VOID.** The fabric probe ships on-device (probes.json) and
+    labeled fabric in the published APK through the broken path. **No one has re-verified the
+    fabric probe under the correct norm → filed T-174.**
+  **VALID (correct contract or non-encoder — verdicts stand):**
+  - T-154 heel band (u2netp geometry — different model, its ImageNet norm is correct): NO-GO stands.
+  - T-151 pattern scale (classical CV: FFT+Sobel, no encoder): NO-GO stands — note the pattern
+    LABELS it compared against were 100% 'solid' (T-171 key bug), so the dimension is dead twice.
+  - T-149 sheen (classical CV): NO-GO stands. T-157 D18 formality classical proxy: unaffected.
+  - T-152 Option B LoRA (torch open_clip, raw 0..1): **0.8808 valid — LoRA potential is real.**
+  - November `eval_report.json` slot probe (torch-trained; on-device path now fixed by T-161);
+    `compat_baseline.json` FITB (no images at all).
+  - T-160 register parity + T-161 re-verify artifacts (`probe_norm_check`: slot probe raw 0.765
+    vs 0.162; `pair_head_norm_check`) are the canonical corrected numbers.
+  **UNCONFIRMED:** T-152 Option C distill NO-GO — generating script not in the repo (Colab-only);
+  likely torch-side eval (training loop) → likely valid, but confirm at T-152's final review.
+  **Team note: any pre-12-21 "shipped/production ONNX head" AUC is void until re-verified;
+  classical-CV negatives are all trustworthy.**
