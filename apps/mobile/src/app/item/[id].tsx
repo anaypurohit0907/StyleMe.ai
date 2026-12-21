@@ -5,7 +5,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { Garment, GarmentAttrs, GarmentStatus } from "@styleme/schema";
 import { TagEditors } from "@/components/tag-editors";
 import { PairsWellWith } from "@/components/pairs-well-with";
-import { paletteSwatch, radius, space } from "@styleme/design";
+import { occasionLabel, paletteSwatch, radius, space } from "@styleme/design";
 import { Body, Btn, Caption, Card, Confirm, Screen, Scroll, Title } from "@/components/ui";
 import {
   deleteGarment,
@@ -221,7 +221,7 @@ export default function ItemDetail() {
             wear.map((w) => (
               <View key={`${w.wornAt}-${w.occasion ?? "none"}`} style={s.rowBetween}>
                 <Body>{new Date(w.wornAt).toLocaleDateString()}</Body>
-                <Caption>{w.occasion ?? "—"}</Caption>
+                <Caption>{w.occasion ? (occasionLabel[w.occasion] ?? w.occasion) : "—"}</Caption>
               </View>
             ))
           )}
