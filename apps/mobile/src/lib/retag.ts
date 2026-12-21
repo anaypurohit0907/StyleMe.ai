@@ -21,6 +21,7 @@ import { applyCorrections } from "@styleme/schema/corrections";
 import { getVisionTagger, type VisionTagger } from "./vision";
 import { listGarments, upsertGarment } from "./db";
 import { log, logWarn } from "./pipeline-log";
+import { preserveDerivedAttrs } from "./retag-merge";
 
 export interface RetagResult {
   ok: boolean;
@@ -46,18 +47,9 @@ export async function retagGarment(g: Garment): Promise<RetagResult> {
     }
     // Capture before anything else can tag() and clear it.
     const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
-    // T-178: tag() does not compute segmentation-derived fields — preserve
+    // T-182: tag() does not compute segmentation-derived fields — preserve
     // the item's existing silhouette/statement so a re-read never blanks them.
-    const merged: GarmentAttrs = {
-      ...freshAttrs,
-      ...(freshAttrs.silhouette === undefined && g.attrs.silhouette !== undefined
-        ? { silhouette: g.attrs.silhouette }
-        : {}),
-      ...(freshAttrs.statement === undefined && g.attrs.statement !== undefined
-        ? { statement: g.attrs.statement }
-        : {}),
-    };
-    const attrs = applyCorrections(merged, g.corrections);
+    const attrs = applyCorrections(preserveDerivedAttrs(freshAttrs, g.attrs), g.corrections);
     const changed = JSON.stringify(attrs) !== JSON.stringify(g.attrs) || (embedding ?? null) !== (g.embedding ?? null);
     if (!changed) return { ok: true, changed: false };
     await upsertGarment({ ...g, attrs, ...(embedding ? { embedding } : {}) });
