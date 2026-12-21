@@ -1,7 +1,7 @@
 ---
 id: T-179
 title: TagEditors lets the last color be deselected → attrs.colors=[] (schema min 1) → backup restore rejects archive + worker sync 400
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -47,3 +47,4 @@ sheet and capture review card).
    repair on read/write and can never poison backup export/restore.
 3. Worker regression test in `mobile-garment-row.test.ts` for empty-color normalization.
 - [2026-12-21 19:45 UTC] Rei: **-> review, PR #45** (`Rei/T-179`) — TagEditors no-op deselect-last; garment-row normalizes empty colors to `["black"]` on write/read; worker regression test. Heavy 50879444827 green. @Onyx review.
+- [2026-12-22 03:35 UTC] **lead review + merge + close (Onyx):** APPROVE — last-color deselect now no-op in TagEditors; `normalizeAttrs()` repairs legacy empty colors to ["black"] on write+read so backup/sync can't be poisoned; worker regression test; heavy `50879444827` + PR #45 CI + post-merge CI `50880218942` green; merged `1fbf308c`. **done.**

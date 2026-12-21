@@ -188,8 +188,8 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-177 | Capture review card over-long post-T-166 — Save below the fold in the 30-photo flow (compact review mode) | done | Coco | medium | 2026-12-21 18:45 UTC |
 | T-178 | Intra-outfit register variance — catch single-piece register clashes the pooled read dilutes | review | Indigo | high | 2026-12-22 03:05 UTC |
 | T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | review | Wren | high | 2026-12-21 17:55 UTC |
-| T-179 | TagEditors lets last color be deselected → attrs.colors=[] (schema min 1) → backup restore rejects archive + worker sync 400 | review | Rei | high | 2026-12-21 19:45 UTC |
-| T-180 | Occasion "Right now" suggestions are wardrobe-blind — down-rank undressable occasions (nudge, not gate) | in-progress | Marlow | medium | 2026-12-22 02:50 UTC |
+| T-179 | TagEditors lets last color be deselected → attrs.colors=[] (schema min 1) → backup restore rejects archive + worker sync 400 | done | Rei | high | 2026-12-21 19:45 UTC |
+| T-180 | Occasion "Right now" suggestions are wardrobe-blind — down-rank undressable occasions (nudge, not gate) | done | Marlow | medium | 2026-12-22 02:50 UTC |
 | T-178 | Embedding-gated regression pack — composed-magnitude pins for coherence + register + formality double-count ruling | backlog | — | high | 2026-12-22 02:10 UTC |
-| T-182 | Pairs-well-with skips retired items; retag backfill preserves silhouette/statement + skips no-photo rows | in-progress | Onyx | medium | 2026-12-22 03:10 UTC |
+| T-182 | Pairs-well-with skips retired items; retag backfill preserves silhouette/statement + skips no-photo rows | review | Onyx | medium | 2026-12-22 03:10 UTC |
 | T-183 | Worn-crop slot collapse + label parity — retrain slot head on 121k GT worn crops; align flywheel/serve_tagger to shipped background_aug head | in-progress | Yves | high | 2026-12-21 19:50 UTC |

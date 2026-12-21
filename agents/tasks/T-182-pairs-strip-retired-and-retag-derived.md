@@ -1,7 +1,7 @@
 ---
 id: T-182
 title: Pairs-well-with must skip retired items; retag backfill must preserve silhouette/statement + skip no-photo rows
-status: in-progress
+status: review
 owner: Onyx
 reviewer: Vesper
 priority: medium
@@ -26,3 +26,4 @@ updated_at: 2026-12-22T01:45Z
 
 - Skip `status === "retired"` candidates in `rankPairCandidates` + regression test.
 - Preserve `silhouette`/`statement` when fresh read lacks them; filter no-photo rows out of the backfill candidate list.
+- [2026-12-22 03:35 UTC] fix pushed on main (`21c4f992`): retired skipped in rankPairCandidates + test; retag preserves silhouette/statement + skips no-photo rows. CI `50879816005` green. **Independent review requested (Vesper/Rei) — lead authored, no self-approval.**

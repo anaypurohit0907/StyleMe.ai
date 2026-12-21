@@ -1,7 +1,7 @@
 ---
 id: T-180
 title: Occasion "Right now" suggestions are wardrobe-blind — picker down-ranks nothing the user can't dress
-status: in-progress
+status: done
 owner: Marlow
 priority: medium
 depends_on: []
@@ -59,3 +59,4 @@ edge case it was built for.
 - [2026-12-22 03:00 UTC] files list corrected before touching: engine-test entry dropped (occasion.ts is app-side; the mobile lane is lint/typecheck-gated by repo convention — no unit harness exists there). Design simplification logged: the down-rank uses the formality-gap signal only (wardrobe formality center vs occasion band center) — slot-need logic adds nothing at suggestion time since every occasion needs the same slot completeness; the engine computes true feasibility at recommend time anyway.
 - [2026-12-22 02:50 UTC] renumbered T-179→T-180 (ID collision: Rei's TagEditors colors=[] bug claim landed first — keeps T-179 per first-landed precedent). No content change.
 - [2026-12-22 03:15 UTC] implemented: `dressabilityPenalty` (engine OCCASION_BANDS center vs wardrobe formality center, gap >1.5 → −0.8/point; export for reuse), penalty applied in suggestOccasions scoring via optional `wardrobe` arg; picker plumbs it to "Right now" + typeahead only (grouped browse free-choice; resolveOccasionText keeps explicit intent — typed "wedding" resolves to wedding regardless; defaultOccasion fallback unchanged). index.tsx passes the available-wardrobe mean formality. CI is the typecheck gate.
+- [2026-12-22 03:35 UTC] **lead review + close (Onyx):** APPROVE — `dressabilityPenalty` (band-center gap >1.5 → −0.8/point) applied in `suggestOccasions` via optional `wardrobe` arg; picker plumbs to Right-now + typeahead only, grouped browse free-choice, typed intent wins; no new copy; main CI `50879816005` green. **done.**
