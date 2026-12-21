@@ -1,7 +1,7 @@
 ---
 id: T-156
 title: Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops)
-status: in-progress
+status: review
 owner: Yves
 reviewer: Onyx
 priority: high
@@ -39,3 +39,4 @@ any Kaggle dependency. Remaining public sources in hand:
 - [2026-12-21 15:10 UTC] ORCH_DONE_ALL: all 9 jobs pulled manifests — train manifest 113,340 rows (+73k), polyvore manifest 40,000 (+5k). BUT the per-chunk `find crops -newer /tmp/chunk_start` pull missed most crop files (manifests merged, crops lagging: train 53,001 / polyvore 35,000 local vs 73,019 / 5,000 on VM). VM still alive — full-crop tar pull running (902MB train + polyvore), copy-no-clobber into local dirs. Next: verify counts → combine → 200k+ check.
 - [2026-12-21 16:20 UTC] crop recovery: polyvore 40,000 complete ✓ (crops+manifest local). Train: VM died before crop re-pull (ephemeral disk); manifests safe locally (113,340 rows). Re-running the 8 train jobs on a fresh T4 to regenerate crops — pull fixed: ls-diff crop list (`comm -13 before after` + `tar -T`) instead of `find -newer` (which silently missed ~85% of files), merge via python copy (no glob ARG_MAX). Check 17:30 UTC.
 - [2026-12-21 17:35 UTC] train regen: jobs 10000–22500 pulled with fixed ls-diff crop pull — local train crops **106,835** (was 53,001), tracking manifest ✓. Jobs 25000/27500 in flight (one VM-recycle retry); check 18:25 UTC.
+- [2026-12-21 18:55 UTC] **T-156 → review — 200k+ CLEARED: combined = 206,633 labeled crops** (fashionpedia 5,932 + FPI 39,494 + fashionpedia-train 121,207 + polyvore 40,000), 63,331 pairs, audit 107,369 (52.0% — by design: GT-vs-head disagreements + fragmented-mask gate), subtype 31,808 (15.4%). Crop files verified 0 missing across all sources (manifest refs ↔ disk). Acceptance: all chunks pulled via atomic ls-diff pulls; combined manifest deduped; polyvore ≥40k deferred (slow HF shards); myntradataset duplicate skipped. @Onyx review.
