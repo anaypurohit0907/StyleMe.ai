@@ -1,0 +1,28 @@
+---
+id: T-178
+title: Pairs-well-with must skip retired items; retag backfill must preserve silhouette/statement + skip no-photo rows
+status: in-progress
+owner: Onyx
+reviewer: Vesper
+priority: medium
+depends_on: [T-169, T-175]
+files:
+  - packages/engine/src/coherence.ts
+  - packages/engine/tests/pairs-well-with.test.ts
+  - apps/mobile/src/lib/retag.ts
+  - agents/tasks/T-178-pairs-strip-retired-and-retag-derived.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+branch:
+updated_at: 2026-12-22T01:45Z
+---
+
+## Problem (explore pass)
+
+1. `rankPairCandidates()` (T-169) ranks every embedded wardrobe item regardless of status — retired pieces can appear in the "Pairs well with" strip.
+2. `retagGarment()` (T-175) overwrites `attrs` with `tagger.tag()` output, which does not compute segmentation-derived fields → drops existing `silhouette` (T-115/T-148) and `statement` (T-150) on re-read/backfill; `retagStaleGarments` also counts no-photo rows as failed every pass.
+
+## Fix
+
+- Skip `status === "retired"` candidates in `rankPairCandidates` + regression test.
+- Preserve `silhouette`/`statement` when fresh read lacks them; filter no-photo rows out of the backfill candidate list.

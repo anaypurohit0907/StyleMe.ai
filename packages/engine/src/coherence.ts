@@ -105,6 +105,8 @@ export function rankPairCandidates(
   const scored: PairCandidate[] = [];
   for (const g of candidates) {
     if (g.id === base.id) continue;
+    // T-178: retired pieces are no longer part of the wearable wardrobe.
+    if (g.status === "retired") continue;
     const emb = decodeEmbedding(g.embedding);
     if (!emb) continue;
     scored.push({ garment: g, probability: pairAffinity(baseEmb, emb) });

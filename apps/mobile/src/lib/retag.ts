@@ -46,7 +46,18 @@ export async function retagGarment(g: Garment): Promise<RetagResult> {
     }
     // Capture before anything else can tag() and clear it.
     const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
-    const attrs = applyCorrections(freshAttrs, g.corrections);
+    // T-178: tag() does not compute segmentation-derived fields — preserve
+    // the item's existing silhouette/statement so a re-read never blanks them.
+    const merged: GarmentAttrs = {
+      ...freshAttrs,
+      ...(freshAttrs.silhouette === undefined && g.attrs.silhouette !== undefined
+        ? { silhouette: g.attrs.silhouette }
+        : {}),
+      ...(freshAttrs.statement === undefined && g.attrs.statement !== undefined
+        ? { statement: g.attrs.statement }
+        : {}),
+    };
+    const attrs = applyCorrections(merged, g.corrections);
     const changed = JSON.stringify(attrs) !== JSON.stringify(g.attrs) || (embedding ?? null) !== (g.embedding ?? null);
     if (!changed) return { ok: true, changed: false };
     await upsertGarment({ ...g, attrs, ...(embedding ? { embedding } : {}) });
@@ -77,7 +88,11 @@ export async function retagStaleGarments(
   onProgress?: (p: BackfillProgress) => void,
   shouldStop?: () => boolean,
 ): Promise<BackfillProgress> {
-  const stale = (await listGarments()).filter((g) => g.embedding == null && g.status !== "retired");
+  // T-178: rows without a local photo cannot be re-read — exclude them so
+  // every backfill pass doesn't retry/count them as failures.
+  const stale = (await listGarments()).filter(
+    (g) => g.embedding == null && g.status !== "retired" && !!g.photoRef,
+  );
   const p: BackfillProgress = { done: 0, total: stale.length, changed: 0, failed: 0 };
   if (stale.length === 0) return p;
   log("retag", `backfill: ${stale.length} stale item(s)`);

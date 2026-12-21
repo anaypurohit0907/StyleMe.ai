@@ -87,6 +87,14 @@ describe("T-169 pairs-well-with ranking", () => {
     }
   });
 
+  it("skips retired candidates (T-178)", () => {
+    const base = garment("base", "top", enc(a));
+    const retired = { ...garment("retired", "bottom", enc(aClose)), status: "retired" as const };
+    const live = garment("live", "bottom", enc(bFar));
+    const ranked = rankPairCandidates(base, [retired, live], 3);
+    expect(ranked.map((r) => r.garment.id)).toEqual(["live"]);
+  });
+
   it("is silent without data (base missing/corrupt embedding or no embedded candidates)", () => {
     const base = garment("base", "top", enc(a));
     expect(rankPairCandidates(garment("no-base-emb", "top"), [base])).toEqual([]);
