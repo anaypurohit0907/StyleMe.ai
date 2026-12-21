@@ -27,3 +27,7 @@ Extract the bundle with no-clobber (`unzip -n`) so tracked JSON/models stay the 
 
 - Android build preserves tracked `probes.json` (fabric group present) while still providing `mobileclip_s1_image.onnx`.
 - Assertion fails the build if a bundle overwrite regresses it.
+
+## Log
+
+- [2026-12-21 23:10 UTC] fixed → **PR #54** (`Coco/T-191` @ `2f1954c6`): `android.yml` vision download uses `unzip -n` (no-clobber; tracked JSON/models kept; only untracked `mobileclip_s1_image.onnx` added) + post-extract Python assertion that `probes.json` contains `fabric` and prints groups. YAML validated; PR Android build exercises the step.
