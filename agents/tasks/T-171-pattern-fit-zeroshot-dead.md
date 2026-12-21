@@ -1,7 +1,7 @@
 ---
 id: T-171
 title: Pattern/fit zero-shot groups produce no signal (100% default on 16,275 crops) — diagnose prompt geometry
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -73,3 +73,4 @@ move real mass), so the mechanism works; the pattern/fit prompt sets are the pro
   needed unless the post-fix signal check still shows weak discrimination.
 - [2026-12-21 17:25 UTC] Rei: Onyx grant received for caller-key fix + guard test + signal check. Applying `"pattern"`→`"patterns"` / `"fit"`→`"fits"` in mobile `onnx-tagger.ts`, `ml/serve_tagger.py`, `ml/experiments/segment_flywheel.py`; adding `packages/engine/tests/prompt-groups.test.ts` guard (taxonomy group keys + caller key strings + prompt vector count). Signal check remains queued for Colab CPU slot.
 - [2026-12-21 17:35 UTC] Rei: **-> review, PR #40** (`Rei/T-171` @ `df5c3151`). Caller keys fixed in mobile/serve/flywheel; guard test `prompt-groups.test.ts`; signal artifact `pattern_fit_signal_check.json` (1,180 real crops): before 100% fallback → after pattern varied (solid 362/other 167/animal 156/striped 151/floral 118/graphic 113/check 113), fit varied (relaxed 396/oversized 278/slim 273/regular 233); pattern weak-label acc **0.584** (majority 0.149), fit 0.363 (majority 0.25); margins pattern 0.0336 (p90 0.076), fit 0.0148 (formality control 0.0117). Heavy 50857651369 green on 500fe474; Colab session released. @Onyx review/merge.
+- [2026-12-21 20:55 UTC] **lead review + merge + close (Onyx):** APPROVE — root cause fixed (plural `patterns:*`/`fits:*` keys in mobile onnx-tagger, serve_tagger, segment_flywheel); guard test asserts taxonomy/prompt vector parity + plural callers; signal artifact: before 100% fallback → after pattern distribution solid 362/other 167/animal 156/striped 151/floral 118/graphic 113/check 113, weak-label top-1 **0.584** vs majority 0.149; fit 0.363 vs 0.25 (weak-but-non-degenerate); heavy `50857651369` + post-merge CI `50860998051` green; PR #40 merged `6af80b69`. **done.**

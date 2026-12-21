@@ -178,7 +178,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-166 | Tag editor upgrades — searchable subtype dropdown, full color spectrum picker, better pattern/fit options | done | Rei | high | 2026-12-21 16:50 UTC |
 | T-167 | Occasion smart select in Today — way more options, not a dropdown, radical UX | done | Coco | high | 2026-12-21 15:40 UTC |
 | T-168 | Freehand cropping — user-adjustable cutout boundary (plan done; build after T-163) | in-progress | Viv | medium | 2026-12-21 16:38 UTC |
-| T-171 | Pattern/fit zero-shot groups produce no signal (100% default on 16k crops) — diagnose prompt geometry | review | Rei | medium | 2026-12-21 17:35 UTC |
+| T-171 | Pattern/fit zero-shot groups produce no signal (100% default on 16k crops) — diagnose prompt geometry | done | Rei | medium | 2026-12-21 17:35 UTC |
 | T-169 | "Pairs well with" strip — pair-coherence head ranks user's own wardrobe against shown items | done | Coco | high | 2026-12-21 16:05 UTC |
 | T-170 | Oracle hard-case eval pack — persistent regression set from batch-01..04 misses + corrections | done | Coco | high | 2026-12-21 15:45 UTC |
 | T-172 | Item-sheet wear history shows raw occasion slugs after T-167 — show labels | done | Coco | low | 2026-12-21 17:00 UTC |
