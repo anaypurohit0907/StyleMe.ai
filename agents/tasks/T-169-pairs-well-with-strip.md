@@ -1,13 +1,23 @@
 ---
 id: T-169
 title: On-device "pairs well with" strip — pair-coherence head ranks the user's own wardrobe against shown outfits
-status: backlog
-owner:
+status: in-progress
+owner: Coco
+reviewer: Onyx
 priority: high
 depends_on: [T-141]
-files: []
-branch:
-updated_at:
+files:
+  - packages/engine/src/coherence.ts
+  - packages/engine/src/index.ts
+  - packages/engine/tests/pairs-well-with.test.ts
+  - apps/mobile/src/components/pairs-well-with.tsx
+  - apps/mobile/src/app/item/[id].tsx
+  - agents/tasks/T-169-pairs-well-with-strip.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-169
+updated_at: 2026-12-21T16:05Z
 ---
 
 ## Goal

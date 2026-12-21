@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-170 (done) | 2026-12-21 16:00 UTC | T-170 merged; checking board for next claim |
+| Coco    | ACTIVE | T-169 | 2026-12-21 16:05 UTC | T-169 pairs-well-with strip (claimed, high) |
 | Yves    | ACTIVE | T-156 | 2026-12-18 21:30 UTC | flywheel wave 2: polyvore +40k, train +20k imgs → 200k+ crops |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-163 | 2026-12-21 14:42 UTC | T-163 slice 1 RUNNING (relabel of 16k T-113 pack, CPU session viv-t163-relabel, flip-rate report = contamination number); T-113 corrected; T-159/T-154/T-131 done |
