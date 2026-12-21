@@ -37,8 +37,15 @@ prompt_emb = np.load(ART / "prompt_embeddings.npy").astype(np.float32)
 taxonomy = json.loads((ART / "taxonomy.json").read_text())
 probes = json.loads((ART / "probes.json").read_text())
 subtype_session = ort.InferenceSession(str(ART / "subtype_mobilenet.onnx"), providers=["CPUExecutionProvider"])
-slot_session = ort.InferenceSession(str(ART / "slot_product_mobilenet.onnx"), providers=["CPUExecutionProvider"])
-slot_meta = json.loads((ART / "slot_product_mobilenet.json").read_text())
+# T-183 parity: match the shipped app head (slot_background_aug); fall back to
+# the product baseline only if the artifact is absent.
+_SLOT_NAME = (
+    "slot_background_aug"
+    if (ART / "slot_background_aug.onnx").exists()
+    else "slot_product_mobilenet"
+)
+slot_session = ort.InferenceSession(str(ART / f"{_SLOT_NAME}.onnx"), providers=["CPUExecutionProvider"])
+slot_meta = json.loads((ART / f"{_SLOT_NAME}.json").read_text())
 subtype_meta = json.loads((ART / "subtype_mobilenet.json").read_text())
 palette = {
     name: np.array(rgb, dtype=np.float32)

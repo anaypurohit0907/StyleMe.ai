@@ -130,9 +130,18 @@ class Tagger:
         self.prompt_emb = np.load(ART / "prompt_embeddings.npy").astype(np.float32)
         self.taxonomy = json.loads((ART / "taxonomy.json").read_text())
         self.probes = json.loads((ART / "probes.json").read_text())
-        self.slot_session = ort.InferenceSession(str(ART / "slot_product_mobilenet.onnx"), providers=providers)
+        # T-183 parity: label with the SHIPPED head (slot_background_aug, clutter
+        # 0.925) — the product baseline (clutter 0.387) is not what the app
+        # predicts. Fall back to the baseline only if the bundle lacks it.
+        slot_name = (
+            "slot_background_aug"
+            if (ART / "slot_background_aug.onnx").exists()
+            else "slot_product_mobilenet"
+        )
+        self.slot_model_name = slot_name
+        self.slot_session = ort.InferenceSession(str(ART / f"{slot_name}.onnx"), providers=providers)
         self.subtype_session = ort.InferenceSession(str(ART / "subtype_mobilenet.onnx"), providers=providers)
-        self.slot_meta = json.loads((ART / "slot_product_mobilenet.json").read_text())
+        self.slot_meta = json.loads((ART / f"{slot_name}.json").read_text())
         self.subtype_meta = json.loads((ART / "subtype_mobilenet.json").read_text())
         import yaml
 
