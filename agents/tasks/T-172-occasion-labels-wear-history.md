@@ -1,5 +1,5 @@
 ---
-id: T-171
+id: T-172
 title: Item-sheet wear history shows raw occasion slugs after T-167 (work-from-home, date-night) — show labels
 status: in-progress
 owner: Coco
@@ -7,12 +7,12 @@ priority: low
 depends_on: [T-167]
 files:
   - apps/mobile/src/app/item/[id].tsx
-  - agents/tasks/T-171-occasion-labels-wear-history.md
+  - agents/tasks/T-172-occasion-labels-wear-history.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-branch: Coco/T-171
-updated_at: 2026-12-21T16:55Z
+branch: Coco/T-172
+updated_at: 2026-12-21T17:00Z
 ---
 
 ## Finding (explore pass #10)
