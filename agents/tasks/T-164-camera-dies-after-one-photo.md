@@ -1,15 +1,16 @@
 ---
 id: T-164
 title: CRITICAL — camera dies after 1 photo, relaunch required for every capture ("unusable piece of shit" per Anay's test)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
+reviewer: Onyx
 priority: critical
 depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
   - apps/mobile/src/components/ui.tsx
-branch:
-updated_at:
+branch: Coco/T-164
+updated_at: 2026-12-21T16:15Z
 ---
 
 ## Goal
