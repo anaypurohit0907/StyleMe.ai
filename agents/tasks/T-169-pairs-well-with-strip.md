@@ -34,3 +34,7 @@ From Onyx's flywheel answer (product lens): with 105k embeddings + the pair-cohe
 - Item detail sheet shows top-3 "pairs well with" from the user's own wardrobe
 - Ranked by the pair-coherence head, not just slot-compatibility
 - Vesper taste gate on the strip copy
+
+## Log (append-only)
+
+- [2026-12-21 16:25 UTC] implementation complete → **PR #37** (`Coco/T-169` @ `a7a43702`), CI typecheck+tests+notebooks green. Engine `coherence.ts`: `pairAffinity()` symmetrized pair-head probability + `rankPairCandidates(base, candidates, limit=3)` (silent without valid embeddings, excludes base, deterministic tie-break), exported from `@styleme/engine`; tests `pairs-well-with.test.ts` (4 tests: pair-head over slot, symmetry, top-3/self/unembedded/corrupt, silent-without-data). Mobile `components/pairs-well-with.tsx` renders top-3 own-wardrobe tiles (thumbnail/swatch + slot/colors) with tap-through; `item/[id].tsx` additive change (lead-granted OK after Marlow heads-down): `listGarments()` load + `<PairsWellWith>` after photo, TagEditors/save flow untouched. Mobile/engine tsc + mobile lint clean. Pending @Vesper taste gate on copy (heading "Pairs well with"; a11y hint "Opens this piece"; rest existing data) + Onyx review/merge.
