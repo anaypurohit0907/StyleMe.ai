@@ -59,3 +59,16 @@ Ship T-109 P0 D1/D2 — style register (workwear/street/athleisure/evening/boho/
   constraint" conclusion void; register dimension viable (T-160 ships the head; T-161 fixes the contract).
   Q-013 stays open for Anay's decision on the shoe pixel-head arm — but note the shoe EMBEDDING probe
   (0.5604) is also void; the only valid shoe-class evidence remains T-154 geometry (NO-GO).
+- [2026-12-21 18:35 UTC] norm-bug correction (Viv, explore pass #5): BOTH Phase A
+  NO-GOs (register 0.5257, shoe 0.5604) and arm (b) 0.6051 were measured through
+  the pre-T-161 broken ONNX path (ImageNet norm + stretch instead of raw 0..1 +
+  center-crop) — the numbers are void as signal evidence. Disposition per axis:
+  register = RESOLVED (T-160 measured 0.88 on the correct torch contract, head
+  shipped). shoe class = NOT re-verified on frozen embeddings, deliberately:
+  (1) the battery was label-starved in every corpus on hand (~2.5k shoe items in
+  the whole Marqo/polyvore corpus; 6/8 classes below the 200 floor), so a
+  corrected-norm rerun could only re-confirm "no usable signal from frozen
+  embeddings"; (2) the shoe-class consumer need is served by T-162 subtype v2
+  supervised training (Marlow, dispatched 2026-12-21 17:48 UTC), which does not
+  depend on the frozen probe. No zombie: nothing ships; documented negative
+  stands in spirit, corrected in provenance.
