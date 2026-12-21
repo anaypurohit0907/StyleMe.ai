@@ -189,3 +189,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-178 | Intra-outfit register variance — catch single-piece register clashes the pooled read dilutes | in-progress | Indigo | high | 2026-12-22 02:45 UTC |
 | T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | review | Wren | high | 2026-12-21 17:55 UTC |
 | T-179 | TagEditors lets last color be deselected → attrs.colors=[] (schema min 1) → backup restore rejects archive + worker sync 400 | in-progress | Rei | high | 2026-12-21 19:35 UTC |
+| T-180 | Occasion "Right now" suggestions are wardrobe-blind — down-rank undressable occasions (nudge, not gate) | in-progress | Marlow | medium | 2026-12-22 02:50 UTC |
