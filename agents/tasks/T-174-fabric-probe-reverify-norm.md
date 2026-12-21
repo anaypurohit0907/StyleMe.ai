@@ -34,10 +34,18 @@ the manifest labels — but the fabric probe's true AUC under the correct contra
    shortest-edge 256, center-crop 256 — same as `segment_flywheel.Tagger.embed` post-T-161).
    Remote CPU (8k items ≈ 30–60 min); reuse the T-163 bundle pattern.
 2. Report per-class AUC + macro. Decision tree (signal-test discipline):
-   - macro AUC ≥ 0.65 → probe viable; keep in probes.json (now actually working on-device).
+   - macro AUC ≥ 0.65 → probe viable; **GO branch = file follow-up task**: re-fit the
+     OVR probes on full data (no CV) and export a `fabric` group into probes.json in
+     the exact shipped format — per group `{labels: string[], W: [n_labels][512],
+     b: [n_labels], acc, n}` (verified against slot/formality/color entries,
+     2026-12-21: W is label-major, 512 = MobileCLIP-S1 dim) — then the on-device
+     `onnx-tagger.ts` consumer wiring (new probe group → tag field) is a small
+     mobile task with schema + engine coordination.
    - 0.55–0.65 → weak; flag to lead (T-162 taxonomy lane may absorb it).
-   - < 0.55 → **drop the fabric probe from probes.json** (zombie removal, T-154 pattern —
-     documented negative, honest zero-signal).
+   - < 0.55 → **documented negative** (T-154 pattern, honest zero-signal).
+     (Correction to original plan: no fabric probe exists in probes.json —
+     slot/formality/color only — so "drop from probes.json" is a no-op; the
+     negative simply closes T-107 Phase A.)
 3. The on-device path needs no code change (T-161 already fixed `clipInput`) — this is
    pure verification of the shipped probe's quality.
 
