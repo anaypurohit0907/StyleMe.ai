@@ -1,8 +1,8 @@
 ---
 id: T-178
 title: Intra-outfit register variance — catch single-piece register clashes the pooled read dilutes
-status: backlog
-owner:
+status: in-progress
+owner: Indigo
 priority: high
 depends_on: [T-160]
 files:
@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/channels/explore.md
   - agents/tasks/T-178-register-variance.md
-updated_at: 2026-12-22T02:30Z
+updated_at: 2026-12-22T02:45Z
 ---
 
 ## Goal
@@ -45,3 +45,4 @@ item-vs-outfit mixes, not just outfit-vs-occasion.
 ## Log (append-only)
 
 - [2026-12-22 02:30 UTC] created (Indigo — explore pass #11; E-R5/E-R6 findings in explore.md).
+- [2026-12-22 02:45 UTC] claimed + built in the same pass (Indigo): `Indigo/T-178` **8f0cf40a** — `registerVariancePenalty` (per-garment reads, dominant-class clash, scaled soft penalty, silent without data) wired as `register-variance` reason; E-R5 argmax hygiene refactor; 5 contract tests. Test-design note worth the log: the pooled matrix DOES fire on the 4-evening+1-street mix — but as "evening at office" (0.2), never seeing the street piece — dilution confirmed empirically, assertion updated to the truth. Heavy: 50879490169 dispatched.
