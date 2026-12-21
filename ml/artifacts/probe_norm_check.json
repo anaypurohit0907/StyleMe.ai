@@ -1,0 +1,31 @@
+{
+ "task": "T-161 probe norm check",
+ "images": 599,
+ "classes": [
+  "accessory",
+  "bottom",
+  "dress",
+  "outerwear",
+  "shoes",
+  "top"
+ ],
+ "slot_probe_accuracy_raw": 0.7646,
+ "slot_probe_per_class_raw": {
+  "accessory": 0.98,
+  "bottom": 0.98,
+  "dress": 0.16,
+  "outerwear": 0.48,
+  "shoes": 1.0,
+  "top": 0.99
+ },
+ "slot_probe_accuracy_imagenet": 0.1619,
+ "slot_probe_per_class_imagenet": {
+  "accessory": 0.48,
+  "bottom": 0.0,
+  "dress": 0.48,
+  "outerwear": 0.0,
+  "shoes": 0.0,
+  "top": 0.01
+ },
+ "delta_raw_minus_imagenet": 0.6027
+}
