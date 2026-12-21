@@ -1,0 +1,122 @@
+{
+ "n_items": 8218,
+ "class_counts": {
+  "leather": 700,
+  "denim": 700,
+  "silk": 514,
+  "wool": 558,
+  "cotton": 531,
+  "suede": 700,
+  "knit": 548,
+  "lace": 700,
+  "velvet": 178,
+  "linen": 85,
+  "chiffon": 267,
+  "canvas": 174
+ },
+ "classes": {
+  "leather": {
+   "n": 700,
+   "auc_overall": 0.9369,
+   "auc_within_slot": 0.9195
+  },
+  "denim": {
+   "n": 700,
+   "auc_overall": 0.9858,
+   "auc_within_slot": 0.9754
+  },
+  "silk": {
+   "n": 514,
+   "auc_overall": 0.905,
+   "auc_within_slot": 0.8541
+  },
+  "wool": {
+   "n": 558,
+   "auc_overall": 0.9546,
+   "auc_within_slot": 0.9273
+  },
+  "cotton": {
+   "n": 531,
+   "auc_overall": 0.8835,
+   "auc_within_slot": 0.8149
+  },
+  "suede": {
+   "n": 700,
+   "auc_overall": 0.9716,
+   "auc_within_slot": 0.9528
+  },
+  "knit": {
+   "n": 548,
+   "auc_overall": 0.9562,
+   "auc_within_slot": 0.9315
+  },
+  "lace": {
+   "n": 700,
+   "auc_overall": 0.972,
+   "auc_within_slot": 0.9765
+  },
+  "chiffon": {
+   "n": 267,
+   "auc_overall": 0.9635,
+   "auc_within_slot": 0.9177
+  }
+ },
+ "gate": {
+  "mean_auc_overall": 0.9477,
+  "mean_within_slot_lift": 0.4189,
+  "verdict": "GO",
+  "rule": "mean AUC>=0.65 AND within-slot lift>0.03 (slot-proxy guard)",
+  "elapsed_s": 2811.5
+ },
+ "export_gate": {
+  "baseline_auc_t174": 0.9477,
+  "observed_mean_auc": 0.9477,
+  "drop": 0.0,
+  "max_allowed_drop": 0.05,
+  "allowed": true
+ },
+ "final_fit": {
+  "model": "multinomial_logistic_full_data",
+  "n": 5218,
+  "classes": {
+   "chiffon": {
+    "n": 267,
+    "accuracy": 0.6929
+   },
+   "cotton": {
+    "n": 531,
+    "accuracy": 0.5913
+   },
+   "denim": {
+    "n": 700,
+    "accuracy": 0.9314
+   },
+   "knit": {
+    "n": 548,
+    "accuracy": 0.7938
+   },
+   "lace": {
+    "n": 700,
+    "accuracy": 0.86
+   },
+   "leather": {
+    "n": 700,
+    "accuracy": 0.8771
+   },
+   "silk": {
+    "n": 514,
+    "accuracy": 0.6498
+   },
+   "suede": {
+    "n": 700,
+    "accuracy": 0.8643
+   },
+   "wool": {
+    "n": 558,
+    "accuracy": 0.7491
+   }
+  },
+  "macro_accuracy": 0.7789,
+  "note": "full-data fit (no holdout) \u2014 T-174 5-fold AUC is the generalization gate; acc is resubstitution accuracy"
+ }
+}
