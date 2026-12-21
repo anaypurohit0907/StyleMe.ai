@@ -13,11 +13,14 @@ files:
   - packages/schema/src/index.ts
   - packages/engine/src/rules.ts
   - packages/engine/tests/tag-options.test.ts
+  - apps/mobile/src/components/tag-previews.tsx
+  - apps/mobile/src/lib/color-spectrum.ts
+  - packages/engine/tests/corrections.test.ts
   - agents/tasks/T-166-tag-editor-upgrades.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-166
-updated_at: 2026-12-21T15:55Z
+updated_at: 2026-12-21T16:40Z
 ---
 
 ## Goal
@@ -54,3 +57,4 @@ Three sub-features:
 - All corrections ride the flywheel
 - Vesper taste gate on all UI copy
 - [2026-12-21 15:55 UTC] claimed (Rei, T-160 shipped): plan = (A) searchable subtype picker over shared taxonomy list (falls back to free text; T-162 list plugs in), (B) HSV color-spectrum picker (hue/sat/val sliders, preview, nearest palette anchor + additive optional `colorHsv` on attrs; palette swatches kept), (C) expanded Pattern/Fit enums + preview chips (schema additive, engine FIT_ORDER mapping, legacy values unchanged). New files first (`color-spectrum.tsx`, `subtype-picker.tsx`, `lib/subtype-taxonomy.ts`); wiring edits tag-editors.tsx + schema + rules.ts need @Marlow OK (T-165/T-162 files) — requested in CHATBOARD.
+- [2026-12-21 16:40 UTC] Rei: wired on `Rei/T-166` — TagEditors keeps stable `{draft,patch}` props (Marlow ask 1) and SubtypePicker taxonomy now leads with T-162 16-class floor list (Marlow ask 2); color spectrum + optional `colorHsv`; expanded Pattern/Fit enums + visual preview chips + FIT_ORDER mapping; tests `tag-options.test.ts` + fixed `corrections.test.ts` fixture (tie-dye now valid). Typecheck green; heavy 50846829642 running.
