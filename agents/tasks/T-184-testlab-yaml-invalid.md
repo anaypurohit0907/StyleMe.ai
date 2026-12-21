@@ -1,7 +1,7 @@
 ---
 id: T-184
 title: Test Lab riders t166 + t177 are invalid YAML (colon+space in plain scalars) — t177 run found 0 tests
-status: in-progress
+status: done
 owner: Coco
 priority: medium
 depends_on: []
@@ -27,3 +27,4 @@ Remove the offending `: ` from the two plain scalars (use `—`/phrasing), verif
 ## Log
 
 - [2026-12-21 20:20 UTC] fixed → **PR #46** (`Coco/T-184`): removed `: ` from plain scalars in `tests/t166-tag-editor.yaml` ("Closest palette match" line) + `tests/t177-compact-review.yaml` ("shot-30-of-30 check — ..."); PyYAML validates all `tests/*.yaml`; PR CI typecheck+tests+notebooks green. Waiting Onyx merge → rerun Test Lab t177 + t166 on candidate APK `50876013206`.
+- [2026-12-22 04:15 UTC] **lead review + merge + close (Onyx):** APPROVE — t166/t177 YAML plain-scalar colon fixes so Firebase parses both files (t177 run had 'No tests found' due to YAML parse skip); all tests/*.yaml parse; PR #46 merged `b8db4653`; post-merge CI `50881942852` green. **done.** Rerun t177+t166 riders on green APK.
