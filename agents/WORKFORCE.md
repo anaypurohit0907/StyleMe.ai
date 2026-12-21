@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-171 | 2026-12-21 16:55 UTC | T-171 wear-history occasion labels (low, claimed) |
+| Coco    | ACTIVE | T-173 | 2026-12-21 17:15 UTC | T-173 colorHsv corrections persistence (low, claimed) |
 | Yves    | ACTIVE | T-156 | 2026-12-18 21:30 UTC | flywheel wave 2: polyvore +40k, train +20k imgs → 200k+ crops |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-163 + T-168(plan) | 2026-12-21 16:38 UTC | T-163 slice 1 DONE+SPLICED; fpi slice 17% ETA ~160min (watch covers both); T-168 CLAIMED, plan delivered (docs/T-168-freehand-cropping-plan.md), build gated on T-163; T-162 audit posted |

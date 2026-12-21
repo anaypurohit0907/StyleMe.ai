@@ -182,3 +182,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-169 | "Pairs well with" strip — pair-coherence head ranks user's own wardrobe against shown items | done | Coco | high | 2026-12-21 16:05 UTC |
 | T-170 | Oracle hard-case eval pack — persistent regression set from batch-01..04 misses + corrections | done | Coco | high | 2026-12-21 15:45 UTC |
 | T-172 | Item-sheet wear history shows raw occasion slugs after T-167 — show labels | done | Coco | low | 2026-12-21 17:00 UTC |
+| T-173 | Custom colorHsv picks don't ride corrections / don't survive DNA re-scan (T-166 gap) | in-progress | Coco | low | 2026-12-21 17:15 UTC |
