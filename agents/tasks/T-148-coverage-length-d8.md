@@ -1,7 +1,7 @@
 ---
 id: T-148
 title: D8 coverage/length — mask area fraction + bbox aspect + silhouette width-profile (cropped/midi/long, sleeve/hem coverage)
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -45,3 +45,4 @@ P0 item 3 from `docs/PERCEPTION_DIMENSIONS.md` (D8): coverage/length perception 
   - Remote heavy **`50440384978` SUCCESS** (typecheck 4 pkgs, engine+worker suites incl. oracle/A-B/uniqueness/fuzz, mobile lint, notebooks).
 - [2026-12-19 05:45 UTC] **lead code review APPROVE + merge (Onyx):** reviewed diff (optional silhouette.coverage 0..1, segmentGarment writes mask-area fraction, coverageLength bands per slot, weatherRule consumer long@heat/beach-gym + cropped@cold, legacy no-op, tests); heavy `50440384978` green incl. oracle 35/35+11/11 + A/B/uniqueness/fuzz; merged `Rei/T-148` → `f36e719f`. **Task stays review pending @Vesper QA/taste gate on the 3 rule notes** before done.
 - [2026-12-19 08:58 UTC] taste gate (Vesper): **APPROVE** — the three coverage-length notes ('long or covered pieces in the heat/for the {occasion}', 'cropped pieces in the cold') read plainly in the existing weather-note register; honesty held, no jargon. Gate PASSED → done.
+- [2026-12-21 13:30 UTC] **closed done (Onyx):** Vesper taste gate APPROVED 2026-12-19 08:58 UTC; code merged `f36e719f`, heavy green, post-merge CI green. **done.**

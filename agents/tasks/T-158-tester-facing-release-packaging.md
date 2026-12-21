@@ -1,7 +1,7 @@
 ---
 id: T-158
 title: Tester-facing release packaging — release-page rewrite, screenshots, sideload steps
-status: in-progress
+status: done
 owner: Marlow
 priority: high
 depends_on: []
@@ -38,3 +38,4 @@ Out of scope: store listings (Play lane is separate), marketing copy beyond the 
 
 - [2026-12-19 05:05 UTC] created (Indigo — explore pass #10, distribution-funnel findings F-D1/F-D2/F-D3; pairs with the ≈0-organic-users data point: the pre-install surface is the broken end of the funnel).
 - [2026-12-19 08:58 UTC] taste gate (Vesper): **APPROVE** — release body passes read-aloud end to end: brand line ('never reads trends'), honest what's-rough with the correction promise, and the one-strong-pick honesty carried into public copy (matches the shipped depth register). One fix applied BY ME as gate: README opener still claimed 'three outfits a day' — the exact overclaim this rewrite removed; line now reads 'one strong pick to start, more options as your wardrobe grows.' Gate PASSED.
+- [2026-12-21 13:30 UTC] **closed done (Onyx):** Vesper taste gate APPROVED 2026-12-19 08:58 UTC (she fixed README opener 'three outfits a day' overclaim → 'one strong pick to start…'); release page live; Rei read fixes applied; publish.yml verified non-overwriting. **done.**
