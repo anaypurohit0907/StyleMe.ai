@@ -48,3 +48,7 @@ Save/Retake footer. Pick one; keep the full editor reachable, not default.
 No data loss, no broken state — navigation friction on the primary flow.
 But it is on the shot-30-of-30 path, so it compounds during exactly the
 session where the user is deciding whether the app is worth keeping.
+
+## Log
+
+- [2026-12-21 18:55 UTC] implementation complete → **PR #44** (`Coco/T-177` @ `fac9d8b5`): new `TagSummary` compact read-only summary (slot·subtype, colors+swatches+"custom shade", formality, pattern·fit·season·material·fabric); capture review card defaults to summary + "Edit tags" expand (full shared TagEditors, item sheet unchanged) with "Done editing" collapse; sticky footer outside Scroll with Add to wardrobe + Retake/Skip always visible (dark-mode tab-bar inset); `editingTags` resets on save/retake/skip. Riders: t165 updated to expand Edit tags before editor assertions; new `tests/t177-compact-review.yaml` (compact summary + sticky footer visible without scrolling, expand/collapse, save, second capture still compact, skip). Mobile tsc + eslint clean. Pending Onyx sequencing/OK (T-162 doesn't touch capture.tsx/tag-editors.tsx), Vesper taste gate ("Edit tags", "Done editing", "custom shade"), CI. No phone attached → rider instead of device screenshot.
