@@ -50,11 +50,45 @@ export const PatternSchema = z.enum([
   "graphic",
   "animal",
   "other",
+  // T-166: fashion-real pattern options (additive; legacy values unchanged).
+  "plaid",
+  "houndstooth",
+  "paisley",
+  "geometric",
+  "camo",
+  "tie-dye",
+  "ombre",
+  "color-block",
+  "polka-dot",
+  "abstract",
 ]);
 export type Pattern = z.infer<typeof PatternSchema>;
 
-export const FitSchema = z.enum(["slim", "regular", "relaxed", "oversized"]);
+export const FitSchema = z.enum([
+  "slim",
+  "regular",
+  "relaxed",
+  "oversized",
+  // T-166: fashion-real fit options (additive; legacy values unchanged).
+  "skin-tight",
+  "tailored",
+  "loose",
+  "boxy",
+  "wide-leg",
+  "baggy",
+]);
 export type Fit = z.infer<typeof FitSchema>;
+
+/** T-166: precise HSV color pick alongside the palette anchor (optional). */
+export const ColorHsvSchema = z.object({
+  /** Hue degrees 0..360. */
+  h: z.number().min(0).max(360),
+  /** Saturation 0..1. */
+  s: z.number().min(0).max(1),
+  /** Value / brightness 0..1. */
+  v: z.number().min(0).max(1),
+});
+export type ColorHsv = z.infer<typeof ColorHsvSchema>;
 
 /** 1 = street, 5 = formal. */
 export const FormalitySchema = z.number().int().min(1).max(5);
@@ -81,6 +115,12 @@ export type FabricClass = z.infer<typeof FabricClassSchema>;
 export const GarmentAttrsSchema = z.object({
   slot: SlotSchema,
   colors: z.array(ColorNameSchema).min(1).max(3),
+  /**
+   * T-166: precise HSV picks parallel to `colors` (same order/length when
+   * present). Engine rules still match on the palette anchor names; absent =
+   * legacy behavior. Populated by the full-spectrum picker.
+   */
+  colorHsv: z.array(ColorHsvSchema).max(3).optional(),
   pattern: PatternSchema,
   fit: FitSchema,
   formality: FormalitySchema,

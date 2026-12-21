@@ -1,0 +1,25 @@
+tests:
+  - displayName: T-166 tag editor upgrades — searchable subtype, color spectrum picker, pattern/fit previews
+    id: t166-tag-editor
+    steps:
+      - goal: Launch the app, open the Wardrobe tab, and open any garment's item sheet
+        hint: Complete onboarding if it appears (name can stay empty). If the wardrobe is empty, capture one photo first and save it from the review card.
+        finalScreenAssertion: The item sheet is visible with the shared tag editors (Slot, Colors, Pattern, Fit, Formality, Season, Material, Subtype, Fabric).
+      - goal: Scroll to the Subtype section and open the searchable picker
+        hint: Tap the "Search garment type…" field. A suggestion list should appear below it; model classes (e.g. button-down shirt, trousers, sneakers) should be listed first with a small "model" hint.
+        finalScreenAssertion: The suggestion list is visible and shows garment type rows with category hints ("tops", "bottoms", "shoes", …).
+      - goal: Type "sne" into the subtype search and pick the matching suggestion
+        hint: The list should filter to sneaker/sneakers rows; tap the "sneakers" row.
+        finalScreenAssertion: The search field shows "sneakers" and the suggestion list closes; the Subtype value is updated.
+      - goal: Scroll to Colors and open the full-spectrum color picker
+        hint: Tap the "Pick any color…" chip. The picker panel should appear with Hue, Saturation, and Brightness tracks, a color preview swatch, and "Closest palette match: …".
+        finalScreenAssertion: The color picker panel is visible with all three slider tracks and a live preview swatch.
+      - goal: Adjust the Hue track toward green and confirm the color
+        hint: Tap or drag near the middle of the Hue track (green region), then tap "Use this color".
+        finalScreenAssertion: The picker closes, a "Custom shade saved — outfit rules match its closest palette color." caption is visible, and a palette swatch is selected.
+      - goal: Scroll to Pattern and Fit and select a new option from each
+        hint: Tap the "plaid" pattern chip (it has a small visual preview swatch) and the "tailored" fit chip (it has a small silhouette icon). Both should highlight as selected.
+        finalScreenAssertion: The plaid pattern chip and tailored fit chip are selected (highlighted) and the visual previews are visible beside each option.
+      - goal: Save the item sheet changes and reopen the item to confirm persistence
+        hint: Tap the save action on the item sheet (it returns to the previous screen), then reopen the same item from the wardrobe.
+        finalScreenAssertion: The reopened item sheet still shows subtype "sneakers", the custom color shade caption, pattern "plaid", and fit "tailored" — no crash and no "Couldn't save" error.

@@ -51,7 +51,7 @@ describe("tag corrections", () => {
     const applied = applyCorrections(model, [
       correction({ field: "slot", to: "gown", at: 1 }),
       correction({ field: "colors", from: "navy", to: "navy,chartreuse", at: 2 }),
-      correction({ field: "pattern", to: "tie-dye", at: 3 }),
+      correction({ field: "pattern", to: "unicorn", at: 3 }),
     ]);
     expect(applied.slot).toBe("bottom");
     expect(applied.colors).toEqual(["navy"]);
