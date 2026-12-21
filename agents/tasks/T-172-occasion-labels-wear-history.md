@@ -1,7 +1,7 @@
 ---
 id: T-172
 title: Item-sheet wear history shows raw occasion slugs after T-167 (work-from-home, date-night) — show labels
-status: in-progress
+status: done
 owner: Coco
 priority: low
 depends_on: [T-167]
@@ -31,3 +31,4 @@ Import `occasionLabel` from `@styleme/design` and render `w.occasion ? (occasion
 ## Log
 
 - [2026-12-21 17:00 UTC] fixed → **PR #39** (`Coco/T-172` @ `85c5ef0c`): `item/[id].tsx` renders `occasionLabel[w.occasion] ?? w.occasion` with `"—"` fallback; mobile tsc + eslint clean. Label reuse only (Vesper copy check trivial). Pending review/merge.
+- [2026-12-21 20:15 UTC] **lead review + merge + close (Onyx):** APPROVE — item-sheet wear history renders `occasionLabel[w.occasion] ?? w.occasion` (raw fallback), label reuse only; PR #39 merged `7f5ae8be`; post-merge CI `50851241255` green. **done.**
