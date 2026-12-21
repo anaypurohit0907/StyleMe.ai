@@ -10,6 +10,7 @@ GT slots from the flywheel manifests (`gt_slot`).
 | corpus | n | slot==GT (fixed tagger) |
 |---|---|---|
 | FPI flat-lays (in-distribution) | 39,494 | **95.5%** |
+| Polyvore item images (e-commerce collages) | 20,000 (a+b slices) | **66.3%** |
 | Fashionpedia train worn street crops | 16,275 | **32.4%** |
 
 On worn crops the **zero-shot embedding beats the slot head**: zero-shot 58.9%,
@@ -27,6 +28,14 @@ distribution.
 | bottom | 2,620 | 58.2% | accessory 823, outerwear 201 | 94.5% |
 | accessory | 3,737 | 56.7% | bottom 902, outerwear 502 | 16.4% |
 | outerwear | 1,390 | 56.1% | bottom 297, accessory 176 | 84.8% |
+
+Polyvore per-slot recall: accessory 95.5%, bottom 55.5%, outerwear 48.1%,
+shoes **41.5%** (→accessory 1,956), dress 39.7%, top **36.0%** (→accessory
+1,047) — the head defaults to accessory on collage backgrounds.
+
+Note: the slot head consumes raw pixels (no MobileCLIP), so the T-161 norm
+fix did not change it — relabel slot flip rate on polyvore is only 2.5%
+(249/10,000). The collapse is a pure domain gap, not a preprocessing bug.
 
 Flat-lay (FPI) per-slot recall is 90.8–99.4% across all slots (weakest: top
 90.8% → outerwear/dress).
