@@ -228,6 +228,22 @@ export const OccasionSchema = z.enum([
 ]);
 export type Occasion = z.infer<typeof OccasionSchema>;
 
+/**
+ * T-160 (D1): style register — the outfit-level "vibe" read, orthogonal to
+ * formality (a tracksuit is f2 and reads athleisure; a blazer-less tee at
+ * the office is street/workwear, not just casual).
+ */
+export const StyleRegisterSchema = z.enum([
+  "workwear",
+  "street",
+  "athleisure",
+  "evening",
+  "boho",
+  "minimal",
+  "heritage",
+]);
+export type StyleRegister = z.infer<typeof StyleRegisterSchema>;
+
 export const MoodSchema = z.enum(["high", "chill", "focused", "tired", "none"]);
 export type Mood = z.infer<typeof MoodSchema>;
 

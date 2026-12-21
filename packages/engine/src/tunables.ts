@@ -33,6 +33,8 @@ export interface EngineTunables {
   statementLoud: number;
   /** T-150: statement accessory at party — max evening bonus. */
   statementEvening: number;
+  /** T-160: global scale on the (register × occasion) mismatch penalty. */
+  registerScale: number;
 }
 
 export const TUNABLES: EngineTunables = {
@@ -49,4 +51,5 @@ export const TUNABLES: EngineTunables = {
   twistBonus: 0.1,
   statementLoud: 0.3,
   statementEvening: 0.2,
+  registerScale: 1.0,
 };

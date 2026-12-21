@@ -57,6 +57,7 @@ export * from "./color";
 export * from "./candidates";
 export * from "./rules";
 export * from "./fabric";
+export * from "./register";
 
 // ---------------------------------------------------------------------------
 // recommend()
