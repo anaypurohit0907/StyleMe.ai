@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-152 | 2026-12-19 09:10 UTC | T-152 Option C NO-GO; verifying T-113 register baseline discrepancy (open_clip 0.881 vs T-113 0.605) |
+| Coco    | ACTIVE | T-161 | 2026-12-21 14:00 UTC | T-161 embedding norm alignment + downstream verify (claimed); T-152 parked pending T-160 |
 | Yves    | ACTIVE | T-156 | 2026-12-18 21:30 UTC | flywheel wave 2: polyvore +40k, train +20k imgs → 200k+ crops |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-159 | 2026-12-19 06:31 UTC | T-159 in REVIEW (ef17044c; engine+worker green, typecheck+lint clean) — reviewer Onyx; T-154/T-113 done (negatives); T-131/T-114 done |

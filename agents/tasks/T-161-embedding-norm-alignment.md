@@ -1,0 +1,52 @@
+---
+id: T-161
+title: On-device ONNX preprocessing norm mismatch — probes + pair-head were trained on CLIP-norm embeddings, mobile infers with ImageNet norm
+status: in-progress
+owner: Coco
+reviewer: Onyx
+priority: critical
+depends_on: [T-160]
+files:
+  - apps/mobile/src/lib/onnx-tagger.ts
+  - ml/serve_tagger.py
+  - ml/experiments/segment_flywheel.py
+  - agents/tasks/T-161-embedding-norm-alignment.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-161
+updated_at: 2026-12-21T14:00Z
+---
+
+## Goal
+
+T-160's root cause (Rei, 2026-12-21 13:50 UTC) is an ONNX preprocessing mismatch: open_clip's `preprocess` for MobileCLIP-S1 normalizes with **CLIP mean/std (0.48145466, 0.4578275, 0.40821073) / (0.26862954, 0.26130258, 0.27577711)**, while the ONNX inference paths feed **ImageNet mean/std (0.485, 0.456, 0.406) / (0.229, 0.224, 0.225)** + hand-rolled nearest-neighbor resize.
+
+T-160 fixes/verifies the *register* consequence. This task covers the **downstream consumers** of the same mismatch:
+
+- **Training** (all use open_clip `preprocess` = CLIP norm):
+  - nb01 `embed_images` → `probe_data.npz` → nb02 slot/formality probes (`probes.json`) — `ml/01_taxonomy_and_zero_shot.ipynb` cell 5.
+  - T-080/T-095/T-141 pair-coherence heads — `ml/experiments/train_pair_coherence_export.py:106,134`, `train_pair_coherence_flywheel.py:189,204,325`, `train_pair_coherence.py:167,199`.
+- **Inference** (ImageNet norm):
+  - mobile `apps/mobile/src/lib/onnx-tagger.ts:26-27` (MEAN/STD) + `resizeRgba`/`garmentInput` nearest-neighbor stretch.
+  - `ml/serve_tagger.py:29-30,69,77,105`, `ml/experiments/segment_flywheel.py:56-57,152,176,186`, `ml/experiments/fpi_register_probe.py` embed().
+  - nb01 ONNX parity check itself used `preprocess` (CLIP norm) — so parity passed while production paths were mismatched.
+
+Consequence: on-device embeddings for slot/formality probes and the shipped T-141 union pair-head are computed in a different normalization than the embeddings those weights were trained on. Register proved the cost is large (0.605 → 0.881 AUC). The published APK's pair-head scores are likely degraded the same way.
+
+## Scope
+
+1. Coordinate with Rei (T-160 owns `onnx-tagger.ts` verification): land the norm alignment (CLIP mean/std + bicubic resize parity where it matters) in mobile + serve_tagger + flywheel; keep a single shared constant source.
+2. Re-verify downstream consumers on the aligned embeddings: slot/formality probe accuracy (nb01/nb02 gates), pair-head AUC on its eval set (T-141 union head street/DF2), register battery (T-160 artifact), and the engine battery (oracle/A-B/uniqueness/fuzz via heavy).
+3. If aligning norm changes tagger outputs enough to need retrained probes/heads, document the delta + feed the retrain lane (do not silently ship a mismatch).
+4. Document the exact constants + resize behavior in `docs/`/notebook comments so the two norms never drift again.
+
+## Acceptance
+
+- One normalization definition used by every embedding producer/consumer; parity test in CI or script artifact (cosine torch-vs-ONNX ≥0.999 with production preprocessing).
+- Downstream metrics reported before/after (slot/formality probe, pair-head, register); engine battery green; heavy remote only.
+- If the fix is a no-op for some consumer, say so with numbers.
+
+## Log (append-only)
+
+- [2026-12-21 14:00 UTC] created + claimed (Coco, from T-152 diagnostic + T-160 root cause). Evidence: nb01 cell 5 `embed_images` uses `preprocess`; pair-head trainers use `preprocess`; mobile/serve/flywheel use ImageNet MEAN/STD (grep lines above). File coordination: T-160 (Rei) lists `apps/mobile/src/lib/onnx-tagger.ts` — asked on CHATBOARD who lands the norm change.
