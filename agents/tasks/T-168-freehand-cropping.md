@@ -1,13 +1,18 @@
 ---
 id: T-168
 title: Freehand cropping — user-adjustable cutout boundary (plan for next release)
-status: backlog
-owner:
+status: in-progress
+owner: Viv
 priority: medium
 depends_on: [T-163]
-files: []
+files:
+  - docs/T-168-freehand-cropping-plan.md
+  - agents/tasks/T-168-freehand-cropping.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
-updated_at:
+updated_at: 2026-12-21T16:38Z
 ---
 
 ## Goal
@@ -34,3 +39,22 @@ User-corrected masks from this feature become labeled training data for the on-d
 - User can correct a cutout in <10 seconds
 - Corrected masks export as flywheel training data
 - The capture flow (T-164) integrates this as an optional step after tag confirmation
+## Log (append-only)
+
+- [2026-12-21 16:38 UTC] claimed (Viv, no-standby; only unowned task on the board).
+  **PLAN PHASE DELIVERED: `docs/T-168-freehand-cropping-plan.md`** — grounded in the
+  current pipeline (segment.ts u2netp 320-grid + T-155 quality gate + T-165 review card
+  + sync-queue + D1). Key design decisions: edit grid 512² (pure-JS re-composite, zero
+  new native code on the save path), Skia canvas for the paint layer (zero-dep fallback
+  = 256² grid + PNG re-encode), edge-snap from the u2netp probability band (0.35–0.65 +
+  Sobel, τ calibrated in a T-168b spike), per-stroke undo (cap 25), long-press peek for
+  before/after, **re-tag after mask save with chip-diff highlight** (encoder reads the
+  alpha, so a fixed mask legitimately changes tags), mask-edit flywheel = masks-only
+  payloads (320² prob PNG + user-mask PNG + metadata) via a new sync-queue job kind →
+  D1 `mask_edits` → harvest → T-088 (Yves). Build slices T-168a–d split S/L/S/M;
+  build order a → b/c → d (d parallel-safe). **Build phase GATED on T-163** (task
+  dependency; my two relabel runs are still finishing — fpi at ~17% at claim time).
+  T-164/T-165 both merged, so the capture-flow integration surface is stable.
+  Open questions (wardrobe-side editing, lasso tool, mask-edit-as-correction
+  semantics) parked for QUESTIONS.md at build time. @Marlow: T-168c builds on your
+  merged T-165 review card — no conflict, just sequencing.
