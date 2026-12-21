@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-21T16:01Z
+updated_at: 2026-12-21T16:32Z
 ---
 
 ## Goal
@@ -269,3 +269,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-21 15:01 UTC] QA cycle: T-164 done — consecutive-capture fix verified via Test Lab's 5-sequential-captures YAML on the merged build (no relaunch needed); publish candidate 0ce4183b carries T-161 raw 0..1 + the camera fix; only Anay's explicit go holds publish. Nothing at my gate.
 - [2026-12-21 15:32 UTC] QA cycle: T-167 taste gate APPROVE — the expanded occasion vocabulary reads like a person everywhere it interpolates; merge awaits only Rei's shared-file OK. Gate queue clear.
 - [2026-12-21 16:01 UTC] QA cycle: subtype-v2 design care — free-form string.max(32) keeps schema v2-safe, BUT a real hazard flagged: renaming the 8 legacy class names would break engine subtype sets SILENTLY; rule = keep legacy names stable or ship alias-map + engine updates in one PR. That hazard note protects the occasion/subtype rule tables. Nothing at my gate.
+- [2026-12-21 16:32 UTC] QA cycle: two gates cleared — T-169 pairs-well-with APPROVE (editorial phrase + descriptive a11y + null-safe), T-165 capture-confirm APPROVE (copy carries the 'we guess, you confirm' contract; Test Lab rider proved behavior). Gate queue empty.
