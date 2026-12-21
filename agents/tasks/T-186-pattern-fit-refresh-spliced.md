@@ -1,5 +1,5 @@
 ---
-id: T-184
+id: T-186
 title: Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants)
 status: backlog
 owner: —
@@ -7,7 +7,7 @@ reviewer: Onyx
 priority: medium
 depends_on: [T-171, T-176]
 files:
-  - agents/tasks/T-184-pattern-fit-refresh-spliced.md
+  - agents/tasks/T-186-pattern-fit-refresh-spliced.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
 updated_at: 2026-12-22T03:50Z
