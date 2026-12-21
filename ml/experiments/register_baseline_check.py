@@ -258,6 +258,9 @@ def main() -> None:
     for mode in modes:
         X, y, g = embed_outfits(mode)
         embeddings[mode] = X
+        if mode == "onnx_openclip" and os.environ.get("SAVE_EMB", "1") == "1":
+            np.savez("/content/register_embeddings_openclip.npz", X=X, y=y, groups=g, classes=np.array(kept))
+            log("saved /content/register_embeddings_openclip.npz")
         m = np.isin(y, kept + ["__none__"])
         results[mode] = probe_battery(mode, kept, X[m], y[m], g[m], min_pc)
         results[mode]["n_outfits"] = int(len(y))
