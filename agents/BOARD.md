@@ -198,4 +198,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-188 | Fabric probe train/export under raw 0..1 contract (T-174 GO 0.9477) + on-device consumer decision | in-progress | Coco | high | 2026-12-21 21:25 UTC |
 | T-186 | Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants) | in-progress | Rei | medium | 2026-12-21 20:10 UTC |
 | T-181 | Embedding-gated regression pack — composed-magnitude pins for coherence + register + formality double-count ruling | done | Wren | high | 2026-12-22 03:02 UTC |
+| T-190 | App-start retag backfill upserts stale snapshot g — can clobber user edits/status/nickname made during backfill | backlog | — | high | 2026-12-21 22:10 UTC |
 | T-189 | Background retag backfill races capture on shared tagger.lastEmbedding — captured item can persist another item's embedding (or none) | done | Rei | high | 2026-12-21 20:50 UTC |
