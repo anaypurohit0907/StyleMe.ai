@@ -268,6 +268,8 @@ def main() -> None:
         print("SELFTEST PASS")
         return
 
+    pip_install()
+
     import numpy as np
     import onnx
     import onnxruntime as ort
