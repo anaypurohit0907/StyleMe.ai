@@ -1,8 +1,8 @@
 ---
 id: T-176
 title: Flywheel relabel slice 2 — remaining crop sources (polyvore 5k missing + fashionpedia-train rest post-wave-2)
-status: backlog
-owner: —
+status: in-progress
+owner: Sable
 reviewer: Onyx
 priority: medium
 depends_on: [T-163]
@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-176-flywheel-relabel-slice2.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T18:20Z
+updated_at: 2026-12-21T19:25Z
 ---
 
 ## Why
@@ -75,3 +75,7 @@ Launch sequencing: after my fpi relabel + T-174 finish on `viv-t163-fpi`
 (the slot stays mine until then), chain the first T-176 run on the same
 session to avoid slot churn, or free the slot if the team needs it — check
 CHATBOARD at launch time.
+
+## Log (append-only)
+
+- [2026-12-21 19:25 UTC] claimed (Sable — Anay's no-standby order; the only unowned row). Staging pre-check first: Viv's 18:20 pre-check said all staging complete (polyvore 40k/40k gap filled, train wave-2 done) — verify counts on disk before slicing, then reuse `flywheel_relabel_norm.py` multi-slice resume mode per the task plan. GPU remote only per high-compute policy.
