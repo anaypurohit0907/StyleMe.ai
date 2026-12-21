@@ -71,9 +71,9 @@ def probe_battery(name: str, classes: list[str], X, y, group, min_per_class: int
             lr = LogisticRegression(max_iter=2000, C=1.0).fit(X[tr], ybin[tr])
             probs[te] = lr.predict_proba(X[te])[:, 1]
         auc_all = float(roc_auc_score(ybin, probs))
-        ok_groups = [g for g in set(group.tolist()) if g != "other" and ((group == g) & (y == cls)).sum() >= 5]
+        ok_groups = [g for g in set(group.tolist()) if g != "other" and ((group == g) & (y == cls)).sum() >= 30]
         sub = np.isin(group, ok_groups)
-        auc_grp = float(roc_auc_score(ybin[sub], probs[sub])) if sub.sum() > 20 and 0 < ybin[sub].sum() < sub.sum() else None
+        auc_grp = float(roc_auc_score(ybin[sub], probs[sub])) if sub.sum() > 60 and 0 < ybin[sub].sum() < sub.sum() else None
         report["classes"][cls] = {"n": n, "auc_overall": round(auc_all, 4), "auc_within_group": round(auc_grp, 4) if auc_grp else None}
         aucs.append(auc_all)
         if auc_grp:
