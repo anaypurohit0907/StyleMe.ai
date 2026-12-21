@@ -158,12 +158,6 @@ def pip_install() -> None:
 
 
 def _stream_parquet_rows(repo: str, shards: int, want_rows: int, files: list[str] | None = None):
-    """Direct parquet streaming — the load_dataset metadata resolve silently
-    kills the executing process on current Colab VM images (7 dispatches died
-    there, authenticated or not). hf_hub_download of the specific shard files
-    + pyarrow iter_batches bypasses it; rows decode lazily, RAM stays bounded.
-    `files` overrides the default data-NNNNN-of-NNNNN naming (fashionpedia
-    shards carry content-hash suffixes)."""
     import pyarrow.parquet as pq
     from huggingface_hub import hf_hub_download, list_repo_files
 
@@ -187,6 +181,22 @@ def _stream_parquet_rows(repo: str, shards: int, want_rows: int, files: list[str
                 return
 
 
+CROPS_DIR = "/content/crops"
+_crop_n = 0
+
+
+def _save_crop(im, cls: str) -> str:
+    """Dispatch #8 lesson: decoded images in RAM OOM a 13GB VM at the caps —
+    crops stream to disk as JPEGs (the flywheel pattern); by_class holds PATHS."""
+    global _crop_n
+    d = os.path.join(CROPS_DIR, cls)
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, f"{_crop_n:07d}.jpg")
+    im.save(p, "JPEG", quality=90)
+    _crop_n += 1
+    return p
+
+
 def arm_polyvore(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
     """Arm A — Marqo/polyvore via direct parquet shards (text + image cols)."""
     from PIL import Image
@@ -204,8 +214,9 @@ def arm_polyvore(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
             im = Image.open(io.BytesIO(raw)).convert("RGB") if isinstance(raw, (bytes, bytearray)) else raw.convert("RGB")
         except Exception:
             continue
-        by_class[lab].append(im)
+        by_class[lab].append(_save_crop(im, lab))
         counts[lab] += 1
+        del im
     print(f"arm A (polyvore): {dict(counts.most_common())}", flush=True)
     return sum(counts.values())
 
@@ -245,8 +256,9 @@ def arm_fashionpedia(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int
             crop = img.crop((x1, y1, x2, y2))
             if crop.width < 24 or crop.height < 24:
                 continue
-            by_class[cls].append(crop)
+            by_class[cls].append(_save_crop(crop, cls))
             counts[cls] += 1
+            del crop
     print(f"arm B (fashionpedia): {dict(counts.most_common())}", flush=True)
     return sum(counts.values())
 
@@ -293,8 +305,9 @@ def arm_fpi(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
                 im = Image.open(p).convert("RGB")
             except Exception:
                 continue
-            by_class[lab].append(im)
+            by_class[lab].append(_save_crop(im, lab))
             counts[lab] += 1
+            del im
     print(f"arm C (FPI): {dict(counts.most_common())}", flush=True)
     return sum(counts.values())
 
@@ -363,14 +376,15 @@ def main() -> None:
     mean = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(3, 1, 1)
     std = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(3, 1, 1)
 
-    def tensor(im: Image.Image) -> np.ndarray:
-        im = im.convert("RGB").resize((IMG, IMG), Image.BILINEAR)
-        a = np.asarray(im, dtype=np.float32) / 255.0
+    def tensor(path: str) -> np.ndarray:
+        with Image.open(path) as im:
+            im = im.convert("RGB").resize((IMG, IMG), Image.BILINEAR)
+            a = np.asarray(im, dtype=np.float32) / 255.0
         return (a.transpose(2, 0, 1) - mean) / std
 
     train, val = [], []
     for c in labels:
-        rows = [(im, idx[c]) for im in kept[c]]
+        rows = [(path, idx[c]) for path in kept[c]]
         rng.shuffle(rows)
         cut = max(MIN_EVAL, int(len(rows) * 0.15))
         val += rows[:cut]
