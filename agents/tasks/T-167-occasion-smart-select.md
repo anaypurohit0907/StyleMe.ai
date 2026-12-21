@@ -1,13 +1,28 @@
 ---
 id: T-167
 title: Occasion picker in Today tab — smart select, way more options, radical UX
-status: backlog
-owner:
+status: in-progress
+owner: Coco
+reviewer: Onyx
 priority: high
 depends_on: []
-files: []
-branch:
-updated_at:
+files:
+  - packages/schema/src/index.ts
+  - packages/engine/src/rules.ts
+  - packages/engine/src/color.ts
+  - packages/engine/src/preference.ts
+  - packages/engine/tests/occasion-smart-select.test.ts
+  - packages/design/src/tokens.ts
+  - apps/mobile/src/app/(tabs)/index.tsx
+  - apps/mobile/src/components/occasion-picker.tsx
+  - apps/mobile/src/lib/occasion.ts
+  - apps/mobile/src/app/item/[id].tsx
+  - agents/tasks/T-167-occasion-smart-select.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-167
+updated_at: 2026-12-21T17:10Z
 ---
 
 ## Goal
