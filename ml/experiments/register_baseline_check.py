@@ -133,6 +133,7 @@ def main() -> None:
     ap.add_argument("--out", default="/content/register_baseline_check.json")
     ap.add_argument("--work", default="/content/fpi_reg_check")
     ap.add_argument("--limit-outfits", type=int, default=0)
+    ap.add_argument("--sample-per-class", type=int, default=0, help="quick parity check: cap outfits per register class (incl __none__)")
     args = ap.parse_args()
     t0 = time.time()
     work = Path(args.work)
@@ -141,6 +142,12 @@ def main() -> None:
         with tarfile.open(args.tar) as t:
             t.extractall(work, filter="data")
     rows = [json.loads(line) for line in (work / "labels.jsonl").read_text().splitlines() if line]
+    if args.sample_per_class:
+        from collections import defaultdict
+        by: dict[str, list[dict]] = defaultdict(list)
+        for r in rows:
+            by[r.get("register") or "__none__"].append(r)
+        rows = [r for k in sorted(by) for r in by[k][: args.sample_per_class]]
     if args.limit_outfits:
         rows = rows[: args.limit_outfits]
     log(f"labels: {len(rows)} outfits, {sum(len(o['crops']) for o in rows)} crops")
@@ -243,7 +250,7 @@ def main() -> None:
     }
     result = {
         "task": "T-160 register baseline check — ONNX vs torch parity + preprocessing",
-        "pack": "T-113 fpi_register tar labels (3650 outfits / 16275 crops)",
+        "pack": "T-113 fpi_register tar labels (3650 outfits / 16275 crops)" + (f" [SUBSET sample_per_class={args.sample_per_class}]" if args.sample_per_class else ""),
         "paths": {
             "torch_openclip": "open_clip MobileCLIP-S1 torch + preprocess (CLIP mean/std, Resize/CenterCrop/BICUBIC)",
             "onnx_openclip": "ONNX mobileclip_s1_image.onnx fed open_clip preprocess tensor (notebook-01 parity input)",
