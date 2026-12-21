@@ -16,7 +16,7 @@
  *  - the embedding is captured from the tagger immediately after the read
  *    (any later tag() call would clear lastEmbedding).
  */
-import type { Garment } from "@styleme/schema";
+import type { Garment, GarmentAttrs } from "@styleme/schema";
 import { applyCorrections } from "@styleme/schema/corrections";
 import { getVisionTagger, type VisionTagger } from "./vision";
 import { listGarments, upsertGarment } from "./db";
@@ -35,7 +35,15 @@ export async function retagGarment(g: Garment): Promise<RetagResult> {
   if (!g.photoRef) return { ok: false, changed: false, error: "no photo on device" };
   const tagger = getVisionTagger();
   try {
-    const tagged = await tagger.tagWithConfidence(g.photoRef);
+    // tagWithConfidence is optional on the interface (T-072 camera gate) —
+    // the Expo Go mock tagger only implements tag(); fall back to it and
+    // proceed without an embedding (legacy rows already have none).
+    let freshAttrs: GarmentAttrs;
+    if (typeof tagger.tagWithConfidence === "function") {
+      freshAttrs = (await tagger.tagWithConfidence(g.photoRef)).attrs;
+    } else {
+      freshAttrs = await tagger.tag(g.photoRef);
+    }
     // Capture before anything else can tag() and clear it.
     const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
     const attrs = applyCorrections(tagged.attrs, g.corrections);
