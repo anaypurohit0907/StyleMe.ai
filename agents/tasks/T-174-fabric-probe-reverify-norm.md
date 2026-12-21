@@ -13,7 +13,7 @@ files:
   - .gitignore
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T17:40Z
+updated_at: 2026-12-21T18:20Z
 ---
 
 ## Why
@@ -58,3 +58,11 @@ the manifest labels — but the fabric probe's true AUC under the correct contra
   probes.json were trained on pre-fix (broken-norm) embeddings and are now applied to
   fixed embeddings — a GO verdict additionally requires re-fitting + re-exporting the
   probe (separate step), a NO-GO means dropping it from the on-device pipeline.
+- [2026-12-21 18:20 UTC] launch delayed: the idle `viv-t163-relabel` session
+  (slice-1) was reaped between runs (free tier) and `colab new` allocation was
+  REFUSED — session slots full (3 active: yves-t104-fpi GPU, viv-t163-fpi,
+  marlow-t162-subtype-v2-cpu). Plan: reuse `viv-t163-fpi` after the T-163 fpi
+  relabel completes + splices (ETA ~19:05–19:35 UTC, possibly one
+  timeout-kill/resume cycle first — the script resumes from the rows file, so
+  the session stays busy until truly done). Watch automation carries the
+  relaunch; script `/tmp/opencode/fabric_probe.py` verified == main.
