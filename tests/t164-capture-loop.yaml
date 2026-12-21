@@ -1,0 +1,19 @@
+tests:
+  - displayName: T-164 capture loop — 5 consecutive photos without relaunch
+    id: t164-capture-loop
+    steps:
+      - goal: Launch the app and complete onboarding if it appears (leave the name empty, pick any vibe, tap Start)
+        hint: If the app is already onboarded, continue straight to the Add/capture tab.
+        finalScreenAssertion: The Add/capture screen is visible with a camera preview (or camera-permission state) and a Capture button.
+      - goal: Tap the Capture button once and wait for the app to finish processing
+        hint: On a virtual device the camera returns a simulated photo. Wait until the busy overlay disappears — either a review card ("Check this one.") appears or the "Added ✓" confirmation flashes and the camera returns.
+        finalScreenAssertion: The capture completed without a "Capture failed" message; either the review card or the capture screen with an "Added ✓" confirmation is visible.
+      - goal: If a review card is showing, tap "Add to wardrobe" and wait to return to the capture screen
+        hint: Low-confidence captures show a review card first. If no review card is shown, skip this step.
+        finalScreenAssertion: The camera screen is visible again (or the wardrobe screen if navigation occurred); no error dialog.
+      - goal: Tap Capture a second time and wait for processing to finish
+        hint: This is the regression step — after the first photo the camera must still take a second photo WITHOUT relaunching the app. If a review card appears, tap "Add to wardrobe".
+        finalScreenAssertion: The second capture completes with no "Capture failed" message — a review card, an "Added ✓" confirmation, or a session progress count of at least 2 pieces is visible.
+      - goal: Repeat Capture + (Add to wardrobe if a review card appears) three more times so at least 5 photos are taken in a row without leaving the screen or relaunching
+        hint: Each capture should finish in a few seconds; wait for the busy overlay to clear between taps.
+        finalScreenAssertion: At least 5 captures completed sequentially with no "Capture failed" message and no app crash or relaunch — the progress ring shows up to 3 of 3 pieces / "3 pieces → first outfit ready" or the review/save states advanced each time.
