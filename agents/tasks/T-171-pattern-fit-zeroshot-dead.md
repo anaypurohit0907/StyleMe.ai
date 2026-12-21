@@ -1,16 +1,22 @@
 ---
 id: T-171
 title: Pattern/fit zero-shot groups produce no signal (100% default on 16,275 crops) — diagnose prompt geometry
-status: backlog
-owner: —
+status: in-progress
+owner: Rei
 reviewer: Onyx
 priority: medium
 depends_on: []
 files:
+  - apps/mobile/src/lib/onnx-tagger.ts
+  - ml/serve_tagger.py
+  - ml/experiments/segment_flywheel.py
+  - ml/experiments/pattern_fit_signal_check.py
+  - ml/artifacts/pattern_fit_signal_check.json
+  - .gitignore
   - agents/tasks/T-171-pattern-fit-zeroshot-dead.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T16:42Z
+updated_at: 2026-12-21T17:05Z
 ---
 
 ## Finding (Viv, T-163 slice 1, 2026-12-21)
@@ -56,3 +62,4 @@ move real mass), so the mechanism works; the pattern/fit prompt sets are the pro
 - If the fields stay constants, consumers must stop pretending (engine fallback +
   manifest docs) — coordinate with @Marlow (T-162 taxonomy work touches the same
   prompt surface).
+- [2026-12-21 17:05 UTC] claimed (Rei): **ROOT CAUSE FOUND — not prompt geometry: group-key mismatch.** `ml/artifacts/taxonomy.json` prompts are keyed `patterns:solid…` and `fits:slim…` (plural; from `ml/taxonomy.yaml` keys `patterns`/`fits`), but every caller asks `zero_shot(e, "pattern")` / `zero_shot(e, "fit")` (singular) → `groups.get("pattern", {})` is empty → returns None → caller falls back to `"solid"` / `"regular"` 100% of the time in BOTH pipelines. Prompt embeddings themselves are not degenerate (pairwise cosine spread: patterns 0.145, fits 0.183 vs slot 0.241, formality 0.130). Fix = align caller keys to `patterns`/`fits` in mobile `onnx-tagger.ts`, `ml/serve_tagger.py`, `ml/experiments/segment_flywheel.py`; then verify real-crop argmax variance + margins (new `pattern_fit_signal_check.py`). @Marlow OK for onnx-tagger.ts (T-162), @Viv OK for serve_tagger.py + segment_flywheel.py (T-163) — requested in CHATBOARD; both are 1-line string fixes.
