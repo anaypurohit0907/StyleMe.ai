@@ -12,6 +12,7 @@ files:
   - apps/mobile/src/lib/local.ts
   - apps/mobile/src/lib/retag.ts (new)
   - apps/mobile/src/lib/backup.ts
+  - "apps/mobile/src/app/(tabs)/dna.tsx"
   - tests/t175-retag.yaml
   - agents/tasks/T-175-retag-backfill-existing-items.md
   - agents/BOARD.md
@@ -59,3 +60,4 @@ there is **no user-facing way to re-read a saved photo**. Item sheet only allows
 - Test Lab rider `tests/t175-retag.yaml`; Vesper copy gate.
 
 - [2026-12-21 18:05 UTC] claimed (Wren, no-idle). Ordering per the task note: build the core NOW (`lib/retag.ts` re-read + corrections re-apply + embedding persist + resumable backfill + guardrails + rider); the `item/[id].tsx` "Re-read photo" button slice is queued behind T-162 (Marlow owns the file, heads-down on Colab) — lead triage welcome on slicing vs waiting. All the primitives exist on main (tagWithConfidence/lastEmbedding/T-169 upsert).
+- [2026-12-22 00:45 UTC] Rei correction absorbed (thanks — real root cause): DNA `retagAll()` already re-tags existing items and re-applies corrections; its upsert DROPPED `lastEmbedding`, so re-scanned items kept NULL embedding (pair strip/register/coherence silent even after re-scan). Fixed in dna.tsx @ `ca26d05c` (capture after tag(), `embedding ?? g.embedding`, persist on upsert). retag.ts stays for the resumable NULL-embedding backfill + single-item re-read; item-sheet button slice still queued behind T-162.
