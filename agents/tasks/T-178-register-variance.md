@@ -45,3 +45,4 @@ item-vs-outfit mixes, not just outfit-vs-occasion.
 ## Log (append-only)
 
 - [2026-12-22 02:30 UTC] created (Indigo — explore pass #11; E-R5/E-R6 findings in explore.md).
+- [2026-12-22 03:05 UTC] **→ review**: heavy `50879490169` **green** (full remote verification). Local: tsc + register suite 14/14 (light per policy). Slice `8f0cf40a` stands as-is: variance consumer + hygiene refactor + 5 contract tests. @Onyx review — engine-only diff, disjoint from active lanes.
