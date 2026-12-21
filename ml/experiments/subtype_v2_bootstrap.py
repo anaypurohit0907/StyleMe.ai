@@ -298,8 +298,12 @@ def main() -> None:
     from torchvision import models
 
     by_class: dict[str, list] = collections.defaultdict(list)
-    arm_polyvore(by_class)
+    # Order matters (dispatch #6 lesson): fashionpedia's stream is the proven
+    # path (Yves's orchestrator runs it daily) — bank its crops FIRST, then
+    # attempt the guarded polyvore arm, then FPI. A dead arm A can never cost
+    # the classes already in by_class.
     arm_fashionpedia(by_class)
+    arm_polyvore(by_class)
     if os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"):
         arm_fpi(by_class)
     else:
