@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-T-163 slice 1 — flywheel relabel on the T-161-fixed tagger (T-113 pack).
+T-163 — flywheel relabel on the T-161-fixed tagger (multi-slice; slice 1 = T-113 pack).
 
 T-161 root cause (2026-12-21): every pre-fix ONNX embedding was computed with
 ImageNet mean/std + stretch resize instead of raw 0..1 + bilinear. Flywheel
-manifests were labeled by the broken pass. This re-labels the T-113 pack
-(16,275 crops) with the FIXED pipeline and reports per-field flip rates — the
-contamination number for sizing downstream retraining.
+manifests were labeled by the broken pass. This re-labels one crop pack with
+the FIXED pipeline and reports per-field flip rates — the contamination
+number for sizing downstream retraining.
 
 ZERO duplicated pipeline code: imports `ml/experiments/segment_flywheel.py`
 (the T-104 original manifest writer, T-161-fixed) and calls its
@@ -18,18 +18,28 @@ Layout on the Colab VM (segment_flywheel reads ROOT from $STYLEME_ROOT):
                                       shipped apps/mobile/assets/vision bundle)
     /content/taxonomy.yaml
     /content/ml/experiments/segment_flywheel.py
-    /content/t163_pack.tar           (crops/ + labels.jsonl + old_fields.json)
+    /content/t163_pack.tar           (slice 1 pack: crops/ + labels.jsonl +
+                                       old_fields.json; other slices carry their
+                                       own pack tar, see T163_BUNDLE/T163_PACK_TAR)
     /content/flywheel_relabel_norm.py (this script)
 
-    colab new --session viv-t163-relabel
-    colab upload -s viv-t163-relabel /tmp/opencode/t163_bundle.tar /content/t163_bundle.tar
-    colab exec -s viv-t163-relabel --file <LOCAL path to this script> \
-        --env STYLEME_ROOT=/content --env GH_TOKEN=$(gh auth token) --timeout 14400
+One script, many slices (slice 1 = all defaults):
+    colab new --session <sess> && colab upload -s <sess> /tmp/opencode/<bundle> /content/<bundle>
+    colab exec -s <sess> --file <LOCAL path to this script> \
+        --env STYLEME_ROOT=/content --env GH_TOKEN=$(gh auth token) \
+        [--env T163_BUNDLE=/content/t163_fpi_bundle.tar --env T163_PACK_TAR=/content/t163_fpi_pack.tar \
+         --env T163_PACK=/content/t163_fpi_pack --env T163_OUT=flywheel_relabel_fpi] \
+        --timeout 14400
+
+Pack formats: labels.jsonl (outfit mode: {"image_id","crops":[...]}) OR
+crops.jsonl (flat mode: {"crop","image_id"} per row — fpi/polyvore/fpi-train
+manifests are per-crop); both need old_fields.json (old tagger fields keyed by
+crop basename) + crops/<basename>.jpg.
 
 Outputs (GitHub contents API, T-113 self-upload pattern + crash catcher):
-    ml/artifacts/flywheel_relabel_slice1.json   (report)
-    ml/artifacts/flywheel_relabel_slice1_rows.jsonl  (per-crop new fields; splice
-                                                      into ml/data manifests locally)
+    ml/artifacts/<OUT>.json          (report; slice 1 OUT = flywheel_relabel_slice1)
+    ml/artifacts/<OUT>_rows.jsonl    (per-crop new fields; splice into ml/data
+                                      manifests locally)
 """
 from __future__ import annotations
 
@@ -47,14 +57,29 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-BUNDLE = Path("/content/t163_bundle.tar")
-PACK = Path("/content/t163_pack")
+# env-parametrized so one script runs every slice on the same VM (slice 1 = defaults)
+BUNDLE = Path(os.environ.get("T163_BUNDLE", "/content/t163_bundle.tar"))
+# comma-listed so big packs can be split across <~300MB upload chunks
+PACK_TARS = [p for p in os.environ.get("T163_PACK_TAR", "/content/t163_pack.tar").split(",") if p]
+PACK = Path(os.environ.get("T163_PACK", "/content/t163_pack"))
+OUT = os.environ.get("T163_OUT", "flywheel_relabel_slice1")
 GH_REPO = os.environ.get("GH_REPO", "anaypurohit0907/StyleMe.ai")
 
 # fields T-161 says were contaminated (encoder probe/zero-shot)
 CONTA_FIELDS = ["slot", "formality", "pattern", "fit", "season"]
 # fields that must NOT change (parity checks: classical CV + MobileNet contract)
 INVAR_FIELDS = ["colors", "material", "subtype"]
+
+
+def pfile(name: str) -> Path:
+    """Pack file: in the pack tar, or alongside it in /content (bundle layout)."""
+    p = PACK / name
+    if p.exists():
+        return p
+    q = Path("/content") / name
+    if q.exists():
+        return q
+    raise SystemExit(f"pack missing {name}")
 
 
 def setup_layout() -> None:
@@ -70,11 +95,14 @@ def setup_layout() -> None:
         if not Path(p).exists():
             raise SystemExit(f"bundle missing {p}")
     if not PACK.exists():
-        with tarfile.open("/content/t163_pack.tar") as t:
-            t.extractall(PACK, filter="data")
-    for p in ("labels.jsonl", "old_fields.json"):
-        if not (PACK / p).exists():
-            raise SystemExit(f"pack missing {p}")
+        for pt in PACK_TARS:
+            with tarfile.open(pt) as t:
+                t.extractall(PACK, filter="data")
+
+    if not (PACK / "crops.jsonl").exists() and not (PACK / "labels.jsonl").exists() \
+            and not Path("/content/crops.jsonl").exists() and not Path("/content/labels.jsonl").exists():
+        raise SystemExit("pack missing crops.jsonl (flat) or labels.jsonl (outfit)")
+    pfile("old_fields.json")
     print(
         f"layout ok: {len(list((PACK / 'crops').glob('*')))} crops in pack",
         flush=True,
@@ -91,7 +119,7 @@ def upload_artifact(name: str, blob: bytes, status: str = "complete") -> None:
     url = f"https://api.github.com/repos/{GH_REPO}/contents/ml/artifacts/{name}"
     hdr = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
     payload = {
-        "message": f"ml: T-163 flywheel relabel slice 1 ({name}, {status})",
+        "message": f"ml: T-163 flywheel relabel ({name}, {status})",
         "content": base64.b64encode(blob).decode(),
     }
     try:
@@ -120,7 +148,7 @@ def upload_artifact(name: str, blob: bytes, status: str = "complete") -> None:
 
 def main() -> None:
     t0 = time.time()
-    print("T-163 slice 1 — flywheel relabel (T-113 pack, T-161-fixed pipeline)", flush=True)
+    print(f"T-163 relabel [{OUT}] — T-161-fixed pipeline", flush=True)
     subprocess.run(
         [sys.executable, "-m", "pip", "install", "-q", "onnxruntime", "numpy", "pillow", "pyyaml"],
         check=True,
@@ -132,20 +160,64 @@ def main() -> None:
     tagger = sf.Tagger()
     print(f"tagger loaded ({time.time() - t0:.0f}s)", flush=True)
 
-    labels = [json.loads(l) for l in (PACK / "labels.jsonl").read_text().splitlines() if l]
-    old = json.loads((PACK / "old_fields.json").read_text())
-    n_total = sum(len(o["crops"]) for o in labels)
-    print(f"pack: {len(labels)} outfits / {n_total} crops; old-field sidecar: {len(old)}", flush=True)
+    old = json.loads(pfile("old_fields.json").read_text())
+    if (PACK / "crops.jsonl").exists() or Path("/content/crops.jsonl").exists():
+        flat = [json.loads(l) for l in pfile("crops.jsonl").read_text().splitlines() if l]
+        groups = [(r.get("image_id"), [r["crop"]]) for r in flat]
+        n_total = len(flat)
+        print(f"pack: FLAT mode, {n_total} crops; old-field sidecar: {len(old)}", flush=True)
+    else:
+        labels = [json.loads(l) for l in pfile("labels.jsonl").read_text().splitlines() if l]
+        groups = [(o["image_id"], o["crops"]) for o in labels]
+        n_total = sum(len(cs) for _, cs in groups)
+        print(f"pack: OUTFIT mode, {len(labels)} outfits / {n_total} crops; old-field sidecar: {len(old)}", flush=True)
 
     flips: Counter = Counter()
     invar_flips: Counter = Counter()
     slot_matrix: Counter = Counter()
     formality_before: Counter = Counter()
     formality_after: Counter = Counter()
-    rows_out: list[str] = []
     n_done = n_fail = n_noold = 0
-    for i, o in enumerate(labels):
-        for c in o["crops"]:
+    NEWKEYS = CONTA_FIELDS + INVAR_FIELDS + ["slot_conf", "slot_probe", "slot_zero_shot"]
+
+    def record(orec: dict | None, new: dict) -> None:
+        nonlocal n_done, n_noold
+        n_done += 1
+        if orec is None:
+            n_noold += 1
+            orec = {}
+        for f in CONTA_FIELDS:
+            if orec.get(f) != new.get(f):
+                flips[f] += 1
+        if orec.get("slot") is not None and new["slot"] != orec.get("slot"):
+            slot_matrix[f"{orec.get('slot')}->{new['slot']}"] += 1
+        formality_before[orec.get("formality")] += 1
+        formality_after[new["formality"]] += 1
+        for f in INVAR_FIELDS:
+            ov, nv = orec.get(f), new.get(f)
+            if isinstance(ov, list):
+                ov = tuple(ov)
+            if isinstance(nv, list):
+                nv = tuple(nv)
+            if ov != nv:
+                invar_flips[f] += 1
+
+    # resume: rows persist per-crop on the VM, so a killed run continues
+    rows_path = Path(f"/content/{OUT}_rows.jsonl")
+    if rows_path.exists():
+        rows_out = [l for l in rows_path.read_text().splitlines() if l]
+        for l in rows_out:
+            d = json.loads(l)
+            record(old.get(d["crop"]), d["new"])
+        done_crops = {json.loads(l)["crop"] for l in rows_out}
+        print(f"RESUME: {len(done_crops)} crops already labeled (folded into counters)", flush=True)
+    else:
+        rows_out = []
+        done_crops = set()
+    for i, (image_id, cs) in enumerate(groups):
+        for c in cs:
+            if c in done_crops:
+                continue
             p = PACK / "crops" / c
             if not p.exists():
                 n_fail += 1
@@ -156,49 +228,22 @@ def main() -> None:
                 n_fail += 1
                 print(f"label fail {c}: {e}", flush=True)
                 continue
-            n_done += 1
-            orec = old.get(c)
-            if orec is None:
-                n_noold += 1
-                orec = {}
-            for f in CONTA_FIELDS:
-                ov = orec.get(f)
-                nv = new.get(f)
-                if ov != nv:
-                    flips[f] += 1
-            if orec.get("slot") is not None and new["slot"] != orec.get("slot"):
-                slot_matrix[f"{orec.get('slot')}->{new['slot']}"] += 1
-            formality_before[orec.get("formality")] += 1
-            formality_after[new["formality"]] += 1
-            for f in INVAR_FIELDS:
-                ov = orec.get(f)
-                nv = new.get(f)
-                if isinstance(ov, list):
-                    ov = tuple(ov)
-                if isinstance(nv, list):
-                    nv = tuple(nv)
-                if ov != nv:
-                    invar_flips[f] += 1
-            rows_out.append(
-                json.dumps(
-                    {
-                        "crop": c,
-                        "image_id": o["image_id"],
-                        "new": {k: new.get(k) for k in CONTA_FIELDS + INVAR_FIELDS + ["slot_conf", "slot_probe", "slot_zero_shot"]},
-                    }
-                )
-            )
+            record(old.get(c), new)
+            row = json.dumps({"crop": c, "image_id": image_id, "new": {k: new.get(k) for k in NEWKEYS}})
+            rows_out.append(row)
+            with rows_path.open("a") as rf:
+                rf.write(row + "\n")
         if (i + 1) % 250 == 0:
             rate = n_done / max(time.time() - t0, 1e-9)
             print(
-                f"outfits={i + 1}/{len(labels)} crops={n_done} fail={n_fail} "
+                f"groups={i + 1}/{len(groups)} crops={n_done} fail={n_fail} "
                 f"eta={((n_total - n_done) / max(rate, 1e-9)) / 60:.0f}min {time.time() - t0:.0f}s",
                 flush=True,
             )
 
     report = {
-        "probe": "flywheel_relabel slice 1 (T-163: T-113 pack on T-161-fixed pipeline)",
-        "pack": {"outfits": len(labels), "crops": n_total, "labeled": n_done, "failed": n_fail, "no_old_record": n_noold},
+        "probe": f"flywheel_relabel {OUT} (T-163, T-161-fixed pipeline)",
+        "pack": {"crops": n_total, "labeled": n_done, "resumed": len(done_crops), "failed": n_fail, "no_old_record": n_noold},
         "flip_rates": {
             f: {"flips": flips[f], "n": n_done, "rate": round(flips[f] / n_done, 4) if n_done else None}
             for f in CONTA_FIELDS
@@ -211,12 +256,12 @@ def main() -> None:
             for f in INVAR_FIELDS
         },
         "elapsed_s": round(time.time() - t0, 1),
-        "note": "new fields per crop in flywheel_relabel_slice1_rows.jsonl — splice into ml/data manifests locally (data dir gitignored). Slice 2 (all manifests) follows the same script on the full crop sets.",
+        "note": f"new fields per crop in {OUT}_rows.jsonl — splice into ml/data manifests locally (data dir gitignored). Next slice: same script, different T163_BUNDLE/T163_PACK_TAR/T163_PACK/T163_OUT.",
     }
     blob = json.dumps(report, indent=1)
     print(blob, flush=True)
-    upload_artifact("flywheel_relabel_slice1.json", blob.encode())
-    upload_artifact("flywheel_relabel_slice1_rows.jsonl", ("\n".join(rows_out) + "\n").encode())
+    upload_artifact(f"{OUT}.json", blob.encode())
+    upload_artifact(f"{OUT}_rows.jsonl", rows_path.read_bytes() if rows_path.exists() else ("\n".join(rows_out) + "\n").encode())
     print("EVAL_B64:" + base64.b64encode(blob.encode()).decode(), flush=True)
 
 
@@ -228,12 +273,12 @@ if __name__ == "__main__":
 
         rec = json.dumps(
             {
-                "probe": "flywheel_relabel slice 1 (T-163)",
+                "probe": f"flywheel_relabel {OUT} (T-163)",
                 "error": traceback.format_exc(limit=5),
                 "note": "crashed before completion; partial progress was printed to the client log",
             },
             indent=1,
         )
         print("RELABEL-CRASH:\n" + rec, flush=True)
-        upload_artifact("flywheel_relabel_slice1.json", rec.encode(), "crash")
+        upload_artifact(f"{OUT}.json", rec.encode(), "crash")
         raise
