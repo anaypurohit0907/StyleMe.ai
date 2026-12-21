@@ -9,6 +9,7 @@ import { diffCorrections } from "@styleme/schema/corrections";
 import { radius, space } from "@styleme/design";
 import { AddedChip, Btn, Caption, Card, Progress, Screen, Scroll, Title } from "@/components/ui";
 import { TagEditors } from "@/components/tag-editors";
+import { TagSummary } from "@/components/tag-summary";
 import { bumpFunnel, metaGet, metaSet, upsertGarment } from "@/lib/db";
 import { newGarment, persistPhoto } from "@/lib/local";
 import { segmentGarment } from "@/lib/segment";
@@ -63,6 +64,8 @@ export default function Capture() {
   const [gateNote, setGateNote] = useState<string | null>(null);
   const [flash, setFlash] = useState<{ thumb: string } | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+  // T-177: compact review default; full editors expand on demand.
+  const [editingTags, setEditingTags] = useState(false);
 
   // First open can sit on an unresolved permission. Ask proactively and keep
   // the UI honest while the camera hardware warms up.
@@ -212,6 +215,7 @@ export default function Capture() {
     setGateNote(null);
     setStage("");
     setSaveError(null);
+    setEditingTags(false);
     // T-164 root cause (kept for the record): remounting CameraView via key
     // after each save raced the old instance's OnViewDestroys ->
     // cleanupCamera() -> cameraProvider.unbindAll() against the new
@@ -369,28 +373,56 @@ export default function Capture() {
           />
           {cutoutNote ? <Caption>{cutoutNote}</Caption> : null}
 
-          {/* T-165 (Anay's order): every tag editable inline BEFORE saving —
-              confirm each piece as you shoot, never discover wrong tags in
-              the wardrobe later. Edits diff against the model read and ride
-              the corrections flywheel on save. */}
-          {attrs ? <TagEditors draft={attrs} patch={patchAttrs} /> : null}
+          {/* T-177: compact summary default so Add/Retake/Skip stay visible in
+              the 30-photo flow; T-165's full inline editors expand on demand.
+              Edits diff against the model read and ride the corrections
+              flywheel on save. */}
+          {editingTags ? (
+            <>
+              <TagEditors draft={attrs} patch={patchAttrs} />
+              <Btn label="Done editing" variant="ghost" onPress={() => setEditingTags(false)} />
+            </>
+          ) : (
+            <>
+              <TagSummary attrs={attrs} />
+              <Btn label="Edit tags" variant="ghost" onPress={() => setEditingTags(true)} />
+            </>
+          )}
 
           {saveError ? (
             <Card style={{ gap: space.s, borderColor: t.bad }}>
               <Caption>{saveError}</Caption>
             </Card>
           ) : null}
-          <Btn label="Add to wardrobe" onPress={() => void save()} loading={busy} />
-          <Btn label="Retake" variant="ghost" onPress={() => retake()} />
-          <Btn
-            label="Skip this piece"
-            variant="ghost"
-            onPress={() => {
-              void bumpFunnel("capture_skip");
-              resetDraft();
-            }}
-          />
         </Scroll>
+        <View
+          style={[
+            s.reviewFooter,
+            {
+              backgroundColor: t.surface,
+              borderTopColor: t.line,
+              // Dark mode's glass tab bar is an absolute overlay; keep the
+              // primary action above it (same 64+inset rule as Scroll).
+              paddingBottom: space.m + (t.isDark ? 64 + insets.bottom : insets.bottom),
+            },
+          ]}>
+          <Btn label="Add to wardrobe" onPress={() => void save()} loading={busy} />
+          <View style={s.footerRow}>
+            <View style={s.footerBtn}>
+              <Btn label="Retake" variant="ghost" onPress={() => retake()} />
+            </View>
+            <View style={s.footerBtn}>
+              <Btn
+                label="Skip this piece"
+                variant="ghost"
+                onPress={() => {
+                  void bumpFunnel("capture_skip");
+                  resetDraft();
+                }}
+              />
+            </View>
+          </View>
+        </View>
       </Screen>
     );
   }
@@ -516,6 +548,14 @@ const s = StyleSheet.create({
     paddingTop: space.xl * 2,
     gap: space.m,
   },
+  reviewFooter: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: space.m,
+    paddingTop: space.m,
+    gap: space.s,
+  },
+  footerRow: { flexDirection: "row", gap: space.s },
+  footerBtn: { flex: 1 },
   camBar: {
     position: "absolute",
     left: 0,
