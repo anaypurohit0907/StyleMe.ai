@@ -150,6 +150,23 @@ function applyProbe(embedding: number[], group: string): string | null {
   return label;
 }
 
+/** T-188: probe argmax + softmax confidence over the linear logits (fabric probe). */
+function applyProbeWithConfidence(
+  embedding: number[],
+  group: string,
+): { label: string; confidence: number } | null {
+  const p = probes[group];
+  if (!p || p.labels.length === 0 || p.W.length === 0) return null;
+  const logits = p.W.map((row, i) => dot(row, embedding) + (p.b[i] ?? 0));
+  let best = 0;
+  for (let i = 1; i < logits.length; i++) {
+    if ((logits[i] ?? -Infinity) > (logits[best] ?? -Infinity)) best = i;
+  }
+  const label = p.labels[best] ?? null;
+  if (!label) return null;
+  return { label, confidence: softmaxProb(logits, best) };
+}
+
 const PALETTE_RGB = Object.entries(paletteSwatch).map(([name, hex]) => {
   const n = parseInt(hex.slice(1), 16);
   return { name, r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
@@ -671,20 +688,35 @@ class OnnxTagger implements VisionTagger {
       const fit = (zeroShot(e, "fits") ?? "regular") as Fit;
       const season = (zeroShot(e, "seasons") ?? "all") as GarmentAttrs["season"];
       const material = (zeroShot(e, "materials") ?? "medium") as GarmentAttrs["material"];
-      // T-107: fine fabric from the same RGBA pixels — pure-TS GLCM classifier
-      // (engine fabric.ts), composite-over-white matches the flat-lay training
-      // distribution. Auto-label floor 0.75; below = attribute absent.
+      // T-188: fabric probe (MobileCLIP 512-d linear head, T-174 GO 0.9477
+      // AUC) is primary; pure-TS GLCM (T-107, engine fabric.ts) stays as the
+      // fallback when the probe group is absent from an older bundle. Same
+      // 0.75 auto-label floor; below floor = attribute absent. Existing
+      // attrs.fabric schema/consumers/TagEditors unchanged.
       let fabric: GarmentAttrs["fabric"];
-      try {
-        const read = classifyFabric(img.data, img.width, img.height);
-        if (read && read.class !== "__none__" && read.confidence >= 0.75) {
-          fabric = read;
-          log("tag", `fabric ${read.class} conf=${read.confidence.toFixed(2)}`);
-        } else if (read) {
-          log("tag", `fabric below floor: ${read.class} conf=${read.confidence.toFixed(2)}`);
+      const fabricProbe = applyProbeWithConfidence(e, "fabric");
+      if (fabricProbe) {
+        if (fabricProbe.label !== "__none__" && fabricProbe.confidence >= 0.75) {
+          fabric = {
+            class: fabricProbe.label as NonNullable<GarmentAttrs["fabric"]>["class"],
+            confidence: fabricProbe.confidence,
+          };
+          log("tag", `fabric probe ${fabric.class} conf=${fabric.confidence.toFixed(2)}`);
+        } else {
+          log("tag", `fabric probe below floor: ${fabricProbe.label} conf=${fabricProbe.confidence.toFixed(2)}`);
         }
-      } catch (err) {
-        logWarn("tag", `fabric classifier unavailable: ${errorText(err)}`);
+      } else {
+        try {
+          const read = classifyFabric(img.data, img.width, img.height);
+          if (read && read.class !== "__none__" && read.confidence >= 0.75) {
+            fabric = read;
+            log("tag", `fabric glcm ${read.class} conf=${read.confidence.toFixed(2)}`);
+          } else if (read) {
+            log("tag", `fabric glcm below floor: ${read.class} conf=${read.confidence.toFixed(2)}`);
+          }
+        } catch (err) {
+          logWarn("tag", `fabric classifier unavailable: ${errorText(err)}`);
+        }
       }
 
       // T-153 D15: denim wash band on the same pixels — only when the
