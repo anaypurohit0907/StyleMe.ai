@@ -147,9 +147,11 @@ class Tagger:
         self.groups = groups
 
     def embed(self, im: Image.Image) -> np.ndarray:
-        small = im.resize((SIZE, SIZE), Image.BICUBIC)
+        # T-161: MobileCLIP-S1 takes RAW 0..1 (open_clip preprocess has no
+        # mean/std normalization). MEAN/STD stays only for the MobileNet
+        # slot/subtype heads (classify_slot/classify_subtype).
+        small = im.resize((SIZE, SIZE), Image.BILINEAR)
         arr = np.asarray(small, dtype=np.float32) / 255.0
-        arr = (arr - MEAN) / STD
         tensor = np.transpose(arr, (2, 0, 1))[None].astype(np.float32)
         out = self.sess.run(None, {self.input_name: tensor})[0]
         v = np.asarray(out, dtype=np.float32).ravel()
