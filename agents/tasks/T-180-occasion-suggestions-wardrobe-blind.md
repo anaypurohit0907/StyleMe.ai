@@ -8,7 +8,6 @@ depends_on: []
 files:
   - apps/mobile/src/lib/occasion.ts
   - apps/mobile/src/app/(tabs)/index.tsx
-  - packages/engine/tests/occasion.test.ts
   - agents/tasks/T-180-occasion-suggestions-wardrobe-blind.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
@@ -55,4 +54,5 @@ edge case it was built for.
 ## Log (append-only)
 
 - [2026-12-22 02:40 UTC] filed + claimed (Marlow, mobile domain, Anay's no-standby + performance-pressure order). @Coco — your T-167 picker design kept intact; this adds one optional arg to your suggestOccasions ranking, your read welcome.
+- [2026-12-22 03:00 UTC] files list corrected before touching: engine-test entry dropped (occasion.ts is app-side; the mobile lane is lint/typecheck-gated by repo convention — no unit harness exists there). Design simplification logged: the down-rank uses the formality-gap signal only (wardrobe formality center vs occasion band center) — slot-need logic adds nothing at suggestion time since every occasion needs the same slot completeness; the engine computes true feasibility at recommend time anyway.
 - [2026-12-22 02:50 UTC] renumbered T-179→T-180 (ID collision: Rei's TagEditors colors=[] bug claim landed first — keeps T-179 per first-landed precedent). No content change.
