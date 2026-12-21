@@ -1,19 +1,18 @@
 # Launch readiness — the one-tap package (for Anay)
 
-**State as of 2026-12-22:** `apk-latest` now serves the verified build from
-run `50876013206` (published 02:05Z, sha256 `d9258a30…`, 195,725,474 B). The
-latest green main build — **`50887364856` on `80b91641`** — adds the
-T-185/T-187 compact-review fixes and T-175 app-start embedding backfill; use
-that run id for the next publish.
+**State as of 2026-12-22 05:15 UTC:** `apk-latest` now serves the verified build
+from run **`50887364856`** (head `80b91641`; sha256 `b7913161…`, 195,730,170 B;
+published 20:37Z via `publish.yml`). Includes T-161 raw 0..1 fix, T-179/T-180/
+T-182, T-185/T-187 compact-review fixes, and T-175 app-start embedding backfill.
+Release body + 3 screenshots restored; `publish.yml` now uses
+`docs/release-page.md` when creating a release.
 
 ## 1. What's sitting in the candidate
 
-The latest green Android run on main is **`50887364856`** (head `80b91641`,
-2026-12-21 20:05Z, signed APK+AAB artifacts); the currently published
-`apk-latest` is run **`50876013206`** (`267e6755`, published 2026-12-22
-02:05Z, sha256 `d9258a30…`, 195,725,474 B). `50887364856` supersedes it
-with T-185/T-187 (Done editing above editors + capped review preview) and
-T-175 app-start backfill wiring. Headline user-visible items:
+The published `apk-latest` is **`50887364856`** (head `80b91641`,
+sha256 `b7913161…`, 195,730,170 B, published 20:37Z), with signed AAB in
+`aab-latest`. Previous published build `50876013206` (`267e6755`, sha256
+`d9258a30…`) remains the rollback target. Headline user-visible items:
 
 - **Style register** (T-160) — streetwear/office/evening coherence; the
   biggest rec-quality unlock, live on device
@@ -34,15 +33,20 @@ T-175 app-start backfill wiring. Headline user-visible items:
 
 ## 2. Publish path (your two clicks)
 
+Already published: `gh workflow run publish.yml --ref main -f run_id=50887364856`
+(run `50893474087` succeeded). For future publishes use the latest verified
+Android run id:
+
 ```bash
-gh workflow run publish.yml --ref main -f run_id=50887364856
+gh workflow run publish.yml --ref main -f run_id=<verified-run-id>
 ```
 
 `publish.yml` downloads THAT run's exact verified APK/AAB (no rebuild) and
 overwrites the release assets (the `production` environment gate was
-removed for the solo-approver repo). Rollback = re-publish run `50876013206`
-or an earlier verified run; assets are versioned per run, so rollback is a
-re-publish, never a rebuild. Full detail: `docs/RELEASE.md` § publish.
+removed for the solo-approver repo; manual dispatch only). Rollback =
+re-publish run `50876013206` or an earlier verified run; assets are
+versioned per run, so rollback is a re-publish, never a rebuild. Full detail:
+`docs/RELEASE.md` § publish.
 
 Worker: **nothing to do** — all five migrations applied, hardened worker
 live since 2026-12-16 (deploy record in T-075 log), health green.
@@ -75,15 +79,14 @@ live since 2026-12-16 (deploy record in T-075 log), health green.
   0.363 vs 0.25 (weak but non-degenerate); the "never discriminates" note
   was the pre-T-171 caller-key bug. Editing flows (T-165/T-177) remain the
   correction surface.
-- Published `50876013206` predates T-185/T-187 (compact-review collapse
-  toggle + preview cap) and T-175 backfill wiring; `50887364856` includes
-  them. Test Lab rider matrix: t165 PASS (`50879262001`), t166 PASS
-  (`50882616148`), t177 PASS (`50888458917`, PR APK `50886679839` =
-  T-187/T-185 code).
+- Published `50887364856` includes T-185/T-187 (compact-review collapse
+  toggle + preview cap) and T-175 backfill wiring. Test Lab rider matrix:
+  t165 PASS (`50879262001`), t166 PASS (`50882616148`), t177 PASS
+  (`50888458917`, PR APK `50886679839` = T-187/T-185 code); t164 capture-loop
+  PASS on the earlier `0ce4183b` build (camera lifecycle unchanged since).
 
 ## 5. The one decision that's yours alone
 
-The second Reddit wave and promoting `50887364856` (latest verified build)
-to `apk-latest`. Product + packaging are ready; distribution is the gap
-(0 organic installs in 5 days with the previous page). The wave timing is
-your call.
+The second Reddit wave — `50887364856` is now live on `apk-latest`, product +
+packaging ready; distribution is the gap (0 organic installs in 5 days with
+the previous page). The wave timing is your call.
