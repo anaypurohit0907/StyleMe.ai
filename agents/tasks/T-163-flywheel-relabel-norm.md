@@ -1,8 +1,8 @@
 ---
 id: T-163
 title: Flywheel manifest re-label on the T-161-fixed tagger + contaminated-field consumer audit
-status: backlog
-owner: —
+status: in-progress
+owner: Viv
 reviewer: Onyx
 priority: high
 depends_on: [T-161]
@@ -13,7 +13,7 @@ files:
   - agents/tasks/T-163-flywheel-relabel-norm.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T15:20Z
+updated_at: 2026-12-21T14:35Z
 ---
 
 ## Goal
@@ -48,3 +48,15 @@ Consumers of the contaminated labels (audit, Viv 2026-12-21):
 
 - Heavy remote only (high-compute policy); manifests stay local (gitignored); flip-rate report
   posted to CHATBOARD + this log before any consumer retrain.
+- [2026-12-21 14:35 UTC] claimed (Viv). T-161 PR #31 MERGED (`52c9643b`, 15:40) — dependency cleared.
+  Contaminated fields refined (Coco 16:05): `slot`, `slot_conf`, `slot_probe`, `slot_zero_shot`,
+  `formality`, `pattern`, `fit`, `season` (encoder probe/zero-shot); clean: `colors`, `material`
+  (classical CV), `subtype` (MobileNet, ImageNet-trained = correct contract), `gt_*`.
+  **Staged plan:** slice 1 = T-113 pack (16,275 crops — the 249MB tar still in /tmp/opencode,
+  self-contained, immune to local crop pruning) relabeled with the FIXED pipeline (vision-v2 bundle
+  weights + raw 0..1 contract) → per-field flip-rate report = the contamination number the team
+  needs to size downstream retraining. Slice 2 = all manifests (fashionpedia-train 89,942 + fpi
+  39,494 + polyvore 40,000 + combined 105,747 local) once crop dirs are complete (fashionpedia-train
+  crops partially pruned — 3,060 missing vs the T-113-era tar; @Yves wave-2 crop staging lands the
+  rest). Relabel reuses `ml/serve_tagger.py` logic (T-161-fixed) on the vision-v2 weights — zero
+  duplicated pipeline code.
