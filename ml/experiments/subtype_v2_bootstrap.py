@@ -40,7 +40,7 @@ IMG = 224
 MIN_TRAIN = 500
 MIN_EVAL = 100
 PARENT_FALLBACK = 0.40
-EPOCHS = 12
+EPOCHS = 18
 BATCH = 64
 CAP_PER_CLASS = 6000  # balance: t-shirt's 36k pool must not swamp kurta's 1.8k
 
@@ -344,12 +344,19 @@ def main() -> None:
     from torchvision import models
 
     by_class: dict[str, list] = collections.defaultdict(list)
-    # Order matters (dispatch #6 lesson): fashionpedia's stream is the proven
-    # path (Yves's orchestrator runs it daily) — bank its crops FIRST, then
-    # attempt the guarded polyvore arm, then FPI. A dead arm A can never cost
-    # the classes already in by_class.
-    arm_fashionpedia(by_class)
-    arm_polyvore(by_class)
+    # Resume path: the disk-crops architecture makes the run idempotent — if
+    # a prior exec banked crops on this --keep'd session, reuse them and skip
+    # the streaming entirely (retrain in minutes, not hours).
+    if os.path.isdir(CROPS_DIR):
+        for cls in os.listdir(CROPS_DIR):
+            d = os.path.join(CROPS_DIR, cls)
+            if os.path.isdir(d):
+                by_class[cls] = [os.path.join(d, f) for f in os.listdir(d)]
+    if sum(len(v) for v in by_class.values()) < 1000:
+        by_class = collections.defaultdict(list)
+        # Order matters (dispatch #6 lesson): bank the proven stream first.
+        arm_fashionpedia(by_class)
+        arm_polyvore(by_class)
     if os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"):
         arm_fpi(by_class)
     else:
@@ -397,6 +404,7 @@ def main() -> None:
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model = backbone.to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=3e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=EPOCHS)
     crit = nn.CrossEntropyLoss(label_smoothing=0.1)
 
     def batches(rows):
@@ -419,6 +427,7 @@ def main() -> None:
             opt.step()
             tot += float(loss) * len(yt)
             seen += len(yt)
+        sched.step()
         print(f"epoch {ep}: loss {tot / max(1, seen):.4f}", flush=True)
 
     model.eval()
@@ -438,7 +447,7 @@ def main() -> None:
 
     dummy = torch.randn(1, 3, IMG, IMG).to(dev)
     onnx_path = "/content/subtype_mobilenet_v2.onnx"
-    torch.onnx.export(model, dummy, onnx_path, input_names=["pixels"], output_names=["logits"], opset=13)
+    torch.onnx.export(model, dummy, onnx_path, input_names=["pixels"], output_names=["logits"], opset_version=13)
     sess = ort.InferenceSession(onnx_path)
     ref = model(dummy).detach().cpu().numpy()
     got = sess.run(None, {"pixels": dummy.detach().cpu().numpy()})[0]
