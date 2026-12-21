@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-186-pattern-fit-refresh-spliced.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T20:10Z
+updated_at: 2026-12-21T23:35Z
 ---
 
 ## Why
@@ -49,3 +49,4 @@ constant.
 - Verify slice-1 pack still matches current manifest crops before splicing
   (the train manifest has grown since — splice by crop match, skip misses).
 - [2026-12-21 20:10 UTC] claimed (Rei, no-idle; unowned after T-179 merged): prep verified — `/tmp/opencode/t163_bundle.tar` carries PRE-T-171 `segment_flywheel.py` (singular `zero_shot(e, "pattern"/"fit")`), so a corrected `t186_bundle.tar` with current main `segment_flywheel.py` (plural `patterns`/`fits`) is required; slice-1 pack is inside `t163_bundle.tar` (`t163_pack.tar`), fpi meta+pack_a/b present; `flywheel_relabel_norm.py` imports `label_crop` and supports fresh OUT names/resume. Will run slice1 then fpi on a CPU session if one allocates (no T4 contention with T-176/T-183), verify first ~50 rows show pattern/fit variance before letting runs complete, then splice ONLY pattern/fit into `fashionpedia-train` (16,275 rows) + `fpi` (39,494 rows) manifests by crop match with atomic re-read-verify.
+- [2026-12-21 23:35 UTC] Rei: **RUNNING on `rei-t186` (CPU).** Slice 1 (`flywheel_relabel_t186_slice1`, corrected bundle with post-T-171 `segment_flywheel.py`) launched; tagger loaded, 1,335/16,275 rows, 0 fails, ETA ~90 min. **First-100 variance proof:** pattern solid 26 / other 21 / animal 18 / striped 13 / check 11 / graphic 7 / floral 4; fit slim 46 / oversized 30 / regular 13 / relaxed 11 (vs 100% constants before). Rebuilt fpi bundle (`t186_fpi_bundle.tar` from patched bundle artifacts + fpi meta, since old fpi tars were pruned from /tmp) + pack a/b (39,494 crops) uploaded; chain watcher armed to auto-launch `flywheel_relabel_t186_fpi` when slice 1 exits. Splice script `/tmp/opencode/t186_splice.py` dry-run verified (updates only pattern/fit by crop basename, atomic + backup).
