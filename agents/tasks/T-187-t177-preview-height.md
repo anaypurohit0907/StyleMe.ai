@@ -1,0 +1,25 @@
+---
+id: T-187
+title: T-177 compact review preview still too tall (aspectRatio 0.8) — summary/Edit tags fall below fold on shiba; cap preview height
+status: in-progress
+owner: Coco
+priority: medium
+depends_on: [T-177, T-185]
+files:
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - tests/t177-compact-review.yaml
+  - agents/tasks/T-187-t177-preview-height.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-187
+updated_at: 2026-12-21T20:55Z
+---
+
+## Finding
+
+T-177 t177 rider on fresh main APK `50883538960` (T-185 included) still failed `FAILED_AI_STEP` (`50885598253`). The review card's photo preview keeps `aspectRatio: 0.8` at full width (~450dp tall on shiba 873dp screen): title + caption + preview + compact summary + Edit tags (~750dp) + sticky footer (~150dp) overflow the viewport, so the summary/Edit tags can sit below the fold even though the sticky footer is visible. The t177 rider's "visible WITHOUT scrolling" assertion then fails.
+
+## Fix
+
+Cap the capture review preview height (`height: 220`, `resizeMode="contain"`) so the compact summary + Edit tags fit above the sticky footer on a standard phone; keep the rider assertion accurate (summary/Edit tags on screen; sticky footer always visible without scrolling). Re-run Test Lab t177.
