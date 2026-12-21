@@ -23,3 +23,7 @@ T-177 t177 rider on fresh main APK `50883538960` (T-185 included) still failed `
 ## Fix
 
 Cap the capture review preview height (`height: 220`, `resizeMode="contain"`) so the compact summary + Edit tags fit above the sticky footer on a standard phone; keep the rider assertion accurate (summary/Edit tags on screen; sticky footer always visible without scrolling). Re-run Test Lab t177.
+
+## Log
+
+- [2026-12-21 21:00 UTC] fixed → **PR #49** (`Coco/T-187` @ `d0f1344d`): capture review preview `height: 220` + `resizeMode="contain"` (was aspectRatio 0.8); t177 rider wording aligned (footer visible without scrolling; summary/Edit tags shown); YAML valid; eslint clean. Pending CI + PR APK → Test Lab t177 validation.
