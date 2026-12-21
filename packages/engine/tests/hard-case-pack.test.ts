@@ -47,6 +47,34 @@ describe("T-170 oracle hard-case pack", () => {
     ).toEqual([]);
   });
 
+  it("T-181: embedding-gated rows observe the pair and register heads in composition", () => {
+    // The only battery that exercises embeddings at all — a pair-head
+    // retrain (T-141-style swap) or registerScale tune reorders these
+    // numbers and FAILS here if the composed semantics drift.
+    const res = evaluatePack().results.filter((r) => r.id.startsWith("emb-"));
+    expect(res.map((r) => r.id).sort()).toEqual([
+      "emb-coh-clean",
+      "emb-coh-fire",
+      "emb-reg-clean",
+      "emb-reg-fire",
+    ]);
+    expect(res.every((r) => r.passed)).toBe(true);
+    // Hard numeric observations, not just pass/fail:
+    const fire = res.find((r) => r.id === "emb-coh-fire")!;
+    expect(fire.coherenceAdjust).toBeLessThanOrEqual(-0.05);
+    expect(fire.coherenceAdjust).toBeGreaterThanOrEqual(-0.2 - 0.05); // bounded by the ±0.2 adjustment window
+    const clean = res.find((r) => r.id === "emb-coh-clean")!;
+    expect(clean.coherenceAdjust).toBeGreaterThanOrEqual(-0.05);
+    const reg = res.find((r) => r.id === "emb-reg-fire")!;
+    expect(reg.registerPenalty).toBeGreaterThanOrEqual(0.05);
+    // E-W2 pin: the SAME case also carries the heat-formality penalty —
+    // the composed stack is now a recorded number for the cap-vs-suspenders
+    // ruling instead of an invisible interaction.
+    expect(reg.detail).toContain("composed=");
+    const regClean = res.find((r) => r.id === "emb-reg-clean")!;
+    expect(regClean.registerPenalty).toBe(0);
+  });
+
   it("guards the batch-03 gym-18° regression class that batch-01/02 tests missed", () => {
     for (const id of ["b3-13", "b3-56", "b3-57"]) {
       const c = pack.cases.find((x) => x.id === id);
