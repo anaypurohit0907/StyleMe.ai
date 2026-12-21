@@ -19,7 +19,7 @@
 import type { Garment, GarmentAttrs } from "@styleme/schema";
 import { applyCorrections } from "@styleme/schema/corrections";
 import { getVisionTagger, type VisionTagger } from "./vision";
-import { listGarments, upsertGarment } from "./db";
+import { getGarment, listGarments, upsertGarment } from "./db";
 import { log, logWarn } from "./pipeline-log";
 import { preserveDerivedAttrs } from "./retag-merge";
 
@@ -47,12 +47,27 @@ export async function retagGarment(g: Garment): Promise<RetagResult> {
     }
     // Capture before anything else can tag() and clear it.
     const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
+    // T-189-followup (Rei): the slow ONNX tag can outlive user actions —
+    // re-read the CURRENT row before upserting or a delete gets resurrected
+    // and a concurrent edit (status/corrections/attrs) gets overwritten with
+    // pre-tag snapshot data. Skip when the item is gone or was re-captured
+    // (photoRef changed — our fresh read came from the old photo).
+    const current = await getGarment(g.id);
+    if (!current) {
+      log("retag", `re-read ${g.id}: item deleted during tag — skipping`);
+      return { ok: true, changed: false };
+    }
+    if (current.photoRef !== g.photoRef) {
+      log("retag", `re-read ${g.id}: photo changed during tag — skipping`);
+      return { ok: true, changed: false };
+    }
     // T-182: tag() does not compute segmentation-derived fields — preserve
     // the item's existing silhouette/statement so a re-read never blanks them.
-    const attrs = applyCorrections(preserveDerivedAttrs(freshAttrs, g.attrs), g.corrections);
-    const changed = JSON.stringify(attrs) !== JSON.stringify(g.attrs) || (embedding ?? null) !== (g.embedding ?? null);
+    const attrs = applyCorrections(preserveDerivedAttrs(freshAttrs, current.attrs), current.corrections);
+    const changed =
+      JSON.stringify(attrs) !== JSON.stringify(current.attrs) || (embedding ?? null) !== (current.embedding ?? null);
     if (!changed) return { ok: true, changed: false };
-    await upsertGarment({ ...g, attrs, ...(embedding ? { embedding } : {}) });
+    await upsertGarment({ ...current, attrs, ...(embedding ? { embedding } : {}) });
     log("retag", `re-read ${g.id}: slot=${attrs.slot} pattern=${attrs.pattern} fit=${attrs.fit} emb=${embedding ? "yes" : "none"}`);
     return { ok: true, changed: true };
   } catch (err) {
