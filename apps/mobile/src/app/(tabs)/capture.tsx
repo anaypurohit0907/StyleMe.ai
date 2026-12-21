@@ -39,6 +39,10 @@ export default function Capture() {
   const [originalUri, setOriginalUri] = useState<string | null>(null);
   const [draftId, setDraftId] = useState<string | null>(null);
   const [attrs, setAttrs] = useState<GarmentAttrs | null>(null);
+  /** T-189: this capture's embedding, snapshotted at tag time (never read
+   *  the shared tagger's lastEmbedding later — background backfill may have
+   *  tagged another item while the review card was open). */
+  const draftEmbeddingRef = useRef<string | undefined>(undefined);
   /** T-165: the model's untouched read — the baseline the review-card edits
    *  diff against so inline fixes ride the corrections flywheel (T-008). */
   const [modelAttrs, setModelAttrs] = useState<GarmentAttrs | null>(null);
@@ -108,6 +112,7 @@ export default function Capture() {
     setGateNote(null);
     setSaveError(null);
     setStage("Capturing…");
+    draftEmbeddingRef.current = undefined;
     // Shutter moment: a single firm tap, not a buzz.
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     const start = Date.now();
@@ -157,6 +162,9 @@ export default function Capture() {
       const tagged = tagger.tagWithConfidence
         ? await tagger.tagWithConfidence(source)
         : { attrs: await tagger.tag(source), slotConfidence: 0 };
+      // T-189: snapshot immediately after this tag call resolves (the tagger
+      // queue guarantees no other call interleaves); saveDraft reuses it.
+      draftEmbeddingRef.current = (tagger as { lastEmbedding?: string }).lastEmbedding;
       // T-115: attach the measured silhouette before any save/review path.
       if (silhouette) tagged.attrs.silhouette = silhouette;
       // T-150: accessory statement mass — cutout area × chroma (sheen factor
@@ -211,6 +219,7 @@ export default function Capture() {
     setDraftId(null);
     setAttrs(null);
     setModelAttrs(null);
+    draftEmbeddingRef.current = undefined;
     setCutoutNote("");
     setGateNote(null);
     setStage("");
@@ -265,9 +274,10 @@ export default function Capture() {
     log("capture", `save ${id} slot=${nextAttrs.slot}`);
     try {
       const originalRef = original ? await persistPhoto(original, id) : undefined;
-      // T-095: persist the tagger's MobileCLIP embedding for pair coherence.
-      const tagger = getVisionTagger();
-      const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
+      // T-095/T-189: persist the embedding snapshotted by this capture's tag
+      // call (not the shared tagger's current lastEmbedding — backfill may
+      // have run while the review card was open).
+      const embedding = draftEmbeddingRef.current;
       const garment = newGarment(id, nextAttrs, photoUri, originalRef, embedding);
       // T-165: corrections made at confirm time ship with the garment —
       // re-scan re-applies them (applyCorrections) like item-sheet fixes.
