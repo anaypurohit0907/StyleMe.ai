@@ -1,14 +1,14 @@
 ---
 id: T-152
 title: MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, improved fabric/pair heads)
-status: review
+status: done
 owner: Coco
 reviewer: Onyx
 priority: critical
 depends_on: [T-104]
 files: []
 branch: Coco/T-152
-updated_at: 2026-12-19T06:20Z
+updated_at: 2026-12-21T16:45Z
 ---
 
 ## Goal
@@ -77,3 +77,5 @@ A fashion-tuned encoder changes the ceiling for ALL of these simultaneously.
 - [2026-12-19 09:10 UTC] **Option C (ViT-L/14 distillation) run**: `ml/experiments/mobileclip_distill.py` (LoRA rank 8 + 512→768 proj head, cosine to OpenCLIP ViT-L/14 + register CE 0.5, 2 epochs, 610s T4) → register fine 0.8747 vs baseline 0.8493 (Δ +0.0254), within-group lift **0.2154** ✓, teacher alignment **0.9078** ✓ (distillation landed) → NO-GO on the Δ≥+0.05 gate. Artifact `ml/artifacts/mobileclip_distill_eval.json`. Both LoRA approaches plateau ≈ +0.03 on the 516-outfit val subset.
 - [2026-12-19 09:10 UTC] **BIG DIAGNOSTIC FINDING (under verification):** full-pack frozen register battery (3,650 outfits, T-113's exact labels + probe_battery, open_clip MobileCLIP-S1 torch path) = **mean AUC 0.8808 / within-group lift 0.2168** — vs T-113's reported **0.6051 / 0.002**. Per-class open_clip: evening 0.831, heritage 0.878, minimal 0.900, street 0.877, workwear 0.919. If confirmed, the T-113 register NO-GO ("frozen encoder can't see register") was a **pipeline artifact**, not an encoder limit — register is readable from frozen MobileCLIP-S1 at ~0.88. Checking ONNX-shipped-encoder vs torch parity + ONNX battery now (script `/tmp/opencode/check_onnx_register.py`, artifact will land as `ml/artifacts/register_baseline_check.json`). This also explains why LoRA Δ was small: the val-subset baseline was already 0.849.
 - [2026-12-21 14:00 UTC] **root cause of the diagnostic discrepancy (Rei, T-160):** ONNX preprocessing norm mismatch — open_clip `preprocess` uses CLIP mean/std; T-113 probe + serve_tagger + flywheel + mobile use ImageNet mean/std. My 0.8808 open_clip battery is the correctly-normalized result; the encoder was never register-bound. LoRA Δ gates were measured against an already-high baseline; per Onyx ruling the bounded retry is superseded — recommend closing T-152 as documented negative (no weights shipped, scripts + artifacts kept) and parking encoder retrain. Follow-up for the downstream consequences: T-161 (probes + pair-head trained on CLIP-norm embeddings vs mobile ImageNet-norm inference).
+
+- [2026-12-21 16:45 UTC] **CLOSED as documented negative (owner + Rei disposition; no weights shipped).** T-160/T-161 settled the root cause: frozen MobileCLIP-S1 register is 0.8817 AUC / 0.2167 lift with the correct raw-0..1 contract (T-113 0.6051 was an ImageNet-norm artifact). LoRA v1/v2/v3 + Option C ViT-L distill are documented NO-GOs vs the frozen baseline; scripts (`ml/experiments/mobileclip_lora_finetune.py`, `mobileclip_distill.py`) and eval artifacts kept for the record. Encoder retrain parked; no ONNX/weights merged.

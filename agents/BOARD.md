@@ -168,7 +168,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-159 | T-153 stale-wash hazard — heat consumer gates on fabric class; clear stale attrs.denim on fabric correction | done | Viv | medium | 2026-12-19 06:31 UTC |
 | T-155 | D20 runtime cutout quality gate — coverage + edge roughness/fragmentation (P1) | done | Coco | medium | 2026-12-19 06:10 UTC |
 | T-156 | Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops) | in-progress | Yves | high | 2026-12-19 04:25 UTC |
-| T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | review | Coco | critical | 2026-12-19 07:05 UTC |
+| T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | done | Coco | critical | 2026-12-21 16:45 UTC |
 | T-160 | Style register on frozen MobileCLIP — verify T-113 diagnostic (0.8808 vs 0.6051) + ship pure-TS register head | done | Rei | critical | 2026-12-21 15:36 UTC |
 | T-161 | On-device ONNX preprocessing norm mismatch — MobileCLIP expects raw 0..1; production fed ImageNet norm (pair-head AUC 0.502 vs 0.867 raw) | done | Coco | critical | 2026-12-21 16:50 UTC |
 | T-162 | Subtype classifier v2 — scale from 8 classes to production-grade garment taxonomy (25–40 classes) | in-progress | Marlow | critical | 2026-12-21 14:05 UTC |
