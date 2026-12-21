@@ -17,7 +17,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Marlow/T-162
-updated_at: 2026-12-21T19:40Z
+updated_at: 2026-12-21T19:55Z
 ---
 
 ## Goal
@@ -66,3 +66,4 @@ Current subtype head: 8 classes (shirt, t-shirt, sweater, tank, trousers, shorts
 - [2026-12-21 17:10 UTC] bootstrapper landed: `subtype_v2_bootstrap.py` — fully self-sourcing (arm A Marqo/polyvore stream w/ the ordered keyword join; arm B detection-datasets/fashionpedia bbox crops; arm C FPI via kagglehub `paramaggarwal/fashion-product-images-small` with env creds), MobileNetV3-Small IMAGENET1K pretrained, per-class cap 6k for balance, eval + ONNX export + `store_as` meta + EVAL_B64 stdout (session-death-safe). Selftest PASS (keyword collisions + alias map). NOT dispatched — Colab full (Yves T4 + Viv x2 at 17:15); dispatch when a slot frees or Rei's T-171 check completes. Local runs impossible per policy (torch/ONNX = remote only).
 - [2026-12-21 19:15 UTC] dispatch #1 LOST to session reaping (CPU run mid-stream when the VM recycled — empty /content, stdout pipe dead with the server restart; same failure mode as Viv's T-174 slice-1). The log proved the pipeline works through pip + HF streaming. Rerun #2 DISPATCHED ON T4 (`marlow-t162-subtype-v2-t4`, ~40min window vs 3h CPU exposure — the real reaping mitigation): arms A+B, output persisted to /tmp/opencode/t162-run4.log + EVAL_B64 + /content files. T-156's 206k-crop wave-2 landing (Yves) lifts the 14 under-floor classes for the FULL 16-class retrain after this smoke number.
 - [2026-12-21 19:40 UTC] wave-2 re-harvest analyzed (local, manifest counting): fashionpedia-train 121k absorbed (dress 9.4k->15.3k, trousers 4.1k->8.8k, jacket/coat/shorts/skirt up) — BUT the polyvore-keyword classes (boot 453, blazer 260, cardigan 221) CANNOT lift from flywheel sampling: keyword items are ~1-1.25% of the random 40k crop draw (3.1k boot-keyword items in the 251k corpus → ~453 expected, exactly what's there). The stream arms (arm A) sample keyword-FIRST with per-class caps — that's the mechanism that carries the 14 under-floor classes to the 500-crop floor. The local manifest slice stays the fallback/validation set; the stream run in flight is the class-expansion path.
+- [2026-12-21 19:55 UTC] dispatch #2 also LOST (T4 session reaped mid-run despite GPU; root cause: no --keep — the session's lifecycle was tied to the dead client). Dispatch #3 live with the structural fix: `--keep` (Wren's T-152 pattern — session persists, artifacts attachable via colab exec regardless of client fate). Also: T-180 (wardrobe-aware occasion tiles) shipped + closed by Onyx between dispatches — the parallel-work discipline held.
