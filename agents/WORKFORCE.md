@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | — (on deck; explore/review overflow) | 2026-12-21 19:15 UTC | T-177 done (PR#44 merged); T-173/T-172/T-170/T-169/T-167/T-164/T-161/T-152 done; no claimable backlog (T-176 blocked on T-163); available for review/explore |
+| Coco    | ACTIVE | T-184 | 2026-12-21 20:15 UTC | T-184 fix invalid Test Lab YAML riders t166/t177 |
 | Yves    | ACTIVE | T-183 | 2026-12-21 19:50 UTC | worn-crop slot retrain + background_aug parity fix |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-174 + T-168 + T-176 | 2026-12-22 00:50 UTC | **T-163 DONE** (slice1+fpi 55,769 spliced+verified, remainder=T-176); T-174 LAUNCHED on viv-t163-fpi (watch); T-168 b/c/d unblocked (fresh branch when claimed); T-176 claimable (staging complete) |
