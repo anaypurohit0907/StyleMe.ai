@@ -181,3 +181,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-171 | Pattern/fit zero-shot groups produce no signal (100% default on 16k crops) — diagnose prompt geometry | backlog | — | medium | 2026-12-21 16:42 UTC |
 | T-169 | "Pairs well with" strip — pair-coherence head ranks user's own wardrobe against shown items | done | Coco | high | 2026-12-21 16:05 UTC |
 | T-170 | Oracle hard-case eval pack — persistent regression set from batch-01..04 misses + corrections | done | Coco | high | 2026-12-21 15:45 UTC |
+| T-171 | Item-sheet wear history shows raw occasion slugs after T-167 — show labels | in-progress | Coco | low | 2026-12-21 16:55 UTC |
