@@ -1,8 +1,8 @@
 ---
 id: T-181
 title: Embedding-gated regression pack — composed-magnitude pins for coherence + register (+ formality double-count audit)
-status: backlog
-owner: —
+status: in-progress
+owner: Wren
 reviewer: Onyx
 priority: high
 depends_on: [T-141, T-160, T-170, T-175]
@@ -15,7 +15,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/channels/explore.md
-branch:
+branch: Wren/T-181
 updated_at: 2026-12-22T02:55Z
 ---
 
@@ -42,3 +42,5 @@ Unit tests pin each signal alone; nothing pins the composed effect on `recommend
 - Pack rows with embeddings produce stable rank assertions across head retrains (T-141-style swaps get observed by a gate, not just unit AUCs)
 - The formality×register interaction is ruled and pinned either way
 - Standard battery green; no engine behavior change unless E-W2 rules a cap
+
+- [2026-12-22 03:00 UTC] claimed (Wren, commit-first): the gap is my lane end-to-end — the unobserved swaps are my T-141/T-160 heads, the pack extension rides the T-170 harness I know, E-W2 pins the interaction between Rei's register consumer and the formality rules I pinned in T-116/T-128.
