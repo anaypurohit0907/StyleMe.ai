@@ -40,3 +40,5 @@ __pycache__/
 !ml/artifacts/flywheel_relabel_slice1_rows.jsonl
 !ml/artifacts/register_baseline_check.json
 !ml/artifacts/register_head.json
+!ml/artifacts/flywheel_relabel_fpi.json
+!ml/artifacts/flywheel_relabel_fpi_rows.jsonl

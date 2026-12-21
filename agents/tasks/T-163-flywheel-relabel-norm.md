@@ -14,7 +14,7 @@ files:
   - agents/tasks/T-163-flywheel-relabel-norm.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T14:42Z
+updated_at: 2026-12-21T15:58Z
 ---
 
 ## Goal
@@ -71,3 +71,15 @@ Consumers of the contaminated labels (audit, Viv 2026-12-21):
   + old→new slot confusion + formality dist before/after + invariant-field parity check on
   colors/material/subtype — must be ~0) + `..._rows.jsonl` (per-crop new fields, spliced into the
   local manifests when it lands).
+- [2026-12-21 15:58 UTC] slice 2 (fpi source) STAGED + RUNNING in parallel. Crop-dir completeness
+  (local): fpi 39,494/39,494 (whole), polyvore 35,000/40,000, fashionpedia-train 53,001/113,340
+  (Yves wave-2 still landing; manifest grew 89,942 -> 113,340 since this session's earlier count),
+  combined: manifests only (no crop dir). fpi pack: 100% sidecar join (39,494/39,494), split tars
+  (meta 107MB + pack_a 173MB + pack_b 164MB — Colab single-upload ceiling is between 337 and 445MB;
+  337MB proven OK). Script generalized (committed `ml: T-163 relabel script`): env T163_BUNDLE /
+  T163_PACK_TAR (comma-listed) / T163_PACK / T163_OUT, flat `crops.jsonl` mode for per-crop
+  manifests, per-crop resume rows file (killed run continues, counters folded). Session
+  `viv-t163-fpi` (parallel CPU session; first attempt lost the session between upload+exec —
+  re-provisioned, relaunched). Outputs: `ml/artifacts/flywheel_relabel_fpi.json` + `_rows.jsonl`.
+  Slice 1 (`viv-t163-relabel`) still running, unaffected (loaded the pre-generalization script
+  at start; same default env).
