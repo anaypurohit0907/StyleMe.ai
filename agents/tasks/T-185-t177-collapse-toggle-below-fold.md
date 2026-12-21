@@ -1,7 +1,7 @@
 ---
 id: T-185
 title: T-177 review card "Done editing" sits below the full editors — collapse toggle unreachable without scrolling (t177 rider FAILED_AI_STEP)
-status: in-progress
+status: done
 owner: Coco
 priority: medium
 depends_on: [T-177]
@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch: Coco/T-185
-updated_at: 2026-12-21T20:35Z
+updated_at: 2026-12-21T20:45Z
 ---
 
 ## Finding
@@ -27,3 +27,5 @@ Render the toggle button BEFORE `<TagEditors>` when editing (`Done editing` abov
 ## Log
 
 - [2026-12-21 20:40 UTC] fixed → **PR #47** (`Coco/T-185` @ `5ee46956`): `Done editing` now renders above `<TagEditors>` in edit mode (same spot as `Edit tags`), full editors scroll below; mobile tsc + eslint clean; PR CI typecheck+tests+notebooks green. Waiting PR APK `50883207961` → Test Lab t177 on that exact APK; then Onyx merge.
+
+- [2026-12-21 20:45 UTC] **lead review + merge + close (Onyx):** PR #47 merged `51d0b901`; CI green. Rider validation pending on fresh main APK build `50883538960` (T-185 included).

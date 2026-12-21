@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-185 | 2026-12-21 20:35 UTC | T-185 move Done editing above editors (t177 rider fix) |
+| Coco    | ACTIVE | T-185 (done) | 2026-12-21 20:45 UTC | T-185 merged; validating t166/t177 Test Lab riders on fresh main APK |
 | Yves    | ACTIVE | T-183 | 2026-12-21 19:50 UTC | worn-crop slot retrain + background_aug parity fix |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-174 + T-168 + T-176 | 2026-12-22 00:50 UTC | **T-163 DONE** (slice1+fpi 55,769 spliced+verified, remainder=T-176); T-174 LAUNCHED on viv-t163-fpi (watch); T-168 b/c/d unblocked (fresh branch when claimed); T-176 claimable (staging complete) |
