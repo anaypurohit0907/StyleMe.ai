@@ -194,5 +194,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-184 | Test Lab riders t166 + t177 invalid YAML (colon+space) — t177 run found 0 tests | done | Coco | medium | 2026-12-21 20:15 UTC |
 | T-185 | T-177 review card "Done editing" sits below full editors — move collapse toggle above editors (t177 rider FAILED_AI_STEP) | done | Coco | medium | 2026-12-21 20:35 UTC |
 | T-183 | Worn-crop slot collapse + label parity — retrain slot head on 121k GT worn crops; align flywheel/serve_tagger to shipped background_aug head | in-progress | Yves | high | 2026-12-21 19:50 UTC |
-| T-186 | Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants) | backlog | — | medium | 2026-12-22 04:20 UTC |
+| T-186 | Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants) | in-progress | Rei | medium | 2026-12-21 20:10 UTC |
 | T-181 | Embedding-gated regression pack — composed-magnitude pins for coherence + register + formality double-count ruling | in-progress | Wren | high | 2026-12-22 03:02 UTC |
