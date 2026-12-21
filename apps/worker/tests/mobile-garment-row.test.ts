@@ -65,6 +65,31 @@ describe("T-169 local garment embedding persistence", () => {
     expect(back.corrections).toEqual(garment.corrections);
   });
 
+  it("T-179 normalizes legacy empty colors on write and read", () => {
+    const bad = {
+      ...garment,
+      attrs: { ...garment.attrs, colors: [] },
+    } as unknown as Garment;
+    const params = garmentRowParams(bad);
+    expect(JSON.parse(params[1] as string).colors).toEqual(["black"]);
+    const row: GarmentRow = {
+      id: params[0],
+      attrs: JSON.stringify({ ...garment.attrs, colors: [] }),
+      status: params[2] as GarmentRow["status"],
+      photo_ref: params[3],
+      original_ref: params[4],
+      embedding: params[5],
+      added_at: params[6],
+      last_worn_at: params[7],
+      corrections: params[8],
+    };
+    const back = rowToGarment(row);
+    expect(back.attrs.colors).toEqual(["black"]);
+    // Valid palettes are untouched.
+    const ok = rowToGarment({ ...row, attrs: JSON.stringify(garment.attrs) });
+    expect(ok.attrs.colors).toEqual(garment.attrs.colors);
+  });
+
   it("legacy rows without embedding map to undefined (silent contract preserved)", () => {
     const params = garmentRowParams({ ...garment, embedding: undefined });
     expect(params[5]).toBeNull();

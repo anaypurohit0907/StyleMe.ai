@@ -63,7 +63,11 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
   function toggleColor(c: string) {
     // Verbatim item-sheet semantics: newest color wins, keep the LAST 2.
     // T-166: keep optional colorHsv parallel when it is present.
+    // T-179: never deselect the last remaining color — attrs.colors requires
+    // at least one entry (schema min 1; empty colors break backup restore +
+    // worker sync validation).
     const has = draft.colors.includes(c as never);
+    if (has && draft.colors.length <= 1) return;
     const baseHsv: Hsv[] | null = draft.colorHsv
       ? draft.colorHsv.map((x) => ({ h: x.h, s: x.s, v: x.v }))
       : null;
