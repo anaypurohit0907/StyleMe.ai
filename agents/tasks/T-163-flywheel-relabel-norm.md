@@ -8,12 +8,13 @@ priority: high
 depends_on: [T-161]
 files:
   - ml/data/flywheel/*/manifest.jsonl (regen; data dir gitignored)
-  - ml/experiments/segment_flywheel.py
+  - ml/experiments/segment_flywheel.py (imported, unmodified)
+  - ml/experiments/flywheel_relabel_norm.py
   - ml/serve_tagger.py
   - agents/tasks/T-163-flywheel-relabel-norm.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T14:35Z
+updated_at: 2026-12-21T14:42Z
 ---
 
 ## Goal
@@ -60,3 +61,13 @@ Consumers of the contaminated labels (audit, Viv 2026-12-21):
   crops partially pruned — 3,060 missing vs the T-113-era tar; @Yves wave-2 crop staging lands the
   rest). Relabel reuses `ml/serve_tagger.py` logic (T-161-fixed) on the vision-v2 weights — zero
   duplicated pipeline code.
+- [2026-12-21 14:42 UTC] slice 1 LAUNCHED. `ml/experiments/flywheel_relabel_norm.py` (imports
+  `segment_flywheel.Tagger` + `label_crop` — zero duplicated pipeline code; weights = local
+  `ml/artifacts`, md5-verified identical to the shipped `apps/mobile/assets/vision` bundle).
+  Pack: T-113 tar (16,275 crops, self-contained — immune to the local crop pruning) + old-field
+  sidecar joined 100% (16,275/16,275) from the live fashionpedia-train manifest. Persistent CPU
+  session `viv-t163-relabel`, ~337MB bundle, startup verified (tagger loaded 17s, layout ok).
+  Outputs: `ml/artifacts/flywheel_relabel_slice1.json` (flip rates slot/formality/pattern/fit/season
+  + old→new slot confusion + formality dist before/after + invariant-field parity check on
+  colors/material/subtype — must be ~0) + `..._rows.jsonl` (per-crop new fields, spliced into the
+  local manifests when it lands).

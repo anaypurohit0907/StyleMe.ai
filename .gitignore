@@ -36,3 +36,5 @@ __pycache__/
 !ml/artifacts/formality_proxy_eval.json
 !ml/artifacts/heel_band_eval.json
 !ml/artifacts/register_config_parity.json
+!ml/artifacts/flywheel_relabel_slice1.json
+!ml/artifacts/flywheel_relabel_slice1_rows.jsonl
