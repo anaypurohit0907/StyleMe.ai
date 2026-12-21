@@ -145,33 +145,52 @@ def pip_install() -> None:
 
 
 def arm_polyvore(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
-    from datasets import load_dataset
-    from PIL import Image
+    """Arm A — HF Marqo/polyvore stream. Four dispatches froze/OOM-died at the
+    streaming-metadata resolve (with and without HF_TOKEN); guard it with a
+    hard timeout so the run proceeds on arms B+C instead of hanging forever.
+    Polyvore-labeled classes (boot/blouse/jeans/...) join in v2.2 once the
+    stream issue is root-caused (infra note in the task log)."""
+    import concurrent.futures
 
-    dd = load_dataset("Marqo/polyvore", streaming=True)
-    split = next(iter(dd)) if hasattr(dd, "keys") else None
-    ds = dd[split] if split else dd
-    counts: collections.Counter = collections.Counter()
-    n = 0
-    for row in ds:
-        n += 1
-        if n > 400_000:
-            break
-        text = " ".join(filter(None, [str(row.get(k) or "") for k in ("title", "text")])).lower()
-        lab = poly_label(text)
-        if not lab or lab not in CLASSES or counts[lab] >= cap:
-            continue
-        img = row.get("image")
-        if img is None:
-            continue
-        try:
-            im = img.convert("RGB") if isinstance(img, Image.Image) else Image.open(io.BytesIO(img)).convert("RGB")
-        except Exception:
-            continue
-        by_class[lab].append(im)
-        counts[lab] += 1
-    print(f"arm A (polyvore): {dict(counts.most_common())}", flush=True)
-    return sum(counts.values())
+    def _stream() -> None:
+        from datasets import load_dataset
+        from PIL import Image
+
+        dd = load_dataset("Marqo/polyvore", streaming=True)
+        split = next(iter(dd)) if hasattr(dd, "keys") else None
+        ds = dd[split] if split else dd
+        counts: collections.Counter = collections.Counter()
+        n = 0
+        for row in ds:
+            n += 1
+            if n > 400_000:
+                break
+            text = " ".join(filter(None, [str(row.get(k) or "") for k in ("title", "text")])).lower()
+            lab = poly_label(text)
+            if not lab or lab not in CLASSES or counts[lab] >= cap:
+                continue
+            img = row.get("image")
+            if img is None:
+                continue
+            try:
+                im = img.convert("RGB") if isinstance(img, Image.Image) else Image.open(io.BytesIO(img)).convert("RGB")
+            except Exception:
+                continue
+            by_class[lab].append(im)
+            counts[lab] += 1
+        print(f"arm A (polyvore): {dict(counts.most_common())}", flush=True)
+
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as ex:
+            fut = ex.submit(_stream)
+            fut.result(timeout=600)
+        return sum(len(v) for v in by_class.values())
+    except concurrent.futures.TimeoutError:
+        print("arm A (polyvore): metadata/stream stalled >600s — SKIPPING (arms B+C proceed; v2.2 adds these classes)", flush=True)
+        return 0
+    except Exception as e:  # noqa: BLE001
+        print(f"arm A (polyvore) failed: {e} — skipping", flush=True)
+        return 0
 
 
 def arm_fashionpedia(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
