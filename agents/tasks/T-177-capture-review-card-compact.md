@@ -1,15 +1,22 @@
 ---
 id: T-177
 title: Capture review card is over-long post-T-166 — Save buried below the fold in the 30-photo flow (compact review mode)
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer: Onyx
 priority: medium
 depends_on: [T-162]
 files:
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/src/components/tag-summary.tsx
+  - tests/t165-confirm-tags.yaml
+  - tests/t177-compact-review.yaml
   - agents/tasks/T-177-capture-review-card-compact.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-177
+updated_at: 2026-12-21T18:45Z
 updated_at: 2026-12-21T18:25Z
 ---
 
