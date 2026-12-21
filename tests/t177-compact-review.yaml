@@ -3,8 +3,8 @@ tests:
     id: t177-compact-review
     steps:
       - goal: Launch the app, open the Add/capture tab, and take one photo
-        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once and wait for processing to finish.
-        finalScreenAssertion: The review card "Check this one." appears with a compact tag summary (slot/subtype, colors, pattern/fit/season/material, formality), an "Edit tags" button, and the sticky footer buttons "Add to wardrobe", "Retake", and "Skip this piece" visible WITHOUT scrolling.
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once and wait for processing to finish. The compact summary sits below the capped photo preview; the sticky footer stays at the bottom.
+        finalScreenAssertion: The review card "Check this one." appears with a compact tag summary (slot/subtype, colors, pattern/fit/season/material, formality) and an "Edit tags" button; the sticky footer buttons "Add to wardrobe", "Retake", and "Skip this piece" are visible at the bottom without scrolling.
       - goal: Expand the full tag editors with "Edit tags", then collapse with "Done editing"
         hint: Tap "Edit tags" — the full Slot/Colors/Pattern/Fit/Formality/Season/Material/Subtype/Fabric editors should appear. Then tap "Done editing".
         finalScreenAssertion: The full editors are visible after tapping "Edit tags"; after "Done editing" the compact summary returns and the sticky footer buttons are still visible.
@@ -12,5 +12,5 @@ tests:
         hint: Tap "Add to wardrobe" in the footer (no scrolling needed). Wait for the camera screen to return.
         finalScreenAssertion: The camera screen returns with the capture progress advanced; no error message.
       - goal: Take a second photo and confirm the compact review + sticky footer are still the default
-        hint: Tap Capture once and wait for the review card. This is the shot-30-of-30 check — the summary and Save/Retake/Skip footer must be visible without scrolling again.
-        finalScreenAssertion: The compact summary, "Edit tags" button, and sticky "Add to wardrobe"/"Retake"/"Skip this piece" footer are visible without scrolling; then tap "Skip this piece" and confirm the camera returns without saving.
+        hint: Tap Capture once and wait for the review card. This is the shot-30-of-30 check — the sticky Save/Retake/Skip footer must be visible without scrolling again, with the compact summary and Edit tags above it.
+        finalScreenAssertion: The compact summary and "Edit tags" button are shown; the sticky "Add to wardrobe"/"Retake"/"Skip this piece" footer is visible without scrolling. Then tap "Skip this piece" and confirm the camera returns without saving.
