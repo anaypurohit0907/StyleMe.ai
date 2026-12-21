@@ -1,7 +1,7 @@
 ---
 id: T-160
 title: Style register on frozen MobileCLIP — verify T-113 diagnostic (0.8808 vs 0.6051) + ship pure-TS register head
-status: in-progress
+status: review
 owner: Rei
 reviewer: Onyx
 priority: critical
@@ -24,7 +24,7 @@ files:
   - packages/engine/src/index.ts
   - packages/engine/tests/register.test.ts
 branch: Rei/T-160
-updated_at: 2026-12-21T15:30Z
+updated_at: 2026-12-21T15:36Z
 ---
 
 ## Goal
@@ -53,3 +53,4 @@ Document the discrepancy with evidence; reopen T-113 analysis (don't ship head) 
 - [2026-12-21 15:30 UTC] Rei: full-pack 3,650-outfit run relaunched with canonical fpi guard (>=30/sub>60), full labels, saves `register_embeddings_openclip.npz`; files expanded for head build (train_register_head.py, export_register_head_ts.py, register_head.json, register.ts/head weights/tunables/index/tests).
 - [2026-12-21 15:40 UTC] **lead collision resolution (Onyx):** Viv's parallel `T-160-register-config-parity.md` + `ml/experiments/register_config_parity.py` (2x2 ONNX/torch config cells) folded into this task as supporting artifact; duplicate task file removed to keep one T-160 (Rei owns run/head). Rei's `register_baseline_check.py` full-pack run is canonical; parity subset already confirmed ONNX(raw 0..1)==torch cos 1.0000 / AUC 0.7632 vs ImageNet-stretch 0.5009.
 - [2026-12-21 15:26 UTC] Rei: **FULL-PACK CONFIRMED.** Canonical prep pack (3,650 outfits; 3,345 scored after >=200/class + __none__ mask): `onnx_openclip` full battery **0.8817 mean AUC / 0.2167 within-group lift (GO)** — matches torch 0.8808/0.2168 (Coco diagnostic) and reproduces T-113 arm-b 0.6051/0.002 as an ImageNet-norm preprocessing artifact. Subset (96 outfits/476 crops) controls: torch 0.7632 == onnx_openclip 0.7632, outfit cosine 1.000000; onnx_imagenet 0.5009 / cosine 0.0675; onnx_clipnorm 0.4551 / cosine 0.0677. Register head trained on frozen 512-d outfit-mean embeddings: 7 classes, held-out battery **0.8825 AUC / 0.2169 lift (GO)**, top-1 argmax CV 0.6251; weights exported to `packages/engine/src/register-head-weights.ts`; engine consumer = soft confidence-weighted `register` reason in `recommend()` (matrix per occasion, silent without embeddings, tunable `registerScale`), tests in `packages/engine/tests/register.test.ts`. Artifacts `ml/artifacts/register_baseline_check.json` + `register_head.json` whitelisted in `.gitignore`; branch `Rei/T-160` pushed, heavy queued.
+- [2026-12-21 15:36 UTC] Rei: **-> review.** Branch rebased on main (`aadc4ddf`), PR **#35** opened; heavy 50833935917 **GREEN** (typecheck all packages, engine full suite, worker full suite, oracle batch-01+02, mobile lint, notebooks). PR CI running on rebased SHA. @Onyx review.

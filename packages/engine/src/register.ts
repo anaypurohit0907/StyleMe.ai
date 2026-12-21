@@ -9,7 +9,7 @@
  * persisted (or corrupt strings) yield no register read and the consumer
  * returns zero penalty — legacy wardrobes score exactly as before.
  */
-import type { Garment, Occasion, StyleRegister } from "@styleme/schema";
+import { occasionFamily, type Garment, type Occasion, type OccasionFamily, type StyleRegister } from "@styleme/schema";
 import { REGISTER_CLASSES, REGISTER_HEAD_W, REGISTER_HEAD_B } from "./register-head-weights";
 import { TUNABLES } from "./tunables";
 
@@ -97,7 +97,7 @@ export function styleRegister(items: Garment[]): StyleRegisterRead | null {
  * probability (so low confidence barely moves the score) and by
  * `TUNABLES.registerScale`, never a gate.
  */
-export const REGISTER_OCCASION_PENALTY: Record<Occasion, Partial<Record<StyleRegister, number>>> = {
+export const REGISTER_OCCASION_PENALTY: Record<OccasionFamily, Partial<Record<StyleRegister, number>>> = {
   office: { athleisure: 0.55, street: 0.3, boho: 0.15, evening: 0.2 },
   gym: { evening: 0.55, heritage: 0.35, workwear: 0.3, boho: 0.1, minimal: 0.05 },
   beach: { evening: 0.55, workwear: 0.3, heritage: 0.35, minimal: 0.05 },
@@ -123,7 +123,8 @@ export function registerPenaltyFromRead(
   occasion: Occasion,
 ): { penalty: number; note?: string; register?: StyleRegister } {
   if (!read) return { penalty: 0 };
-  const row = REGISTER_OCCASION_PENALTY[occasion];
+  // T-167: fine-grained occasions inherit their behavioral family row.
+  const row = REGISTER_OCCASION_PENALTY[occasionFamily(occasion)];
   let penalty = 0;
   let note: string | undefined;
   let hit: StyleRegister | undefined;

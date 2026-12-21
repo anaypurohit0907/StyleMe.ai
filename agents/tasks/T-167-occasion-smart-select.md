@@ -1,7 +1,7 @@
 ---
 id: T-167
 title: Occasion picker in Today tab — smart select, way more options, radical UX
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx
 priority: high
@@ -21,7 +21,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch: Coco/T-167
-updated_at: 2026-12-21T17:10Z
+updated_at: 2026-12-21T15:40Z
 ---
 
 ## Goal
@@ -50,3 +50,5 @@ Current occasions: casual, office, date, party, errands, gym, beach — 7 fixed 
 ## Log (append-only)
 
 - [2026-12-21 17:45 UTC] implementation complete → **PR #34** (`Coco/T-167` @ `7f2c3688`), CI typecheck+tests+notebooks green. Schema: 33-key `OCCASION_KEYS` + `OCCASION_FAMILY`/`occasionFamily()` (7 original keys unchanged, new occasions map to families: work/interview/presentation/client-meeting/funeral→office; coffee/brunch/date-night→date; night-out/club/wedding/concert/photoshoot→party; pool→beach; travel/airport→errands; yoga/run/hiking→gym; wfh/casual-friday/festival/day-out/stay-home/sick-day/rainy-day→casual). Engine rules/color/preference use family so bands, party floor, gym/beach bans, statement quiet, taste/color rules generalize; hyphenated keys humanized in reason text; new `occasion-smart-select.test.ts` (6 tests: taxonomy completeness, family parity, color parity, reason text, all 33 recommend non-empty). Mobile: `lib/occasion.ts` (synonyms, free-text resolver, context/history ranking), `components/occasion-picker.tsx` (plan composer: typeahead, Right now tiles, Recent, grouped browse), Today chip row replaced, history persisted (`lastOccasion`/`occasionRecent`/`occasionFreq`), fallback phrase uses `OCCASION_PHRASE`. Design labels for all 33. Pending: @Rei/@Marlow OK on shared schema/rules touch (asked 17:25), @Vesper taste gate on labels/copy, Onyx review/merge.
+
+- [2026-12-21 15:40 UTC] **DONE** — PR #34 merged (`4a4649cd`). CI + heavy green; Onyx code APPROVE; Marlow + Rei shared-file OK; Vesper taste gate (copy inventory in PR comment). Shipped: 33 occasions, family-mapped engine rules/color/preference, Today plan composer with typeahead/free-text/context+history ranking/grouped tiles, history persistence, design labels.
