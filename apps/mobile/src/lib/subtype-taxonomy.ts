@@ -21,7 +21,7 @@ export interface SubtypeOption {
   model: boolean;
 }
 
-/** T-162 harvest floor list (>=500 crops): the v2 model's label set. */
+/** T-162 harvest floor list (>=500 crops): the v2 model's canonical label set. */
 export const MODEL_SUBTYPE_LABELS = [
   "dress",
   "trousers",
@@ -41,7 +41,23 @@ export const MODEL_SUBTYPE_LABELS = [
   "blouse",
 ] as const;
 
-const MODEL_SET: ReadonlySet<string> = new Set(MODEL_SUBTYPE_LABELS);
+/**
+ * T-162 `store_as` alias map: canonical model label -> engine-compatible
+ * stored string (applied by the tagger; editor options use the stored form so
+ * the picker, model output, and engine rule sets all agree).
+ */
+export const SUBTYPE_STORE_AS: Record<string, string> = {
+  sneaker: "sneakers",
+  heel: "heels",
+  boot: "boots",
+  sandal: "sandals",
+  "casual shoe": "casual shoes",
+  "midi/maxi dress": "dress",
+};
+
+const MODEL_STORED: ReadonlySet<string> = new Set(
+  MODEL_SUBTYPE_LABELS.map((l) => SUBTYPE_STORE_AS[l] ?? l),
+);
 
 const RAW: Omit<SubtypeOption, "model">[] = [
   // Current shipped 8 + core tops
@@ -53,11 +69,11 @@ const RAW: Omit<SubtypeOption, "model">[] = [
   { label: "shorts", slot: "bottom", group: "bottoms" },
   { label: "skirt", slot: "bottom", group: "bottoms" },
   { label: "dress", slot: "dress", group: "dresses" },
-  // T-162 model classes not in the shipped 8
-  { label: "heel", slot: "shoes", group: "shoes" },
-  { label: "casual shoe", slot: "shoes", group: "shoes" },
-  { label: "sandal", slot: "shoes", group: "shoes" },
-  { label: "sneaker", slot: "shoes", group: "shoes" },
+  // T-162 model classes not in the shipped 8 (stored via store_as aliases)
+  { label: "heels", slot: "shoes", group: "shoes" },
+  { label: "casual shoes", slot: "shoes", group: "shoes" },
+  { label: "sandals", slot: "shoes", group: "shoes" },
+  { label: "sneakers", slot: "shoes", group: "shoes" },
   { label: "kurta", slot: "top", group: "tops" },
   { label: "blouse", slot: "top", group: "tops" },
   { label: "jeans", slot: "bottom", group: "bottoms" },
@@ -112,7 +128,6 @@ const RAW: Omit<SubtypeOption, "model">[] = [
   { label: "parka", slot: "outerwear", group: "outerwear" },
   { label: "puffer", slot: "outerwear", group: "outerwear" },
   { label: "vest", slot: "outerwear", group: "outerwear" },
-  { label: "sneakers", slot: "shoes", group: "shoes" },
   { label: "running shoes", slot: "shoes", group: "shoes" },
   { label: "dress shoes", slot: "shoes", group: "shoes" },
   { label: "loafers", slot: "shoes", group: "shoes" },
@@ -128,7 +143,6 @@ const RAW: Omit<SubtypeOption, "model">[] = [
   { label: "slingback", slot: "shoes", group: "shoes" },
   { label: "stilettos", slot: "shoes", group: "shoes" },
   { label: "wedges", slot: "shoes", group: "shoes" },
-  { label: "sandals", slot: "shoes", group: "shoes" },
   { label: "belt", slot: "accessory", group: "accessories" },
   { label: "hat", slot: "accessory", group: "accessories" },
   { label: "cap", slot: "accessory", group: "accessories" },
@@ -143,7 +157,7 @@ const RAW: Omit<SubtypeOption, "model">[] = [
 
 export const SUBTYPE_OPTIONS: readonly SubtypeOption[] = RAW.map((o) => ({
   ...o,
-  model: MODEL_SET.has(o.label),
+  model: MODEL_STORED.has(o.label),
 }));
 
 export function subtypeHint(o: SubtypeOption): string {
