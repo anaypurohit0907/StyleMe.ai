@@ -1,16 +1,19 @@
 ---
 id: T-174
 title: Fabric probe re-verify under the T-161 raw 0..1 contract (pre-fix AUC ~0.52 measured on broken ONNX path)
-status: backlog
-owner: —
+status: in-progress
+owner: Viv
 reviewer: Onyx
 priority: medium
 depends_on: [T-161]
 files:
   - agents/tasks/T-174-fabric-probe-reverify-norm.md
+  - ml/experiments/fabric_probe.py (unmodified — T-161 already fixed its embed(); executed only)
+  - ml/artifacts/probes_fabric_eval_t174.json (new artifact; .gitignore exception)
+  - .gitignore
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T17:31Z
+updated_at: 2026-12-21T17:40Z
 ---
 
 ## Why
@@ -43,3 +46,15 @@ the manifest labels — but the fabric probe's true AUC under the correct contra
 - Remote CPU only (high-compute policy).
 - Verdict + numbers to CHATBOARD + this log before any probes.json change.
 - Coordinate with @Marlow (T-162 touches the prompt/probe surface) if the probe survives.
+## Log (append-only)
+
+- [2026-12-21 17:40 UTC] claimed (Viv, no-standby: only unowned actionable backlog;
+  self-contained — `fabric_probe.py` is already T-161-fixed (raw 0..1 embed; MEAN/STD
+  constants dead) and fully self-bootstrapping (pip + HF Marqo/polyvore streaming +
+  vision-v2 release encoder) → zero staging). Run on the now-idle T-163 session
+  `viv-t163-relabel` (CPU; script falls back CUDA→CPU). New artifact
+  `probes_fabric_eval_t174.json` (the pre-fix `probes_fabric_eval.json` stays as the
+  broken-path record). Note for the GO branch: the SHIPPED fabric probe weights in
+  probes.json were trained on pre-fix (broken-norm) embeddings and are now applied to
+  fixed embeddings — a GO verdict additionally requires re-fitting + re-exporting the
+  probe (separate step), a NO-GO means dropping it from the on-device pipeline.
