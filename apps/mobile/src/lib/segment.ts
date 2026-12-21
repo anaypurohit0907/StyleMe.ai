@@ -58,6 +58,18 @@ export interface CutoutResult {
   fragmented: boolean;
   /** T-155: continuous 0..1 mask quality score (1 = clean compact garment). */
   qualityScore: number;
+  /**
+   * T-168a: binary mask on the model's 320x320 grid (1 = kept) — the working
+   * surface for the freehand editor (T-168b); null on the fallback path (no
+   * mask to edit). Edit on this grid, `resizeMask` to full res on save.
+   */
+  editMask: Uint8Array | null;
+  /**
+   * T-168a: u2netp confidence map, 320x320, per-image min-max normalized
+   * (0..1). Edge-snap input for the freehand editor (T-168b); null on the
+   * fallback path.
+   */
+  probMap: Float32Array | null;
 }
 
 let sessionPromise: Promise<InferenceSession> | null = null;
@@ -143,7 +155,12 @@ async function prepare(uri: string): Promise<{
   }
 }
 
-function resizeMask(mask: Float32Array, size: number, w: number, h: number): Float32Array {
+/**
+ * Nearest-neighbor upsample of the 320x320 model grid to full resolution.
+ * Exported for T-168a: the freehand edit path resizes the user-edited 320x320
+ * grid with the exact same op the model path uses (identical cutout semantics).
+ */
+export function resizeMask(mask: Float32Array, size: number, w: number, h: number): Float32Array {
   const out = new Float32Array(w * h);
   for (let y = 0; y < h; y++) {
     const sy = Math.min(size - 1, Math.floor((y * size) / h));
@@ -153,6 +170,152 @@ function resizeMask(mask: Float32Array, size: number, w: number, h: number): Flo
     }
   }
   return out;
+}
+
+/**
+ * T-168a: full-res mask -> measured cutout fields. Shared by the model path
+ * (segmentGarment) and the freehand edit path (T-168b/c: edited 320x320 grid
+ * -> resizeMask -> here), so the edit save can't drift from the model
+ * semantics (coverage/silhouette/quality computed by the same pass).
+ */
+function maskStats(
+  mask: Float32Array,
+  width: number,
+  height: number,
+  keptComponents: number,
+  keptArea: number,
+  primaryArea: number,
+): {
+  coverage: number;
+  bbox: string;
+  silhouette: SilhouetteProfile | null;
+  fragmented: boolean;
+  qualityScore: number;
+} {
+  let kept = 0;
+  let minX = width;
+  let minY = height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if ((mask[y * width + x] ?? 0) > 0.5) {
+        kept++;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  const coverage = kept / mask.length;
+  const bbox = maxX >= 0 ? `${minX},${minY} ${maxX},${maxY}` : "none";
+
+  // T-155 (D20) runtime cutout quality gate: fragmented masks (many detached
+  // blobs or a minority primary component — T-140 thresholds) or extreme
+  // boundary roughness must not feed cutouts or dimensions.
+  const iso = isoperimetricRatio(mask, width, height);
+  const primaryShare = keptArea > 0 ? primaryArea / keptArea : 0;
+  const mq = maskQuality({
+    coverage,
+    keptComponents,
+    primaryShare,
+    isoperimetric: iso,
+  });
+
+  // T-115: silhouette profile from the same kept-pixel pass — one classical
+  // primitive serving volume (fill), length (aspect), waist and shape.
+  let silhouette: SilhouetteProfile | null = null;
+  if (kept > 0 && maxX >= minX && maxY >= minY) {
+    const bw = maxX - minX + 1;
+    const bh = maxY - minY + 1;
+    const bboxArea = bw * bh;
+    const rowWidths = new Int32Array(bh);
+    for (let y = minY; y <= maxY; y++) {
+      let rowKept = 0;
+      const rowOff = y * width;
+      for (let x = minX; x <= maxX; x++) {
+        if ((mask[rowOff + x] ?? 0) > 0.5) rowKept++;
+      }
+      rowWidths[y - minY] = rowKept;
+    }
+    let maxRow = 0;
+    for (let i = 0; i < bh; i++) maxRow = Math.max(maxRow, rowWidths[i] ?? 0);
+    const at = (frac: number): number => {
+      const idx = Math.min(bh - 1, Math.floor(frac * bh));
+      return maxRow > 0 ? (rowWidths[idx] ?? 0) / maxRow : 0;
+    };
+    let waistAt: number | null = null;
+    if (maxRow > 0 && bh >= 8) {
+      let minIdx = 0;
+      let minVal = maxRow;
+      // A real waist break sits in the middle band, not at the extremes.
+      for (let i = Math.floor(bh * 0.15); i < Math.ceil(bh * 0.85); i++) {
+        const v = rowWidths[i] ?? 0;
+        if (v < minVal) {
+          minVal = v;
+          minIdx = i;
+        }
+      }
+      if (minVal < maxRow * 0.9) waistAt = minIdx / (bh - 1 || 1);
+    }
+    silhouette = {
+      fill: Math.min(1, kept / Math.max(1, bboxArea)),
+      // T-117: clamp to the schema bound (max 10) — tall/thin masks (scarf,
+      // belt) can exceed it and would fail GarmentSchema validation on sync.
+      aspect: Math.min(10, Math.round((bh / Math.max(1, bw)) * 100) / 100),
+      waistAt: waistAt === null ? null : Math.round(waistAt * 100) / 100,
+      widths: [at(0.25), at(0.5), at(0.75)].map((v) => Math.round(v * 100) / 100) as [number, number, number],
+      // T-148 D8: mask area fraction of the full frame (coverage/length proxy).
+      coverage: Math.round((kept / Math.max(1, width * height)) * 100) / 100,
+    };
+    log(
+      "cutout",
+      `silhouette fill=${silhouette.fill.toFixed(2)} aspect=${silhouette.aspect} waist=${silhouette.waistAt ?? "-"} w=[${silhouette.widths.join(",")}] cov=${silhouette.coverage}`,
+    );
+  }
+  log(
+    "cutout",
+    `bbox=${bbox} quality score=${mq.score.toFixed(2)} fragmented=${mq.fragmented} comps=${keptComponents} primaryShare=${primaryShare.toFixed(3)} iso=${iso.toFixed(4)}`,
+  );
+  return { coverage, bbox, silhouette, fragmented: mq.fragmented, qualityScore: mq.score };
+}
+
+/**
+ * T-168a: composite the full-res mask over the decoded photo and write the
+ * transparent-PNG cutout (null mask = full-frame fallback, T-089). Shared by
+ * the model path and the freehand edit save.
+ */
+async function buildCutout(
+  data: Uint8Array,
+  width: number,
+  height: number,
+  mask: Float32Array | null,
+  id: string,
+): Promise<string> {
+  const composite = Date.now();
+  const cutout = new Uint8Array(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    const si = i * 4;
+    const alpha = mask ? Math.max(0, Math.min(1, mask[i] ?? 0)) : 1;
+    cutout[si] = data[si] ?? 0;
+    cutout[si + 1] = data[si + 1] ?? 0;
+    cutout[si + 2] = data[si + 2] ?? 0;
+    cutout[si + 3] = Math.round(alpha * 255);
+  }
+  log("cutout", `composite ${width}x${height} (${Date.now() - composite}ms)`);
+
+  const dir = cutoutDir();
+  const cutoutUri = new File(dir, `${id}.png`).uri;
+
+  const pngStart = Date.now();
+  const png = encodePngRgba(cutout, width, height);
+  log("cutout", `png encoded ${Math.round(png.length / 1024)}KB (${Date.now() - pngStart}ms)`);
+
+  const writePngStart = Date.now();
+  await withTimeout(writeBytes(`${id}.png`, png), WRITE_TIMEOUT, "write cutout png");
+  log("cutout", `png written (${Date.now() - writePngStart}ms) ${shortUri(cutoutUri)}`);
+  return cutoutUri;
 }
 
 export async function segmentGarment(uri: string, id: string): Promise<CutoutResult> {
@@ -210,130 +373,35 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
     `mask cleanup kept=${cleaned.keptArea}/${SEG_SIZE * SEG_SIZE} components=${cleaned.keptComponents} primary=${cleaned.primaryArea}`,
   );
   const mask = resizeMask(cleaned.mask, SEG_SIZE, width, height);
-  let kept = 0;
-  let minX = width;
-  let minY = height;
-  let maxX = -1;
-  let maxY = -1;
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      if ((mask[y * width + x] ?? 0) > 0.5) {
-        kept++;
-        if (x < minX) minX = x;
-        if (y < minY) minY = y;
-        if (x > maxX) maxX = x;
-        if (y > maxY) maxY = y;
-      }
-    }
-  }
-  const coverage = kept / mask.length;
-  const bbox = maxX >= 0 ? `${minX},${minY} ${maxX},${maxY}` : "none";
-
-  // T-155 (D20) runtime cutout quality gate: fragmented masks (many detached
-  // blobs or a minority primary component — T-140 thresholds) or extreme
-  // boundary roughness must not feed cutouts or dimensions.
-  const iso = isoperimetricRatio(mask, width, height);
-  const primaryShare = cleaned.keptArea > 0 ? cleaned.primaryArea / cleaned.keptArea : 0;
-  const mq = maskQuality({
-    coverage,
-    keptComponents: cleaned.keptComponents,
-    primaryShare,
-    isoperimetric: iso,
-  });
+  const st = maskStats(mask, width, height, cleaned.keptComponents, cleaned.keptArea, cleaned.primaryArea);
+  log("cutout", `mask min=${min.toFixed(2)} max=${max.toFixed(2)} cov=${st.coverage.toFixed(3)}`);
 
   // Bad mask (whole frame, almost nothing, or fragmented): keep the original as fallback.
-  const useMask = coverage > 0.03 && coverage < 0.92 && !mq.fragmented;
+  const useMask = st.coverage > 0.03 && st.coverage < 0.92 && !st.fragmented;
 
-  // T-115: silhouette profile from the same kept-pixel pass — one classical
-  // primitive serving volume (fill), length (aspect), waist and shape.
-  let silhouette: SilhouetteProfile | null = null;
-  if (useMask && maxX >= minX && maxY >= minY) {
-    const bw = maxX - minX + 1;
-    const bh = maxY - minY + 1;
-    const bboxArea = bw * bh;
-    const rowWidths = new Int32Array(bh);
-    for (let y = minY; y <= maxY; y++) {
-      let rowKept = 0;
-      const rowOff = y * width;
-      for (let x = minX; x <= maxX; x++) {
-        if ((mask[rowOff + x] ?? 0) > 0.5) rowKept++;
-      }
-      rowWidths[y - minY] = rowKept;
+  const cutoutUri = await buildCutout(data, width, height, useMask ? mask : null, id);
+  log("cutout", `done ${id} total=${Date.now() - start}ms cov=${st.coverage.toFixed(3)} useMask=${useMask}`);
+
+  // T-168a: editor artifacts on the model's 320x320 grid — the freehand
+  // editor (T-168b) edits editMask and resizes it with resizeMask on save;
+  // probMap drives edge snap. Both null on the fallback path (nothing to
+  // edit: the cutout is the full photo).
+  let editMask: Uint8Array | null = null;
+  if (useMask) {
+    editMask = new Uint8Array(plane);
+    for (let i = 0; i < plane; i++) {
+      editMask[i] = (cleaned.mask[i] ?? 0) > 0.5 ? 1 : 0;
     }
-    let maxRow = 0;
-    for (let i = 0; i < bh; i++) maxRow = Math.max(maxRow, rowWidths[i] ?? 0);
-    const at = (frac: number): number => {
-      const idx = Math.min(bh - 1, Math.floor(frac * bh));
-      return maxRow > 0 ? (rowWidths[idx] ?? 0) / maxRow : 0;
-    };
-    let waistAt: number | null = null;
-    if (maxRow > 0 && bh >= 8) {
-      let minIdx = 0;
-      let minVal = maxRow;
-      // A real waist break sits in the middle band, not at the extremes.
-      for (let i = Math.floor(bh * 0.15); i < Math.ceil(bh * 0.85); i++) {
-        const v = rowWidths[i] ?? 0;
-        if (v < minVal) {
-          minVal = v;
-          minIdx = i;
-        }
-      }
-      if (minVal < maxRow * 0.9) waistAt = minIdx / (bh - 1 || 1);
-    }
-    silhouette = {
-      fill: Math.min(1, kept / Math.max(1, bboxArea)),
-      // T-117: clamp to the schema bound (max 10) — tall/thin masks (scarf,
-      // belt) can exceed it and would fail GarmentSchema validation on sync.
-      aspect: Math.min(10, Math.round((bh / Math.max(1, bw)) * 100) / 100),
-      waistAt: waistAt === null ? null : Math.round(waistAt * 100) / 100,
-      widths: [at(0.25), at(0.5), at(0.75)].map((v) => Math.round(v * 100) / 100) as [number, number, number],
-      // T-148 D8: mask area fraction of the full frame (coverage/length proxy).
-      coverage: Math.round((kept / Math.max(1, width * height)) * 100) / 100,
-    };
-    log(
-      "cutout",
-      `silhouette fill=${silhouette.fill.toFixed(2)} aspect=${silhouette.aspect} waist=${silhouette.waistAt ?? "-"} w=[${silhouette.widths.join(",")}] cov=${silhouette.coverage}`,
-    );
   }
-  log(
-    "cutout",
-    `mask min=${min.toFixed(2)} max=${max.toFixed(2)} cov=${coverage.toFixed(3)} bbox=${bbox} useMask=${useMask}`,
-  );
-  log(
-    "cutout",
-    `mask quality score=${mq.score.toFixed(2)} fragmented=${mq.fragmented} comps=${cleaned.keptComponents} primaryShare=${primaryShare.toFixed(2)} iso=${iso.toFixed(2)}`,
-  );
 
-  const composite = Date.now();
-  const cutout = new Uint8Array(width * height * 4);
-  for (let i = 0; i < width * height; i++) {
-    const si = i * 4;
-    const alpha = useMask ? Math.max(0, Math.min(1, mask[i] ?? 0)) : 1;
-    cutout[si] = data[si] ?? 0;
-    cutout[si + 1] = data[si + 1] ?? 0;
-    cutout[si + 2] = data[si + 2] ?? 0;
-    cutout[si + 3] = Math.round(alpha * 255);
-  }
-  log("cutout", `composite ${width}x${height} (${Date.now() - composite}ms)`);
-
-  const dir = cutoutDir();
-  const cutoutUri = new File(dir, `${id}.png`).uri;
-
-  const pngStart = Date.now();
-  const png = encodePngRgba(cutout, width, height);
-  log("cutout", `png encoded ${Math.round(png.length / 1024)}KB (${Date.now() - pngStart}ms)`);
-
-  const writePngStart = Date.now();
-  await withTimeout(writeBytes(`${id}.png`, png), WRITE_TIMEOUT, "write cutout png");
-  log("cutout", `png written (${Date.now() - writePngStart}ms) ${shortUri(cutoutUri)}`);
-
-  log("cutout", `done ${id} total=${Date.now() - start}ms cov=${coverage.toFixed(3)}`);
   return {
     cutoutUri,
-    coverage,
+    coverage: st.coverage,
     usedMask: useMask,
-    silhouette,
-    fragmented: mq.fragmented,
-    qualityScore: mq.score,
+    silhouette: useMask ? st.silhouette : null,
+    fragmented: st.fragmented,
+    qualityScore: st.qualityScore,
+    editMask,
+    probMap: useMask ? norm : null,
   };
 }
