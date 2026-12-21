@@ -2,12 +2,18 @@
 """T-160 — verify T-113 register discrepancy: ONNX-vs-torch parity + preprocessing.
 
 Runs the exact T-113 arm-b register battery on the same T-113 labeled pack
-under three embedding paths:
-  A. torch open_clip MobileCLIP-S1 with `preprocess` (CLIP mean/std, Resize/CenterCrop/BICUBIC)
-  B. ONNX `mobileclip_s1_image.onnx` fed the open_clip-preprocess tensor (the
-     input notebook-01 parity-tested)
-  C. ONNX fed the current probe/mobile preprocessing (ImageNet mean/std,
-     stretch-resize 256x256 BILINEAR)
+under four embedding paths:
+  A. torch open_clip MobileCLIP-S1 with `preprocess` — the ACTUAL open_clip
+     MobileCLIP transform: mean=(0,0,0)/std=(1,1,1) i.e. [0,1] ToTensor,
+     Resize(shortest edge 256, bilinear, antialias) + CenterCrop(256).
+     (open_clip/pretrained.py::_mccfg since v2.26.1.)
+  B. ONNX `mobileclip_s1_image.onnx` fed the exact path-A preprocess tensor
+     (the input notebook-01 parity-tested). ONNX model input is batch-1 only.
+  C. ONNX fed the current T-113/mobile preprocessing: ImageNet mean/std,
+     stretch-resize 256x256 BILINEAR (onnx-tagger.ts / serve_tagger.py /
+     fpi_register_probe.py).
+  D. ONNX fed CLIP mean/std + bicubic resize/center-crop (the earlier
+     hypothesis / pair_head_norm_check.py contract — kept as a control).
 
 Reports outfit-embedding cosine parity between paths and per-class/mean AUC +
 within-group lift for each battery. Artifact uploaded to
@@ -33,37 +39,41 @@ import numpy as np
 from PIL import Image
 
 SEED = 20261219
-MIN_PER_CLASS = 200
 SIZE = 256
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+CLIP_MEAN = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
+CLIP_STD = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
 
 
 def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-def probe_battery(name: str, classes: list[str], X, y, group) -> dict:
+def probe_battery(name: str, classes: list[str], X, y, group, min_per_class: int) -> dict:
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import roc_auc_score
     from sklearn.model_selection import StratifiedKFold
 
-    report: dict = {"n_items": int(len(y)), "classes": {}}
+    report: dict = {"n_items": int(len(y)), "min_per_class": min_per_class, "classes": {}}
     aucs, lifts = [], []
     for cls in classes:
         ybin = (y == cls).astype(int)
         n = int(ybin.sum())
-        if n < MIN_PER_CLASS or n == len(ybin):
+        if n < min_per_class or n == len(ybin):
+            continue
+        if n < 5:
             continue
         probs = np.zeros(len(ybin))
-        skf = StratifiedKFold(5, shuffle=True, random_state=SEED)
+        n_splits = min(5, n)
+        skf = StratifiedKFold(n_splits, shuffle=True, random_state=SEED)
         for tr, te in skf.split(X, ybin):
             lr = LogisticRegression(max_iter=2000, C=1.0).fit(X[tr], ybin[tr])
             probs[te] = lr.predict_proba(X[te])[:, 1]
         auc_all = float(roc_auc_score(ybin, probs))
-        ok_groups = [g for g in set(group.tolist()) if g != "other" and ((group == g) & (y == cls)).sum() >= 20]
+        ok_groups = [g for g in set(group.tolist()) if g != "other" and ((group == g) & (y == cls)).sum() >= 5]
         sub = np.isin(group, ok_groups)
-        auc_grp = float(roc_auc_score(ybin[sub], probs[sub])) if sub.sum() > 40 and 0 < ybin[sub].sum() < sub.sum() else None
+        auc_grp = float(roc_auc_score(ybin[sub], probs[sub])) if sub.sum() > 20 and 0 < ybin[sub].sum() < sub.sum() else None
         report["classes"][cls] = {"n": n, "auc_overall": round(auc_all, 4), "auc_within_group": round(auc_grp, 4) if auc_grp else None}
         aucs.append(auc_all)
         if auc_grp:
@@ -134,6 +144,9 @@ def main() -> None:
     ap.add_argument("--work", default="/content/fpi_reg_check")
     ap.add_argument("--limit-outfits", type=int, default=0)
     ap.add_argument("--sample-per-class", type=int, default=int(os.environ.get("SAMPLE_PER_CLASS", "0")), help="quick parity check: cap outfits per register class (incl __none__)")
+    ap.add_argument("--min-per-class", type=int, default=int(os.environ.get("MIN_PER_CLASS", "200")))
+    ap.add_argument("--modes", default=os.environ.get("MODES", "torch_openclip,onnx_openclip,onnx_imagenet,onnx_clipnorm"))
+    ap.add_argument("--no-upload", action="store_true", default=bool(os.environ.get("NO_UPLOAD")))
     args, _ = ap.parse_known_args()
     t0 = time.time()
     work = Path(args.work)
@@ -156,31 +169,41 @@ def main() -> None:
     import torch
     import open_clip
     import onnxruntime as ort
+    import torchvision.transforms as T
+    import torchvision.transforms.functional as TF
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model, _, preprocess = open_clip.create_model_and_transforms("MobileCLIP-S1", pretrained="datacompdr")
     model.eval().to(device)
-    log(f"torch model loaded on {device}; preprocess={preprocess}")
+    preprocess_repr = repr(preprocess)
+    log(f"torch model loaded on {device}; preprocess={preprocess_repr}")
+
+    clip_preprocess = T.Compose([
+        T.Resize(SIZE, interpolation=T.InterpolationMode.BICUBIC, antialias=True),
+        T.CenterCrop(SIZE),
+        T.ToTensor(),
+        T.Normalize(mean=CLIP_MEAN.tolist(), std=CLIP_STD.tolist()),
+    ])
 
     token = os.environ.get("GH_TOKEN")
     onnx_path = fetch_onnx(Path(args.onnx), token)
     sess = ort.InferenceSession(str(onnx_path), providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
     in_name = sess.get_inputs()[0].name
+    log(f"onnx input: {sess.get_inputs()[0].shape} name={in_name}")
 
-    # Load all crop images once (RGB) to avoid repeated decode across paths.
     def load_img(p: Path) -> Image.Image:
         return Image.open(p).convert("RGB")
 
-    def openclip_batch(imgs: list[Image.Image]):
-        return torch.stack([preprocess(im) for im in imgs]).to(device)
+    def imagenet_tensor(im: Image.Image) -> np.ndarray:
+        a = np.asarray(im.resize((SIZE, SIZE), Image.BILINEAR), dtype=np.float32) / 255.0
+        a = (a - IMAGENET_MEAN) / IMAGENET_STD
+        return a.transpose(2, 0, 1)
 
-    def imagenet_batch(imgs: list[Image.Image]) -> np.ndarray:
-        out = []
-        for im in imgs:
-            a = np.asarray(im.resize((SIZE, SIZE), Image.BILINEAR), dtype=np.float32) / 255.0
-            a = (a - IMAGENET_MEAN) / IMAGENET_STD
-            out.append(a.transpose(2, 0, 1))
-        return np.stack(out).astype(np.float32)
+    def onnx_embed_one(x: np.ndarray) -> np.ndarray:
+        # ONNX exported with batch-1 input only.
+        v = sess.run(None, {in_name: x[None].astype(np.float32)})[0]
+        v = np.asarray(v, dtype=np.float32).reshape(1, -1)
+        return v[0]
 
     def embed_outfits(mode: str):
         feats, ys, groups = [], [], []
@@ -200,21 +223,21 @@ def main() -> None:
                 if not imgs:
                     continue
                 vecs = []
-                for b0 in range(0, len(imgs), 32):
-                    chunk = imgs[b0 : b0 + 32]
+                if mode in ("torch_openclip", "onnx_openclip"):
+                    tens = torch.stack([preprocess(im) for im in imgs])
                     if mode == "torch_openclip":
-                        x = openclip_batch(chunk)
-                        v = model.visual(x).float().cpu().numpy()
-                    elif mode == "onnx_openclip":
-                        x = openclip_batch(chunk).cpu().numpy().astype(np.float32)
-                        v = sess.run(None, {in_name: x})[0]
-                    elif mode == "onnx_imagenet":
-                        x = imagenet_batch(chunk)
-                        v = sess.run(None, {in_name: x})[0]
+                        v = model.visual(tens.to(device)).float().cpu().numpy()
                     else:
-                        raise ValueError(mode)
-                    v = v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-9)
-                    vecs.append(v)
+                        v = np.stack([onnx_embed_one(t.numpy()) for t in tens])
+                elif mode == "onnx_imagenet":
+                    v = np.stack([onnx_embed_one(imagenet_tensor(im)) for im in imgs])
+                elif mode == "onnx_clipnorm":
+                    tens = torch.stack([clip_preprocess(im) for im in imgs])
+                    v = np.stack([onnx_embed_one(t.numpy()) for t in tens])
+                else:
+                    raise ValueError(mode)
+                v = v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-9)
+                vecs.append(v)
                 v = np.concatenate(vecs, axis=0).mean(axis=0)
                 feats.append(v / (np.linalg.norm(v) + 1e-9))
                 ys.append(o["register"] or "__none__")
@@ -224,18 +247,19 @@ def main() -> None:
         return np.stack(feats), np.array(ys), np.array(groups)
 
     classes = sorted({(o["register"] or "__none__") for o in rows} - {"__none__"})
-    # Keep only classes with >= MIN_PER_CLASS + __none__ (T-113 m-mask equivalent).
     y_preview = np.array([o["register"] or "__none__" for o in rows])
-    kept = [c for c in classes if int((y_preview == c).sum()) >= MIN_PER_CLASS]
-    log(f"classes kept (>= {MIN_PER_CLASS}): {kept}")
+    min_pc = args.min_per_class
+    kept = [c for c in classes if int((y_preview == c).sum()) >= min_pc]
+    log(f"classes kept (>= {min_pc}): {kept}")
 
+    modes = [m.strip() for m in args.modes.split(",") if m.strip()]
     results = {}
     embeddings = {}
-    for mode in ("torch_openclip", "onnx_openclip", "onnx_imagenet"):
+    for mode in modes:
         X, y, g = embed_outfits(mode)
         embeddings[mode] = X
         m = np.isin(y, kept + ["__none__"])
-        results[mode] = probe_battery(mode, kept, X[m], y[m], g[m])
+        results[mode] = probe_battery(mode, kept, X[m], y[m], g[m], min_pc)
         results[mode]["n_outfits"] = int(len(y))
         results[mode]["n_scored"] = int(m.sum())
         results[mode]["gate"]["verdict"] = "GO" if (results[mode]["gate"]["mean_auc_overall"] >= 0.65 and results[mode]["gate"]["mean_within_group_lift"] > 0.03) else "NO-GO"
@@ -243,18 +267,19 @@ def main() -> None:
     def mean_cos(a: str, b: str) -> float:
         return round(float(np.mean(np.sum(embeddings[a] * embeddings[b], axis=1))), 6)
 
-    parity = {
-        "torch_openclip_vs_onnx_openclip": mean_cos("torch_openclip", "onnx_openclip"),
-        "torch_openclip_vs_onnx_imagenet": mean_cos("torch_openclip", "onnx_imagenet"),
-        "onnx_openclip_vs_onnx_imagenet": mean_cos("onnx_openclip", "onnx_imagenet"),
-    }
+    parity = {}
+    for i, a in enumerate(modes):
+        for b in modes[i + 1 :]:
+            parity[f"{a}_vs_{b}"] = mean_cos(a, b)
     result = {
         "task": "T-160 register baseline check — ONNX vs torch parity + preprocessing",
         "pack": "T-113 fpi_register tar labels (3650 outfits / 16275 crops)" + (f" [SUBSET sample_per_class={args.sample_per_class}]" if args.sample_per_class else ""),
+        "open_clip_preprocess": preprocess_repr,
         "paths": {
-            "torch_openclip": "open_clip MobileCLIP-S1 torch + preprocess (CLIP mean/std, Resize/CenterCrop/BICUBIC)",
-            "onnx_openclip": "ONNX mobileclip_s1_image.onnx fed open_clip preprocess tensor (notebook-01 parity input)",
+            "torch_openclip": "open_clip MobileCLIP-S1 torch + preprocess (0/1 ToTensor, bilinear shortest-edge Resize + CenterCrop 256)",
+            "onnx_openclip": "ONNX mobileclip_s1_image.onnx fed the exact open_clip preprocess tensor (notebook-01 parity input), batch-1",
             "onnx_imagenet": "ONNX fed T-113/mobile preprocessing (ImageNet mean/std, stretch-resize 256 BILINEAR)",
+            "onnx_clipnorm": "ONNX fed CLIP mean/std + bicubic Resize(256)+CenterCrop (earlier hypothesis control)",
         },
         "parity_mean_outfit_cosine": parity,
         "batteries": results,
@@ -263,7 +288,8 @@ def main() -> None:
     blob = json.dumps(result, indent=1)
     Path(args.out).write_text(blob)
     log(blob)
-    upload_artifact(blob)
+    if not args.no_upload:
+        upload_artifact(blob)
     log("EVAL_B64:" + base64.b64encode(blob.encode()).decode())
 
 
