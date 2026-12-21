@@ -8,11 +8,13 @@ depends_on: [T-164]
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
   - apps/mobile/src/app/item/[id].tsx
+  - apps/mobile/src/components/tag-editors.tsx
+  - apps/mobile/src/lib/db.ts
   - agents/tasks/T-165-capture-confirm-tags-inline.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Marlow/T-165
-updated_at: 2026-12-21T15:00Z
+updated_at: 2026-12-21T15:30Z
 ---
 
 ## Goal

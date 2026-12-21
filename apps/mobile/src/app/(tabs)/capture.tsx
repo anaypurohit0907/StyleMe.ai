@@ -5,8 +5,10 @@ import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { useRouter } from "expo-router";
 import type { GarmentAttrs } from "@styleme/schema";
+import { diffCorrections, type Correction } from "@styleme/schema/corrections";
 import { radius, space } from "@styleme/design";
 import { AddedChip, Btn, Caption, Card, Progress, Screen, Scroll, Title } from "@/components/ui";
+import { TagEditors } from "@/components/tag-editors";
 import { bumpFunnel, metaGet, metaSet, upsertGarment } from "@/lib/db";
 import { newGarment, persistPhoto } from "@/lib/local";
 import { segmentGarment } from "@/lib/segment";
@@ -18,8 +20,6 @@ import { useToneProfile, voice } from "@/lib/tone";
 
 /** Camera-first (T-072): 3-piece minimum, then the first outfit is ready. */
 const MIN_SESSION = 3;
-const SLOT_CONF_MIN = 0.6;
-const COVERAGE_MIN = 0.08;
 const COVERAGE_MAX = 0.65;
 const FLASH_MS = 1600;
 /** Stable CameraView style — a fresh object every render counts as a prop
@@ -38,6 +38,15 @@ export default function Capture() {
   const [originalUri, setOriginalUri] = useState<string | null>(null);
   const [draftId, setDraftId] = useState<string | null>(null);
   const [attrs, setAttrs] = useState<GarmentAttrs | null>(null);
+  /** T-165: the model's untouched read — the baseline the review-card edits
+   *  diff against so inline fixes ride the corrections flywheel (T-008). */
+  const [modelAttrs, setModelAttrs] = useState<GarmentAttrs | null>(null);
+
+  /** Review-card tag editing (T-165): patch the draft attrs in place. */
+  const patchAttrs = useCallback(
+    (p: Partial<GarmentAttrs>) => setAttrs((cur) => (cur ? { ...cur, ...p } : cur)),
+    [],
+  );
   const [busy, setBusy] = useState(false);
   const [stage, setStage] = useState("");
   const [cutoutNote, setCutoutNote] = useState("");
@@ -159,29 +168,25 @@ export default function Capture() {
         "capture",
         `tags slot=${tagged.attrs.slot} subtype=${tagged.attrs.subtype ?? "-"} color=${tagged.attrs.colors.join(",")} conf=${tagged.slotConfidence.toFixed(2)} cov=${coverage.toFixed(2)}`,
       );
-      // Anay 2026-12-09: low confidence never auto-saves, even flagged.
-      // T-155: a fragmented mask (quality gate) also forces the review card —
-      // never auto-save a piece whose cutout/dimensions can't be trusted.
-      const confident =
-        tagged.slotConfidence >= SLOT_CONF_MIN &&
-        coverage >= COVERAGE_MIN &&
-        coverage <= COVERAGE_MAX &&
-        !fragmented;
+      // T-165 (Anay's order): NO auto-save — every capture pauses on the
+      // review card with the full tag editors; saving is always an explicit
+      // user confirmation. The old confident/auto-save path is gone, which
+      // also simplifies the T-164 lifecycle: every reset comes from the
+      // review card, so the camera always re-gates on onCameraReady.
       setStage(taggedLine);
-      if (confident) {
-        await saveDraft(id, tagged.attrs, source, photo.uri, false);
-      } else {
-        // Let "Tagged — check me." breathe ~1.2s before the review card,
-        // so the narration line isn't a flash (skip when reduce-motion).
-        if (!reduce) await new Promise((r) => setTimeout(r, 1200));
-        setAttrs(tagged.attrs);
-        setGateNote(
-          coverage > COVERAGE_MAX
+      // Let "Tagged — check me." breathe ~1.2s before the review card,
+      // so the narration line isn't a flash (skip when reduce-motion).
+      if (!reduce) await new Promise((r) => setTimeout(r, 1200));
+      setAttrs(tagged.attrs);
+      setModelAttrs(tagged.attrs);
+      setGateNote(
+        fragmented
+          ? "The cutout came out rough — check this one before it joins your wardrobe."
+          : coverage > COVERAGE_MAX
             ? "The background looks busy — check this one before it joins your wardrobe."
-            : "We're not sure about this one — check it or retake.",
-        );
-        setStage("");
-      }
+            : null,
+      );
+      setStage("");
       log("capture", `ready in ${Date.now() - start}ms`);
     } catch (err) {
       logError("capture", `shoot FAILED: ${errorText(err)}`);
@@ -192,33 +197,32 @@ export default function Capture() {
     }
   }
 
-  function resetDraft(fromReviewCard: boolean) {
-    // The review card is a separate Screen — CameraView was unmounted while it
-    // showed. Clearing the draft remounts a fresh CameraView, so gate the
-    // shutter until its onCameraReady fires. On the confident auto-save path
-    // (no review card) the same CameraView stays mounted and live; clearing
-    // cameraReady there would never be re-set.
-    if (fromReviewCard) setCameraReady(false);
+  function resetDraft() {
+    // T-165: the review card is now the ONLY path — every capture pauses for
+    // confirmation, so every reset returns from that Screen. Clearing the
+    // draft remounts a fresh CameraView; gate the shutter until its
+    // onCameraReady fires (T-164: one mounted camera + re-gate, no key race).
+    setCameraReady(false);
     setUri(null);
     setOriginalUri(null);
     setDraftId(null);
     setAttrs(null);
+    setModelAttrs(null);
     setCutoutNote("");
     setGateNote(null);
     setStage("");
     setSaveError(null);
-    // T-164 root cause: remounting CameraView via key after each save raced the
-    // old instance's OnViewDestroys -> cleanupCamera() -> cameraProvider.unbindAll()
-    // against the new instance's bind, leaving ImageCapture unbound — every
-    // later takePictureAsync failed ("Failed to capture image") until relaunch.
-    // Keep the same mounted CameraView + ref on the auto-save path; only the
-    // review-card path remounts (and re-gates on onCameraReady above).
+    // T-164 root cause (kept for the record): remounting CameraView via key
+    // after each save raced the old instance's OnViewDestroys ->
+    // cleanupCamera() -> cameraProvider.unbindAll() against the new
+    // instance's bind, leaving ImageCapture unbound — every later
+    // takePictureAsync failed until relaunch.
   }
 
   function retake() {
     void bumpFunnel("capture_retake");
     // Review card unmounts CameraView; resetDraft re-gates on onCameraReady.
-    resetDraft(true);
+    resetDraft();
   }
 
   const onCameraReady = useCallback(() => {
@@ -249,7 +253,7 @@ export default function Capture() {
     nextAttrs: GarmentAttrs,
     photoUri: string,
     original: string | null,
-    fromReviewCard: boolean,
+    corrections: Correction[] = [],
   ) {
     setBusy(true);
     setStage("Saving…");
@@ -260,7 +264,11 @@ export default function Capture() {
       // T-095: persist the tagger's MobileCLIP embedding for pair coherence.
       const tagger = getVisionTagger();
       const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
-      await upsertGarment(newGarment(id, nextAttrs, photoUri, originalRef, embedding));
+      const garment = newGarment(id, nextAttrs, photoUri, originalRef, embedding);
+      // T-165: corrections made at confirm time ship with the garment —
+      // re-scan re-applies them (applyCorrections) like item-sheet fixes.
+      if (corrections.length > 0) garment.corrections = corrections;
+      await upsertGarment(garment);
       log("capture", `saved ${id} photo=${photoUri.split("/").pop() ?? photoUri}`);
       const saves = await bumpFunnel("capture_saved");
       if (saves === 1) await bumpFunnel("first_capture");
@@ -269,9 +277,9 @@ export default function Capture() {
       setSessionCount(next);
       void metaSet("captureSessionCount", String(next));
       setFlash({ thumb: photoUri });
-      // T-164: clear the draft (review card remount re-gates; auto-save keeps
-      // the live CameraView — see resetDraft).
-      resetDraft(fromReviewCard);
+      // T-165: every save is a review-card confirmation — reset re-gates
+      // the camera (T-164 lifecycle).
+      resetDraft();
     } catch (err) {
       logError("capture", `save FAILED: ${errorText(err)}`);
       // Keep the draft on screen so the user can retry without losing the shot.
@@ -289,7 +297,15 @@ export default function Capture() {
 
   async function save() {
     if (!uri || !attrs || !draftId) return;
-    await saveDraft(draftId, attrs, uri, originalUri, true);
+    // T-165: inline edits are real corrections — diff against the model's
+    // untouched read so the flywheel (T-008/T-135/retraining) learns from
+    // confirm-time fixes exactly like item-sheet fixes.
+    const corrections =
+      modelAttrs && modelAttrs !== attrs ? diffCorrections(modelAttrs, attrs) : [];
+    if (corrections.length > 0) {
+      log("capture", `confirm-time corrections: ${corrections.map((c) => c.field).join(",")}`);
+    }
+    await saveDraft(draftId, attrs, uri, originalUri, corrections);
   }
 
   if (Platform.OS === "web") {
@@ -345,7 +361,7 @@ export default function Capture() {
       <Screen>
         <Scroll>
           <Title>Check this one.</Title>
-          <Caption>{gateNote ?? "We're not sure about this one — check it or retake."}</Caption>
+          <Caption>{gateNote ?? "Check the tags — fix anything wrong, then add it."}</Caption>
           <Image
             source={{ uri }}
             style={[s.preview, { backgroundColor: t.surfaceAlt }]}
@@ -353,15 +369,11 @@ export default function Capture() {
           />
           {cutoutNote ? <Caption>{cutoutNote}</Caption> : null}
 
-          <Card style={{ gap: space.s }}>
-            <Caption>Our guess</Caption>
-            <Title>{attrs.slot}</Title>
-            <Caption>
-              {attrs.colors.join(" / ")} · {attrs.pattern} · {attrs.fit} · formality {attrs.formality}/5
-              {attrs.subtype ? ` · ${attrs.subtype}` : ""}
-            </Caption>
-            <Caption>You can fix every tag in the item sheet after saving.</Caption>
-          </Card>
+          {/* T-165 (Anay's order): every tag editable inline BEFORE saving —
+              confirm each piece as you shoot, never discover wrong tags in
+              the wardrobe later. Edits diff against the model read and ride
+              the corrections flywheel on save. */}
+          {attrs ? <TagEditors draft={attrs} patch={patchAttrs} /> : null}
 
           {saveError ? (
             <Card style={{ gap: space.s, borderColor: t.bad }}>
@@ -370,6 +382,14 @@ export default function Capture() {
           ) : null}
           <Btn label="Add to wardrobe" onPress={() => void save()} loading={busy} />
           <Btn label="Retake" variant="ghost" onPress={() => retake()} />
+          <Btn
+            label="Skip this piece"
+            variant="ghost"
+            onPress={() => {
+              void bumpFunnel("capture_skip");
+              resetDraft();
+            }}
+          />
         </Scroll>
       </Screen>
     );

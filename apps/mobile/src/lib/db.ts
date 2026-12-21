@@ -77,6 +77,7 @@ export type FunnelEvent =
   | "first_capture"
   | "capture_shot"
   | "capture_retake"
+  | "capture_skip"
   | "capture_saved"
   | "first_wear"
   | "wear_logged"
