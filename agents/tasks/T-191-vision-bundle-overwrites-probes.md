@@ -1,0 +1,29 @@
+---
+id: T-191
+title: Android workflow unzips vision-v2 bundle over tracked probes.json — strips T-188 fabric probe (and any future tracked JSON edits) from every APK
+status: in-progress
+owner: Coco
+priority: high
+depends_on: [T-188]
+files:
+  - .github/workflows/android.yml
+  - agents/tasks/T-191-vision-bundle-overwrites-probes.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-191
+updated_at: 2026-12-21T23:05Z
+---
+
+## Finding
+
+`.github/workflows/android.yml` downloads `styleme_vision_v2.zip` and runs `unzip -o /tmp/styleme_vision_v2.zip -d apps/mobile/assets/vision`. The release bundle contains **old tracked metadata** (`probes.json` 321,314 B from Nov 11 — slot/formality/color only; plus prompt_embeddings/taxonomy/other JSON). `-o` overwrites the repo's tracked `apps/mobile/assets/vision/probes.json` (436,666 B with the T-188 `fabric` group) during every Android build, so the shipped APK's `probes.json` has **no fabric group** — the T-188 fabric probe silently falls back to GLCM (and any future tracked JSON edit would be reverted too).
+
+## Fix
+
+Extract the bundle with no-clobber (`unzip -n`) so tracked JSON/models stay the repo source of truth and only the untracked `mobileclip_s1_image.onnx` is added from the release bundle; add a post-extract assertion that `probes.json` still carries the `fabric` group and `mobileclip_s1_image.onnx` is non-empty. Verify the Android build job + artifact.
+
+## Acceptance
+
+- Android build preserves tracked `probes.json` (fabric group present) while still providing `mobileclip_s1_image.onnx`.
+- Assertion fails the build if a bundle overwrite regresses it.
