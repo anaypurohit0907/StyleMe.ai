@@ -210,6 +210,7 @@ export const CorrectionSchema = z.object({
   field: z.enum([
     "slot",
     "colors",
+    "colorHsv",
     "pattern",
     "fit",
     "formality",

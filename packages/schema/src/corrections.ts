@@ -14,6 +14,7 @@ type Correction = Garment["corrections"][number];
 const CORRECTABLE_FIELDS = [
   "slot",
   "colors",
+  "colorHsv",
   "pattern",
   "fit",
   "formality",
@@ -34,8 +35,45 @@ const SEASONS = new Set<string>(SeasonSchema.options);
 const MATERIALS = new Set<string>(MaterialSchema.options);
 const FABRIC_CLASS_SET = new Set<string>(FabricClassSchema.options);
 
+/** T-173: compact HSV serialization (`h,s,v|h,s,v`) — fits CorrectionSchema max 64. */
+function serializeColorHsv(attrs: GarmentAttrs): string {
+  const list = attrs.colorHsv ?? [];
+  if (list.length === 0) return "";
+  return list
+    .map((p) => `${Math.round(p.h * 10) / 10},${Math.round(p.s * 1000) / 1000},${Math.round(p.v * 1000) / 1000}`)
+    .join("|");
+}
+
+function parseColorHsv(raw: string): GarmentAttrs["colorHsv"] | null {
+  if (!raw) return undefined;
+  const out: NonNullable<GarmentAttrs["colorHsv"]> = [];
+  for (const part of raw.split("|").slice(0, 3)) {
+    const bits = part.split(",");
+    if (bits.length !== 3) return null;
+    const h = Number(bits[0]);
+    const s = Number(bits[1]);
+    const v = Number(bits[2]);
+    if (
+      !Number.isFinite(h) ||
+      !Number.isFinite(s) ||
+      !Number.isFinite(v) ||
+      h < 0 ||
+      h > 360 ||
+      s < 0 ||
+      s > 1 ||
+      v < 0 ||
+      v > 1
+    ) {
+      return null;
+    }
+    out.push({ h, s, v });
+  }
+  return out;
+}
+
 function fieldValue(attrs: GarmentAttrs, field: CorrectableField): string {
   if (field === "colors") return attrs.colors.join(",");
+  if (field === "colorHsv") return serializeColorHsv(attrs);
   if (field === "formality") return String(attrs.formality);
   if (field === "subtype") return attrs.subtype ?? "";
   if (field === "nickname") return attrs.nickname ?? "";
@@ -73,7 +111,22 @@ export function applyCorrections(attrs: GarmentAttrs, corrections: Correction[])
         const colors = c.to
           .split(",")
           .filter((color) => COLORS.has(color)) as GarmentAttrs["colors"];
-        if (colors.length > 0) next.colors = colors;
+        if (colors.length > 0) {
+          next.colors = colors;
+          // T-173: a palette-only colors correction invalidates any stale
+          // parallel HSV list; a same-timestamp colorHsv correction re-applies.
+          delete next.colorHsv;
+        }
+        break;
+      }
+      case "colorHsv": {
+        const parsed = parseColorHsv(c.to);
+        if (parsed === null) break;
+        if (parsed === undefined) {
+          delete next.colorHsv;
+        } else if (parsed.length === next.colors.length) {
+          next.colorHsv = parsed;
+        }
         break;
       }
       case "pattern":

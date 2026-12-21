@@ -92,6 +92,47 @@ describe("tag corrections", () => {
     expect(applied.fabric).toEqual({ class: "leather", confidence: 1 });
   });
 
+  it("T-173: custom colorHsv edits diff, apply on re-scan, and clear stale HSV on colors edits", () => {
+    const withHsv: GarmentAttrs = {
+      ...BASE,
+      colors: ["green"],
+      colorHsv: [{ h: 110.5, s: 0.4, v: 0.85 }],
+    };
+    const custom: GarmentAttrs = {
+      ...withHsv,
+      colorHsv: [{ h: 125.2, s: 0.55, v: 0.9 }],
+    };
+    // HSV-only change still produces a correction (rides the flywheel).
+    expect(diffCorrections(withHsv, custom, 100)).toEqual([
+      { field: "colorHsv", from: "110.5,0.4,0.85", to: "125.2,0.55,0.9", at: 100 },
+    ]);
+    // Re-scan: model attrs have no colorHsv -> correction restores the shade.
+    const rescanned: GarmentAttrs = { ...BASE, colors: ["green"] };
+    expect(applyCorrections(rescanned, diffCorrections(withHsv, custom, 100)).colorHsv).toEqual([
+      { h: 125.2, s: 0.55, v: 0.9 },
+    ]);
+    // Colors change without colorHsv clears stale parallel HSV.
+    expect(applyCorrections(withHsv, [correction({ field: "colors", from: "green", to: "red", at: 2 })]).colorHsv).toBeUndefined();
+    // Same-timestamp colors + colorHsv corrections (item-sheet save order) both apply.
+    const both = applyCorrections(rescanned, [
+      correction({ field: "colors", from: "green", to: "red", at: 3 }),
+      correction({ field: "colorHsv", from: "125.2,0.55,0.9", to: "0,0.7,0.8", at: 3 }),
+    ]);
+    expect(both.colors).toEqual(["red"]);
+    expect(both.colorHsv).toEqual([{ h: 0, s: 0.7, v: 0.8 }]);
+    // Out-of-range / malformed values ignored; empty to clears.
+    expect(applyCorrections(withHsv, [correction({ field: "colorHsv", from: "", to: "999,0.5,0.5", at: 1 })]).colorHsv).toEqual(withHsv.colorHsv);
+    expect(applyCorrections(withHsv, [correction({ field: "colorHsv", from: "", to: "bad", at: 1 })]).colorHsv).toEqual(withHsv.colorHsv);
+    expect(applyCorrections(withHsv, [correction({ field: "colorHsv", from: "", to: "", at: 1 })]).colorHsv).toBeUndefined();
+    // Length mismatch vs colors ignored.
+    expect(
+      applyCorrections(
+        { ...BASE, colors: ["green", "black"] },
+        [correction({ field: "colorHsv", from: "", to: "10,0.5,0.5", at: 1 })],
+      ).colorHsv,
+    ).toBeUndefined();
+  });
+
   it("T-135: clearing fabric records to:'' and removes the model read on re-scan", () => {
     const withFabric: GarmentAttrs = {
       ...BASE,
