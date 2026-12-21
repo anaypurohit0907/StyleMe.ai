@@ -5,6 +5,13 @@
  */
 import { OCCASION_KEYS, type Occasion } from "@styleme/schema";
 import { occasionLabel } from "@styleme/design";
+import { OCCASION_BANDS } from "@styleme/engine";
+
+/** Engine band center for an occasion (the same table the formality rule
+ *  uses — one source of truth for "how dressed up is this plan"). */
+function occasionBandCenter(occasion: Occasion): number {
+  return OCCASION_BANDS[occasion].center;
+}
 
 export type OccasionGroupId = "work" | "social" | "out" | "move" | "home";
 
@@ -365,7 +372,30 @@ function historyScore(
 export interface SuggestOptions {
   query?: string;
   history?: OccasionHistory;
+  /** T-180: wardrobe fit — when present, occasions the wardrobe can't dress
+   *  get down-ranked (a nudge, never a hide: they stay in grouped browse). */
+  wardrobe?: WardrobeFit;
   limit?: number;
+}
+
+/** T-180: what the picker needs to rank dressability — the available
+ *  wardrobe's mean formality vs each occasion band center. */
+export interface WardrobeFit {
+  /** Mean attrs.formality across available pieces (null-safe: omit the
+   *  wardrobe arg entirely when the user has nothing yet). */
+  formalityCenter: number;
+}
+
+/** Down-rank weight: an occasion 2+ bands away from the wardrobe drops
+ *  ~1 full point (tile order), but never leaves the grouped browse. */
+const UNDRESSABLE_PENALTY = 0.8;
+const UNDRESSABLE_GAP = 1.5;
+
+/** T-180: formality-band distance penalty — how far this occasion sits from
+ *  what the user's wardrobe can actually dress. 0 = dressable. */
+export function dressabilityPenalty(occasion: Occasion, wardrobe: WardrobeFit): number {
+  const gap = Math.abs(occasionBandCenter(occasion) - wardrobe.formalityCenter);
+  return gap > UNDRESSABLE_GAP ? (gap - UNDRESSABLE_GAP) * UNDRESSABLE_PENALTY : 0;
 }
 
 /**
@@ -386,7 +416,11 @@ export function suggestOccasions(
     if (query && match === 0) continue;
     const hist = historyScore(occasion, history);
     const ctxBoost = boost.get(occasion) ?? 0;
-    const score = match * 2 + ctxBoost + hist.boost;
+    // T-180: wardrobe-blind no more — occasions the available wardrobe can't
+    // dress sink in the tiles (still browsable; the engine's real feasibility
+    // check happens at recommend time, this is presentation-layer honesty).
+    const fit = opts.wardrobe ? dressabilityPenalty(occasion, opts.wardrobe) : 0;
+    const score = match * 2 + ctxBoost + hist.boost - fit;
     const reason =
       query && match > 0
         ? `Matches “${query}”`

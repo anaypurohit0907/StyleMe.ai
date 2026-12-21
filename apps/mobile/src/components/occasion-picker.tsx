@@ -14,6 +14,7 @@ import {
   type OccasionClock,
   type OccasionHistory,
   type OccasionSuggestion,
+  type WardrobeFit,
 } from "@/lib/occasion";
 
 interface Props {
@@ -21,6 +22,8 @@ interface Props {
   onChange: (next: Occasion) => void;
   clock: OccasionClock;
   history: OccasionHistory;
+  /** T-180: wardrobe fit for dressable-first "Right now" tiles. */
+  wardrobe?: WardrobeFit;
 }
 
 /**
@@ -28,14 +31,14 @@ interface Props {
  * composer with free-text typeahead, context-ranked "Right now" tiles, and
  * grouped visual collections.
  */
-export function OccasionPicker({ value, onChange, clock, history }: Props) {
+export function OccasionPicker({ value, onChange, clock, history, wardrobe }: Props) {
   const t = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [miss, setMiss] = useState<string | null>(null);
 
-  const nowSuggestions = suggestOccasions(clock, { history, limit: 4 });
-  const matches = query.trim() ? suggestOccasions(clock, { query, history, limit: 6 }) : [];
+  const nowSuggestions = suggestOccasions(clock, { history, wardrobe, limit: 4 });
+  const matches = query.trim() ? suggestOccasions(clock, { query, history, wardrobe, limit: 6 }) : [];
 
   function choose(next: Occasion) {
     void Haptics.selectionAsync();

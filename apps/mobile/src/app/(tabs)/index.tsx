@@ -403,6 +403,18 @@ export default function Today() {
           onChange={chooseOccasion}
           clock={clock}
           history={occasionHistory}
+          wardrobe={
+            available.length > 0
+              ? {
+                  // T-180: the wardrobe's mean formality — occasions far from
+                  // what these pieces can dress sink in the "Right now" tiles
+                  // (still browsable below; nudge, not gate).
+                  formalityCenter:
+                    available.reduce((sum, g) => sum + g.attrs.formality, 0) /
+                    available.length,
+                }
+              : undefined
+          }
         />
 
         {today?.skippedNeverMix.map(([a, b]) => (

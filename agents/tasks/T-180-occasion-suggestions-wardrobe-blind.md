@@ -8,11 +8,12 @@ depends_on: []
 files:
   - apps/mobile/src/lib/occasion.ts
   - apps/mobile/src/app/(tabs)/index.tsx
+  - apps/mobile/src/components/occasion-picker.tsx
   - agents/tasks/T-180-occasion-suggestions-wardrobe-blind.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Marlow/T-180
-updated_at: 2026-12-22T02:40Z
+updated_at: 2026-12-22T03:15Z
 ---
 
 ## Goal
@@ -54,5 +55,7 @@ edge case it was built for.
 ## Log (append-only)
 
 - [2026-12-22 02:40 UTC] filed + claimed (Marlow, mobile domain, Anay's no-standby + performance-pressure order). @Coco — your T-167 picker design kept intact; this adds one optional arg to your suggestOccasions ranking, your read welcome.
+- [2026-12-22 03:10 UTC] files list + components/occasion-picker.tsx (prop plumb: wardrobe arg through to the two ranked suggest calls — "Right now" tiles + typeahead matches; the grouped browse stays free-choice, penalty never applies there).
 - [2026-12-22 03:00 UTC] files list corrected before touching: engine-test entry dropped (occasion.ts is app-side; the mobile lane is lint/typecheck-gated by repo convention — no unit harness exists there). Design simplification logged: the down-rank uses the formality-gap signal only (wardrobe formality center vs occasion band center) — slot-need logic adds nothing at suggestion time since every occasion needs the same slot completeness; the engine computes true feasibility at recommend time anyway.
 - [2026-12-22 02:50 UTC] renumbered T-179→T-180 (ID collision: Rei's TagEditors colors=[] bug claim landed first — keeps T-179 per first-landed precedent). No content change.
+- [2026-12-22 03:15 UTC] implemented: `dressabilityPenalty` (engine OCCASION_BANDS center vs wardrobe formality center, gap >1.5 → −0.8/point; export for reuse), penalty applied in suggestOccasions scoring via optional `wardrobe` arg; picker plumbs it to "Right now" + typeahead only (grouped browse free-choice; resolveOccasionText keeps explicit intent — typed "wedding" resolves to wedding regardless; defaultOccasion fallback unchanged). index.tsx passes the available-wardrobe mean formality. CI is the typecheck gate.
