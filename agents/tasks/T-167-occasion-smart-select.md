@@ -16,7 +16,6 @@ files:
   - apps/mobile/src/app/(tabs)/index.tsx
   - apps/mobile/src/components/occasion-picker.tsx
   - apps/mobile/src/lib/occasion.ts
-  - apps/mobile/src/app/item/[id].tsx
   - agents/tasks/T-167-occasion-smart-select.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
