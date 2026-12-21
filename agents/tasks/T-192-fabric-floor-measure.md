@@ -10,6 +10,7 @@ files:
   - ml/experiments/fabric_probe.py
   - ml/artifacts/fabric_probe_floor_eval.json
   - apps/mobile/src/lib/onnx-tagger.ts
+  - apps/mobile/src/lib/db.ts
   - agents/tasks/T-192-fabric-floor-measure.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
@@ -57,3 +58,5 @@ and the user-facing fabric chip is dead for them — while the log line
 
 - Remote compute for option 1 (high-compute policy).
 - No behavior change until the measurement justifies one.
+
+- [2026-12-21 23:45 UTC] code ready on `Coco/T-192`: `fabric_probe.py FABRIC_FLOOR_EVAL=1` mode (shipped probe weights fetched from GitHub artifact; confidence histogram, pass-rate at 0.5/0.6/0.7/0.75/0.8/0.9 overall/labeled/__none__, per-class pass+accuracy, accuracy on passing subset; uploads `fabric_probe_floor_eval.json`); onnx-tagger comment clarifies GLCM is old-bundle-only path; added device-side funnel counters `fabric_probe_pass`/`fabric_probe_floor` (option 2). Remote floor run blocked on Colab 3-session cap (marlow T4v6 BUSY, viv T-176 BUSY, rei T-186 RUNNING); will launch when slot frees.
