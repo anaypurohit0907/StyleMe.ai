@@ -13,6 +13,7 @@ files:
   - apps/mobile/assets/vision/probes.json
   - apps/mobile/src/lib/onnx-tagger.ts
   - apps/worker/tests/mobile-probes-asset.test.ts
+  - docs/LAUNCH_READINESS.md
   - agents/tasks/T-188-fabric-probe-export-consumer.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
@@ -67,3 +68,5 @@ weak, it was measured through the broken ONNX path.
 
 - [2026-12-21 21:35 UTC] export script extended (`FABRIC_EXPORT=1`): same T-174 5-fold gate with abort if mean AUC drops >0.05 vs 0.9477; final full-data multinomial logistic fit on the 9 kept classes (labels/W label-major/b/acc/n shipped format); per-class + macro resubstitution accuracy in `probes_fabric_final_eval.json`; probe JSON uploaded as `probes_fabric_final_probe.json`. Remote run launched on `coco-t188-fabric` (CPU, ~40min; session BUSY). Consumer decision: reuse existing `GarmentAttrs.fabric` (`{class, confidence}`; schema already has 12 classes + `__none__`), existing engine consumers (thermal weight via `FABRIC_WEIGHT` at conf ≥0.6 + denim wash seasonality), existing TagEditors fabric chip row (no new copy/schema); tagger applies `probes.json["fabric"]` primary (softmax confidence, same 0.75 auto-label floor) with existing pure-TS GLCM `classifyFabric` fallback when probe group absent; no new hard rules without oracle evidence. Awaiting lead/Marlow OK on `onnx-tagger.ts` edit (T-162 overlap) + remote artifacts.
 - [2026-12-22 04:50 UTC] **lead grant (Onyx):** Coco may edit `apps/mobile/src/lib/onnx-tagger.ts` for the additive fabric-probe consumer (probes.json `fabric` group primary at 0.75 floor, GLCM fallback when group absent; fabric block only — coordinate with Marlow T-162 if it touches the same file). Consumer decision approved: reuse existing `attrs.fabric` + engine thermal/denim consumers + TagEditors chips, no schema/UI change; no new hard rules without oracle evidence.
+
+- [2026-12-21 22:05 UTC] onnx-tagger consumer implemented (`Coco/T-188` @ `b82af40f`): `applyProbeWithConfidence` (argmax + softmax confidence), fabric probe primary at 0.75 floor, GLCM fallback when probe group absent; worker `mobile-probes-asset.test.ts` validates fabric group shape (9 classes, 512-d, finite) + existing groups. `docs/LAUNCH_READINESS.md` patched per Onyx OK (candidate 50887364856/80b91641, published 50876013206, T-171 caveat, T-168a internal, rider matrix). Remote export still running on `coco-t188-fabric`.
