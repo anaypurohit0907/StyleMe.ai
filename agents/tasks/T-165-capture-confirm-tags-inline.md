@@ -1,13 +1,18 @@
 ---
 id: T-165
 title: Capture UX redesign — show tags + confirm before save, per photo, inline (not post-hoc in wardrobe)
-status: backlog
-owner:
+status: in-progress
+owner: Marlow
 priority: critical
-depends_on: []
-files: []
-branch:
-updated_at:
+depends_on: [T-164]
+files:
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/src/app/item/[id].tsx
+  - agents/tasks/T-165-capture-confirm-tags-inline.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+branch: Marlow/T-165
+updated_at: 2026-12-21T15:00Z
 ---
 
 ## Goal
