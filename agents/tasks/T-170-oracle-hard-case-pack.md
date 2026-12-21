@@ -1,13 +1,24 @@
 ---
 id: T-170
 title: Oracle hard-case eval pack — persistent regression set mined from batch-01..04 judge misses + corrections
-status: backlog
-owner:
+status: in-progress
+owner: Coco
+reviewer: Onyx
 priority: high
 depends_on: [T-093]
-files: []
-branch:
-updated_at:
+files:
+  - ml/scripts/build_hard_case_pack.ts
+  - ml/scripts/hard_case_eval.ts
+  - docs/ORACLE_PACKS/hard-cases/pack.json
+  - docs/ORACLE_PACKS/hard-cases/README.md
+  - packages/engine/tests/hard-case-pack.test.ts
+  - .github/workflows/heavy.yml
+  - agents/tasks/T-170-oracle-hard-case-pack.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-170
+updated_at: 2026-12-21T15:45Z
 ---
 
 ## Goal
