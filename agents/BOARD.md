@@ -184,6 +184,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-172 | Item-sheet wear history shows raw occasion slugs after T-167 — show labels | done | Coco | low | 2026-12-21 17:00 UTC |
 | T-173 | Custom colorHsv picks don't ride corrections / don't survive DNA re-scan (T-166 gap) | done | Coco | low | 2026-12-21 17:15 UTC |
 | T-174 | Fabric probe re-verify under T-161 raw 0..1 contract (pre-fix AUC ~0.52 was measured on the broken ONNX path) | in-progress | Viv | medium | 2026-12-21 17:40 UTC |
-| T-176 | Flywheel relabel slice 2 — remaining crop sources (polyvore 5k missing + fashionpedia-train rest post-wave-2) | backlog | — | medium | 2026-12-21 18:15 UTC |
+| T-176 | Flywheel relabel slice 2 — remaining crop sources (polyvore 5k missing + fashionpedia-train rest post-wave-2) | in-progress | Sable | medium | 2026-12-21 18:15 UTC |
 | T-177 | Capture review card over-long post-T-166 — Save below the fold in the 30-photo flow (compact review mode) | done | Coco | medium | 2026-12-21 18:45 UTC |
 | T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | review | Wren | high | 2026-12-21 17:55 UTC |
