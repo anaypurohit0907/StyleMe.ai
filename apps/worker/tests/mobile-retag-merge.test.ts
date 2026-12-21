@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { GarmentAttrs } from "@styleme/schema";
-import { preserveDerivedAttrs } from "../../mobile/src/lib/retag-merge";
+import type { Garment, GarmentAttrs } from "@styleme/schema";
+import { mergeRetag, preserveDerivedAttrs } from "../../mobile/src/lib/retag-merge";
 
 /**
  * T-182 regression: a re-read (tagger.tag) does not compute silhouette or
@@ -47,5 +47,29 @@ describe("T-182 retag derived-field preservation", () => {
     const out = preserveDerivedAttrs({ ...base }, { ...base });
     expect(out.silhouette).toBeUndefined();
     expect(out.statement).toBeUndefined();
+  });
+
+  it('T-190 mergeRetag preserves foreground edits/status from current row', () => {
+    const current: Garment = {
+      id: 'g1',
+      attrs: { ...base, nickname: 'favorite', silhouette: { fill: 0.4, aspect: 1.2, waistAt: null, widths: [1, 1, 1], coverage: 0.2 }, statement: 0.4 },
+      status: 'in_use',
+      photoRef: 'local://new-photo',
+      addedAt: 5,
+      lastWornAt: 99,
+      corrections: [{ field: 'slot', from: 'top', to: 'accessory', at: 7 }],
+      embedding: 'old-emb',
+    };
+    const next = mergeRetag(current, { ...base, colors: ['silver'] }, 'new-emb');
+    expect(next.status).toBe('in_use');
+    expect(next.lastWornAt).toBe(99);
+    expect(next.photoRef).toBe('local://new-photo');
+    expect(next.corrections).toEqual(current.corrections);
+    expect(next.embedding).toBe('new-emb');
+    expect(next.attrs.colors).toEqual(['silver']);
+    expect(next.attrs.silhouette).toEqual(current.attrs.silhouette);
+    expect(next.attrs.statement).toBe(0.4);
+    // Latest correction re-applied over the fresh model read.
+    expect(next.attrs.slot).toBe('accessory');
   });
 });

@@ -1,12 +1,14 @@
 ---
 id: T-190
 title: App-start retag backfill upserts stale snapshot g — can clobber user edits/status/nickname made during backfill
-status: backlog
-owner: —
+status: review
+owner: Onyx
 priority: high
 depends_on: [T-175, T-189]
 files:
   - apps/mobile/src/lib/retag.ts
+  - apps/mobile/src/lib/retag-merge.ts
+  - apps/worker/tests/mobile-retag-merge.test.ts
   - agents/tasks/T-190-backfill-clobbers-edits.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
@@ -31,3 +33,4 @@ Before upserting in `retagGarment` (or backfill loop), re-read the current row b
 - Editing/renaming/wearing a stale item during backfill never gets reverted by the background pass.
 - Deleted items are not resurrected by backfill.
 - Fresh attrs + embedding still persist; corrections re-apply; CI green.
+- [2026-12-22 05:50 UTC] **lead claim + fix (Onyx, overnight order):** `retagGarment()` now re-reads the CURRENT row via `getGarment(g.id)` after the slow tag — deleted rows skipped (no resurrection), foreground-owned fields (status/lastWornAt/corrections/photoRef/originalRef/addedAt/nickname) preserved via pure `mergeRetag(current, freshAttrs, embedding)`, latest corrections re-applied over fresh attrs, silhouette/statement preserved (T-182); unit tests in `mobile-retag-merge.test.ts`. Pushed; CI watch. Reviewer: Coco (independent review requested).

@@ -17,11 +17,10 @@
  *    (any later tag() call would clear lastEmbedding).
  */
 import type { Garment, GarmentAttrs } from "@styleme/schema";
-import { applyCorrections } from "@styleme/schema/corrections";
 import { getVisionTagger, type VisionTagger } from "./vision";
-import { listGarments, upsertGarment } from "./db";
+import { getGarment, listGarments, upsertGarment } from "./db";
 import { log, logWarn } from "./pipeline-log";
-import { preserveDerivedAttrs } from "./retag-merge";
+import { mergeRetag } from "./retag-merge";
 
 export interface RetagResult {
   ok: boolean;
@@ -47,12 +46,21 @@ export async function retagGarment(g: Garment): Promise<RetagResult> {
     }
     // Capture before anything else can tag() and clear it.
     const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
-    // T-182: tag() does not compute segmentation-derived fields — preserve
-    // the item's existing silhouette/statement so a re-read never blanks them.
-    const attrs = applyCorrections(preserveDerivedAttrs(freshAttrs, g.attrs), g.corrections);
-    const changed = JSON.stringify(attrs) !== JSON.stringify(g.attrs) || (embedding ?? null) !== (g.embedding ?? null);
+    // T-190: the slow tag may have taken minutes — re-read the CURRENT row so
+    // edits/status/rename/wear made meanwhile survive, and a deleted item is
+    // never resurrected by upserting the stale launch snapshot.
+    const current = await getGarment(g.id);
+    if (!current) {
+      log("retag", `re-read ${g.id} skipped: item deleted during read`);
+      return { ok: false, changed: false, error: "item no longer exists" };
+    }
+    const next = mergeRetag(current, freshAttrs, embedding);
+    const attrs = next.attrs;
+    const changed =
+      JSON.stringify(attrs) !== JSON.stringify(current.attrs) ||
+      (embedding ?? null) !== (current.embedding ?? null);
     if (!changed) return { ok: true, changed: false };
-    await upsertGarment({ ...g, attrs, ...(embedding ? { embedding } : {}) });
+    await upsertGarment(next);
     log("retag", `re-read ${g.id}: slot=${attrs.slot} pattern=${attrs.pattern} fit=${attrs.fit} emb=${embedding ? "yes" : "none"}`);
     return { ok: true, changed: true };
   } catch (err) {
