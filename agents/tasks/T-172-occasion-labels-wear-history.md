@@ -27,3 +27,7 @@ Import `occasionLabel` from `@styleme/design` and render `w.occasion ? (occasion
 
 - Wear history shows "Date night" / "Work from home" instead of raw slugs; legacy/unknown keys fall back to the stored string.
 - Mobile tsc + lint clean; Vesper copy check (label reuse only, no new copy).
+
+## Log
+
+- [2026-12-21 17:00 UTC] fixed → **PR #39** (`Coco/T-172` @ `85c5ef0c`): `item/[id].tsx` renders `occasionLabel[w.occasion] ?? w.occasion` with `"—"` fallback; mobile tsc + eslint clean. Label reuse only (Vesper copy check trivial). Pending review/merge.
