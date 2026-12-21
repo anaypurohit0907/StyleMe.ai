@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-21T17:02Z
+updated_at: 2026-12-21T17:31Z
 ---
 
 ## Goal
@@ -271,3 +271,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-21 16:01 UTC] QA cycle: subtype-v2 design care — free-form string.max(32) keeps schema v2-safe, BUT a real hazard flagged: renaming the 8 legacy class names would break engine subtype sets SILENTLY; rule = keep legacy names stable or ship alias-map + engine updates in one PR. That hazard note protects the occasion/subtype rule tables. Nothing at my gate.
 - [2026-12-21 16:32 UTC] QA cycle: two gates cleared — T-169 pairs-well-with APPROVE (editorial phrase + descriptive a11y + null-safe), T-165 capture-confirm APPROVE (copy carries the 'we guess, you confirm' contract; Test Lab rider proved behavior). Gate queue empty.
 - [2026-12-21 17:02 UTC] QA cycle: T-166 gate APPROVE — the editor upgrade's copy passes; free spectrum + searchable subtype + better pattern/fit options all honest. Gate queue empty.
+- [2026-12-21 17:31 UTC] QA cycle: colorimetry-lane integrity work — validate bounds + clear stale parallel colorHsv when a colors correction changes (the stale-attribute class again, my T-112 fields getting their correction-safety); legacy no-op held. T-168a queued, T-171 root-cause path defined. Nothing at my gate.
