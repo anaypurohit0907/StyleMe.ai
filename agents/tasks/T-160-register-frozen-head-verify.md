@@ -1,0 +1,44 @@
+---
+id: T-160
+title: Style register on frozen MobileCLIP — verify T-113 diagnostic (0.8808 vs 0.6051) + ship pure-TS register head
+status: backlog
+owner: —
+reviewer: Onyx
+priority: critical
+depends_on: [T-113, T-152]
+files:
+  - ml/experiments/register_baseline_check.py
+  - ml/artifacts/register_baseline_check.json
+  - ml/experiments/train_register_head.py
+  - packages/engine/src/register-head-weights.ts
+  - packages/engine/src/register.ts
+  - packages/engine/src/rules.ts
+  - packages/schema/src/index.ts
+  - apps/mobile/src/lib/onnx-tagger.ts
+  - agents/tasks/T-160-register-frozen-head-verify.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+branch:
+updated_at: 2026-12-21T13:40Z
+---
+
+## Goal
+
+Resolve the T-113 register contradiction and, if confirmed, ship style register (D1 — widest killer: G1–G4, G9, F-O6) on the **frozen** MobileCLIP-S1 encoder.
+
+## Evidence (Coco, 2026-12-19 09:10 UTC, under verification)
+
+- T-113 arm-b reported full-pack register battery **0.6051 mean AUC / 0.002 within-group lift** → NO-GO, "encoder binding constraint".
+- Coco's diagnostic on T-113's exact labels + probe_battery (open_clip MobileCLIP-S1 torch, 3,650 outfits) reported **0.8808 mean AUC / 0.2168 lift** — per-class evening .831, heritage .878, minimal .900, street .877, workwear .919.
+- If ONNX-shipped encoder matches torch, T-113's NO-GO was a pipeline/embedding bug and register is readable from the frozen encoder — no LoRA needed. T-152's LoRA Δ (+0.025–0.035) was measured against the already-high 0.849 subset baseline.
+
+## Required work
+
+1. **Verify parity:** compare ONNX-shipped `mobileclip_s1_image.onnx` embeddings vs open_clip torch path on the same crops (cosine + battery AUC). Commit `ml/experiments/register_baseline_check.py` + `ml/artifacts/register_baseline_check.json` (full-pack, per-class, parity delta). If ONNX preprocessing differs (resize/normalize/layout), fix and rerun; document.
+2. **If confirmed:** train style-register head on frozen 512-d outfit-mean embeddings (7 classes; logistic/linear). Export as pure-TS constants (`register-head-weights.ts`, 512×7 ≈ 3.6k floats — no new ONNX). Keep 5-fold outfit-level held-out battery + within-group lift gates (mean AUC ≥0.65, lift >0.03, ≥0.88 target).
+3. **Consumers (T-109 guardrail):** register-aware penalties/compat (G1–G4/G9, F-O6) — integrate with existing formality/occasion/shoe-compat rules without double-count; legacy no-op when absent.
+4. **Battery:** oracle batch-01 16/16+2/2, batch-02 35/35+11/11, sparse 7/7; A/B ≥40%, uniqueness, fuzz; heavy remote only.
+
+## If parity fails
+
+Document the discrepancy with evidence; reopen T-113 analysis (don't ship head) and fall back to T-152 wave-2 retrain lane.
