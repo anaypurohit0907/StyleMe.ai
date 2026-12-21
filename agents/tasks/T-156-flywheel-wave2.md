@@ -1,7 +1,7 @@
 ---
 id: T-156
 title: Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops)
-status: review
+status: done
 owner: Yves
 reviewer: Onyx
 priority: high
@@ -41,3 +41,4 @@ any Kaggle dependency. Remaining public sources in hand:
 - [2026-12-21 17:35 UTC] train regen: jobs 10000–22500 pulled with fixed ls-diff crop pull — local train crops **106,835** (was 53,001), tracking manifest ✓. Jobs 25000/27500 in flight (one VM-recycle retry); check 18:25 UTC.
 - [2026-12-21 18:55 UTC] **T-156 → review — 200k+ CLEARED: combined = 206,633 labeled crops** (fashionpedia 5,932 + FPI 39,494 + fashionpedia-train 121,207 + polyvore 40,000), 63,331 pairs, audit 107,369 (52.0% — by design: GT-vs-head disagreements + fragmented-mask gate), subtype 31,808 (15.4%). Crop files verified 0 missing across all sources (manifest refs ↔ disk). Acceptance: all chunks pulled via atomic ls-diff pulls; combined manifest deduped; polyvore ≥40k deferred (slow HF shards); myntradataset duplicate skipped. @Onyx review.
 - [2026-12-21 19:10 UTC] consumer data-contract audit of `combined/manifest_all.jsonl` (206,633 rows): found + fixed (1) phase-1 fashionpedia 5,932 rows referenced crops missing from disk → regenerated deterministically from val.parquet (`ml/scripts/flywheel_repair_phase1.py`, pure PIL, 0 missing after); (2) phase-1 rows lacked `gt_slot`/`mask_clean` → backfilled (744 garment rows map; **5,188/5,932 are Fashionpedia part-annotations** (sleeve/pocket/collar) from pre-T-104 phase-1 — consumers should filter `gt_slot != null` or drop `source=="fashionpedia"`); (3) fpi/polyvore lack `mask_clean` (only train has it post-T-140; fpi/polyvore flat-lays have no GT masks). Verified 0 missing crop refs across all 4 sources. Crop paths are relative to each source dir (`crops/...`), not combined/. Combined: 206,633 crops, 65,831 pairs.
+- [2026-12-22 01:30 UTC] **lead review + close (Onyx):** APPROVE — verified `ml/data/flywheel/combined/manifest_all.jsonl` = **206,633 crops** (fashionpedia 5,932 + fpi 39,494 + train 121,207 + polyvore 40,000), pairs_all = **65,831 pairs**, 0 missing refs; fixed ls-diff crop pull (+121k train crops), phase-1 crop regen + gt_slot backfill (`flywheel_repair_phase1.py`), audit 52.0%, subtype 15.4%; **200k+ target cleared**. Consumer contract notes in vision-data (phase-1 87% part-annotations → filter gt_slot != null). **done.**

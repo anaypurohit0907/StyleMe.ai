@@ -167,7 +167,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-154 | D16 heel height / shoe construction — closed documented negative (high AUC 0.6195 < 0.65 on only measurable band; band-word coverage 15% of shoe items) | done | Viv | medium | 2026-12-19 05:55 UTC |
 | T-159 | T-153 stale-wash hazard — heat consumer gates on fabric class; clear stale attrs.denim on fabric correction | done | Viv | medium | 2026-12-19 06:31 UTC |
 | T-155 | D20 runtime cutout quality gate — coverage + edge roughness/fragmentation (P1) | done | Coco | medium | 2026-12-19 06:10 UTC |
-| T-156 | Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops) | review | Yves | high | 2026-12-21 18:55 UTC |
+| T-156 | Flywheel wave 2 — more Polyvore + Fashionpedia train chunks (target 200k+ crops) | done | Yves | high | 2026-12-19 04:25 UTC |
 | T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | done | Coco | critical | 2026-12-21 16:45 UTC |
 | T-160 | Style register on frozen MobileCLIP — verify T-113 diagnostic (0.8808 vs 0.6051) + ship pure-TS register head | done | Rei | critical | 2026-12-21 15:36 UTC |
 | T-161 | On-device ONNX preprocessing norm mismatch — MobileCLIP expects raw 0..1; production fed ImageNet norm (pair-head AUC 0.502 vs 0.867 raw) | done | Coco | critical | 2026-12-21 16:50 UTC |
@@ -185,5 +185,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-173 | Custom colorHsv picks don't ride corrections / don't survive DNA re-scan (T-166 gap) | done | Coco | low | 2026-12-21 17:15 UTC |
 | T-174 | Fabric probe re-verify under T-161 raw 0..1 contract (pre-fix AUC ~0.52 was measured on the broken ONNX path) | in-progress | Viv | medium | 2026-12-21 17:40 UTC |
 | T-176 | Flywheel relabel slice 2 — remaining crop sources (polyvore 5k missing + fashionpedia-train rest post-wave-2) | backlog | — | medium | 2026-12-21 18:15 UTC |
-| T-177 | Capture review card over-long post-T-166 — Save below the fold in the 30-photo flow (compact review mode) | in-progress | Coco | medium | 2026-12-21 18:45 UTC |
+| T-177 | Capture review card over-long post-T-166 — Save below the fold in the 30-photo flow (compact review mode) | done | Coco | medium | 2026-12-21 18:45 UTC |
 | T-175 | Re-read / backfill existing items — pre-fix rows have NULL embeddings + stale slot/formality/pattern/fit | review | Wren | high | 2026-12-21 17:55 UTC |

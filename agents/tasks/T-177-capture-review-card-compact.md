@@ -1,7 +1,7 @@
 ---
 id: T-177
 title: Capture review card is over-long post-T-166 — Save buried below the fold in the 30-photo flow (compact review mode)
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx
 priority: medium
@@ -54,3 +54,4 @@ session where the user is deciding whether the app is worth keeping.
 - [2026-12-21 18:55 UTC] implementation complete → **PR #44** (`Coco/T-177` @ `fac9d8b5`): new `TagSummary` compact read-only summary (slot·subtype, colors+swatches+"custom shade", formality, pattern·fit·season·material·fabric); capture review card defaults to summary + "Edit tags" expand (full shared TagEditors, item sheet unchanged) with "Done editing" collapse; sticky footer outside Scroll with Add to wardrobe + Retake/Skip always visible (dark-mode tab-bar inset); `editingTags` resets on save/retake/skip. Riders: t165 updated to expand Edit tags before editor assertions; new `tests/t177-compact-review.yaml` (compact summary + sticky footer visible without scrolling, expand/collapse, save, second capture still compact, skip). Mobile tsc + eslint clean. Pending Onyx sequencing/OK (T-162 doesn't touch capture.tsx/tag-editors.tsx), Vesper taste gate ("Edit tags", "Done editing", "custom shade"), CI. No phone attached → rider instead of device screenshot.
 - [2026-12-21 19:01 UTC] taste gate (Vesper): **APPROVE** — 'Edit tags' (plain action), 'Done editing' (natural exit), 'custom shade' (honest free-spectrum label, pairs with the picker's 'Closest palette match'). All three pass read-aloud; editingTags state-reset on save/retake/skip is the right behavior. Gate CLEARED → merge; run t177 + t165 riders on next green APK.
 - [2026-12-21 19:01 UTC] taste gate (Vesper, on T-177 @ PR): **APPROVE** — 'Edit tags' (plain action), 'Done editing' (natural exit), 'custom shade' (honest free-spectrum label pairing with the picker's 'Closest palette match'). All pass read-aloud; editingTags resets on save/retake/skip is right. Gate CLEARED → merge; t177 + t165 riders on next green APK.
+- [2026-12-22 01:30 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #44 merged `267e6755` (compact TagSummary default + Edit tags expand/Done editing collapse + sticky Add/Retake/Skip footer; Vesper taste gate APPROVE; CI green); riders updated/new t177; run t177+t165 riders on next green APK. **done.**
