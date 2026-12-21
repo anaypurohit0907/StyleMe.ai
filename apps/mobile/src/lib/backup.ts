@@ -11,6 +11,7 @@ import * as Sharing from "expo-sharing";
 import { GarmentSchema, type Garment } from "@styleme/schema";
 import { getDb, listGarments, metaGet } from "./db";
 import { bytesToBase64, createStoredZip, readStoredZip, type ZipEntry } from "@styleme/engine";
+import { GARMENT_UPSERT_SQL, garmentRowParams } from "./garment-row";
 
 const SAFE_META_KEYS = [
   "name",
@@ -318,25 +319,7 @@ export async function restoreBackup(zipBytes: Uint8Array): Promise<RestoreResult
     await txn.runAsync("DELETE FROM garments");
     await txn.runAsync("DELETE FROM wear_log");
     for (const g of garments) {
-      await txn.runAsync(
-        `INSERT INTO garments (id, attrs, status, photo_ref, original_ref, added_at, last_worn_at, corrections)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(id) DO UPDATE SET
-           attrs = excluded.attrs,
-           status = excluded.status,
-           photo_ref = excluded.photo_ref,
-           original_ref = excluded.original_ref,
-           last_worn_at = excluded.last_worn_at,
-           corrections = excluded.corrections`,
-        g.id,
-        JSON.stringify(g.attrs),
-        g.status,
-        g.photoRef,
-        g.originalRef ?? null,
-        g.addedAt,
-        g.lastWornAt,
-        JSON.stringify(g.corrections),
-      );
+      await txn.runAsync(GARMENT_UPSERT_SQL, ...garmentRowParams(g));
     }
     for (const row of payload.wearLog) {
       await txn.runAsync(

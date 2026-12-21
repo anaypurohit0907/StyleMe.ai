@@ -7,6 +7,12 @@
  */
 import * as SQLite from "expo-sqlite";
 import type { Garment, GarmentStatus, LearnEvent, LaundryEvent, RecommendContext, ScoredOutfit } from "@styleme/schema";
+import {
+  GARMENT_UPSERT_SQL,
+  garmentRowParams,
+  rowToGarment,
+  type GarmentRow,
+} from "./garment-row";
 
 let db: SQLite.SQLiteDatabase | null = null;
 
@@ -15,6 +21,8 @@ export async function getDb(): Promise<SQLite.SQLiteDatabase> {
   db = await SQLite.openDatabaseAsync("styleme.db");
   await db.execAsync("PRAGMA journal_mode = WAL;");
   await db.execAsync("ALTER TABLE garments ADD COLUMN original_ref TEXT;").catch(() => {});
+  // T-169: existing installs created before embedding persistence.
+  await db.execAsync("ALTER TABLE garments ADD COLUMN embedding TEXT;").catch(() => {});
   await db.execAsync(`
 CREATE TABLE IF NOT EXISTS garments (
   id TEXT PRIMARY KEY,
@@ -22,6 +30,7 @@ CREATE TABLE IF NOT EXISTS garments (
   status TEXT NOT NULL DEFAULT 'available',
   photo_ref TEXT,
   original_ref TEXT,
+  embedding TEXT,
   added_at INTEGER NOT NULL,
   last_worn_at INTEGER,
   corrections TEXT NOT NULL DEFAULT '[]'
@@ -121,49 +130,13 @@ export async function bumpFunnel(event: FunnelEvent): Promise<number> {
 
 export async function upsertGarment(g: Garment): Promise<void> {
   const d = await getDb();
-  await d.runAsync(
-    `INSERT INTO garments (id, attrs, status, photo_ref, original_ref, added_at, last_worn_at, corrections)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(id) DO UPDATE SET
-       attrs = excluded.attrs,
-       status = excluded.status,
-       photo_ref = excluded.photo_ref,
-       original_ref = excluded.original_ref,
-       last_worn_at = excluded.last_worn_at,
-       corrections = excluded.corrections`,
-    g.id,
-    JSON.stringify(g.attrs),
-    g.status,
-    g.photoRef,
-    g.originalRef ?? null,
-    g.addedAt,
-    g.lastWornAt,
-    JSON.stringify(g.corrections),
-  );
+  await d.runAsync(GARMENT_UPSERT_SQL, ...garmentRowParams(g));
 }
 
 export async function listGarments(): Promise<Garment[]> {
   const d = await getDb();
-  const rows = await d.getAllAsync<{
-    id: string;
-    attrs: string;
-    status: GarmentStatus;
-    photo_ref: string | null;
-    original_ref: string | null;
-    added_at: number;
-    last_worn_at: number | null;
-    corrections: string;
-  }>("SELECT * FROM garments ORDER BY added_at DESC");
-  return rows.map((r) => ({
-    id: r.id,
-    attrs: JSON.parse(r.attrs),
-    status: r.status,
-    photoRef: r.photo_ref ?? "",
-    originalRef: r.original_ref ?? undefined,
-    addedAt: r.added_at,
-    lastWornAt: r.last_worn_at ?? null,
-    corrections: JSON.parse(r.corrections || "[]"),
-  }));
+  const rows = await d.getAllAsync<GarmentRow>("SELECT * FROM garments ORDER BY added_at DESC");
+  return rows.map(rowToGarment);
 }
 
 export async function setGarmentStatus(ids: string[], status: GarmentStatus): Promise<void> {
@@ -181,27 +154,9 @@ export async function countGarments(): Promise<number> {
 
 export async function getGarment(id: string): Promise<Garment | null> {
   const d = await getDb();
-  const r = await d.getFirstAsync<{
-    id: string;
-    attrs: string;
-    status: GarmentStatus;
-    photo_ref: string | null;
-    original_ref: string | null;
-    added_at: number;
-    last_worn_at: number | null;
-    corrections: string;
-  }>("SELECT * FROM garments WHERE id = ?", id);
+  const r = await d.getFirstAsync<GarmentRow>("SELECT * FROM garments WHERE id = ?", id);
   if (!r) return null;
-  return {
-    id: r.id,
-    attrs: JSON.parse(r.attrs),
-    status: r.status,
-    photoRef: r.photo_ref ?? "",
-    originalRef: r.original_ref ?? undefined,
-    addedAt: r.added_at,
-    lastWornAt: r.last_worn_at ?? null,
-    corrections: JSON.parse(r.corrections || "[]"),
-  };
+  return rowToGarment(r);
 }
 
 export async function deleteGarment(id: string): Promise<void> {
