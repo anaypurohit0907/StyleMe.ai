@@ -77,6 +77,7 @@ export default function Today() {
   const [reconnect, setReconnect] = useState(false);
   const reconnectDismissed = useRef(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const occasionInitialized = useRef(false);
 
   useEffect(() => {
     return onAuthLocked(() => {
@@ -106,14 +107,19 @@ export default function Today() {
       setWeather(w);
       const nowClock = currentClock(w);
       setClock(nowClock);
-      const history = parseOccasionHistory(
-        await metaGet("occasionRecent"),
-        await metaGet("occasionFreq"),
-      );
-      setOccasionHistory(history);
-      const storedOccasion = parseStoredOccasion(await metaGet("lastOccasion"));
-      const nextOccasion = storedOccasion ?? defaultOccasion(nowClock, history);
-      if (nextOccasion !== occasion) setOccasion(nextOccasion);
+      if (!occasionInitialized.current) {
+        // Hydrate once per mount so a focus reload never races a fresh pick's
+        // meta writes and reverts the user's choice.
+        const history = parseOccasionHistory(
+          await metaGet("occasionRecent"),
+          await metaGet("occasionFreq"),
+        );
+        setOccasionHistory(history);
+        const storedOccasion = parseStoredOccasion(await metaGet("lastOccasion"));
+        const nextOccasion = storedOccasion ?? defaultOccasion(nowClock, history);
+        occasionInitialized.current = true;
+        if (nextOccasion !== occasion) setOccasion(nextOccasion);
+      }
       setName(await metaGet("name"));
       setTarget(await sessionTargetOrNull());
       setStreak(await getWearStreak());
