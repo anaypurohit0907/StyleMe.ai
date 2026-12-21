@@ -6,6 +6,7 @@ import {
   outfitEmbedding,
   registerPenalty,
   registerPenaltyFromRead,
+  registerVariancePenalty,
   styleRegister,
   type StyleRegisterRead,
 } from "../src/register";
@@ -185,5 +186,90 @@ describe("T-160 style register", () => {
     const bare = wardrobe.map((g) => ({ ...g, embedding: undefined }));
     const res2 = recommend({ userId: "register-e2e-bare", wardrobe: bare, context: ctx, prefs: emptyPreference() });
     expect(res2.outfits.every((o) => !o.reasons.some((r) => r.rule === "register"))).toBe(true);
+  });
+});
+
+describe("T-178 intra-outfit register variance", () => {
+  it("single-piece clash: variance fires where the pooled read dilutes it", () => {
+    const evening = classDirection("evening");
+    const street = classDirection("street");
+    // 4 evening garments + 1 street piece — pooled mean reads evening,
+    // so the occasion matrix never sees a conflicting class clear the floor.
+    const items = [
+      garment("t1", "top", evening),
+      garment("b1", "bottom", evening),
+      garment("s1", "shoes", evening),
+      garment("a1", "accessory", evening),
+      garment("t2", "top", street),
+    ];
+    const pooled = styleRegister(items)!;
+    expect(pooled.top).toBe("evening");
+    // Pooled occasion penalty at office fires — but for the WRONG reason:
+    // it reads the mix as "evening at office" (0.2 base) and never sees the
+    // street piece at all (street prob diluted below the floor). That gap
+    // is exactly what the variance read exists for.
+    const occasion = registerPenalty(items, "office");
+    expect(occasion.penalty).toBeGreaterThan(0);
+    expect(occasion.register).toBe("evening");
+    expect(occasion.penalty).toBeLessThan(0.25);
+    // Variance read catches the street outlier itself.
+    const v = registerVariancePenalty(items);
+    expect(v.penalty).toBeGreaterThan(0);
+    expect(v.outlier).toBe("street");
+    expect(v.note).toContain("fights the outfit's vibe");
+  });
+
+  it("coherent outfit: no variance penalty", () => {
+    const dir = classDirection("evening");
+    const items = [
+      garment("t1", "top", dir),
+      garment("b1", "bottom", dir),
+      garment("s1", "shoes", dir),
+    ];
+    expect(registerVariancePenalty(items).penalty).toBe(0);
+  });
+
+  it("silent without embeddings / fewer than two embedded pieces", () => {
+    const bare = [garment("t", "top"), garment("b", "bottom"), garment("s", "shoes")];
+    expect(registerVariancePenalty(bare).penalty).toBe(0);
+    const one = [garment("t", "top", classDirection("evening")), garment("b", "bottom")];
+    expect(registerVariancePenalty(one).penalty).toBe(0);
+  });
+
+  it("E-R5 hygiene: hit = argmax of computed v (regression pin on the selection)", () => {
+    // street (0.3 base × 0.9) = 0.27 vs athleisure (0.55 × 0.51) = 0.2805 —
+    // the higher-probability street read LOSES the argmax to the stronger-
+    // base athleisure. The selection must track computed v, not raw prob.
+    const read = fakeRead("street", 0.9);
+    read.probs["athleisure"] = REGISTER_MIN_PROB + 0.01;
+    const res = registerPenaltyFromRead(read, "office");
+    expect(res.register).toBe("athleisure");
+    expect(res.penalty).toBeCloseTo(0.3 * 0.9 * TUNABLES.registerScale + 0.55 * (REGISTER_MIN_PROB + 0.01) * TUNABLES.registerScale, 5);
+  });
+
+  it("e2e: register-variance reason surfaces on the mixed outfit, not on bare", async () => {
+    const { recommend } = await import("../src/index");
+    const { emptyPreference } = await import("@styleme/schema");
+    const evening = classDirection("evening");
+    const street = classDirection("street");
+    const mixed = [
+      { ...garment("t1", "top", evening), attrs: { ...garment("t1", "top").attrs, formality: 4 } },
+      { ...garment("b1", "bottom", evening), attrs: { ...garment("b1", "bottom").attrs, formality: 4 } },
+      { ...garment("s1", "shoes", evening), attrs: { ...garment("s1", "shoes").attrs, formality: 4 } },
+      { ...garment("t2", "top", street), attrs: { ...garment("t2", "top").attrs, formality: 2 } },
+    ];
+    const ctx = {
+      occasion: "date" as const,
+      mood: "none" as const,
+      now: Date.UTC(2026, 11, 22),
+      weather: { tempC: 20, isRaining: false },
+    };
+    const res = recommend({ userId: "variance-e2e", wardrobe: mixed, context: ctx, prefs: emptyPreference() });
+    expect(res.outfits.length).toBeGreaterThan(0);
+    const withReason = res.outfits.filter((o) => o.reasons.some((r) => r.rule === "register-variance"));
+    expect(withReason.length).toBeGreaterThan(0);
+    const bare = mixed.map((g) => ({ ...g, embedding: undefined }));
+    const res2 = recommend({ userId: "variance-e2e-bare", wardrobe: bare, context: ctx, prefs: emptyPreference() });
+    expect(res2.outfits.every((o) => !o.reasons.some((r) => r.rule === "register-variance"))).toBe(true);
   });
 });

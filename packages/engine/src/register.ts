@@ -128,6 +128,8 @@ export function registerPenaltyFromRead(
   let penalty = 0;
   let note: string | undefined;
   let hit: StyleRegister | undefined;
+  // E-R5 hygiene: track the best computed v, never re-derive it.
+  let maxV = 0;
   for (const cls of REGISTER_CLASSES) {
     const base = row[cls];
     if (!base) continue;
@@ -135,13 +137,67 @@ export function registerPenaltyFromRead(
     if (p < REGISTER_MIN_PROB) continue;
     const v = base * p * TUNABLES.registerScale;
     penalty += v;
-    if (!hit || v > (row[hit] ?? 0) * (read.probs[hit] ?? 0) * TUNABLES.registerScale) {
+    if (v > maxV) {
+      maxV = v;
       hit = cls;
       note = REGISTER_NOTE[cls];
     }
   }
   if (penalty <= 0) return { penalty: 0 };
   return { penalty, note, register: hit };
+}
+
+/**
+ * T-178: intra-outfit register variance. The pooled-mean read is the right
+ * shape for outfit-vs-occasion coherence, but it structurally dilutes a
+ * single-piece clash (one street piece in four evening garments pools
+ * evening — no conflicting class clears the floor, nothing fires). This
+ * reads each garment individually with the same head; a garment whose own
+ * register confidently clashes with the OUTFIT's dominant register adds a
+ * soft penalty, scaled like everything register — never a gate, and silent
+ * without embeddings (T-160 contract).
+ */
+const REGISTER_VARIANCE_NOTE = "one piece fights the outfit's vibe";
+
+export function registerVariancePenalty(items: Garment[]): {
+  penalty: number;
+  note?: string;
+  outlier?: StyleRegister;
+} {
+  const perGarment = items
+    .map((g) => ({ g, read: styleRegister([g]) }))
+    .filter((x): x is { g: Garment; read: StyleRegisterRead } => !!x.read);
+  if (perGarment.length < 2) return { penalty: 0 };
+  const outfit = styleRegister(items);
+  if (!outfit) return { penalty: 0 };
+
+  // Dominant register = the outfit read's top class (same pooling the
+  // occasion matrix uses), only when the pooled read is confident enough
+  // to define a "vibe" at all.
+  const dominant = outfit.top;
+  const dominantP = outfit.probs[dominant] ?? 0;
+  if (dominantP < REGISTER_MIN_PROB) return { penalty: 0 };
+
+  let penalty = 0;
+  let outlier: StyleRegister | undefined;
+  let worst = 0;
+  for (const { read } of perGarment) {
+    const cls = read.top;
+    if (cls === dominant) continue;
+    // The garment's own read must be confident AND meaningfully different:
+    // conflicting class above the floor, dominant class not above it.
+    const p = read.probs[cls] ?? 0;
+    if (p < REGISTER_MIN_PROB) continue;
+    if ((read.probs[dominant] ?? 0) >= p) continue;
+    const v = TUNABLES.registerScale * 0.3 * p;
+    penalty += v;
+    if (v > worst) {
+      worst = v;
+      outlier = cls;
+    }
+  }
+  if (penalty <= 0) return { penalty: 0 };
+  return { penalty, note: REGISTER_VARIANCE_NOTE, outlier };
 }
 
 /** Occasion-aware register penalty over garment embeddings (silent without data). */

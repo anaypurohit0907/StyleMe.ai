@@ -35,7 +35,7 @@ import {
   type RuleCtx,
 } from "./rules";
 import { colorHarmony, isNeutral } from "./color";
-import { registerPenalty } from "./register";
+import { registerPenalty, registerVariancePenalty } from "./register";
 import { exploreScore, hashSeed, mulberry32, outfitSignature, type SignatureState } from "./explore";
 
 export { pairAffinity, rankPairCandidates, type PairCandidate } from "./coherence";
@@ -261,6 +261,17 @@ export function recommend(input: RecommendInput): RecommendResult {
         total -= reg.penalty;
         if (reg.penalty >= 0.05) {
           reasons.push({ rule: "register", score: round3(-reg.penalty), text: reg.note ?? "" });
+        }
+      }
+
+      // T-178: intra-outfit register variance — the pooled read dilutes a
+      // single-piece clash; this catches the one garment that fights the
+      // outfit's own dominant vibe. Same silent-without-data contract.
+      const variance = registerVariancePenalty(items);
+      if (variance.penalty > 0) {
+        total -= variance.penalty;
+        if (variance.penalty >= 0.05) {
+          reasons.push({ rule: "register-variance", score: round3(-variance.penalty), text: variance.note ?? "" });
         }
       }
 
