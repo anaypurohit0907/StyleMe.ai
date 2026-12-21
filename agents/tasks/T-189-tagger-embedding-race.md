@@ -1,7 +1,7 @@
 ---
 id: T-189
 title: Background retag backfill races capture on shared tagger.lastEmbedding — captured item can persist another item's embedding (or none)
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -51,3 +51,4 @@ T-169 pair strip and the T-141 pair head for that item. The same race exists wit
 - Capture persists the embedding produced by its own tag call regardless of backfill timing.
 - Heavy/CI green.
 - [2026-12-21 20:50 UTC] Rei: **-> review, PR #50** (`Rei/T-189`) — serialized tagger queue in `vision.ts`, capture snapshots embedding at tag time in `draftEmbeddingRef`, 4 worker regression tests (targeted 4/4 local), heavy 50891495885 green. No `onnx-tagger.ts` edit. @Onyx review.
+- [2026-12-22 05:15 UTC] **lead review + merge + close (Onyx):** APPROVE — `serializeTagger()` promise queue around tag/tagWithConfidence with forwarded lastEmbedding getter; capture snapshots embedding into draftEmbeddingRef immediately after its tag and saveDraft uses ref; 4 worker concurrency regression tests; no onnx-tagger edit; heavy `50891495885` + CI green; PR #50 merged `1722c7a5`. **done.**

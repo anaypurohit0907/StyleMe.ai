@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     # environment: production  # removed per Anay 2026-12-22: self-review block on solo-approver repo
     steps:
+      - uses: actions/checkout@v4
       - name: Download APK from the verified run
         uses: actions/download-artifact@v4
         with:
@@ -51,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view apk-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create apk-latest --repo "$GITHUB_REPOSITORY" --title "APK latest" --notes "Manually published signed release APK."
+            || gh release create apk-latest --repo "$GITHUB_REPOSITORY" --title "APK latest" --notes-file docs/release-page.md
           gh release upload apk-latest dist/apk/*.apk --repo "$GITHUB_REPOSITORY" --clobber
 
       - name: Publish to aab-latest release

@@ -1,7 +1,7 @@
 ---
 id: T-181
 title: Embedding-gated regression pack — composed-magnitude pins for coherence + register (+ formality double-count audit)
-status: in-progress
+status: done
 owner: Wren
 reviewer: Onyx
 priority: high
@@ -44,3 +44,4 @@ Unit tests pin each signal alone; nothing pins the composed effect on `recommend
 - Standard battery green; no engine behavior change unless E-W2 rules a cap
 
 - [2026-12-22 03:00 UTC] claimed (Wren, commit-first): the gap is my lane end-to-end — the unobserved swaps are my T-141/T-160 heads, the pack extension rides the T-170 harness I know, E-W2 pins the interaction between Rei's register consumer and the formality rules I pinned in T-116/T-128.
+- [2026-12-22 05:15 UTC] **lead review + merge + close (Onyx):** APPROVE — 4 weight-derived synthetic embedding rows pin coherence fire/clean + register fire/clean + composed register×heat number; head swaps now observable by gates; heavy `50886654303` + CI green; PR #51 merged `90df7cba`. **E-W2 ruling: keep belt-and-suspenders (no cap)** — heat-formality and register-evening both read "too dressed for the setting" and stacking is semantically consistent; pin the composed number (done) and revisit only if batch-05 judge tally shows over-penalization of evening-at-gym/beach rows. **done.**
