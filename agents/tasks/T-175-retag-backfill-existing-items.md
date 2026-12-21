@@ -1,8 +1,8 @@
 ---
 id: T-175
 title: Re-read / backfill existing items — pre-fix wardrobe rows have NULL embeddings + stale slot/formality/pattern/fit
-status: backlog
-owner: —
+status: in-progress
+owner: Wren
 reviewer: Onyx
 priority: high
 depends_on: [T-161, T-169, T-171, T-160]
@@ -57,3 +57,5 @@ there is **no user-facing way to re-read a saved photo**. Item sheet only allows
   pattern/fit, and corrected slot/formality while preserving all user corrections.
 - Pair strip / register / coherence become live for re-read items.
 - Test Lab rider `tests/t175-retag.yaml`; Vesper copy gate.
+
+- [2026-12-21 18:05 UTC] claimed (Wren, no-idle). Ordering per the task note: build the core NOW (`lib/retag.ts` re-read + corrections re-apply + embedding persist + resumable backfill + guardrails + rider); the `item/[id].tsx` "Re-read photo" button slice is queued behind T-162 (Marlow owns the file, heads-down on Colab) — lead triage welcome on slicing vs waiting. All the primitives exist on main (tagWithConfidence/lastEmbedding/T-169 upsert).
