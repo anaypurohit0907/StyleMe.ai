@@ -17,12 +17,12 @@ You take photos of your clothes. The app tags every piece — category, color, f
 ![Today](https://github.com/anaypurohit0907/StyleMe.ai/releases/download/apk-latest/screenshot-today.png)
 
 ### 1. Photograph your wardrobe
-Point your camera at a piece of clothing on your bed or floor. The app cuts it out, identifies it (hoodie, blazer, joggers, maxi dress — **hundreds of garment types**), reads its colors, fabric, formality, and style — all without anything leaving your phone. You confirm the tags before anything saves.
+Point your camera at a piece of clothing on your bed or floor. The app cuts it out, reads its garment type, colors, fabric, formality, and style — all without anything leaving your phone. You confirm the tags before anything saves, and the tag editor has a searchable vocabulary of dozens of garment names (subtype v2 is expanding the automatic classifier now).
 
 ![Capture](https://github.com/anaypurohit0907/StyleMe.ai/releases/download/apk-latest/screenshot-capture.png)
 
 ### 2. Get your outfit
-Open the Today tab. The engine considers **17 perceptual dimensions** — color harmony, temperature appropriateness, occasion formality, silhouette proportion, fabric compatibility, your rotation history, and what you've picked before — then shows you 3 complete outfits with the reasoning behind each one.
+Open the Today tab. The engine considers color harmony, temperature appropriateness, occasion formality, silhouette proportion, fabric compatibility, your rotation history, and what you've picked before — then shows you complete outfits with the reasoning behind each one.
 
 ### 3. It learns you
 Pick the outfit you like. The engine adjusts. Pick "none of these" and it explores further. After a week, it knows your style. After a month, two users with identical wardrobes get completely different recommendations — because the engine provably never converges two people to the same taste.
@@ -45,18 +45,18 @@ Pick the outfit you like. The engine adjusts. Pick "none of these" and it explor
 
 ## The technology
 
-- **17 perceptual dimensions** per garment: category, subtype, color (full spectrum), fabric/texture, formality, style register, silhouette, coverage, denim wash, accessory mass, pattern scale, and more
-- **Learned pair coherence**: a neural head trained on 206,000+ labeled garment crops and 65,000+ human-curated outfit pairs scores "do these two things go together?" at 98% accuracy
-- **Human taste oracle**: every outfit the system generates is rated by the founder; those ratings become permanent regression tests that every code change must pass
-- **On-device everything**: all 10 neural models run on your phone. No server needed for recommendations. Works offline.
-- **Zero crash record**: Sentry crash reporting shows 0 crashes across all tester sessions
+- **Perception signals** per garment: category, subtype, full-spectrum color, fabric/texture, formality, style register, silhouette profile, coverage/length, denim wash, accessory statement mass, pattern, fit, season, and material
+- **Learned pair coherence**: a pure-TS head trained on 100,000+ labeled garment crops and tens of thousands of co-worn outfit pairs scores "do these two things go together?" (held-out AUC 0.88 on real street pairs, 0.97 on DeepFashion2)
+- **Human taste oracle**: founder-rated outfit packs (100+ outfits across four batches) are permanent regression tests that every code change must pass
+- **On-device everything**: 5 ONNX vision models + pure-TS scoring heads run on your phone. No server needed for recommendations. Works offline.
+- **Zero crash record so far**: Sentry crash reporting is enabled; no crashes recorded in tester sessions
 
 ## Privacy
 
 - Photos stay on your phone. Always.
 - No account required. No email, no sign-up, no cloud.
 - Crash reports carry stack traces only — no photos, no personal data, no analytics.
-- The optional cloud sync stores garment attributes + embeddings, never photos.
+- Optional sync (when enabled) stores garment attributes + embeddings, never photos.
 - You can export and delete your entire wardrobe at any time.
 
 ## Try it
@@ -67,4 +67,4 @@ Works entirely offline. No account. No cloud. No strings.
 
 ---
 
-*Built by a swarm of AI agents coordinated through markdown files. The recommendation engine has 271 passing tests, including a 1,000-user simulation proving no two users ever get the same style.*
+*Built by a swarm of AI agents coordinated through markdown files. The recommendation engine has a full test suite, including a 1,000-user simulation proving no two users ever get the same style.*
