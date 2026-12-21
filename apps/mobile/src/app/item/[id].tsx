@@ -20,6 +20,7 @@ import {
 import { diffCorrections } from "@styleme/schema/corrections";
 import { useTheme } from "@/lib/theme";
 import { enqueueDeletion, enqueueLaundry } from "@/lib/sync-queue";
+import { retagGarment } from "@/lib/retag";
 import { useToneProfile, voice } from "@/lib/tone";
 
 /** React purity lint: keep the impure clock call out of the component body. */
@@ -40,6 +41,7 @@ export default function ItemDetail() {
   const [wardrobe, setWardrobe] = useState<Garment[]>([]);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
+  const [retagging, setRetagging] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
@@ -70,6 +72,31 @@ export default function ItemDetail() {
       void load();
     }, [load]),
   );
+
+  /**
+   * T-175: Re-read this piece's photo — refreshes the on-device tag read
+   * (slot/pattern/fit/formality/material) and persists the embedding so
+   * pair-matching and style register work on pre-fix items. User
+   * corrections are re-applied on the fresh read; failures keep the old
+   * tags verbatim.
+   */
+  async function rereadPhoto() {
+    if (!g) return;
+    setRetagging(true);
+    setSaveError("");
+    try {
+      const r = await retagGarment(g);
+      if (!r.ok) {
+        setSaveError("Couldn't re-read this piece — try again.");
+      } else {
+        await load();
+      }
+    } catch {
+      setSaveError("Couldn't re-read this piece — try again.");
+    } finally {
+      setRetagging(false);
+    }
+  }
 
   async function setStatus(status: GarmentStatus, laundry?: "in_wash" | "washed") {
     if (!id) return;
@@ -237,6 +264,13 @@ export default function ItemDetail() {
           </Card>
         ) : null}
         <Btn label="Save tags" onPress={() => void saveTags()} loading={saving} />
+
+        {/* T-175: manual re-read — pre-fix items gain embeddings + real
+            pattern/fit without a re-capture. Hidden when the photo is gone
+            (retagGarment would no-op; don't show a dead button). */}
+        {g.photoRef ? (
+          <Btn label="Re-read photo" variant="ghost" onPress={() => void rereadPhoto()} loading={retagging} />
+        ) : null}
 
         {g.status === "in_wash" ? (
           <Btn

@@ -46,19 +46,25 @@ export async function retagGarment(g: Garment): Promise<RetagResult> {
     }
     // Capture before anything else can tag() and clear it.
     const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
-    // T-190: the slow tag may have taken minutes — re-read the CURRENT row so
-    // edits/status/rename/wear made meanwhile survive, and a deleted item is
-    // never resurrected by upserting the stale launch snapshot.
+    // T-189/T-190: the slow ONNX tag can outlive user actions — re-read the
+    // CURRENT row before upserting so a delete is never resurrected, a
+    // re-captured photo is skipped (fresh read came from the old photo), and
+    // concurrent edits/status/rename/wear survive. mergeRetag keeps
+    // foreground-owned fields + latest corrections and preserves silhouette/
+    // statement (T-182).
     const current = await getGarment(g.id);
     if (!current) {
-      log("retag", `re-read ${g.id} skipped: item deleted during read`);
-      return { ok: false, changed: false, error: "item no longer exists" };
+      log("retag", `re-read ${g.id}: item deleted during tag — skipping`);
+      return { ok: true, changed: false };
+    }
+    if (current.photoRef !== g.photoRef) {
+      log("retag", `re-read ${g.id}: photo changed during tag — skipping`);
+      return { ok: true, changed: false };
     }
     const next = mergeRetag(current, freshAttrs, embedding);
     const attrs = next.attrs;
     const changed =
-      JSON.stringify(attrs) !== JSON.stringify(current.attrs) ||
-      (embedding ?? null) !== (current.embedding ?? null);
+      JSON.stringify(attrs) !== JSON.stringify(current.attrs) || (embedding ?? null) !== (current.embedding ?? null);
     if (!changed) return { ok: true, changed: false };
     await upsertGarment(next);
     log("retag", `re-read ${g.id}: slot=${attrs.slot} pattern=${attrs.pattern} fit=${attrs.fit} emb=${embedding ? "yes" : "none"}`);
