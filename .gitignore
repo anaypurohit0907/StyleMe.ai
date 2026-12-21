@@ -35,3 +35,4 @@ __pycache__/
 *.onnx.data
 !ml/artifacts/formality_proxy_eval.json
 !ml/artifacts/heel_band_eval.json
+!ml/artifacts/register_config_parity.json
