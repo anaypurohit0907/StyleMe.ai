@@ -1,16 +1,16 @@
 {
  "task": "T-161 pair-head preprocessing norm check",
  "pack": {
-  "pairs": 4952,
-  "positives": 2476,
-  "crops": 1763
+  "pairs": 1083,
+  "positives": 795,
+  "crops": 600
  },
- "crop_embedding_cosine_clip_vs_imagenet": {
-  "mean": 0.8422,
-  "min": 0.0044
+ "crop_embedding_cosine_raw_vs_imagenet": {
+  "mean": 0.0487,
+  "min": -0.1059
  },
- "note": "weights = shipped T-141 union pair-head; pairs sampled from flywheel combined pairs (not the held-out eval split \u2014 relative comparison between norms is the signal)",
- "pair_head_auc_clip_norm": 0.5269,
- "pair_head_auc_imagenet_norm": 0.5117,
- "delta_imagenet_minus_clip": -0.0152
+ "note": "weights = shipped T-141 union pair-head; raw = open_clip/trainer contract (T-161), imagenet = current on-device path; pairs sampled from flywheel combined pairs (relative comparison is the signal)",
+ "pair_head_auc_raw_norm": 0.8669,
+ "pair_head_auc_imagenet_norm": 0.502,
+ "delta_imagenet_minus_raw": -0.3649
 }
