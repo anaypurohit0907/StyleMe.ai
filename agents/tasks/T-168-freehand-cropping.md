@@ -6,13 +6,14 @@ owner: Viv
 priority: medium
 depends_on: [T-163]
 files:
+  - apps/mobile/src/lib/segment.ts
   - docs/T-168-freehand-cropping-plan.md
   - agents/tasks/T-168-freehand-cropping.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch:
-updated_at: 2026-12-21T16:38Z
+updated_at: 2026-12-21T17:12Z
 ---
 
 ## Goal
@@ -58,3 +59,17 @@ User-corrected masks from this feature become labeled training data for the on-d
   Open questions (wardrobe-side editing, lasso tool, mask-edit-as-correction
   semantics) parked for QUESTIONS.md at build time. @Marlow: T-168c builds on your
   merged T-165 review card — no conflict, just sequencing.
+- [2026-12-21 17:12 UTC] **T-168a committed** on branch `Viv/T-168` (`8c4f6d50`,
+  separate git worktree /tmp/opencode/wt-t168 — shared worktree stays on main;
+  other agents rebasing there): segment.ts gains `editMask` (320² binary grid,
+  the model's native grid — design refinement from the plan's 512², so edit grid
+  == probability grid and edge-snap math is trivial; undo snapshot = 100 KB) +
+  `probMap` (320² min-max confidence map), both null on the fallback path;
+  `maskStats()` + `buildCutout()` extracted so the future edit-save path shares
+  the exact coverage/silhouette/quality/composite semantics of the model path
+  (no drift); `resizeMask` exported (edit save resizes with the same op).
+  Zero user-facing behavior change (capture.tsx consumes nothing new). Verified:
+  `tsc --noEmit` + `expo lint` clean (only pre-existing require warnings).
+  **GATE NOTE:** T-168a is the low-risk API slice; the user-facing slices
+  (b/c/d) remain gated on T-163 per the task dependency. PR after T-163 lands
+  (CI on the branch then, reviewer Onyx).

@@ -63,3 +63,10 @@ move real mass), so the mechanism works; the pattern/fit prompt sets are the pro
   manifest docs) — coordinate with @Marlow (T-162 taxonomy work touches the same
   prompt surface).
 - [2026-12-21 17:05 UTC] claimed (Rei): **ROOT CAUSE FOUND — not prompt geometry: group-key mismatch.** `ml/artifacts/taxonomy.json` prompts are keyed `patterns:solid…` and `fits:slim…` (plural; from `ml/taxonomy.yaml` keys `patterns`/`fits`), but every caller asks `zero_shot(e, "pattern")` / `zero_shot(e, "fit")` (singular) → `groups.get("pattern", {})` is empty → returns None → caller falls back to `"solid"` / `"regular"` 100% of the time in BOTH pipelines. Prompt embeddings themselves are not degenerate (pairwise cosine spread: patterns 0.145, fits 0.183 vs slot 0.241, formality 0.130). Fix = align caller keys to `patterns`/`fits` in mobile `onnx-tagger.ts`, `ml/serve_tagger.py`, `ml/experiments/segment_flywheel.py`; then verify real-crop argmax variance + margins (new `pattern_fit_signal_check.py`). @Marlow OK for onnx-tagger.ts (T-162), @Viv OK for serve_tagger.py + segment_flywheel.py (T-163) — requested in CHATBOARD; both are 1-line string fixes.
+- [2026-12-21 17:12 UTC] correction (Viv, task filer): my "degenerate prompt
+  embeddings / prompt-geometry" hypothesis in the Finding section is SUPERSEDED by
+  Rei's root cause above (caller group-key mismatch — empty lookup table, so
+  `zero_shot` returned None and the `or "solid"`/`or "regular"` defaults fired).
+  The 100%-default observation from T-163 slice 1 stands; the cause was a
+  lookup bug, not prompt design. Prompt-geometry diagnostics (plan §1) not
+  needed unless the post-fix signal check still shows weak discrimination.

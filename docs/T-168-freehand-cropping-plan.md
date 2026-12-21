@@ -52,7 +52,7 @@ review card ──Save──> wardrobe
 | Artifact | Size | Where |
 |---|---|---|
 | `probMap` — u2netp raw 320×320 output (per-image min-max normalized, segment.ts L197–205) | 400 KB float32 (in-memory only) | returned by `segmentGarment` |
-| `editMask` — binary mask on a 512×512 grid (Uint8 0/255) | 256 KB | working copy for the editor; undo snapshots ×25 ≈ 6.4 MB |
+| `editMask` — binary mask on the model's **320×320 grid** (Uint8 0/1; refinement, was 512² — edit grid == probability grid, snap math trivial) | 100 KB | working copy for the editor; undo snapshots ×25 ≈ 2.5 MB |
 | full-res mask | W×H (≤1024²) | nearest-neighbor upsample of `editMask` (same op as `resizeMask`, segment.ts L146) |
 
 Save path (pure JS — no new native code): upsample edited grid → recompute silhouette /
@@ -61,9 +61,12 @@ into a reusable `recompositeFromMask(img, gridMask, w, h) → CutoutResult`, sha
 model path so nothing is duplicated) → RGBA composite via existing `encodePngRgba` →
 overwrite `cutouts/<id>.png` → re-tag (§6).
 
-**segment.ts API change (T-168a):** `CutoutResult` gains optional
-`editMask: Uint8Array | null` and `probMap: Float32Array | null` (set only when
-`usedMask`; the fallback path has no mask to edit — user stays on full photo).
+**segment.ts API change (T-168a — DONE, branch `Viv/T-168` `8c4f6d50`):**
+`CutoutResult` gains optional `editMask: Uint8Array | null` (320² binary, from the
+cleaned model grid) and `probMap: Float32Array | null` (320² min-max confidence
+map), set only when `usedMask` (the fallback path has no mask to edit — user stays
+on full photo). `maskStats()` + `buildCutout()` extracted (shared with the edit-save
+path); `resizeMask` exported.
 
 **Edge-snap input:** from `probMap`, edge set = pixels in the 0.35–0.65 probability band
 OR Sobel gradient magnitude > τ (calibrate τ in the T-168b spike — the map is
