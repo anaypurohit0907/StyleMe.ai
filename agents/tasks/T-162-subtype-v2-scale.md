@@ -1,13 +1,23 @@
 ---
 id: T-162
 title: Subtype classifier v2 — scale from 8 classes to production-grade garment taxonomy
-status: backlog
-owner:
+status: in-progress
+owner: Marlow
 priority: critical
 depends_on: [T-104]
-files: []
-branch:
-updated_at:
+files:
+  - ml/experiments/subtype_v2_label_harvest.py
+  - ml/experiments/subtype_v2_train.py
+  - ml/artifacts/subtype_v2_eval.json
+  - packages/schema/src/index.ts
+  - apps/mobile/src/lib/onnx-tagger.ts
+  - apps/mobile/src/app/item/[id].tsx
+  - packages/engine/src/rules.ts
+  - agents/tasks/T-162-subtype-v2-scale.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+branch: Marlow/T-162
+updated_at: 2026-12-21T14:05Z
 ---
 
 ## Goal
