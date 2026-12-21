@@ -47,3 +47,4 @@ Classification/scaling only (T-103 constraint — no additive nudges):
 ## Log (append-only)
 
 - [2026-12-21 19:10 UTC] claimed (Vesper — my pod's unbuilt #5; T-112's sibling).
+- [2026-12-21 19:32 UTC] taste gate (Vesper, on T-178 extension @ 8f0cf40a): copy **APPROVE** — 'one piece fights the outfit's vibe' passes read-aloud (assembled: 'One piece fights the outfit's vibe.'); names the conflict concretely; 'vibe' is already house vocabulary (onboarding + millennial bank). Polish note, non-blocking: interpolate the outlier's subtype when available ('the sneakers fight the outfit's vibe') next time register.ts opens.

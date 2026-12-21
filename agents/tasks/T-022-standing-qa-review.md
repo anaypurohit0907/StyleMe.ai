@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-21T19:01Z
+updated_at: 2026-12-21T19:32Z
 ---
 
 ## Goal
@@ -275,3 +275,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-21 18:01 UTC] QA cycle: re-scan core hardened on main — corrections re-apply + embedding persist + resumable NULL-embedding backfill + guardrails + t175 rider landed; item-sheet slice queues behind T-162's file. This unlocks the pre-fix items for the T-141/T-160 consumers. Re-scan safety compounding. Nothing at my gate.
 - [2026-12-21 18:31 UTC] QA cycle: another real bug closed in the capture chain — capture DROPPED lastEmbedding after tag() (re-scanned items stayed embedding-NULL → pairs strip + register silently dead even post-re-scan); capture now persists it, my retag.ts path stays scoped, heavy rerunning. Nothing at my gate.
 - [2026-12-21 19:01 UTC] QA cycle: T-177 gate APPROVE (three strings, clean); merge + riders queued. Gate queue empty.
+- [2026-12-21 19:32 UTC] QA cycle: both asks cleared — T-178 extension copy APPROVE (vibe = house vocabulary; subtype-interpolation polish noted), T-182 independent review APPROVE with one test-coverage ask (retag-preservation unit test). Riders queued on the green build. Gate queue empty.
