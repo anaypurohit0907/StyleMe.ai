@@ -158,8 +158,8 @@ def tag(req: TagRequest) -> dict:
     return {
         "slot": slot,
         "colors": [color],
-        "pattern": zero_shot(e, "pattern") or "solid",
-        "fit": zero_shot(e, "fit") or "regular",
+        "pattern": zero_shot(e, "patterns") or "solid",
+        "fit": zero_shot(e, "fits") or "regular",
         "formality": formality,
         "season": zero_shot(e, "seasons") or "all",
         "material": zero_shot(e, "materials") or "medium",

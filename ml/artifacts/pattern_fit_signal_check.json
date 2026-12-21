@@ -1,0 +1,208 @@
+{
+ "task": "T-171 pattern/fit zero-shot signal check (real Polyvore crops + weak text labels)",
+ "n_crops": 1180,
+ "n_errors": 0,
+ "root_cause": "taxonomy prompt keys are plural (patterns:*, fits:*) but callers asked zero_shot(e, 'pattern'/'fit') -> empty lookup -> fallback defaults",
+ "before_fix_preds_singular_key": {
+  "pattern": {
+   "__none__": 1180
+  },
+  "fit": {
+   "__none__": 1180
+  }
+ },
+ "after_fix_distribution_plural_key": {
+  "pattern": {
+   "solid": 362,
+   "other": 167,
+   "animal": 156,
+   "striped": 151,
+   "floral": 118,
+   "graphic": 113,
+   "check": 113
+  },
+  "fit": {
+   "relaxed": 396,
+   "oversized": 278,
+   "slim": 273,
+   "regular": 233
+  },
+  "slot": {
+   "top": 439,
+   "shoes": 246,
+   "dress": 217,
+   "accessory": 161,
+   "outerwear": 79,
+   "bottom": 38
+  },
+  "formality": {
+   "1": 569,
+   "3": 218,
+   "5": 214,
+   "2": 134,
+   "4": 45
+  },
+  "season": {
+   "all": 786,
+   "warm": 353,
+   "cool": 41
+  },
+  "material": {
+   "medium": 787,
+   "heavy": 232,
+   "light": 161
+  }
+ },
+ "margins_top1_minus_top2": {
+  "pattern": {
+   "mean": 0.0336,
+   "p10": 0.0033,
+   "p50": 0.0259,
+   "p90": 0.0756
+  },
+  "fit": {
+   "mean": 0.0148,
+   "p10": 0.0022,
+   "p50": 0.0122,
+   "p90": 0.0307
+  },
+  "slot": {
+   "mean": 0.0252,
+   "p10": 0.0036,
+   "p50": 0.021,
+   "p90": 0.0537
+  },
+  "formality": {
+   "mean": 0.0117,
+   "p10": 0.0016,
+   "p50": 0.0092,
+   "p90": 0.0259
+  },
+  "season": {
+   "mean": 0.0156,
+   "p10": 0.0025,
+   "p50": 0.0139,
+   "p90": 0.0314
+  },
+  "material": {
+   "mean": 0.01,
+   "p10": 0.0015,
+   "p50": 0.0087,
+   "p90": 0.0201
+  }
+ },
+ "pattern_text_weak_label": {
+  "n": 808,
+  "accuracy": 0.5842,
+  "per_class_recall": {
+   "striped": 0.7583,
+   "check": 0.7667,
+   "floral": 0.6891,
+   "animal": 0.6068,
+   "graphic": 0.2913,
+   "other": 0.3571,
+   "solid": 0.5922
+  },
+  "confusion": {
+   "striped": {
+    "solid": 7,
+    "other": 11,
+    "striped": 91,
+    "graphic": 5,
+    "animal": 5,
+    "floral": 1
+   },
+   "check": {
+    "check": 92,
+    "solid": 7,
+    "other": 3,
+    "graphic": 8,
+    "floral": 2,
+    "striped": 3,
+    "animal": 5
+   },
+   "floral": {
+    "animal": 4,
+    "floral": 82,
+    "solid": 13,
+    "other": 16,
+    "graphic": 1,
+    "striped": 2,
+    "check": 1
+   },
+   "animal": {
+    "solid": 17,
+    "animal": 71,
+    "check": 4,
+    "other": 11,
+    "striped": 4,
+    "floral": 6,
+    "graphic": 4
+   },
+   "graphic": {
+    "solid": 46,
+    "graphic": 30,
+    "other": 13,
+    "check": 1,
+    "animal": 7,
+    "floral": 3,
+    "striped": 3
+   },
+   "other": {
+    "other": 45,
+    "animal": 23,
+    "check": 9,
+    "solid": 7,
+    "floral": 10,
+    "graphic": 27,
+    "striped": 5
+   },
+   "solid": {
+    "other": 13,
+    "solid": 61,
+    "striped": 10,
+    "check": 5,
+    "animal": 7,
+    "graphic": 5,
+    "floral": 2
+   }
+  }
+ },
+ "fit_text_weak_label": {
+  "n": 454,
+  "accuracy": 0.3634,
+  "per_class_recall": {
+   "slim": 0.4917,
+   "relaxed": 0.3208,
+   "oversized": 0.431,
+   "regular": 0.1964
+  },
+  "confusion": {
+   "slim": {
+    "regular": 24,
+    "relaxed": 23,
+    "slim": 59,
+    "oversized": 14
+   },
+   "relaxed": {
+    "oversized": 53,
+    "relaxed": 34,
+    "regular": 13,
+    "slim": 6
+   },
+   "oversized": {
+    "relaxed": 38,
+    "regular": 19,
+    "oversized": 50,
+    "slim": 9
+   },
+   "regular": {
+    "regular": 22,
+    "relaxed": 36,
+    "slim": 32,
+    "oversized": 22
+   }
+  }
+ },
+ "elapsed_s": 393.8
+}

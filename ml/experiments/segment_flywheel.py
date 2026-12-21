@@ -231,8 +231,8 @@ def label_crop(tagger: Tagger, im: Image.Image) -> dict:
         "colors": [tagger.dominant_color(im)],
         "subtype": subtype,
         "formality": formality,
-        "pattern": tagger.zero_shot(e, "pattern") or "solid",
-        "fit": tagger.zero_shot(e, "fit") or "regular",
+        "pattern": tagger.zero_shot(e, "patterns") or "solid",
+        "fit": tagger.zero_shot(e, "fits") or "regular",
         "season": tagger.zero_shot(e, "seasons") or "all",
         "material": tagger.zero_shot(e, "materials") or "medium",
     }
