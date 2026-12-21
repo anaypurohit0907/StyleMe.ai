@@ -1,22 +1,49 @@
 /**
  * T-166: garment subtype vocabulary for the searchable tag-editor picker.
  *
- * The persisted `subtype` field is a free string (max 32), so the picker is
- * additive: it suggests from this curated list (current shipped 8 classes +
- * T-162's harvest taxonomy + common shoes/accessories) and still accepts
- * anything the user types. When T-162's classifier ships its final label
- * set, it plugs in here as the single source for both model + editor.
+ * The primary vocabulary is the T-162 v2 classifier's 16-class floor list
+ * (`MODEL_SUBTYPE_LABELS`, from `ml/experiments/subtype_v2_train.py`) so the
+ * editor and the model speak ONE set — model-predictable classes rank first
+ * and are labelled "model". A broader fashion vocabulary follows as extended
+ * suggestions, and the persisted `subtype` stays a free string (max 32), so
+ * anything the user types is still accepted.
  */
 import type { Slot } from "@styleme/schema";
+
+export type SubtypeGroup = "tops" | "bottoms" | "dresses" | "outerwear" | "shoes" | "accessories";
 
 export interface SubtypeOption {
   label: string;
   slot: Slot;
   /** Tiny category hint shown beside the name ("Hoodie · tops"). */
-  group: "tops" | "bottoms" | "dresses" | "outerwear" | "shoes" | "accessories";
+  group: SubtypeGroup;
+  /** True when the T-162 v2 subtype model can emit this label directly. */
+  model: boolean;
 }
 
-const OPTIONS: SubtypeOption[] = [
+/** T-162 harvest floor list (>=500 crops): the v2 model's label set. */
+export const MODEL_SUBTYPE_LABELS = [
+  "dress",
+  "trousers",
+  "t-shirt",
+  "jacket",
+  "sweater",
+  "skirt",
+  "heel",
+  "button-down shirt",
+  "casual shoe",
+  "coat",
+  "sandal",
+  "shorts",
+  "sneaker",
+  "kurta",
+  "jeans",
+  "blouse",
+] as const;
+
+const MODEL_SET: ReadonlySet<string> = new Set(MODEL_SUBTYPE_LABELS);
+
+const RAW: Omit<SubtypeOption, "model">[] = [
   // Current shipped 8 + core tops
   { label: "button-down shirt", slot: "top", group: "tops" },
   { label: "t-shirt", slot: "top", group: "tops" },
@@ -26,7 +53,17 @@ const OPTIONS: SubtypeOption[] = [
   { label: "shorts", slot: "bottom", group: "bottoms" },
   { label: "skirt", slot: "bottom", group: "bottoms" },
   { label: "dress", slot: "dress", group: "dresses" },
-  // Tops
+  // T-162 model classes not in the shipped 8
+  { label: "heel", slot: "shoes", group: "shoes" },
+  { label: "casual shoe", slot: "shoes", group: "shoes" },
+  { label: "sandal", slot: "shoes", group: "shoes" },
+  { label: "sneaker", slot: "shoes", group: "shoes" },
+  { label: "kurta", slot: "top", group: "tops" },
+  { label: "blouse", slot: "top", group: "tops" },
+  { label: "jeans", slot: "bottom", group: "bottoms" },
+  { label: "jacket", slot: "outerwear", group: "outerwear" },
+  { label: "coat", slot: "outerwear", group: "outerwear" },
+  // Extended fashion vocabulary (searchable + free text; not model labels)
   { label: "hoodie", slot: "top", group: "tops" },
   { label: "sweatshirt", slot: "top", group: "tops" },
   { label: "cardigan", slot: "top", group: "tops" },
@@ -40,10 +77,7 @@ const OPTIONS: SubtypeOption[] = [
   { label: "flannel", slot: "top", group: "tops" },
   { label: "chambray", slot: "top", group: "tops" },
   { label: "tunic", slot: "top", group: "tops" },
-  { label: "blouse", slot: "top", group: "tops" },
   { label: "puffer vest", slot: "top", group: "tops" },
-  // Bottoms
-  { label: "jeans", slot: "bottom", group: "bottoms" },
   { label: "skinny jeans", slot: "bottom", group: "bottoms" },
   { label: "bootcut jeans", slot: "bottom", group: "bottoms" },
   { label: "wide-leg pants", slot: "bottom", group: "bottoms" },
@@ -61,7 +95,6 @@ const OPTIONS: SubtypeOption[] = [
   { label: "midi skirt", slot: "bottom", group: "bottoms" },
   { label: "maxi skirt", slot: "bottom", group: "bottoms" },
   { label: "kilt", slot: "bottom", group: "bottoms" },
-  // Dresses
   { label: "wrap dress", slot: "dress", group: "dresses" },
   { label: "slip dress", slot: "dress", group: "dresses" },
   { label: "sundress", slot: "dress", group: "dresses" },
@@ -72,17 +105,13 @@ const OPTIONS: SubtypeOption[] = [
   { label: "kaftan", slot: "dress", group: "dresses" },
   { label: "kimono", slot: "dress", group: "dresses" },
   { label: "saree", slot: "dress", group: "dresses" },
-  // Outerwear
   { label: "blazer", slot: "outerwear", group: "outerwear" },
-  { label: "jacket", slot: "outerwear", group: "outerwear" },
   { label: "bomber", slot: "outerwear", group: "outerwear" },
   { label: "denim jacket", slot: "outerwear", group: "outerwear" },
   { label: "trench coat", slot: "outerwear", group: "outerwear" },
   { label: "parka", slot: "outerwear", group: "outerwear" },
   { label: "puffer", slot: "outerwear", group: "outerwear" },
-  { label: "coat", slot: "outerwear", group: "outerwear" },
   { label: "vest", slot: "outerwear", group: "outerwear" },
-  // Shoes
   { label: "sneakers", slot: "shoes", group: "shoes" },
   { label: "running shoes", slot: "shoes", group: "shoes" },
   { label: "dress shoes", slot: "shoes", group: "shoes" },
@@ -100,7 +129,6 @@ const OPTIONS: SubtypeOption[] = [
   { label: "stilettos", slot: "shoes", group: "shoes" },
   { label: "wedges", slot: "shoes", group: "shoes" },
   { label: "sandals", slot: "shoes", group: "shoes" },
-  // Accessories
   { label: "belt", slot: "accessory", group: "accessories" },
   { label: "hat", slot: "accessory", group: "accessories" },
   { label: "cap", slot: "accessory", group: "accessories" },
@@ -113,31 +141,34 @@ const OPTIONS: SubtypeOption[] = [
   { label: "earrings", slot: "accessory", group: "accessories" },
 ];
 
-export const SUBTYPE_OPTIONS: readonly SubtypeOption[] = OPTIONS;
+export const SUBTYPE_OPTIONS: readonly SubtypeOption[] = RAW.map((o) => ({
+  ...o,
+  model: MODEL_SET.has(o.label),
+}));
 
 export function subtypeHint(o: SubtypeOption): string {
-  return `${o.label} · ${o.group}`;
+  return `${o.label} · ${o.model ? "model" : o.group}`;
 }
 
 export function isKnownSubtype(label: string): boolean {
   const l = label.trim().toLowerCase();
-  return OPTIONS.some((o) => o.label === l);
+  return SUBTYPE_OPTIONS.some((o) => o.label === l);
 }
 
 /**
- * Rank options for a search query. Empty query = slot-matched options first,
- * then the rest (bounded). Query matches exact > prefix > word-prefix >
- * substring, with a small bonus for the current garment slot.
+ * Rank options for a search query. Empty query = slot-matched model classes
+ * first, then slot-matched extended, other model classes, other extended.
+ * Query matches exact > prefix > word-prefix > substring, with a bonus for
+ * the current slot and for T-162 model labels.
  */
 export function searchSubtypes(query: string, slot?: Slot, limit = 14): SubtypeOption[] {
   const q = query.trim().toLowerCase();
   if (!q) {
-    const slotFirst = slot ? OPTIONS.filter((o) => o.slot === slot) : [];
-    const rest = OPTIONS.filter((o) => !slot || o.slot !== slot);
-    return [...slotFirst, ...rest].slice(0, limit);
+    const key = (o: SubtypeOption) => (slot && o.slot === slot ? 0 : 2) + (o.model ? 0 : 1);
+    return [...SUBTYPE_OPTIONS].sort((a, b) => key(a) - key(b)).slice(0, limit);
   }
   const scored: { o: SubtypeOption; rank: number }[] = [];
-  for (const o of OPTIONS) {
+  for (const o of SUBTYPE_OPTIONS) {
     const l = o.label.toLowerCase();
     let rank = 99;
     if (l === q) rank = 0;
@@ -146,6 +177,7 @@ export function searchSubtypes(query: string, slot?: Slot, limit = 14): SubtypeO
     else if (l.includes(q)) rank = 3;
     if (rank === 99) continue;
     if (slot && o.slot === slot) rank -= 0.5;
+    if (o.model) rank -= 0.75;
     scored.push({ o, rank });
   }
   scored.sort((a, b) => a.rank - b.rank || a.o.label.localeCompare(b.o.label));
