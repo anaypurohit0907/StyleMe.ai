@@ -1,0 +1,59 @@
+---
+id: T-175
+title: Re-read / backfill existing items — pre-fix wardrobe rows have NULL embeddings + stale slot/formality/pattern/fit
+status: backlog
+owner: —
+reviewer: Onyx
+priority: high
+depends_on: [T-161, T-169, T-171, T-160]
+files:
+  - apps/mobile/src/app/item/[id].tsx
+  - apps/mobile/src/lib/db.ts
+  - apps/mobile/src/lib/local.ts
+  - apps/mobile/src/lib/retag.ts (new)
+  - apps/mobile/src/lib/backup.ts
+  - tests/t175-retag.yaml
+  - agents/tasks/T-175-retag-backfill-existing-items.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-12-21T17:55Z
+---
+
+## Finding (Rei explore pass #12, 2026-12-21)
+
+The perception fixes shipped today only help items that are (re)captured after them:
+
+- **T-161** (raw 0..1 MobileCLIP input) changes every embedding/probe/zero-shot output.
+- **T-169** added local `embedding` persistence — but only for new saves; existing rows were
+  never stored with an embedding (SQLite had no column before).
+- **T-171** restored pattern/fit zero-shot (plural prompt keys) — old items keep their
+  constant `solid`/`regular` reads.
+- **T-160** register + **T-095/T-141** pair coherence/pair strip are silent without embeddings.
+
+Net effect for any tester/wardrobe created before today (including Anay's existing install):
+pair strip shows nothing, style register never fires, pattern/fit stay wrong constants, and
+there is **no user-facing way to re-read a saved photo**. Item sheet only allows manual edits;
+`photoRef` (cutout/original) is still on device and is sufficient to re-tag offline.
+
+## Proposed fix
+
+1. **New `lib/retag.ts`**: `retagGarment(g)` reads `g.photoRef`, runs
+   `getVisionTagger().tagWithConfidence(photoRef)` (raw 0/1 ONNX + MobileNet heads), builds
+   fresh attrs, then **re-applies `g.corrections`** via `applyCorrections` (T-008/T-135/T-173
+   semantics: user edits survive; stale colorHsv/denim cleared correctly), persists
+   `tagger.lastEmbedding` into `g.embedding`, and `upsertGarment`.
+2. **Item-sheet action** "Re-read photo" (needs Vesper copy gate) with busy/error handling,
+   preserving corrections; disabled/hidden when `photoRef` missing.
+3. **One-time background backfill** (optional, sync-queue style, offline, resumable): re-tag
+   rows with `embedding IS NULL` or `addedAt < T-161 build` on app start/idle; never touch
+   `retired` items without asking; surface progress honestly.
+4. **Guardrails:** re-tag failure keeps old attrs (never blanks); correction diff must not
+   duplicate; backup/restore round-trips the refreshed embedding; no network (photos stay
+   on-device).
+
+## Acceptance
+
+- On an existing pre-fix item, Re-read photo restores a non-null embedding, varied
+  pattern/fit, and corrected slot/formality while preserving all user corrections.
+- Pair strip / register / coherence become live for re-read items.
+- Test Lab rider `tests/t175-retag.yaml`; Vesper copy gate.
