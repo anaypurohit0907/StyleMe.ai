@@ -208,6 +208,8 @@ def arm_polyvore(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
         if not lab or lab not in CLASSES or counts[lab] >= cap:
             continue
         raw = row.get("image")
+        if isinstance(raw, dict):
+            raw = raw.get("bytes")  # polyvore parquet: {bytes, path} struct (dispatch #9 schema fix)
         if raw is None:
             continue
         try:
