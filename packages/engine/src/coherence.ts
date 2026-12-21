@@ -21,6 +21,12 @@ export interface PairCoherenceResult {
   text?: string;
 }
 
+export interface PairCandidate {
+  garment: Garment;
+  /** Symmetric pair-head probability in [0, 1]. */
+  probability: number;
+}
+
 /** Base64 (of raw float32 LE) -> Float32Array, tolerant of absent/odd input. */
 function decodeEmbedding(raw: string | undefined): Float32Array | null {
   if (!raw) return null;
@@ -72,4 +78,40 @@ export function pairCoherence(items: Garment[]): PairCoherenceResult {
     score: mean,
     text: mean >= 0.75 ? "The pieces read as a real outfit." : undefined,
   };
+}
+
+/**
+ * T-169: symmetric pair-head affinity. The logistic weights are not
+ * order-symmetric (e1 and e2 have separate weight blocks), so browse
+ * ranking averages both orientations to make "A pairs with B" == "B pairs
+ * with A".
+ */
+export function pairAffinity(e1: Float32Array, e2: Float32Array): number {
+  return (pairProbability(e1, e2) + pairProbability(e2, e1)) / 2;
+}
+
+/**
+ * T-169: rank the user's own wardrobe against one garment using the
+ * pair-coherence head. Silent without data: returns [] when the base has no
+ * valid embedding or no candidate has one. Excludes the base itself.
+ */
+export function rankPairCandidates(
+  base: Garment,
+  candidates: Garment[],
+  limit = 3,
+): PairCandidate[] {
+  const baseEmb = decodeEmbedding(base.embedding);
+  if (!baseEmb) return [];
+  const scored: PairCandidate[] = [];
+  for (const g of candidates) {
+    if (g.id === base.id) continue;
+    const emb = decodeEmbedding(g.embedding);
+    if (!emb) continue;
+    scored.push({ garment: g, probability: pairAffinity(baseEmb, emb) });
+  }
+  scored.sort(
+    (a, b) =>
+      b.probability - a.probability || a.garment.id.localeCompare(b.garment.id),
+  );
+  return scored.slice(0, Math.max(0, limit));
 }

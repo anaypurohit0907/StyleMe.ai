@@ -38,6 +38,7 @@ import { colorHarmony, isNeutral } from "./color";
 import { registerPenalty } from "./register";
 import { exploreScore, hashSeed, mulberry32, outfitSignature, type SignatureState } from "./explore";
 
+export { pairAffinity, rankPairCandidates, type PairCandidate } from "./coherence";
 export { DEFAULT_WEIGHTS, OCCASION_BANDS };
 export type { EngineWeights } from "./rules";
 export {
