@@ -12,11 +12,12 @@ files:
   - ml/experiments/segment_flywheel.py
   - ml/experiments/pattern_fit_signal_check.py
   - ml/artifacts/pattern_fit_signal_check.json
+  - packages/engine/tests/prompt-groups.test.ts
   - .gitignore
   - agents/tasks/T-171-pattern-fit-zeroshot-dead.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T17:05Z
+updated_at: 2026-12-21T17:25Z
 ---
 
 ## Finding (Viv, T-163 slice 1, 2026-12-21)
@@ -70,3 +71,4 @@ move real mass), so the mechanism works; the pattern/fit prompt sets are the pro
   The 100%-default observation from T-163 slice 1 stands; the cause was a
   lookup bug, not prompt design. Prompt-geometry diagnostics (plan §1) not
   needed unless the post-fix signal check still shows weak discrimination.
+- [2026-12-21 17:25 UTC] Rei: Onyx grant received for caller-key fix + guard test + signal check. Applying `"pattern"`→`"patterns"` / `"fit"`→`"fits"` in mobile `onnx-tagger.ts`, `ml/serve_tagger.py`, `ml/experiments/segment_flywheel.py`; adding `packages/engine/tests/prompt-groups.test.ts` guard (taxonomy group keys + caller key strings + prompt vector count). Signal check remains queued for Colab CPU slot.
