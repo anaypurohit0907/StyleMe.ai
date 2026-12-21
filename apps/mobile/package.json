@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo/ui": "~58.0.27",
     "@sentry/react-native": "~8.28.1",
+    "@shopify/react-native-skia": "2.14.0",
     "@styleme/design": "*",
     "@styleme/engine": "*",
     "@styleme/schema": "*",
