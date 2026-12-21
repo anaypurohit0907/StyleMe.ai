@@ -34,6 +34,7 @@ import json
 import os
 import random
 import re
+import sys
 
 IMG = 224
 MIN_TRAIN = 500
@@ -274,9 +275,14 @@ def arm_fpi(by_class: dict[str, list], cap: int = CAP_PER_CLASS) -> int:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--selftest", action="store_true")
-    args = ap.parse_args()
+    # Exec-channel safe: `colab exec` runs this in the IPython kernel where
+    # sys.argv carries kernel flags — argparse would exit(2). Detect and skip.
+    if "IPython" in sys.modules:
+        args = argparse.Namespace(selftest=False)
+    else:
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--selftest", action="store_true")
+        args = ap.parse_args()
 
     if args.selftest:
         assert poly_label("t-shirt dress") == "dress"
