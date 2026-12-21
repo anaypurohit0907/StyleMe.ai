@@ -66,6 +66,18 @@ function occasionWords(occasion: Occasion): string {
   return occasion.replace(/-/g, " ");
 }
 
+/** Family phrase for notes that read "for the beach / the gym / …". */
+function occasionNotePhrase(occasion: Occasion): string {
+  const family = occasionFamily(occasion);
+  if (family === "beach") return "the beach";
+  if (family === "gym") return "the gym";
+  if (family === "office") return "the office";
+  if (family === "date") return "a date";
+  if (family === "party") return "a party";
+  if (family === "errands") return "errands";
+  return "casual";
+}
+
 // ---------------------------------------------------------------------------
 // 1. Completeness (hard)
 // ---------------------------------------------------------------------------
@@ -488,7 +500,7 @@ export const weatherRule: Rule = (items, rc) => {
     tempC < 26
   ) {
     s -= 0.2;
-    notes.push(`long or covered pieces for ${occasionWords(rc.context.occasion)}`);
+    notes.push(`long or covered pieces for ${occasionNotePhrase(rc.context.occasion)}`);
   }
   if (tempC < 13 && croppedBody > 0) {
     s -= 0.15;
