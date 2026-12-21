@@ -46,7 +46,7 @@ export async function retagGarment(g: Garment): Promise<RetagResult> {
     }
     // Capture before anything else can tag() and clear it.
     const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding;
-    const attrs = applyCorrections(tagged.attrs, g.corrections);
+    const attrs = applyCorrections(freshAttrs, g.corrections);
     const changed = JSON.stringify(attrs) !== JSON.stringify(g.attrs) || (embedding ?? null) !== (g.embedding ?? null);
     if (!changed) return { ok: true, changed: false };
     await upsertGarment({ ...g, attrs, ...(embedding ? { embedding } : {}) });

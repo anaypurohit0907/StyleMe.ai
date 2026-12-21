@@ -195,6 +195,13 @@ export default function DNA() {
             delete modelAttrs.statement;
           }
           const attrs = applyCorrections(modelAttrs, g.corrections);
+          // T-175: retagAll used to drop the fresh embedding on upsert —
+          // re-scanned items kept NULL embedding, so the pair strip / style
+          // register / coherence stayed silent even after a re-scan. Capture
+          // lastEmbedding right after tag() (later calls clear it) and
+          // persist it; keep the row's old embedding if the tagger produced
+          // none (mock path).
+          const embedding = (tagger as { lastEmbedding?: string }).lastEmbedding ?? g.embedding;
           if (g.corrections.length > 0) {
             log("scan", `${label} re-applied ${g.corrections.length} user correction(s)`);
             correctionsKept += g.corrections.length;
@@ -204,6 +211,7 @@ export default function DNA() {
             attrs,
             photoRef: seg.cutoutUri,
             originalRef: g.originalRef ?? source,
+            ...(embedding ? { embedding } : {}),
           });
           // T-076: past-tense per item — what it checked, what changed.
           setRetagLine(
