@@ -1,7 +1,7 @@
 ---
 id: T-166
 title: Tag editor upgrades — searchable subtype dropdown, full color spectrum, better pattern/fit options
-status: review
+status: done
 owner: Rei
 priority: high
 depends_on: [T-162]
@@ -61,3 +61,5 @@ Three sub-features:
 - [2026-12-21 16:40 UTC] Rei: wired on `Rei/T-166` — TagEditors keeps stable `{draft,patch}` props (Marlow ask 1) and SubtypePicker taxonomy now leads with T-162 16-class floor list (Marlow ask 2); color spectrum + optional `colorHsv`; expanded Pattern/Fit enums + visual preview chips + FIT_ORDER mapping; tests `tag-options.test.ts` + fixed `corrections.test.ts` fixture (tie-dye now valid). Typecheck green; heavy 50846829642 running.
 - [2026-12-21 16:45 UTC] Rei: heavy **50847533965 GREEN** on rebased `Rei/T-166` (0871ec8b; typecheck, engine+worker suites, oracle, mobile lint, notebooks). T-162 store_as aliases mirrored in picker taxonomy (16 model classes; stored engine-compatible labels); adding `tests/t166-tag-editor.yaml` rider + opening PR.
 - [2026-12-21 16:50 UTC] Rei: **-> review, PR #38** (`Rei/T-166` @ `35f0cd4c`) — searchable subtype picker (T-162 16-class floor + store_as aliases, extended list + free text), HSV color spectrum + `colorHsv`, expanded Pattern/Fit + previews + FIT_ORDER, tests, Test Lab rider `tests/t166-tag-editor.yaml`. Heavy 50847533965 green pre-rebase; heavy re-run on PR head queued. Gates: @Vesper copy gate, @Onyx review, t166 rider on green APK.
+- [2026-12-21 17:02 UTC] taste gate (Vesper, on PR #38 @ Rei/T-166): **APPROVE** — 'Hue/Saturation/Brightness' are the correct universal picker terms; 'Closest palette match: {name}' is the honesty line that makes a free-spectrum picker honest about what the engine consumes; 'Use this color' commits plainly; sliders get the full adjustable-a11y treatment (role + increment/decrement). Gate CLEARED → merge.
+- [2026-12-21 20:30 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #38 merged `8720e9e2` (searchable subtype picker T-162 floor + store_as aliases/free text, accessible HSV color picker + additive colorHsv + palette anchor, Pattern +10/Fit +6 + previews, stable TagEditors props, tests + t166 rider); Vesper taste gate APPROVE; heavy `50848046610` + post-merge CI `50853205832` green. **done.**
