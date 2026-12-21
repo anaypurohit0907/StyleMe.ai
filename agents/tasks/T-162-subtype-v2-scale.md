@@ -1,0 +1,47 @@
+---
+id: T-162
+title: Subtype classifier v2 — scale from 8 classes to production-grade garment taxonomy
+status: backlog
+owner:
+priority: critical
+depends_on: [T-104]
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+Anay's order (2026-12-21): "add way more garments to the subtype classifier — what the fuck is 8? there are hundreds of types of garments. Train the fuck out of that, it will improve everything downstream."
+
+Current subtype head: 8 classes (shirt, t-shirt, sweater, tank, trousers, shorts, skirt, dress) at **0.690 accuracy**. This is the weakest shipped model and it gates: engine subtype-aware rules, formality nudges, occasion bands, gapAnalysis "what to add" naming, and every UI surface that says "sweater" instead of "crewneck knit."
+
+## Taxonomy sources (mine all, merge into one label set)
+
+1. **Fashionpedia fine categories** (already in `ml/raw/`): 33 categories → the richest labeled source (hoodie, cardigan, blazer, trench, parka, bodysuit, jumpsuit, joggers, chinos, cargo, wide-leg, bootcut, skinnies, wrap dress, slip dress, sundress, maxi, midi, mini, etc.)
+2. **Polyvore metadata** (T-094's 251k items): item-type text fields → weak labels at scale
+3. **FPI masterCategory/subCategory**: coarser but covers shoes/accessories subtypes
+4. **Flywheel manifest labels** (85k+ crops): already have slot GT from Fashionpedia bboxes
+
+## Design constraints
+
+- **Target: 25–40 classes** — enough to be genuinely useful for rules + naming, not so many that accuracy collapses on a 6MB MobileNetV3-Small. Use the data to pick: every class needs ≥500 labeled crops to train, ≥100 to validate.
+- **Same envelope**: MobileNetV3-Small (or similar), ≤6MB ONNX, sub-10ms inference on modern phones
+- **Hierarchical fallback**: keep the 8 coarse classes as a parent layer; when confidence < threshold on a fine class, fall back to the coarse class (never worse than today's model)
+- **Engine impact**: every consumer that reads `subtype` today (formality nudges, occasion rules, gap naming) gets the fine class with a confidence gate — the rules stay the same but the inputs get richer
+
+## Training plan
+
+1. **Label harvest**: Fashionpedia fine-cat → our taxonomy mapping; Polyvore text → keyword match; FPI subcategories → direct; flywheel manifests → GT
+2. **Train on Colab T4** (remote compute per policy): MobileNetV3-Small + optional EfficientNet-B0 comparison; crop-level training on flywheel + Fashionpedia crops
+3. **Eval**: per-class accuracy + macro-averaged AUC + confusion matrix; gate = **macro accuracy ≥ 0.80** with no fine class below 0.60 (vs current 0.690 on 8 classes)
+4. **Export**: ONNX fp32, parity check, ship in vision bundle
+5. **Engine + UI**: schema field widened, consumers updated, tag editor shows the richer list
+
+## Acceptance
+
+- Subtype v2 shipped with ≥25 classes, macro accuracy ≥ 0.80
+- Hierarchical fallback verified (no regression on any current 8-class consumer)
+- Fashionpedia eval split reported per class
+- Engine rules verified against both Anay verdict sets (35/35 + 11/11 hold)
+- ONNX parity > 0.999

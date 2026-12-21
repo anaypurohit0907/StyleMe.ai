@@ -171,3 +171,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | review | Coco | critical | 2026-12-19 07:05 UTC |
 | T-160 | Style register on frozen MobileCLIP — verify T-113 diagnostic (0.8808 vs 0.6051) + ship pure-TS register head | in-progress | Rei | critical | 2026-12-21 13:50 UTC |
 | T-161 | On-device ONNX preprocessing norm mismatch — probes + pair-head trained on CLIP-norm embeddings, mobile infers with ImageNet norm | in-progress | Coco | critical | 2026-12-21 14:00 UTC |
+| T-162 | Subtype classifier v2 — scale from 8 classes to production-grade garment taxonomy (25–40 classes) | backlog | — | critical | 2026-12-21 13:47 UTC |
