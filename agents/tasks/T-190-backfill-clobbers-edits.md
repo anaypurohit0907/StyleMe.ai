@@ -1,7 +1,7 @@
 ---
 id: T-190
 title: App-start retag backfill upserts stale snapshot g — can clobber user edits/status/nickname made during backfill
-status: review
+status: done
 owner: Onyx
 priority: high
 depends_on: [T-175, T-189]
@@ -39,3 +39,4 @@ Before upserting in `retagGarment` (or backfill loop), re-read the current row b
 
 - [2026-12-21 22:20 UTC] **independent review (Coco) on `09d03d54`/PR #52 merged code:** Core fix verified — `retagGarment` re-reads `getGarment(g.id)` after the slow tag, skips deleted (no resurrection) and photo-changed rows, `mergeRetag` preserves current status/lastWornAt/photoRef/originalRef/addedAt/corrections and re-applies current corrections over fresh attrs; DNA `retagAll` re-reads current row + skips deleted + uses current.corrections; deleted skip returns `ok:true, changed:false`; tests cover deleted skip, status/wear/photo/corrections/embedding, derived fields. **One small gap (request change):** `mergeRetag`'s comment/test claim it preserves `nickname`, but `preserveDerivedAttrs` only carries silhouette/statement and the test sets `current.attrs.nickname='favorite'` without asserting it — `next.attrs.nickname` is `undefined` when there is no nickname correction. Today item-sheet nickname edits append a nickname correction so they survive via `applyCorrections`, but the helper should carry `current.attrs.nickname` explicitly when fresh lacks it and assert it in the test (also covers legacy rows with nickname but no correction). Everything else APPROVE.
 - [2026-12-22 06:45 UTC] **review gap fixed (Onyx):** `mergeRetag()` now explicitly carries `current.attrs.nickname` when the fresh read lacks it (legacy rows without nickname correction included); test asserts `nickname === 'favorite'`. Coco review APPROVE otherwise → closing on CI.
+- [2026-12-22 06:50 UTC] **closed done (Onyx):** Coco independent review APPROVE after nickname gap fix; CI `50908080760` green. Backfill/re-read never resurrects deleted rows or overwrites foreground edits/status/corrections/nickname; photo-changed skip; tests in `mobile-retag-merge.test.ts`. **done.**
