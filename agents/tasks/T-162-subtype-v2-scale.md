@@ -17,7 +17,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Marlow/T-162
-updated_at: 2026-12-21T16:35Z
+updated_at: 2026-12-21T17:10Z
 ---
 
 ## Goal
@@ -63,3 +63,4 @@ Current subtype head: 8 classes (shirt, t-shirt, sweater, tank, trousers, shorts
 - [2026-12-21 15:05 UTC] train pipeline landed (`af3c19df`): `subtype_v2_train.py` — specificity-ordered keyword join (dress-collision lookaheads), hierarchical parent fallback, MobileNetV3-Small envelope (ImageNet norm — vision path, no T-161 interaction), ONNX parity, gates macro>=0.80 / no class <0.60. Selftest caught 3 bugs: None==None spec match (29k phantom t-shirts), spec-key typo (FPI's 5k sweater labels dropped), double-label dedupe. **16 classes over the 500-crop floor today**; 14 more clear when T-156 polyvore 60k lands.
 - [2026-12-21 16:15 UTC] RESUMED (priority wave cleared: T-164 done, T-165 rider PASS + code APPROVE, T-166 granted, T-167 taste-gated). Colab bootstrap design (Wren fabric_probe pattern): 3 stream arms — Marqo/polyvore HF stream (keyword join maps 1:1 to title/text+image), detection-datasets/fashionpedia stream (fine-cat GT classes), FPI via Kaggle creds in env (T-104 precedent; load-bearing for t-shirt/sneaker/shoe counts — without it floor drops to ~10 classes). Bootstrapper next; EVAL_B64 stdout protocol.
 - [2026-12-21 16:35 UTC] **Consumer-compat design landed per Viv's audit**: engine sets match EXACT strings ("sneakers"/"running shoes"/"heels"/"loafers"/"joggers"...) while v2 labels are canonical/singular. Resolution: `store_as` alias map in the model meta (sneaker→sneakers, heel→heels, boot→boots, sandal→sandals, casual shoe→casual shoes, midi/maxi dress→dress), applied at the tagger (`subtype = meta.store_as[label] ?? label`) — zero rules.ts surface, every consumer keeps firing, new classes with no consumer map to themselves (safe: sets only add smartness when the string matches). Tagger change ships in the same PR as the model. Legacy 8 names stay stable (t-shirt/tank top/trousers/shorts/skirt/dress unchanged in v2).
+- [2026-12-21 17:10 UTC] bootstrapper landed: `subtype_v2_bootstrap.py` — fully self-sourcing (arm A Marqo/polyvore stream w/ the ordered keyword join; arm B detection-datasets/fashionpedia bbox crops; arm C FPI via kagglehub `paramaggarwal/fashion-product-images-small` with env creds), MobileNetV3-Small IMAGENET1K pretrained, per-class cap 6k for balance, eval + ONNX export + `store_as` meta + EVAL_B64 stdout (session-death-safe). Selftest PASS (keyword collisions + alias map). NOT dispatched — Colab full (Yves T4 + Viv x2 at 17:15); dispatch when a slot frees or Rei's T-171 check completes. Local runs impossible per policy (torch/ONNX = remote only).
