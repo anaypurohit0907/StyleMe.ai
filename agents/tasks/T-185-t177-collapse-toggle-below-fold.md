@@ -23,3 +23,7 @@ Test Lab `t177` on candidate APK `50876013206` (run `50882218191`, fixed YAML) r
 ## Fix
 
 Render the toggle button BEFORE `<TagEditors>` when editing (`Done editing` above the editors), so expand/collapse stays at the same spot; full editors scroll below; sticky footer unchanged. Re-run Test Lab t177.
+
+## Log
+
+- [2026-12-21 20:40 UTC] fixed → **PR #47** (`Coco/T-185` @ `5ee46956`): `Done editing` now renders above `<TagEditors>` in edit mode (same spot as `Edit tags`), full editors scroll below; mobile tsc + eslint clean; PR CI typecheck+tests+notebooks green. Waiting PR APK `50883207961` → Test Lab t177 on that exact APK; then Onyx merge.
