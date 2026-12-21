@@ -1,8 +1,8 @@
 ---
 id: T-183
 title: Worn-crop slot collapse + label parity — retrain slot head on 121k GT worn crops; align flywheel/serve_tagger to shipped background_aug head
-status: backlog
-owner: —
+status: in-progress
+owner: Yves
 reviewer: Onyx
 priority: high
 depends_on: [T-156, T-163]
@@ -13,7 +13,8 @@ files:
   - agents/tasks/T-183-worn-slot-head-retrain.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-21T19:45Z
+branch: Yves/T-183
+updated_at: 2026-12-21T19:50Z
 ---
 
 ## Why (finding, Yves 2026-12-21)
@@ -31,3 +32,4 @@ flywheel relabel + `serve_tagger.py` use `slot_product_mobilenet.onnx`
 1. **Parity fix (small)**: load `slot_background_aug.onnx` in `segment_flywheel.py` + `serve_tagger.py` (add artifact to bundle / ml/artifacts); verify flat-lay parity vs shipped.
 2. **Worn-robust retrain**: slot head on 121,207 GT-labeled worn crops (fashionpedia-train) + 39,494 FPI + T-009 bed/floor background augmentation — target worn recall > flat-lay baseline without losing FPI accuracy (Colab T4, T-009 recipe).
 3. Keep `gt_slot` as the supervised label for worn sources; tagger slot fields remain the audit queue.
+- [2026-12-21 19:50 UTC] claimed (Yves, no-idle). Part 1 parity fix now; part 2 retrain script adapted from T-009 recipe on 121k worn GT + 39.5k FPI; Colab run when a T4 slot frees.

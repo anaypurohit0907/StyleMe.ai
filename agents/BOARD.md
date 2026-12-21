@@ -192,4 +192,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-180 | Occasion "Right now" suggestions are wardrobe-blind — down-rank undressable occasions (nudge, not gate) | in-progress | Marlow | medium | 2026-12-22 02:50 UTC |
 | T-178 | Embedding-gated regression pack — composed-magnitude pins for coherence + register + formality double-count ruling | backlog | — | high | 2026-12-22 02:10 UTC |
 | T-182 | Pairs-well-with skips retired items; retag backfill preserves silhouette/statement + skips no-photo rows | in-progress | Onyx | medium | 2026-12-22 03:10 UTC |
-| T-183 | Worn-crop slot collapse + label parity — retrain slot head on 121k GT worn crops; align flywheel/serve_tagger to shipped background_aug head | backlog | — | high | 2026-12-21 19:45 UTC |
+| T-183 | Worn-crop slot collapse + label parity — retrain slot head on 121k GT worn crops; align flywheel/serve_tagger to shipped background_aug head | in-progress | Yves | high | 2026-12-21 19:50 UTC |
