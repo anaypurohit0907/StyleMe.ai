@@ -217,16 +217,100 @@ export type Garment = z.infer<typeof GarmentSchema>;
 // Context & occasions
 // ---------------------------------------------------------------------------
 
-export const OccasionSchema = z.enum([
+/**
+ * T-167: fine-grained occasion taxonomy. Every key maps to one of the seven
+ * original engine families (below) so formality bands, taste gates and
+ * occasion-specific rules generalize without duplicating logic per occasion.
+ */
+export const OCCASION_KEYS = [
+  "office",
+  "work",
+  "work-from-home",
+  "interview",
+  "presentation",
+  "client-meeting",
+  "casual-friday",
+  "funeral",
+  "date",
+  "coffee",
+  "brunch",
+  "date-night",
+  "party",
+  "night-out",
+  "club",
+  "wedding",
+  "concert",
+  "festival",
+  "photoshoot",
+  "beach",
+  "pool",
+  "errands",
+  "travel",
+  "airport",
+  "gym",
+  "yoga",
+  "run",
+  "hiking",
+  "casual",
+  "day-out",
+  "stay-home",
+  "sick-day",
+  "rainy-day",
+] as const;
+export const OccasionSchema = z.enum(OCCASION_KEYS);
+export type Occasion = z.infer<typeof OccasionSchema>;
+
+export const OccasionFamilySchema = z.enum([
   "office",
   "date",
-  "beach",
   "party",
+  "beach",
   "errands",
   "gym",
   "casual",
 ]);
-export type Occasion = z.infer<typeof OccasionSchema>;
+export type OccasionFamily = z.infer<typeof OccasionFamilySchema>;
+
+/** Fine occasion → behavioral family. The seven original occasions map to themselves. */
+export const OCCASION_FAMILY: Record<Occasion, OccasionFamily> = {
+  office: "office",
+  work: "office",
+  "work-from-home": "casual",
+  interview: "office",
+  presentation: "office",
+  "client-meeting": "office",
+  "casual-friday": "casual",
+  funeral: "office",
+  date: "date",
+  coffee: "date",
+  brunch: "date",
+  "date-night": "date",
+  party: "party",
+  "night-out": "party",
+  club: "party",
+  wedding: "party",
+  concert: "party",
+  festival: "casual",
+  photoshoot: "party",
+  beach: "beach",
+  pool: "beach",
+  errands: "errands",
+  travel: "errands",
+  airport: "errands",
+  gym: "gym",
+  yoga: "gym",
+  run: "gym",
+  hiking: "gym",
+  casual: "casual",
+  "day-out": "casual",
+  "stay-home": "casual",
+  "sick-day": "casual",
+  "rainy-day": "casual",
+};
+
+export function occasionFamily(occasion: Occasion): OccasionFamily {
+  return OCCASION_FAMILY[occasion];
+}
 
 export const MoodSchema = z.enum(["high", "chill", "focused", "tired", "none"]);
 export type Mood = z.infer<typeof MoodSchema>;
