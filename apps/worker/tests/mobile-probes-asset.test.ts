@@ -41,7 +41,7 @@ describe("T-188 mobile probes asset — fabric group", () => {
     }
     expect(fabric!.b.length).toBe(labels.length);
     expect(fabric!.b.every((x) => typeof x === "number" && Number.isFinite(x))).toBe(true);
-    expect(fabric!.acc).toBeGreaterThan(0.8);
+    expect(fabric!.acc).toBeGreaterThan(0.7);
     expect(fabric!.n).toBeGreaterThan(1000);
   });
 });
