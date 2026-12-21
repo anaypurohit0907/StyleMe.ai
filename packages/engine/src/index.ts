@@ -432,6 +432,31 @@ export {
   type MaskQuality,
   type MaskQualityStats,
 } from "./mask";
+export {
+  BRUSH_L,
+  BRUSH_M,
+  BRUSH_S,
+  MASK_EDITOR_SIZE,
+  SNAP_BAND_HIGH,
+  SNAP_BAND_LOW,
+  SNAP_RADIUS,
+  SOBEL_TAU_DEFAULT,
+  UNDO_CAP,
+  buildEdgeSet,
+  boundaryFidelity,
+  edgeSensitivity,
+  gridStats,
+  snapToEdge,
+  sobelMagnitude,
+  stampStroke,
+  UndoStack,
+  type BoundaryFidelity,
+  type EdgeSet,
+  type GridStats,
+  type MaskPolarity,
+  type SensitivityRow,
+  type SnapPoint,
+} from "./mask-editor";
 export { base64ToBytes, bytesToBase64, createStoredZip, readStoredZip, type ZipEntry } from "./zip";
 export { TUNABLES, type EngineTunables } from "./tunables";
 export { coverageLength, type CoverageLengthRead, type LengthBand } from "./silhouette";

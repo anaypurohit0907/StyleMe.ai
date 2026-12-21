@@ -12,7 +12,7 @@ import { Directory, File, Paths } from "expo-file-system";
 import { manipulateAsync, SaveFormat } from "expo-image-manipulator";
 import jpeg from "jpeg-js";
 import type { InferenceSession } from "onnxruntime-react-native";
-import { cleanMask, isoperimetricRatio, maskQuality } from "@styleme/engine";
+import { cleanMask, gridStats, isoperimetricRatio, maskQuality } from "@styleme/engine";
 import { encodePngRgba } from "./png";
 import { errorText, log, logWarn, withTimeout } from "./pipeline-log";
 
@@ -316,6 +316,61 @@ async function buildCutout(
   await withTimeout(writeBytes(`${id}.png`, png), WRITE_TIMEOUT, "write cutout png");
   log("cutout", `png written (${Date.now() - writePngStart}ms) ${shortUri(cutoutUri)}`);
   return cutoutUri;
+}
+
+export interface EditComposited {
+  /** New transparent PNG cutout (same id as the model's — overwrite). */
+  cutoutUri: string;
+  /** Fraction of pixels the edited mask kept. */
+  coverage: number;
+  silhouette: SilhouetteProfile | null;
+  /** T-155 gate on the edited mask (consumers may still show a gate note). */
+  fragmented: boolean;
+  qualityScore: number;
+  /** Prepared (≤1024px) photo dimensions the mask was applied to. */
+  width: number;
+  height: number;
+}
+
+/**
+ * T-168b: freehand edit save path. Upsamples the user-edited 320x320 grid
+ * with the model path's exact resizeMask op and runs the shared maskStats
+ * pass, so edit-save semantics can't drift from the model semantics
+ * (coverage/silhouette/quality computed identically). User edits are
+ * authoritative — no cleanMask rejection here.
+ */
+export async function recompositeFromMask(uri: string, grid: Uint8Array, id: string): Promise<EditComposited> {
+  const start = Date.now();
+  const img = await prepare(uri);
+  const { data, width, height } = img;
+
+  const plane = SEG_SIZE * SEG_SIZE;
+  if (grid.length !== plane) {
+    throw new Error(`edit grid is ${grid.length} cells, expected ${plane}`);
+  }
+  const gridF = new Float32Array(plane);
+  for (let i = 0; i < plane; i++) gridF[i] = grid[i] ?? 0;
+  const full = resizeMask(gridF, SEG_SIZE, width, height);
+
+  // Component census on the 320² grid — same space cleanMask counts in, so
+  // maskStats' fragmentation inputs stay comparable with the model path.
+  const gs = gridStats(grid, SEG_SIZE);
+  const st = maskStats(full, width, height, gs.keptComponents, gs.keptArea, gs.primaryArea);
+  if (st.coverage <= 0) {
+    throw new Error("The cutout is empty — undo your last strokes and try again.");
+  }
+
+  const cutoutUri = await buildCutout(data, width, height, full, id);
+  log("cutout", `edit re-composite ${id} done (${Date.now() - start}ms) cov=${st.coverage.toFixed(3)}`);
+  return {
+    cutoutUri,
+    coverage: st.coverage,
+    silhouette: st.silhouette,
+    fragmented: st.fragmented,
+    qualityScore: st.qualityScore,
+    width,
+    height,
+  };
 }
 
 export async function segmentGarment(uri: string, id: string): Promise<CutoutResult> {
