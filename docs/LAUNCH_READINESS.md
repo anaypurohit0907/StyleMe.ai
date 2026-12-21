@@ -28,6 +28,11 @@ sha256 `b7913161…`, 195,730,170 B, published 20:37Z), with signed AAB in
   only (no user-facing freehand crop yet; slices b/c/d pending)
 - **Tester-facing release page** (T-158) — value pitch, screenshots,
   sideload steps (the conversion front-door for this wave)
+- **Post-`50876013206` additions now also live:** fabric probe
+  **GO 0.9477 AUC** (strongest zero-shot signal in the project, T-174),
+  T-175 retag wiring (re-read/backfill existing items), T-179/T-182/T-185/
+  T-187 (review-card and editor polish), and the merged T-178
+  register-variance consumer once it clears review
 - **Deletion sync** (T-125), **silhouette profile** (T-115), continuous
   colorimetry (T-112), weather-rule pins, ~25 merged tasks total.
 
