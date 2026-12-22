@@ -134,18 +134,21 @@ export default function Today() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    setPickedSigs([]);
-    setFirstPickSig(null);
-    claimedRef.current = new Set();
     setError(false);
     try {
-      // T-199: restore today's picks — the confirmation and the "Picked"
-      // buttons survive refocus / shuffle / occasion reloads.
+      // T-199/T-223: restore today's picks FIRST — the confirmation and the
+      // "Picked" buttons survive refocus / shuffle / occasion reloads, and
+      // claimedRef never empties while a same-day pick exists (no refocus-tap
+      // double-record window). Clear only when there is no same-day record.
       const stored = parseLastPick(await metaGet("lastPick"));
       if (stored && stored.date === dateKey()) {
         setPickedSigs(stored.sigs);
         setFirstPickSig(stored.firstSig);
         claimedRef.current = new Set(stored.sigs);
+      } else {
+        setPickedSigs([]);
+        setFirstPickSig(null);
+        claimedRef.current = new Set();
       }
       const all = await listGarments();
       const free = all.filter((g) => g.status === "available");
