@@ -1,7 +1,7 @@
 ---
 id: T-168
 title: Freehand cropping — user-adjustable cutout boundary (plan for next release)
-status: in-progress
+status: done
 owner: Viv
 priority: medium
 depends_on: [T-163]
@@ -236,3 +236,4 @@ etp 320² prob grid, user-edited 320² mask) pair as 8-bit gray PNG b64 —
   0 warnings in touched files. CI: typecheck+tests + notebooks PASS;
   arm64 build running. Review @Onyx. T-168 complete on d-merge — no
   further slices.
+- [2026-12-22 02:55 UTC] **T-168d merged (Onyx):** PR #62 merged `9d1e6e02` (arm64 build green after transient packageRelease rerun; post-merge CI `50958060162`); mask-correction flywheel complete (schema + queue kind/delete-GC + worker route/migration 0007 + 8 tests + harvest script, masks only). **T-168 all slices a/b/c/d DONE.**
