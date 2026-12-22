@@ -29,3 +29,7 @@ Rewrite rider to 5 steps with explicit scroll hints and visible anchors:
 5. Scroll to bottom, tap "Save tags" (returns back), reopen item; verify the top summary caption line shows "plaid", "tailored", "sneakers".
 
 No app behavior change; rerun t166 on APK `50932869564` after merge.
+
+## Log
+
+- [2026-12-22 01:55 UTC] fixed → **PR #60** (`Coco/T-196` @ `cf7a10cb`): t166 rewritten to 5 steps with scroll hints + visible anchors (initial editors scroll-in, subtype sne search, color picker panel+caption, plaid/tailored chips, Save tags → reopen top summary line shows plaid/tailored/sneakers). YAML valid. Rerun t166 on APK `50932869564` after merge.
