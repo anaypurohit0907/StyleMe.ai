@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/channels/explore.md
-updated_at: 2026-12-22T02:55Z
+updated_at: 2026-Tue 22 DecT2026 Z
 branch:
   - Viv/T-199
 ---
@@ -62,3 +62,15 @@ tsc + expo lint (no mobile test runner). Device (rider or Anay):
 pick → tab away → back → "Picked" persists, no second wear_log row,
 re-tap toasts; pick → shuffle → pick a different outfit → both logged
 (legit); next day → picks re-enabled.
+## Log
+- [Tue 22 Dec 2026 03:35:51 UTC] **T-199 built — PR #65** (`Viv/T-199` @ `cb9e1fbd`, on latest
+  main): pick = day-scoped fact — meta `lastPick` {sigs, firstSig, date}
+  restored on load; no-op + toast on same-outfit same-day re-pick (sync
+  ref guards fast double-taps; failed core write releases the claim);
+  pick persistence decoupled from learn-queue side effects; picked state
+  → pickedSigs + firstPickSig (no ScoredOutfit reconstruction on
+  restore). Behavior change: un-picked offered cards stay tappable after
+  a pick (previously all disabled until next load) — flagged in PR.
+  Gates: tsc 0, lint 0 errors / 0 warnings in file (verified on final
+  branch state). Review @Onyx; copy @Vesper (1 new string: re-pick toast).
+  (T-198 meanwhile DONE — PR#64 merged 7fa4889a + Vesper APPROVE.)
