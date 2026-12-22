@@ -63,7 +63,7 @@ CLASSES: dict[str, tuple[str, dict[str, str]]] = {
     "blouse": ("button-down shirt", {}),
     "jeans": ("trousers", {}),
     "boot": ("shoes", {}),
-    "cardigan": ("sweater", {}),
+
     "tank top": ("tank top", {}),
     "hoodie": ("sweater", {}),
     "turtleneck": ("sweater", {}),
@@ -93,7 +93,7 @@ POLY_ORDERED: list[tuple[str, str]] = [
     ("blouse", r"blouse(?! dress)"),
     ("turtleneck", r"turtleneck(?! dress)"),
     ("hoodie", r"hoodie"),
-    ("cardigan", r"cardigan"),
+    ("sweater", r"cardigan(?! dress)"),  # T-162 merge: cardigan keyword items train as sweater
     ("blazer", r"blazer(?! dress)"),
     ("sweater", r"sweater(?! dress)"),
     ("trench", r"trench"),
