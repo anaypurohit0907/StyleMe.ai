@@ -417,17 +417,7 @@ export function MaskEditor({
       </View>
 
       <View style={s.canvasWrap}>
-        <View
-          collapsable={false}
-          style={s.canvas}
-          onStartShouldSetResponder={() => true}
-          onMoveShouldSetResponder={() => true}
-          onResponderTerminationRequest={() => false}
-          onResponderGrant={onGrant}
-          onResponderMove={onMove}
-          onResponderRelease={onEnd}
-          onResponderTerminate={onEnd}>
-          <Canvas ref={canvasRef} style={s.canvas} pointerEvents="none">
+        <Canvas ref={canvasRef} style={s.canvas}>
             {photo ? (
               <SkiaImage image={photo} x={rx} y={ry} width={imgW} height={imgH} />
             ) : null}
@@ -450,8 +440,18 @@ export function MaskEditor({
             {peeking && peekImg ? (
               <SkiaImage image={peekImg} x={rx} y={ry} width={imgW} height={imgH} />
             ) : null}
-          </Canvas>
-        </View>
+        </Canvas>
+        <View
+          collapsable={false}
+          style={StyleSheet.absoluteFill}
+          onStartShouldSetResponder={() => true}
+          onMoveShouldSetResponder={() => true}
+          onResponderTerminationRequest={() => false}
+          onResponderGrant={onGrant}
+          onResponderMove={onMove}
+          onResponderRelease={onEnd}
+          onResponderTerminate={onEnd}
+        />
         <View style={[s.hint, { backgroundColor: t.surfaceAlt }]} pointerEvents="none">
           <Caption>{hint}</Caption>
         </View>
