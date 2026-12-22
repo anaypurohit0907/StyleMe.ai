@@ -2,7 +2,7 @@
 id: T-214
 title: Cutout model fails on non-white backgrounds — works on white, fails everywhere else
 status: backlog
-owner: Yves
+owner: Rei
 priority: critical
 depends_on: []
 files:
