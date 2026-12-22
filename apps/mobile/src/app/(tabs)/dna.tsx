@@ -35,7 +35,7 @@ import { applyCorrections } from "@styleme/schema/corrections";
 import { bumpFunnel, getFunnel, getGarment, listGarments, metaGet, metaSet, upsertGarment, type FunnelEvent } from "@/lib/db";
 import { getTaggerHealth, getVisionTagger, setVisionTagger } from "@/lib/vision";
 import { segmentGarment } from "@/lib/segment";
-import { errorText, log, logError, withTimeout } from "@/lib/pipeline-log";
+import { errorText, log, logError, logWarn, withTimeout } from "@/lib/pipeline-log";
 import {
   currentSurpriseVariant,
   setThemePreference,
@@ -285,6 +285,14 @@ export default function Settings() {
 
   async function retagAll() {
     if (retagging) return;
+    // T-234: a degraded tagger (T-207) would overwrite real model tags with
+    // placeholder tags — refuse and keep the honest existing status line.
+    const health = getTaggerHealth();
+    if (health.degraded && health.name !== "mock") {
+      logWarn("scan", "re-scan blocked: tagger degraded (placeholder fallback active)");
+      setRetagLine("On-device model failed — using placeholder tags.");
+      return;
+    }
     cancelRef.current = false;
     setRetagging(true);
     setRetagLine("");
@@ -749,6 +757,7 @@ export default function Settings() {
               variant="ghost"
               onPress={() => void retagAll()}
               loading={retagging}
+              disabled={taggerHealth.degraded && taggerHealth.name !== "mock"}
             />
             {retagging && <Btn label="Cancel scan" variant="ghost" onPress={cancelRetag} />}
             <Caption>Applies the latest on-device model to clothes you already added.</Caption>
