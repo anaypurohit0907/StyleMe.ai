@@ -1,16 +1,18 @@
 # Launch readiness — the one-tap package (for Anay)
 
-**State as of 2026-12-22 05:15 UTC:** `apk-latest` now serves the verified build
-from run **`50887364856`** (head `80b91641`; sha256 `b7913161…`, 195,730,170 B;
-published 20:37Z via `publish.yml`). Includes T-161 raw 0..1 fix, T-179/T-180/
-T-182, T-185/T-187 compact-review fixes, and T-175 app-start embedding backfill.
+**State as of 2026-12-22 23:13 UTC:** `apk-latest` now serves the verified build
+from run **`50917356561`** (head `04502b88`; sha256 `d2382382…`, 195,771,370 B;
+published 23:13Z via `publish.yml`; t177 Test Lab rider PASS on this exact
+build). Adds T-188 fabric probe (GO 0.9477 AUC, verified preserved in the
+APK via T-191 `unzip -n`) on top of T-161 raw 0..1 fix, T-179/T-180/T-182,
+T-185/T-187 compact-review fixes, and T-175 app-start embedding backfill.
 Release body + 3 screenshots restored; `publish.yml` now uses
 `docs/release-page.md` when creating a release.
 
 ## 1. What's sitting in the candidate
 
-The published `apk-latest` is **`50887364856`** (head `80b91641`,
-sha256 `b7913161…`, 195,730,170 B, published 20:37Z), with signed AAB in
+The published `apk-latest` is **`50917356561`** (head `04502b88`,
+sha256 `d2382382…`, 195,771,370 B, published 23:13Z), with signed AAB in
 `aab-latest`. Previous published build `50876013206` (`267e6755`, sha256
 `d9258a30…`) remains the rollback target. Headline user-visible items:
 
@@ -38,7 +40,7 @@ sha256 `b7913161…`, 195,730,170 B, published 20:37Z), with signed AAB in
 
 ## 2. Publish path (your two clicks)
 
-Already published: `gh workflow run publish.yml --ref main -f run_id=50887364856`
+Already published: `gh workflow run publish.yml --ref main -f run_id=<latest-green-with-riders>  (last: 50917356561)`
 (run `50893474087` succeeded). For future publishes use the latest verified
 Android run id:
 
@@ -84,7 +86,7 @@ live since 2026-12-16 (deploy record in T-075 log), health green.
   0.363 vs 0.25 (weak but non-degenerate); the "never discriminates" note
   was the pre-T-171 caller-key bug. Editing flows (T-165/T-177) remain the
   correction surface.
-- Published `50887364856` includes T-185/T-187 (compact-review collapse
+- Published builds through `50917356561` include T-185/T-187 (compact-review collapse
   toggle + preview cap) and T-175 backfill wiring. Test Lab rider matrix:
   t165 PASS (`50879262001`), t166 PASS (`50882616148`), t177 PASS
   (`50888458917`, PR APK `50886679839` = T-187/T-185 code); t164 capture-loop
@@ -92,6 +94,6 @@ live since 2026-12-16 (deploy record in T-075 log), health green.
 
 ## 5. The one decision that's yours alone
 
-The second Reddit wave — `50887364856` is now live on `apk-latest`, product +
+The second Reddit wave — `50917356561` (fabric probe + full editor wave) is now live on `apk-latest`, product +
 packaging ready; distribution is the gap (0 organic installs in 5 days with
 the previous page). The wave timing is your call.
