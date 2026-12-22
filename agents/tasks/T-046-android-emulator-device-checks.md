@@ -1,7 +1,7 @@
 ---
 id: T-046
 title: Android emulator for agent-side device checks (replace Anay's phone)
-status: blocked
+status: done
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -9,8 +9,11 @@ depends_on: []
 files:
   - docs/TESTING.md
   - .github/workflows/emulator.yml
+  - agents/tasks/T-046-android-emulator-device-checks.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
 branch: Rei/T-046
-updated_at: 2026-11-25T12:27Z
+updated_at: 2026-12-22T14:55Z
 ---
 
 ## Goal
@@ -124,3 +127,4 @@ and will not install on an x86_64 AVD. Build a debug/dev x86_64 APK locally:
   records the blocked state in `docs/TESTING.md` + `docs/RELEASE.md` and
   removes the broken workflow; Onyx to merge. T-046 stays blocked until then.
 - [2026-11-25 12:27 UTC] **blocked + stopped (Onyx, per Anay):** final run `45608844901` failed after 21m44s — API 30 AVD booted, but the 191MB APK install died (`Broken pipe`/`cmd package` failure) even with `--no-streaming` + push/pm fallback. Hosted runners cannot reliably virtualize+install this app (Ubuntu no KVM; macos HVF boot ~14 min; install pipe unstable). Phone is back and covers device checks. Lane documented as unsupported on hosted CI; do not keep burning runs.
+- [2026-12-22 14:55 UTC] **CLOSED — obsolete, superseded by Firebase Test Lab (T-101).** `testlab.yml` is the active remote device lane (full rider matrices green on real APK artifacts); the emulator lane stays documented unsupported on this host/hosted runners (2026-11-25 evidence above). No code to ship; this frees the board's only blocked row (home-stretch 20% item 8). Reopen only if a self-hosted KVM runner ever lands.

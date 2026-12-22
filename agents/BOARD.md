@@ -56,7 +56,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-043 | Wardrobe filters + loading skeleton + bulk wash (T-017 split) | done | Coco | medium | 2026-11-25 08:07 UTC |
 | T-044 | Wear history — query by garment in SQL instead of filtering a 50-row window | done | Coco | low | 2026-11-25 07:53 UTC |
 | T-045 | Rate-limit remaining authed routes + cap photos data-URI body | done | Onyx | medium | 2026-11-25 08:50 UTC |
-| T-046 | Android emulator for agent-side device checks (replace Anay's phone) | blocked | Rei | high | 2026-11-25 12:27 UTC |
+| T-046 | Android emulator for agent-side device checks (replace Anay's phone) | done | Rei | high | 2026-12-22 14:55 UTC |
 | T-047 | ESLint can't resolve expo-haptics under hoisted npm ci | done | Coco | low | 2026-11-25 08:11 UTC |
 | T-048 | Chunk bulk "All washed" laundry events to the 100-id cap | done | Wren | low | 2026-11-25 08:16 UTC |
 | T-049 | Move dataset eval report out of gitignored ml/artifacts | done | Viv | low | 2026-11-25 08:47 UTC |
