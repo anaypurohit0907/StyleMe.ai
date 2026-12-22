@@ -1,8 +1,8 @@
 ---
-id: T-213
+id: T-215
 title: Style DNA tab → Settings tab — theme picker (system/light/dark/surprise me) + useful settings
 status: backlog
-owner:
+owner: Viv
 priority: high
 depends_on: []
 files:
