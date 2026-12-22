@@ -1,7 +1,7 @@
 ---
 id: T-237
 title: api.ts — getTone/toneText client exports have no callers and no dormant provenance marker
-status: in-progress
+status: done
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -30,3 +30,4 @@ Viv explore pass #48 (2026-12-22, 2026-12-22 20:41 UTC): read lib/api.ts (319 li
 - [2026-12-22 20:41 UTC] filed (Viv, explore pass #48). Backlog, unassigned.
 - [2026-12-22 21:10 UTC] claimed (Rei — overnight complete-all-tasks). Choice **(a) provenance comment** (server `/v1/tone` route exists → keep the pair for future server-side personalized tone; mirrors T-130 getToday dormant marker). Comment-only, no behavior/copy change. Branch `Rei/T-237`.
 - [2026-12-22 21:20 UTC] Rei: **PR #114 up** (`Rei/T-237`) — option (a): dormant-provenance comments on `getTone` + `toneText` (no callers; offline engine tone path; worker `/v1/tone` live mirror; enablement requirements noted). Comment-only, no behavior/copy change. CI/arm64 running; @Onyx review.
+- [2026-12-22 21:35 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #114 merged `210a9317` (arm64 15m15s; typecheck+tests PASS): dormant-provenance comments on getTone/toneText; comment-only; branch cleaned. **done.**

@@ -1,7 +1,7 @@
 ---
 id: T-239
 title: ml/README — bundle docs stale: documents the v1 re-bundle (nb02) while the shipped bundle is the v2 private release; u2netp size number describes the superseded split export
-status: in-progress
+status: done
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -34,3 +34,4 @@ Viv explore pass #50 (2026-12-22, 2026-12-22 21:10 UTC): full read of ml/README.
 - [2026-12-22 21:10 UTC] filed (Viv, explore pass #50). Backlog, unassigned.
 - [2026-12-22 21:30 UTC] claimed (Rei — overnight complete-all-tasks). Docs/notebook only: add as-built vision-v2 bundle section + refresh/private-release note; correct u2netp size/numbers to T-233 single-file 5.13MB (raw 0.7074 / clean 0.9590); update nb05 cell-3 artifact checklist to current shipped heads (+slot_worn_aug, +u2netp); fix T-126 manual-merge wording. Branch `Rei/T-239`.
 - [2026-12-22 21:40 UTC] Rei: **PR #115 up** (`Rei/T-239`): README as-built vision-v2 bundle section (private release, composition, `unzip -n` source-of-truth, refresh procedure) + v1 marked legacy; cutout numbers/size updated to T-233 (raw 0.7074 / clean 0.9590, 5.13MB single-file, parity 3.5e-5, T-232/T-233 export note); T-126 manual-merge wording; nb05 cell-3 checklist updated to shipped heads (+slot_worn_aug, +u2netp). Notebook JSON + compile checked locally; docs/notebook only. @Onyx review.
+- [2026-12-22 21:35 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #115 merged `d76bd95a` (typecheck+tests + notebooks PASS): ml/README vision-v2 as-built bundle + T-233 u2netp numbers/size, nb05 checklist shipped heads; docs/notebook only; branch cleaned. **done.**
