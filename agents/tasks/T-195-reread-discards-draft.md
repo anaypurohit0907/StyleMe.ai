@@ -22,3 +22,7 @@ T-193 moved `Re-read photo` above the fold on the item sheet. `rereadPhoto()` ca
 ## Fix
 
 If `draft` differs from `g.attrs` (`diffCorrections(g.attrs, draft).length > 0`), tapping `Re-read photo` opens a `Confirm`: title "Re-read this photo?", body "Your unsaved tag changes will be replaced by the fresh read.", confirm "Re-read", cancel "Keep editing". Clean draft keeps the one-tap re-read (t175 rider unaffected). Copy for Vesper taste gate.
+
+## Log
+
+- [2026-12-22 01:35 UTC] fixed → **PR #59** (`Coco/T-195` @ `3d6861a0`): `onRereadPress` checks `diffCorrections(g.attrs, draft)`; dirty draft opens Confirm ("Re-read this photo?" / "Your unsaved tag changes will be replaced by the fresh read." / "Re-read" / "Keep editing"); clean draft one-tap. Mobile eslint clean. Pending CI + Vesper copy gate + Onyx review.
