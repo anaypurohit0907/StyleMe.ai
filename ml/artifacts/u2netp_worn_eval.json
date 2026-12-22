@@ -31,38 +31,38 @@
   "best_epoch": 3,
   "raw_torch": {
    "n": 144,
-   "mean_iou": 0.7029,
-   "median_iou": 0.8121,
+   "mean_iou": 0.7074,
+   "median_iou": 0.8169,
    "pct_iou_ge_07": 68.1,
    "pct_empty": 0.0
   },
   "clean_torch": {
    "n": 225,
-   "mean_iou": 0.9638,
-   "median_iou": 0.9829,
+   "mean_iou": 0.959,
+   "median_iou": 0.9804,
    "pct_iou_ge_07": 99.6,
    "pct_empty": 0.0
   },
   "raw_onnx": {
    "n": 144,
-   "mean_iou": 0.7029,
-   "median_iou": 0.8121,
+   "mean_iou": 0.7074,
+   "median_iou": 0.8169,
    "pct_iou_ge_07": 68.1,
    "pct_empty": 0.0
   },
   "clean_onnx": {
    "n": 225,
-   "mean_iou": 0.9638,
-   "median_iou": 0.9829,
+   "mean_iou": 0.959,
+   "median_iou": 0.9804,
    "pct_iou_ge_07": 99.6,
    "pct_empty": 0.0
   }
  },
  "parity_torch_vs_onnx": {
-  "max_abs_diff": 1.4e-05,
+  "max_abs_diff": 3.5e-05,
   "n": 10
  },
- "onnx_size_mb": 0.65,
+ "onnx_size_mb": 5.13,
  "gate": {
   "raw_iou_improved": true,
   "clean_not_regressed": true,
@@ -78,5 +78,5 @@
   "train_synth": 1800,
   "init": "shipped u2netp.onnx weights"
  },
- "elapsed_s": 2467.8
+ "elapsed_s": 2321.7
 }
