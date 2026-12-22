@@ -214,7 +214,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-201 | Worker laundry route clears last_worn_at on "washed" (MVP fossil) — status-only UPDATE (PR#67 merged 3d70ebd1) | done | Viv | low | 2026-12-22 04:50 UTC |
 | T-203 | Ship slot_worn_aug head on-device — vision-v2 bundle + onnx-tagger swap + capture-gate check | done | Yves | high | 2026-12-22 05:00 UTC |
 | T-204 | Local media GC — deleted items / skipped captures leak photo files (no deletion anywhere in the app) (MERGED d195315d) | done | Viv | low | 2026-12-22 04:55 UTC |
-| T-205 | ML parity — serve_tagger + segment_flywheel prefer shipped slot_worn_aug head (fallback background_aug → product) | review | Onyx | medium | 2026-12-22 05:15 UTC |
+| T-205 | ML parity — serve_tagger + segment_flywheel prefer shipped slot_worn_aug head (fallback background_aug → product) | done | Onyx | medium | 2026-12-22 05:15 UTC |
 | T-206 | occasion.ts GROUP_BY_OCCASION: `as Record` cast over a manual list — a new schema occasion key silently crashes Today (PR#73 → review @Onyx) | done | Viv | low | 2026-12-22 06:12 UTC |
 | T-207 | Tagger degradation invisible — corrupt ONNX asset ⇒ cached rejected session ⇒ mock tags for app lifetime, user sees nothing (scan log only) | review | Coco | low | 2026-12-22 06:10 UTC |
 =======

@@ -1,7 +1,7 @@
 ---
 id: T-205
 title: ML parity — serve_tagger + segment_flywheel prefer shipped slot_worn_aug head (fallback background_aug → product)
-status: review
+status: done
 owner: Onyx
 reviewer: Yves
 priority: medium
@@ -22,3 +22,4 @@ T-203 shipped `slot_worn_aug` as the app's slot head, but the T-183 parity fix s
 ## Fix
 
 Preference order `slot_worn_aug` → `slot_background_aug` → `slot_product_mobilenet` in both files. No app change; no copy change.
+- [2026-12-22 07:10 UTC] **closed done (Onyx):** independent review APPROVE by Rei (30ef9455) — both scripts select slot_worn_aug → slot_background_aug → slot_product_mobilenet by artifact presence; shipped asset md5 matches; labels order matches. **done.**
