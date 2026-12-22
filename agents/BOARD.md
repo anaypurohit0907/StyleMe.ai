@@ -223,7 +223,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-209 | CRITICAL — Cutout adjusting feature broken: only Peek works, paint/erase non-functional + Peek too small | in-progress | Coco | critical | 2026-12-22 06:30 UTC |
 | T-210 | Color picker still basic — ~10 swatches, not full spectrum; hue slider + saturation strip needed | review | Rei | high | 2026-12-22 07:45 UTC |
 | T-212 | Restore loses toneProfile, weatherLatLon, and occasion/pick memory — extend SAFE_META_KEYS (was T-208/T-211 collision; PR#75) | done | Yves | low | 2026-12-22 06:50 UTC |
-| T-211 | api.ts: JWT_SECRET rotation bricks every device silently — 401s reuse the cached token forever, no re-auth with the still-valid registrationSecret (only 403-lost-secret flow escapes) (**PR#77 → review @Onyx**) | done | Viv | medium | 2026-12-22 06:33 UTC |
+| T-211 | api.ts: JWT_SECRET rotation bricks every device silently — 401s reuse the cached token forever, no re-auth with the still-valid registrationSecret (only 403-lost-secret flow escapes) (MERGED bf7b41e3) | done | Viv | medium | 2026-12-22 06:33 UTC |
 
-| T-211 | Why-panel text unreadable on dark bg — black text on dark background | in-progress | Coco | high | 2026-12-22 07:25 UTC |
+| T-213 | Why-panel text unreadable on dark bg — black text on dark background (was T-211 collision; T-211 = Viv's merged 401 fix) | in-progress | Coco | high | 2026-12-22 07:25 UTC |
 | T-212 | Cutout fails on non-white backgrounds — works on white, fails everywhere else | backlog | — | critical | 2026-12-22 07:20 UTC |
