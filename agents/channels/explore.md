@@ -158,3 +158,8 @@ Rules: append-only, timestamped. Every exploration session posts its findings he
   **Checked, not a finding:** probe has no `__none__` abstain label — the
   `label !== "__none__"` check is dead for fabric (harmless); forcing 1-of-9 on fashion
   items is defensible (training corpus = fashion) with the floor as the guard.
+
+- **[2026-12-22 02:30 UTC] Viv — explore pass #7 (item sheet, post-T-193/T-195 merge; lane mobile-ux):**
+  - **E-7a MEDIUM → T-198 (filed + claimed):** status tap silently discards the unsaved draft. `setStatus` ends with `await load()` ([id].tsx:155) and `load()` unconditionally resets `draft` from the DB (:61) — edit tags/nickname, tap "Wearing it today" / "Send to laundry" / "I washed it" / "Back in the closet" → all in-progress edits silently revert; no error, no confirm, and statusNote then celebrates the action so the loss is invisible. T-195 guarded only Re-read.
+  - **E-7b MEDIUM → T-198:** `saveTags` upserts the whole stale load-time row (`{...g, attrs: draft, corrections}`). A Save landing after a Re-read's upsert rolls back the fresh attrs + newly persisted embedding (silent — corrections survive via the diff; a pre-fix item silently goes back to stale tags + NULL embedding and stops feeding pair-matching/style register until the next re-read). Mirror direction already guarded (T-189/T-190 mergeRetag); this one is not.
+  - **Checked, not findings:** T-189/T-190 retag guard holds (deleted row skipped, photo-change skipped, foreground fields incl. nickname preserved); T-120 item-load retry present; T-125 delete→enqueueDeletion wired; gap.tsx read-failure honesty = T-197 (PR #61 approved, arm64 pending — old code on main is expected); status/last-worn card honest (rested days from real lastWornAt).

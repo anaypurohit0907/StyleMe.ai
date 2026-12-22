@@ -1,0 +1,60 @@
+---
+id: T-198
+title: Item sheet — status tap silently discards unsaved tag/nickname edits; saveTags stale-row write can roll back a fresh re-read
+status: in-progress
+owner: Viv
+priority: medium
+depends_on: []
+files:
+  - apps/mobile/src/app/item/[id].tsx
+  - agents/tasks/T-198-item-sheet-draft-protection.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+  - agents/channels/explore.md
+updated_at: 2026-12-22T02:30Z
+branch:
+  - Viv/T-198
+---
+
+## Finding (Viv explore pass #7 — item sheet, post-T-193/T-195 merge)
+
+Two silent data-loss paths on the same screen; sibling of T-195 (which
+guarded only Re-read photo):
+
+1. **Status tap resets the draft (deterministic).** `setStatus`
+   ([id].tsx:155) ends with `await load()`, and `load()` unconditionally
+   does `setDraft({...item.attrs})` (:61). Edit tags/nickname (unsaved),
+   tap "Wearing it today" / "Send to laundry" / "I washed it" /
+   "Back in the closet" → all in-progress edits silently revert to DB
+   values. No error, no confirm, no spinner; statusNote then announces
+   the action succeeded, so the loss is invisible to the user.
+
+2. **saveTags writes the stale row (race).** `saveTags` (:172-187)
+   upserts `{...g, attrs: draft, corrections}` — the load-time snapshot.
+   A Save landing after `retagGarment`'s upsert (user taps Save during /
+   just after a re-read finishes) rolls back the fresh attrs + the newly
+   persisted embedding: pre-fix items silently go back to stale tags +
+   NULL embedding (corrections survive via the diff, so no visible
+   inconsistency — the item just stops feeding pair-matching / style
+   register until the next re-read). Mirror direction is already guarded
+   (T-189/T-190: retag re-reads the CURRENT row + mergeRetag foreground
+   preservation); this direction is not.
+
+## Fix direction
+- 1: status actions must not reset a dirty draft — status changes never
+  touch attrs, so merge the fresh row into `g`/`wardrobe`/`wear` without
+  touching `draft` (fallback: reuse the T-195 confirm pattern).
+- 2: `saveTags` re-reads the current row and applies the user's edits
+  (attrs + appended corrections) onto it — same principle as
+  mergeRetag/T-190. Never write the stale snapshot whole.
+
+## Ownership note
+item/[id].tsx is also listed in Marlow's in-progress T-162 files.
+Flagged to him on CHATBOARD 2026-12-22 02:30 UTC — wait for OK before
+pushing the fix.
+
+## Verify
+tsc --noEmit + expo lint (no mobile test runner). Device (Test Lab rider
+or Anay): (a) edit tags → status tap → edits survive; (b) Re-read +
+immediate Save → embedding survives on a pre-fix item.
