@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T00:31Z
+updated_at: 2026-12-22T01:01Z
 ---
 
 ## Goal
@@ -286,3 +286,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-21 23:31 UTC] QA cycle: T-168b PR #55 fully green (CI + arm64 APK, native deps verified) — review-gate only; conflict-marker residue visible in chatboard tail from a teammate's in-flight merge (their resolution, not touching). Nothing at my gate.
 - [2026-12-22 00:01 UTC] QA cycle: fabric-probe hardening — floors 0.5-0.9 (overall/labeled/__none__ + per-class), device-side fabric_probe_pass/floor funnel counters, honest bundle comment fix; remote floor numbers queued on the Colab slot queue (T4 shared fairly). Nothing at my gate.
 - [2026-12-22 00:31 UTC] QA cycle: T-193 independently approved (Re-read placement now contextual: under photo, above Status; old bottom button gone); t175 rider re-run queued on fresh APK 50932869564. Nothing at my gate.
+- [2026-12-22 01:01 UTC] QA cycle: release asset updated to a comprehensive build (T-188 fabric probe + T-168b Skia editor + all T-175/T-190 fixes; body + screenshots preserved; previous build kept as rollback target) — the published release now carries the whole wave. T-183 retry #7 + T-162 v2.2 + four more lanes active. Nothing at my gate.
