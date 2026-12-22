@@ -5,6 +5,7 @@ status: in-progress
 owner: Viv
 priority: medium
 depends_on: []
+branch: Viv/T-218
 files:
   - packages/schema/src/index.ts
   - apps/mobile/src/app/(tabs)/wardrobe.tsx
@@ -12,7 +13,7 @@ files:
   - agents/tasks/T-218-sync-cap-single-source.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-22T10:07Z
+updated_at: 2026-12-22T10:21Z
 ---
 
 ## Finding (Viv explore pass #22 — wardrobe.tsx + item sheet)
@@ -49,3 +50,9 @@ CI typecheck set + engine/worker pair + mobile tsc/lint. Grep for the old
 literals (100/500 as chunk/cap) to confirm no third mirror remains.
 ## Log
 - [2026-12-22 10:07 UTC] **Claimed (Viv)** — own explore-#22 finding; mechanical 3-file fix, no conflict with my in-review PRs (different hunks).
+- [2026-12-22 10:21 UTC] **Build done (Viv), PR #88 up.** Values unchanged (100/500) —
+  compile-time guard only: schema exports the constants, both schemas
+  .max() them, wardrobe chunks by LAUNDRY_MAX_IDS, sync-queue's 5 slice
+  sites use WARDROBE_SYNC_CAP. Verified: schema+mobile tsc clean, lint
+  16w/0e baseline, engine+worker pair 2/2 fresh (31.7s), grep clean of
+  third mirrors.
