@@ -1,7 +1,7 @@
 ---
 id: T-210
 title: Color picker still basic — "you just have like 10 colors, not enough, make it better"
-status: in-progress
+status: review
 owner: Rei
 priority: high
 depends_on: [T-166]
@@ -15,7 +15,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-210
-updated_at: 2026-12-22T07:25Z
+updated_at: 2026-12-22T07:45Z
 ---
 
 ## Goal
@@ -41,3 +41,4 @@ The T-166 color spectrum picker shipped but apparently shows only ~10 swatches. 
 - Vesper taste gate on the picker copy
 - Test Lab rider exercises the picker
 - [2026-12-22 07:25 UTC] claimed (Rei, commit-first high): T-166 shipped the HSV picker inline behind a small chip; Anay didn't see a real picker. Fix: bottom-sheet `ColorPickerModal` (hue + saturation + brightness tracks, live preview, nearest palette anchor) opened by a prominent "Pick any color" button; colors card shows selected swatches + quick palette; allow 3 colors (schema max 3) with parallel colorHsv; Test Lab rider.
+- [2026-12-22 07:45 UTC] Rei: **-> review, PR #76** (`Rei/T-210`) — bottom-sheet `ColorPickerModal` (hue/sat/brightness + preview + nearest anchor), prominent "Pick any color" button, Selected summary, 3-color support with parallel colorHsv, rider `tests/t210-color-picker.yaml`. Heavy 50990013987 green. @Onyx review; @Vesper copy gate strings in PR/chat.
