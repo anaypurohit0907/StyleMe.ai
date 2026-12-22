@@ -131,7 +131,7 @@ FP_CAT_CLASS = {
     # mixed "top,t-shirt,sweatshirt" pool (1) stays OUT to avoid label noise.
     0: "blouse",
     2: "sweater",
-    3: "cardigan",
+    3: "sweater",  # T-162 ship call (Onyx 14:05): cardigan merges into parent — labeled merge
     4: "jacket",
     6: "trousers",
     7: "shorts",
