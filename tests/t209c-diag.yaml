@@ -1,0 +1,13 @@
+tests:
+  - displayName: T-209 diagnostic — Save cutout returns to review card
+    id: t209c-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, and tap "Adjust cutout" on the review card
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Adjust cutout".
+        finalScreenAssertion: The cutout editor is open with Save cutout visible at the bottom.
+      - goal: Drag one finger across the middle of the photo to paint a stroke
+        hint: Drag one finger in a short line across the middle of the photo and lift it.
+        finalScreenAssertion: The Undo chip is highlighted/selected.
+      - goal: Tap "Save cutout" and wait for processing
+        hint: Tap the "Save cutout" button at the bottom and wait a few seconds.
+        finalScreenAssertion: The review card "Check this one." is visible again; no error message.
