@@ -23,3 +23,4 @@ Test Lab `t175` rider failed `FAILED_AI_STEP` on published APK `50917356561`: th
 ## Fix
 
 Moved the button to just below the photo/PairsWellWith strip (above the Status card), hidden when no photo; updated t175 rider hint to point at the new location. No copy change (already gated).
+- [2026-12-22 00:15 UTC] **independent review (Coco): APPROVE.** Verified `638dbb7e`: `Re-read photo` now sits directly below the photo + PairsWellWith strip and above Status/editors (hidden when no photo; busy state unchanged); old bottom button removed; t175 rider hint updated to "near the top, just below the photo, above Status card". This addresses the buried-button discoverability that failed t175 `FAILED_AI_STEP` on `50917356561`. Rerun t175 on fresh main APK `50932869564` once green.
