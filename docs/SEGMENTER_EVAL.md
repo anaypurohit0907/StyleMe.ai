@@ -52,3 +52,22 @@ python3 ml/experiments/segmenter_eval.py --limit 150 --per-slot 25 --raw-crop  #
 Colab T4 (torch/transformers for SegFormer; onnxruntime CPU for the ONNX
 models). Stage on `STYLEME_ROOT`: `raw/fashionpedia/val.parquet`,
 `u2netp.onnx`, `isnet-general-use.onnx` (rembg release).
+
+## T-214 — u2netp street-background fine-tune (shipped 2026-12-22)
+
+Fine-tuned the same U2NetP (1.1M params, 320px, ImageNet norm, same ONNX
+contract) from the shipped `u2netp.onnx` weights on Fashionpedia val street
+garments (1,158 images / 8,776 GT polygon masks; T-088 eval sets held out by
+`image_id`): 6,000 raw street crops + 1,200 clean composites + 1,800 synthetic
+non-white backgrounds, 3 epochs on T4.
+
+| model | size | clean IoU (mean / median / ≥0.7 / empty) | raw IoU (mean / median / ≥0.7 / empty) |
+|---|---|---|---|
+| u2netp (previous) | 4.4 MB | 0.9514 / 0.9818 / 97.3% / 0% | 0.4630 / 0.5335 / 28.5% / 0% |
+| **u2netp fine-tuned (T-214)** | **0.65 MB** | **0.9638** / 0.9829 / **99.6%** / 0% | **0.7029** / **0.8121** / **68.1%** / 0% |
+
+Gate: raw +0.240 mean IoU (target ≥ +0.05), clean +0.012 (no regression),
+torch↔ONNX parity max abs 1.4e-5. ONNX contract unchanged: `input.1`
+[1,3,320,320] → `d1` [1,1,320,320] sigmoid. Artifact:
+`ml/artifacts/u2netp_worn_eval.json`; script:
+`ml/experiments/train_u2netp_worn.py`.
