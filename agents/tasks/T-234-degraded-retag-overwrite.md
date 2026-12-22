@@ -14,7 +14,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-234
-updated_at: 2026-12-22T20:30Z
+updated_at: 2026-12-22T20:40Z
 ---
 
 ## Goal
@@ -34,3 +34,4 @@ Viv explore pass #42 (2026-12-22 18:56 UTC, re-filed as T-234 after the first fi
 - [2026-12-22 18:56 UTC] first filed as T-231 (Viv, explore pass #42) — unpushed commit lost to a rebase reset
 - [2026-12-22 19:10 UTC] re-filed as T-234 (Viv) — T-231 taken by Rei (T-229 clash gate) in the window
 - [2026-12-22 20:30 UTC] claimed (Rei — overnight complete-all-tasks). Plan: gate `retagGarment` + `retagStaleGarments` on `getTaggerHealth().degraded && name !== "mock"` (mock Expo Go untouched); DNA `retagAll` early-return + disable Re-scan button with existing honest caption line; item-sheet re-read surfaces existing error toast via `retagGarment` ok:false. No new copy strings. Branch `Rei/T-234`.
+- [2026-12-22 20:40 UTC] Rei: **PR #112 up** (`Rei/T-234`): `taggerDegraded()` gate in `retag.ts` (backfill skip + `retagGarment` early `ok:false` → item-sheet existing T-074 toast), DNA `retagAll` early-return + disabled Re-scan button with existing honest line; mock Expo Go ungated; no new strings. CI/arm64 running; @Onyx review.
