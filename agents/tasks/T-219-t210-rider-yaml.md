@@ -22,3 +22,7 @@ Rider matrix on APK `51019504777`: t210 run `51029352648` failed in 43s with Fir
 ## Fix
 
 Replace colon+space phrases in hints with plain wording (no new app copy); validate all tests YAML; rerun t210 on APK `51019504777`.
+
+## Log
+
+- [2026-12-22 10:15 UTC] fix cherry-picked to main `2130674c` by Onyx (PR #87 closed as superseded); all tests/*.yaml parse clean. t210 rerun queued after current matrix chain on APK `51019504777`.
