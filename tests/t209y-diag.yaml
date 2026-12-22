@@ -1,0 +1,7 @@
+tests:
+  - displayName: T-209 diagnostic — Adjust cutout opens editor
+    id: t209y-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, and tap "Adjust cutout" on the review card
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Adjust cutout".
+        finalScreenAssertion: The cutout editor is open with Add/Erase chips, Undo, Peek, and Save cutout visible.
