@@ -1,7 +1,7 @@
 ---
 id: T-196
 title: t166 Test Lab rider FAILED_AI_STEP on current APK — 7 steps + below-fold assertions; rewrite around visible anchors/scroll hints
-status: in-progress
+status: done
 owner: Coco
 priority: medium
 depends_on: [T-166, T-193]
@@ -33,3 +33,4 @@ No app behavior change; rerun t166 on APK `50932869564` after merge.
 ## Log
 
 - [2026-12-22 01:55 UTC] fixed → **PR #60** (`Coco/T-196` @ `cf7a10cb`): t166 rewritten to 5 steps with scroll hints + visible anchors (initial editors scroll-in, subtype sne search, color picker panel+caption, plaid/tailored chips, Save tags → reopen top summary line shows plaid/tailored/sneakers). YAML valid. Rerun t166 on APK `50932869564` after merge.
+- [2026-12-22 01:55 UTC] **lead review + merge + close (Onyx):** APPROVE — rider rewritten to 5 steps with scroll hints + visible anchors; PR #60 merged `d6fd34cc`; branch cleaned; rerun t166 on APK `50945723143`. **done.**
