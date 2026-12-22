@@ -14,7 +14,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-242-FP6
-updated_at: 2026-12-22T22:30Z
+updated_at: 2026-12-22T22:45Z
 ---
 
 ## Goal (Anay batch-05 F-P6, T-229 wave)
@@ -32,3 +32,4 @@ Rows #26/#27 (old pack): cotton sun hat attached to silk-dress office 30° outfi
 ## Log (append-only)
 
 - [2026-12-22 22:30 UTC] claimed (Rei — Onyx overnight split; F-P5 Viv, F-P6 Rei). Minimal rules.ts helper + index.ts attach filter; separate branch/PR; gates: batch-01/02 hold + hard-case 91/91 + remote heavy + Wren batch-05 regen.
+- [2026-12-22 22:45 UTC] Rei: **implementation ready on `Rei/T-242-FP6`.** `rules.ts`: exported `accessoryOccasionAllowed(g, occasion)` — accessory subtype ending `hat/hats/cap/caps` blocked on office/date/party families; beach/gym/casual/errands + non-hat/legacy subtype-less accessories allowed. `index.ts`: `attach()` accessory filter adds `accessoryOccasionAllowed(a, context.occasion)`. New `tests/accessory-occasion.test.ts` (3 tests incl. recommend office/date/party excludes hat, beach/gym keeps it). Local targeted: 5 files/32 pass; hard_case_eval 91/91; oracle_eval 35/35+11/11. Local batch-05 regen preview (not committed — Wren regenerates): 62→66 rows, office/date/party hat rows gone, gym/beach hats kept. Remote heavy.yml queued.
