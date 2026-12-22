@@ -1,0 +1,147 @@
+{
+ "task": "T-192 fabric probe floor evaluation",
+ "probe": "ml/artifacts/probes_fabric_final_probe.json",
+ "n": 8218,
+ "n_labeled": 5218,
+ "n_none": 3000,
+ "floor": 0.75,
+ "pass_rate_at_floors": {
+  "0.5": {
+   "overall": 0.6442,
+   "labeled": 0.7348,
+   "none": 0.4867
+  },
+  "0.6": {
+   "overall": 0.5285,
+   "labeled": 0.623,
+   "none": 0.364
+  },
+  "0.7": {
+   "overall": 0.4264,
+   "labeled": 0.5228,
+   "none": 0.2587
+  },
+  "0.75": {
+   "overall": 0.3728,
+   "labeled": 0.4634,
+   "none": 0.2153
+  },
+  "0.8": {
+   "overall": 0.3138,
+   "labeled": 0.3954,
+   "none": 0.172
+  },
+  "0.9": {
+   "overall": 0.1889,
+   "labeled": 0.2501,
+   "none": 0.0823
+  }
+ },
+ "labeled": {
+  "accuracy_all": 0.797,
+  "pass_n": 2418,
+  "pass_rate": 0.4634,
+  "accuracy_passing": 0.9603,
+  "per_class": {
+   "leather": {
+    "n": 700,
+    "pass_n": 381,
+    "pass_rate": 0.5443,
+    "accuracy_all": 0.8771,
+    "accuracy_passing": 0.9501
+   },
+   "denim": {
+    "n": 700,
+    "pass_n": 572,
+    "pass_rate": 0.8171,
+    "accuracy_all": 0.9314,
+    "accuracy_passing": 0.9965
+   },
+   "silk": {
+    "n": 514,
+    "pass_n": 79,
+    "pass_rate": 0.1537,
+    "accuracy_all": 0.6498,
+    "accuracy_passing": 0.8228
+   },
+   "wool": {
+    "n": 558,
+    "pass_n": 185,
+    "pass_rate": 0.3315,
+    "accuracy_all": 0.7491,
+    "accuracy_passing": 0.9351
+   },
+   "cotton": {
+    "n": 531,
+    "pass_n": 76,
+    "pass_rate": 0.1431,
+    "accuracy_all": 0.5913,
+    "accuracy_passing": 0.6842
+   },
+   "suede": {
+    "n": 700,
+    "pass_n": 439,
+    "pass_rate": 0.6271,
+    "accuracy_all": 0.8643,
+    "accuracy_passing": 0.9772
+   },
+   "knit": {
+    "n": 548,
+    "pass_n": 195,
+    "pass_rate": 0.3558,
+    "accuracy_all": 0.7938,
+    "accuracy_passing": 0.9692
+   },
+   "lace": {
+    "n": 700,
+    "pass_n": 478,
+    "pass_rate": 0.6829,
+    "accuracy_all": 0.86,
+    "accuracy_passing": 0.9812
+   },
+   "chiffon": {
+    "n": 267,
+    "pass_n": 13,
+    "pass_rate": 0.0487,
+    "accuracy_all": 0.6929,
+    "accuracy_passing": 1.0
+   }
+  },
+  "confidence_histogram": {
+   "0.00-0.30": 211,
+   "0.30-0.50": 1173,
+   "0.50-0.60": 583,
+   "0.60-0.70": 523,
+   "0.70-0.75": 310,
+   "0.75-0.80": 355,
+   "0.80-0.90": 758,
+   "0.90-1.00": 1305
+  }
+ },
+ "none": {
+  "pass_n": 646,
+  "pass_rate": 0.2153,
+  "predicted_when_passing": {
+   "chiffon": 2,
+   "cotton": 13,
+   "denim": 122,
+   "knit": 35,
+   "lace": 47,
+   "leather": 286,
+   "silk": 22,
+   "suede": 66,
+   "wool": 53
+  },
+  "confidence_histogram": {
+   "0.00-0.30": 342,
+   "0.30-0.50": 1198,
+   "0.50-0.60": 368,
+   "0.60-0.70": 316,
+   "0.70-0.75": 130,
+   "0.75-0.80": 130,
+   "0.80-0.90": 269,
+   "0.90-1.00": 247
+  }
+ },
+ "note": "T-188 final-fit embedding selection (same seed/caps/stream as T-174/T-188); shipped probe weights; softmax confidence = max class prob; accuracy_passing is precision on rows clearing the floor."
+}
