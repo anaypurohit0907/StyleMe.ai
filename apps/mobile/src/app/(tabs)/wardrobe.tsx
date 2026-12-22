@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Image, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { useFocusEffect, useRouter } from "expo-router";
-import type { Garment, GarmentStatus } from "@styleme/schema";
+import { LAUNDRY_MAX_IDS, type Garment, type GarmentStatus } from "@styleme/schema";
 import { isNeutral } from "@styleme/engine";
 import { paletteSwatch, radius, space } from "@styleme/design";
 import { Btn, Caption, Chip, Empty, Progress, Screen, Scroll, TextLink, Title, usePressFeedback, AnimatedPressable } from "@/components/ui";
@@ -160,14 +160,13 @@ export default function Wardrobe() {
       setWashingAll(false);
       return;
     }
-    // The worker caps LaundryEvent.garmentIds at 100 (T-037) — chunk so a
-    // big wardrobe can't enqueue an event the worker always 400s on.
-    // Queue enqueue is best-effort after the local status succeeded.
-    const LAUNDRY_CHUNK = 100;
+    // The worker caps LaundryEvent.garmentIds (T-037) — chunk so a big
+    // wardrobe can't enqueue an event the worker always 400s on.
+    // T-218: the cap is the schema's exported constant, not a local copy.
     try {
-      for (let i = 0; i < ids.length; i += LAUNDRY_CHUNK) {
+      for (let i = 0; i < ids.length; i += LAUNDRY_MAX_IDS) {
         await enqueueLaundry({
-          garmentIds: ids.slice(i, i + LAUNDRY_CHUNK),
+          garmentIds: ids.slice(i, i + LAUNDRY_MAX_IDS),
           event: "washed",
           expectedAvailableAt: null,
           ts: nowMs(),
