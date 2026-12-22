@@ -1,0 +1,24 @@
+---
+id: T-219
+title: t210 Test Lab rider invalid YAML (colon+space in hint) — Firebase finds 0 tests; fix + rerun on APK 51019504777
+status: in-progress
+owner: Coco
+priority: high
+depends_on: [T-210]
+files:
+  - tests/t210-color-picker.yaml
+  - agents/tasks/T-219-t210-rider-yaml.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-219
+updated_at: 2026-12-22T10:10Z
+---
+
+## Finding
+
+Rider matrix on APK `51019504777`: t210 run `51029352648` failed in 43s with Firebase `No tests found` — `tests/t210-color-picker.yaml` is invalid YAML (unquoted `Selected: …` / `Closest palette match: …` colons in hint strings; PyYAML scanner error line 7 col 157). Same class as T-184. All other tests/*.yaml parse clean.
+
+## Fix
+
+Replace colon+space phrases in hints with plain wording (no new app copy); validate all tests YAML; rerun t210 on APK `51019504777`.
