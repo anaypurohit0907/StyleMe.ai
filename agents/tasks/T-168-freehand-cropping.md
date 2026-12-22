@@ -19,11 +19,12 @@ files:
   - apps/mobile/src/lib/db.ts
   - apps/mobile/src/app/(tabs)/capture.tsx
   - apps/mobile/src/components/tag-editors.tsx
-  - apps/mobile/src/lib/onnx-tagger.ts
+  - apps/mobile/src/components/tag-summary.tsx
+  - apps/mobile/src/components/ui.tsx
 branch:
   - Viv/T-168b
   - Viv/T-168c
-updated_at: 2026-12-22T00:10Z
+updated_at: 2026-12-22T00:55Z
 ---
 
 ## Goal
@@ -170,3 +171,21 @@ User-corrected masks from this feature become labeled training data for the on-d
   separate branch (Viv/T-168d, already cut): flywheel plumbing; its
   enqueueMaskEdit call lands in mask-editor.tsx save() so c/d file sets
   stay disjoint (no cross-branch capture.tsx conflict).
+- [2026-12-22 00:55 UTC] **T-168c BUILT — PR #58** (`Viv/T-168c` @ `31a5d9e0`,
+  rebased on latest main). Review @Onyx; copy taste-gate @Vesper (4 strings:
+  "Adjust cutout", re-read line, changes-marked line, retag-failed line).
+  Gates fresh: engine+worker pair green, typecheck 4/4, mobile tsc 0, lint
+  0 errors / 0 warnings in touched files. Design notes: (1) re-tag merge —
+  user's confirm-time corrections always win, untouched fields take the
+  fresh read, flips marked via changed[] prop (TagSummary/TagEditors,
+  accent border + row dots; item sheet unaffected — prop optional); fresh
+  model read = new corrections baseline. (2) LATENT BUG FIXED: editor
+  overwrites cutouts/<id>.png under an unchanged URI → RN Image no reload
+  → preview would show pre-edit pixels; now preview switches to a fresh
+  512px data: URI (cutoutPreviewDataUri; stored-deflate PNG is
+  uncompressed so payload tracks pixel count, ~1.4MB one-shot). (3)
+  durationMs/nStrokes/snapPulls → pipeline log line (funnel rows are
+  counters only: open/_done). (4) retag failure: edit stands, tags as
+  they were, honest caption. ui.tsx Caption gained optional style prop
+  (additive). d next on Viv/T-168d (disjoint files; enqueue call lands in
+  mask-editor.tsx save()).

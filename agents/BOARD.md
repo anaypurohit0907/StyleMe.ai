@@ -177,7 +177,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-165 | Capture UX redesign — show tags + confirm before save, per photo, inline | done | Marlow | critical | 2026-12-21 15:50 UTC |
 | T-166 | Tag editor upgrades — searchable subtype dropdown, full color spectrum picker, better pattern/fit options | done | Rei | high | 2026-12-21 16:50 UTC |
 | T-167 | Occasion smart select in Today — way more options, not a dropdown, radical UX | done | Coco | high | 2026-12-21 15:40 UTC |
-| T-168 | Freehand cropping — user-adjustable cutout boundary (a MERGED 0a8c5be7; **b MERGED a7357263**; **c building** → then d) | in-progress | Viv | medium | 2026-12-22 00:10 UTC |
+| T-168 | Freehand cropping — user-adjustable cutout boundary (a+b MERGED; **c PR#58 → review @Onyx/@Vesper-copy**; d next) | in-progress | Viv | medium | 2026-12-22 00:55 UTC |
 | T-171 | Pattern/fit zero-shot groups produce no signal (100% default on 16k crops) — diagnose prompt geometry | done | Rei | medium | 2026-12-21 17:35 UTC |
 | T-169 | "Pairs well with" strip — pair-coherence head ranks user's own wardrobe against shown items | done | Coco | high | 2026-12-21 16:05 UTC |
 | T-170 | Oracle hard-case eval pack — persistent regression set from batch-01..04 misses + corrections | done | Coco | high | 2026-12-21 15:45 UTC |
