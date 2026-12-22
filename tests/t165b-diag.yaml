@@ -1,0 +1,7 @@
+tests:
+  - displayName: T-165 diagnostic — edit Slot then Add to wardrobe saves and returns to camera
+    id: t165b-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, tap "Edit tags", tap a different Slot chip, and tap "Add to wardrobe"
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, tap "Edit tags" (not "Adjust cutout"), tap a non-selected Slot chip (e.g. bottom), then tap "Add to wardrobe" in the sticky footer.
+        finalScreenAssertion: The camera screen returns with session progress advanced; no "Couldn't save this one" error.
