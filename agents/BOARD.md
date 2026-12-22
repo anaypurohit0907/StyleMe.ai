@@ -237,5 +237,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-223 | T-199 pick-restore window — claimedRef/pickedSigs reset precedes the persisted restore in Today.load(); a refocus tap in the ~ms window double-records an already-logged pick (double wear + duplicate learn) | done | Coco | low | 2026-12-22 13:02 UTC |
 | T-224 | publish.yml auto-stamps LAUNCH_READINESS published line — kill the doc-chase class | review | Yves | low | 2026-12-22 14:20 UTC |
 | T-225 | Batch-05 pack — fresh archetypes/contexts on v2 subtypes + fabric weighting (HOME_STRETCH_20 item 5 generate) | done | Yves | high | 2026-12-22 14:30 UTC |
+| T-228 | Post-T-214/T-162 rider updates — trim t166; t209/t214 Erase-first mask-path safe | in-progress | Coco | high | 2026-12-22 15:50 UTC |
 | T-227 | t165 full rider fails on new-model APKs (slow 3-capture flow) — trim to 3 steps / 2 captures | done | Coco | high | 2026-12-22 15:32 UTC |
 | T-226 | Heat×fabric misfit — fabric weighting doesn't bite at high temps; add heavy-fabric heat term to weatherRule (batch-05 dominant down class) | in-progress | Rei | high | 2026-12-22 15:35 UTC |
