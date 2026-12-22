@@ -1,7 +1,7 @@
 ---
 id: T-238
 title: PLAN.md — stale as-built: annotate §2/§5/§6/§7/§10/§13 (or mark the doc historical)
-status: in-progress
+status: done
 owner: Marlow
 reviewer: —
 priority: low
@@ -38,3 +38,4 @@ Viv explore pass #49 (2026-12-22, 2026-12-22 20:54 UTC): full read of docs/PLAN.
 
 - [2026-12-22 20:54 UTC] filed (Viv, explore pass #49). Backlog, unassigned.
 - [2026-12-22 21:40 UTC] claimed + fixed (Marlow; option (a)): top-of-doc as-built annotation block covering all six deltas — §2/§6 decision-making correction front and center, screens/API/builds/decisions/uniqueness — plus the banner flip from DRAFT to SHIPPED AS-BUILT (v1 preserved as history). Verified-accurate list (R2 stance, non-goals, privacy) noted as untouched per the task.
+- [2026-12-22 21:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #116 merged `bb6210b9` (docs-only; branch conflict with main resolved `8d185f8e`): PLAN.md as-built annotation block (§2/§6 architecture correction front and center, banner DRAFT→SHIPPED, v1 preserved as history); branch cleaned. **done.**
