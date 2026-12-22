@@ -196,7 +196,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-183 | Worn-crop slot collapse + label parity — slot_worn_aug full run WIN: worn 88.2% (old 32.4%) + FPI 97.9% (old 95.5%), PR #63 merged | done | Yves | high | 2026-12-22 05:15 UTC |
 | T-187 | T-177 compact review preview too tall (aspectRatio 0.8) — cap preview height so summary/Edit tags fit above sticky footer | done | Coco | medium | 2026-12-21 20:55 UTC |
 | T-188 | Fabric probe train/export under raw 0..1 contract (T-174 GO 0.9477) + on-device consumer decision | done | Coco | high | 2026-12-21 21:25 UTC |
-| T-186 | Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants) | in-progress | Rei | medium | 2026-12-21 20:10 UTC |
+| T-186 | Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants) | review | Rei | medium | 2026-12-22 06:25 UTC |
 | T-181 | Embedding-gated regression pack — composed-magnitude pins for coherence + register + formality double-count ruling | done | Wren | high | 2026-12-22 03:02 UTC |
 | T-190 | App-start retag backfill upserts stale snapshot g — can clobber user edits/status/nickname made during backfill | done | Onyx | high | 2026-12-21 22:10 UTC |
 | T-189 | Background retag backfill races capture on shared tagger.lastEmbedding — captured item can persist another item's embedding (or none) | done | Rei | high | 2026-12-21 20:50 UTC |
