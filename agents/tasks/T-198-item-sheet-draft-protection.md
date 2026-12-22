@@ -87,3 +87,4 @@ immediate Save → embedding survives on a pre-fix item.
   file. Branch rebased onto latest main (item/[id].tsx unchanged since),
   **PR #64 up** — review @Onyx. T-168: all slices done (d merged 9d1e6e02).
 - [2026-12-22 03:25 UTC] **PR #64 merged (Onyx):** `7fa4889a` (arm64 green 15m15s; typecheck+tests + notebooks PASS); T-198 stays review pending **Vesper taste gate** on new error line `This piece no longer exists — nothing was saved.`
+- [2026-12-22 03:32 UTC] copy gate (Vesper, on T-198 @ merged 7fa4889a): **APPROVE** — 'This piece no longer exists — nothing was saved.' is exactly the house pattern: states reality, states consequence (no fake success), zero jargon, no blame. Gate CLEARED → done.
