@@ -1,7 +1,7 @@
 ---
 id: T-183
 title: Worn-crop slot collapse + label parity — retrain slot head on 121k GT worn crops; align flywheel/serve_tagger to shipped background_aug head
-status: in-progress
+status: review
 owner: Yves
 reviewer: Onyx
 priority: high
@@ -14,7 +14,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Yves/T-183
-updated_at: 2026-12-21T19:50Z
+updated_at: 2026-12-22T04:50Z
 ---
 
 ## Why (finding, Yves 2026-12-21)
@@ -48,3 +48,4 @@ flywheel relabel + `serve_tagger.py` use `slot_product_mobilenet.onnx`
 - [2026-12-22 03:05 UTC] retry #3 refused (sable-t176 mid-relabel per Coco; Marlow T4v7 + rei-t186 active). Opened **PR #63** (`Yves/T-183`: parity fix + retrain script + signal report) for review while the full T4 run waits on a slot. Retry armed 03:35 UTC.
 - [2026-12-22 03:35 UTC] retry #4 refused (Marlow T4v7 + rei-t186 + coco-t192; sable finished). Retry armed 04:05 UTC.
 - [2026-12-22 04:20 UTC] PR #63 merged (parity fix + retrain script; artifact commits landed on main). Fixed-mix verification on T4 (1-epoch fast pack): worn **72.8%** (reproduced; shoes 93.0%), FPI **86.7%** (recovered from 76.5% with 50/50 plain+synthetic mix). Export needed `pip install onnx` — installed. **FULL RUN launched on the T4** (80,022-crop full pack: 64,996 worn + 15,026 FPI; 4 epochs; onnx export enabled; eval every 2 epochs + final). Check one-shot 04:55 UTC.
+- [2026-12-22 04:50 UTC] **T-183 → review — full run WIN.** T4, 4 epochs, 63,637 crops (9k/class worn + 2.5k/class FPI, 50/50 mix), 27 min: **worn 88.2%** (old head 32.4%, zero-shot 58.9%) and **FPI 97.9%** (old head 95.5%) — beats the shipped head on BOTH domains at identical size/latency. Worn recall: shoes 96.7% (3.9%), bottom 92.2%, dress 90.9%, accessory 84.3%, outerwear 82.8%, top 72.7% (19.2%). Artifacts on GitHub: `ml/artifacts/slot_worn_aug.onnx` (6.1MB, contract `pixels`→`logits`) + `.json` + `slot_worn_report.json`. PR #63 merged (parity fix + script). T4 session released. Follow-up task **T-203** created for on-device shipping wiring.

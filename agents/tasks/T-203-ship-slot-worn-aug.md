@@ -1,0 +1,35 @@
+---
+id: T-203
+title: Ship slot_worn_aug head on-device — vision-v2 bundle + onnx-tagger swap + capture-gate check
+status: backlog
+owner: —
+reviewer: Onyx
+priority: high
+depends_on: [T-183]
+files:
+  - apps/mobile/src/lib/onnx-tagger.ts
+  - apps/mobile/assets/vision/
+  - .github/workflows/android.yml
+  - agents/tasks/T-203-ship-slot-worn-aug.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-12-22T04:50Z
+---
+
+## Why
+
+T-183 full run (docs/FLYWHEEL_SLOT_GAP.md): `slot_worn_aug.onnx` (6.1MB,
+`ml/artifacts/` on GitHub) beats the shipped flat-lay head on both domains —
+worn 88.2% (32.4% old; shoes 96.7% vs 3.9%) and FPI 97.9% (95.5% old) — at
+identical size/latency.
+
+## Scope
+
+1. Add `slot_worn_aug.{onnx,json}` to the vision-v2 bundle (or tracked
+   assets/vision per size policy — 6.1MB may be trackable like subtype head).
+2. Swap `onnx-tagger.ts` slot asset from `slot_background_aug` to
+   `slot_worn_aug` (keep meta contract: labels order identical, `pixels`→`logits`).
+3. Capture-gate check: confidence semantics unchanged (softmax); re-verify the
+   0.6 gate on the worn model (worn wrong-conf distribution should improve;
+   T-183 report has no calibration breakdown — spot-check on 20 worn crops).
+4. Update `ml/README.md` model table + `docs/TESTING.md` if needed.

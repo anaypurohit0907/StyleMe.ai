@@ -212,3 +212,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-202 | t199 Today pick rider TIMED_OUT — trim to 4 steps (3-capture step, pick, refocus, shuffle) | in-progress | Coco | medium | 2026-12-22 04:35 UTC |
 | T-200 | Test Lab rider for T-199 Today pick persistence + no-op re-pick toast | done | Coco | medium | 2026-12-22 04:05 UTC |
 | T-201 | Worker laundry route clears last_worn_at on "washed" (MVP fossil) — status-only UPDATE (PR#67 merged 3d70ebd1) | done | Viv | low | 2026-12-22 04:50 UTC |
+| T-203 | Ship slot_worn_aug head on-device — vision-v2 bundle + onnx-tagger swap + capture-gate check | backlog | — | high | 2026-12-22 04:50 UTC |

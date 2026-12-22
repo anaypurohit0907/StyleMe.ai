@@ -91,3 +91,24 @@ FPI regression is a training-mix bug: the signal run composited 100% of FPI
 crops onto synthetic surfaces, so plain white-bg flat-lays left the training
 distribution. Fix: 50/50 plain + synthetic FPI mix (`train_slot_worn.py`).
 Full T4 run (80k crops, 6 epochs, fixed mix) pending a free T4 slot.
+
+## T-183 full run (T4, 4 epochs, 63,637 train crops: 9k/class worn + 2.5k/class FPI, 50/50 FPI plain+synthetic mix)
+
+| metric | old head | zero-shot | signal (1-epoch) | **full run** |
+|---|---|---|---|---|
+| worn acc | 32.4% | 58.9% | 74.1% | **88.2%** |
+| FPI acc | 95.5% | — | 76.5%→86.7% (fixed mix) | **97.9%** |
+
+Worn per-slot recall (full): shoes **96.7%** (was 3.9%), bottom 92.2% (58.2%),
+dress 90.9% (15.5%), accessory 84.3% (56.7%), outerwear 82.8% (56.1%), top
+72.7% (19.2%). FPI per-slot recall: shoes 99.6%, bottom 98.9%, accessory 98.0%,
+top 97.6%, dress 91.7%, outerwear 55.0% (small class n=276).
+
+Model: `ml/artifacts/slot_worn_aug.onnx` (6.1MB — same MobileNetV3-Small size
+as the shipped head; contract `pixels` [1,3,224,224] → `logits` [1,6] +
+`slot_worn_aug.json` meta). Report: `ml/artifacts/slot_worn_report.json`.
+
+Verdict: retraining on the flywheel's GT-labeled worn crops + 50/50 FPI mix
+beats the shipped flat-lay head on **both** domains (worn +56pp, FPI +2.4pp)
+at identical model size/latency. Shipping wiring (vision-v2 bundle +
+onnx-tagger swap + capture-gate check) is the follow-up task.
