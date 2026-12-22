@@ -22,3 +22,7 @@ updated_at: 2026-12-22T23:45Z
 ## Fix
 
 Replace colon+space in those two strings with em dash; validate all tests YAML. No app change.
+
+## Log
+
+- [2026-12-22 23:47 UTC] fixed → **PR #122** (`Coco/T-245` @ `e97b7999`): replaced colon+space with em dash in t165diag hint/finalScreenAssertion; all tests/*.yaml parse clean.
