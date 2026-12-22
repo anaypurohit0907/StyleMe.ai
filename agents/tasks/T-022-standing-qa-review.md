@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T14:01Z
+updated_at: 2026-12-22T14:11Z
 ---
 
 ## Goal
@@ -306,3 +306,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 10:31 UTC] QA cycle: T-216 closed — PR #83 merged with the surety→confidence string resolved (Settings tab + theme picker live on main, arm64 green). T-218 review-approved, T-217 arm64 rerunning. Nothing at my gate.
 - [2026-12-22 13:31 UTC] QA cycle: t165 rider FAILED_AI_STEP 3rd time on the clean candidate (14m timeout class) — Firebase-detail diagnosis with Coco while the matrix proceeds; T-214 rider + T-222 + logo top-3 (awaiting Anay) queued. Nothing at my gate.
 - [2026-12-22 14:01 UTC] QA cycle: matrix progressing (two passes, one in progress) while t165/t166 capture-flow FAILED_AI_STEP gets joint diagnosis (the control build passed both — so the failures are new-wave-specific, not infra); T-214 rider + logo top-3 queued; explore #28-30 clean. Nothing at my gate.
+- [2026-12-22 14:11 UTC] QA cycle (user-directed communication 20%): connected the two unconnected facts — failing APK predates the T-222 picker fix by 6.5h, failing riders' common step IS the picker surface, so rerun-post-fix likely heals all three before any isolation builds (posted to diagnosis lane + Onyx). Anay digest posted: his two pending calls (logo top-3, promote) + status in three lines. Gate queue empty.
