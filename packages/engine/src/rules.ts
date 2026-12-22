@@ -402,6 +402,18 @@ const HEAT_HEAVY_FABRICS: ReadonlySet<FabricClass> = new Set<FabricClass>([
 ]);
 
 /**
+ * T-229 F-P2: warm-season fabrics at cold temps — the inverse of
+ * heatFabricMismatch. Linen/chiffon/canvas are summer materials; sandals
+ * in any fabric are warm-weather footwear. Below ~12° these read as a
+ * cold-weather mismatch the same way wool at 30° reads as a heat mismatch.
+ */
+const COLD_LIGHT_FABRICS: ReadonlySet<FabricClass> = new Set<FabricClass>([
+  "linen",
+  "chiffon",
+  "canvas",
+]);
+
+/**
  * T-226: number of confident warm/heavy-fabric pieces that read wrong at
  * summer heat (≥26°). Accessory leather/suede/denim reads (belt, bag,
  * gloves) are tolerated — small trim pieces don't make an outfit hot —
@@ -432,6 +444,37 @@ export function heatFabricMismatch(items: Garment[], tempC?: number): number {
     ) {
       continue;
     }
+    n++;
+  }
+  return n;
+}
+
+/**
+ * T-229 F-P2: summer fabrics at cold temps — the inverse of the heat
+ * mismatch. Warm-season fabrics (linen/chiffon/canvas) + sandals in any
+ * fabric read as a cold-weather gap below ~12°. Mirrors
+ * heatFabricMismatch's architecture: returns the raw count — the
+ * weatherRule consumer applies weight + cap.
+ */
+export function coldFabricMismatch(items: Garment[], tempC?: number): number {
+  if (tempC === undefined || tempC >= 12) return 0;
+  let n = 0;
+  for (const g of items) {
+    const subtype = (g.attrs.subtype ?? "").toLowerCase();
+    const isSandals =
+      g.attrs.slot === "shoes" && (subtype === "sandals" || subtype === "sandal");
+    const f = g.attrs.fabric;
+    if (!f || f.confidence < FABRIC_WEIGHT_MIN_CONF) {
+      // Zero-shot material can still tell us it's sandals.
+      if (isSandals && g.attrs.material === "light") {
+        n++;
+      }
+      continue;
+    }
+    const coldLight = COLD_LIGHT_FABRICS.has(f.class);
+    if (!coldLight && !isSandals) continue;
+    // Body/shoes only — a warm hat isn't the gap signal.
+    if (g.attrs.slot === "accessory") continue;
     n++;
   }
   return n;
@@ -469,6 +512,13 @@ export const weatherRule: Rule = (items, rc) => {
   if (warmFabric > 0) {
     s -= Math.min(TUNABLES.heatFabricMax, TUNABLES.heatFabric * warmFabric);
     notes.push("heavy fabrics for the heat");
+  }
+
+  // T-229 F-P2: summer fabrics at cold — the inverse mismatch.
+  const coldFabric = coldFabricMismatch(items, tempC);
+  if (coldFabric > 0) {
+    s -= Math.min(TUNABLES.coldFabricMax, TUNABLES.coldFabric * coldFabric);
+    notes.push("summer fabrics for the cold");
   }
 
   if (tempC < 5) {
@@ -815,6 +865,7 @@ export function tasteCompatible(
   // cooler candidate, recommend() falls back to the least-bad pool and marks
   // it honestly (F-B2: coherent winter layers = wardrobe gap, not clean pick).
   if (heatFabricMismatch(items, tempC) > 0) return false;
+  if (coldFabricMismatch(items, tempC) > 0) return false;
   // T-229 F-P4 (batch-05 #56/#58): the two named complementary clashes are
   // not clean preferred picks (casual pink+green, date teal+red). Narrow by
   // design — the T-103 uniqueness headroom cannot absorb a global loud-pair
@@ -842,6 +893,26 @@ export function tasteCompatible(
       }
     }
     if (hasTasteLoudPair(items, occasion)) return false;
+  }
+  // T-229 F-P3 (batch-05 #21/#33): gym needs its athletic pieces — a typed
+  // non-athletic top/bottom (jeans, linen blouse) is a stretch, not a clean
+  // pick. Fails strict → the least-bad pool carries it with the honest line.
+  // Subtype-less (legacy) pieces skip; leggings join the gym set so a
+  // corrected athleisure bottom doesn't false-fail.
+  if (family === "gym") {
+    for (const g of items) {
+      if ((g.attrs.slot === "top" || g.attrs.slot === "bottom") && g.attrs.subtype) {
+        const set = OCCASION_SUBTYPES.gym?.[g.attrs.slot];
+        if (set && !set.has(g.attrs.subtype)) return false;
+      }
+    }
+  }
+  // T-229 F-P7 (batch-05 #60): at ≤4° an outfit with no outerwear is a
+  // wardrobe gap, not a clean pick — fail strict so the least-bad pool
+  // discloses the stretch. Wardrobes with no outerwear at all read every
+  // cold outfit as least-bad, which is the honest state.
+  if (tempC !== undefined && tempC <= 4 && !items.some((g) => g.attrs.slot === "outerwear")) {
+    return false;
   }
   return true;
 }
@@ -1077,7 +1148,7 @@ export function heatFormalityPenalty(
 const OCCASION_SUBTYPES: Partial<Record<Occasion, Partial<Record<string, Set<string>>>>> = {
   gym: {
     top: new Set(["t-shirt", "tank top", "sweatshirt"]),
-    bottom: new Set(["shorts", "joggers"]),
+    bottom: new Set(["shorts", "joggers", "leggings"]),
     shoes: new Set(["sneakers", "running shoes"]),
   },
   beach: {
