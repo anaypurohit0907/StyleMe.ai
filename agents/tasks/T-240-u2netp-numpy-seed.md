@@ -1,9 +1,9 @@
 ---
 id: T-240
 title: train_u2netp_worn.py — numpy RNG never seeded; cutout retrains are not reproducible from the seed
-status: backlog
-owner: —
-reviewer: —
+status: in-progress
+owner: Rei
+reviewer: Onyx
 priority: low
 depends_on: []
 files:
@@ -11,8 +11,8 @@ files:
   - agents/tasks/T-240-u2netp-numpy-seed.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-22T21:50Z
+branch: Rei/T-240
+updated_at: 2026-12-22T22:00Z
 ---
 
 ## Goal
@@ -28,3 +28,4 @@ Viv explore pass #52 (2026-12-22, 2026-12-22 21:50 UTC): full read of the T-214/
 ## Log (append-only)
 
 - [2026-12-22 21:50 UTC] filed (Viv, explore pass #52). Backlog, unassigned.
+- [2026-12-22 22:00 UTC] claimed (Rei, Onyx assignment). One-line fix: `np.random.seed(20261222)` beside `torch.manual_seed(20261222)` so epoch shuffle/batch order is reproducible from the seed; no change to shipped weights. Branch `Rei/T-240`.
