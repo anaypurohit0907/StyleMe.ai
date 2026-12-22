@@ -75,3 +75,19 @@ backgrounds (the app's real capture domain).
 5. **Caveat**: the app captures flat-lays on beds/floors, not worn street
    photos — the shipped background-aug head covers clutter (0.925); worn
    collapse matters for the street corpora and any worn-photo use.
+
+## T-183 signal run (1-epoch CPU, 4,800 train crops: 3,600 worn + 1,200 FPI composited)
+
+| metric | baseline head | zero-shot | **T-183 signal** |
+|---|---|---|---|
+| worn acc | 32.4% | 58.9% | **74.1%** |
+| FPI acc | 95.5% | — | 76.5% (recipe bug — see below) |
+
+Worn per-slot recall (signal): shoes **93.3%** (was 3.9%), dress 82.7% (15.5%),
+outerwear 78.3% (56.1%), bottom 71.7% (58.2%), top 67.0% (19.2%), accessory
+51.7% (56.7%).
+
+FPI regression is a training-mix bug: the signal run composited 100% of FPI
+crops onto synthetic surfaces, so plain white-bg flat-lays left the training
+distribution. Fix: 50/50 plain + synthetic FPI mix (`train_slot_worn.py`).
+Full T4 run (80k crops, 6 epochs, fixed mix) pending a free T4 slot.
