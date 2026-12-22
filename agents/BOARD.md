@@ -228,5 +228,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-213 | Why-panel text unreadable on dark bg — black text on dark background (was T-211 collision; T-211 = Viv's merged 401 fix) | done | Coco | high | 2026-12-22 07:25 UTC |
 | T-214 | Cutout fails on non-white backgrounds — works on white, fails everywhere else | in-progress | Rei | critical | 2026-12-22 08:30 UTC |
 | T-217 | design/tokens.ts: occasionLabel is Record<string,string> (no compile-time exhaustiveness over OCCASION_KEYS) + dead occasions mirror const — new schema key silently degrades labels to raw keys in 2 surfaces (was T-215/T-216 collisions; PR#85) | in-progress | Viv | low | 2026-12-22 09:27 UTC |
+| T-219 | t210 Test Lab rider invalid YAML — Firebase finds 0 tests; fix + rerun | in-progress | Coco | high | 2026-12-22 10:10 UTC |
 | T-218 | sync caps mirrored as magic numbers: LaundryEvent .max(100) vs wardrobe LAUNDRY_CHUNK=100, WardrobeSync .max(500) vs sync-queue SYNC_CAP=500 — raise the schema cap and mobile 400-loops the queue silently | in-progress | Viv | medium | 2026-12-22 10:07 UTC |
 | T-216 | Style DNA → Settings tab — theme picker (system/light/dark/surprise me) + useful settings (was T-213/T-215 collision; T-213=why-panel, T-215=occasionLabel) | in-progress | Viv | high | 2026-12-22 09:00 UTC |
