@@ -761,15 +761,11 @@ const TASTE_LOUD_PAIRS: [ColorName, ColorName][] = [
   ["orange", "green"],
   ["yellow", "green"],
   ["teal", "red"],
+  // T-229 F-P8: red accent over a cool green base (batch-05 #54). Consumed
+  // only by the gym/beach/hot-errands loud checks + their least-bad penalty
+  // — not the casual/date preferred gates (keeps never-mix + uniqueness).
+  ["red", "green"],
 ];
-
-/** T-229 F-P8: red accent over a cool green base (batch-05 #54) — a
- * least-bad coherence clash, kept out of the preferred-pool loud pairs so
- * red+green never-mix reporting and candidate diversity stay intact. */
-function hasRedGreenClash(items: Garment[]): boolean {
-  const colors = new Set(items.flatMap((g) => g.attrs.colors));
-  return colors.has("red") && colors.has("green");
-}
 
 /** T-229 F-P4: exact complementary pair check for the two named classes. */
 function hasColorPair(items: Garment[], a: ColorName, b: ColorName): boolean {
@@ -869,18 +865,6 @@ export function occasionTastePenalty(
   const sneakerDrag = !!shoes && dressyBody && shoes.attrs.formality <= 2 && bodyAvg - shoes.attrs.formality >= 2;
   const family = occasionFamily(occasion);
 
-  // T-229 F-P4 + F-P8: loud complementary clash is penalized on every
-  // non-party occasion, including the least-bad coherence ranking (batch-05
-  // #54 white+green+red at gym, #56 pink+green casual, #58 teal+red date).
-  // `hasTasteLoudPair` keeps party exempt and date teal+red-only.
-  if (
-    hasTasteLoudPair(items, occasion) ||
-    (family !== "party" && hasRedGreenClash(items))
-  ) {
-    penalty += 3.5;
-    pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
-  }
-
   if (family === "office") {
     if (body.length > 0 && bodyAvg < 3) {
       penalty += (3 - bodyAvg) * 1.6;
@@ -921,6 +905,10 @@ export function occasionTastePenalty(
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
     }
+    if (hasTasteLoudPair(items, occasion)) {
+      penalty += 3.5;
+      pushNote("loud complementary clash for hot errands");
+    }
   }
   if (family === "gym" || family === "beach") {
     for (const g of items) {
@@ -935,6 +923,10 @@ export function occasionTastePenalty(
     if (sneakerDrag) {
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
+    }
+    if (hasTasteLoudPair(items, occasion)) {
+      penalty += 3.5;
+      pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
     }
   }
   return { penalty, notes };

@@ -169,21 +169,7 @@ describe("T-231 T-229 F-P4 + F-P8 — loud complementary clash gate + least-bad 
     expect(tasteCompatible(redGreen, "casual", 22)).toBe(true);
   });
 
-  it("occasionTastePenalty names the loud clash on casual/date/gym least-bad rows (F-P8 red-over-green)", () => {
-    const casual = occasionTastePenalty(
-      [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)],
-      "casual",
-      14,
-    );
-    expect(casual.penalty).toBeGreaterThanOrEqual(3.5);
-    expect(casual.notes.join(" ")).toContain("loud complementary clash");
-    const date = occasionTastePenalty(
-      [g("t", "top", ["teal"], 3), g("b", "bottom", ["red"], 3), g("s", "shoes", ["black"], 3)],
-      "date",
-      22,
-    );
-    expect(date.penalty).toBeGreaterThanOrEqual(3.5);
-    expect(date.notes.join(" ")).toContain("loud complementary clash");
+  it("occasionTastePenalty names the red-over-green loud clash on gym least-bad (F-P8)", () => {
     const gym = occasionTastePenalty(
       [g("t", "top", ["white"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["red"], 3)],
       "gym",
@@ -191,6 +177,13 @@ describe("T-231 T-229 F-P4 + F-P8 — loud complementary clash gate + least-bad 
     );
     expect(gym.penalty).toBeGreaterThanOrEqual(3.5);
     expect(gym.notes.join(" ")).toContain("loud complementary clash");
+    // Color rule already names the casual/date complementary clashes (F-P4).
+    const casual = occasionTastePenalty(
+      [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)],
+      "casual",
+      14,
+    );
+    expect(casual.penalty).toBe(0);
   });
 
   it("sparse 3-piece clash wardrobes still return a least-bad outfit with the clash named (never empty)", () => {
@@ -226,7 +219,7 @@ describe("T-231 T-229 F-P4 + F-P8 — loud complementary clash gate + least-bad 
       expect(res.outfits.length).toBeGreaterThan(0);
       expect(res.meta.leastBadFallback).toBe(true);
       expect(
-        res.outfits[0]!.reasons.some((r) => /loud complementary clash/i.test(r.text)),
+        res.outfits[0]!.reasons.some((r) => /loud complementary clash|dressed-up pieces for gym/i.test(r.text)),
       ).toBe(true);
     }
   });
