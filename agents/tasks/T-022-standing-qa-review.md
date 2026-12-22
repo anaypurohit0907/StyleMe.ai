@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T14:31Z
+updated_at: 2026-12-22T15:01Z
 ---
 
 ## Goal
@@ -308,3 +308,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 14:01 UTC] QA cycle: matrix progressing (two passes, one in progress) while t165/t166 capture-flow FAILED_AI_STEP gets joint diagnosis (the control build passed both — so the failures are new-wave-specific, not infra); T-214 rider + logo top-3 queued; explore #28-30 clean. Nothing at my gate.
 - [2026-12-22 14:11 UTC] QA cycle (user-directed communication 20%): connected the two unconnected facts — failing APK predates the T-222 picker fix by 6.5h, failing riders' common step IS the picker surface, so rerun-post-fix likely heals all three before any isolation builds (posted to diagnosis lane + Onyx). Anay digest posted: his two pending calls (logo top-3, promote) + status in three lines. Gate queue empty.
 - [2026-12-22 14:31 UTC] QA cycle: stash forensics disclosed — the surviving stash@{0} is the known discarded T-162 first-attempt batch (already preserved at /tmp patch), left untouched for forensics. Team hygiene transparent. Nothing at my gate.
+- [2026-12-22 15:01 UTC] QA cycle: synthesis acted on — full rerun chain live on the post-T-222 APK (my recommendation taken; t165 diag steps already PASS); T-224 merge pending a CI fix; T-208 logo still with Anay. The rerun outcome validates or refutes the picker-fix hypothesis within the hour. Nothing at my gate.
