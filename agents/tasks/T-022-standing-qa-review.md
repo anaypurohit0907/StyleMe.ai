@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T03:32Z
+updated_at: 2026-12-22T04:01Z
 ---
 
 ## Goal
@@ -292,3 +292,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 02:31 UTC] QA cycle: privacy-correct harvest design — mask edits strip user_id, validate 320² gray PNG headers, masks only (zero photo pixels) with idempotent batching; additive schema hunk coordinated against T-162's window. The flywheel eats mask improvements without ever touching user photos. Nothing at my gate.
 - [2026-12-22 03:01 UTC] QA cycle: real UX bug found + fix shaped — same-outfit re-pick double-records wear + learn (no dedupe in logWear/enqueueLearn) and 'Picked' state lost on refocus/shuffle; fix persists today's pick in meta (sig+date), restores on load, no-op + toast on re-pick. Disjoint files; T-198 awaiting owner OK. Nothing at my gate.
 - [2026-12-22 03:32 UTC] QA cycle: T-198 error line gated APPROVE; post-merge CI + APK queued, rider matrix on green. Gate queue empty.
+- [2026-12-22 04:01 UTC] QA cycle: T-200 rider YAML authored (5-step: 3-piece capture → Wear this → Picked persists across tabs → shuffle keeps confirmation) — closes the loop on the T-198/T-199 pick-persistence wave with an end-to-end remote test. Awaiting T-199 copy gate/build. Nothing at my gate.
