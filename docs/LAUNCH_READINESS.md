@@ -102,6 +102,6 @@ live since 2026-12-16 (deploy record in T-075 log), health green.
 
 ## 5. The one decision that's yours alone
 
-The second Reddit wave — `51019504777` (Anay-feedback wave: fixed cutout editor, full-spectrum color picker, Settings/theme picker, tagger health, plus slot head + fabric probe) is now live on `apk-latest`, product +
+The second Reddit wave — published-build state now auto-maintained in `docs/PUBLISHED.md` (T-224; publish.yml stamps it — this doc's candidate lines are historical); product +
 packaging ready; distribution is the gap (0 organic installs in 5 days with
 the previous page). The wave timing is your call.
