@@ -886,6 +886,7 @@ def main() -> None:
     ap.add_argument("--max-raw", type=int, default=int(os.environ.get("T214_MAX_RAW", "6000")))
     ap.add_argument("--max-clean", type=int, default=int(os.environ.get("T214_MAX_CLEAN", "1200")))
     ap.add_argument("--max-synth", type=int, default=int(os.environ.get("T214_MAX_SYNTH", "1800")))
+    ap.add_argument("--train-size", type=int, default=int(os.environ.get("T214_TRAIN_SIZE", "320")))
     ap.add_argument("--smoke", action="store_true")
     args, _ = ap.parse_known_args()
     t0 = time.time()
@@ -950,12 +951,12 @@ def main() -> None:
                 gain = (1.0 + (torch.rand(xb.shape[0], 1, 1, 1, device=device) - 0.5) * 0.4)
                 bias = (torch.rand(xb.shape[0], 1, 1, 1, device=device) - 0.5) * 0.1
                 xb = torch.clamp(xb * gain + bias, 0, 1)
-            xb = F.interpolate(xb, size=(SEG_SIZE, SEG_SIZE), mode="bilinear", align_corners=False)
+            xb = F.interpolate(xb, size=(args.train_size, args.train_size), mode="bilinear", align_corners=False)
             xb = (xb - torch.tensor(MEAN, device=device).view(1, 3, 1, 1)) / torch.tensor(STD, device=device).view(1, 3, 1, 1)
             yb = torch.from_numpy(Y[idx]).float().to(device).unsqueeze(1)
             if flip.any():
                 yb[flip] = torch.flip(yb[flip], dims=[3])
-            yb = F.interpolate(yb, size=(SEG_SIZE, SEG_SIZE), mode="bilinear", align_corners=False)
+            yb = F.interpolate(yb, size=(args.train_size, args.train_size), mode="bilinear", align_corners=False)
             outs = model(xb)
             d0 = outs[0]
             bce = F.binary_cross_entropy(d0.clamp(1e-4, 1 - 1e-4), yb)
