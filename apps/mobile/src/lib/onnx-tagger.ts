@@ -720,8 +720,18 @@ class OnnxTagger implements VisionTagger {
       const formalityLabel = applyProbe(e, "formality") ?? zeroShot(e, "formality") ?? "3";
       let formality = Math.max(1, Math.min(5, parseInt(formalityLabel, 10) || 3));
       if (subtype) {
-        const casual = new Set(["t-shirt", "tank top", "shorts", "joggers", "sneakers", "running shoes", "sandals"]);
-        const formal = new Set(["button-down shirt", "trousers", "dress shoes", "skirt", "dress"]);
+        // T-230: sets carry BOTH vocabularies — the legacy strings stay for
+        // user-corrected items; the v2 head's emitted classes (store_as
+        // plurals) join so their nudges fire. Heels/blazer/coat/blouse get
+        // the formal nudge the v1 8-class head never emitted.
+        const casual = new Set([
+          "t-shirt", "tank top", "shorts", "joggers", "sneakers", "running shoes", "sandals",
+          "jeans",
+        ]);
+        const formal = new Set([
+          "button-down shirt", "trousers", "dress shoes", "skirt", "dress",
+          "heels", "blazer", "coat", "blouse",
+        ]);
         if (casual.has(subtype)) formality = Math.min(formality, 2);
         if (formal.has(subtype)) formality = Math.max(formality, 3);
       }
