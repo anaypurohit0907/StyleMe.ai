@@ -204,6 +204,55 @@ describe("worker API", () => {
     expect((await tone2R.json()).copy).toEqual(tone.copy);
   });
 
+  it("laundry keeps last_worn_at — washing does not un-wear (T-201)", async () => {
+    const WORN = NOW - 24 * 3_600_000;
+    const syncR = await call(
+      "/v1/wardrobe/sync",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          upserts: [
+            garment("t1", {
+              attrs: { slot: "top", colors: ["blue"], pattern: "solid", fit: "slim", formality: 3, season: "all", material: "medium" },
+              lastWornAt: WORN,
+            }),
+          ],
+          deletions: [],
+          ts: NOW,
+        }),
+      },
+      true,
+    );
+    expect(syncR.status).toBe(200);
+    expect(env.DB.garment(USER_A, "t1")?.last_worn_at).toBe(WORN);
+
+    // In the wash: status changes, recency survives
+    const washR = await call(
+      "/v1/laundry",
+      {
+        method: "POST",
+        body: JSON.stringify({ garmentIds: ["t1"], event: "in_wash", expectedAvailableAt: null, ts: NOW + 60_000 }),
+      },
+      true,
+    );
+    expect(washR.status).toBe(200);
+    expect(env.DB.garment(USER_A, "t1")?.status).toBe("in_wash");
+    expect(env.DB.garment(USER_A, "t1")?.last_worn_at).toBe(WORN);
+
+    // Back from the wash: status returns, recency still intact
+    const backR = await call(
+      "/v1/laundry",
+      {
+        method: "POST",
+        body: JSON.stringify({ garmentIds: ["t1"], event: "washed", expectedAvailableAt: null, ts: NOW + 120_000 }),
+      },
+      true,
+    );
+    expect(backR.status).toBe(200);
+    expect(env.DB.garment(USER_A, "t1")?.status).toBe("available");
+    expect(env.DB.garment(USER_A, "t1")?.last_worn_at).toBe(WORN);
+  });
+
   it("learn delivery is idempotent per jobId — a retry never double-learns (T-041)", async () => {
     const body = (jobId: string, ts: number) => ({
       suggestedIds: [["t1", "b1", "s1"]],
