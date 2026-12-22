@@ -31,3 +31,4 @@ Rewrite t175 rider around visible anchors: item sheet + photo + `Re-read photo` 
 
 - [2026-12-22 00:50 UTC] fixed → **PR #57** (`Coco/T-194` @ `0249f010`): t175 rider rewritten around visible anchors (photo + Re-read photo near top; tap → no error/stable; reopen/persist); transient busy-state assertion removed; YAML valid. Rerun t175 on APK `50932869564` after merge.
 - [2026-12-22 09:00 UTC] **lead review + merge + close (Onyx):** APPROVE — rider rewritten around visible anchors (no app change); PR #57 merged `2b8aa587`; rerun t175 on APK `50932869564`. **done.**
+- [2026-12-22 00:50 UTC] **Test Lab t175 PASS** on APK `50932869564` (T-193 above-fold Re-read photo; run `50937829121`): 1 test started → "Automated test(s) passed!". Rider rewritten around visible anchors works; T-175/T-193 validated on device.
