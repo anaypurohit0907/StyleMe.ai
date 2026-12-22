@@ -3,8 +3,8 @@ tests:
     id: t165diag-edit-tags-probe
     steps:
       - goal: Launch the app, go to Add/capture, take ONE photo, and when the review card appears tap "Edit tags" ONCE
-        hint: Take the photo and wait for the review card ("Check this one."). Then tap the "Edit tags" button. Report EXACTLY what happens: do the full tag editor sections appear below (Slot, Colors, Pattern/fit, Formality, Season, Material, Subtype, Fabric)? Or does the screen go blank/crash/close? If any red error or blank screen appears, that IS the finding — describe it precisely.
-        finalScreenAssertion: Describe the screen state after tapping Edit tags: either the full editor sections are visible, or a blank/crashed/error state — any of these three outcomes answers the diagnosis.
+        hint: Take the photo and wait for the review card ("Check this one."). Then tap the "Edit tags" button. Report EXACTLY what happens — do the full tag editor sections appear below (Slot, Colors, Pattern/fit, Formality, Season, Material, Subtype, Fabric)? Or does the screen go blank/crash/close? If any red error or blank screen appears, that IS the finding — describe it precisely.
+        finalScreenAssertion: Describe the screen state after tapping Edit tags — either the full editor sections are visible, or a blank/crashed/error state — any of these three outcomes answers the diagnosis.
       - goal: If editors appeared, report which Subtype value the card shows
         hint: Look at the Subtype row. Report the exact text shown (e.g. "sweater", "outerwear", "t-shirt", empty, or an error placeholder).
         finalScreenAssertion: The Subtype row's current value is reported.
