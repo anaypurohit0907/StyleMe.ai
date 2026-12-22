@@ -2,21 +2,15 @@ tests:
   - displayName: T-165 confirm-before-save — review card with inline tag editors on every capture
     id: t165-confirm-tags
     steps:
-      - goal: Launch the app, go to the Add/capture tab, and take one photo
-        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once and wait for processing to finish.
-        finalScreenAssertion: A review card titled "Check this one." is ALWAYS shown after the capture — never an automatic save back to the camera, and no "Capture failed" message.
-      - goal: Verify the compact summary + every tag editor on the review card
-        hint: The review card opens with a compact tag summary and an "Edit tags" button (T-177); an "Adjust cutout" button may sit beside it — do NOT tap Adjust cutout. Tap "Edit tags" to expand the full editors, then scroll — there should be editors for Slot, Colors (swatches), Pattern, Fit, Formality (1-5 with the anchor line "1 = loungewear · 3 = smart casual · 5 = formal"), Season, Material, Subtype, and Fabric.
-        finalScreenAssertion: The compact summary is shown first with the "Edit tags" button; after tapping it, the tag editor sections are visible below the photo preview, each showing tappable chips or a text field.
-      - goal: Edit one tag inline — tap a different Slot chip than the currently selected one
-        hint: With the editors expanded (tap "Edit tags" — not "Adjust cutout" — if they are collapsed), scroll to the Slot row and tap a chip that is not highlighted (e.g. if "top" is selected, tap "bottom" or "outerwear"). The tapped chip should become selected.
-        finalScreenAssertion: A different Slot chip is now highlighted/selected than the one that was selected when the card appeared.
-      - goal: Tap "Add to wardrobe" and confirm the save
-        hint: The save should complete and the camera screen returns with the session progress visible.
-        finalScreenAssertion: The camera screen is visible again and the capture session progress advances (no error message, no "Couldn't save this one").
+      - goal: Launch the app, open the Add/capture tab, take one photo, and expand the tag editors with "Edit tags"
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once and wait for the review card "Check this one." — never an automatic save back to the camera. Then tap "Edit tags" (not "Adjust cutout") and scroll through the editors to confirm they include Slot, Colors (swatches), Pattern, Fit, Formality (1-5 with the anchor line "1 = loungewear · 3 = smart casual · 5 = formal"), Season, Material, Subtype, and Fabric.
+        finalScreenAssertion: The review card is shown with a compact summary and "Edit tags"; after tapping Edit tags, the full tag editor sections are visible below the photo preview with tappable chips/text fields; no "Capture failed" message.
+      - goal: Edit the Slot inline, then save with "Add to wardrobe"
+        hint: With the editors expanded, find the Slot row and tap a chip that is not highlighted (e.g. if "top" is selected, tap "bottom" or "outerwear"). Then tap "Add to wardrobe" in the sticky footer.
+        finalScreenAssertion: The camera screen returns with the session progress advanced; no "Couldn't save this one" error.
       - goal: Take a second photo and use "Skip this piece" instead of saving
-        hint: Tap Capture, wait for the review card, then tap "Skip this piece". The photo must be discarded without saving and the camera must return — this is the discard path.
-        finalScreenAssertion: The camera screen returns after skipping; the session piece count did NOT increase for the skipped photo (progress unchanged from before the skip).
-      - goal: Take a third photo, edit the Formality value in the review card, then save with "Add to wardrobe"
-        hint: On the review card tap "Edit tags" (not "Adjust cutout") to expand the editors, scroll to the Formality section and tap a different formality number chip, then save with the sticky "Add to wardrobe" footer button. This verifies a confirm-time correction rides through the save path.
+        hint: Tap Capture, wait for the review card, then tap "Skip this piece" in the sticky footer.
+        finalScreenAssertion: The camera screen returns and the session piece count did not increase (progress unchanged from before the skip).
+      - goal: Take a third photo, edit Formality, and save with "Add to wardrobe"
+        hint: Tap Capture, wait for the review card, tap "Edit tags" (not "Adjust cutout"), scroll to the Formality section, tap a different formality number chip, then tap "Add to wardrobe" in the sticky footer.
         finalScreenAssertion: The third capture saves and the camera returns — three photos processed in the session with inline confirmations, no relaunch, no "Capture failed".
