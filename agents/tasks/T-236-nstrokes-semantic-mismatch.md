@@ -2,7 +2,7 @@
 id: T-236
 title: nStrokes semantic mismatch — docstring says "touch-down strokes that changed ≥1 cell" but the implementation counts session-cumulative changed stamps
 status: in-progress
-owner: Coco
+owner: Marlow
 reviewer: —
 priority: low
 depends_on: []
@@ -10,7 +10,6 @@ files:
   - apps/mobile/src/components/mask-editor.tsx
   - agents/tasks/T-236-nstrokes-semantic-mismatch.md
   - agents/BOARD.md
-  - agents/WORKFORCE.md
   - agents/CHATBOARD.md
 branch:
 updated_at: 2026-12-22T20:25Z
