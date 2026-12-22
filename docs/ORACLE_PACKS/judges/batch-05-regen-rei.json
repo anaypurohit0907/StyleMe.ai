@@ -1,0 +1,50 @@
+{
+  "judge": "Rei",
+  "batch": 5,
+  "regen": true,
+  "thumbsDown": [
+    26,
+    30,
+    31,
+    56,
+    58,
+    60
+  ],
+  "borderline": [
+    3,
+    10,
+    13,
+    14,
+    16,
+    19,
+    24,
+    28,
+    29,
+    35,
+    47,
+    48,
+    49
+  ],
+  "reasons": {
+    "3": "f4 silk blouse + f3 sneakers at office 30\u00b0 \u2014 F-O6 edge (modern office tolerance, but gap)",
+    "10": "f4 velvet dress + f3 sneakers at errands 20\u00b0 \u2014 F-O6 dressy dress + casual sneakers",
+    "13": "navy wool blazer over black velvet dress + black heels \u2014 F-O3 navy+black (brown belt weak third color)",
+    "14": "least-bad office 30\u00b0 knit + velvet trousers + leather sandals \u2014 knit/sandal season mix (coherence)",
+    "16": "least-bad office 30\u00b0 knit sweater + jeans + leather sandals \u2014 knit with sandals incoherent (coherence)",
+    "19": "least-bad date 26\u00b0 knit + suede skirt + sandals \u2014 knit/sandal season mix (coherence)",
+    "24": "jeans + denim jacket + suede bag at beach 16\u00b0 \u2014 suede/denim at beach",
+    "26": "black sandals + knit + leather jacket at office 2\u00b0 \u2014 open sandals in freezing weather (F-O5)",
+    "28": "silk dress + white sneakers + sun hat at office 30\u00b0 \u2014 sneakers/hat at office",
+    "29": "silk dress + sandals + sun hat at office 30\u00b0 \u2014 sun hat at office",
+    "30": "linen shorts + sun hat at casual 10\u00b0 \u2014 summer layers at 10\u00b0 (not lb-marked)",
+    "31": "linen dress + sandals + sun hat at casual 10\u00b0 \u2014 summer outfit at 10\u00b0 (not lb-marked)",
+    "35": "linen blouse at gym 30\u00b0 \u2014 not athletic (fix one piece: tee)",
+    "47": "least-bad gym 30\u00b0 tee + jeans + leather boots + knit scarf \u2014 scarf with tee incoherent (coherence)",
+    "48": "least-bad gym 30\u00b0 tee + suede skirt + leather boots + knit scarf \u2014 scarf with tee incoherent (coherence)",
+    "49": "least-bad gym 30\u00b0 tee + suede skirt + leather boots + knit scarf \u2014 scarf with tee incoherent (coherence)",
+    "56": "red f3 shoes over green bottom + white top (least-bad) \u2014 F-O4 red-shoe pop over cool green base",
+    "58": "pink top + green bottom at casual 14\u00b0 \u2014 F-O4 loud pink+green complements (not lb-marked)",
+    "60": "teal top + red bottom + black shoes at date 22\u00b0 \u2014 F-O4 loud teal/red complement (not lb-marked)"
+  },
+  "notes": "Re-rate on regenerated 62-row batch-05 (post-T-226 heat\u00d7fabric). T-226 clears the heat\u00d7fabric class I flagged pre-fix: Tailored office-30\u00b0 rows now silk/cotton blouses (old wool/velvet rows gone), cold-snap/Textured office-30\u00b0 rows now least-bad and coherent (rated up per F-B2), date-26\u00b0 heavy rows now least-bad. Remaining downs are non-heat families: cold-sandals at office 2\u00b0 (#26), heatwave-at-cold with no lb marker (#30/#31), and F-O4 complement pairs (#56/#58/#60, recurring across batches 03/04/05)."
+}
