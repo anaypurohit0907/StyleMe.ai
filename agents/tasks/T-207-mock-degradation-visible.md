@@ -1,16 +1,19 @@
 ---
 id: T-207
 title: Tagger degradation invisible — corrupt ONNX asset ⇒ mock tags for app lifetime, user sees nothing
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 priority: low
 depends_on: []
 files:
-  - "apps/mobile/src/app/(tabs)/dna.tsx" (or lib/vision.ts + the DNA surface)
+  - apps/mobile/src/lib/onnx-tagger.ts
+  - apps/mobile/src/lib/vision.ts
+  - apps/mobile/src/app/(tabs)/dna.tsx
   - agents/tasks/T-207-mock-degradation-visible.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-2026-12-22T05:58Z
+  - agents/WORKFORCE.md
+updated_at: 2026-12-22T06:10Z
 ---
 
 ## Finding (Viv explore pass #14 — onnx-tagger.ts, 776 lines)
