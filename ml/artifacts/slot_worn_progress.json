@@ -1,23 +1,23 @@
 {
- "epoch": 1,
- "epochs": 1,
- "worn_acc": 0.728,
+ "epoch": 2,
+ "epochs": 4,
+ "worn_acc": 0.867,
  "worn_recall": {
-  "top": 71.3,
-  "bottom": 71.7,
-  "dress": 71.7,
-  "outerwear": 79.0,
-  "shoes": 93.0,
-  "accessory": 50.0
+  "top": 70.9,
+  "bottom": 94.6,
+  "dress": 89.1,
+  "outerwear": 81.6,
+  "shoes": 91.6,
+  "accessory": 85.4
  },
- "fpi_acc": 0.867,
+ "fpi_acc": 0.971,
  "fpi_recall": {
-  "top": 88.0,
-  "bottom": 90.0,
-  "dress": 53.1,
-  "outerwear": 75.0,
-  "shoes": 99.0,
-  "accessory": 87.0
+  "top": 96.4,
+  "bottom": 98.1,
+  "dress": 92.7,
+  "outerwear": 40.0,
+  "shoes": 99.2,
+  "accessory": 97.5
  },
- "fast": true
+ "fast": false
 }
