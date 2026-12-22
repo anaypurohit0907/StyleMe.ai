@@ -28,6 +28,7 @@ import { ColorSpectrumPicker } from "@/components/color-spectrum";
 import { SubtypePicker } from "@/components/subtype-picker";
 import { FitPreview, PatternPreview, PreviewChip } from "@/components/tag-previews";
 import { hexToRgb, rgbToHsv, type Hsv } from "@/lib/color-spectrum";
+import { useTheme } from "@/lib/theme";
 
 export const SLOTS: Slot[] = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"];
 // T-166: single source = schema enums (expanded pattern/fit vocabularies).
@@ -50,8 +51,24 @@ function hsvForAnchor(name: string): Hsv {
   return rgbToHsv(r, g, b);
 }
 
-export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch }): React.JSX.Element {
+export function TagEditors({
+  draft,
+  patch,
+  changed = [],
+}: {
+  draft: GarmentAttrs;
+  patch: Patch;
+  /** T-168c: fields the post-edit re-tag flipped — their cards get an accent
+   *  border so a re-read is never silent (plan §6). Copy is taste-gated. */
+  changed?: readonly string[];
+}): React.JSX.Element {
+  const t = useTheme();
   const [pickerOpen, setPickerOpen] = useState(false);
+  const ch = (f: string) => changed.includes(f);
+  const cardStyle = (fields: string[]): { gap: number; borderColor: string } => ({
+    gap: space.s,
+    borderColor: fields.some(ch) ? t.accent : t.line,
+  });
 
   /** T-159: the wash band is only valid while the fabric class is denim —
    *  moving the class off denim (or clearing it) voids the stale read.
@@ -127,7 +144,7 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
 
   return (
     <>
-      <Card style={{ gap: space.s }}>
+      <Card style={cardStyle(["slot"])}>
         <Caption>Slot</Caption>
         <View style={s.wrap}>
           {SLOTS.map((v) => (
@@ -136,7 +153,7 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
         </View>
       </Card>
 
-      <Card style={{ gap: space.s }}>
+      <Card style={cardStyle(["colors"])}>
         <Caption>Colors (up to 2)</Caption>
         <View style={s.wrap}>
           {COLOR_NAMES.map((c) => (
@@ -168,7 +185,7 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
         ) : null}
       </Card>
 
-      <Card style={{ gap: space.s }}>
+      <Card style={cardStyle(["pattern", "fit"])}>
         <Caption>Pattern</Caption>
         <View style={s.wrap}>
           {PATTERNS.map((v) => (
@@ -198,7 +215,7 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
         </View>
       </Card>
 
-      <Card style={{ gap: space.s }}>
+      <Card style={cardStyle(["formality"])}>
         <Caption>Formality</Caption>
         <View style={s.wrap}>
           {[1, 2, 3, 4, 5].map((v) => (
@@ -214,7 +231,7 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
         <Caption>1 = loungewear · 3 = smart casual · 5 = formal</Caption>
       </Card>
 
-      <Card style={{ gap: space.s }}>
+      <Card style={cardStyle(["season"])}>
         <Caption>Season</Caption>
         <View style={s.wrap}>
           {SEASONS.map((v) => (
@@ -223,7 +240,7 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
         </View>
       </Card>
 
-      <Card style={{ gap: space.s }}>
+      <Card style={cardStyle(["material"])}>
         <Caption>Material</Caption>
         <View style={s.wrap}>
           {MATERIALS.map((v) => (
@@ -237,7 +254,7 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
         </View>
       </Card>
 
-      <Card style={{ gap: space.s }}>
+      <Card style={cardStyle(["subtype"])}>
         <Caption>Subtype</Caption>
         <SubtypePicker
           value={draft.subtype}
@@ -247,7 +264,7 @@ export function TagEditors({ draft, patch }: { draft: GarmentAttrs; patch: Patch
         <Caption>Type to search — model classes first; anything you type is kept.</Caption>
       </Card>
 
-      <Card style={{ gap: space.s }}>
+      <Card style={cardStyle(["fabric"])}>
         <Caption>Fabric</Caption>
         <View style={s.wrap}>
           <Chip

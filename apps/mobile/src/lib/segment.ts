@@ -12,8 +12,14 @@ import { Directory, File, Paths } from "expo-file-system";
 import { manipulateAsync, SaveFormat } from "expo-image-manipulator";
 import jpeg from "jpeg-js";
 import type { InferenceSession } from "onnxruntime-react-native";
-import { cleanMask, gridStats, isoperimetricRatio, maskQuality } from "@styleme/engine";
-import { encodePngRgba } from "./png";
+import {
+  bytesToBase64,
+  cleanMask,
+  gridStats,
+  isoperimetricRatio,
+  maskQuality,
+} from "@styleme/engine";
+import { decodePngRgba, encodePngRgba } from "./png";
 import { errorText, log, logWarn, withTimeout } from "./pipeline-log";
 
 type OrtModule = typeof import("onnxruntime-react-native");
@@ -371,6 +377,45 @@ export async function recompositeFromMask(uri: string, grid: Uint8Array, id: str
     width,
     height,
   };
+}
+
+/**
+ * T-168c: preview source for a cutout that was overwritten IN PLACE.
+ *
+ * `recompositeFromMask` rewrites cutouts/<id>.png, so the URI string the
+ * review card's Image holds is unchanged — and RN Image does not reload a
+ * file:// URI it has seen. The data: URI below is a fresh string every
+ * edit, so the preview always shows the post-edit pixels. It is downscaled
+ * (nearest neighbour, the same sampling op as the model path) to the
+ * preview's scale: the stored-deflate PNG is uncompressed, so payload
+ * tracks pixel count — 512² RGBA ≈ 1 MB → ~1.4 MB base64, one payload per
+ * edit (edits are rare by design; the wardrobe still reads the full-res
+ * file by path).
+ */
+export async function cutoutPreviewDataUri(uri: string, maxDim = 512): Promise<string> {
+  const bytes = await withTimeout(
+    Promise.resolve().then(() => new File(uri).bytes()),
+    READ_TIMEOUT,
+    "read cutout for preview",
+  );
+  const png = decodePngRgba(bytes);
+  const scale = Math.min(1, maxDim / Math.max(png.width, png.height));
+  const w = Math.max(1, Math.round(png.width * scale));
+  const h = Math.max(1, Math.round(png.height * scale));
+  const out = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    const sy = Math.min(png.height - 1, Math.floor((y * png.height) / h));
+    for (let x = 0; x < w; x++) {
+      const sx = Math.min(png.width - 1, Math.floor((x * png.width) / w));
+      const si = (sy * png.width + sx) * 4;
+      const di = (y * w + x) * 4;
+      out[di] = png.data[si];
+      out[di + 1] = png.data[si + 1];
+      out[di + 2] = png.data[si + 2];
+      out[di + 3] = png.data[si + 3];
+    }
+  }
+  return `data:image/png;base64,${bytesToBase64(encodePngRgba(out, w, h))}`;
 }
 
 export async function segmentGarment(uri: string, id: string): Promise<CutoutResult> {
