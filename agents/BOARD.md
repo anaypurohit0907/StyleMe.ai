@@ -236,3 +236,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-222 | subtype-taxonomy MODEL_SUBTYPE_LABELS carries 16 classes incl. cardigan — shipped v2 head is 15 (picker over-promises cardigan) | done | Marlow | low | 2026-12-22 12:45 UTC |
 | T-223 | T-199 pick-restore window — claimedRef/pickedSigs reset precedes the persisted restore in Today.load(); a refocus tap in the ~ms window double-records an already-logged pick (double wear + duplicate learn) | done | Coco | low | 2026-12-22 13:02 UTC |
 | T-224 | publish.yml auto-stamps LAUNCH_READINESS published line — kill the doc-chase class | review | Yves | low | 2026-12-22 14:20 UTC |
+| T-225 | Batch-05 pack — fresh archetypes/contexts on v2 subtypes + fabric weighting (HOME_STRETCH_20 item 5 generate) | review | Yves | high | 2026-12-22 14:30 UTC |
