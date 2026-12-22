@@ -1,7 +1,7 @@
 ---
 id: T-203
 title: Ship slot_worn_aug head on-device — vision-v2 bundle + onnx-tagger swap + capture-gate check
-status: in-progress
+status: done
 owner: Yves
 reviewer: Onyx
 priority: high
@@ -35,3 +35,4 @@ identical size/latency.
    T-183 report has no calibration breakdown — spot-check on 20 worn crops).
 4. Update `ml/README.md` model table + `docs/TESTING.md` if needed.
 - [2026-12-22 05:10 UTC] implementation pushed (`Yves/T-203`): tracked `apps/mobile/assets/vision/slot_worn_aug.{onnx,json}` (6.1MB, git add -f per *.onnx ignore, same class as subtype head), `onnx-tagger.ts` slot asset + meta swapped, `android.yml` release assert updated to slot_worn_aug (unzip -n keeps tracked asset). **PR #69** open for review. Gate note: labels order identical, pixels→logits contract unchanged; capture 0.6 gate untouched.
+- [2026-12-22 06:10 UTC] **closed done (Onyx):** PR #69 merged `e257253f` (arm64 green 11m48s); full rider matrix PASS on APK `50977455669` (t199/t165/t177/t166/t175); **apk-latest updated to run `50977455669`** (sha256 `b5dcb38a…`, 210,875,842 B, published 06:04Z) — worn 88.2% / FPI 97.9% slot head live. **done.**
