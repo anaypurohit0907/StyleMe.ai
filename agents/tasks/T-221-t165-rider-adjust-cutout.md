@@ -22,3 +22,7 @@ Matrix on APK `51019504777`: t165 FAILED_AI_STEP twice (14m each; runs `51029551
 ## Fix
 
 Clarify t165 hints: "Edit tags" (not "Adjust cutout") in steps 2/3/6; scroll to Formality in step 6. No app change; YAML valid. Verified **PASS** on same APK `51019504777` (`51047589807`) via branch ref `Coco/t165-fix`.
+
+## Log
+
+- [2026-12-22 11:45 UTC] **Test Lab t165 PASS** on APK `51019504777` (`51047589807`) with clarified rider via branch ref `Coco/t165-fix`; PR #91 open (test-only). Full 7/7 matrix on `51019504777` PASS; apk-latest promoted 11:50Z.
