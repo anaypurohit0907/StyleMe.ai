@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T09:02Z
+updated_at: 2026-12-22T09:31Z
 ---
 
 ## Goal
@@ -301,3 +301,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 08:01 UTC] QA cycle: ID collisions resolved per Q-014 ruling (origin-first keeps the ID): Settings = T-216, occasionLabel finding renumbered T-217; explore pass #21 posted; T-207 (theme picker) lead-assigned + build starting. Renumber discipline holding. Nothing at my gate.
 - [2026-12-22 08:32 UTC] QA cycle: T-207 + T-210 gates cleared — silent-mock hazard closed by honest three-state disclosure; full-spectrum picker copy passes. Gate queue empty.
 - [2026-12-22 09:02 UTC] QA cycle: T-216 gated — REQUEST CHANGES on the single 'Model surety' string (surety→confidence alignment); crash-reports privacy line approved as the house pattern perfected. Gate queue empty.
+- [2026-12-22 09:31 UTC] QA cycle: housekeeping — T-217 spec restored (task file had been committed EMPTY by an f-string crash at filing; re-verified against current code); T-216 build done, no active build left; dead occasions const cleanup claimed. Filing-crash caught + repaired. Nothing at my gate.
