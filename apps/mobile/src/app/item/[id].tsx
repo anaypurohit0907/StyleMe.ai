@@ -44,6 +44,7 @@ export default function ItemDetail() {
   const [retagging, setRetagging] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [confirmingReread, setConfirmingReread] = useState(false);
 
   useEffect(
     () => () => {
@@ -96,6 +97,15 @@ export default function ItemDetail() {
     } finally {
       setRetagging(false);
     }
+  }
+
+  /** T-195: Re-read replaces the draft with the fresh DB read; guard unsaved edits. */
+  function onRereadPress() {
+    if (g && draft && diffCorrections(g.attrs, draft).length > 0) {
+      setConfirmingReread(true);
+      return;
+    }
+    void rereadPhoto();
   }
 
   async function setStatus(status: GarmentStatus, laundry?: "in_wash" | "washed") {
@@ -226,7 +236,7 @@ export default function ItemDetail() {
             full editor stack) so it is discoverable without scrolling past
             55 controls; hidden when the photo is gone. */}
         {g.photoRef ? (
-          <Btn label="Re-read photo" variant="ghost" onPress={() => void rereadPhoto()} loading={retagging} />
+          <Btn label="Re-read photo" variant="ghost" onPress={onRereadPress} loading={retagging} />
         ) : null}
 
         <Card style={{ gap: space.s }}>
@@ -301,6 +311,18 @@ export default function ItemDetail() {
         danger
         onConfirm={() => void remove()}
         onCancel={() => setConfirmingDelete(false)}
+      />
+      <Confirm
+        visible={confirmingReread}
+        title="Re-read this photo?"
+        body="Your unsaved tag changes will be replaced by the fresh read."
+        confirmLabel="Re-read"
+        cancelLabel="Keep editing"
+        onConfirm={() => {
+          setConfirmingReread(false);
+          void rereadPhoto();
+        }}
+        onCancel={() => setConfirmingReread(false)}
       />
     </Screen>
   );
