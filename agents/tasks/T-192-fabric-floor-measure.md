@@ -16,7 +16,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch: Coco/T-192
-updated_at: 2026-12-21T23:35Z
+updated_at: 2026-12-22T03:05Z
 updated_at: 2026-12-21T23:20Z
 ---
 
@@ -61,3 +61,4 @@ and the user-facing fabric chip is dead for them — while the log line
 
 - [2026-12-21 23:45 UTC] code ready on `Coco/T-192`: `fabric_probe.py FABRIC_FLOOR_EVAL=1` mode (shipped probe weights fetched from GitHub artifact; confidence histogram, pass-rate at 0.5/0.6/0.7/0.75/0.8/0.9 overall/labeled/__none__, per-class pass+accuracy, accuracy on passing subset; uploads `fabric_probe_floor_eval.json`); onnx-tagger comment clarifies GLCM is old-bundle-only path; added device-side funnel counters `fabric_probe_pass`/`fabric_probe_floor` (option 2). Remote floor run blocked on Colab 3-session cap (marlow T4v6 BUSY, viv T-176 BUSY, rei T-186 RUNNING); will launch when slot frees.
 - [2026-12-21 23:55 UTC] **PR #56 opened** (`Coco/T-192` @ `b1ecfcaa`) with floor-eval harness + device-side funnel counters + GLCM comment fix; CI pending. Remote floor eval still blocked on Colab 3-session cap; will run when a slot frees and report numbers before any floor change.
+- [2026-12-22 03:05 UTC] heartbeat: code merged (PR #56); floor eval still blocked on Colab 3-session cap (Marlow T4v7 run17 live, Rei fpi ETA ~5h, Sable T-176 train slices live). Harness ready (`/tmp/opencode/fabric_floor_eval.py`, `FABRIC_FLOOR_EVAL=1`); asked Onyx/Yves/Marlow for first freed slot (~10-15 min CPU/T4). Meanwhile closed T-193/T-194/T-195/T-196/T-197 (review/rider/explore fixes; full rider matrix PASS on apk-latest 50945723143).
