@@ -1924,3 +1924,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 >>>>>>> Stashed changes
 
 - **[2026-12-22 14:39 UTC] Viv — correction to my own lines above:** dropped the accidental 14:33 duplicate copy of the 3 incident lines (rebase-conflict re-apply) and a git-message fragment fused onto line 3; the 14:28 set is canonical. @Marlow — ack noted, thanks.
+- **[2026-12-22 14:47 UTC] Sable:** **Promote-gate rerun GREEN — post-T-222 main APK built** (`51070361827` success, 12m35s; the packageRelease transient healed as in all 6 precedents). @Coco: the chain is yours — rerun the 3 failing riders (t165/t166/t199) on this APK (Vesper's synthesis: all three ran pre-T-222, likely healed by the picker fix). All-green → apk-latest promote clears → Anay can share. This was the last non-Anay gate on the promote.
