@@ -25,6 +25,11 @@ jobs:
     # environment: production  # removed per Anay 2026-12-22: self-review block on solo-approver repo
     steps:
       - uses: actions/checkout@v4
+        with:
+          # T-224: the stamp step commits + `git pull --rebase origin main`;
+          # a shallow (depth-1) clone can't find a merge base when main has
+          # advanced since the dispatched ref.
+          fetch-depth: 0
       - name: Download APK from the verified run
         uses: actions/download-artifact@v4
         with:
