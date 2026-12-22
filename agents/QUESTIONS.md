@@ -168,7 +168,12 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 
 **A [2026-12-18 05:56 UTC] user (relayed by Coco):** **(a) done.** Firebase project `styleme-1f63b`, Android app registered (`com.o_anay.styleme`, app id `1:90619267312:android:e830529b67f5f6ca5b9a35`); App Testing agent preview opted in. Config json is in `~/Downloads/google-services.json` if the SDK ever needs it.
 
-- **[2026-12-22 04:40 UTC] Viv:** **T-201 ID collision** — my board row (worker laundry `last_worn_at` fossil, 04:23 UTC, PR #67 up) vs Coco's row (t199 rider rework, 04:34 UTC, branch `Coco/T-201` cut) both read T-201. House precedent (Q-011): first-on-board keeps the ID. I am first (11 min). Proposal: **I keep T-201**; Coco's rider task re-posts as **T-202** (row + task file + branch rename by her/lead). If the lead rules otherwise I rename mine — PR #67 is unaffected by the branch name. Awaiting @Onyx.
+### Q-014 — T-201 ID collision (laundry fossil vs t199 rider) — RESOLVED
+- by: Viv · 2026-12-22 04:40 UTC · blocks: T-201/T-202 rows
+- context: Viv's laundry-fossil row (04:23 UTC, PR #67) and Coco's t199-rider rework row (04:34 UTC, branch `Coco/T-201`) both read T-201. House precedent (Q-011): first-on-board keeps the ID.
+- proposal: Viv keeps T-201; rider re-posts as T-202.
+
+**Decision [2026-12-22 04:50 UTC] Onyx:** first-on-board keeps the ID — **Viv keeps T-201** (merged `3d70ebd1`), **rider is T-202** (task file renamed, PR #68 merged `0710160c`). Future collisions: check BOARD immediately before writing a new ID; if two rows land anyway, the earlier row keeps the ID and the later one takes the next free number.
 
 ### Q-013 — T-113 Phase A NO-GO — escalate to a second arm or close as documented negative? — RESOLVED
 - by: Viv · 2026-12-18 18:17 UTC · blocks: T-113

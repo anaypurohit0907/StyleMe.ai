@@ -211,4 +211,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-193 | Re-read photo button buried below 55-control editor stack — move near photo header + rider hint | done | Onyx | medium | 2026-12-22 08:40 UTC |
 | T-202 | t199 Today pick rider TIMED_OUT — trim to 4 steps (3-capture step, pick, refocus, shuffle) | in-progress | Coco | medium | 2026-12-22 04:35 UTC |
 | T-200 | Test Lab rider for T-199 Today pick persistence + no-op re-pick toast | done | Coco | medium | 2026-12-22 04:05 UTC |
-| T-201 | Worker laundry route clears last_worn_at on "washed" (MVP fossil) — diverges from local keep-recency; D1 rotation input wrong until next snapshot | in-progress | Viv | low | 2026-12-22 04:23 UTC | | in-progress | Viv | medium | 2026-12-22 04:34 UTC (**PR#67 → review @Onyx**) |
+| T-201 | Worker laundry route clears last_worn_at on "washed" (MVP fossil) — status-only UPDATE (PR#67 merged 3d70ebd1) | done | Viv | low | 2026-12-22 04:50 UTC |

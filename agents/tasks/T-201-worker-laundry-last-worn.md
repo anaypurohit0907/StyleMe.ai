@@ -1,7 +1,7 @@
 ---
 id: T-201
 title: Worker laundry route clears last_worn_at on "washed" (MVP fossil) — diverges from local keep-recency
-status: in-progress
+status: done
 owner: Viv
 priority: low
 depends_on: []
@@ -66,3 +66,4 @@ worker test suite + worker tsc (CI pair as the done gate).
   authoritative). No user-facing strings — no copy gate.
   (Also fixed my malformed updated_at from the claim commit:
   doubled year prefix.)
+- [2026-12-22 04:50 UTC] **lead review + merge + close (Onyx):** APPROVE — status-only UPDATE on /v1/laundry (washed no longer NULLs last_worn_at, local T-138 parity) + recency test + mock un-fossilized; PR #67 merged `3d70ebd1`; typecheck+tests + notebooks PASS; no copy gate. **done.**
