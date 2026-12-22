@@ -10,9 +10,10 @@ import { radius, space } from "@styleme/design";
 import { AddedChip, Btn, Caption, Card, Progress, Screen, Scroll, Title } from "@/components/ui";
 import { TagEditors } from "@/components/tag-editors";
 import { TagSummary } from "@/components/tag-summary";
+import { MaskEditor, type MaskEditorResult } from "@/components/mask-editor";
 import { bumpFunnel, metaGet, metaSet, upsertGarment } from "@/lib/db";
 import { newGarment, persistPhoto } from "@/lib/local";
-import { segmentGarment } from "@/lib/segment";
+import { cutoutPreviewDataUri, segmentGarment } from "@/lib/segment";
 import { getVisionTagger } from "@/lib/vision";
 import { errorText, log, logError, logWarn } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
@@ -46,6 +47,28 @@ export default function Capture() {
   /** T-165: the model's untouched read — the baseline the review-card edits
    *  diff against so inline fixes ride the corrections flywheel (T-008). */
   const [modelAttrs, setModelAttrs] = useState<GarmentAttrs | null>(null);
+
+  /** T-168c: the segmentation artifacts that make the freehand editor
+   *  possible (binary mask + probability map, both on the 320² model grid);
+   *  null on the fallback path — no mask to edit, user stays on full photo. */
+  const [segArtifacts, setSegArtifacts] = useState<{
+    editMask: Uint8Array;
+    probMap: Float32Array;
+  } | null>(null);
+  /** T-168c: mask hints that drive the editor's default mode + gate note. */
+  const [segHints, setSegHints] = useState<{ fragmented: boolean; coverage: number } | null>(null);
+  /** T-168c: the freehand editor is mounted (it replaces the whole screen). */
+  const [editingMask, setEditingMask] = useState(false);
+  /** T-168c: fields the post-edit re-tag flipped — highlighted, never silent. */
+  const [changedFields, setChangedFields] = useState<string[]>([]);
+  /** T-168c: the re-tag is running (caption; `busy` separately gates Save). */
+  const [retagging, setRetagging] = useState(false);
+  /** T-168c: set when the re-tag failed but the edit stands (honest line). */
+  const [retagNote, setRetagNote] = useState<string | null>(null);
+  /** T-168c: the preview's display source. The editor overwrites
+   *  cutouts/<id>.png in place, so after an edit this holds a fresh data:
+   *  URI (same file URI = RN Image does not reload). Normally === uri. */
+  const [previewSrc, setPreviewSrc] = useState<string | null>(null);
 
   /** Review-card tag editing (T-165): patch the draft attrs in place. */
   const patchAttrs = useCallback(
@@ -111,6 +134,13 @@ export default function Capture() {
     setCutoutNote("");
     setGateNote(null);
     setSaveError(null);
+    // T-168c: a new capture is a fresh review — drop the previous draft's
+    // editor state (artifacts, hints, change marks, preview override).
+    setSegArtifacts(null);
+    setSegHints(null);
+    setChangedFields([]);
+    setRetagNote(null);
+    setPreviewSrc(null);
     setStage("Capturing…");
     draftEmbeddingRef.current = undefined;
     // Shutter moment: a single firm tap, not a buzz.
@@ -142,6 +172,13 @@ export default function Capture() {
         // T-115: silhouette profile rides the attrs (absent = legacy no-op).
         silhouette = seg.silhouette;
         setUri(seg.cutoutUri);
+        // T-168c: retain the editable mask artifacts + failure hints for the
+        // freehand editor (the fallback path has editMask=null → no editor).
+        setSegArtifacts(
+          seg.editMask && seg.probMap ? { editMask: seg.editMask, probMap: seg.probMap } : null,
+        );
+        setSegHints({ fragmented: seg.fragmented, coverage: seg.coverage });
+        setPreviewSrc(seg.cutoutUri);
         // T-087/T-089: segment.ts owns the mask gate via usedMask; only the
         // fallback gets a note (no dead "Background removed." on auto-save,
         // no contradictory captions in the low-confidence band).
@@ -154,6 +191,7 @@ export default function Capture() {
         logWarn("capture", `cutout path failed: ${errorText(err)}`);
         setCutoutNote("Couldn't separate the background — using the full photo. A plain surface helps.");
         setUri(photo.uri);
+        setPreviewSrc(photo.uri);
       }
       // T-076 narration: one honest line through cutout + tagging, then the
       // success line. The review card keeps the promise visible.
@@ -225,6 +263,14 @@ export default function Capture() {
     setStage("");
     setSaveError(null);
     setEditingTags(false);
+    // T-168c: the editor is per-draft — it dies with the draft.
+    setSegArtifacts(null);
+    setSegHints(null);
+    setEditingMask(false);
+    setChangedFields([]);
+    setRetagging(false);
+    setRetagNote(null);
+    setPreviewSrc(null);
     // T-164 root cause (kept for the record): remounting CameraView via key
     // after each save raced the old instance's OnViewDestroys ->
     // cleanupCamera() -> cameraProvider.unbindAll() against the new
@@ -236,6 +282,120 @@ export default function Capture() {
     void bumpFunnel("capture_retake");
     // Review card unmounts CameraView; resetDraft re-gates on onCameraReady.
     resetDraft();
+  }
+
+  /** T-168c: open the freehand cutout editor (plan §3). The default mode
+   *  follows the failure hint: fragmented → add the missing pieces; busy
+   *  background (high coverage) → erase the extras. */
+  function openEditor() {
+    if (!segArtifacts) return;
+    void bumpFunnel("capture_adjustcutout_open");
+    setChangedFields([]);
+    setRetagNote(null);
+    setEditingMask(true);
+  }
+
+  /** Stable per-field reading of the chip-able attrs (the diff vocabulary). */
+  function chipVal(a: GarmentAttrs, f: string): string {
+    switch (f) {
+      case "colors":
+        return [...a.colors].sort().join("+");
+      case "fabric":
+        return a.fabric?.class === "__none__" ? "none" : (a.fabric?.class ?? "");
+      case "subtype":
+        return a.subtype ?? "";
+      default:
+        return String(a[f as keyof GarmentAttrs]);
+    }
+  }
+
+  /**
+   * T-168c: the user fixed the cutout (plan §6) — re-read the tags from the
+   * new composite and refresh the chips. The re-read never clobbers a field
+   * the user already corrected (their correction stands); fields they left
+   * alone take the fresh read, and anything that differs from the pre-edit
+   * chips is marked (changedFields → the highlight is the honest UI).
+   */
+  async function handleEditorDone(result: MaskEditorResult) {
+    const pre = attrs;
+    const id = draftId;
+    setEditingMask(false);
+    if (!pre || !id) return;
+    void bumpFunnel("capture_adjustcutout_done");
+    setUri(result.cutoutUri);
+    setSegHints({ fragmented: result.fragmented, coverage: result.coverage });
+    setGateNote(
+      result.fragmented
+        ? "The cutout still looks rough — you can keep adjusting."
+        : result.coverage > COVERAGE_MAX
+          ? "The background still looks busy — you can keep erasing."
+          : null,
+    );
+    setBusy(true);
+    setRetagging(true);
+    setRetagNote(null);
+    try {
+      // The save overwrote cutouts/<id>.png in place — fresh data: URI so
+      // the preview shows the post-edit pixels (same file URI = no reload).
+      setPreviewSrc(await cutoutPreviewDataUri(result.cutoutUri));
+      const tagger = getVisionTagger();
+      const retagged = tagger.tagWithConfidence
+        ? await tagger.tagWithConfidence(result.cutoutUri)
+        : { attrs: await tagger.tag(result.cutoutUri), slotConfidence: 0 };
+      // The model's fresh read becomes the new baseline: the corrections
+      // flywheel on save diffs the user's confirm-time edits against it.
+      const base = retagged.attrs;
+      if (result.silhouette) base.silhouette = result.silhouette;
+      const next: GarmentAttrs = { ...base };
+      const changed: string[] = [];
+      // User-touched = differs from the model's baseline (pre-edit).
+      const kept = (f: string) => (modelAttrs ? chipVal(pre, f) !== chipVal(modelAttrs, f) : false);
+      const flip = (f: string) => {
+        if (chipVal(next, f) !== chipVal(pre, f)) changed.push(f);
+      };
+      if (kept("slot")) next.slot = pre.slot;
+      else flip("slot");
+      if (kept("subtype")) next.subtype = pre.subtype;
+      else flip("subtype");
+      if (kept("colors")) {
+        next.colors = pre.colors;
+        if (pre.colorHsv) next.colorHsv = pre.colorHsv;
+      } else flip("colors");
+      if (kept("pattern")) next.pattern = pre.pattern;
+      else flip("pattern");
+      if (kept("fit")) next.fit = pre.fit;
+      else flip("fit");
+      if (kept("formality")) next.formality = pre.formality;
+      else flip("formality");
+      if (kept("season")) next.season = pre.season;
+      else flip("season");
+      if (kept("material")) next.material = pre.material;
+      else flip("material");
+      if (kept("fabric")) {
+        next.fabric = pre.fabric;
+        next.denim = pre.denim;
+      } else flip("fabric");
+      // T-150: statement mass is measured from the mask, not re-tagged —
+      // recompute from the edited coverage (shoot() does the same).
+      if (next.slot === "accessory" && next.chroma != null) {
+        const areaNorm = Math.min(1, result.coverage / 0.35);
+        next.statement = Math.round(Math.min(1, areaNorm * next.chroma) * 100) / 100;
+      }
+      setModelAttrs(base);
+      setAttrs(next);
+      setChangedFields(changed);
+      log(
+        "capture",
+        `adjustcutout done id=${id} ${result.durationMs}ms strokes=${result.nStrokes} snaps=${result.snapPulls} cov=${result.coverage.toFixed(2)} changed=${changed.join(",") || "-"}`,
+      );
+    } catch (err) {
+      // The edit stands; only the re-read failed — tags stay as they were.
+      logWarn("capture", `re-tag after mask edit failed: ${errorText(err)}`);
+      setRetagNote("Cutout updated — the tag re-read didn't finish, so the tags are as they were.");
+    } finally {
+      setBusy(false);
+      setRetagging(false);
+    }
   }
 
   const onCameraReady = useCallback(() => {
@@ -370,6 +530,29 @@ export default function Capture() {
     );
   }
 
+  // T-168c: the freehand editor is a full screen. It saves over the cutout
+  // and returns the edited grid + telemetry; onDone re-tags + marks flips.
+  if (editingMask && uri && originalUri && draftId && segArtifacts) {
+    return (
+      <MaskEditor
+        photoUri={originalUri}
+        cutoutUri={uri}
+        editMask={segArtifacts.editMask}
+        probMap={segArtifacts.probMap}
+        id={draftId}
+        initialMode={
+          segHints?.fragmented
+            ? "add"
+            : segHints && segHints.coverage > COVERAGE_MAX
+              ? "erase"
+              : "add"
+        }
+        onDone={(r) => void handleEditorDone(r)}
+        onCancel={() => setEditingMask(false)}
+      />
+    );
+  }
+
   if (uri && attrs) {
     return (
       <Screen>
@@ -377,29 +560,58 @@ export default function Capture() {
           <Title>Check this one.</Title>
           <Caption>{gateNote ?? "Check the tags — fix anything wrong, then add it."}</Caption>
           <Image
-            source={{ uri }}
+            source={{ uri: previewSrc ?? uri }}
             resizeMode="contain"
             style={[s.preview, { backgroundColor: t.surfaceAlt }]}
             accessibilityLabel="Photo of the piece you captured"
           />
+          {retagging ? (
+            <View style={s.retagLine}>
+              <ActivityIndicator size="small" color={t.accent} />
+              <Caption>Re-reading tags from your fixed cutout…</Caption>
+            </View>
+          ) : null}
           {cutoutNote ? <Caption>{cutoutNote}</Caption> : null}
+          {changedFields.length > 0 ? (
+            <Caption>Tags re-read from your fixed cutout — changes marked.</Caption>
+          ) : null}
+          {retagNote ? <Caption>{retagNote}</Caption> : null}
 
           {/* T-177: compact summary default so Add/Retake/Skip stay visible in
               the 30-photo flow; T-165's full inline editors expand on demand.
               Edits diff against the model read and ride the corrections
-              flywheel on save. */}
+              flywheel on save. T-168c: Adjust cutout sits beside the tag
+              button in both modes (plan §3 affordance). */}
           {editingTags ? (
             <>
               {/* T-185: collapse toggle stays above the editors — same spot
                   as Edit tags — so Done editing never requires scrolling
                   past the full ~55-control editor stack. */}
-              <Btn label="Done editing" variant="ghost" onPress={() => setEditingTags(false)} />
-              <TagEditors draft={attrs} patch={patchAttrs} />
+              <View style={s.footerRow}>
+                <View style={s.footerBtn}>
+                  <Btn label="Done editing" variant="ghost" onPress={() => setEditingTags(false)} />
+                </View>
+                {segArtifacts ? (
+                  <View style={s.footerBtn}>
+                    <Btn label="Adjust cutout" variant="ghost" onPress={openEditor} />
+                  </View>
+                ) : null}
+              </View>
+              <TagEditors draft={attrs} patch={patchAttrs} changed={changedFields} />
             </>
           ) : (
             <>
-              <TagSummary attrs={attrs} />
-              <Btn label="Edit tags" variant="ghost" onPress={() => setEditingTags(true)} />
+              <TagSummary attrs={attrs} changed={changedFields} />
+              <View style={s.footerRow}>
+                <View style={s.footerBtn}>
+                  <Btn label="Edit tags" variant="ghost" onPress={() => setEditingTags(true)} />
+                </View>
+                {segArtifacts ? (
+                  <View style={s.footerBtn}>
+                    <Btn label="Adjust cutout" variant="ghost" onPress={openEditor} />
+                  </View>
+                ) : null}
+              </View>
             </>
           )}
 
@@ -572,6 +784,7 @@ const s = StyleSheet.create({
   },
   footerRow: { flexDirection: "row", gap: space.s },
   footerBtn: { flex: 1 },
+  retagLine: { flexDirection: "row", alignItems: "center", gap: space.xs },
   camBar: {
     position: "absolute",
     left: 0,

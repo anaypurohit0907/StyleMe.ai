@@ -88,6 +88,10 @@ export type FunnelEvent =
   | "capture_retake"
   | "capture_skip"
   | "capture_saved"
+  // T-168c: freehand cutout adjustment (open/done pair; the duration + stroke
+  // telemetry rides the pipeline log — funnel rows are counters only).
+  | "capture_adjustcutout_open"
+  | "capture_adjustcutout_done"
   | "fabric_probe_pass"
   | "fabric_probe_floor"
   | "first_wear"

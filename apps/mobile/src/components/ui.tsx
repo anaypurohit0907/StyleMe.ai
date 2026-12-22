@@ -12,6 +12,7 @@ import {
   Text,
   View,
   type StyleProp,
+  type TextStyle,
   type ViewStyle,
 } from "react-native";
 import Animated, {
@@ -148,9 +149,16 @@ export function Body({ children, soft }: { children: ReactNode; soft?: boolean }
   return <Text style={[s.body, { color: soft ? t.inkSoft : t.ink }]}>{children}</Text>;
 }
 
-export function Caption({ children }: { children: ReactNode }) {
+export function Caption({
+  children,
+  style,
+}: {
+  children: ReactNode;
+  /** T-168c: optional override (e.g. accent on a re-read changed value). */
+  style?: StyleProp<TextStyle>;
+}) {
   const t = useTheme();
-  return <Text style={[s.caption, { color: t.inkSoft }]}>{children}</Text>;
+  return <Text style={[s.caption, { color: t.inkSoft }, style]}>{children}</Text>;
 }
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
