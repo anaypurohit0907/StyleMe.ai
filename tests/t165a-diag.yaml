@@ -1,0 +1,10 @@
+tests:
+  - displayName: T-165 diagnostic — review card Edit tags expands and Slot chip toggles
+    id: t165a-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, and tap "Edit tags" on the review card
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Edit tags" (not "Adjust cutout").
+        finalScreenAssertion: The full tag editors are expanded below the compact summary — the Slot card with slot chips (top, bottom, dress, outerwear, shoes, accessory) is visible.
+      - goal: Tap a Slot chip that is not highlighted (e.g. bottom or outerwear)
+        hint: Tap one of the Slot chips that is not currently selected.
+        finalScreenAssertion: The tapped Slot chip is now highlighted/selected and the screen is stable with no crash or error.
