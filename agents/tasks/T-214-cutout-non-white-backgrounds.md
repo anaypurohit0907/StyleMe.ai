@@ -17,7 +17,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-214
-updated_at: 2026-12-22T12:15Z
+updated_at: 2026-12-22T14:35Z
 ---
 
 ## Goal
@@ -66,3 +66,4 @@ This is the **known domain weakness** — u2netp is generic salient-object detec
 - [2026-12-22 09:05 UTC] Rei: **inference-time TTA/threshold negative on raw eval (CPU):** base u2netp raw 144 = 0.4630 mean IoU / 28.5% ≥0.7; threshold sweep 0.35–0.65 best 0.4674 (t0.35), ≥0.7 flat 27.8–29.2%; hflip TTA best 0.4800 (t0.35) but ≥0.7 27.8% (no real gain). Multi-scale not possible (fixed 1×3×320×320 input). Confirms retrain is the lever; T4 still held by Marlow T-162 (`marlow-t162-t4v8`), CPU session stopped. Script ready on `Rei/T-214`; rider added.
 - [2026-12-22 12:15 UTC] Rei: **T-214 fine-tune GO — ONNX swapped, PR up for review.** T4 run on `rei-t214h` (3 epochs, 320px, 9,000 crops: 6,000 raw street + 1,200 clean + 1,800 synthetic non-white; init shipped u2netp.onnx): **raw street eval mean IoU 0.7029** vs baseline 0.4630 (**+0.240**), median 0.8121 vs 0.5335, **≥0.7 68.1%** vs 28.5%, empty 0%; **clean eval 0.9638** vs baseline 0.9514 (improved, no regression), ≥0.7 99.6% vs 97.3%. Same-contract ONNX exported (`input.1` [1,3,320,320] → `d1` [1,1,320,320] sigmoid, 0.65 MB — smaller than shipped 4.4 MB), torch↔ONNX parity max abs 1.4e-5; ONNX eval matches torch exactly (0.7029 raw / 0.9638 clean). Replaced tracked `apps/mobile/assets/vision/u2netp.onnx` (drop-in; android `unzip -n` preserves it), whitelisted `ml/artifacts/u2netp_worn_eval.json`, added Test Lab rider `tests/t214-cutout-textured.yaml`, documented in `docs/SEGMENTER_EVAL.md`. Honest fallback copy already shipped in capture.tsx. Gate verdict **GO** (`ml/artifacts/u2netp_worn_eval.json`).
 - [2026-12-22 12:45 UTC] **PR #92 merged (Onyx):** `8ced8cca` (arm64 11m56s after transient rerun; typecheck+tests PASS); T-214 stays review pending **matrix + t214-cutout-textured rider on its APK** (new main build `51060443535` on `8ced8cca` queued).
+- [2026-12-22 14:35 UTC] Rei: **matrix on APK `51060443535` — t214-cutout-textured FAILED_AI_STEP** (`51080348499`, 4m46s — quick failure, not timeout class) alongside t209 (`51075505997`); both are the MaskEditor flow. Note t177 PASSED on the same APK including its step 2 (expand Edit tags → collapse Done editing), so a generic 'expanding Edit tags crashes' read is incomplete — failures cluster on deeper interaction (chip taps/scroll/color modal) plus both MaskEditor riders. T-214 stays review pending a green t214 rider on a clean post-T-222 APK; no rider/asset change until step-level detail shows whether it's a real mask-path MaskEditor regression or verifier/rider mismatch.
