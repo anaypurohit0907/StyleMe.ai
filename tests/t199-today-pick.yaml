@@ -2,9 +2,9 @@ tests:
   - displayName: T-199 Today pick persistence — logged confirmation + Picked survive refocus and shuffle
     id: t199-today-pick
     steps:
-      - goal: Launch the app, capture and save three wardrobe pieces, then open the Today tab
-        hint: Complete onboarding if it appears (name can stay empty). On the Add/capture tab do this capture-and-save cycle three times — tap Capture, wait for the review card, tap "Add to wardrobe" in the sticky footer. Then tap the Today tab.
-        finalScreenAssertion: Each save returns to the camera with progress advanced (no "Couldn't save" error); the Today tab shows an outfit card with "Option 1" and a "Wear this" button.
+      - goal: Capture three wardrobe pieces with Slots set to top, bottom, and shoes, then open the Today tab
+        hint: Complete onboarding if it appears (name can stay empty). On the Add/capture tab, do this for each piece — tap Capture, wait for the review card, tap "Edit tags", scroll to the Slot chips if needed and tap the slot (piece 1 = "top", piece 2 = "bottom", piece 3 = "shoes"), then tap "Add to wardrobe" in the sticky footer. After the third save, tap the Today tab.
+        finalScreenAssertion: The Today tab shows an outfit card with "Option 1" and a "Wear this" button (no "Need a few more pieces." message).
       - goal: Tap "Wear this" on the offered outfit
         hint: Tap the "Wear this" button on Option 1.
         finalScreenAssertion: A confirmation card appears reading "Logged it." or "First one's logged.", and the Option 1 button now reads "Picked".
