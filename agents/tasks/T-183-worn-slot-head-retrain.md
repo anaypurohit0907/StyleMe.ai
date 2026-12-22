@@ -41,3 +41,4 @@ flywheel relabel + `serve_tagger.py` use `slot_product_mobilenet.onnx`
 - [2026-12-21 22:48 UTC] **LAUNCHED** — CPU slot freed (Coco T-188 done); fast signal run on `yves-t183-cpu` (FAST=1, pack 26,658 crops: worn tr 9,000 + fpi tr 2,756, 2 epochs, eval worn 10,947 + fpi 3,955). Log `/content/t183/train.log`; check one-shot 23:35 UTC.
 - [2026-12-21 23:35 UTC] run #1 died mid-run (CPU session recycled ~50 min, no report uploaded; 12k crops/2 epochs too slow for CPU window). Hardened (`94592dfc`): per-epoch GitHub checkpoint (`slot_worn_progress.json`) + small 1-epoch FAST signal (pack rebuilt: 3,600 worn + 1,200 fpi train; 2,716 val; 87MB). Retry armed 00:15 UTC.
 - [2026-12-22 00:15 UTC] retry #6 refused (Marlow T4v6 + rei-t186 + sable-t176 all active). Retry armed 00:45 UTC.
+- [2026-12-22 00:47 UTC] **LAUNCHED** retry #7 — CPU session (`yves-t183-cpu`, FAST=1, 7,516-crop pack, 1 epoch, per-epoch GitHub checkpoint). Check one-shot 01:15 UTC.
