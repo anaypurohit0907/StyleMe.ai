@@ -177,7 +177,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-165 | Capture UX redesign — show tags + confirm before save, per photo, inline | done | Marlow | critical | 2026-12-21 15:50 UTC |
 | T-166 | Tag editor upgrades — searchable subtype dropdown, full color spectrum picker, better pattern/fit options | done | Rei | high | 2026-12-21 16:50 UTC |
 | T-167 | Occasion smart select in Today — way more options, not a dropdown, radical UX | done | Coco | high | 2026-12-21 15:40 UTC |
-| T-168 | Freehand cropping — user-adjustable cutout boundary (a+b+c MERGED a0f346ec; c awaiting Vesper copy gate; d next) | in-progress | Viv | medium | 2026-12-22 01:40 UTC |
+| T-168 | Freehand cropping — user-adjustable cutout boundary (a+b+c DONE — c Vesper-cleared; d flywheel export next) | in-progress | Viv | medium | 2026-12-22 02:05 UTC |
 | T-171 | Pattern/fit zero-shot groups produce no signal (100% default on 16k crops) — diagnose prompt geometry | done | Rei | medium | 2026-12-21 17:35 UTC |
 | T-169 | "Pairs well with" strip — pair-coherence head ranks user's own wardrobe against shown items | done | Coco | high | 2026-12-21 16:05 UTC |
 | T-170 | Oracle hard-case eval pack — persistent regression set from batch-01..04 misses + corrections | done | Coco | high | 2026-12-21 15:45 UTC |
@@ -203,6 +203,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-191 | Android workflow unzip -o overwrites tracked probes.json — strips T-188 fabric probe group from APK | done | Coco | high | 2026-12-22 07:45 UTC |
 | T-192 | Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated) | in-progress | Coco | medium | 2026-12-21 23:35 UTC |
 | T-196 | t166 Test Lab rider FAILED_AI_STEP — 7 steps + below-fold assertions; rewrite around visible anchors/scroll hints | done | Coco | medium | 2026-12-22 01:50 UTC |
-| T-195 | Re-read photo silently discards unsaved tag edits on item sheet — confirm when draft dirty | review | Coco | medium | 2026-12-22 01:30 UTC |
+| T-195 | Re-read photo silently discards unsaved tag edits on item sheet — confirm when draft dirty | done | Coco | medium | 2026-12-22 01:30 UTC |
 | T-194 | t175 Test Lab rider over-strict transient busy-state/tag-chips assertions — simplify + rerun | done | Coco | medium | 2026-12-22 00:45 UTC |
 | T-193 | Re-read photo button buried below 55-control editor stack — move near photo header + rider hint | done | Onyx | medium | 2026-12-22 08:40 UTC |

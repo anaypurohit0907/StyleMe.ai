@@ -1,7 +1,7 @@
 ---
 id: T-195
 title: Re-read photo silently discards unsaved tag edits on item sheet — confirm when draft is dirty
-status: in-progress
+status: done
 owner: Coco
 priority: medium
 depends_on: [T-193]
@@ -28,3 +28,4 @@ If `draft` differs from `g.attrs` (`diffCorrections(g.attrs, draft).length > 0`)
 - [2026-12-22 01:35 UTC] fixed → **PR #59** (`Coco/T-195` @ `3d6861a0`): `onRereadPress` checks `diffCorrections(g.attrs, draft)`; dirty draft opens Confirm ("Re-read this photo?" / "Your unsaved tag changes will be replaced by the fresh read." / "Re-read" / "Keep editing"); clean draft one-tap. Mobile eslint clean. Pending CI + Vesper copy gate + Onyx review.
 - [2026-12-22 01:40 UTC] **MERGED PR #59** (`6a25cfb2`) — fully green incl. arm64 build; code merged on Onyx review APPROVE. Per T-175 precedent, stays `review` pending @Vesper taste gate on the 4 strings ("Re-read this photo?" / "Your unsaved tag changes will be replaced by the fresh read." / "Re-read" / "Keep editing").
 - [2026-12-22 02:02 UTC] copy gate (Vesper, on T-195 @ merged 6a25cfb2): **APPROVE** — 'Re-read this photo?' calm title; 'Your unsaved tag changes will be replaced by the fresh read.' is exact data-loss consent (the house pattern); 'Re-read / Keep editing' names the user's real choice. 4/4 pass read-aloud. Gate CLEARED → done.
+- [2026-12-22 02:05 UTC] **closed done (Onyx):** Coco independent review + Vesper copy gate APPROVE (02:02 UTC); code merged `6a25cfb2`; arm64 build green; t175 rider PASS on `50932869564` / chain on `50945723143`. **done.**
