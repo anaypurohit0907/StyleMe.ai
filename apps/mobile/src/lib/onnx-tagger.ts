@@ -609,7 +609,9 @@ class OnnxTagger implements VisionTagger {
     return label ? { label: label as Slot, confidence } : undefined;
   }
 
-  private async classifySubtype(img: RgbaImage): Promise<{ label: string; confidence: number } | undefined> {
+  private async classifySubtype(
+    img: RgbaImage,
+  ): Promise<{ label: string; fineLabel?: string; confidence: number } | undefined> {
     const start = Date.now();
     log("tag", "subtype model start");
     const session = await this.loadSubtype();
@@ -640,7 +642,10 @@ class OnnxTagger implements VisionTagger {
       "tag",
       `subtype model -> ${label ?? "none"} conf=${confidence.toFixed(2)} [${topLabels(logits, subtypeMeta.labels)}] (${Date.now() - start}ms)`,
     );
-    return emitted ? { label: emitted, confidence } : undefined;
+    // T-162 review fix (Onyx PR #89): return BOTH strings — `label` is the
+    // emitted engine-compatible value; `fineLabel` is the raw model label the
+    // slot_by_label map (and any fine-keyed consumer) must look up by.
+    return emitted ? { label: emitted, fineLabel: label ?? undefined, confidence } : undefined;
   }
 
   async tagWithConfidence(uri: string): Promise<TaggedGarment> {
@@ -699,11 +704,11 @@ class OnnxTagger implements VisionTagger {
       try {
         const pred = await this.classifySubtype(img);
         if (pred) {
-          const mapped = subtypeMeta.slot_by_label[pred.label] as Slot | undefined;
+          const mapped = subtypeMeta.slot_by_label[pred.fineLabel ?? pred.label] as Slot | undefined;
           if (mapped && pred.confidence >= 0.7 && slotConfidence < 0.6) {
             log(
               "tag",
-              `slot rescue ${slot} -> ${mapped} from subtype=${pred.label} conf=${pred.confidence.toFixed(2)} slotConf=${slotConfidence.toFixed(2)}`,
+              `slot rescue ${slot} -> ${mapped} from subtype=${pred.label} (fine=${pred.fineLabel ?? "?"}) conf=${pred.confidence.toFixed(2)} slotConf=${slotConfidence.toFixed(2)}`,
             );
             slot = mapped;
           }
