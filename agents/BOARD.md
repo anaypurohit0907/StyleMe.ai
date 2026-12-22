@@ -210,3 +210,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-194 | t175 Test Lab rider over-strict transient busy-state/tag-chips assertions — simplify + rerun | done | Coco | medium | 2026-12-22 00:45 UTC |
 | T-193 | Re-read photo button buried below 55-control editor stack — move near photo header + rider hint | done | Onyx | medium | 2026-12-22 08:40 UTC |
 | T-200 | Test Lab rider for T-199 Today pick persistence + no-op re-pick toast | done | Coco | medium | 2026-12-22 04:05 UTC |
+| T-201 | Worker laundry route clears last_worn_at on "washed" (MVP fossil) — diverges from local keep-recency; D1 rotation input wrong until next snapshot | in-progress | Viv | low | 2026-12-22 04:23 UTC |
