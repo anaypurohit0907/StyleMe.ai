@@ -22,6 +22,13 @@ Gate (pattern/fit zero-signal lesson applies — fabric may carry nothing):
 Prints the eval JSON + "EVAL_B64:<base64>" to stdout (session-death-safe);
 writes ml/artifacts/probes_fabric_eval.json on the VM.
 
+T-192 floor eval mode (FABRIC_FLOOR_EVAL=1): same embedding selection as
+T-188, then applies the SHIPPED probe weights (fetched from
+ml/artifacts/probes_fabric_final_probe.json) and reports softmax-confidence
+histogram + pass-rate at floors 0.5/0.6/0.7/0.75/0.8/0.9 overall, per class,
+and on __none__ rows + accuracy on the passing subset; uploads
+ml/artifacts/fabric_probe_floor_eval.json. No retrain.
+
 T-188 export mode (FABRIC_EXPORT=1): after the same 5-fold gate, fits the
 FINAL multinomial logistic probe on the full kept labeled set (no holdout;
 the 5-fold AUC remains the generalization gate, abort if it drops >0.05 vs
@@ -49,6 +56,7 @@ from PIL import Image
 SEED = 20261218
 T174_BASELINE_AUC = 0.9477
 EXPORT = os.environ.get("FABRIC_EXPORT") == "1"
+FLOOR_EVAL = os.environ.get("FABRIC_FLOOR_EVAL") == "1"
 MAX_PER_CLASS = 700
 MIN_PER_CLASS = 200
 MAX_NEGATIVES = 3000
@@ -147,6 +155,16 @@ def upload_artifact(name: str, blob: bytes) -> None:
             print(f"upload {name} failed ({e.code}): {e.read()[:200]!r}", flush=True)
 
 
+def fetch_repo_file(name: str) -> bytes:
+    """Read ml/artifacts/<name> from GitHub (token-authenticated)."""
+    token = os.environ.get("GH_TOKEN")
+    repo = os.environ.get("GH_REPO", "anaypurohit0907/StyleMe.ai")
+    url = f"https://api.github.com/repos/{repo}/contents/ml/artifacts/{name}"
+    hdr = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    meta = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=hdr)))
+    return base64.b64decode(meta["content"])
+
+
 def slot_of(category: str) -> str:
     c = (category or "").lower()
     for k, v in SLOT_HINTS.items():
@@ -219,6 +237,86 @@ def main() -> None:
     m = np.isin(y_arr, keep + ["__none__"])
     X, y_arr, slot_arr = X[m], y_arr[m], slot_arr[m]
     print(f"embeddings {X.shape}, classes kept: {keep}", flush=True)
+
+    if FLOOR_EVAL:
+        # T-192: apply the shipped probe weights to the exact T-188 embedding
+        # set and measure the 0.75 softmax floor's coverage/precision trade.
+        probe_blob = fetch_repo_file("probes_fabric_final_probe.json")
+        probe = json.loads(probe_blob)["fabric"]
+        labels = [str(c) for c in probe["labels"]]
+        W = np.asarray(probe["W"], dtype=np.float32)
+        b = np.asarray(probe["b"], dtype=np.float32)
+        logits = X @ W.T + b
+        mx = logits.max(axis=1, keepdims=True)
+        exps = np.exp(logits - mx)
+        probs = exps / exps.sum(axis=1, keepdims=True)
+        conf = probs.max(axis=1)
+        pred = np.asarray(labels)[probs.argmax(axis=1)]
+        labeled = y_arr != "__none__"
+        floors = [0.5, 0.6, 0.7, 0.75, 0.8, 0.9]
+        pass_rates = {}
+        for fl in floors:
+            pm = conf >= fl
+            pass_rates[str(fl)] = {
+                "overall": round(float(pm.mean()), 4),
+                "labeled": round(float(pm[labeled].mean()), 4),
+                "none": round(float(pm[~labeled].mean()), 4) if (~labeled).any() else None,
+            }
+        floor = 0.75
+        pm = conf >= floor
+        acc_labeled_all = float((pred[labeled] == y_arr[labeled]).mean())
+        pass_labeled = pm & labeled
+        acc_labeled_pass = (
+            float((pred[pass_labeled] == y_arr[pass_labeled]).mean()) if pass_labeled.any() else None
+        )
+        per_class = {}
+        for cls in keep:
+            cm = y_arr == cls
+            cmp = cm & pm
+            per_class[cls] = {
+                "n": int(cm.sum()),
+                "pass_n": int(cmp.sum()),
+                "pass_rate": round(float(pm[cm].mean()), 4) if cm.any() else None,
+                "accuracy_all": round(float((pred[cm] == cls).mean()), 4) if cm.any() else None,
+                "accuracy_passing": round(float((pred[cmp] == cls).mean()), 4) if cmp.any() else None,
+            }
+        none_mask = ~labeled
+        bins = [0.0, 0.3, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9, 1.0001]
+        def hist(mask):
+            h = np.histogram(conf[mask], bins=bins)[0]
+            return {f"{bins[i]:.2f}-{bins[i+1]:.2f}": int(h[i]) for i in range(len(h))}
+        floor_report = {
+            "task": "T-192 fabric probe floor evaluation",
+            "probe": "ml/artifacts/probes_fabric_final_probe.json",
+            "n": int(len(y_arr)),
+            "n_labeled": int(labeled.sum()),
+            "n_none": int(none_mask.sum()),
+            "floor": floor,
+            "pass_rate_at_floors": pass_rates,
+            "labeled": {
+                "accuracy_all": round(acc_labeled_all, 4),
+                "pass_n": int(pass_labeled.sum()),
+                "pass_rate": round(float(pm[labeled].mean()), 4),
+                "accuracy_passing": round(acc_labeled_pass, 4) if acc_labeled_pass is not None else None,
+                "per_class": per_class,
+                "confidence_histogram": hist(labeled),
+            },
+            "none": {
+                "pass_n": int((pm & none_mask).sum()),
+                "pass_rate": round(float(pm[none_mask].mean()), 4) if none_mask.any() else None,
+                "predicted_when_passing": {
+                    k: int(v) for k, v in zip(*np.unique(pred[pm & none_mask], return_counts=True))
+                } if (pm & none_mask).any() else {},
+                "confidence_histogram": hist(none_mask),
+            },
+            "note": "T-188 final-fit embedding selection (same seed/caps/stream as T-174/T-188); shipped probe weights; softmax confidence = max class prob; accuracy_passing is precision on rows clearing the floor.",
+        }
+        fblob = json.dumps(floor_report, indent=1)
+        print(fblob, flush=True)
+        Path("/content/fabric_probe_floor_eval.json").write_text(fblob)
+        upload_artifact("fabric_probe_floor_eval.json", fblob.encode())
+        print("EVAL_B64:" + base64.b64encode(fblob.encode()).decode(), flush=True)
+        return
 
     report: dict = {"n_items": int(len(y_arr)), "class_counts": per_class, "classes": {}}
     aucs, within_lifts = [], []

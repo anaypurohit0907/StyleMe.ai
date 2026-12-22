@@ -9,6 +9,7 @@ import { File } from "expo-file-system";
 import jpeg from "jpeg-js";
 import type { ColorName, Fit, GarmentAttrs, Pattern, Slot } from "@styleme/schema";
 import { classifyFabric, denimRead } from "@styleme/engine";
+import { bumpFunnel } from "./db";
 import { paletteSwatch } from "@styleme/design";
 import { decodePngRgba } from "./png";
 import { errorText, log, logError, logWarn } from "./pipeline-log";
@@ -688,11 +689,12 @@ class OnnxTagger implements VisionTagger {
       const fit = (zeroShot(e, "fits") ?? "regular") as Fit;
       const season = (zeroShot(e, "seasons") ?? "all") as GarmentAttrs["season"];
       const material = (zeroShot(e, "materials") ?? "medium") as GarmentAttrs["material"];
-      // T-188: fabric probe (MobileCLIP 512-d linear head, T-174 GO 0.9477
-      // AUC) is primary; pure-TS GLCM (T-107, engine fabric.ts) stays as the
-      // fallback when the probe group is absent from an older bundle. Same
-      // 0.75 auto-label floor; below floor = attribute absent. Existing
-      // attrs.fabric schema/consumers/TagEditors unchanged.
+      // T-188/T-192: fabric probe (MobileCLIP 512-d linear head, T-174 GO
+      // 0.9477 AUC) is primary. Pure-TS GLCM (T-107, engine fabric.ts) is an
+      // OLD-BUNDLE-ONLY path when the probe group is absent — it is NOT a
+      // live fallback on probe-miss: below the 0.75 floor the attribute is
+      // absent (floor coverage measured by T-192). Existing attrs.fabric
+      // schema/consumers/TagEditors unchanged.
       let fabric: GarmentAttrs["fabric"];
       const fabricProbe = applyProbeWithConfidence(e, "fabric");
       if (fabricProbe) {
@@ -702,8 +704,10 @@ class OnnxTagger implements VisionTagger {
             confidence: fabricProbe.confidence,
           };
           log("tag", `fabric probe ${fabric.class} conf=${fabric.confidence.toFixed(2)}`);
+          void bumpFunnel("fabric_probe_pass");
         } else {
           log("tag", `fabric probe below floor: ${fabricProbe.label} conf=${fabricProbe.confidence.toFixed(2)}`);
+          void bumpFunnel("fabric_probe_floor");
         }
       } else {
         try {

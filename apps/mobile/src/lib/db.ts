@@ -88,6 +88,8 @@ export type FunnelEvent =
   | "capture_retake"
   | "capture_skip"
   | "capture_saved"
+  | "fabric_probe_pass"
+  | "fabric_probe_floor"
   | "first_wear"
   | "wear_logged"
   | "streak_milestone"
