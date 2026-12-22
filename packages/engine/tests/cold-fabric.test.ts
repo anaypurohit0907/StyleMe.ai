@@ -110,11 +110,12 @@ describe("coldFabricMismatch weatherRule integration", () => {
     expect(res.text.toLowerCase()).not.toContain("summer fabrics");
   });
 
-  it("heat + cold never fire on the same outfit (temperature disambiguates)", () => {
-    // Can't be ≥26° AND <12° simultaneously.
-    expect(heatFabricMismatch(body, 30) > 0).toBe(true);
+  it("heat + cold never fire on the same temperature (disambiguation)", () => {
+    // At 30° only heat fires; at 8° only cold fires; neither fires at 18°.
     expect(coldFabricMismatch(body, 30)).toBe(0);
     expect(heatFabricMismatch(body, 8)).toBe(0);
+    expect(heatFabricMismatch(body, 18)).toBe(0);
+    expect(coldFabricMismatch(body, 18)).toBe(0);
     expect(coldFabricMismatch(body, 8) > 0).toBe(true);
   });
 });

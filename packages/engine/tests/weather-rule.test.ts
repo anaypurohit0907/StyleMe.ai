@@ -166,7 +166,9 @@ describe("T-107 fabric-weight refinement of the material bands", () => {
       item("b", { slot: "bottom", colors: ["navy"], material: "medium", fabric: { class: "chiffon", confidence: 0.8 } }),
     ];
     const res = run(items, "casual", 2);
-    expect(res.score).toBeCloseTo(-1.0, 5);
+    // −0.8 (no outerwear) − 0.2 (T-107 fabric-weight light-no-outer) − 0.5
+    // (T-229 cold-fabric: 2 chiffon × 0.25) = −1.5.
+    expect(res.score).toBeCloseTo(-1.5, 5);
     expect(res.text.toLowerCase()).toContain("no outerwear in freezing weather");
   });
 });
