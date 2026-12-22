@@ -446,15 +446,15 @@ export function heatFabricMismatch(items: Garment[], tempC?: number): number {
     }
     n++;
   }
-  return Math.min(n * TUNABLES.heatFabric, TUNABLES.heatFabricMax);
+  return n;
 }
 
 /**
  * T-229 F-P2: summer fabrics at cold temps — the inverse of the heat
  * mismatch. Warm-season fabrics (linen/chiffon/canvas) + sandals in any
  * fabric read as a cold-weather gap below ~12°. Mirrors
- * heatFabricMismatch's architecture: per-item count, tunable weight + cap,
- * body/shoes slots only (a cold-weather hat is fine).
+ * heatFabricMismatch's architecture: returns the raw count — the
+ * weatherRule consumer applies weight + cap.
  */
 export function coldFabricMismatch(items: Garment[], tempC?: number): number {
   if (tempC === undefined || tempC >= 12) return 0;
@@ -477,7 +477,7 @@ export function coldFabricMismatch(items: Garment[], tempC?: number): number {
     if (g.attrs.slot === "accessory") continue;
     n++;
   }
-  return Math.min(n * TUNABLES.coldFabric, TUNABLES.coldFabricMax);
+  return n;
 }
 
 /** Effective thermal weight: confident fabric read wins over the prompt axis. */
