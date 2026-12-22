@@ -10,8 +10,8 @@ files:
   - agents/tasks/T-217-occasion-label-exhaustive.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-22T09:20Z
+branch: Viv/T-217
+updated_at: 2026-12-22T09:46Z
 ---
 
 ## Finding (Viv explore pass #21 — schema + design packages)
@@ -63,3 +63,9 @@ watch the design typecheck fail (do not commit).
   lesson); spec restored from the explore post + re-verified against
   current code (consumer types confirmed: occasionName takes Occasion,
   wear rows are free-form string).
+- [2026-12-22 09:46 UTC] **Build done (Viv), PR #85 up.** One file (design/tokens.ts):
+  inferred literal asserted Record<Occasion,string> (type-only import),
+  export keeps Record<string,string> (wear rows are free-form legacy
+  strings), dead occasions const deleted. Gate PROVEN: label removed ->
+  TS2741. Design typecheck clean; mobile tsc clean; lint 16w/0e baseline.
+  No copy gate (no string changes).
