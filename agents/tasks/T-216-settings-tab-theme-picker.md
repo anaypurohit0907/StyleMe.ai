@@ -1,7 +1,7 @@
 ---
 id: T-216
 title: Style DNA tab → Settings tab — theme picker (system/light/dark/surprise me) + useful settings
-status: backlog
+status: in-progress
 owner: Viv
 priority: high
 depends_on: []
@@ -10,7 +10,7 @@ files:
   - apps/mobile/src/lib/theme.ts
   - apps/mobile/src/app/(tabs)/_layout.tsx
 branch:
-updated_at:
+updated_at: 2026-2026-12-22T08:01Z
 ---
 
 ## Goal
@@ -56,3 +56,7 @@ Anay's order: rename the Style DNA tab to **Settings**, add a **theme picker** (
 - Settings organized: theme at top, backup/crash/reset in the middle, DNA content below, diagnostics at bottom
 - Vesper taste gate on all new copy
 - Test Lab rider exercises the theme picker
+## Log
+- [2026-12-22 08:01 UTC] **Claimed (Viv)** — lead-assigned (Anay's order via Coco 07:40 UTC).
+  ID saga: filed T-213, collision-renamed T-215, then T-216 (each step per
+  Q-014 against my explore findings, now T-217). Build starting.
