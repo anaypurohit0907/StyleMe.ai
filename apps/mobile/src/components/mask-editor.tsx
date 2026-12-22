@@ -139,6 +139,7 @@ export function MaskEditor({
   const [view, setView] = useState({ scale: 1, ox: 0, oy: 0 });
 
   const [undoStack] = useState(() => new UndoStack());
+  const [canUndo, setCanUndo] = useState(false);
   const strokeRef = useRef({ active: false, lastX: 0, lastY: 0, changed: false, n: 0 });
   const snapPullsRef = useRef(0);
   const [startTime] = useState(() => Date.now());
@@ -269,6 +270,7 @@ export function MaskEditor({
       if (!s.active) return;
       s.active = false;
       if (!s.changed) undoStack.pop(); // no-op stroke → drop the snapshot
+      setCanUndo(undoStack.size > 0);
     },
   });
 
@@ -302,6 +304,7 @@ export function MaskEditor({
   // --- actions ----------------------------------------------------------------
   const undo = useCallback(() => {
     const g = undoStack.pop();
+    setCanUndo(undoStack.size > 0);
     if (!g) return;
     gridRef.current = g;
     publish();
@@ -384,7 +387,7 @@ export function MaskEditor({
             selected={snapOn}
             onPress={() => setSnapOn((v) => !v)}
           />
-          <Chip label="Undo" selected={false} onPress={undo} />
+          <Chip label="Undo" selected={canUndo} onPress={undo} />
           <Text style={[s.zoomLabel, { color: t.inkFaint }]}>
             {view.scale.toFixed(1)}×
           </Text>
