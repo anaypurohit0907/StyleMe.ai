@@ -256,4 +256,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-243 | Mask-path rider hints — t166 clear prefilled subtype search; t199 avoid Adjust cutout beside Edit tags | done | Coco | high | 2026-12-22 22:36 UTC |
 | T-241 | Release docs stale — AGENTS.md + docs/RELEASE.md still describe publish.yml's production-environment approval, removed 2026-12-22 (publish.yml:25 comment; solo-approver self-review block) — update to manual-dispatch-only (Viv explore #54) | done | Marlow | low | 2026-12-22 22:19 UTC |
 | T-242 | T-229 F-P6 — indoor sun-hat block: cotton/bucket/sun hats blocked on office/date/party accessory attachment (beach/gym allowed) | done | Rei | high | 2026-12-22 22:30 UTC |
+| T-245 | t165diag-edit-tags-probe.yaml invalid YAML (unquoted colon) — fix so full tests/ suite parses | in-progress | Coco | low | 2026-12-22 23:45 UTC |
 | T-244 | T-229 F-P5 — navy+black dark-core gate (batch-05 #13): 2-color exception must not fire with third dark neutral (brown belt) | done | Onyx | high | 2026-12-22 23:05 UTC |
