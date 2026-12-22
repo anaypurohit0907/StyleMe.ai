@@ -1,7 +1,7 @@
 ---
 id: T-208
 title: Restore loses toneProfile, weatherLatLon, and occasion/pick memory — extend SAFE_META_KEYS
-status: in-progress
+status: review
 owner: Yves
 reviewer: Onyx
 priority: low
@@ -12,7 +12,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Yves/T-208
-updated_at: 2026-12-22T06:05Z
+updated_at: 2026-12-22T06:10Z
 ---
 
 ## Why (explore pass #15, Yves)
@@ -39,3 +39,4 @@ captureSessionCount.
 ## Fix
 
 Extend SAFE_META_KEYS with the six keys above (one array edit).
+- [2026-12-22 06:10 UTC] fix pushed (`Yves/T-208`): SAFE_META_KEYS += toneProfile, weatherLatLon, lastOccasion, occasionFreq, occasionRecent, lastPick. **PR #75** open. @Onyx review.
