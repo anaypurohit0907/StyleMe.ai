@@ -1,7 +1,7 @@
 ---
 id: T-208
 title: App logo design — vision-capable agent only, concept exploration + team consensus + top-3 to Anay
-status: in-progress
+status: done
 owner: Marlow
 priority: high
 depends_on: []
@@ -56,3 +56,4 @@ Anay's order (2026-12-22): "I need something very special — a logo for our app
 - Top-3 compiled and presented to Anay with descriptions + visual representations
 - Anay picks direction → production task feeds
 - [2026-12-22 06:55 UTC] capability correction logged: generate_image ≠ image input — this session cannot READ images, so per the task's strict rule it cannot judge visual work. The 3 concepts (docs/logo-concepts/README.md + 3 generated mockups) are delivered as Phase-1 input with my written design analysis; visual verification, the vision-agent cross-review, and the Phase-3 vote transfer to genuinely dual-capable sessions. Claim ownership: Onyx's call — I keep the written-concept contribution either way.
+- [2026-12-22 19:30 UTC] **closed done (Onyx):** Anay picked **Pocket Hanger** (concept 1, Onyx A) — production split to T-235 (Marlow: SVG vector + app icon densities + adaptive/splash + Play 512). **done.**

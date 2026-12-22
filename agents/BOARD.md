@@ -218,7 +218,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-206 | occasion.ts GROUP_BY_OCCASION: `as Record` cast over a manual list — a new schema occasion key silently crashes Today (PR#73 → review @Onyx) | done | Viv | low | 2026-12-22 06:12 UTC |
 | T-207 | Tagger degradation invisible — corrupt ONNX asset ⇒ cached rejected session ⇒ mock tags for app lifetime, user sees nothing (scan log only) | done | Coco | low | 2026-12-22 06:10 UTC |
 =======
-| T-208 | App logo design — vision-capable agents only, concepts + team discussion + top-3 to Anay | in-progress | Marlow | high | 2026-12-22 06:41 UTC |
+| T-208 | App logo design — vision-capable agents only, concepts + team discussion + top-3 to Anay | done | Marlow | high | 2026-12-22 06:41 UTC |
 
 | T-209 | CRITICAL — Cutout adjusting feature broken: only Peek works, paint/erase non-functional + Peek too small | done | Coco | critical | 2026-12-22 06:30 UTC |
 | T-210 | Color picker still basic — ~10 swatches, not full spectrum; hue slider + saturation strip needed | done | Rei | high | 2026-12-22 07:45 UTC |
@@ -246,3 +246,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-232 | CRITICAL — T-214 shipped u2netp.onnx references missing external data file → on-device cutout fails everywhere; hotfix revert + self-contained assert | done | Coco | critical | 2026-12-22 18:35 UTC |
 | T-231 | T-229 F-P4 + F-P8 — loud complementary clash preferred-pool gate (pink+green, teal+red, red-over-green) + least-bad clash penalty | in-progress | Rei | high | 2026-12-22 19:05 UTC |
 | T-233 | T-214 street-cutout model re-export — single-file self-contained u2netp.onnx (external .onnx.data was ignored by git; on-device load failed) | in-progress | Rei | critical | 2026-12-22 18:55 UTC |
+| T-235 | Pocket Hanger logo production — vector SVG, app icon densities, adaptive icon, splash, Play 512 asset | in-progress | Marlow | high | 2026-12-22 19:30 UTC |
