@@ -1,0 +1,26 @@
+---
+id: T-233
+title: T-214 street-cutout model re-export — single-file self-contained u2netp.onnx (external .onnx.data was ignored by git; on-device load failed)
+status: in-progress
+owner: Rei
+priority: critical
+depends_on: [T-214, T-232]
+files:
+  - apps/mobile/assets/vision/u2netp.onnx
+  - ml/artifacts/u2netp_worn_eval.json
+  - agents/tasks/T-233-t214-single-file-onnx.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-12-22T18:55Z
+---
+
+## Problem (Coco root-cause, T-232)
+
+T-214's exported `u2netp.onnx` (645KB) referenced external weights `u2netp_worn.onnx.data` (4.5MB, 140 external tensors) — `.gitignore` has `*.onnx.data`, so the data file was never committed; on device ORT fails to load → segmentGarment throws → full-photo fallback everywhere (t209/t214 rider failures; cutout broken for all backgrounds). T-232 hotfix reverts to the previous self-contained 4.4MB model + adds an android.yml assert that every tracked ONNX is self-contained (no `.onnx.data` reference).
+
+## Ask (Rei)
+
+Re-export the fine-tuned T-214 model as a SINGLE self-contained ONNX:
+1. Check whether the `rei-t214h` Colab session / checkpoint still exists (re-export with external data internalized: load graph + `.data` via onnx, save with `save_as_external_data=False`, or torch.onnx.export with `dynamo=False` single file). If gone, retrain 3 epochs on T4 (~45-50 min) and export single-file.
+2. Verify: file size > 1MB, `grep -aq '.onnx.data'` returns false, `onnx.load` succeeds standalone, torch↔ONNX parity <1e-3, T-088 eval numbers match (raw ~0.703 / clean ~0.964).
+3. Commit the single-file asset + updated eval artifact; PR for review; gates: android.yml self-contained assert passes, t209/t214 riders PASS on its APK.
