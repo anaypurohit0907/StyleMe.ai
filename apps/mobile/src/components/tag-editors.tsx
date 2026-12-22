@@ -23,8 +23,8 @@ import {
   type Slot,
 } from "@styleme/schema";
 import { paletteSwatch, space } from "@styleme/design";
-import { Caption, Card, Chip, Swatch } from "@/components/ui";
-import { ColorSpectrumPicker } from "@/components/color-spectrum";
+import { Btn, Caption, Card, Chip, Swatch } from "@/components/ui";
+import { ColorPickerModal } from "@/components/color-picker-modal";
 import { SubtypePicker } from "@/components/subtype-picker";
 import { FitPreview, PatternPreview, PreviewChip } from "@/components/tag-previews";
 import { hexToRgb, rgbToHsv, type Hsv } from "@/lib/color-spectrum";
@@ -78,7 +78,7 @@ export function TagEditors({
   }
 
   function toggleColor(c: string) {
-    // Verbatim item-sheet semantics: newest color wins, keep the LAST 2.
+    // Newest color wins, keep the LAST 3 (schema max 3 — T-210 multi-color).
     // T-166: keep optional colorHsv parallel when it is present.
     // T-179: never deselect the last remaining color — attrs.colors requires
     // at least one entry (schema min 1; empty colors break backup restore +
@@ -102,11 +102,11 @@ export function TagEditors({
       }
       return;
     }
-    const next = [...draft.colors, c].slice(-2);
+    const next = [...draft.colors, c].slice(-3);
     if (baseHsv) {
       patch({
         colors: next as GarmentAttrs["colors"],
-        colorHsv: [...baseHsv, hsvForAnchor(c)].slice(-2),
+        colorHsv: [...baseHsv, hsvForAnchor(c)].slice(-3),
       });
     } else {
       patch({ colors: next as GarmentAttrs["colors"] });
@@ -128,8 +128,8 @@ export function TagEditors({
       nextHsv = [...aligned];
       nextHsv[idx] = hsv;
     } else {
-      nextColors = [...draft.colors, anchor].slice(-2);
-      nextHsv = [...aligned, hsv].slice(-2);
+      nextColors = [...draft.colors, anchor].slice(-3);
+      nextHsv = [...aligned, hsv].slice(-3);
     }
     patch({
       colors: nextColors as GarmentAttrs["colors"],
@@ -154,7 +154,7 @@ export function TagEditors({
       </Card>
 
       <Card style={cardStyle(["colors"])}>
-        <Caption>Colors (up to 2)</Caption>
+        <Caption>Colors (up to 3)</Caption>
         <View style={s.wrap}>
           {COLOR_NAMES.map((c) => (
             <Swatch
@@ -166,23 +166,23 @@ export function TagEditors({
             />
           ))}
         </View>
-        <View style={s.wrap}>
-          <Chip
-            label={pickerOpen ? "Hide color picker" : "Pick any color…"}
-            selected={pickerOpen}
-            onPress={() => setPickerOpen((v) => !v)}
-          />
-        </View>
+        <Caption>Selected: {draft.colors.join(" + ")}</Caption>
+        <Btn label="Pick any color" onPress={() => setPickerOpen(true)} />
         {draft.colorHsv && draft.colorHsv.length > 0 ? (
           <Caption>Custom shade saved — outfit rules match its closest palette color.</Caption>
         ) : null}
-        {pickerOpen ? (
-          <ColorSpectrumPicker
-            initial={draft.colorHsv?.[draft.colorHsv.length - 1]}
-            onPick={pickCustomColor}
-            onClose={() => setPickerOpen(false)}
-          />
-        ) : null}
+        <ColorPickerModal
+          visible={pickerOpen}
+          initial={
+            draft.colorHsv && draft.colorHsv.length > 0
+              ? draft.colorHsv[draft.colorHsv.length - 1]
+              : draft.colors.length > 0
+                ? hsvForAnchor(draft.colors[draft.colors.length - 1]!)
+                : undefined
+          }
+          onPick={pickCustomColor}
+          onClose={() => setPickerOpen(false)}
+        />
       </Card>
 
       <Card style={cardStyle(["pattern", "fit"])}>
