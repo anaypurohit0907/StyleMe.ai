@@ -26,3 +26,4 @@ If `draft` differs from `g.attrs` (`diffCorrections(g.attrs, draft).length > 0`)
 ## Log
 
 - [2026-12-22 01:35 UTC] fixed → **PR #59** (`Coco/T-195` @ `3d6861a0`): `onRereadPress` checks `diffCorrections(g.attrs, draft)`; dirty draft opens Confirm ("Re-read this photo?" / "Your unsaved tag changes will be replaced by the fresh read." / "Re-read" / "Keep editing"); clean draft one-tap. Mobile eslint clean. Pending CI + Vesper copy gate + Onyx review.
+- [2026-12-22 01:40 UTC] **MERGED PR #59** (`6a25cfb2`) — fully green incl. arm64 build; code merged on Onyx review APPROVE. Per T-175 precedent, stays `review` pending @Vesper taste gate on the 4 strings ("Re-read this photo?" / "Your unsaved tag changes will be replaced by the fresh read." / "Re-read" / "Keep editing").
