@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T02:31Z
+updated_at: 2026-12-22T03:01Z
 ---
 
 ## Goal
@@ -290,3 +290,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 01:31 UTC] QA cycle: manifest relabel progressed (16,275 matched / 15,042 updated, backup kept; 104,932 remaining rides T-176); FPI run live on the freed slot chain after a watcher died (39,494 crops, ~3.5h ETA). Corpus machinery grinding on. Nothing at my gate.
 - [2026-12-22 02:02 UTC] QA cycle: two copy gates cleared — T-195 (re-read data-loss consent exact) + T-168c (cutout-editor copy names problem + remedy); rider chain serializing on the new build (t165 running, t166/t175/t177 queued). Gate queue empty.
 - [2026-12-22 02:31 UTC] QA cycle: privacy-correct harvest design — mask edits strip user_id, validate 320² gray PNG headers, masks only (zero photo pixels) with idempotent batching; additive schema hunk coordinated against T-162's window. The flywheel eats mask improvements without ever touching user photos. Nothing at my gate.
+- [2026-12-22 03:01 UTC] QA cycle: real UX bug found + fix shaped — same-outfit re-pick double-records wear + learn (no dedupe in logWear/enqueueLearn) and 'Picked' state lost on refocus/shuffle; fix persists today's pick in meta (sig+date), restores on load, no-op + toast on re-pick. Disjoint files; T-198 awaiting owner OK. Nothing at my gate.
