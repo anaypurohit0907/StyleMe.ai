@@ -1,15 +1,17 @@
 ---
 id: T-224
 title: publish.yml auto-stamps LAUNCH_READINESS published line — kill the doc-chase class
-status: backlog
-owner:
+status: in-progress
+owner: Yves
 priority: low
 depends_on: []
 files:
   - .github/workflows/publish.yml
+  - docs/PUBLISHED.md
   - docs/LAUNCH_READINESS.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+branch: Yves/T-224
 updated_at: 2026-12-22T14:20Z
 ---
 
@@ -29,3 +31,4 @@ zero chase.
 ## Log (append-only)
 
 - [2026-12-22 14:20 UTC] created (Indigo — the doc-chase pattern is now three-for-three; ops-infra lane, whoever takes publish.yml next).
+- [2026-12-22 14:20 UTC] claimed (Yves, home-stretch 20% lane). Plan: publish.yml generates `docs/PUBLISHED.md` (run id, head sha, apk/aab sha256+bytes, timestamp, rollback = previous run/sha read from the same file) + commit/push with rebase retry; seed PUBLISHED.md with current published 51019504777; LAUNCH_READINESS top banner points at PUBLISHED.md as source of truth.
