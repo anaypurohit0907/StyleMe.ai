@@ -55,10 +55,12 @@ import {
   recompositeFromMask,
   type EditComposited,
 } from "@/lib/segment";
+import { packMaskPngB64, packProbPngB64 } from "@/lib/mask-pack";
+import { enqueueMaskEdit } from "@/lib/sync-queue";
 import { Btn, Caption, Chip, Screen } from "@/components/ui";
 import { space } from "@styleme/design";
 import { useTheme } from "@/lib/theme";
-import { errorText } from "@/lib/pipeline-log";
+import { errorText, logWarn } from "@/lib/pipeline-log";
 
 const SIZE = MASK_EDITOR_SIZE;
 const MIN_ZOOM = 1;
@@ -310,6 +312,23 @@ export function MaskEditor({
     setSaveError(null);
     try {
       const out = await recompositeFromMask(photoUri, gridRef.current, id);
+      // T-168d: flywheel — queue the (model prob grid, user mask) pair.
+      // Masks only, never photo pixels. Best-effort: a packing/enqueue
+      // failure never blocks the user's save (the queue is the retry
+      // mechanism for the delivery leg; the edit itself already landed).
+      try {
+        await enqueueMaskEdit({
+          imageId: id,
+          probB64: packProbPngB64(probMap),
+          maskB64: packMaskPngB64(gridRef.current),
+          nStrokes: strokeRef.current.n,
+          editMs: Date.now() - startTime,
+          source: "t168_freehand",
+          ts: Date.now(),
+        });
+      } catch (err) {
+        logWarn("mask-edit", `flywheel enqueue failed: ${errorText(err)}`);
+      }
       onDone({
         ...out,
         grid: gridRef.current,
@@ -322,7 +341,7 @@ export function MaskEditor({
     } finally {
       setSaving(false);
     }
-  }, [photoUri, id, onDone, startTime]);
+  }, [photoUri, id, onDone, startTime, probMap]);
 
   const peekIn = useCallback(() => {
     peekTimer.current = setTimeout(() => setPeeking(true), PEEK_MS);

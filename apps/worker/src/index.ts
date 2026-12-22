@@ -14,6 +14,7 @@ import {
   emptyPreference,
   LaundryEventSchema,
   LearnEventSchema,
+  MaskEditEventSchema,
   OnboardingSchema,
   RecommendContextSchema,
   WardrobeSyncSchema,
@@ -474,6 +475,53 @@ app.get("/v1/tone", auth, async (c) => {
     .bind(userId, day, JSON.stringify(copy), Date.now())
     .run();
   return c.json({ day, copy, profile });
+});
+
+// ---------------------------------------------------------------------------
+// /v1/garments/:id/mask-edit — T-168d mask-correction flywheel
+// ---------------------------------------------------------------------------
+// The freehand editor (T-168) ships each edited cutout's (model prob grid,
+// user mask) pair here — masks only, never photo pixels (design constraint:
+// the worker stores attributes + embeddings, never photos). Rows feed the
+// segmenter retrain (T-088) via ml/scripts/export_mask_edits.py.
+//
+// Idempotency is the upsert itself: PK (user_id, image_id), so a retried
+// pair is a no-op and a re-edit lands as the row's new latest correction.
+// No dedupe table (unlike learn_events, where apply-order matters).
+app.post("/v1/garments/:id/mask-edit", auth, async (c) => {
+  const userId = c.get("userId");
+  if (!rateLimit(`mask-edit:${userId}`, 10)) return c.json({ error: "rate limited" }, 429);
+  const id = c.req.param("id");
+  if (!/^[a-zA-Z0-9_-]{1,64}$/.test(id)) return c.json({ error: "bad id" }, 400);
+  // Pre-parse guard: two 320² stored-deflate grayscale PNGs ≈ 280 KB base64
+  // at most; a declared size past 1 MB is junk, not a mask. Content-Length
+  // is advisory (chunked bodies omit it) — the schema's per-blob caps are
+  // the fallback.
+  const MAX_MASK_EDIT_BODY = 1024 * 1024;
+  const declaredLength = Number(c.req.header("content-length") ?? "0");
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_MASK_EDIT_BODY) {
+    return c.json({ error: "mask edit payload too large (max two 320² PNGs)" }, 413);
+  }
+  const ev = MaskEditEventSchema.safeParse(await c.req.json().catch(() => null));
+  if (!ev.success) return c.json({ error: "invalid mask edit" }, 400);
+  if (ev.data.imageId !== id) return c.json({ error: "imageId does not match path" }, 400);
+  const d = ev.data;
+  await c.env.DB.prepare(
+    `INSERT INTO mask_edits
+       (user_id, image_id, source, prob_b64, mask_b64, n_strokes, edit_ms, ts, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (user_id, image_id) DO UPDATE SET
+       source = excluded.source,
+       prob_b64 = excluded.prob_b64,
+       mask_b64 = excluded.mask_b64,
+       n_strokes = excluded.n_strokes,
+       edit_ms = excluded.edit_ms,
+       ts = excluded.ts,
+       updated_at = excluded.updated_at`,
+  )
+    .bind(userId, id, d.source, d.probB64, d.maskB64, d.nStrokes, d.editMs, d.ts, Date.now())
+    .run();
+  return c.json({ ok: true });
 });
 
 // ---------------------------------------------------------------------------

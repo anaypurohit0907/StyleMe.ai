@@ -10,6 +10,7 @@
 import type {
   LaundryEvent,
   LearnEvent,
+  MaskEditEvent,
   Occasion,
   RecommendContext,
   ScoredOutfit,
@@ -259,6 +260,16 @@ export async function sendLaundry(deviceId: string, ev: LaundryEvent): Promise<v
 
 export async function sendLearn(deviceId: string, ev: LearnEvent): Promise<void> {
   await call("/v1/learn", { method: "POST", body: JSON.stringify(ev) }, deviceId);
+}
+
+/** T-168d: deliver a mask-correction pair to the flywheel (masks only —
+ *  the worker upserts by (user_id, image_id), so this is idempotent). */
+export async function sendMaskEdit(deviceId: string, ev: MaskEditEvent): Promise<void> {
+  await call(
+    `/v1/garments/${encodeURIComponent(ev.imageId)}/mask-edit`,
+    { method: "POST", body: JSON.stringify(ev) },
+    deviceId,
+  );
 }
 
 /** T-130: clear the worker's shadow learning store (pre-req for enabling the
