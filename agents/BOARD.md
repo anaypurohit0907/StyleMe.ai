@@ -233,3 +233,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-219 | t210 Test Lab rider invalid YAML — Firebase finds 0 tests; fix + rerun | done | Coco | high | 2026-12-22 11:14 UTC |
 | T-218 | sync caps mirrored as magic numbers: LaundryEvent .max(100) vs wardrobe LAUNDRY_CHUNK=100, WardrobeSync .max(500) vs sync-queue SYNC_CAP=500 — raise the schema cap and mobile 400-loops the queue silently (PR#88) | done | Viv | medium | 2026-12-22 10:21 UTC |
 | T-216 | Style DNA → Settings tab — theme picker (system/light/dark/surprise me) + useful settings (was T-213/T-215 collision; T-213=why-panel, T-215=occasionLabel) | done | Viv | high | 2026-12-22 10:27 UTC |
+| T-222 | subtype-taxonomy MODEL_SUBTYPE_LABELS carries 16 classes incl. cardigan — shipped v2 head is 15 (picker over-promises cardigan) | in-progress | Marlow | low | 2026-12-22 12:45 UTC |
