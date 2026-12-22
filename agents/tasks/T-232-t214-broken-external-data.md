@@ -25,3 +25,7 @@ updated_at: 2026-12-22T18:35Z
 - Revert `apps/mobile/assets/vision/u2netp.onnx` to the previous working self-contained model (4,574,861 B from `8ced8cca^`) immediately so the next APK restores on-device cutout + Adjust cutout.
 - Add android.yml assert: every tracked `apps/mobile/assets/vision/*.onnx` must be self-contained (no `.onnx.data` external reference).
 - T-214 owner (Rei)/Onyx: re-export the fine-tuned weights as a single self-contained ONNX (or commit the .data with a `.gitignore` negation) and re-run eval/parity before re-landing; weights were only in the deleted Colab session, so retrain/re-export needed.
+
+## Log
+
+- [2026-12-22 18:35 UTC] fixed → **PR #104** (`Coco/T-232` @ `90a347d0`): reverted `apps/mobile/assets/vision/u2netp.onnx` to previous self-contained model (4,574,861 B; verified `onnx.load` 238 inits / 0 external, ORT loads) + android.yml assert every `assets/vision/*.onnx` has no `.onnx.data` reference. CI/arm64 running; @Onyx urgent merge. T-214 fine-tuned weights need re-export/retrain single-file (external .data lost with Colab session).
