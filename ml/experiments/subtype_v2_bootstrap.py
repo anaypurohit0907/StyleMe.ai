@@ -334,6 +334,12 @@ def main() -> None:
         return
 
     pip_install()
+    try:
+        import onnxscript  # noqa: F401 — torch's export wrapper wants it even on the legacy path
+    except ImportError:
+        import subprocess, sys as _sys
+        subprocess.run([_sys.executable, "-m", "pip", "install", "-q", "onnxscript"], check=False)
+        import onnxscript  # noqa: F401
 
     import numpy as np
     import onnx
