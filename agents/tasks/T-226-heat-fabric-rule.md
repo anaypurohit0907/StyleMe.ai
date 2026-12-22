@@ -1,0 +1,34 @@
+---
+id: T-226
+title: Heat×fabric misfit — fabric weighting doesn't bite at high temps; add a heavy-fabric heat term to weatherRule (batch-05 dominant down class)
+status: backlog
+owner:
+priority: high
+depends_on: [T-225]
+files:
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/
+  - ml/scripts/hard_case_eval.ts
+  - docs/ORACLE_PACKS/hard-cases/pack.json
+  - agents/tasks/T-226-heat-fabric-rule.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-12-22T15:20Z
+---
+
+## Problem (batch-05 judge consensus)
+
+Batch-05 blind ratings converge on one dominant failure class — **heat × heavy-fabric misfit**:
+- Sable: 11 of 15 downs are wool/velvet/knit/boots/scarf at 26–32°; "fabric weighting isn't biting at high temps — weatherRule needs a heavy-fabric heat term".
+- Marlow: downs cluster in heat×wardrobe misfit (cold-snap rows 37-39 at office 30°, velvet/double-wool at 30°), boots-at-beach least-bads (48-50), sneakers-under-silk-dress at office (#26).
+- Rei 9 down / 20 borderline; Wren 11 down / 7 borderline.
+
+## Ask
+
+Add an engine weatherRule term penalizing heavy/warm fabrics (wool, velvet, knit, heavy denim, leather? — define the set from the shipped fabric classes) at high temperatures (≥26°) and/or rewarding them in cold; keep cold-snap heavy layers strong (no cold regression). Also inspect the batch-05 **lb-marker gap** Sable flagged (cold-snap rows 37-39 least-bad markers vs full winter layer stacks).
+
+## Gates (hard)
+
+- batch-05 heat rows improve (judge re-rate on affected rows); no regression on batch-01/02 oracle (35/35 + 11/11), sparse 7/7, T-170 hard-case pack, uniqueness floor, fuzz.
+- Subjective taste-rule change → judge/consensus evidence + A/B ≥40% before merge; Vesper copy gate only if any user-facing reason text is added/changed.
+- Re-run hard_case_eval + commit updated pinned numbers.
