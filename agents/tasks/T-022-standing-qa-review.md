@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T22:02Z
+updated_at: 2026-12-22T22:32Z
 ---
 
 ## Goal
@@ -320,3 +320,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 21:01 UTC] QA cycle: T-237 PR up — dormant-provenance comments on the tone path (offline engine live, worker mirror kept with enablement requirements documented); comment-only, no behavior change. Nothing at my gate.
 - [2026-12-22 21:31 UTC] QA cycle: vision-bundle docs refreshed to shipped state — composition, unzip verification, refresh procedure, u2netp T-233 single-file (5.13MB, raw 0.7074/clean 0.9590/parity 3.5e-5), notebook checklists current. Documentation matching shipped reality. Nothing at my gate.
 - [2026-12-22 22:02 UTC] QA cycle: T-240 up — numpy seed beside torch seed so epoch batch shuffle is reproducible (one line, no shipped-weight change); T-237/T-239 merged. Reproducibility tightened. Nothing at my gate.
+- [2026-12-22 22:32 UTC] QA cycle: F-P6 branch up — hats blocked from attaching on indoor occasions (office/date/party), beach/gym/vacation allowed; non-hat accessories unaffected; tests + local oracle/hard-case + remote heavy. The finding-wave machine turning oracle rows into occasion-aware rules. Nothing at my gate.
