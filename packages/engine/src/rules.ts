@@ -761,6 +761,9 @@ const TASTE_LOUD_PAIRS: [ColorName, ColorName][] = [
   ["orange", "green"],
   ["yellow", "green"],
   ["teal", "red"],
+  // T-229 F-P8: red accent (shoes/bag) over a cool green base — batch-05 #54
+  // white top + green bottom + red shoes reads jarring even as least-bad.
+  ["red", "green"],
 ];
 
 function hasTasteLoudPair(items: Garment[], occasion: Occasion): boolean {
@@ -805,6 +808,11 @@ export function tasteCompatible(
   // cooler candidate, recommend() falls back to the least-bad pool and marks
   // it honestly (F-B2: coherent winter layers = wardrobe gap, not clean pick).
   if (heatFabricMismatch(items, tempC) > 0) return false;
+  // T-229 F-P4: loud complementary families are never a clean preferred pick
+  // on any non-party occasion (casual pink+green, date teal+red, office,
+  // errands, gym/beach). The 3-piece sparse fallback still returns the
+  // outfit marked least-bad with the clash named (T-097 contract).
+  if (hasTasteLoudPair(items, occasion)) return false;
   if (family === "errands" && tempC !== undefined && tempC >= 28) {
     for (const g of items) {
       if (
@@ -814,7 +822,6 @@ export function tasteCompatible(
         return false;
       }
     }
-    if (hasTasteLoudPair(items, occasion)) return false;
   }
   if (family === "gym" || family === "beach") {
     for (const g of items) {
@@ -825,7 +832,6 @@ export function tasteCompatible(
         return false;
       }
     }
-    if (hasTasteLoudPair(items, occasion)) return false;
   }
   return true;
 }
@@ -848,6 +854,15 @@ export function occasionTastePenalty(
   const dressyBody = body.length > 0 && bodyAvg >= 4;
   const sneakerDrag = !!shoes && dressyBody && shoes.attrs.formality <= 2 && bodyAvg - shoes.attrs.formality >= 2;
   const family = occasionFamily(occasion);
+
+  // T-229 F-P4 + F-P8: loud complementary clash is penalized on every
+  // non-party occasion, including the least-bad coherence ranking (batch-05
+  // #54 white+green+red at gym, #56 pink+green casual, #58 teal+red date).
+  // `hasTasteLoudPair` keeps party exempt and date teal+red-only.
+  if (hasTasteLoudPair(items, occasion)) {
+    penalty += 3.5;
+    pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
+  }
 
   if (family === "office") {
     if (body.length > 0 && bodyAvg < 3) {
@@ -889,10 +904,6 @@ export function occasionTastePenalty(
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
     }
-    if (hasTasteLoudPair(items, occasion)) {
-      penalty += 3.5;
-      pushNote("loud complementary clash for hot errands");
-    }
   }
   if (family === "gym" || family === "beach") {
     for (const g of items) {
@@ -907,10 +918,6 @@ export function occasionTastePenalty(
     if (sneakerDrag) {
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
-    }
-    if (hasTasteLoudPair(items, occasion)) {
-      penalty += 3.5;
-      pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
     }
   }
   return { penalty, notes };
