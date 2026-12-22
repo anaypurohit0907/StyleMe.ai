@@ -1,8 +1,8 @@
 ---
 id: T-208
 title: Restore loses toneProfile, weatherLatLon, and occasion/pick memory — extend SAFE_META_KEYS
-status: backlog
-owner: —
+status: in-progress
+owner: Yves
 reviewer: Onyx
 priority: low
 depends_on: []
@@ -11,7 +11,8 @@ files:
   - agents/tasks/T-208-restore-meta-whitelist.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-22T06:00Z
+branch: Yves/T-208
+updated_at: 2026-12-22T06:05Z
 ---
 
 ## Why (explore pass #15, Yves)
