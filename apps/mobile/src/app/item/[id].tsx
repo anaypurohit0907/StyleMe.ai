@@ -17,7 +17,7 @@ import {
   upsertGarment,
   type WearEntry,
 } from "@/lib/db";
-import { diffCorrections } from "@styleme/schema/corrections";
+import { applyCorrections, diffCorrections } from "@styleme/schema/corrections";
 import { useTheme } from "@/lib/theme";
 import { enqueueDeletion, enqueueLaundry } from "@/lib/sync-queue";
 import { retagGarment } from "@/lib/retag";
@@ -53,12 +53,18 @@ export default function ItemDetail() {
     [],
   );
 
-  const load = useCallback(async () => {
+  /**
+   * keepDraft (T-198): a status action never touches attrs, so a dirty
+   * draft (unsaved tag/nickname edits) survives its refresh. The focus and
+   * re-read paths pass nothing — a fresh screen or a fresh read is a fresh
+   * draft (the re-read one is guarded by the T-195 confirm).
+   */
+  const load = useCallback(async (keepDraft = false) => {
     if (!id) return;
     try {
       const item = await getGarment(id);
       setG(item);
-      setDraft(item ? { ...item.attrs } : null);
+      if (!keepDraft) setDraft(item ? { ...item.attrs } : null);
       setWear(await listWearHistory(id));
       setWardrobe(await listGarments());
       setLoadFailed(false);
@@ -152,7 +158,8 @@ export default function ItemDetail() {
     if (status === "available") {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
-    await load();
+    // T-198: keep the in-progress draft — status never touches attrs.
+    await load(true);
   }
 
   async function remove() {
@@ -174,9 +181,28 @@ export default function ItemDetail() {
     setSaving(true);
     setSaveError("");
     try {
-      const corrections = [...g.corrections, ...diffCorrections(g.attrs, draft)];
-      await upsertGarment({ ...g, attrs: draft, corrections });
-      setG({ ...g, attrs: draft, corrections });
+      // T-198: merge onto the CURRENT row — never the load-time snapshot.
+      // A re-read (or the app-start backfill) may have persisted fresh
+      // attrs + embedding since load; writing the stale row whole would
+      // roll it back. Same principle as mergeRetag (T-189/T-190).
+      const current = await getGarment(id);
+      if (!current) {
+        setSaveError("This piece no longer exists — nothing was saved.");
+        return;
+      }
+      // The user's edits, vs what they saw — applied onto the current
+      // attrs so a concurrent fresh read keeps every field the user
+      // didn't touch (applyCorrections does the per-field validation,
+      // incl. the colors/colorHsv same-timestamp pairing, T-173).
+      const edits = diffCorrections(g.attrs, draft);
+      const attrs = applyCorrections(current.attrs, edits);
+      // Append only what this save actually changed in the row — when the
+      // fresh read already agrees with the user, no correction is added
+      // (no-op rows would be pure noise for the corrections flywheel).
+      const corrections = [...current.corrections, ...diffCorrections(current.attrs, attrs)];
+      const next = { ...current, attrs, corrections };
+      await upsertGarment(next);
+      setG(next);
       router.back();
     } catch {
       // T-074: a local write failure must never leave Save spinning forever.
