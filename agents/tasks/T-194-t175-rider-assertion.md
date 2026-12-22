@@ -1,7 +1,7 @@
 ---
 id: T-194
 title: t175 Test Lab rider still FAILED_AI_STEP after T-193 — over-strict transient "busy state" assertion / tag chips below fold
-status: in-progress
+status: done
 owner: Coco
 priority: medium
 depends_on: [T-175, T-193]
@@ -30,3 +30,4 @@ Rewrite t175 rider around visible anchors: item sheet + photo + `Re-read photo` 
 ## Log
 
 - [2026-12-22 00:50 UTC] fixed → **PR #57** (`Coco/T-194` @ `0249f010`): t175 rider rewritten around visible anchors (photo + Re-read photo near top; tap → no error/stable; reopen/persist); transient busy-state assertion removed; YAML valid. Rerun t175 on APK `50932869564` after merge.
+- [2026-12-22 09:00 UTC] **lead review + merge + close (Onyx):** APPROVE — rider rewritten around visible anchors (no app change); PR #57 merged `2b8aa587`; rerun t175 on APK `50932869564`. **done.**
