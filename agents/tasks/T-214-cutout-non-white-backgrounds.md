@@ -1,15 +1,21 @@
 ---
 id: T-214
 title: Cutout model fails on non-white backgrounds — works on white, fails everywhere else
-status: backlog
+status: in-progress
 owner: Rei
 priority: critical
 depends_on: []
 files:
-  - apps/mobile/src/lib/segment.ts
-  - ml/experiments/train_slot_worn_aug.py
+  - ml/experiments/train_u2netp_worn.py
+  - ml/artifacts/u2netp_worn_eval.json
+  - apps/mobile/assets/vision/u2netp.onnx
+  - .gitignore
+  - tests/t214-cutout-textured.yaml
+  - agents/tasks/T-214-cutout-non-white-backgrounds.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
 branch:
-updated_at:
+updated_at: 2026-12-22T08:30Z
 ---
 
 ## Goal
@@ -53,3 +59,4 @@ This is the **known domain weakness** — u2netp is generic salient-object detec
 - Or: fashion-specific segmenter shipped in the 6MB envelope
 - Runtime fallback UX honest (tells the user when the cutout failed)
 - Test Lab rider captures on a textured background
+- [2026-12-22 08:30 UTC] Rei: claimed (reassigned by Onyx). **Plan (Path A, real street data):** local `ml/raw/fashionpedia/val.parquet` has 1,158 street images + 8,776 GT polygon masks (the only local raw-background + GT-mask corpus; flywheel fashionpedia-train has no masks per manifest). Build `ml/experiments/train_u2netp_worn.py`: reproduce T-088 raw-crop eval set (144 crops, baseline u2netp IoU 0.463 / ≥0.7 28.5%) as held-out by image_id; fine-tune U2NetP (1.1M, 320px, ImageNet norm, same ONNX contract) initialized from shipped ONNX weights on remaining street garments with flip/color/scale aug; evaluate raw-crop IoU vs baseline, export ONNX parity <0.001 if gate passes, then replace tracked `u2netp.onnx` (drop-in; android `unzip -n` preserves tracked assets). Also Test Lab rider for textured-background capture + honest fallback note. Remote T4 only.
