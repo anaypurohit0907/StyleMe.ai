@@ -3,7 +3,7 @@ tests:
     id: t199-today-pick
     steps:
       - goal: Capture three wardrobe pieces with Slots set to top, bottom, and shoes, then open the Today tab
-        hint: Complete onboarding if it appears (name can stay empty). On the Add/capture tab, do this for each piece — tap Capture, wait for the review card, tap "Edit tags", scroll to the Slot chips if needed and tap the slot (piece 1 = "top", piece 2 = "bottom", piece 3 = "shoes"), then tap "Add to wardrobe" in the sticky footer. After the third save, tap the Today tab.
+        hint: Complete onboarding if it appears (name can stay empty). On the Add/capture tab, do this for each piece — tap Capture, wait for the review card, tap "Edit tags" (an "Adjust cutout" button may sit beside it — do NOT tap it), scroll to the Slot chips if needed and tap the slot (piece 1 = "top", piece 2 = "bottom", piece 3 = "shoes"), then tap "Add to wardrobe" in the sticky footer. After the third save, tap the Today tab.
         finalScreenAssertion: The Today tab shows an outfit card with "Option 1" and a "Wear this" button (no "Need a few more pieces." message).
       - goal: Tap "Wear this" on the offered outfit
         hint: Tap the "Wear this" button on Option 1.

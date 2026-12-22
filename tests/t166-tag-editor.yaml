@@ -5,8 +5,8 @@ tests:
       - goal: Launch the app, open the Wardrobe tab, open any garment's item sheet, and scroll to the tag editors
         hint: Complete onboarding if it appears (name can stay empty). If the wardrobe is empty, capture one photo first and tap "Add to wardrobe" on the review card. On the item sheet scroll down to the Slot and Colors cards (below the photo, Re-read photo, Status, Name, Wear history).
         finalScreenAssertion: The Slot and Colors cards are visible — palette swatches, a "Selected" line, and a "Pick any color" button.
-      - goal: Scroll to the Subtype section, tap the search field, type "sne", and pick the sneakers suggestion
-        hint: The Subtype card sits below Fabric and Material — scroll further down to "Search garment type…". Tap it, type "sne", then tap the "sneakers" row (rows show a category hint like "shoes").
+      - goal: Scroll to the Subtype section, clear the search field if needed, type "sne", and pick the sneakers suggestion
+        hint: The Subtype card sits below Fabric and Material — scroll further down to "Search garment type…". If the field already contains text, tap the "clear" chip first so it is empty, then tap the field, type "sne", and tap the "sneakers" row (rows show a category hint like "shoes").
         finalScreenAssertion: The suggestion list closed, the search field shows "sneakers", and a "clear" chip is visible next to it.
       - goal: Scroll back up to Colors and open the full-spectrum color picker, then confirm the color
         hint: Scroll up to the Colors card and tap the "Pick any color" button. A bottom sheet titled "Pick any color" slides up with Hue, Saturation, and Brightness tracks, a preview swatch, a "Closest palette match" line, "Use this color", and "Close". Tap "Use this color" (default hue is already green — no drag needed).
