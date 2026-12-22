@@ -13,7 +13,6 @@ import {
   rowToGarment,
   type GarmentRow,
 } from "./garment-row";
-import { deleteGarmentMedia } from "./media-gc";
 
 let db: SQLite.SQLiteDatabase | null = null;
 
@@ -171,6 +170,9 @@ export async function deleteGarment(id: string): Promise<void> {
   await d.runAsync("DELETE FROM garments WHERE id = ?", id);
   // T-204: the piece's files die with its row. Best-effort — a GC failure
   // must never surface as a delete failure (the row is gone either way).
+  // require() — media-gc pulls expo-file-system, which must stay out of the
+  // router-server web manifest graph (see the retag backfill in _layout.tsx).
+  const { deleteGarmentMedia } = require("./media-gc") as typeof import("./media-gc");
   deleteGarmentMedia(id);
 }
 

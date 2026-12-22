@@ -9,7 +9,6 @@ import { NavigationBar } from "expo-navigation-bar";
 import * as SplashScreen from "expo-splash-screen";
 import * as Sentry from "@sentry/react-native";
 import { getDb, metaGet } from "@/lib/db";
-import { sweepOrphanedMedia } from "@/lib/media-gc";
 import { setVisionTagger } from "@/lib/vision";
 import { initPipelineLog, log, logError, logFileHint, logWarn, errorText } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
@@ -87,9 +86,14 @@ function Gate() {
         // T-204: delete media files no garment row references — skipped /
         // retaken captures, pre-T-204 deletions, restore-replace leftovers.
         // Fire-and-forget like the backfill: never blocks the splash
-        // (T-074 contract). Safe at startup — a live capture draft is
+        // (T-074 contract). Safe at startup: a live capture draft is
         // in-memory state, so the sweep can't race a mid-capture file.
+        // require() — like the retag backfill above: media-gc pulls
+        // expo-file-system, which the router-server web manifest pass
+        // cannot load ("not supported on web"); a static import from the
+        // root layout breaks the SSG bundle.
         if (onboarded) {
+          const { sweepOrphanedMedia } = require("@/lib/media-gc") as typeof import("@/lib/media-gc");
           void sweepOrphanedMedia().catch((err: unknown) => {
             logWarn("app", `media gc failed: ${errorText(err)}`);
           });
