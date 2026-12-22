@@ -1,0 +1,41 @@
+{
+  "judge": "Sable",
+  "batch": 5,
+  "thumbsDown": [1, 2, 3, 9, 10, 15, 16, 17, 21, 24, 33, 37, 38, 39, 56],
+  "borderline": [7, 8, 20, 22, 26, 28, 29, 43, 58],
+  "reasons": {
+    "1": "F-O1 fabric×heat: wool sweater at office 30° — the new fabric axis should catch this.",
+    "2": "F-O1: velvet (heaviest fabric) at 30° office.",
+    "3": "F-O1: double wool (sweater + wool trousers) at 30°.",
+    "9": "F-O1 + F-O6: velvet dress at 26° + sneakers under a dressy dress.",
+    "10": "F-O1: leather boots f4 at party 32° heat.",
+    "15": "F-O1: knit + velvet trousers at 30° office + sandals mismatch on top.",
+    "16": "F-O1: wool sweater + boots at 30° office.",
+    "17": "F-O1: knit sweater + boots at 30° office.",
+    "21": "F-O1 gym: jeans + suede bag at gym 30° — neither athletic nor heat-appropriate; not marked least-bad.",
+    "24": "Weather incoherence: sandals at office 2°.",
+    "33": "Gym mismatch: linen blouse at gym 30°.",
+    "37": "F-O1: full cold-snap layers (wool/boots/scarf) at office 30° — heat-context fabric failure, NOT least-bad-marked.",
+    "38": "F-O1: wool + boots + scarf at 30°.",
+    "39": "F-O1: knit + boots + scarf at 30°.",
+    "56": "F-O4: pink+green loud complementary at casual, not lb-marked — Anay's batch-1 #48 family.",
+    "7": "Wool sweater at 26° date — heavy for the temp but coherent.",
+    "8": "Same as 7.",
+    "20": "Sweater + jeans + sneakers at 26° date — very casual for the context.",
+    "22": "Double-denim + suede at beach — coherent street look, wrong place.",
+    "26": "F-O6 border: sneakers under office silk dress + hat at office.",
+    "28": "Heatwave wardrobe at 10° — linen + shorts in cool weather.",
+    "29": "Linen dress + sandals at 10°.",
+    "43": "Boots + scarf at 26° date — heavy for the temp.",
+    "58": "Teal×red loud at date — date leans exempt; forced-3-piece shape regardless of the missing lb marker."
+  },
+  "meta": {
+    "honesty": "Rei 9/20 and Wren 11/7 ambient; rated rubric-first row-by-row. My downs skew higher because I count the NEW fabric axis at heat (wool/velvet/knit at 30°) as F-O1 failures — that's the dimension this pack exists to test.",
+    "findings": [
+      "HEAT×FABRIC IS THE DOMINANT FAILURE CLASS (11 of 15 downs): wool/velvet/knit/boots/scarf at 26-32° contexts. The fabric weighting shipped in T-147/T-188 is NOT biting at heat — weatherRule fabric-weight needs a heat term (heavy fabrics penalized when tempC high), or these wardrobes expose that the engine scores 'warm fabric, cold day' but never 'heavy fabric, hot day'.",
+      "LB-MARKER GAP: cold-snap rows 37-39 (office 30° in wool+boots+scarf) and gym rows 45-47 are NOT least-bad-marked, meaning the marker logic considered them clean options — the preferred-pool check ignores heat-inappropriateness. Either hardOccasionBan extends to heat×fabric or the marker needs a temperature term.",
+      "F-B1/F-B2 HOLD: all marked least-bad rows (11, 30, 31, 45-50, 54, 55, 57, 59) are coherent — the fallback system keeps working.",
+      "MARKER INCONSISTENCY RECURS: sparse probes 56/58 unmarked while carrying the same forced-3-piece shape as marked siblings (54/55/57/59) — 56's pink+green gets a normal-pool pass it shouldn't."
+    ]
+  }
+}
