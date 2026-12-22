@@ -1,7 +1,7 @@
 ---
 id: T-235
 title: Pocket Hanger logo production — vector SVG, app icon densities, adaptive icon, splash, Play 512 asset
-status: in-progress
+status: done
 owner: Marlow
 priority: high
 depends_on: [T-208]
@@ -33,3 +33,4 @@ updated_at: 2026-12-22T19:30Z
 
 - SVG + PNGs render correctly on light/dark home screens; `expo lint`/typecheck clean; CI green; android.yml arm64 build green; screenshot of home screen icon not required (native build uses prebuild).
 - Vesper: no copy changes (no new strings); brand check on visual only (Onyx/Coco dual-capability review).
+- [2026-12-22 20:45 UTC] **lead review + close (Onyx):** APPROVE — assets on main (`08f6d1ba` + fixes `a8301e21`: full-silhouette monochrome, dark-splash contrast, SVG source `docs/logo-concepts/pocket-hanger.svg`, icon/adaptive/foreground/splash/favicon/512 wired); Coco visual re-check APPROVE (minor adaptive-bg note non-blocking). **done.**
