@@ -1,7 +1,7 @@
 ---
 id: T-202
 title: T-202 (was T-201) t199 Today pick rider TIMED_OUT on T-199 APK — split combined capture steps into one-piece-per-step (6 steps)
-status: in-progress
+status: done
 owner: Coco
 priority: medium
 depends_on: [T-199, T-200]
@@ -30,3 +30,4 @@ Split captures into one piece per explicit step (like t165 which passes): 1) cap
 - [2026-12-22 04:50 UTC] **PR #68 merged** (4-step rider, YAML valid, CI green); rerun t199 launched on APK `50967062552` → `50974861659`.
 - [2026-12-22 05:15 UTC] t199 4-step v2 **FAILED_AI_STEP** (`50974861659`, ~3 min): fresh Test Lab device virtual camera returns the same simulated photo each capture → 3 captures all tag same Slot → Today stays "Need a few more pieces.", no outfit card. **v3 PR #70** (`Coco/T-202b` @ `8f85735d`): step 1 sets each captured piece's Slot via review-card "Edit tags" (piece 1 top, piece 2 bottom, piece 3 shoes) before "Add to wardrobe", then opens Today; steps 2-4 unchanged. YAML valid; rerun on APK `50967062552` after merge.
 - [2026-12-22 05:15 UTC] **Test Lab t199 PASS** on APK `50967062552` (T-199 build; run `50977736951`): "Automated test(s) passed!" — v3 4-step rider (set Slots top/bottom/shoes via Edit tags → Today "Wear this" → "Logged it."/"First one's logged." + "Picked" → Wardrobe tab away/back persists → Shuffle keeps confirmation) validates T-199 pick persistence on device.
+- [2026-12-22 05:35 UTC] **closed done (Onyx):** rider v3 (PR #70 `a02c0da2`) PASS on APK `50967062552` (`50977736951`) — 4-step rider sets Slots top/bottom/shoes via Edit tags → Wear this → Logged it./Picked → tab away/back persists → Shuffle keeps confirmation. **done.**

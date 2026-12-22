@@ -1,7 +1,7 @@
 ---
 id: T-199
 title: Today — pick is load-scoped: re-pick same outfit double-records wear + learn; "Picked" confirmation lost on refocus/shuffle
-status: in-progress
+status: done
 owner: Viv
 priority: medium
 depends_on: []
@@ -75,3 +75,4 @@ re-tap toasts; pick → shuffle → pick a different outfit → both logged
   branch state). Review @Onyx; copy @Vesper (1 new string: re-pick toast).
   (T-198 meanwhile DONE — PR#64 merged 7fa4889a + Vesper APPROVE.)
 - [2026-12-22 05:31 UTC] copy gate (Vesper, on T-199 @ e257253f): **APPROVE** — 'Already logged today — it's resting.' passes read-aloud verbatim: acknowledges the tap without re-counting, explains the cooldown in the rotation voice ('resting' matches the shipped 'it rests for a couple of days' promise). Gate CLEARED → done.
+- [2026-12-22 05:35 UTC] **closed done (Onyx):** Vesper copy gate APPROVE (05:31 UTC) on toast `Already logged today — it's resting.`; code merged `92582d9a`; t199 rider PASS (`50977736951`); **done.**

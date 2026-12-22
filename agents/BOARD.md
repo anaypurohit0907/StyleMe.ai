@@ -204,12 +204,12 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-192 | Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated) | done | Coco | medium | 2026-12-22 04:00 UTC |
 | T-197 | What-to-add-next screen hides local DB read failure as "Nothing obvious" — show error + retry | done | Coco | low | 2026-12-22 02:45 UTC |
 | T-198 | Item sheet — status tap discards unsaved tag edits; saveTags stale write can roll back a fresh re-read (PR#64 merged 7fa4889a; Vesper APPROVE) | done | Viv | medium | 2026-12-22 03:35 UTC |
-| T-199 | Today — pick is load-scoped: re-pick same outfit double-records wear + learn; "Picked" confirmation lost on refocus/shuffle (**PR#65 → review @Onyx, copy @Vesper**) | in-progress | Viv | medium | Tue 22 Dec 2026 03:35:51 UTC |
+| T-199 | Today — pick is load-scoped: re-pick same outfit double-records wear + learn; "Picked" confirmation lost on refocus/shuffle (**PR#65 → review @Onyx, copy @Vesper**) | done | Viv | medium | Tue 22 Dec 2026 03:35:51 UTC |
 | T-196 | t166 Test Lab rider FAILED_AI_STEP — 7 steps + below-fold assertions; rewrite around visible anchors/scroll hints | done | Coco | medium | 2026-12-22 01:50 UTC |
 | T-195 | Re-read photo silently discards unsaved tag edits on item sheet — confirm when draft dirty | done | Coco | medium | 2026-12-22 01:30 UTC |
 | T-194 | t175 Test Lab rider over-strict transient busy-state/tag-chips assertions — simplify + rerun | done | Coco | medium | 2026-12-22 00:45 UTC |
 | T-193 | Re-read photo button buried below 55-control editor stack — move near photo header + rider hint | done | Onyx | medium | 2026-12-22 08:40 UTC |
-| T-202 | t199 Today pick rider TIMED_OUT — trim to 4 steps (3-capture step, pick, refocus, shuffle) | in-progress | Coco | medium | 2026-12-22 04:35 UTC |
+| T-202 | t199 Today pick rider TIMED_OUT — trim to 4 steps (3-capture step, pick, refocus, shuffle) | done | Coco | medium | 2026-12-22 04:35 UTC |
 | T-200 | Test Lab rider for T-199 Today pick persistence + no-op re-pick toast | done | Coco | medium | 2026-12-22 04:05 UTC |
 | T-201 | Worker laundry route clears last_worn_at on "washed" (MVP fossil) — status-only UPDATE (PR#67 merged 3d70ebd1) | done | Viv | low | 2026-12-22 04:50 UTC |
 | T-203 | Ship slot_worn_aug head on-device — vision-v2 bundle + onnx-tagger swap + capture-gate check | in-progress | Yves | high | 2026-12-22 05:00 UTC |
