@@ -17,7 +17,7 @@
  *    (any later tag() call would clear lastEmbedding).
  */
 import type { Garment, GarmentAttrs } from "@styleme/schema";
-import { getVisionTagger, type VisionTagger } from "./vision";
+import { getTaggerHealth, getVisionTagger, type VisionTagger } from "./vision";
 import { getGarment, listGarments, upsertGarment } from "./db";
 import { log, logWarn } from "./pipeline-log";
 import { mergeRetag } from "./retag-merge";
@@ -29,10 +29,22 @@ export interface RetagResult {
   error?: string;
 }
 
+/** T-234: persistent re-reads must never replace real model tags with mock
+ * placeholder tags when the ONNX tagger is degraded (T-207). Expo Go's mock
+ * tagger (name === "mock") is the intended tagger there and stays ungated. */
+function taggerDegraded(): boolean {
+  const health = getTaggerHealth();
+  return health.degraded && health.name !== "mock";
+}
+
 /** Re-read one garment's photo and refresh its attrs + embedding.
  * Returns the result without throwing — callers surface busy/error state. */
 export async function retagGarment(g: Garment): Promise<RetagResult> {
   if (!g.photoRef) return { ok: false, changed: false, error: "no photo on device" };
+  if (taggerDegraded()) {
+    logWarn("retag", `re-read ${g.id} skipped: tagger degraded (placeholder fallback active)`);
+    return { ok: false, changed: false, error: "tagger degraded" };
+  }
   const tagger = getVisionTagger();
   try {
     // tagWithConfidence is optional on the interface (T-072 camera gate) —
@@ -94,6 +106,10 @@ export async function retagStaleGarments(
   onProgress?: (p: BackfillProgress) => void,
   shouldStop?: () => boolean,
 ): Promise<BackfillProgress> {
+  if (taggerDegraded()) {
+    logWarn("retag", "backfill skipped: tagger degraded — keeping existing tags until the model loads");
+    return { done: 0, total: 0, changed: 0, failed: 0 };
+  }
   // T-178: rows without a local photo cannot be re-read — exclude them so
   // every backfill pass doesn't retry/count them as failures.
   const stale = (await listGarments()).filter(
