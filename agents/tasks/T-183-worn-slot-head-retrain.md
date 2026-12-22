@@ -46,3 +46,4 @@ flywheel relabel + `serve_tagger.py` use `slot_product_mobilenet.onnx`
 - [2026-12-22 02:00 UTC] full T4 retry refused (Marlow T4v7 + rei-t186 + sable-t176 active). Retry armed 02:35 UTC.
 - [2026-12-22 02:35 UTC] retry #2 refused (same 3 sessions: Marlow T4v7, rei-t186, sable-t176). Retry armed 03:05 UTC.
 - [2026-12-22 03:05 UTC] retry #3 refused (sable-t176 mid-relabel per Coco; Marlow T4v7 + rei-t186 active). Opened **PR #63** (`Yves/T-183`: parity fix + retrain script + signal report) for review while the full T4 run waits on a slot. Retry armed 03:35 UTC.
+- [2026-12-22 03:35 UTC] retry #4 refused (Marlow T4v7 + rei-t186 + coco-t192; sable finished). Retry armed 04:05 UTC.
