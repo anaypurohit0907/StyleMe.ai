@@ -152,7 +152,7 @@ def pip_install() -> None:
     import subprocess
     import sys
 
-    pkgs = ["-q", "datasets", "kagglehub", "onnx", "onnxruntime", "pillow", "scikit-learn", "pyarrow", "huggingface_hub"]
+    pkgs = ["-q", "datasets", "kagglehub", "onnx", "onnxscript", "onnxruntime", "pillow", "scikit-learn", "pyarrow", "huggingface_hub"]
     print("pip " + " ".join(pkgs), flush=True)
     subprocess.run([sys.executable, "-m", "pip", "install", *pkgs], check=True)
 
