@@ -479,8 +479,6 @@ export function coldFabricMismatch(items: Garment[], tempC?: number): number {
   }
   return Math.min(n * TUNABLES.coldFabric, TUNABLES.coldFabricMax);
 }
-  return n;
-}
 
 /** Effective thermal weight: confident fabric read wins over the prompt axis. */
 function effectiveMaterial(g: Garment): Garment["attrs"]["material"] {
