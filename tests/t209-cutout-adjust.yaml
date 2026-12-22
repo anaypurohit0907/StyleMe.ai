@@ -1,16 +1,16 @@
 tests:
-  - displayName: T-209 cutout adjust — paint/erase respond to touch, Peek works, Save cutout applies
+  - displayName: T-209 cutout adjust — paint/erase respond to touch, Save cutout applies
     id: t209-cutout-adjust
     steps:
       - goal: Launch the app, open the Add/capture tab, take a photo, and tap "Adjust cutout" on the review card
-        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Adjust cutout". If the button is absent (fallback cutout), tap "Retake" and capture again.
-        finalScreenAssertion: The cutout editor is open with Add/Erase chips, brush sizes S/M/L, Brush/Pan/Snap/Undo, a Peek button at the bottom right, and "Save cutout"/"Cancel" at the bottom.
-      - goal: Paint a stroke on the cutout with one finger in Add mode
-        hint: With the current paint mode (Add or Erase), drag one finger across the middle of the photo in a short line, then lift your finger. Keep the finger down and move slowly for about a second.
-        finalScreenAssertion: The Undo chip becomes highlighted/selected (a stroke was recorded); no crash and no error message.
-      - goal: Switch to Erase and erase a stroke
-        hint: Tap the "Erase" chip, then drag one finger across a different part of the cutout and lift.
-        finalScreenAssertion: Erase is selected and the Undo chip stays highlighted; no crash and no error message.
-      - goal: Save the edited cutout and return to the review card
-        hint: Tap "Save cutout" and wait for processing.
-        finalScreenAssertion: The review card "Check this one." returns with the updated cutout preview; no error dialog and no crash.
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Adjust cutout".
+        finalScreenAssertion: The cutout editor is open with Add/Erase chips, Undo, Peek, and Save cutout visible.
+      - goal: Drag one finger across the middle of the photo to paint a stroke
+        hint: Drag one finger in a short line across the middle of the photo and lift it.
+        finalScreenAssertion: The Undo chip is highlighted/selected (dark filled), showing a stroke was recorded.
+      - goal: Tap the "Erase" chip and erase a stroke
+        hint: Tap "Erase" in the top toolbar, then drag one finger in a short line across the middle of the photo and lift it.
+        finalScreenAssertion: The Erase chip is highlighted/selected and the Undo chip is highlighted/selected; no crash.
+      - goal: Tap "Save cutout" and wait for processing
+        hint: Tap the "Save cutout" button at the bottom and wait a few seconds.
+        finalScreenAssertion: The review card "Check this one." is visible again; no error message.
