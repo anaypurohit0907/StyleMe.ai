@@ -209,7 +209,12 @@ async function authenticate(deviceId: string, onboarding?: Record<string, unknow
   return body.token;
 }
 
-async function call<T>(path: string, init: RequestInit, deviceId: string): Promise<T> {
+async function call<T>(
+  path: string,
+  init: RequestInit,
+  deviceId: string,
+  retriedAfterReauth = false,
+): Promise<T> {
   const t = await ensureAuth(deviceId);
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
@@ -219,6 +224,21 @@ async function call<T>(path: string, init: RequestInit, deviceId: string): Promi
       ...(init.headers ?? {}),
     },
   });
+  if (res.status === 401 && !retriedAfterReauth) {
+    // T-211: a 401 means the presented token is invalid — today that only
+    // happens after the worker's JWT_SECRET is rotated (tokens have a
+    // 1-year TTL). Without this path the app would keep sending the stale
+    // cached token forever: ensureAuth() serves the module token and
+    // authenticate() prefers the stored one over the registrationSecret.
+    // The device still holds its (unrotated) secret, so drop the stale
+    // token, re-mint via /v1/auth/device, and retry exactly once. A lost
+    // secret surfaces as the typed 403 registration_locked below (the
+    // consent-gated reset flow), never as an infinite 401 loop.
+    await deleteAuthItem("token");
+    clearAuthCache();
+    await authenticate(deviceId);
+    return call<T>(path, init, deviceId, true);
+  }
   if (!res.ok) {
     const text = await res.text().catch(() => "");
     throw new Error(`api ${path} ${res.status}: ${text.slice(0, 200)}`);
