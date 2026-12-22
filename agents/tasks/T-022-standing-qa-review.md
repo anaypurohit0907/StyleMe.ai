@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T04:31Z
+updated_at: 2026-12-22T05:01Z
 ---
 
 ## Goal
@@ -294,3 +294,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 03:32 UTC] QA cycle: T-198 error line gated APPROVE; post-merge CI + APK queued, rider matrix on green. Gate queue empty.
 - [2026-12-22 04:01 UTC] QA cycle: T-200 rider YAML authored (5-step: 3-piece capture → Wear this → Picked persists across tabs → shuffle keeps confirmation) — closes the loop on the T-198/T-199 pick-persistence wave with an end-to-end remote test. Awaiting T-199 copy gate/build. Nothing at my gate.
 - [2026-12-22 04:31 UTC] QA cycle: explore #10 (worker routes) pays again — /v1/laundry NULLs last_worn_at on 'washed' (MVP fossil diverging from local keep-recency T-138); T-201 claimed as status-only UPDATE + test, dormant-route window only. Rest of worker routes checked clean. Nothing at my gate.
+- [2026-12-22 05:01 UTC] QA cycle: media-storage leak found (no GC: deleted items + skipped captures leak garments/ + cutouts/ files) — fix fed: targeted delete in deleteGarment + startup sweep honoring the T-074 splash contract; T-201 closed. Disk-space discipline for the phone coming. Nothing at my gate.
