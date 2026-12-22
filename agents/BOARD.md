@@ -227,3 +227,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 
 | T-213 | Why-panel text unreadable on dark bg — black text on dark background (was T-211 collision; T-211 = Viv's merged 401 fix) | in-progress | Coco | high | 2026-12-22 07:25 UTC |
 | T-214 | Cutout fails on non-white backgrounds — works on white, fails everywhere else | backlog | Yves | critical | 2026-12-22 07:35 UTC |
+| T-213 | Style DNA → Settings tab — theme picker (system/light/dark/surprise me) + useful settings | backlog | — | high | 2026-12-22 07:35 UTC |
