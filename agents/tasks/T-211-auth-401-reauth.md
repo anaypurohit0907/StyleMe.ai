@@ -1,7 +1,7 @@
 ---
 id: T-211
 title: api.ts — a rotated JWT_SECRET leaves every device silently offline forever (401 never re-auths)
-status: in-progress
+status: done
 owner: Viv
 priority: medium
 depends_on: []
@@ -59,3 +59,4 @@ guarded.
   by rotation), retries once. Lost secret → typed 403 flow unchanged;
   second 401 throws as today. 1 file, no new strings. Gates: tsc 0,
   lint 0 errors (16 warnings = baseline). Review @Onyx.
+- [2026-12-22 07:20 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #77 merged `bf7b41e3` (arm64 15m47s; typecheck+tests PASS): 401 → drop stale token + clearAuthCache → re-authenticate via registrationSecret → retry once; lost secret still typed 403 consent-gated reset; no new strings/copy gate; branch cleaned. **done.**
