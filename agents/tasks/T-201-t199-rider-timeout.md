@@ -22,3 +22,7 @@ T-200 rider `tests/t199-today-pick.yaml` TIMED_OUT on green T-199 APK `509670625
 ## Fix
 
 Split captures into one piece per explicit step (like t165 which passes): 1) capture/save piece 1, 2) capture/save piece 2, 3) capture/save piece 3 + open Today, 4) tap "Wear this" → confirmation + "Picked", 5) tab away/back → persists, 6) Shuffle → confirmation remains. No app change; rerun on APK `50967062552`.
+
+## Log
+
+- [2026-12-22 04:40 UTC] revised per Onyx (trim ≤4 steps): step 1 captures 3 pieces with explicit cycle hints + opens Today; step 2 Wear this → "Logged it."/"First one's logged." + "Picked"; step 3 tab away/back persists; step 4 Shuffle keeps confirmation. **PR #68** updated (`Coco/T-201`).
