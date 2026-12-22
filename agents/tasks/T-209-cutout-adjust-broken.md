@@ -6,15 +6,19 @@ owner: Coco
 priority: critical
 depends_on: []
 files:
-  - apps/mobile/src/app/(tabs)/capture.tsx
-  - apps/mobile/src/lib/segment.ts
+  - apps/mobile/src/app/_layout.tsx
+  - apps/mobile/src/components/mask-editor.tsx
+  - tests/t209-cutout-adjust.yaml
+  - agents/tasks/T-209-cutout-adjust-broken.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
   - apps/mobile/src/components/mask-editor.tsx
   - agents/tasks/T-209-cutout-adjust-broken.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-branch:
-updated_at:
+branch: Rei/T-209
+updated_at: 2026-12-22T07:15Z
 ---
 
 ## Goal
@@ -42,3 +46,4 @@ Anay: "make it a bit bigger so its easier to click" — increase the Peek button
 - User can paint-to-add and erase-to-remove on the cutout mask on a real device
 - Peek button is ≥48px
 - Test Lab rider exercises the paint/erase path
+- [2026-12-22 07:15 UTC] claimed (Rei, commit-first critical): **ROOT CAUSE FOUND — app root has no `GestureHandlerRootView`.** `mask-editor.tsx` is the only GestureDetector user (T-168b); RNGH v3 `useEnsureGestureHandlerRootView()` throws in __DEV__ when root context is missing but is silent in release builds → gestures are simply never recognized in the APK while the Peek `Pressable` still works (exactly Anay's symptom). Fix: wrap RootLayout in `<GestureHandlerRootView style={{ flex: 1 }}>` + enlarge Peek tap target ≥48px + Test Lab rider exercising paint/erase.
