@@ -6,7 +6,7 @@ tests:
         hint: If the tester device has no wardrobe, capture one piece first, then relaunch the app and open the item from the wardrobe tab.
         finalScreenAssertion: The item sheet shows the piece with its photo and current tag chips.
       - goal: Tap the Re-read photo action on the item sheet
-        hint: The action sits near the tag editors (label "Re-read photo"); it is hidden or disabled when the photo is missing from the device.
+        hint: The action sits near the top of the item sheet, just below the photo (label "Re-read photo"), above the Status card; it is hidden or disabled when the photo is missing from the device.
         finalScreenAssertion: A busy state shows while re-reading, then resolves without an error dialog.
       - goal: Check the refreshed tag read
         hint: Pre-fix items had constant pattern "solid" and fit "regular"; after the re-read, pattern/fit may legitimately vary (solid/regular is also valid — the read just must not crash).

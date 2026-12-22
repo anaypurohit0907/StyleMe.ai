@@ -222,6 +222,13 @@ export default function ItemDetail() {
           onPick={(nextId) => router.push(`/item/${nextId}`)}
         />
 
+        {/* T-193: manual re-read sits near the photo/status header (above the
+            full editor stack) so it is discoverable without scrolling past
+            55 controls; hidden when the photo is gone. */}
+        {g.photoRef ? (
+          <Btn label="Re-read photo" variant="ghost" onPress={() => void rereadPhoto()} loading={retagging} />
+        ) : null}
+
         <Card style={{ gap: space.s }}>
           <Caption>Status</Caption>
           <Title>{g.status.replace("_", " ")}</Title>
@@ -264,13 +271,6 @@ export default function ItemDetail() {
           </Card>
         ) : null}
         <Btn label="Save tags" onPress={() => void saveTags()} loading={saving} />
-
-        {/* T-175: manual re-read — pre-fix items gain embeddings + real
-            pattern/fit without a re-capture. Hidden when the photo is gone
-            (retagGarment would no-op; don't show a dead button). */}
-        {g.photoRef ? (
-          <Btn label="Re-read photo" variant="ghost" onPress={() => void rereadPhoto()} loading={retagging} />
-        ) : null}
 
         {g.status === "in_wash" ? (
           <Btn
