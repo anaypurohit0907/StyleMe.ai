@@ -1,7 +1,7 @@
 ---
 id: T-197
 title: What-to-add-next screen hides local DB read failure as "Nothing obvious" — show error + retry
-status: in-progress
+status: done
 owner: Coco
 priority: low
 depends_on: [T-074, T-127]
@@ -26,3 +26,4 @@ Add `error` state + `reload` callback (sets loading/error); on failure show `Emp
 ## Log
 
 - [2026-12-22 02:20 UTC] fixed → **PR #61** (`Coco/T-197` @ `0a8219f6`): gap.tsx error state + reload callback; failure shows Empty with existing approved wardrobe copy + "Try again"; mobile eslint clean. No new strings.
+- [2026-12-22 02:45 UTC] **MERGED PR #61** (`f0f9326f`) after Onyx review APPROVE (typecheck+tests + notebooks + arm64 build PASS). Closing.
