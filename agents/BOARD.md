@@ -241,4 +241,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-227 | t165 full rider fails on new-model APKs (slow 3-capture flow) — trim to 3 steps / 2 captures | done | Coco | high | 2026-12-22 15:32 UTC |
 | T-226 | Heat×fabric misfit — fabric weighting doesn't bite at high temps; add heavy-fabric heat term to weatherRule (batch-05 dominant down class) | done | Rei | high | 2026-12-22 15:35 UTC |
 
-| T-229 | Batch-05 findings wave — 8 failure classes from Anay (fabric-heat, summer-at-cold, gym, clashes, hats, outerwear) | backlog | — | critical | 2026-12-22 19:40 UTC |
+| T-229 | Batch-05 findings wave — 8 failure classes from Anay (fabric-heat, summer-at-cold, gym, clashes, hats, outerwear) | in-progress | Wren | critical | 2026-12-22 19:40 UTC |

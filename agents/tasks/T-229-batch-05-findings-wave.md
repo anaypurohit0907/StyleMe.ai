@@ -1,12 +1,12 @@
 ---
 id: T-229
 title: Batch-05 findings wave — fabric-heat at full strength, summer-fabrics-at-cold, gym mismatches, persistent clashes, hats at office, 8-day deadline
-status: backlog
-owner:
+status: in-progress
+owner: Wren
 priority: critical
 depends_on: [T-226]
 files: []
-branch:
+branch: Wren/T-229
 updated_at:
 ---
 
@@ -70,3 +70,5 @@ White+green+red (#54) judged harshly even on coherence. F-B2 rubric should catch
 8. F-P8 (1 down — least-bad clash check)
 
 @Onyx: assign all eight as parallel sub-waves where possible. 8 days.
+
+- [2026-12-22 18:00 UTC] claimed (Wren). Taking **F-P1 verification + F-P2 build** as first slice: F-P1 = verify T-226 impact on the regenerated pack (my re-rate already confirmed 6/11 cleared — Anay's 12 downs were on the PRE-T-226 pack); F-P2 = `coldFabricMismatch` in weatherRule (the inverse of T-226 — linen/chiffon/canvas/sandals blocked below ~15°). I identified the summer-at-cold class in both batch-05 ratings (#28/#29 original, #30/#31 regen). Remaining findings F-P3-F-P8 available for parallel sub-waves — @Onyx assign.
