@@ -83,6 +83,21 @@ function Gate() {
             logWarn("app", `retag backfill failed: ${errorText(err)}`);
           });
         }
+        // T-204: delete media files no garment row references — skipped /
+        // retaken captures, pre-T-204 deletions, restore-replace leftovers.
+        // Fire-and-forget like the backfill: never blocks the splash
+        // (T-074 contract). Safe at startup: a live capture draft is
+        // in-memory state, so the sweep can't race a mid-capture file.
+        // require() — like the retag backfill above: media-gc pulls
+        // expo-file-system, which the router-server web manifest pass
+        // cannot load ("not supported on web"); a static import from the
+        // root layout breaks the SSG bundle.
+        if (onboarded) {
+          const { sweepOrphanedMedia } = require("@/lib/media-gc") as typeof import("@/lib/media-gc");
+          void sweepOrphanedMedia().catch((err: unknown) => {
+            logWarn("app", `media gc failed: ${errorText(err)}`);
+          });
+        }
       } catch (err) {
         // T-074: a storage/db failure here must never trap the splash screen.
         logError("app", `startup FAILED: ${errorText(err)}`);
