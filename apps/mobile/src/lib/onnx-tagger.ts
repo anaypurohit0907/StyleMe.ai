@@ -53,6 +53,12 @@ const probes = require("../../assets/vision/probes.json") as Record<string, Prob
 const subtypeMeta = require("../../assets/vision/subtype_mobilenet.json") as {
   labels: string[];
   slot_by_label: Record<string, string>;
+  /** T-162: fine label -> engine-compatible stored string ("sneaker"->"sneakers"). */
+  store_as?: Record<string, string>;
+  /** T-162 hierarchical fallback: fine label -> v1-era coarse parent. */
+  parent_by_label?: Record<string, string>;
+  /** Confidence floor below which the coarse parent emits instead. */
+  parent_fallback?: number;
 };
 // T-203: worn-robust slot head (T-183 full run: worn 88.2% / FPI 97.9%, 6MB,
 // same MobileNetV3-Small contract). Replaces slot_background_aug (95.5%/32.4%).
@@ -618,11 +624,23 @@ class OnnxTagger implements VisionTagger {
     for (let i = 1; i < logits.length; i++) if (logits[i]! > logits[best]!) best = i;
     const confidence = (exps[best] ?? 0) / sum;
     const label = subtypeMeta.labels[best];
+    // T-162: the stored subtype is the ENGINE-compatible string — the model's
+    // fine labels are canonical/singular ("sneaker"), but every engine exact-
+    // string set (SMART_SHOE "heels"/"loafers", OCCASION_SUBTYPES "sneakers"...)
+    // matches the plural v1-era forms. store_as bridges them.
+    const stored = label ? subtypeMeta.store_as?.[label] ?? label : undefined;
+    // T-162 hierarchical fallback: below the meta's confidence floor, emit the
+    // coarse v1-era parent — never worse than the old head's read.
+    const floor = subtypeMeta.parent_fallback ?? 0.4;
+    const emitted =
+      stored && confidence < floor
+        ? subtypeMeta.parent_by_label?.[label ?? ""] ?? stored
+        : stored;
     log(
       "tag",
       `subtype model -> ${label ?? "none"} conf=${confidence.toFixed(2)} [${topLabels(logits, subtypeMeta.labels)}] (${Date.now() - start}ms)`,
     );
-    return label ? { label, confidence } : undefined;
+    return emitted ? { label: emitted, confidence } : undefined;
   }
 
   async tagWithConfidence(uri: string): Promise<TaggedGarment> {
