@@ -2,11 +2,8 @@ tests:
   - displayName: T-214 cutout on non-white / textured background — manual erase path works and Save applies
     id: t214-cutout-textured
     steps:
-      - goal: Launch the app, open the Add/capture tab, and take one photo on the virtual camera
-        hint: Complete onboarding if it appears. Tap Capture once and wait for the review card "Check this one.".
-        finalScreenAssertion: The review card "Check this one." appears with a tag summary and an "Adjust cutout" button.
-      - goal: Tap "Adjust cutout" to open the freehand mask editor
-        hint: On the review card tap "Adjust cutout". The editor shows the photo with the cutout overlay, toolbar chips, and a Peek button.
+      - goal: Launch the app, open the Add/capture tab, take one photo on the virtual camera, and tap "Adjust cutout" on the review card
+        hint: Complete onboarding if it appears. Tap Capture once, wait for the review card "Check this one.", then tap "Adjust cutout".
         finalScreenAssertion: The mask editor is open with Add/Erase chips, Undo, Peek, and Save cutout visible; no crash.
       - goal: Tap "Erase" and drag one finger diagonally across the photo
         hint: Tap "Erase" in the top toolbar, then drag one finger slowly from near the top-left to near the bottom-right of the photo and lift it.
