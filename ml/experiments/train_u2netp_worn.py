@@ -988,7 +988,8 @@ def main() -> None:
         def forward(self, x):
             return self.m(x)[0]
     dummy = torch.randn(1, 3, SEG_SIZE, SEG_SIZE, device=device)
-    torch.onnx.export(ExportWrapper(model), dummy, str(onnx_path), opset_version=17, input_names=["input.1"], output_names=["d1"], do_constant_folding=True)
+    export_model = ExportWrapper(model).eval()
+    torch.onnx.export(export_model, dummy, str(onnx_path), opset_version=18, input_names=["input.1"], output_names=["d1"], do_constant_folding=True)
     log(f"exported {onnx_path} ({onnx_path.stat().st_size/1e6:.2f} MB)")
 
     # parity: torch vs exported ONNX on 10 eval crops
