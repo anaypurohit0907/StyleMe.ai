@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-222-subtype-taxonomy-cardigan.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-22T12:45Z
+updated_at: 2026-12-22T13:40Z
 ---
 
 ## Problem
