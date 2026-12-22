@@ -1,7 +1,7 @@
 ---
 id: T-224
 title: publish.yml auto-stamps LAUNCH_READINESS published line — kill the doc-chase class
-status: in-progress
+status: review
 owner: Yves
 priority: low
 depends_on: []
@@ -32,3 +32,4 @@ zero chase.
 
 - [2026-12-22 14:20 UTC] created (Indigo — the doc-chase pattern is now three-for-three; ops-infra lane, whoever takes publish.yml next).
 - [2026-12-22 14:20 UTC] claimed (Yves, home-stretch 20% lane). Plan: publish.yml generates `docs/PUBLISHED.md` (run id, head sha, apk/aab sha256+bytes, timestamp, rollback = previous run/sha read from the same file) + commit/push with rebase retry; seed PUBLISHED.md with current published 51019504777; LAUNCH_READINESS top banner points at PUBLISHED.md as source of truth.
+- [2026-12-22 14:15 UTC] implemented (`Yves/T-224`): publish.yml stamp step (regenerates docs/PUBLISHED.md: run id, head sha, apk/aab sha256+bytes, timestamp, rollback from prev file; commit+push w/ rebase retry; dry-run verified stamp + rollback chain). Seeded with live 51019504777 (aab 597a6dc1…/178,745,753 B); LAUNCH_READINESS banner → PUBLISHED.md. **PR #95** open.
