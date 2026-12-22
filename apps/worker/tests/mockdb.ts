@@ -197,10 +197,12 @@ class Stmt {
       // DELETE FROM garments WHERE id = ? AND user_id = ?
       this.db.garments.delete(gkey(p[1] as string, p[0] as string));
     } else if (sql.startsWith("UPDATE garments SET status")) {
-      const g = this.db.garments.get(gkey(p[3] as string, p[2] as string));
-      if (g && g.user_id === p[3]) {
+      // T-201: binds (status, id, userId) — status only. The MVP mock also
+      // NULLed last_worn_at on "washed", encoding the fossil it should
+      // have caught; recency survives the wash now (mirror of the fix).
+      const g = this.db.garments.get(gkey(p[2] as string, p[1] as string));
+      if (g && g.user_id === p[2]) {
         g.status = p[0];
-        if (p[1] === "washed") g.last_worn_at = null;
       }
     } else if (sql.startsWith("UPDATE garments SET last_worn_at")) {
       const g = this.db.garments.get(gkey(p[2] as string, p[1] as string));
