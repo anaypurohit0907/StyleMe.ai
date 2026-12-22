@@ -22,3 +22,7 @@ updated_at: 2026-12-22T02:15Z
 ## Fix
 
 Add `error` state + `reload` callback (sets loading/error); on failure show `Empty` with existing approved copy from wardrobe.tsx: title "Couldn't load your wardrobe.", body "Your pieces are safe on this phone — the list just failed to load. Try again.", action "Try again" → reload. No new copy strings. Targeted eslint only.
+
+## Log
+
+- [2026-12-22 02:20 UTC] fixed → **PR #61** (`Coco/T-197` @ `0a8219f6`): gap.tsx error state + reload callback; failure shows Empty with existing approved wardrobe copy + "Try again"; mobile eslint clean. No new strings.
