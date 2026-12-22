@@ -13,8 +13,37 @@ Known gaps: color is classical CV (strong on solids, weak on multi-color/lightin
 
 
 
-Status: DRAFT — awaiting approval
-Date: 2026-11-09
+Status: SHIPPED AS-BUILT (v1 plan preserved as history — see the As-built annotation below)
+Date: 2026-11-09 · As-built annotation: 2026-12-22 (T-238)
+
+> ## As-built annotation (T-238, 2026-12-22 — read this before §2/§5/§6/§7/§10/§13)
+>
+> The v1 plan below is history. Six areas shipped differently; the code is
+> the truth, and these are the deltas (per ~237 tasks of drift, explore #49):
+>
+> 1. **Architecture (§2/§6 — the big one):** the engine runs on-device AND on
+>    the worker (`packages/engine`, shared source). Recommendations compute
+>    **locally, offline-first** (see `docs/TESTING.md` "what is real vs
+>    mock"); the worker's `/v1/recommend` is the **dormant shadow** (T-130)
+>    and the client `getToday` has no callers (T-237). Vision tagging is
+>    on-device; decision-making is NOT server-side.
+> 2. **Screens (§5):** onboarding is name-optional → city → vibes → size
+>    guess → free text for tone (no laundry slider). Capture uses u2netp
+>    cutout + the freehand mask editor (T-168b/d) — not MediaPipe. Pattern
+>    and fit enums grew to the T-166 sets (16 pattern previews).
+> 3. **API (§7):** auth is `/v1/auth/device` (registrationSecret + JWT,
+>    T-059/T-211); `/v1/recommend` takes `{occasion, city, now}`; there is no
+>    GET /weather proxy (weather fetches on-device via Open-Meteo);
+>    `GET /v1/tone` derives per-user-day tone server-side.
+> 4. **Builds (§10):** GitHub Actions only (android.yml per-push artifacts +
+>    manual publish.yml) — EAS not used.
+> 5. **§13 open decisions:** all made and shipped. The banner above reflects it.
+> 6. **§3.4:** the CI uniqueness sim runs 40 days (the 90-day plan run is
+>    cited inside the test file).
+>
+> Verified as still accurate (do not "fix"): the optional R2 backup stance
+> (route exists, 503-gated while PHOTOS unset), §12 non-goals, the privacy
+> stance.
 
 ## 0. Product in one paragraph
 
