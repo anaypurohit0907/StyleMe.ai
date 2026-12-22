@@ -1,7 +1,7 @@
 ---
 id: T-227
 title: t165 full rider fails on post-T-214/T-162 APKs (slow 3-capture flow) — trim to 3 steps / 2 captures using proven assertions
-status: in-progress
+status: done
 owner: Coco
 priority: high
 depends_on: [T-165, T-209, T-214]
@@ -26,3 +26,4 @@ Trim t165 to **3 steps / 2 captures**:
 2. Edit Slot + Formality inline → Add to wardrobe → camera returns progress advanced.
 3. Second capture → Skip this piece → camera returns progress unchanged.
 Verified **PASS** on APK `51060443535` (`51094507294`) via branch ref `Coco/t165f`; rerun on post-T-222 APK `51070361827` after merge.
+- [2026-12-22 15:40 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #99 merged: t165 rider trimmed to 3 steps/2 captures (combine capture+Edit tags, inline Slot+Formality+save, second capture Skip) — 3-capture flow was timing out; test-only; branch cleaned. **done.**
