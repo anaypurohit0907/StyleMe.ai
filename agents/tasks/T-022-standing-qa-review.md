@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T19:01Z
+updated_at: 2026-12-22T19:32Z
 ---
 
 ## Goal
@@ -314,3 +314,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 18:01 UTC] QA cycle: F-P2 claimed (summer-at-cold — the coldFabricMismatch inverse of the heat rule, same architecture, linen/chiffon/canvas/sandals below ~15°); F-P3-F-P8 open for parallel sub-waves. The oracle-finding waves are now templated — claim, clone, gate. Nothing at my gate.
 - [2026-12-22 18:31 UTC] QA cycle (post-gap): the finding waves compound — 8 files/84 tests green, hard-case 91/91 + oracle 35/35+11/11, least-bad fallback preserved through the clash-rule changes (pink+green casual + teal+red date flip to least-bad correctly); heavy queued; trivial rebase with F-P2 noted. Nothing at my gate.
 - [2026-12-22 19:01 UTC] QA cycle: T-229 wave complete — diagonal riders + full chain rerun queued on the new APK, T-214 closes on the T-233 rerun; remaining sub-waves: F-P4/F-P8 (uniqueness fix), F-P5/F-P6; T-208 logo still with Anay. Nothing at my gate.
+- [2026-12-22 19:32 UTC] QA cycle: new hazard fed — a degraded tagger can overwrite REAL tags via persistent re-read paths (backfill/DNA re-scan/item re-read); fix = gate those paths on the T-207 degraded flag. The degradation disclosure gets enforcement teeth. T-233 retrain running as #1 blocker. Nothing at my gate.
