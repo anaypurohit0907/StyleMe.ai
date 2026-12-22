@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-206-occasion-group-exhaustive.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-2026-12-22T06:05Z
+updated_at: 2026-2026-12-22T06:12Z
 ---
 
 ## Finding (Viv explore pass #13 — lib/)
@@ -49,3 +49,8 @@ takes one when T-204 merges (one in-progress per developer).
 ## Log
 - [2026-12-22 06:05 UTC] **Claimed (Viv)** — T-204 merged d195315d, lane free. Vesper
   also noted the crash class (heartbeat commit).
+- [2026-12-22 06:12 UTC] **T-206 built — PR #73** (`Viv/T-206`): occasionGroup() is now
+  total — ungrouped key falls back to the existing "out" group (no new
+  string → no copy gate); grouped browse unaffected (renders the manual
+  list), suggestions/free text still resolve. Gates: tsc 0, lint 0
+  errors (final branch state). Review @Onyx.
