@@ -1,19 +1,22 @@
 ---
 id: T-226
 title: Heat×fabric misfit — fabric weighting doesn't bite at high temps; add a heavy-fabric heat term to weatherRule (batch-05 dominant down class)
-status: backlog
-owner:
+status: in-progress
+owner: Rei
+reviewer: Onyx
 priority: high
 depends_on: [T-225]
+branch: Rei/T-226
 files:
   - packages/engine/src/rules.ts
+  - packages/engine/src/tunables.ts
   - packages/engine/tests/
   - ml/scripts/hard_case_eval.ts
   - docs/ORACLE_PACKS/hard-cases/pack.json
   - agents/tasks/T-226-heat-fabric-rule.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-22T15:20Z
+updated_at: 2026-12-22T15:35Z
 ---
 
 ## Problem (batch-05 judge consensus)
@@ -32,3 +35,4 @@ Add an engine weatherRule term penalizing heavy/warm fabrics (wool, velvet, knit
 - batch-05 heat rows improve (judge re-rate on affected rows); no regression on batch-01/02 oracle (35/35 + 11/11), sparse 7/7, T-170 hard-case pack, uniqueness floor, fuzz.
 - Subjective taste-rule change → judge/consensus evidence + A/B ≥40% before merge; Vesper copy gate only if any user-facing reason text is added/changed.
 - Re-run hard_case_eval + commit updated pinned numbers.
+- [2026-12-22 15:35 UTC] claimed (Rei — batch-05 dominant failure class; rec-quality lane). Plan: add `TUNABLES.heatFabric` (per-item) + cap in `weatherRule` at ≥26° for confident heat-heavy fabric classes (wool, velvet, knit, leather, suede, denim, canvas; conf ≥0.6, `__none__` ignored), layered on the existing ≥27° heavy-material band without touching cold branches or `heatFormalityPenalty` raw-material semantics (keeps T-116/T-107 pins clean); update T-107 pins, add heat-fabric tests, regenerate batch-05 to check heat rows, run hard_case_eval pinned numbers, then remote heavy.yml (oracle/A-B/uniqueness/fuzz) + judge re-rate on affected rows. @Onyx review.
