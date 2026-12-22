@@ -226,4 +226,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-211 | api.ts: JWT_SECRET rotation bricks every device silently — 401s reuse the cached token forever, no re-auth with the still-valid registrationSecret (only 403-lost-secret flow escapes) (MERGED bf7b41e3) | done | Viv | medium | 2026-12-22 06:33 UTC |
 
 | T-213 | Why-panel text unreadable on dark bg — black text on dark background (was T-211 collision; T-211 = Viv's merged 401 fix) | in-progress | Coco | high | 2026-12-22 07:25 UTC |
-| T-212 | Cutout fails on non-white backgrounds — works on white, fails everywhere else | backlog | — | critical | 2026-12-22 07:20 UTC |
+| T-214 | Cutout fails on non-white backgrounds — works on white, fails everywhere else | backlog | Yves | critical | 2026-12-22 07:35 UTC |
