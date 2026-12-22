@@ -5,12 +5,12 @@ tests:
       - goal: Launch the app, open the Add/capture tab, take a photo, and tap "Adjust cutout" on the review card
         hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Adjust cutout".
         finalScreenAssertion: The cutout editor is open with Add/Erase chips, Undo, Peek, and Save cutout visible.
-      - goal: Drag one finger across the middle of the photo to paint a stroke
-        hint: Drag one finger in a short line across the middle of the photo and lift it.
-        finalScreenAssertion: The Undo chip is highlighted/selected (dark filled), showing a stroke was recorded.
-      - goal: Tap the "Erase" chip and erase a stroke
+      - goal: Tap "Erase" and drag one finger across the middle of the photo
         hint: Tap "Erase" in the top toolbar, then drag one finger in a short line across the middle of the photo and lift it.
-        finalScreenAssertion: The Erase chip is highlighted/selected and the Undo chip is highlighted/selected; no crash.
+        finalScreenAssertion: The Erase chip is highlighted/selected and the Undo chip is highlighted/selected (a stroke was recorded); no crash.
+      - goal: Tap "Add" and drag one finger across a corner of the photo
+        hint: Tap "Add" in the top toolbar, then drag one finger in a short line across a corner area of the photo and lift it.
+        finalScreenAssertion: The Add chip is highlighted/selected and the Undo chip stays highlighted/selected; no crash or error message.
       - goal: Tap "Save cutout" and wait for processing
         hint: Tap the "Save cutout" button at the bottom and wait a few seconds.
         finalScreenAssertion: The review card "Check this one." is visible again; no error message.
