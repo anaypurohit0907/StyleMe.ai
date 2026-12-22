@@ -18,19 +18,25 @@ export default function GapScreen() {
   const [gaps, setGaps] = useState<WardrobeGap[]>([]);
   const [pieces, setPieces] = useState<Garment[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  // T-197: a local DB read failure must never look like a balanced wardrobe.
+  const reload = useCallback(() => {
+    setLoading(true);
+    setError(false);
+    return listGarments()
+      .then((wardrobe) => {
+        setPieces(wardrobe);
+        setGaps(gapAnalysis(wardrobe));
+      })
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
-      void listGarments()
-        .then((wardrobe) => {
-          setPieces(wardrobe);
-          setGaps(gapAnalysis(wardrobe));
-        })
-        .catch(() => {
-          // Leave the empty state honest if the local DB read fails.
-        })
-        .finally(() => setLoading(false));
-    }, []),
+      void reload();
+    }, [reload]),
   );
 
   const unlock = unlockPhrase(depthRead(pieces, null));
@@ -53,6 +59,12 @@ export default function GapScreen() {
           <Card style={{ alignItems: "center" }}>
             <ActivityIndicator color={t.accent} />
           </Card>
+        ) : error ? (
+          <Empty
+            title="Couldn't load your wardrobe."
+            body="Your pieces are safe on this phone — the list just failed to load. Try again."
+            action={<Btn label="Try again" onPress={() => void reload()} />}
+          />
         ) : gaps.length === 0 ? (
           <Empty
             title="Nothing obvious."
