@@ -215,3 +215,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-203 | Ship slot_worn_aug head on-device — vision-v2 bundle + onnx-tagger swap + capture-gate check | in-progress | Yves | high | 2026-12-22 05:00 UTC |
 | T-204 | Local media GC — deleted items / skipped captures leak photo files (no deletion anywhere in the app) (**PR#71 → review @Onyx**) | in-progress | Viv | low | 2026-12-22 04:55 UTC |
 | T-205 | ML parity — serve_tagger + segment_flywheel prefer shipped slot_worn_aug head (fallback background_aug → product) | review | Onyx | medium | 2026-12-22 05:15 UTC |
+| T-206 | occasion.ts GROUP_BY_OCCASION: `as Record` cast over a manual list — a new schema occasion key silently crashes Today (suggestOccasions → occasionGroup().title) | backlog | — | low | 2026-12-22 05:50 UTC |
