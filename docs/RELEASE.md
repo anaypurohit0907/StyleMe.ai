@@ -77,9 +77,11 @@ AAB as **workflow artifacts only** (`.github/workflows/android.yml`). Release
 assets are published only by the **manual `Publish release assets` workflow**
 (`.github/workflows/publish.yml`) after the build artifact and device/vision
 evidence exist. It downloads the **exact artifacts from the verified run** —
-it never rebuilds. The `production` environment is enforced: required reviewer
-`anaypurohit0907`, self-review blocked, admin bypass disabled — a publish
-pauses until Anay approves it. The build also `curl`s the
+it never rebuilds. The `production` environment gate was removed 2026-12-22
+(solo-approver repo: the environment protection self-review-blocked even
+Anay's own manual trigger); the control is the manual `workflow_dispatch`
+with the verified `run_id` — a human publishes a specific verified build,
+never the latest. The build also `curl`s the
 `vision-v2` bundle over the tracked assets.
 
 ```bash
@@ -118,7 +120,7 @@ A manual publish is allowed only when the exact artifact has evidence:
 2. Install that artifact on the phone and record: cold launch with no `FATAL`,
    no `Maximum update depth`, no BlurView warning; stable pid; dark + light
    screenshots; one capture; `styleme.log` clean.
-3. Only then dispatch the publish job and approve the `production` environment.
+3. Only then dispatch the publish job with the verified `run_id` (no environment approval — the gate was removed 2026-12-22; the dispatch is the control).
 4. Record the artifact `sha256` in the release notes / task log.
 
 Local guard: `npm run hooks:install` once per clone enables
