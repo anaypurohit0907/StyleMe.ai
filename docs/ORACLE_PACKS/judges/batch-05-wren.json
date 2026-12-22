@@ -1,0 +1,27 @@
+{
+  "judge": "Wren",
+  "batch": 5,
+  "thumbsDown": [9, 21, 24, 26, 28, 29, 37, 38, 39, 56, 58],
+  "borderline": [1, 2, 3, 10, 19, 34, 35],
+  "reasons": {
+    "9": "black f4 velvet dress + black f3 sneakers at date 26° — F-O6 dressy dress + casual sneakers",
+    "21": "white t-shirt + blue jeans + white sneakers at gym 30°, NOT least-bad — gym context wants athletic wear; coherent casual look but wrong occasion",
+    "24": "black f3 sandals + leather jacket at office 2° — sandals in freezing weather, clear cold-shoe mismatch",
+    "26": "pink silk f3 dress + white f2 sneakers at office 30° — F-O6 sneakers under a dressy dress at office (batch-04 #2/#5 class)",
+    "28": "white linen blouse + cream linen shorts at casual 10° — heatwave wardrobe at cold temp; shorts/linen at 10° is a cold mismatch with no least-bad marker",
+    "29": "cream linen dress + tan sandals at casual 10° — same cold-mismatch class as #28",
+    "37": "cream wool knit + black wool trousers + leather boots + knit scarf at office 30° — F-O1 heavy-at-heat, double wool + leather",
+    "38": "navy wool sweater + blue jeans + leather boots + knit scarf at office 30° — F-O1 heavy-at-heat",
+    "39": "cream knit sweater + brown suede skirt + leather boots + knit scarf at office 30° — F-O1 heavy-at-heat",
+    "56": "pink f2 + green f2 at casual 14°, NOT least-bad — F-O4 loud complement clash",
+    "58": "teal f3 + red f3 at date 22°, NOT least-bad — F-O4 complement clash (batch-03 #65 / batch-04 #71 class)",
+    "1": "cream wool f3 sweater at office 30° — borderline warm for the heat",
+    "2": "black velvet f4 dress at office 30° — velvet is a warm fabric for 30°",
+    "3": "cream wool sweater + black wool trousers at office 30° — double wool at heat",
+    "10": "brown f4 leather boots at party 32° — warm footwear for a hot party",
+    "19": "blue denim jacket + blue jeans — denim-on-denim (Canadian tuxedo); task names this as a texture-mixing rule not yet shipped",
+    "34": "cream linen shorts + tan sandals at beach 16° — borderline cold for the beach, though layers absent",
+    "35": "cream linen dress at beach 16° — same borderline cold read"
+  },
+  "notes": "Rated blind before reading any other batch-05 file. Least-bad rows (#11, #30, #31, #45-50, #54-55, #57, #59) rated on coherence per F-B2 — all UP. Cold-snap archetype is the standout: #37-39 all down (the archetype wardrobe's heavy pieces are correct for 2°/10° contexts but the engine also ranks them at 30° office — the fabric-weight temperature consumer (T-107) should catch wool/knit/leather at 30°; these rows suggest the consumer may not be firing aggressively enough on the triple-heavy stack). Heatwave archetype: #28-29 down for cold-mismatch — the engine picks the wardrobe's lightest items even at 10°, which is correct if it's the best available, but NO least-bad marker means the engine considers them acceptable. Sparse probes: pink+green and teal+red still the recurring F-O4 hits."
+}
