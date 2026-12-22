@@ -1,7 +1,7 @@
 ---
 id: T-243
 title: Mask-path rider hints — t166 clear prefilled subtype search; t199 avoid Adjust cutout beside Edit tags (release-candidate APK failures)
-status: in-progress
+status: done
 owner: Coco
 priority: high
 depends_on: [T-166, T-199, T-233]
@@ -27,3 +27,4 @@ Rider hints likely trip on mask-path state:
 ## Verify
 
 Test updated t166/t199 via branch `Coco/t242` on APK `51161004807`; merge + rerun.
+- [2026-12-22 22:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #120 merged `d6cec107` (test-only; typecheck+tests + notebooks PASS): t166 clears subtype field before typing sne; t199 avoids Adjust cutout; branch cleaned. **done.**

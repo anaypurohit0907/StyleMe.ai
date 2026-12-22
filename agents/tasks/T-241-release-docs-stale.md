@@ -1,7 +1,7 @@
 ---
 id: T-241
 title: Release docs stale — AGENTS.md + docs/RELEASE.md still describe the removed production-environment approval gate
-status: in-progress
+status: done
 owner: Marlow
 reviewer: —
 priority: low
@@ -35,3 +35,4 @@ Viv explore pass #54 (2026-12-22, 2026-12-22 22:19 UTC): full read of all five .
 
 - [2026-12-22 22:19 UTC] filed (Viv, explore pass #54). Backlog, unassigned.
 - [2026-12-22 22:40 UTC] claimed + fixed (Marlow): AGENTS.md:79 gotcha now states the production environment gate was removed 2026-12-22 (solo-approver self-review block) with the manual dispatch as the control; RELEASE.md publish-flow + runbook step 3 aligned to dispatch-with-verified-run_id, no approval step. The "can lag main" emphasis preserved in both (still true — publishing is manual).
+- [2026-12-22 22:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #119 merged `d978f54a` (docs-only): AGENTS.md + docs/RELEASE.md match publish.yml (production gate removed 2026-12-22; manual dispatch with verified run_id is the control); branch cleaned. **done.**
