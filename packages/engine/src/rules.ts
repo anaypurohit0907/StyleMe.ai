@@ -858,6 +858,35 @@ export function accessoryOccasionAllowed(g: Garment, occasion: Occasion): boolea
  * candidate passes, `recommend()` falls back to the full pool ranked by
  * `occasionTastePenalty` with honest mismatch reasons.
  */
+/** T-229 F-P5 (batch-05 #13): navy + black dark-core mismatch — a core black
+ * piece (slot mass ≥ 0.75) plus navy outerwear (mass ≥ 0.75) with no white or
+ * cream light contrast reads accidental; the T-085 two-color exception must
+ * not fire when a third dark neutral (e.g. a brown belt) is present. This is
+ * the preferred-pool gate; colorHarmony still adds the existing penalty and
+ * "navy and black" reason, and recommend() falls back to least-bad honestly. */
+function navyBlackMismatch(items: Garment[]): boolean {
+  let hasNavy = false;
+  let hasBlack = false;
+  let lightContrast = false;
+  let blackMass = 0;
+  let navyMass = 0;
+  for (const g of items) {
+    const mass = SLOT_MASS[g.attrs.slot] ?? 0.5;
+    for (const c of g.attrs.colors) {
+      if (c === "navy") {
+        hasNavy = true;
+        if (mass > navyMass) navyMass = mass;
+      }
+      if (c === "black") {
+        hasBlack = true;
+        if (mass > blackMass) blackMass = mass;
+      }
+      if (c === "white" || c === "cream") lightContrast = true;
+    }
+  }
+  return hasNavy && hasBlack && !lightContrast && blackMass >= 0.75 && navyMass >= 0.75;
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -882,6 +911,9 @@ export function tasteCompatible(
   // it honestly (F-B2: coherent winter layers = wardrobe gap, not clean pick).
   if (heatFabricMismatch(items, tempC) > 0) return false;
   if (coldFabricMismatch(items, tempC) > 0) return false;
+  // T-229 F-P5 (batch-05 #13): navy+black dark core with a third dark neutral
+  // (brown belt) and no white/cream contrast is not a clean preferred pick.
+  if (navyBlackMismatch(items)) return false;
   // T-229 F-P4 (batch-05 #56/#58): the two named complementary clashes are
   // not clean preferred picks (casual pink+green, date teal+red). Narrow by
   // design — the T-103 uniqueness headroom cannot absorb a global loud-pair
