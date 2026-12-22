@@ -46,6 +46,37 @@ import {
 /** React purity lint: keep the impure clock call out of the component body. */
 const nowMs = () => Date.now();
 
+/** T-199: persisted pick record (meta `lastPick`) — today's logged outfits. */
+interface LastPickRecord {
+  /** Outfit signatures (garmentIds joined "+", the UI's outfit identity). */
+  sigs: string[];
+  /** The sig of the user's first-ever wear, if it happened today. */
+  firstSig: string | null;
+  /** Local date string the record belongs to. */
+  date: string;
+}
+
+function parseLastPick(raw: string | null): LastPickRecord | null {
+  if (!raw) return null;
+  try {
+    const p = JSON.parse(raw) as Partial<LastPickRecord>;
+    if (
+      !Array.isArray(p.sigs) ||
+      !p.sigs.every((s) => typeof s === "string") ||
+      (p.firstSig !== null && typeof p.firstSig !== "string") ||
+      typeof p.date !== "string"
+    ) {
+      return null;
+    }
+    return { sigs: p.sigs, firstSig: p.firstSig ?? null, date: p.date };
+  } catch {
+    return null;
+  }
+}
+
+/** Local day key — a pick is "today's" until the device date rolls over. */
+const dateKey = () => new Date().toDateString();
+
 function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
@@ -63,8 +94,16 @@ export default function Today() {
   const [weather, setWeather] = useState<Weather>({ tempC: 18, isRaining: false });
   const [today, setToday] = useState<LocalToday | null>(null);
   const [loading, setLoading] = useState(true);
-  const [picked, setPicked] = useState<ScoredOutfit | null>(null);
-  const [firstOutfit, setFirstOutfit] = useState(false);
+  // T-199: today's picks are day-scoped facts, not view state — persisted
+  // (meta `lastPick`) so the "Picked" / "Logged it." confirmation survives
+  // refocus / shuffle / occasion reloads, and a same-day re-pick of an
+  // already-logged outfit is a no-op (the old behavior double-recorded
+  // wear + learn).
+  const [pickedSigs, setPickedSigs] = useState<string[]>([]);
+  const [firstPickSig, setFirstPickSig] = useState<string | null>(null);
+  // Sync claim for fast double-taps (render state commits are async): the
+  // pick guard below reads this, not the state.
+  const claimedRef = useRef<Set<string>>(new Set());
   const [streak, setStreak] = useState<WearStreak>({ days: 0 });
   const [seed, setSeed] = useState(0);
   const [name, setName] = useState<string | null>(null);
@@ -95,10 +134,19 @@ export default function Today() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    setPicked(null);
-    setFirstOutfit(false);
+    setPickedSigs([]);
+    setFirstPickSig(null);
+    claimedRef.current = new Set();
     setError(false);
     try {
+      // T-199: restore today's picks — the confirmation and the "Picked"
+      // buttons survive refocus / shuffle / occasion reloads.
+      const stored = parseLastPick(await metaGet("lastPick"));
+      if (stored && stored.date === dateKey()) {
+        setPickedSigs(stored.sigs);
+        setFirstPickSig(stored.firstSig);
+        claimedRef.current = new Set(stored.sigs);
+      }
       const all = await listGarments();
       const free = all.filter((g) => g.status === "available");
       setGarments(all);
@@ -246,11 +294,36 @@ export default function Today() {
   async function pick(outfit: ScoredOutfit) {
     if (!today) return;
     const offered = shownOutfits ?? [];
+    const sig = outfit.garmentIds.join("+");
+    // T-199: already logged today → no-op with an honest note. The sync ref
+    // guards a fast double-tap (the render state has not committed yet).
+    if (claimedRef.current.has(sig)) {
+      showToast("Already logged today — it's resting.");
+      return;
+    }
+    claimedRef.current.add(sig);
     try {
       const isFirstOutfit = (await getWearCount()) === 0;
       // T-132: core writes — a failure must surface, never look like a dead tap.
       await recordPick(available, outfit, offered, today.context);
       await logWear(outfit.garmentIds, occasion, nowMs());
+      // T-199: make the pick a day-scoped fact — restored on the next load,
+      // and it blocks a same-day re-pick of this outfit. The state updates
+      // are plain (can't fail); the meta write is best-effort — if it
+      // throws, the pick above still stands and only the reload restore
+      // degrades (the sync ref still guards this session).
+      const rec: LastPickRecord = {
+        sigs: [...claimedRef.current],
+        firstSig: isFirstOutfit ? sig : firstPickSig,
+        date: dateKey(),
+      };
+      setPickedSigs(rec.sigs);
+      setFirstPickSig(rec.firstSig);
+      try {
+        await metaSet("lastPick", JSON.stringify(rec));
+      } catch (err) {
+        logError("today", `pick persistence failed: ${errorText(err)}`);
+      }
       // Best-effort side effects: a queue/funnel failure must not undo or
       // hide a pick that already persisted locally.
       try {
@@ -258,7 +331,7 @@ export default function Today() {
         // worker. Log exactly what was offered (depth mode shows one card).
         await enqueueLearn({
           suggestedIds: offered.map((o) => o.garmentIds),
-          pickedId: outfit.garmentIds.join("+"),
+          pickedId: sig,
           context: today.context,
           ts: nowMs(),
         });
@@ -269,8 +342,6 @@ export default function Today() {
       }
       // Confirmed: a short success haptic, not a celebration.
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      setFirstOutfit(isFirstOutfit);
-      setPicked(outfit);
       try {
         const nextStreak = await getWearStreak();
         setStreak(nextStreak);
@@ -283,6 +354,9 @@ export default function Today() {
         logError("today", `streak update failed: ${errorText(err)}`);
       }
     } catch (err) {
+      // T-199: release the claim — nothing was recorded, the outfit may
+      // be picked again.
+      claimedRef.current.delete(sig);
       logError("today", `pick failed: ${errorText(err)}`);
       showToast("Couldn't log that one — try again. Details are in the scan log.");
     }
@@ -344,6 +418,12 @@ export default function Today() {
     hour < 12 ? "greeting_morning" : hour < 18 ? "greeting_afternoon" : "greeting_evening";
   const greeting = name ? `${capitalize(voice(partKey, tone))}, ${name}` : "Today";
   const bestScore = today ? Math.max(...today.outfits.map((o) => o.score)) : 0;
+  // T-199: the most recent pick today drives the "Worn." card (and its
+  // first-ever-wear copy) — survives reloads because it's meta-backed.
+  const lastPickSig = pickedSigs[pickedSigs.length - 1];
+  const lastPick = lastPickSig
+    ? { sig: lastPickSig, first: firstPickSig === lastPickSig }
+    : null;
 
   // T-067 depth register: below 15 photo'd pieces the engine's near-twin
   // options read as noise — lead with one strong look + an honest line.
@@ -463,10 +543,10 @@ export default function Today() {
           </Card>
         )}
 
-        {picked && (
-          <Card style={{ borderColor: firstOutfit ? t.accent : t.ok }}>
-            <Caption>{firstOutfit ? voice("first_outfit", tone, "first") : "Worn."}</Caption>
-            <Title>{firstOutfit ? "First one's logged." : "Logged it."}</Title>
+        {lastPick && (
+          <Card style={{ borderColor: lastPick.first ? t.accent : t.ok }}>
+            <Caption>{lastPick.first ? voice("first_outfit", tone, "first") : "Worn."}</Caption>
+            <Title>{lastPick.first ? "First one's logged." : "Logged it."}</Title>
             <Caption>It rests for a couple of days so you don&apos;t repeat it.</Caption>
           </Card>
         )}
@@ -529,12 +609,15 @@ export default function Today() {
           />
         )}
 
-        {shownOutfits?.map((outfit, i) => (
+        {shownOutfits?.map((outfit, i) => {
+          const sig = outfit.garmentIds.join("+");
+          const pickedToday = pickedSigs.includes(sig);
+          return (
           // Staggered entrance — and the shuffle moment: new options mount
           // with fresh keys, so the reshuffle lands as a soft cascade
           // instead of an instant re-render. Reduce-motion: no cascade.
           <Animated.View
-            key={outfit.garmentIds.join("+")}
+            key={sig}
             entering={reduce ? undefined : FadeInDown.duration(260).delay(i * 90)}>
             <Card style={{ gap: space.m }}>
               <View style={s.rowBetween}>
@@ -592,13 +675,14 @@ export default function Today() {
                 </View>
               )}
               <Btn
-                label={picked?.garmentIds.join("+") === outfit.garmentIds.join("+") ? "Picked" : "Wear this"}
+                label={pickedToday ? "Picked" : "Wear this"}
                 onPress={() => void pick(outfit)}
-                disabled={!!picked}
+                disabled={pickedToday}
               />
             </Card>
           </Animated.View>
-        ))}
+          );
+        })}
 
         {today && today.outfits.length > 0 && (
           <Pressable
