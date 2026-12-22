@@ -1,0 +1,90 @@
+{
+ "labels": [
+  "blazer",
+  "blouse",
+  "boot",
+  "coat",
+  "dress",
+  "heel",
+  "jacket",
+  "jeans",
+  "sandal",
+  "shorts",
+  "skirt",
+  "sneaker",
+  "sweater",
+  "t-shirt",
+  "trousers"
+ ],
+ "slot_by_label": {
+  "blazer": "outerwear",
+  "blouse": "top",
+  "boot": "shoes",
+  "coat": "outerwear",
+  "dress": "dress",
+  "heel": "shoes",
+  "jacket": "outerwear",
+  "jeans": "bottom",
+  "sandal": "shoes",
+  "shorts": "bottom",
+  "skirt": "bottom",
+  "sneaker": "shoes",
+  "sweater": "top",
+  "t-shirt": "top",
+  "trousers": "bottom"
+ },
+ "parent_by_label": {
+  "blazer": "outerwear",
+  "blouse": "button-down shirt",
+  "boot": "shoes",
+  "coat": "outerwear",
+  "dress": "dress",
+  "heel": "shoes",
+  "jacket": "outerwear",
+  "jeans": "trousers",
+  "sandal": "shoes",
+  "shorts": "shorts",
+  "skirt": "skirt",
+  "sneaker": "shoes",
+  "sweater": "sweater",
+  "t-shirt": "t-shirt",
+  "trousers": "trousers"
+ },
+ "parent_fallback": 0.4,
+ "store_as": {
+  "blazer": "blazer",
+  "blouse": "blouse",
+  "boot": "boots",
+  "coat": "coat",
+  "dress": "dress",
+  "heel": "heels",
+  "jacket": "jacket",
+  "jeans": "jeans",
+  "sandal": "sandals",
+  "shorts": "shorts",
+  "skirt": "skirt",
+  "sneaker": "sneakers",
+  "sweater": "sweater",
+  "t-shirt": "t-shirt",
+  "trousers": "trousers"
+ },
+ "acc": 0.798,
+ "input": [
+  1,
+  3,
+  224,
+  224
+ ],
+ "normalize": {
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ]
+ }
+}
