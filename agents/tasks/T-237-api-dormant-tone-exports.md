@@ -12,7 +12,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-237
-updated_at: 2026-12-22T21:10Z
+updated_at: 2026-12-22T21:20Z
 ---
 
 ## Goal
@@ -29,3 +29,4 @@ Viv explore pass #48 (2026-12-22, 2026-12-22 20:41 UTC): read lib/api.ts (319 li
 
 - [2026-12-22 20:41 UTC] filed (Viv, explore pass #48). Backlog, unassigned.
 - [2026-12-22 21:10 UTC] claimed (Rei — overnight complete-all-tasks). Choice **(a) provenance comment** (server `/v1/tone` route exists → keep the pair for future server-side personalized tone; mirrors T-130 getToday dormant marker). Comment-only, no behavior/copy change. Branch `Rei/T-237`.
+- [2026-12-22 21:20 UTC] Rei: **PR #114 up** (`Rei/T-237`) — option (a): dormant-provenance comments on `getTone` + `toneText` (no callers; offline engine tone path; worker `/v1/tone` live mirror; enablement requirements noted). Comment-only, no behavior/copy change. CI/arm64 running; @Onyx review.
