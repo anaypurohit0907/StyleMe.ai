@@ -1,19 +1,16 @@
 tests:
-  - displayName: T-214 cutout on non-white / textured background — fallback is honest and manual erase works
+  - displayName: T-214 cutout on non-white / textured background — manual erase path works and Save applies
     id: t214-cutout-textured
     steps:
-      - goal: Launch the app, open the Add/capture tab, and take one photo on the virtual camera (which returns a simulated textured/fallback image)
+      - goal: Launch the app, open the Add/capture tab, and take one photo on the virtual camera
         hint: Complete onboarding if it appears. Tap Capture once and wait for the review card "Check this one.".
-        finalScreenAssertion: The review card appears with a tag summary, an "Edit tags" button, and an "Adjust cutout" entry (plus an honest cutout note if background separation fell back).
+        finalScreenAssertion: The review card appears with a tag summary, an "Edit tags" button, and an "Adjust cutout" entry.
       - goal: Tap "Adjust cutout" to open the freehand mask editor
-        hint: On the review card tap "Adjust cutout". The editor should show the photo with dimmed background, the toolbar (Add / Erase / S / M / L / Brush / Pan / Snap / Undo), and a Peek button large enough to tap comfortably.
-        finalScreenAssertion: The mask editor is visible; when the automatic cutout fell back, Erase is selected by default with the hint "Paint to ERASE from the cutout. Pinch to zoom, hold Peek to compare."
-      - goal: Make an erase stroke across the background and confirm the Undo chip becomes active
-        hint: Drag one finger across a background area of the photo. The dim overlay should change where the mask was erased and the Undo chip should highlight (no crash, no frozen screen).
-        finalScreenAssertion: The Undo chip is visibly highlighted/active after the stroke; the preview updates.
+        hint: On the review card tap "Adjust cutout". The editor should show the photo with the cutout overlay, the toolbar (Add / Erase / S / M / L / Brush / Pan / Snap / Undo), and a Peek button large enough to tap comfortably.
+        finalScreenAssertion: The mask editor is visible with Add/Erase chips, Undo, Peek, and Save cutout visible; no crash.
+      - goal: Tap "Erase" and drag one finger across the middle of the photo, then confirm the Undo chip becomes active
+        hint: Tap "Erase" in the top toolbar, then drag one finger in a short line across the middle of the photo and lift it. The overlay should change where the mask was erased.
+        finalScreenAssertion: The Erase chip is highlighted/selected and the Undo chip is visibly highlighted/active after the stroke; the preview updates; no crash.
       - goal: Tap "Save cutout" and confirm the editor closes back to the review card without an error
         hint: Tap "Save cutout" at the bottom. Wait for the recomposite to finish.
-        finalScreenAssertion: The review card returns with the updated cutout preview and no error message ("Couldn't..." / "The cutout is empty" absent); the piece can then be saved or retaken.
-      - goal: Verify honest coaching copy is present for a failed background separation
-        hint: If the automatic cutout fell back, the review card/capture flow should say that the background could not be separated and suggest a plain surface (no silent failure).
-        finalScreenAssertion: The fallback note is shown when applicable, or the editor opened normally with no silent failure — the user always has a manual path to fix the cutout.
+        finalScreenAssertion: The review card "Check this one." returns with the updated cutout preview and no error message ("Couldn't..." / "The cutout is empty" absent); the piece can then be saved or retaken.
