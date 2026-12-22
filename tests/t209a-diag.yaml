@@ -1,0 +1,7 @@
+tests:
+  - displayName: T-209 diagnostic — review card exposes Adjust cutout on simulated capture
+    id: t209a-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, and wait for the review card
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once and wait for the review card.
+        finalScreenAssertion: The review card "Check this one." is visible and an "Adjust cutout" button is visible next to "Edit tags".
