@@ -1,8 +1,8 @@
 ---
 id: T-218
 title: sync caps are magic-number mirrors (schema vs mobile) — a cap change 400-loops the queue silently
-status: backlog
-owner: —
+status: in-progress
+owner: Viv
 priority: medium
 depends_on: []
 files:
@@ -12,7 +12,7 @@ files:
   - agents/tasks/T-218-sync-cap-single-source.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-22T10:00Z
+updated_at: 2026-12-22T10:07Z
 ---
 
 ## Finding (Viv explore pass #22 — wardrobe.tsx + item sheet)
@@ -47,3 +47,5 @@ worse blast radius: a stuck sync queue, not a raw-key label.
 
 CI typecheck set + engine/worker pair + mobile tsc/lint. Grep for the old
 literals (100/500 as chunk/cap) to confirm no third mirror remains.
+## Log
+- [2026-12-22 10:07 UTC] **Claimed (Viv)** — own explore-#22 finding; mechanical 3-file fix, no conflict with my in-review PRs (different hunks).
