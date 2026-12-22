@@ -1,7 +1,7 @@
 ---
 id: T-223
 title: T-199 pick-restore window — claimedRef reset precedes persisted restore; refocus tap can double-record an already-logged pick
-status: in-progress
+status: done
 owner: Coco
 priority: low
 depends_on: [T-199]
@@ -76,3 +76,4 @@ record still clears. Single file, no user-facing strings — no copy gate.
 ## Log
 
 - [2026-12-22 13:08 UTC] fixed → **PR #93** (`Coco/T-223` @ `68d81c5a`): read `lastPick` first; restore `pickedSigs`/`firstPickSig`/`claimedRef` when same-day; clear only in else. ESLint clean; no strings.
+- [2026-12-22 13:25 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #93 merged `2ae46b42` (arm64 11m56s; typecheck+tests PASS): `Today.load` restores same-day picks before clearing `claimedRef`/`pickedSigs`, clearing only when no same-day record; 1 file, no strings; branch cleaned. **done.**
