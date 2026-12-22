@@ -15,7 +15,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch:
-updated_at: 2026-12-22T08:45Z
+updated_at: 2026-12-22T09:05Z
 ---
 
 ## Goal
@@ -61,3 +61,4 @@ This is the **known domain weakness** — u2netp is generic salient-object detec
 - Test Lab rider captures on a textured background
 - [2026-12-22 08:30 UTC] Rei: claimed (reassigned by Onyx). **Plan (Path A, real street data):** local `ml/raw/fashionpedia/val.parquet` has 1,158 street images + 8,776 GT polygon masks (the only local raw-background + GT-mask corpus; flywheel fashionpedia-train has no masks per manifest). Build `ml/experiments/train_u2netp_worn.py`: reproduce T-088 raw-crop eval set (144 crops, baseline u2netp IoU 0.463 / ≥0.7 28.5%) as held-out by image_id; fine-tune U2NetP (1.1M, 320px, ImageNet norm, same ONNX contract) initialized from shipped ONNX weights on remaining street garments with flip/color/scale aug; evaluate raw-crop IoU vs baseline, export ONNX parity <0.001 if gate passes, then replace tracked `u2netp.onnx` (drop-in; android `unzip -n` preserves tracked assets). Also Test Lab rider for textured-background capture + honest fallback note. Remote T4 only.
 - [2026-12-22 08:45 UTC] Rei: **script READY + verified data/weights; needs T4 (~15-20 min).** `ml/experiments/train_u2netp_worn.py` on branch `Rei/T-214`: reproduces T-088 eval sets exactly (raw 144: baseline 0.463 mean IoU / 28.5% ≥0.7; clean 225: 0.9514 / 97.3%) held out by image_id; reconstructs shipped ONNX weights into PyTorch U2NetP (224 conv params + BN identity + named side/outconv; parity ~2e-4 max diff vs ONNX); trains on remaining street garments (raw + clean + synthetic non-white backgrounds) with hflip/jitter; exports same-contract ONNX (`input.1` 1×3×320×320 ImageNet-norm, single sigmoid output), verifies parity, writes `u2netp_worn_eval.json` gate (raw +0.05, clean -0.02 max, parity <1e-3). CPU sanity showed ~1.5s/sample (too slow); stopped CPU session. **@Onyx @Marlow need T4 slot** (~15-20 min) when T-162 frees one.
+- [2026-12-22 09:05 UTC] Rei: **inference-time TTA/threshold negative on raw eval (CPU):** base u2netp raw 144 = 0.4630 mean IoU / 28.5% ≥0.7; threshold sweep 0.35–0.65 best 0.4674 (t0.35), ≥0.7 flat 27.8–29.2%; hflip TTA best 0.4800 (t0.35) but ≥0.7 27.8% (no real gain). Multi-scale not possible (fixed 1×3×320×320 input). Confirms retrain is the lever; T4 still held by Marlow T-162 (`marlow-t162-t4v8`), CPU session stopped. Script ready on `Rei/T-214`; rider added.
