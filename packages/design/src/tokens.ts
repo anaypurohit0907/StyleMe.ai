@@ -124,6 +124,128 @@ export function getTheme(scheme: "light" | "dark" | null | undefined): ThemeColo
   return scheme === "dark" ? themes.dark : themes.light;
 }
 
+/**
+ * T-216 "Surprise me" variants — same token system, different values.
+ * Each is a complete, readable scheme: ink/inkSoft/inkFaint keep ≥4.5:1 on
+ * their bg/surface pair, and onAccent/onAction stay white-on-accent except
+ * high-contrast, whose primary action inverts to black-on-white.
+ * Order is stable — the app picks one per day by index, never at random.
+ */
+export interface ThemeVariant {
+  id: "warm-dark" | "cool-dark" | "sepia-light" | "high-contrast";
+  /** Human label for the settings screen ("Today: Warm dark"). */
+  name: string;
+  theme: ThemeColors;
+}
+
+export const themeVariants: readonly ThemeVariant[] = [
+  {
+    id: "warm-dark",
+    name: "Warm dark",
+    theme: {
+      bg: "#171310",
+      surface: "#211B16",
+      surfaceAlt: "#2C241D",
+      ink: "#F3EAE0",
+      inkSoft: "#B5A897",
+      inkFaint: "#80735F",
+      line: "#3A3128",
+      overlayStrong: "rgba(23,19,16,0.97)",
+      overlaySoft: "rgba(23,19,16,0.92)",
+      chrome: "rgba(33,27,22,0.72)",
+      chromeBorder: "rgba(58,49,40,0.72)",
+      isDark: true,
+      accent: "#C4713B",
+      accentSoft: "#F3E2D7",
+      onAccent: "#FFFFFF",
+      actionBg: "#2C241D",
+      onAction: "#F3EAE0",
+      ok: "#3E7C4F",
+      warn: "#B07C1F",
+      bad: "#A83A32",
+    },
+  },
+  {
+    id: "cool-dark",
+    name: "Cool dark",
+    theme: {
+      bg: "#10141A",
+      surface: "#1A2029",
+      surfaceAlt: "#242C38",
+      ink: "#E9F0F7",
+      inkSoft: "#97A6B8",
+      inkFaint: "#617083",
+      line: "#2C3644",
+      overlayStrong: "rgba(16,20,26,0.97)",
+      overlaySoft: "rgba(16,20,26,0.92)",
+      chrome: "rgba(26,32,41,0.72)",
+      chromeBorder: "rgba(44,54,68,0.72)",
+      isDark: true,
+      accent: "#5E9C96",
+      accentSoft: "#DCE9E7",
+      onAccent: "#FFFFFF",
+      actionBg: "#242C38",
+      onAction: "#E9F0F7",
+      ok: "#3E7C4F",
+      warn: "#B07C1F",
+      bad: "#A83A32",
+    },
+  },
+  {
+    id: "sepia-light",
+    name: "Sepia light",
+    theme: {
+      bg: "#F2ECDF",
+      surface: "#FBF7EE",
+      surfaceAlt: "#E9E0CC",
+      ink: "#2A2318",
+      inkSoft: "#6A5C44",
+      inkFaint: "#9C8D6F",
+      line: "#DCD2B8",
+      overlayStrong: "rgba(242,236,223,0.97)",
+      overlaySoft: "rgba(242,236,223,0.92)",
+      chrome: "rgba(251,247,238,0.78)",
+      chromeBorder: "rgba(220,210,184,0.76)",
+      isDark: false,
+      accent: "#A64B2A",
+      accentSoft: "#EFD9CC",
+      onAccent: "#FFFFFF",
+      actionBg: "#A64B2A",
+      onAction: "#FFFFFF",
+      ok: "#3E7C4F",
+      warn: "#B07C1F",
+      bad: "#A83A32",
+    },
+  },
+  {
+    id: "high-contrast",
+    name: "High contrast",
+    theme: {
+      bg: "#000000",
+      surface: "#0E0E0E",
+      surfaceAlt: "#1C1C1C",
+      ink: "#FFFFFF",
+      inkSoft: "#D6D6D6",
+      inkFaint: "#9A9A9A",
+      line: "#3D3D3D",
+      overlayStrong: "rgba(0,0,0,0.97)",
+      overlaySoft: "rgba(0,0,0,0.92)",
+      chrome: "rgba(14,14,14,0.72)",
+      chromeBorder: "rgba(61,61,61,0.72)",
+      isDark: true,
+      accent: "#E06A33",
+      accentSoft: "#F3E2D7",
+      onAccent: "#FFFFFF",
+      // Inverted action: the loudest surface in the scheme.
+      actionBg: "#FFFFFF",
+      onAction: "#000000",
+      ok: "#58A86C",
+      warn: "#D9A33C",
+      bad: "#E05548",
+    },
+  },
+] as const;
+
 export const paletteSwatch: Record<string, string> = {
   black: "#181818",
   white: "#FAFAF8",

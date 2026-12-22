@@ -82,6 +82,12 @@ export default function Capture() {
   const [busy, setBusy] = useState(false);
   const [stage, setStage] = useState("");
   const [cutoutNote, setCutoutNote] = useState("");
+  // T-216: the model's slot confidence (0..1) for the review line. 0 = the
+  // tagger did not report one (mock / legacy) — the line hides regardless of
+  // the setting, so placeholders never wear a fake percentage.
+  const [slotConfidence, setSlotConfidence] = useState(0);
+  // Settings → "Tag confidence" (default on; "off" hides the line).
+  const [showConfidence, setShowConfidence] = useState(true);
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   // T-164: CameraView stays mounted across captures (no key remount — see
@@ -105,6 +111,21 @@ export default function Capture() {
       void requestPermission();
     }
   }, [permission, requestPermission]);
+
+  // T-216: Settings → "Tag confidence" (default on; "off" hides the line).
+  useEffect(() => {
+    let alive = true;
+    metaGet("showTagConfidence")
+      .then((raw) => {
+        if (alive) setShowConfidence(raw !== "off");
+      })
+      .catch(() => {
+        // Default (on) stands.
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   // T-074: the 3-piece ring must survive tab switches and restarts — keep the
   // counter in meta instead of component-local state (Rei#2).
@@ -222,6 +243,7 @@ export default function Capture() {
         "capture",
         `tags slot=${tagged.attrs.slot} subtype=${tagged.attrs.subtype ?? "-"} color=${tagged.attrs.colors.join(",")} conf=${tagged.slotConfidence.toFixed(2)} cov=${coverage.toFixed(2)}`,
       );
+      setSlotConfidence(tagged.slotConfidence);
       // T-165 (Anay's order): NO auto-save — every capture pauses on the
       // review card with the full tag editors; saving is always an explicit
       // user confirmation. The old confident/auto-save path is gone, which
@@ -262,6 +284,7 @@ export default function Capture() {
     setDraftId(null);
     setAttrs(null);
     setModelAttrs(null);
+    setSlotConfidence(0);
     draftEmbeddingRef.current = undefined;
     setCutoutNote("");
     setGateNote(null);
@@ -347,6 +370,7 @@ export default function Capture() {
       const retagged = tagger.tagWithConfidence
         ? await tagger.tagWithConfidence(result.cutoutUri)
         : { attrs: await tagger.tag(result.cutoutUri), slotConfidence: 0 };
+      setSlotConfidence(retagged.slotConfidence);
       // The model's fresh read becomes the new baseline: the corrections
       // flywheel on save diffs the user's confirm-time edits against it.
       const base = retagged.attrs;
@@ -581,6 +605,10 @@ export default function Capture() {
             </View>
           ) : null}
           {cutoutNote ? <Caption>{cutoutNote}</Caption> : null}
+          {showConfidence && slotConfidence > 0 ? (
+            // T-216: real number only — a mock tagger reports 0 and stays silent.
+            <Caption>Model surety: {Math.round(slotConfidence * 100)}%</Caption>
+          ) : null}
           {changedFields.length > 0 ? (
             <Caption>Tags re-read from your fixed cutout — changes marked.</Caption>
           ) : null}
