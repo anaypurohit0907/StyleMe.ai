@@ -1,14 +1,16 @@
 ---
 id: T-223
 title: T-199 pick-restore window — claimedRef reset precedes persisted restore; refocus tap can double-record an already-logged pick
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 priority: low
 depends_on: [T-199]
 files:
   - apps/mobile/src/app/(tabs)/index.tsx
   - agents/tasks/T-223-pick-restore-claim-window.md
   - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 ---
 
 ## Finding (Viv, explore pass #26)
