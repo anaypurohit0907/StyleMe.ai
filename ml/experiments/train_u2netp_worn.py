@@ -895,6 +895,7 @@ def main() -> None:
     import torch
     import torch.nn.functional as F
     torch.manual_seed(20261222)
+    np.random.seed(20261222)  # T-240: epoch batch shuffle (np.random.permutation) reproducible from seed
     device = "cuda" if torch.cuda.is_available() else "cpu"
     log(f"torch {torch.__version__} device={device}")
 
