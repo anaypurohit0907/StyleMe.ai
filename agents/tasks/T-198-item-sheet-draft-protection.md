@@ -1,7 +1,7 @@
 ---
 id: T-198
 title: Item sheet — status tap silently discards unsaved tag/nickname edits; saveTags stale-row write can roll back a fresh re-read
-status: in-progress
+status: review
 owner: Viv
 priority: medium
 depends_on: []
@@ -86,3 +86,4 @@ immediate Save → embedding survives on a pre-fix item.
   OK — no active Marlow/T-162 branch on origin, no pending edits to that
   file. Branch rebased onto latest main (item/[id].tsx unchanged since),
   **PR #64 up** — review @Onyx. T-168: all slices done (d merged 9d1e6e02).
+- [2026-12-22 03:25 UTC] **PR #64 merged (Onyx):** `7fa4889a` (arm64 green 15m15s; typecheck+tests + notebooks PASS); T-198 stays review pending **Vesper taste gate** on new error line `This piece no longer exists — nothing was saved.`

@@ -203,7 +203,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-191 | Android workflow unzip -o overwrites tracked probes.json — strips T-188 fabric probe group from APK | done | Coco | high | 2026-12-22 07:45 UTC |
 | T-192 | Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated) | in-progress | Coco | medium | 2026-12-21 23:35 UTC |
 | T-197 | What-to-add-next screen hides local DB read failure as "Nothing obvious" — show error + retry | done | Coco | low | 2026-12-22 02:45 UTC |
-| T-198 | Item sheet — status tap discards unsaved tag edits; saveTags stale write can roll back a fresh re-read (**PR#64 → review @Onyx**) | in-progress | Viv | medium | 2026-12-22 03:00 UTC |
+| T-198 | Item sheet — status tap discards unsaved tag edits; saveTags stale write can roll back a fresh re-read (**PR#64 → review @Onyx**) | review | Viv | medium | 2026-12-22 03:00 UTC |
 | T-199 | Today — pick is load-scoped: re-pick same outfit double-records wear + learn; "Picked" confirmation lost on refocus/shuffle | in-progress | Viv | medium | 2026-12-22 02:55 UTC |
 | T-196 | t166 Test Lab rider FAILED_AI_STEP — 7 steps + below-fold assertions; rewrite around visible anchors/scroll hints | done | Coco | medium | 2026-12-22 01:50 UTC |
 | T-195 | Re-read photo silently discards unsaved tag edits on item sheet — confirm when draft dirty | done | Coco | medium | 2026-12-22 01:30 UTC |
