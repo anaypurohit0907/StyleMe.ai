@@ -3,7 +3,7 @@ tests:
     id: t199-today-pick
     steps:
       - goal: Launch the app, capture and save three wardrobe pieces, then open the Today tab
-        hint: Complete onboarding if it appears (name can stay empty). On the Add/capture tab do this capture-and-save cycle three times: tap Capture, wait for the review card, tap "Add to wardrobe" in the sticky footer. Then tap the Today tab.
+        hint: Complete onboarding if it appears (name can stay empty). On the Add/capture tab do this capture-and-save cycle three times — tap Capture, wait for the review card, tap "Add to wardrobe" in the sticky footer. Then tap the Today tab.
         finalScreenAssertion: Each save returns to the camera with progress advanced (no "Couldn't save" error); the Today tab shows an outfit card with "Option 1" and a "Wear this" button.
       - goal: Tap "Wear this" on the offered outfit
         hint: Tap the "Wear this" button on Option 1.
