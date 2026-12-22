@@ -827,6 +827,26 @@ export function tasteCompatible(
     }
     if (hasTasteLoudPair(items, occasion)) return false;
   }
+  // T-229 F-P3 (batch-05 #21/#33): gym needs its athletic pieces — a typed
+  // non-athletic top/bottom (jeans, linen blouse) is a stretch, not a clean
+  // pick. Fails strict → the least-bad pool carries it with the honest line.
+  // Subtype-less (legacy) pieces skip; leggings join the gym set so a
+  // corrected athleisure bottom doesn't false-fail.
+  if (family === "gym") {
+    for (const g of items) {
+      if ((g.attrs.slot === "top" || g.attrs.slot === "bottom") && g.attrs.subtype) {
+        const set = OCCASION_SUBTYPES.gym?.[g.attrs.slot];
+        if (set && !set.has(g.attrs.subtype)) return false;
+      }
+    }
+  }
+  // T-229 F-P7 (batch-05 #60): at ≤4° an outfit with no outerwear is a
+  // wardrobe gap, not a clean pick — fail strict so the least-bad pool
+  // discloses the stretch. Wardrobes with no outerwear at all read every
+  // cold outfit as least-bad, which is the honest state.
+  if (tempC !== undefined && tempC <= 4 && !items.some((g) => g.attrs.slot === "outerwear")) {
+    return false;
+  }
   return true;
 }
 
@@ -1061,7 +1081,7 @@ export function heatFormalityPenalty(
 const OCCASION_SUBTYPES: Partial<Record<Occasion, Partial<Record<string, Set<string>>>>> = {
   gym: {
     top: new Set(["t-shirt", "tank top", "sweatshirt"]),
-    bottom: new Set(["shorts", "joggers"]),
+    bottom: new Set(["shorts", "joggers", "leggings"]),
     shoes: new Set(["sneakers", "running shoes"]),
   },
   beach: {
