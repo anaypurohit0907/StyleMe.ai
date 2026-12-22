@@ -991,7 +991,22 @@ def main() -> None:
     dummy = torch.randn(1, 3, SEG_SIZE, SEG_SIZE, device=device)
     export_model = ExportWrapper(model).eval()
     torch.onnx.export(export_model, dummy, str(onnx_path), opset_version=18, input_names=["input.1"], output_names=["d1"], do_constant_folding=True)
-    log(f"exported {onnx_path} ({onnx_path.stat().st_size/1e6:.2f} MB)")
+    # T-233: the torch dynamo exporter may split weights into an external
+    # `.onnx.data` sidecar (ignored by git → broken on-device asset). Load
+    # with external data and re-save as ONE self-contained file, then assert
+    # the graph no longer references external data.
+    import onnx
+    exported = onnx.load(str(onnx_path))
+    onnx.save_model(exported, str(onnx_path), save_as_external_data=False)
+    data_sidecar = Path(str(onnx_path) + ".data")
+    if data_sidecar.exists():
+        data_sidecar.unlink()
+    raw_bytes = onnx_path.read_bytes()
+    if b".onnx.data" in raw_bytes:
+        raise RuntimeError("exported ONNX still references external .onnx.data")
+    if len(raw_bytes) < 1_000_000:
+        raise RuntimeError(f"exported ONNX unexpectedly small ({len(raw_bytes)} bytes)")
+    log(f"exported {onnx_path} ({onnx_path.stat().st_size/1e6:.2f} MB) single-file self-contained")
 
     # parity: torch vs exported ONNX on 10 eval crops
     ft_sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
