@@ -1026,7 +1026,8 @@ def main() -> None:
     blob = json.dumps(result, indent=1)
     Path(out_dir / "u2netp_worn_eval.json").write_text(blob)
     log(json.dumps(result)[:2000])
-    upload_artifact(blob)
+    if os.environ.get("NO_UPLOAD") != "1":
+        upload_artifact(blob)
     log("EVAL_B64:" + base64.b64encode(blob.encode()).decode())
 
 
