@@ -18,8 +18,12 @@ import { Directory, File, Paths } from "expo-file-system";
 import { errorText, log, logWarn } from "@/lib/pipeline-log";
 import { listGarments } from "./db";
 
-const GARMENTS = new Directory(Paths.document, "garments");
-const CUTOUTS = new Directory(Paths.document, "cutouts");
+// Lazy (per-call) like segment.ts cutoutDir(): expo-file-system is not
+// supported on web, and the router's static server-manifest bundle evaluates
+// module top-levels — `Paths.document` at module scope crashed the release
+// bundle (this.validatePath is not a function).
+const garmentsDir = () => new Directory(Paths.document, "garments");
+const cutoutsDir = () => new Directory(Paths.document, "cutouts");
 
 /**
  * Delete one garment's media files. Best-effort: missing files are the
@@ -27,7 +31,7 @@ const CUTOUTS = new Directory(Paths.document, "cutouts");
  * is success, not error.
  */
 export function deleteGarmentMedia(id: string): void {
-  const targets = [new File(GARMENTS, `${id}.jpg`), new File(CUTOUTS, `${id}.png`)];
+  const targets = [new File(garmentsDir(), `${id}.jpg`), new File(cutoutsDir(), `${id}.png`)];
   for (const target of targets) {
     try {
       if (target.exists) target.delete();
@@ -48,7 +52,7 @@ export async function sweepOrphanedMedia(): Promise<void> {
   try {
     const keep = new Set((await listGarments()).map((g) => g.id));
     let removed = 0;
-    for (const dir of [GARMENTS, CUTOUTS]) {
+    for (const dir of [garmentsDir(), cutoutsDir()]) {
       if (!dir.exists) continue;
       for (const entry of dir.list()) {
         if (!(entry instanceof File)) continue;
