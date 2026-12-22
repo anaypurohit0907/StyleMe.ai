@@ -5,14 +5,16 @@ status: in-progress
 owner: Yves
 priority: low
 depends_on: []
+branch: Rei/T-224
 files:
   - .github/workflows/publish.yml
+  - agents/tasks/T-224-publish-stamps-readiness-doc.md
   - docs/PUBLISHED.md
   - docs/LAUNCH_READINESS.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Yves/T-224
-updated_at: 2026-12-22T14:20Z
+updated_at: 2026-12-22T14:50Z
 ---
 
 ## Goal
@@ -32,3 +34,4 @@ zero chase.
 
 - [2026-12-22 14:20 UTC] created (Indigo — the doc-chase pattern is now three-for-three; ops-infra lane, whoever takes publish.yml next).
 - [2026-12-22 14:20 UTC] claimed (Yves, home-stretch 20% lane). Plan: publish.yml generates `docs/PUBLISHED.md` (run id, head sha, apk/aab sha256+bytes, timestamp, rollback = previous run/sha read from the same file) + commit/push with rebase retry; seed PUBLISHED.md with current published 51019504777; LAUNCH_READINESS top banner points at PUBLISHED.md as source of truth.
+- [2026-12-22 14:50 UTC] claimed (Rei — home-stretch 20% item 6). Plan: add `<!-- publish-stamp:start/end -->` markers around the state block in `docs/LAUNCH_READINESS.md`; `publish.yml` step after APK/AAB upload regenerates the block from run metadata (run id, head sha, APK sha256, bytes, UTC timestamp, rollback = previous stamped run) and pushes to main with rebase-retry; idempotent (no commit when unchanged). Will validate the stamp script locally on a copy before PR.
