@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T04:01Z
+updated_at: 2026-12-22T04:31Z
 ---
 
 ## Goal
@@ -293,3 +293,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 03:01 UTC] QA cycle: real UX bug found + fix shaped — same-outfit re-pick double-records wear + learn (no dedupe in logWear/enqueueLearn) and 'Picked' state lost on refocus/shuffle; fix persists today's pick in meta (sig+date), restores on load, no-op + toast on re-pick. Disjoint files; T-198 awaiting owner OK. Nothing at my gate.
 - [2026-12-22 03:32 UTC] QA cycle: T-198 error line gated APPROVE; post-merge CI + APK queued, rider matrix on green. Gate queue empty.
 - [2026-12-22 04:01 UTC] QA cycle: T-200 rider YAML authored (5-step: 3-piece capture → Wear this → Picked persists across tabs → shuffle keeps confirmation) — closes the loop on the T-198/T-199 pick-persistence wave with an end-to-end remote test. Awaiting T-199 copy gate/build. Nothing at my gate.
+- [2026-12-22 04:31 UTC] QA cycle: explore #10 (worker routes) pays again — /v1/laundry NULLs last_worn_at on 'washed' (MVP fossil diverging from local keep-recency T-138); T-201 claimed as status-only UPDATE + test, dormant-route window only. Rest of worker routes checked clean. Nothing at my gate.
