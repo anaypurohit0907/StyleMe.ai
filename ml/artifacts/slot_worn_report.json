@@ -1,30 +1,30 @@
 {
- "worn_acc": 0.728,
+ "worn_acc": 0.882,
  "worn_recall": {
-  "top": 71.3,
-  "bottom": 71.7,
-  "dress": 71.7,
-  "outerwear": 79.0,
-  "shoes": 93.0,
-  "accessory": 50.0
+  "top": 72.7,
+  "bottom": 92.2,
+  "dress": 90.9,
+  "outerwear": 82.8,
+  "shoes": 96.7,
+  "accessory": 84.3
  },
- "fpi_acc": 0.867,
+ "fpi_acc": 0.979,
  "fpi_recall": {
-  "top": 88.0,
-  "bottom": 90.0,
-  "dress": 53.1,
-  "outerwear": 75.0,
-  "shoes": 99.0,
-  "accessory": 87.0
+  "top": 97.6,
+  "bottom": 98.9,
+  "dress": 91.7,
+  "outerwear": 55.0,
+  "shoes": 99.6,
+  "accessory": 98.0
  },
  "baseline": {
   "worn_head_acc": 0.324,
   "worn_zero_shot": 0.589,
   "fpi_head_acc": 0.955
  },
- "n_train": 4800,
- "n_worn_val": 1800,
- "n_fpi_val": 916,
+ "n_train": 63637,
+ "n_worn_val": 12337,
+ "n_fpi_val": 4048,
  "seed": 0,
- "epochs": 1
+ "epochs": 4
 }
