@@ -1,7 +1,7 @@
 ---
 id: T-214
 title: Cutout model fails on non-white backgrounds — works on white, fails everywhere else
-status: review
+status: done
 owner: Rei
 priority: critical
 depends_on: []
@@ -17,7 +17,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-214
-updated_at: 2026-12-22T20:10Z
+updated_at: 2026-12-22T23:40Z
 ---
 
 ## Goal
@@ -69,3 +69,4 @@ This is the **known domain weakness** — u2netp is generic salient-object detec
 - [2026-12-22 14:35 UTC] Rei: **matrix on APK `51060443535` — t214-cutout-textured FAILED_AI_STEP** (`51080348499`, 4m46s — quick failure, not timeout class) alongside t209 (`51075505997`); both are the MaskEditor flow. Note t177 PASSED on the same APK including its step 2 (expand Edit tags → collapse Done editing), so a generic 'expanding Edit tags crashes' read is incomplete — failures cluster on deeper interaction (chip taps/scroll/color modal) plus both MaskEditor riders. T-214 stays review pending a green t214 rider on a clean post-T-222 APK; no rider/asset change until step-level detail shows whether it's a real mask-path MaskEditor regression or verifier/rider mismatch.
 - [2026-12-22 19:50 UTC] Rei: **T-214 asset issue (T-232/T-233):** the shipped 645KB `u2netp.onnx` referenced external `.onnx.data` (ignored by git → on-device ORT load failed → full-photo fallback; explains t209/t214 rider fails on new-model APKs). T-232 hotfix reverted the asset to the old self-contained 4.4MB model; T-233 (mine, critical) retrains/re-exports the street fine-tune as a single self-contained ONNX (export internalization fix on `Rei/T-233`, T4 run started). T-214 stays review until T-233 lands + t209/t214 riders PASS on its APK.
 - [2026-12-22 20:10 UTC] Rei: **T-233 PR #111 up** — single-file 5.13MB u2netp street cutout (raw 0.7074 / clean 0.9590, parity 3.5e-5, standalone verified, no external refs). T-214 stays review until PR #111 merges + t209/t214 riders PASS on its APK.
+- [2026-12-22 23:40 UTC] Rei: **CLOSED — DONE.** Street-cutout fine-tune shipped end-to-end and validated on device: single-file self-contained 5.13MB `u2netp.onnx` (T-233 re-export, PR #111 merged `45016b18`; 249 inits/0 external, standalone ORT verified) with T-088 holdout raw **0.7074** vs 0.4630 baseline (+0.244; median 0.8169; ≥0.7 68.1%) and clean **0.9590** (0.9514; ≥0.7 99.6%), parity 3.5e-5, gate GO. Recovery arc: T-232 reverted the split external-data export (gitignored `.onnx.data` → on-device load failed); T-233 internalized external data + retrained; android.yml self-contained ONNX assert added. Honest fallback UX + fallback-editable editor (T-209/T-214) live. Test Lab: `t214-cutout-textured` PASS on RC APK `51161004807` (`51180364672`); **full 8/8 rider matrix PASS** on `51161004807` (e76a914; t165/t166/t175/t177/t199/t209/t210/t214); published `apk-latest` run `51161004807` sha256 `6210591b…`, 210,122,678 B (auto-stamped `docs/PUBLISHED.md`).
