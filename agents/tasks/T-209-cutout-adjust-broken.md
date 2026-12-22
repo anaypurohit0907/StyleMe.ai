@@ -44,3 +44,4 @@ Anay: "make it a bit bigger so its easier to click" — increase the Peek button
 - User can paint-to-add and erase-to-remove on the cutout mask on a real device
 - Peek button is ≥48px
 - Test Lab rider exercises the paint/erase path
+- [2026-12-22 06:45 UTC] **MERGED PR #74** (`e7668669`) — all checks green incl. arm64; `tests/t209-cutout-adjust.yaml` rider running on APK `50989729958` (`50993236702`); new main APK `50993182953` on `272f38ff` includes T-209 + T-207 + T-210 + T-211.
