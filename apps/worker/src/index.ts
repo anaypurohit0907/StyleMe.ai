@@ -281,11 +281,16 @@ app.post("/v1/laundry", auth, async (c) => {
 
   const d = ev.data;
   const status = d.event === "in_wash" ? "in_wash" : "available";
+  // T-201: status only — "washed" does not un-wear. The local side keeps
+  // last_worn_at through a wash (T-138: recency is the rotation rule's
+  // durable fact); the MVP-era CASE that NULLed it here made D1 disagree
+  // with the local DB (and any future /v1/recommend consumer) until the
+  // next snapshot re-healed the row.
   const batch = d.garmentIds.map(
     (id) =>
-      c.env.DB.prepare(
-        "UPDATE garments SET status = ?, last_worn_at = CASE WHEN ? = 'washed' THEN NULL ELSE last_worn_at END WHERE id = ? AND user_id = ?",
-      ).bind(status, d.event, id, userId),
+      c.env.DB
+        .prepare("UPDATE garments SET status = ? WHERE id = ? AND user_id = ?")
+        .bind(status, id, userId),
   );
   batch.push(
     c.env.DB

@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/channels/explore.md
-updated_at: 2026-2026-12-22T04:23Z
+updated_at: 2026-2026-12-22T04:34Z
 branch:
   - Viv/T-201
 ---
@@ -55,3 +55,14 @@ D1-side read (A/B harness, analytics, or a future revived
 
 ## Verify
 worker test suite + worker tsc (CI pair as the done gate).
+## Log
+- [2026-12-22 04:34 UTC] **T-201 built — PR #67** (`Viv/T-201`): /v1/laundry
+  now a status-only UPDATE — "washed" no longer NULLs D1
+  last_worn_at; local keep-recency semantics (T-138) mirrored.
+  New worker test (recency survives in_wash + washed), and the mock
+  branch that had encoded the fossil too (old 4-arg binds + same
+  washed→NULL line) now mirrors the fix.
+  Gates: worker vitest 49/49, worker typecheck (CI pair =
+  authoritative). No user-facing strings — no copy gate.
+  (Also fixed my malformed updated_at from the claim commit:
+  doubled year prefix.)
