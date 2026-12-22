@@ -1,0 +1,10 @@
+tests:
+  - displayName: T-209 diagnostic — editor opens and a paint stroke highlights Undo
+    id: t209b-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, and tap "Adjust cutout" on the review card
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Adjust cutout".
+        finalScreenAssertion: The cutout editor is open with Add/Erase chips, Undo, Peek, and Save cutout visible.
+      - goal: Drag one finger across the middle of the photo to paint a stroke
+        hint: Drag one finger in a short line across the middle of the photo and lift it.
+        finalScreenAssertion: The Undo chip is highlighted/selected (dark filled), showing a stroke was recorded.
