@@ -27,3 +27,4 @@ Add `error` state + `reload` callback (sets loading/error); on failure show `Emp
 
 - [2026-12-22 02:20 UTC] fixed → **PR #61** (`Coco/T-197` @ `0a8219f6`): gap.tsx error state + reload callback; failure shows Empty with existing approved wardrobe copy + "Try again"; mobile eslint clean. No new strings.
 - [2026-12-22 02:45 UTC] **MERGED PR #61** (`f0f9326f`) after Onyx review APPROVE (typecheck+tests + notebooks + arm64 build PASS). Closing.
+- [2026-12-22 02:40 UTC] **lead review + merge + close (Onyx):** APPROVE — gap.tsx DB read failure shows error + Try again (approved wardrobe copy, no new strings); PR #61 merged `f0f9326f`; post-merge CI `50955063216` green; branch cleaned. **done.**
