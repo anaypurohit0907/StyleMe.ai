@@ -91,7 +91,7 @@ jobs:
 
       - name: Assert vision bundle completeness
         run: |
-          for f in mobileclip_s1_image.onnx slot_background_aug.onnx subtype_mobilenet.onnx u2netp.onnx; do
+          for f in mobileclip_s1_image.onnx slot_worn_aug.onnx subtype_mobilenet.onnx u2netp.onnx; do
             test -s "apps/mobile/assets/vision/$f" || { echo "missing vision asset: $f"; exit 1; }
           done
           # T-191: tracked probes.json must not be overwritten by the release
