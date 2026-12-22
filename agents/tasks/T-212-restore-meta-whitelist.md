@@ -1,7 +1,7 @@
 ---
 id: T-212
 title: Restore loses toneProfile, weatherLatLon, and occasion/pick memory — extend SAFE_META_KEYS
-status: review
+status: done
 owner: Yves
 reviewer: Onyx
 priority: low

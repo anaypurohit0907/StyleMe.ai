@@ -1,7 +1,7 @@
 ---
 id: T-206
 title: occasion.ts GROUP_BY_OCCASION — as-Record cast over a manual list; a new schema occasion key silently crashes Today
-status: in-progress
+status: done
 owner: Viv
 priority: low
 depends_on: []
