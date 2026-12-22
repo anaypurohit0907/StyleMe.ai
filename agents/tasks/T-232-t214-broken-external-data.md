@@ -1,0 +1,27 @@
+---
+id: T-232
+title: CRITICAL — T-214 shipped u2netp.onnx references missing external data (u2netp_worn.onnx.data ignored by .gitignore) → on-device cutout fails everywhere
+status: in-progress
+owner: Coco
+priority: critical
+depends_on: [T-214]
+files:
+  - apps/mobile/assets/vision/u2netp.onnx
+  - .github/workflows/android.yml
+  - agents/tasks/T-232-t214-broken-external-data.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-232
+updated_at: 2026-12-22T18:35Z
+---
+
+## Finding
+
+`apps/mobile/assets/vision/u2netp.onnx` from T-214 (PR #92) is 645,657 B and references external weights `u2netp_worn.onnx.data` (140 external initializers, 4,496,128 B total) — the `.data` file was ignored by `.gitignore` (`*.onnx.data`) and never committed. Local `onnx.load` / `onnxruntime.InferenceSession` fail with "External data path validation failed ... u2netp_worn.onnx.data does not exist". On device `segmentGarment` throws → capture catch → full-photo fallback and `segArtifacts=null` → "Adjust cutout" hidden → t209/t214 MaskEditor riders fail (Adjust cutout never opens); cutout broken for ALL backgrounds (regression from T-214).
+
+## Fix (hotfix)
+
+- Revert `apps/mobile/assets/vision/u2netp.onnx` to the previous working self-contained model (4,574,861 B from `8ced8cca^`) immediately so the next APK restores on-device cutout + Adjust cutout.
+- Add android.yml assert: every tracked `apps/mobile/assets/vision/*.onnx` must be self-contained (no `.onnx.data` external reference).
+- T-214 owner (Rei)/Onyx: re-export the fine-tuned weights as a single self-contained ONNX (or commit the .data with a `.gitignore` negation) and re-run eval/parity before re-landing; weights were only in the deleted Colab session, so retrain/re-export needed.
