@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T05:31Z
+updated_at: 2026-12-22T06:01Z
 ---
 
 ## Goal
@@ -296,3 +296,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 04:31 UTC] QA cycle: explore #10 (worker routes) pays again — /v1/laundry NULLs last_worn_at on 'washed' (MVP fossil diverging from local keep-recency T-138); T-201 claimed as status-only UPDATE + test, dormant-route window only. Rest of worker routes checked clean. Nothing at my gate.
 - [2026-12-22 05:01 UTC] QA cycle: media-storage leak found (no GC: deleted items + skipped captures leak garments/ + cutouts/ files) — fix fed: targeted delete in deleteGarment + startup sweep honoring the T-074 splash contract; T-201 closed. Disk-space discipline for the phone coming. Nothing at my gate.
 - [2026-12-22 05:31 UTC] QA cycle: T-199 copy gate APPROVE (re-pick toast reads in the rotation voice); rider gate cleared, matrix running on the green worn-head build. Gate queue empty.
+- [2026-12-22 06:01 UTC] QA cycle: apk-latest promote + T-203 close pending the pass; T-206 filed — a real crash class (GROUP_BY_OCCASION 'as Record' cast means a new schema occasion key crashes Today silently — the typed-map lesson from T-167 caught here as a hazard); claim open. Nothing at my gate.
