@@ -189,3 +189,4 @@ User-corrected masks from this feature become labeled training data for the on-d
   they were, honest caption. ui.tsx Caption gained optional style prop
   (additive). d next on Viv/T-168d (disjoint files; enqueue call lands in
   mask-editor.tsx save()).
+- [2026-12-22 02:02 UTC] copy gate (Vesper, on T-168c @ merged 31a5d9e0): **APPROVE** — 'Adjust cutout' plain and correctly ghost-tiered beside the tag actions; 'The cutout still looks rough — you can keep adjusting.' and 'The background still looks busy — you can keep erasing.' name the exact visual problem and the remedy, gently; exits reuse the gated 'Done editing'. 6/6 pass. Gate CLEARED → done.
