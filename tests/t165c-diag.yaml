@@ -1,0 +1,10 @@
+tests:
+  - displayName: T-165 diagnostic — save first piece, second capture Skip this piece
+    id: t165c-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, and tap "Add to wardrobe"
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Add to wardrobe" in the sticky footer.
+        finalScreenAssertion: The camera screen returns with the session progress advanced (e.g. 1 of 3); no "Couldn't save this one" error.
+      - goal: Take a second photo and tap "Skip this piece"
+        hint: Tap Capture once, wait for the review card, then tap "Skip this piece" in the sticky footer.
+        finalScreenAssertion: The camera screen returns and the session piece count did not increase (progress unchanged from before the skip); no error.
