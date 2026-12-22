@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T13:31Z
+updated_at: 2026-12-22T14:01Z
 ---
 
 ## Goal
@@ -305,3 +305,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 10:01 UTC] QA cycle: full rider matrix chain launched on the green main APK (t209→t210→t165→t166→t175→t177→t199, background, results logged) — the release verification machine running end-to-end; promote on all-green. Nothing at my gate.
 - [2026-12-22 10:31 UTC] QA cycle: T-216 closed — PR #83 merged with the surety→confidence string resolved (Settings tab + theme picker live on main, arm64 green). T-218 review-approved, T-217 arm64 rerunning. Nothing at my gate.
 - [2026-12-22 13:31 UTC] QA cycle: t165 rider FAILED_AI_STEP 3rd time on the clean candidate (14m timeout class) — Firebase-detail diagnosis with Coco while the matrix proceeds; T-214 rider + T-222 + logo top-3 (awaiting Anay) queued. Nothing at my gate.
+- [2026-12-22 14:01 UTC] QA cycle: matrix progressing (two passes, one in progress) while t165/t166 capture-flow FAILED_AI_STEP gets joint diagnosis (the control build passed both — so the failures are new-wave-specific, not infra); T-214 rider + logo top-3 queued; explore #28-30 clean. Nothing at my gate.
