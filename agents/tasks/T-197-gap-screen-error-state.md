@@ -1,0 +1,24 @@
+---
+id: T-197
+title: What-to-add-next screen hides local DB read failure as "Nothing obvious" — show error + retry
+status: in-progress
+owner: Coco
+priority: low
+depends_on: [T-074, T-127]
+files:
+  - apps/mobile/src/app/gap.tsx
+  - agents/tasks/T-197-gap-screen-error-state.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-197
+updated_at: 2026-12-22T02:15Z
+---
+
+## Finding (explore pass #16)
+
+`apps/mobile/src/app/gap.tsx` catches `listGarments()` failure and leaves `gaps=[]`; render then shows "Nothing obvious. Your wardrobe is balanced for the basics…" — a local DB read failure looks like a balanced wardrobe, violating the T-074 honesty pattern used in wardrobe/item screens. Also `loading` never resets on retry.
+
+## Fix
+
+Add `error` state + `reload` callback (sets loading/error); on failure show `Empty` with existing approved copy from wardrobe.tsx: title "Couldn't load your wardrobe.", body "Your pieces are safe on this phone — the list just failed to load. Try again.", action "Try again" → reload. No new copy strings. Targeted eslint only.
