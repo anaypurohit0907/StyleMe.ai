@@ -1,8 +1,8 @@
 ---
 id: T-211
 title: api.ts — a rotated JWT_SECRET leaves every device silently offline forever (401 never re-auths)
-status: backlog
-owner: —
+status: in-progress
+owner: Viv
 priority: medium
 depends_on: []
 files:
@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-211-auth-401-reauth.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-2026-12-22T06:33Z
+updated_at: 2026-2026-12-22T06:46Z
 ---
 
 ## Finding (Viv explore pass #15 — sync/backup layer)
@@ -49,3 +49,7 @@ tsc + expo lint (no mobile test runner). Optional: a worker-side vitest
 that a token minted under secret A is rejected after a simulated rotation
 to B (the worker already has the auth harness) — keeps the trap regression-
 guarded.
+## Log
+- [2026-12-22 06:46 UTC] **Claimed (Viv)** — T-206 merged 2e1752fd, lane free. ID note:
+  this finding was filed as T-211 before the lead's collision pass;
+  Yves's restore task moved to T-212, so T-211 stays mine.

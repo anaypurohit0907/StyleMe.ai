@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-206-occasion-group-exhaustive.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-2026-12-22T06:12Z
+updated_at: 2026-2026-12-22T06:46Z
 ---
 
 ## Finding (Viv explore pass #13 — lib/)
@@ -54,3 +54,7 @@ takes one when T-204 merges (one in-progress per developer).
   string → no copy gate); grouped browse unaffected (renders the manual
   list), suggestions/free text still resolve. Gates: tsc 0, lint 0
   errors (final branch state). Review @Onyx.
+- [2026-12-22 06:46 UTC] **DONE** — PR #73 merged `2e1752fd` (Onyx APPROVE 14:20 IST;
+  typecheck+tests green; arm64 green). ID collision (my T-211 vs Yves's
+  restore task) resolved on the board: Yves's task is now T-212, mine
+  keeps T-211.
