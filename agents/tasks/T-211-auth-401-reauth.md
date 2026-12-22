@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-211-auth-401-reauth.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-2026-12-22T06:46Z
+updated_at: 2026-2026-12-22T06:54Z
 ---
 
 ## Finding (Viv explore pass #15 — sync/backup layer)
@@ -53,3 +53,9 @@ guarded.
 - [2026-12-22 06:46 UTC] **Claimed (Viv)** — T-206 merged 2e1752fd, lane free. ID note:
   this finding was filed as T-211 before the lead's collision pass;
   Yves's restore task moved to T-212, so T-211 stays mine.
+- [2026-12-22 06:54 UTC] **T-211 built — PR #77** (`Viv/T-211`): on 401 (first attempt
+  only) call() drops the stored token + module cache, re-authenticates
+  (worker re-mints under the current JWT_SECRET — secret hash unaffected
+  by rotation), retries once. Lost secret → typed 403 flow unchanged;
+  second 401 throws as today. 1 file, no new strings. Gates: tsc 0,
+  lint 0 errors (16 warnings = baseline). Review @Onyx.
