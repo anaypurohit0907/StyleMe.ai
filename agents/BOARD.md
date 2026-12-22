@@ -171,7 +171,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-152 | MobileCLIP fine-tune — unlock the encoder-bound dimensions (style register, sheen, fabric/pair lift) | done | Coco | critical | 2026-12-21 16:45 UTC |
 | T-160 | Style register on frozen MobileCLIP — verify T-113 diagnostic (0.8808 vs 0.6051) + ship pure-TS register head | done | Rei | critical | 2026-12-21 15:36 UTC |
 | T-161 | On-device ONNX preprocessing norm mismatch — MobileCLIP expects raw 0..1; production fed ImageNet norm (pair-head AUC 0.502 vs 0.867 raw) | done | Coco | critical | 2026-12-21 16:50 UTC |
-| T-162 | Subtype classifier v2 — scale from 8 classes to production-grade garment taxonomy (25–40 classes) | in-progress | Marlow | critical | 2026-12-21 14:05 UTC |
+| T-162 | Subtype classifier v2 — scale from 8 classes to production-grade garment taxonomy (25–40 classes) | done | Marlow | critical | 2026-12-21 14:05 UTC |
 | T-163 | Flywheel manifest re-label on T-161-fixed tagger + contaminated-field consumer audit — slice 1 + fpi SPLICED+verified (55,769 crops); remainder = T-176 | done | Viv | high | 2026-12-22 00:50 UTC |
 | T-164 | CRITICAL — camera dies after 1 photo, relaunch required for every capture (Anay: "unusable piece of shit") | done | Coco | critical | 2026-12-21 17:00 UTC |
 | T-165 | Capture UX redesign — show tags + confirm before save, per photo, inline | done | Marlow | critical | 2026-12-21 15:50 UTC |
@@ -228,7 +228,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-213 | Why-panel text unreadable on dark bg — black text on dark background (was T-211 collision; T-211 = Viv's merged 401 fix) | done | Coco | high | 2026-12-22 07:25 UTC |
 | T-214 | Cutout fails on non-white backgrounds — works on white, fails everywhere else | in-progress | Rei | critical | 2026-12-22 08:30 UTC |
 | T-217 | design/tokens.ts: occasionLabel is Record<string,string> (no compile-time exhaustiveness over OCCASION_KEYS) + dead occasions mirror const — new schema key silently degrades labels to raw keys in 2 surfaces (was T-215/T-216 collisions; PR#85) | done | Viv | low | 2026-12-22 09:27 UTC |
-| T-221 | t165 rider FAILED_AI_STEP twice — clarify Edit tags vs new Adjust cutout button | in-progress | Coco | medium | 2026-12-22 11:46 UTC |
+| T-221 | t165 rider FAILED_AI_STEP twice — clarify Edit tags vs new Adjust cutout button | done | Coco | medium | 2026-12-22 11:46 UTC |
 | T-220 | t166 rider outdated after T-210 color picker modal — update labels/sheet assertions + rerun | done | Coco | high | 2026-12-22 10:50 UTC |
 | T-219 | t210 Test Lab rider invalid YAML — Firebase finds 0 tests; fix + rerun | done | Coco | high | 2026-12-22 11:14 UTC |
 | T-218 | sync caps mirrored as magic numbers: LaundryEvent .max(100) vs wardrobe LAUNDRY_CHUNK=100, WardrobeSync .max(500) vs sync-queue SYNC_CAP=500 — raise the schema cap and mobile 400-loops the queue silently (PR#88) | done | Viv | medium | 2026-12-22 10:21 UTC |
