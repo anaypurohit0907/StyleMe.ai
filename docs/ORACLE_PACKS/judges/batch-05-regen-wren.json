@@ -1,0 +1,20 @@
+{
+  "judge": "Wren",
+  "batch": 5,
+  "regen": true,
+  "thumbsDown": [10, 26, 28, 30, 31, 58, 60],
+  "borderline": [3, 18, 24],
+  "reasons": {
+    "10": "black f4 velvet dress + black f3 sneakers at errands 20° — F-O6 dressy dress + casual sneakers",
+    "26": "black f3 sandals + black leather jacket at office 2° — sandals in freezing weather, cold-shoe mismatch",
+    "28": "pink silk f3 dress + white f2 sneakers at office 30° — F-O6 sneakers under a dressy dress at office (batch-04 #2/#5 class)",
+    "30": "white linen blouse + cream linen shorts at casual 10° — heatwave items at cold temp with NO least-bad marker",
+    "31": "cream linen dress + tan sandals at casual 10° — same cold-mismatch class",
+    "58": "pink f2 + green f2 at casual 14°, NOT least-bad — F-O4 loud complement clash",
+    "60": "teal f3 + red f3 at date 22°, NOT least-bad — F-O4 complement clash",
+    "3": "white f4 silk blouse + black f3 sneakers at office 30° — F-O6 edge; modern office sneaker tolerance is real but the gap is f4-to-f3",
+    "18": "blue denim jacket + blue jeans — denim-on-denim (Canadian tuxedo); the task names texture-mixing as a future rule",
+    "24": "blue denim jacket + blue jeans at beach 16° — cold beach makes layers OK but the double-denim persists"
+  },
+  "notes": "Re-rate on regenerated batch-05 (62 rows, post-T-226 heat×fabric). My pre-T-226 rating had 11 down; the T-226 consumer fixes 6 of them (cold-snap office-30° now least-bad; tailored office-30° now light fabrics). Remaining 7 downs are the persistent classes: F-O6 sneakers-under-dressy at non-gym contexts (#10/#28 + edge #3), cold-sandals (#26), heatwave-at-cold with NO least-bad marker (#30/#31), and the F-O4 complement pairs (#58/#60 — recurring across batches 03/04/05, the most stable failure family). Notable T-226 WIN: office-30° rows in the Tailored archetype now show silk/cotton instead of wool/velvet — the fabric-weight consumer is routing heavy fabrics away from hot contexts correctly. The heatwave archetype still needs a least-bad marker on cold-context rows (#30/#31) — the engine picks the wardrobe's lightest items at 10° without acknowledging the cold mismatch."
+}
