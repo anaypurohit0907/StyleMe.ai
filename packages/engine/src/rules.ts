@@ -408,8 +408,8 @@ const HEAT_HEAVY_FABRICS: ReadonlySet<FabricClass> = new Set<FabricClass>([
  * while knit/wool/velvet accessories (scarf) count. `__none__` and
  * sub-floor reads are ignored.
  */
-export function heatFabricMismatch(items: Garment[], tempC: number): number {
-  if (tempC < 26) return 0;
+export function heatFabricMismatch(items: Garment[], tempC?: number): number {
+  if (tempC === undefined || tempC < 26) return 0;
   let n = 0;
   for (const g of items) {
     const f = g.attrs.fabric;
