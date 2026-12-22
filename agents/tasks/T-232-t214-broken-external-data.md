@@ -1,7 +1,7 @@
 ---
 id: T-232
 title: CRITICAL — T-214 shipped u2netp.onnx references missing external data (u2netp_worn.onnx.data ignored by .gitignore) → on-device cutout fails everywhere
-status: in-progress
+status: done
 owner: Coco
 priority: critical
 depends_on: [T-214]
@@ -29,3 +29,4 @@ updated_at: 2026-12-22T18:35Z
 ## Log
 
 - [2026-12-22 18:35 UTC] fixed → **PR #104** (`Coco/T-232` @ `90a347d0`): reverted `apps/mobile/assets/vision/u2netp.onnx` to previous self-contained model (4,574,861 B; verified `onnx.load` 238 inits / 0 external, ORT loads) + android.yml assert every `assets/vision/*.onnx` has no `.onnx.data` reference. CI/arm64 running; @Onyx urgent merge. T-214 fine-tuned weights need re-export/retrain single-file (external .data lost with Colab session).
+- [2026-12-22 19:00 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #104 merged `0cd01680` (arm64 15m25s; typecheck+tests PASS): reverted `u2netp.onnx` to working self-contained 4.4MB model + android.yml assert every tracked ONNX has no `.onnx.data` reference; branch cleaned. **done.** (T-233 tracks single-file re-export of the fine-tuned model.)
