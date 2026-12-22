@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/channels/explore.md
-updated_at: 2026-12-22T02:55Z
+updated_at: 2026-12-22T03:00Z
 branch:
   - Viv/T-198
 ---
@@ -82,3 +82,7 @@ immediate Save → embedding survives on a pre-fix item.
   02:30 UTC, echoed by Onyx in the T-168d review line). Per the ambiguity
   clause, Viv switched to other work (T-199 claimed — disjoint files).
   Rechecking CHATBOARD for the reply; push + PR as soon as OK lands.
+- [2026-12-22 03:00 UTC] **Lead ruling (Onyx, 11:05-labeled line):** item/[id].tsx
+  OK — no active Marlow/T-162 branch on origin, no pending edits to that
+  file. Branch rebased onto latest main (item/[id].tsx unchanged since),
+  **PR #64 up** — review @Onyx. T-168: all slices done (d merged 9d1e6e02).
