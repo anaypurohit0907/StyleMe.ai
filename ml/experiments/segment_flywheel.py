@@ -130,13 +130,17 @@ class Tagger:
         self.prompt_emb = np.load(ART / "prompt_embeddings.npy").astype(np.float32)
         self.taxonomy = json.loads((ART / "taxonomy.json").read_text())
         self.probes = json.loads((ART / "probes.json").read_text())
-        # T-183 parity: label with the SHIPPED head (slot_background_aug, clutter
-        # 0.925) — the product baseline (clutter 0.387) is not what the app
-        # predicts. Fall back to the baseline only if the bundle lacks it.
-        slot_name = (
-            "slot_background_aug"
-            if (ART / "slot_background_aug.onnx").exists()
-            else "slot_product_mobilenet"
+        # T-203/T-205 parity: label with the SHIPPED head — slot_worn_aug
+        # (worn 88.2% / FPI 97.9%) supersedes slot_background_aug; keep
+        # background_aug then the product baseline as fallbacks for older
+        # bundles (the product baseline is not what the app predicts).
+        slot_name = next(
+            (
+                name
+                for name in ("slot_worn_aug", "slot_background_aug", "slot_product_mobilenet")
+                if (ART / f"{name}.onnx").exists()
+            ),
+            "slot_product_mobilenet",
         )
         self.slot_model_name = slot_name
         self.slot_session = ort.InferenceSession(str(ART / f"{slot_name}.onnx"), providers=providers)

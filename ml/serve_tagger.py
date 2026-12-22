@@ -37,12 +37,16 @@ prompt_emb = np.load(ART / "prompt_embeddings.npy").astype(np.float32)
 taxonomy = json.loads((ART / "taxonomy.json").read_text())
 probes = json.loads((ART / "probes.json").read_text())
 subtype_session = ort.InferenceSession(str(ART / "subtype_mobilenet.onnx"), providers=["CPUExecutionProvider"])
-# T-183 parity: match the shipped app head (slot_background_aug); fall back to
-# the product baseline only if the artifact is absent.
-_SLOT_NAME = (
-    "slot_background_aug"
-    if (ART / "slot_background_aug.onnx").exists()
-    else "slot_product_mobilenet"
+# T-203/T-205 parity: match the shipped app head — slot_worn_aug (worn 88.2% /
+# FPI 97.9%) supersedes slot_background_aug; keep background_aug then the
+# product baseline as fallbacks for older bundles.
+_SLOT_NAME = next(
+    (
+        name
+        for name in ("slot_worn_aug", "slot_background_aug", "slot_product_mobilenet")
+        if (ART / f"{name}.onnx").exists()
+    ),
+    "slot_product_mobilenet",
 )
 slot_session = ort.InferenceSession(str(ART / f"{_SLOT_NAME}.onnx"), providers=["CPUExecutionProvider"])
 slot_meta = json.loads((ART / f"{_SLOT_NAME}.json").read_text())
