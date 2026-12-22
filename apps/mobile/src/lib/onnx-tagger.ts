@@ -525,6 +525,8 @@ async function decode(uri: string): Promise<RgbaImage> {
 
 class OnnxTagger implements VisionTagger {
   readonly name = "mobileclip-s1-onnx";
+  /** T-207: true when the main model failed to load and tag() fell back to mock. */
+  degraded = false;
   private session: Promise<import("onnxruntime-react-native").InferenceSession> | null = null;
   private subtypeSession: Promise<import("onnxruntime-react-native").InferenceSession> | null = null;
   private slotSession: Promise<import("onnxruntime-react-native").InferenceSession> | null = null;
@@ -539,8 +541,15 @@ class OnnxTagger implements VisionTagger {
         const asset = Asset.fromModule(require("../../assets/vision/mobileclip_s1_image.onnx"));
         await asset.downloadAsync();
         const path = (asset.localUri ?? asset.uri).replace(/^file:\/\//, "");
-        return ort().InferenceSession.create(path, { executionProviders: ["cpu"] });
-      })();
+        const created = await ort().InferenceSession.create(path, { executionProviders: ["cpu"] });
+        this.degraded = false;
+        return created;
+      })().catch((err: unknown) => {
+        // T-207: never cache a rejected session promise — the next tag() retries.
+        this.session = null;
+        this.degraded = true;
+        throw err;
+      });
     }
     return this.session;
   }
@@ -552,7 +561,10 @@ class OnnxTagger implements VisionTagger {
         await asset.downloadAsync();
         const path = (asset.localUri ?? asset.uri).replace(/^file:\/\//, "");
         return ort().InferenceSession.create(path, { executionProviders: ["cpu"] });
-      })();
+      })().catch((err: unknown) => {
+        this.subtypeSession = null;
+        throw err;
+      });
     }
     return this.subtypeSession;
   }
@@ -564,7 +576,10 @@ class OnnxTagger implements VisionTagger {
         await asset.downloadAsync();
         const path = (asset.localUri ?? asset.uri).replace(/^file:\/\//, "");
         return ort().InferenceSession.create(path, { executionProviders: ["cpu"] });
-      })();
+      })().catch((err: unknown) => {
+        this.slotSession = null;
+        throw err;
+      });
     }
     return this.slotSession;
   }

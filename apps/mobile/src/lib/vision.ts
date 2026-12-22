@@ -28,6 +28,8 @@ export interface VisionTagger {
   /** Optional confidence-aware path for the camera-first gate (T-072). */
   tagWithConfidence?(uri: string): Promise<TaggedGarment>;
   readonly name: string;
+  /** T-207: true when the real model failed to load and tag() is on mock fallback. */
+  readonly degraded?: boolean;
 }
 
 const SLOTS = ["top", "bottom", "dress", "shoes", "outerwear", "accessory"] as const;
@@ -128,6 +130,12 @@ function serializeTagger(inner: VisionTagger): VisionTagger {
     },
     enumerable: true,
   });
+  Object.defineProperty(wrapped, "degraded", {
+    get() {
+      return Boolean((inner as { degraded?: boolean }).degraded);
+    },
+    enumerable: true,
+  });
   return wrapped;
 }
 
@@ -140,4 +148,9 @@ export function setVisionTagger(t: VisionTagger): void {
 
 export function getVisionTagger(): VisionTagger {
   return active;
+}
+
+/** T-207: honest model status for the DNA screen (name + mock-fallback flag). */
+export function getTaggerHealth(): { name: string; degraded: boolean } {
+  return { name: active.name, degraded: Boolean(active.degraded) };
 }

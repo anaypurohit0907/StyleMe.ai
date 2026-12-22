@@ -19,7 +19,7 @@ import { enqueueLearningReset } from "@/lib/sync-queue";
 import { useToneProfile, voice } from "@/lib/tone";
 import { applyCorrections } from "@styleme/schema/corrections";
 import { bumpFunnel, getFunnel, getGarment, listGarments, metaGet, metaSet, upsertGarment, type FunnelEvent } from "@/lib/db";
-import { getVisionTagger } from "@/lib/vision";
+import { getTaggerHealth, getVisionTagger, setVisionTagger } from "@/lib/vision";
 import { segmentGarment } from "@/lib/segment";
 import { errorText, log, logError, withTimeout } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
@@ -104,10 +104,25 @@ export default function DNA() {
   const [cityBusy, setCityBusy] = useState(false);
   const [cityNote, setCityNote] = useState("");
   const [hasGarments, setHasGarments] = useState(false);
+  // T-207: show the real tagging model status (and a retry when it fell back).
+  const [taggerHealth, setTaggerHealth] = useState(() => getTaggerHealth());
   const cancelRef = useRef(false);
+
+  function retryTagger() {
+    if (process.env.EXPO_PUBLIC_VISION !== "onnx") return;
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { createOnnxTagger } = require("@/lib/onnx-tagger") as typeof import("@/lib/onnx-tagger");
+      setVisionTagger(createOnnxTagger());
+    } catch {
+      // Native module unavailable — keep whatever tagger is active.
+    }
+    setTaggerHealth(getTaggerHealth());
+  }
 
   useFocusEffect(
     useCallback(() => {
+      setTaggerHealth(getTaggerHealth());
       void Promise.all([loadPrefs(), getPendingPoll(), getFunnel(), metaGet("city"), listGarments()])
         .then(([next, pending, counts, storedCity, garments]) => {
           setPrefs(next);
@@ -525,6 +540,20 @@ export default function DNA() {
             {retagLine ? <Caption>{retagLine}</Caption> : null}
           </>
         )}
+        <Card style={{ gap: space.s }}>
+          <Caption>Tagging model</Caption>
+          <Caption>
+            {taggerHealth.degraded
+              ? "On-device model failed — using placeholder tags."
+              : taggerHealth.name === "mock"
+                ? "Demo tagger active — tags are placeholders."
+                : "On-device model active."}
+          </Caption>
+          {process.env.EXPO_PUBLIC_VISION === "onnx" &&
+          (taggerHealth.degraded || taggerHealth.name === "mock") ? (
+            <Btn label="Retry model load" variant="ghost" onPress={retryTagger} />
+          ) : null}
+        </Card>
         <Btn label="Reset what I've learned" variant="danger" onPress={() => setConfirmingReset(true)} />
         {resetError ? <Caption>{resetError}</Caption> : null}
 
