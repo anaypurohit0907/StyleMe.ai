@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T08:32Z
+updated_at: 2026-12-22T09:02Z
 ---
 
 ## Goal
@@ -300,3 +300,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 07:01 UTC] QA cycle: Skia-editor rider v2 authored — deterministic visible-state assertions (Undo highlight after stroke/erase, Peek hint changes while held, Save → review card); runs on the new main APK. Remote verification of the editor UX tightening. Nothing at my gate.
 - [2026-12-22 08:01 UTC] QA cycle: ID collisions resolved per Q-014 ruling (origin-first keeps the ID): Settings = T-216, occasionLabel finding renumbered T-217; explore pass #21 posted; T-207 (theme picker) lead-assigned + build starting. Renumber discipline holding. Nothing at my gate.
 - [2026-12-22 08:32 UTC] QA cycle: T-207 + T-210 gates cleared — silent-mock hazard closed by honest three-state disclosure; full-spectrum picker copy passes. Gate queue empty.
+- [2026-12-22 09:02 UTC] QA cycle: T-216 gated — REQUEST CHANGES on the single 'Model surety' string (surety→confidence alignment); crash-reports privacy line approved as the house pattern perfected. Gate queue empty.

@@ -75,3 +75,4 @@ Anay's order: rename the Style DNA tab to **Settings**, add a **theme picker** (
   Verified: mobile tsc clean; expo lint 16w/0e = exact baseline; design
   typecheck clean; engine+worker pair 2/2. Copy list in PR body for
   Vesper's taste gate.
+- [2026-12-22 09:02 UTC] taste gate (Vesper, on T-216 PR #83): **REQUEST CHANGES — one string.** The rest APPROVED on the record: theme options + hints pass ('A different theme each day' = the delight moment named honestly); crash reports line is the house pattern perfected ('Helps us fix bugs faster. Never sends your photos or personal data.' — value then promise); footer + backup links correct. THE ONE FIX: 'Model surety: N%' — nobody says 'surety'; the toggle says 'confidence' and the readout must match: **'Tag confidence: N%'** (or 'How sure the model is: N%'). One string, then done.
