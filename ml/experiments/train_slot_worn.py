@@ -50,7 +50,7 @@ CAP_PER_CLASS_WORN = 600 if FAST else 9000
 CAP_PER_CLASS_FPI = 200 if FAST else 2500
 VAL_CAP_WORN = 300 if FAST else 100000
 VAL_CAP_FPI = 200 if FAST else 100000
-EPOCHS = 1 if FAST else 6
+EPOCHS = 1 if FAST else int(os.environ.get("SLOT_WORN_EPOCHS", "4"))
 LABELS = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"]
 LABEL_TO_ID = {label: i for i, label in enumerate(LABELS)}
 MEAN = [0.485, 0.456, 0.406]
@@ -249,18 +249,19 @@ def main() -> None:
             correct += (out.argmax(1) == y).sum().item()
         sched.step()
         log(f"epoch {epoch + 1}/{EPOCHS}: train acc {correct / max(1, total):.3f} ({time.time() - t0:.0f}s)")
-        # T-183: checkpoint every epoch to GitHub — Colab CPU sessions can be
+        # T-183: checkpoint periodically to GitHub — Colab sessions can be
         # recycled mid-run (first launch died at ~50min with no report).
-        wa, wr = evaluate(model, worn_loader, device)
-        fa, fr = evaluate(model, fpi_loader, device)
-        log(f"  eval: worn {wa:.3f} recall {wr} | fpi {fa:.3f} recall {fr}")
-        upload_artifact(
-            "slot_worn_progress.json",
-            json.dumps(
-                {"epoch": epoch + 1, "epochs": EPOCHS, "worn_acc": round(wa, 3), "worn_recall": wr, "fpi_acc": round(fa, 3), "fpi_recall": fr, "fast": FAST},
-                indent=1,
-            ).encode(),
-        )
+        if (epoch + 1) % 2 == 0 or epoch + 1 == EPOCHS:
+            wa, wr = evaluate(model, worn_loader, device)
+            fa, fr = evaluate(model, fpi_loader, device)
+            log(f"  eval: worn {wa:.3f} recall {wr} | fpi {fa:.3f} recall {fr}")
+            upload_artifact(
+                "slot_worn_progress.json",
+                json.dumps(
+                    {"epoch": epoch + 1, "epochs": EPOCHS, "worn_acc": round(wa, 3), "worn_recall": wr, "fpi_acc": round(fa, 3), "fpi_recall": fr, "fast": FAST},
+                    indent=1,
+                ).encode(),
+            )
 
     wa, wr = evaluate(model, worn_loader, device)
     fa, fr = evaluate(model, fpi_loader, device)
