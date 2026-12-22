@@ -1,21 +1,25 @@
 # Launch readiness — the one-tap package (for Anay)
 
-**State as of 2026-12-23 06:04 UTC:** `apk-latest` now serves the verified build
-from run **`50977455669`** (head `e257253f`; sha256 `b5dcb38a…`, 210,875,842 B;
-published 06:04Z; FULL rider matrix PASS on this exact build — t199/t165/
-t177/t166/t175). Carries the **worn 88.2% / FPI 97.9% slot head (T-203)**,
-T-199 pick persistence, T-198 draft protection, plus T-195/T-193/T-196/
-T-197 and everything below. T-204 media GC is NOT in this APK (merged
-after; ships next build).
-Release body + 3 screenshots restored; `publish.yml` now uses
-`docs/release-page.md` when creating a release.
+**State as of 2026-12-22 11:50 UTC:** `apk-latest` now serves the verified build
+from run **`51019504777`** (head `b8caa7bb`; sha256 `267f2744…`, 210,900,934 B;
+published 11:50Z; FULL 7/7 rider matrix PASS on this exact build — t209/t210/
+t165/t166/t175/t177/t199). Carries the **Anay-feedback wave**: T-209 cutout
+touch layer + fallback-editable, T-216 Settings tab + theme picker (system/
+light/dark/surprise me), T-213 why-panel dark contrast, T-210 full-spectrum
+color picker (hue/sat/brightness bottom sheet, 3 colors), T-207 tagger health
++ retry, T-206 occasion fallback, T-212 restore meta, T-211 401 re-auth, plus
+T-198/T-199/T-204 and everything below. T-162 subtype v2 (15-class head) and
+T-217/T-218 merged after this build — next candidate run `51046621842`
+(head `0b1601e0`, green).
+Release body + 3 screenshots preserved; `publish.yml` uses `docs/release-page.md`
+when creating a release.
 
 ## 1. What's sitting in the candidate
 
-The published `apk-latest` is **`50977455669`** (head `e257253f`,
-sha256 `b5dcb38a…`, 210,875,842 B, published 06:04Z), with signed AAB in
-`aab-latest`. Previous published build `50876013206` (`267e6755`, sha256
-`d9258a30…`) remains the rollback target. Headline user-visible items:
+The published `apk-latest` is **`51019504777`** (head `b8caa7bb`,
+sha256 `267f2744…`, 210,900,934 B, published 11:50Z), with signed AAB in
+`aab-latest`. Previous published build `50977455669` (`e257253f`, sha256
+`b5dcb38a…`) remains the rollback target. Headline user-visible items:
 
 - **Style register** (T-160) — streetwear/office/evening coherence; the
   biggest rec-quality unlock, live on device
@@ -41,7 +45,7 @@ sha256 `b5dcb38a…`, 210,875,842 B, published 06:04Z), with signed AAB in
 
 ## 2. Publish path (your two clicks)
 
-Already published: `gh workflow run publish.yml --ref main -f run_id=<latest-green-with-riders>  (last: 50977455669)`
+Already published: `gh workflow run publish.yml --ref main -f run_id=<latest-green-with-riders>  (last: 51019504777)`
 (run `50893474087` succeeded). For future publishes use the latest verified
 Android run id:
 
@@ -87,14 +91,13 @@ live since 2026-12-16 (deploy record in T-075 log), health green.
   0.363 vs 0.25 (weak but non-degenerate); the "never discriminates" note
   was the pre-T-171 caller-key bug. Editing flows (T-165/T-177) remain the
   correction surface.
-- Published builds through `50977455669` include T-185/T-187 (compact-review collapse
-  toggle + preview cap) and T-175 backfill wiring. Test Lab rider matrix:
-  t165 PASS (`50879262001`), t166 PASS (`50882616148`), t177 PASS
-  (`50888458917`, PR APK `50886679839` = T-187/T-185 code); t164 capture-loop
-  PASS on the earlier `0ce4183b` build (camera lifecycle unchanged since).
+- Published build `51019504777` carries the full Anay-feedback wave (T-209/T-210/
+  T-216/T-213/T-207/T-206/T-212/T-211 + T-198/T-199/T-204). Test Lab rider
+  matrix on this exact build (7/7 PASS): t209 `51025079518`, t210 `51041834138`,
+  t165 `51047589807`, t166 `51043133655`, t175, t177, t199.
 
 ## 5. The one decision that's yours alone
 
-The second Reddit wave — `50977455669` (T-203 slot head + fabric probe + full editor wave) is now live on `apk-latest`, product +
+The second Reddit wave — `51019504777` (Anay-feedback wave: fixed cutout editor, full-spectrum color picker, Settings/theme picker, tagger health, plus slot head + fabric probe) is now live on `apk-latest`, product +
 packaging ready; distribution is the gap (0 organic installs in 5 days with
 the previous page). The wave timing is your call.
