@@ -15,7 +15,7 @@
  * @styleme/engine/mask-editor — this file is the thin Skia/gesture layer.
  */
 import { useCallback, useMemo, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, type GestureResponderEvent } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   AlphaType,
@@ -29,16 +29,6 @@ import {
   useImage,
 } from "@shopify/react-native-skia";
 import type { SkImage } from "@shopify/react-native-skia";
-import {
-  GestureDetector,
-  usePanGesture,
-  usePinchGesture,
-  useSimultaneousGestures,
-} from "react-native-gesture-handler";
-import type {
-  PanGestureEvent,
-  PinchGestureActiveEvent,
-} from "react-native-gesture-handler";
 import {
   BRUSH_L,
   BRUSH_M,
@@ -143,7 +133,14 @@ export function MaskEditor({
   const strokeRef = useRef({ active: false, lastX: 0, lastY: 0, changed: false, n: 0 });
   const snapPullsRef = useRef(0);
   const [startTime] = useState(() => Date.now());
-  const pinchBase = useRef<{ scale: number; ox: number; oy: number } | null>(null);
+  const pinchBase = useRef<{
+    dist: number;
+    midX: number;
+    midY: number;
+    scale: number;
+    ox: number;
+    oy: number;
+  } | null>(null);
   const panBase = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const peekTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -226,80 +223,105 @@ export function MaskEditor({
     [edges, mode, snapOn, brushRadius, publish],
   );
 
-  // --- gestures -------------------------------------------------------------
-  const pan = usePanGesture({
-    minDistance: 0,
-    maxPointers: 1,
-    onBegin: (e: PanGestureEvent) => {
-      if (tool === "hand") {
-        panBase.current = { x: e.x, y: e.y, ox: view.ox, oy: view.oy };
-        return;
-      }
-      const p = toGrid(e.x, e.y);
-      if (!p) return;
-      undoStack.push(gridRef.current.slice());
-      const s = strokeRef.current;
-      s.active = true;
-      s.lastX = p.x;
-      s.lastY = p.y;
-      s.changed = false;
-      paintTo(p);
-    },
-    onUpdate: (e: PanGestureEvent) => {
-      if (tool === "hand") {
-        const b = panBase.current;
-        if (!b) return;
-        setView((v) => ({ ...v, ox: b.ox + (e.x - b.x), oy: b.oy + (e.y - b.y) }));
-        return;
-      }
-      if (!strokeRef.current.active) return;
-      const p = toGrid(e.x, e.y);
-      if (!p) return;
-      paintTo(p);
-      // Track the finger (not the snapped point) so connector segments stay
-      // continuous under magnetic pull.
-      strokeRef.current.lastX = p.x;
-      strokeRef.current.lastY = p.y;
-    },
-    onFinalize: () => {
-      if (tool === "hand") {
-        panBase.current = null;
-        return;
-      }
-      const s = strokeRef.current;
-      if (!s.active) return;
-      s.active = false;
-      if (!s.changed) undoStack.pop(); // no-op stroke → drop the snapshot
-      setCanUndo(undoStack.size > 0);
-    },
-  });
+  // --- touch handling (RN responder — T-209: no native gesture dependency) ---
+  const endStroke = useCallback(() => {
+    const s = strokeRef.current;
+    if (!s.active) return;
+    s.active = false;
+    if (!s.changed) undoStack.pop(); // no-op stroke → drop the snapshot
+    setCanUndo(undoStack.size > 0);
+  }, [undoStack]);
 
-  const pinch = usePinchGesture({
-    onBegin: () => {
-      pinchBase.current = { scale: view.scale, ox: view.ox, oy: view.oy };
-    },
-    onUpdate: (e: PinchGestureActiveEvent) => {
-      const b = pinchBase.current;
+  const beginPinch = (e: GestureResponderEvent) => {
+    const touches = e.nativeEvent.touches;
+    if (touches.length < 2) return;
+    const a = touches[0]!;
+    const b = touches[1]!;
+    endStroke();
+    panBase.current = null;
+    const dist = Math.hypot(a.pageX - b.pageX, a.pageY - b.pageY);
+    pinchBase.current = {
+      dist: Math.max(1, dist),
+      midX: ((a.locationX ?? a.pageX) + (b.locationX ?? b.pageX)) / 2,
+      midY: ((a.locationY ?? a.pageY) + (b.locationY ?? b.pageY)) / 2,
+      scale: view.scale,
+      ox: view.ox,
+      oy: view.oy,
+    };
+  };
+
+  const updatePinch = (e: GestureResponderEvent) => {
+    const touches = e.nativeEvent.touches;
+    const b = pinchBase.current;
+    if (!b || touches.length < 2) return;
+    const a = touches[0]!;
+    const c = touches[1]!;
+    const dist = Math.hypot(a.pageX - c.pageX, a.pageY - c.pageY);
+    const midX = ((a.locationX ?? a.pageX) + (c.locationX ?? c.pageX)) / 2;
+    const midY = ((a.locationY ?? a.pageY) + (c.locationY ?? c.pageY)) / 2;
+    const ns = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, b.scale * (dist / b.dist)));
+    const k = ns / b.scale;
+    const rect0x = (cw - baseW * b.scale) / 2 + b.ox;
+    const rect0y = (ch - baseH * b.scale) / 2 + b.oy;
+    setView({
+      scale: ns,
+      ox: (midX - rect0x) * (1 - k),
+      oy: (midY - rect0y) * (1 - k),
+    });
+  };
+
+  const onGrant = (e: GestureResponderEvent) => {
+    if (e.nativeEvent.touches.length >= 2) {
+      beginPinch(e);
+      return;
+    }
+    const px = e.nativeEvent.locationX;
+    const py = e.nativeEvent.locationY;
+    if (tool === "hand") {
+      panBase.current = { x: px, y: py, ox: view.ox, oy: view.oy };
+      return;
+    }
+    const p = toGrid(px, py);
+    if (!p) return;
+    undoStack.push(gridRef.current.slice());
+    const s = strokeRef.current;
+    s.active = true;
+    s.lastX = p.x;
+    s.lastY = p.y;
+    s.changed = false;
+    paintTo(p);
+  };
+
+  const onMove = (e: GestureResponderEvent) => {
+    if (e.nativeEvent.touches.length >= 2) {
+      if (!pinchBase.current) beginPinch(e);
+      else updatePinch(e);
+      return;
+    }
+    pinchBase.current = null;
+    const px = e.nativeEvent.locationX;
+    const py = e.nativeEvent.locationY;
+    if (tool === "hand") {
+      const b = panBase.current;
       if (!b) return;
-      const ns = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, b.scale * e.scale));
-      // Zoom around the focal point: the image point under the fingers stays
-      // put (derived from the gesture-start rect, so per-frame updates don't
-      // compound drift).
-      const k = ns / b.scale;
-      const rect0x = (cw - baseW * b.scale) / 2 + b.ox;
-      const rect0y = (ch - baseH * b.scale) / 2 + b.oy;
-      setView({
-        scale: ns,
-        ox: (e.focalX - rect0x) * (1 - k),
-        oy: (e.focalY - rect0y) * (1 - k),
-      });
-    },
-    onFinalize: () => {
-      pinchBase.current = null;
-    },
-  });
+      setView((v) => ({ ...v, ox: b.ox + (px - b.x), oy: b.oy + (py - b.y) }));
+      return;
+    }
+    if (!strokeRef.current.active) return;
+    const p = toGrid(px, py);
+    if (!p) return;
+    paintTo(p);
+    // Track the finger (not the snapped point) so connector segments stay
+    // continuous under magnetic pull.
+    strokeRef.current.lastX = p.x;
+    strokeRef.current.lastY = p.y;
+  };
 
-  const gesture = useSimultaneousGestures(pan, pinch);
+  const onEnd = () => {
+    pinchBase.current = null;
+    panBase.current = null;
+    endStroke();
+  };
 
   // --- actions ----------------------------------------------------------------
   const undo = useCallback(() => {
@@ -395,8 +417,7 @@ export function MaskEditor({
       </View>
 
       <View style={s.canvasWrap}>
-        <GestureDetector gesture={gesture}>
-          <Canvas ref={canvasRef} style={s.canvas}>
+        <Canvas ref={canvasRef} style={s.canvas}>
             {photo ? (
               <SkiaImage image={photo} x={rx} y={ry} width={imgW} height={imgH} />
             ) : null}
@@ -420,7 +441,17 @@ export function MaskEditor({
               <SkiaImage image={peekImg} x={rx} y={ry} width={imgW} height={imgH} />
             ) : null}
           </Canvas>
-        </GestureDetector>
+        <View
+          collapsable={false}
+          style={StyleSheet.absoluteFill}
+          onStartShouldSetResponder={() => true}
+          onMoveShouldSetResponder={() => true}
+          onResponderTerminationRequest={() => false}
+          onResponderGrant={onGrant}
+          onResponderMove={onMove}
+          onResponderRelease={onEnd}
+          onResponderTerminate={onEnd}
+        />
         <View style={[s.hint, { backgroundColor: t.surfaceAlt }]} pointerEvents="none">
           <Caption>{hint}</Caption>
         </View>
