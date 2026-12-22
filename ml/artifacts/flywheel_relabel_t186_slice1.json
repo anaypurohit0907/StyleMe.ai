@@ -1,0 +1,85 @@
+{
+ "probe": "flywheel_relabel flywheel_relabel_t186_slice1 (T-163, T-161-fixed pipeline)",
+ "pack": {
+  "crops": 16275,
+  "labeled": 16275,
+  "resumed": 0,
+  "failed": 0,
+  "no_old_record": 0
+ },
+ "flip_rates": {
+  "slot": {
+   "flips": 951,
+   "n": 16275,
+   "rate": 0.0584
+  },
+  "formality": {
+   "flips": 830,
+   "n": 16275,
+   "rate": 0.051
+  },
+  "pattern": {
+   "flips": 10626,
+   "n": 16275,
+   "rate": 0.6529
+  },
+  "fit": {
+   "flips": 13370,
+   "n": 16275,
+   "rate": 0.8215
+  },
+  "season": {
+   "flips": 12614,
+   "n": 16275,
+   "rate": 0.7751
+  }
+ },
+ "slot_confusion_old_to_new": {
+  "accessory->bottom": 235,
+  "bottom->accessory": 120,
+  "outerwear->bottom": 100,
+  "outerwear->accessory": 61,
+  "shoes->accessory": 46,
+  "outerwear->top": 45,
+  "accessory->outerwear": 40,
+  "top->bottom": 39,
+  "bottom->outerwear": 37,
+  "top->accessory": 27,
+  "top->outerwear": 26,
+  "dress->accessory": 26,
+  "accessory->top": 22,
+  "dress->bottom": 21,
+  "bottom->top": 20,
+  "accessory->dress": 18,
+  "dress->top": 13,
+  "top->dress": 10,
+  "accessory->shoes": 8,
+  "dress->outerwear": 8
+ },
+ "formality_dist_before": {
+  "1": 14807,
+  "3": 1468
+ },
+ "formality_dist_after": {
+  "1": 14224,
+  "2": 6,
+  "3": 1685,
+  "4": 360
+ },
+ "invariant_field_flips (must be ~0 \u2014 parity check)": {
+  "colors": {
+   "flips": 16275,
+   "rate": 1.0
+  },
+  "material": {
+   "flips": 16275,
+   "rate": 1.0
+  },
+  "subtype": {
+   "flips": 431,
+   "rate": 0.0265
+  }
+ },
+ "elapsed_s": 5244.1,
+ "note": "new fields per crop in flywheel_relabel_t186_slice1_rows.jsonl \u2014 splice into ml/data manifests locally (data dir gitignored). Next slice: same script, different T163_BUNDLE/T163_PACK_TAR/T163_PACK/T163_OUT."
+}
