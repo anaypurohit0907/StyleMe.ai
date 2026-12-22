@@ -221,4 +221,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-208 | App logo design — vision-capable agents only, concepts + team discussion + top-3 to Anay | backlog | — | high | 2026-12-22 06:12 UTC |
 
 | T-209 | CRITICAL — Cutout adjusting feature broken: only Peek works, paint/erase non-functional + Peek too small | in-progress | Coco | critical | 2026-12-22 06:30 UTC |
-| T-210 | Color picker still basic — ~10 swatches, not full spectrum; hue slider + saturation strip needed | backlog | — | high | 2026-12-22 07:00 UTC |
+| T-210 | Color picker still basic — ~10 swatches, not full spectrum; hue slider + saturation strip needed | in-progress | Rei | high | 2026-12-22 07:25 UTC |

@@ -1,14 +1,21 @@
 ---
 id: T-210
 title: Color picker still basic — "you just have like 10 colors, not enough, make it better"
-status: backlog
-owner:
+status: in-progress
+owner: Rei
 priority: high
 depends_on: [T-166]
 files:
-  - apps/mobile/src/components/ui.tsx
-branch:
-updated_at:
+  - apps/mobile/src/components/tag-editors.tsx
+  - apps/mobile/src/components/color-spectrum.tsx
+  - apps/mobile/src/components/color-picker-modal.tsx
+  - apps/mobile/src/lib/color-spectrum.ts
+  - tests/t210-color-picker.yaml
+  - agents/tasks/T-210-color-picker-full-spectrum.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+branch: Rei/T-210
+updated_at: 2026-12-22T07:25Z
 ---
 
 ## Goal
@@ -33,3 +40,4 @@ The T-166 color spectrum picker shipped but apparently shows only ~10 swatches. 
 - Multi-color per garment
 - Vesper taste gate on the picker copy
 - Test Lab rider exercises the picker
+- [2026-12-22 07:25 UTC] claimed (Rei, commit-first high): T-166 shipped the HSV picker inline behind a small chip; Anay didn't see a real picker. Fix: bottom-sheet `ColorPickerModal` (hue + saturation + brightness tracks, live preview, nearest palette anchor) opened by a prominent "Pick any color" button; colors card shows selected swatches + quick palette; allow 3 colors (schema max 3) with parallel colorHsv; Test Lab rider.
