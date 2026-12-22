@@ -6,11 +6,11 @@ Four Colab notebooks. Run in order. Everything is idempotent and survives sessio
 |---|---|---|
 | `00_setup_and_download.ipynb` | downloads verified eval data (DeepFashion2 val, Fashion Product small, Fashionpedia attributes, Polyvore annotations) | `raw/` |
 | `01_taxonomy_and_zero_shot.ipynb` | encodes taxonomy prompts with MobileCLIP-S1, evaluates zero-shot, exports the image tower to ONNX, writes probe training data | `prompt_embeddings.npy`, `taxonomy.json`, `mobileclip_s1_image.onnx`, `probe_data.npz`, `eval_report.*` |
-| `02_probe_finetune_and_export.ipynb` | fits linear probes for attributes that failed a gate, re-bundles | `probes.json`, `styleme_vision_v1.zip` |
+| `02_probe_finetune_and_export.ipynb` | fits linear probes for attributes that failed a gate, re-bundles (legacy v1 path — see Bundle as-built) | `probes.json`, legacy `styleme_vision_v1.zip` |
 | `03_compatibility_abo.ipynb` | Polyvore fill-in-the-blank baseline (compatibility sanity check) | `compat_baseline.json` |
 | `04_dataset_eval.ipynb` | benchmarks the shipped slot head at scale on public sets: DeepFashion2 val (anchor), Fashion Product (shoes/accessory), Fashionpedia street (worn realism), ModaNet (annotations only — no public bulk images) | `dataset_eval_report.md/json` |
 
-**User corrections flywheel (T-126):** `ml/scripts/export_corrections.py` turns production tag corrections into notebook 02's training rows — `python3 ml/scripts/export_corrections.py --input dump.sql` (from `wrangler d1 export`) or `--from-d1`, writing `ml/data/corrections.jsonl` (`{attr, value, embedding[512], at}`, no user ids). `--dry-run` prints per-attr counts + embedding coverage; nb02 cell 6 picks the file up when present.
+**User corrections flywheel (T-126):** `ml/scripts/export_corrections.py` turns production tag corrections into notebook 02's training rows — `python3 ml/scripts/export_corrections.py --input dump.sql` (from `wrangler d1 export`) or `--from-d1`, writing `ml/data/corrections.jsonl` (`{attr, value, embedding[512], at}`, no user ids). `--dry-run` prints per-attr counts + embedding coverage; nb02 cell 6 prints the file stats — the merge is manual by design so it cannot silently corrupt the probe.
 
 ## Verified data sources
 
@@ -74,9 +74,32 @@ Pattern/fit probes were trained on Fashionpedia `train2020` (`ml/train_pattern_f
 - **Color uses classical CV, not a probe.** Center-crop median RGB → nearest palette anchor. Perfect on solid colors; robust on garment close-ups. The color probe stays in `probes.json` only as a diagnostic.
 - The app applies probes as `argmax(W·e + b)` in TypeScript — no extra runtime.
 
-## Bundle contents
+## Bundle (as-built) — shipped vision v2
 
-`styleme_vision_v1.zip`:
+The app does **not** ship `styleme_vision_v1.zip`. `.github/workflows/android.yml`
+downloads **`styleme_vision_v2.zip`** (101.7MB) from the **private `vision-v2`
+GitHub release** in this repo via `gh release download vision-v2` and unzips it
+into `apps/mobile/assets/vision` with `unzip -n` (no-clobber).
+
+- **Composition (v2):** the untracked 88.7MB `mobileclip_s1_image.onnx` image
+  tower + the tracked small heads/metadata: `prompt_embeddings.json` (not
+  `.npy`), `taxonomy.json`, `probes.json` (slot/color/formality/fabric),
+  `slot_worn_aug.onnx`/`.json` (T-183, shipped), `slot_product_mobilenet.onnx`/`.json`
+  and `slot_background_aug.onnx`/`.json` (A/B baselines), `subtype_mobilenet.onnx`/`.json`
+  (T-162 v2 15-class), `u2netp.onnx` (T-214/T-233 single-file street cutout).
+- **Source of truth:** tracked repo files win — `unzip -n` never overwrites
+  them (T-191); android.yml asserts `mobileclip_s1_image.onnx`,
+  `slot_worn_aug.onnx`, `subtype_mobilenet.onnx`, `u2netp.onnx` exist and that
+  every tracked `.onnx` is self-contained (T-232).
+- **Refresh procedure:** when a tracked head changes, commit the asset under
+  `apps/mobile/assets/vision/` (repo wins, no bundle change needed). Only when
+  the untracked encoder `mobileclip_s1_image.onnx` changes must the
+  `vision-v2` release asset `styleme_vision_v2.zip` be rebuilt/re-uploaded
+  (private release because the repo + 88.7MB encoder are private; a clean
+  checkout needs the bundle for a working ONNX tagger).
+- Copy into the app build (see `apps/mobile/src/vision/README.md`).
+
+### Legacy v1 bundle (`styleme_vision_v1.zip`, notebook 02 re-bundle)
 
 ```
 prompt_embeddings.npy      # 44 x 512 prompt vectors
@@ -88,7 +111,7 @@ eval_report.md / .json
 visual_grid_slots.png
 ```
 
-Copy into the app build (see `apps/mobile/src/vision/README.md`).
+This is the v1 legacy path only — not what `android.yml` ships.
 
 ## Colab CLI notes
 
@@ -150,11 +173,18 @@ accessory 84.3%, outerwear 82.8%, top 72.7% (was 19.2%). 6.1MB,
 
 | eval set | old u2netp | **street-retrained** |
 |---|---|---|
-| raw backgrounded crops (n=144) | 0.463 mean IoU | **0.703** (≥0.7: 28.5% → 68.1%) |
-| clean GT-mask crops (n=225) | 0.951 | **0.964** (≥0.7: 99.6%) |
+| raw backgrounded crops (n=144) | 0.463 mean IoU | **0.7074** (median 0.8169, ≥0.7: 28.5% → 68.1%) |
+| clean GT-mask crops (n=225) | 0.951 | **0.9590** (≥0.7: 99.6%) |
 
-0.65MB ONNX, torch↔ONNX parity exact. Train: `ml/experiments/train_u2netp_worn.py`;
-eval: `ml/artifacts/u2netp_worn_eval.json`, `docs/SEGMENTER_EVAL.md`.
+**5.13MB single-file self-contained ONNX** (T-233 re-export: 249 initializers,
+0 external; torch↔ONNX parity max 3.5e-5; standalone `onnx.load`/ORT verified).
+The original 645KB export referenced an external `.onnx.data` sidecar that
+`.gitignore` excluded → on-device ORT load failed and T-232 reverted to the
+old 4.4MB model. `train_u2netp_worn.py` now internalizes external data after
+torch export (`onnx.save_model(..., save_as_external_data=False)`), deletes the
+sidecar, and asserts no `.onnx.data` reference + size >1MB. Train:
+`ml/experiments/train_u2netp_worn.py`; eval: `ml/artifacts/u2netp_worn_eval.json`,
+`docs/SEGMENTER_EVAL.md`.
 
 ## Segmentation data flywheel (T-096 — notebook 05)
 
