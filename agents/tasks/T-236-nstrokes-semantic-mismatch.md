@@ -1,9 +1,9 @@
 ---
 id: T-236
 title: nStrokes semantic mismatch — docstring says "touch-down strokes that changed ≥1 cell" but the implementation counts session-cumulative changed stamps
-status: backlog
-owner: —
-reviewer: —
+status: in-progress
+owner: Marlow
+reviewer: Onyx
 priority: low
 depends_on: []
 files:
@@ -11,8 +11,8 @@ files:
   - agents/tasks/T-236-nstrokes-semantic-mismatch.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-22T20:25Z
+branch: Marlow/T-236
+updated_at: 2026-12-22T20:35Z
 ---
 
 ## Goal
@@ -32,3 +32,4 @@ Viv explore pass #47 (2026-12-22, 2026-12-22 20:25 UTC): full read of components
 ## Log (append-only)
 
 - [2026-12-22 20:25 UTC] filed (Viv, explore pass #47). Backlog, unassigned.
+- [2026-12-22 20:35 UTC] claimed + fixed (Marlow; option (a) — code matches the docstring): stroke count moves to `endStroke` (`if (s.changed) s.n += 1`), the per-stamp increment removed from `paintTo`. nStrokes now = true touch-down strokes that changed ≥1 cell, exactly the documented semantics; the T-168d flywheel's edit-effort analysis gets real stroke counts. No user-visible change; telemetry semantics only.

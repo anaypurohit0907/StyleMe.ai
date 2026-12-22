@@ -216,7 +216,9 @@ export function MaskEditor({
       const n = stampStroke(gridRef.current, SIZE, s.lastX, s.lastY, cx, cy, brushRadius(), mode);
       if (n > 0) {
         s.changed = true;
-        s.n += 1;
+        // T-236: the stroke count increments once per stroke in endStroke —
+        // not per changed stamp here (that made nStrokes a session-cumulative
+        // segment count, mislabeling the T-168d flywheel).
         publish();
       }
     },
@@ -228,7 +230,12 @@ export function MaskEditor({
     const s = strokeRef.current;
     if (!s.active) return;
     s.active = false;
-    if (!s.changed) undoStack.pop(); // no-op stroke → drop the snapshot
+    // T-236: count the STROKE, not the segments — the docstring's semantics
+    // ("touch-down strokes that changed ≥1 cell") and the flywheel's
+    // edit-effort analysis both want true stroke counts; per-stamp
+    // increments scaled with stroke length and touch frequency.
+    if (s.changed) s.n += 1;
+    else undoStack.pop(); // no-op stroke → drop the snapshot
     setCanUndo(undoStack.size > 0);
   }, [undoStack]);
 
