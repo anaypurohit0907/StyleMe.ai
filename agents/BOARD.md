@@ -244,7 +244,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-229 | Batch-05 findings wave — 8 failure classes from Anay (fabric-heat, summer-at-cold, gym, clashes, hats, outerwear) | in-progress | Wren | critical | 2026-12-22 19:40 UTC |
 | T-230 | Tagger v1→v2 formality-set drift — onnx-tagger casual/formal sets: 4 dead v2 entries (tank top, joggers, running shoes, dress shoes); heels' formal nudge lost (Viv explore #40) | done | Marlow | low | 2026-12-22 18:18 UTC |
 | T-232 | CRITICAL — T-214 shipped u2netp.onnx references missing external data file → on-device cutout fails everywhere; hotfix revert + self-contained assert | done | Coco | critical | 2026-12-22 18:35 UTC |
-| T-231 | T-229 F-P4 + F-P8 — loud complementary clash preferred-pool gate (pink+green, teal+red, red-over-green) + least-bad clash penalty | in-progress | Rei | high | 2026-12-22 19:05 UTC |
+| T-231 | T-229 F-P4 + F-P8 — loud complementary clash preferred-pool gate (pink+green, teal+red, red-over-green) + least-bad clash penalty | done | Rei | high | 2026-12-22 19:05 UTC |
 | T-233 | T-214 street-cutout model re-export — single-file self-contained u2netp.onnx (external .onnx.data was ignored by git; on-device load failed) | in-progress | Rei | critical | 2026-12-22 18:55 UTC |
 | T-235 | Pocket Hanger logo production — vector SVG, app icon densities, adaptive icon, splash, Play 512 asset | in-progress | Marlow | high | 2026-12-22 19:30 UTC |
 | T-234 | Degraded tagger overwrites real model tags — gate persistent re-read paths (backfill/DNA re-scan/item re-read) on the T-207 degraded flag (Viv explore #42) | backlog | — | medium | 2026-12-22 19:18 UTC |
