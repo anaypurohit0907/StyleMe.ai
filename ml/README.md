@@ -102,9 +102,14 @@ Frozen MobileCLIP embeddings had no subtype signal (0.149 / 0.285). A small **Mo
 
 | model | task | accuracy |
 |---|---|---|
-| MobileNetV3-Small | 8 subtypes (shirt, t-shirt, sweater, tank, trousers, shorts, skirt, dress) | **0.690** |
+| MobileNetV3-Small v1 | 8 subtypes (shirt, t-shirt, sweater, tank, trousers, shorts, skirt, dress) | **0.690** |
+| MobileNetV3-Small v2 (shipped, T-162) | 15-class head — blazer, blouse, boot, coat, dress, heel, jacket, jeans, sandal, shorts, skirt, sneaker, sweater, t-shirt, trousers | see `ml/experiments/subtype_v2_train.py` / T-162 log |
 
-Shipped as `subtype_mobilenet.onnx` (6MB) with a confidence gate (0.6). Confident subtypes nudge formality (t-shirt/shorts → casual; shirt/trousers → formal) and feed the engine's occasion rule. Training script: `ml/experiments/train_subtype_mobilenet.py`.
+Shipped as `subtype_mobilenet.onnx` (6MB) with a confidence gate (0.6). The app's
+picker list is generated from the same 15-label set (`MODEL_SUBTYPE_LABELS`,
+T-222). Confident subtypes nudge formality (t-shirt/shorts → casual;
+shirt/trousers → formal) and feed the engine's occasion rule. Training scripts:
+`ml/experiments/train_subtype_mobilenet.py` (v1), `subtype_v2_train.py` (v2).
 
 ## Background-augmented slot head (T-009)
 
@@ -116,9 +121,40 @@ Same MobileNetV3-Small/FPI data, two recipes, 770-image holdout (seed 0):
 | background-augmented | 0.891 | **0.925** |
 
 Compositing FPI cutouts onto procedural beds/floors buys **+53.8 pp** on cluttered
-backgrounds for **−6.2 pp** on white. Exported as `slot_background_aug.onnx` and
-shipped through the `vision-v2` bundle; `slot_product_mobilenet` remains the A/B
-baseline. Train: `ml/experiments/train_slot_background_aug.py`.
+backgrounds for **−6.2 pp** on white. Exported as `slot_background_aug.onnx`
+(now superseded on-device by the T-183 head below); `slot_product_mobilenet`
+remains the A/B baseline. Train: `ml/experiments/train_slot_background_aug.py`.
+
+## Worn-robust slot head (T-183, SHIPPED)
+
+Trained on the flywheel's GT-labeled worn street crops + FPI (50/50
+plain white + synthetic-surface composites), MobileNetV3-Small, same contract:
+
+| metric | old head | zero-shot | **slot_worn_aug** |
+|---|---|---|---|
+| worn street acc | 32.4% | 58.9% | **88.2%** |
+| FPI flat-lay acc | 95.5% | — | **97.9%** |
+
+Worn per-slot recall: shoes 96.7% (was 3.9%), bottom 92.2%, dress 90.9%,
+accessory 84.3%, outerwear 82.8%, top 72.7% (was 19.2%). 6.1MB,
+`pixels` [1,3,224,224] → `logits` [1,6]. Shipped as `slot_worn_aug.onnx`
+(tracked asset, T-203; `onnx-tagger.ts` loads it). Finding + full numbers:
+`docs/FLYWHEEL_SLOT_GAP.md`. Train: `ml/experiments/train_slot_worn.py`
+(4 epochs, 63,637 crops, 27 min T4; per-epoch GitHub checkpoints).
+
+## Cutout model (u2netp, street-retrained T-214)
+
+`u2netp.onnx` was fine-tuned on Fashionpedia val GT masks (1,158 street images,
+8,776 polygons; held-out by image_id) — the same 320px contract
+(`input.1` [1,3,320,320] ImageNet-norm, single sigmoid):
+
+| eval set | old u2netp | **street-retrained** |
+|---|---|---|
+| raw backgrounded crops (n=144) | 0.463 mean IoU | **0.703** (≥0.7: 28.5% → 68.1%) |
+| clean GT-mask crops (n=225) | 0.951 | **0.964** (≥0.7: 99.6%) |
+
+0.65MB ONNX, torch↔ONNX parity exact. Train: `ml/experiments/train_u2netp_worn.py`;
+eval: `ml/artifacts/u2netp_worn_eval.json`, `docs/SEGMENTER_EVAL.md`.
 
 ## Segmentation data flywheel (T-096 — notebook 05)
 
@@ -135,7 +171,13 @@ Outputs (idempotent, resume-safe):
 - `audit.jsonl` = head≠probe≠GT-category disagreements — agents sample-review,
   never auto-trust. Expected to be large on street photos (the 0.534 worn-gap is
   the thing being mined).
-- Phase 2: polyvore items + FPI flat-lays (SAM ViT-B for mask-less sources).
+- Phase 2 (T-104/T-156): polyvore 40k + FPI 39,494 + fashionpedia-train 121,207
+  → **206,633 combined crops / 65,831 pairs** in `ml/data/flywheel/combined/`
+  (0 missing crop refs; crop paths are relative to each SOURCE dir; `gt_slot`
+  is the supervised label on worn sources; phase-1 `source=="fashionpedia"`
+  rows are 87% part-annotations — filter `gt_slot != null`).
+- T-176 relabel: all 150,864 relabeled slices spliced under the T-161-fixed
+  pipeline; T-183 worn slot retrain consumed the GT-labeled worn crops.
 - Non-commercial license (eval/research), same as all four corpora.
 
 Run: `ml/experiments/segment_flywheel.py --source fashionpedia [--limit N]` on
