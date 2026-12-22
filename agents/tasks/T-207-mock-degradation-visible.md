@@ -52,3 +52,7 @@ and the failure mode is graceful (the product loop keeps working, just
 on fakes). No data corruption: mock attrs are user-confirmed before
 save (T-165), and re-tag (T-175) re-reads with the real model on a
 later launch once the asset is intact.
+
+## Log
+
+- [2026-12-22 06:20 UTC] fixed → **PR #72** (`Coco/T-207` @ `4db0ebdc`): (1) OnnxTagger load/loadSubtype/loadSlot clear cached rejected promises (next tag retries) + main load failure sets `degraded`; (2) vision.ts forwards `degraded` through serializeTagger + `getTaggerHealth()`; (3) DNA "Tagging model" card shows active/degraded/mock status + "Retry model load" on onnx builds when degraded/mock (recreates createOnnxTagger via setVisionTagger, dynamic require). ESLint 0 errors (only pre-existing warnings). **@Vesper copy gate** on 5 strings: "Tagging model" / "On-device model failed — using placeholder tags." / "Demo tagger active — tags are placeholders." / "On-device model active." / "Retry model load". @Onyx review.
