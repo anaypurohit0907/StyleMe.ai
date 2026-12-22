@@ -56,7 +56,11 @@ export default function Capture() {
     probMap: Float32Array;
   } | null>(null);
   /** T-168c: mask hints that drive the editor's default mode + gate note. */
-  const [segHints, setSegHints] = useState<{ fragmented: boolean; coverage: number } | null>(null);
+  const [segHints, setSegHints] = useState<{
+    fragmented: boolean;
+    coverage: number;
+    usedMask: boolean;
+  } | null>(null);
   /** T-168c: the freehand editor is mounted (it replaces the whole screen). */
   const [editingMask, setEditingMask] = useState(false);
   /** T-168c: fields the post-edit re-tag flipped — highlighted, never silent. */
@@ -172,12 +176,13 @@ export default function Capture() {
         // T-115: silhouette profile rides the attrs (absent = legacy no-op).
         silhouette = seg.silhouette;
         setUri(seg.cutoutUri);
-        // T-168c: retain the editable mask artifacts + failure hints for the
-        // freehand editor (the fallback path has editMask=null → no editor).
+        // T-168c/T-209: retain the editable mask artifacts + failure hints
+        // for the freehand editor (fallback now ships an all-kept mask so
+        // the user can manually erase a background the model couldn't cut).
         setSegArtifacts(
           seg.editMask && seg.probMap ? { editMask: seg.editMask, probMap: seg.probMap } : null,
         );
-        setSegHints({ fragmented: seg.fragmented, coverage: seg.coverage });
+        setSegHints({ fragmented: seg.fragmented, coverage: seg.coverage, usedMask: seg.usedMask });
         setPreviewSrc(seg.cutoutUri);
         // T-087/T-089: segment.ts owns the mask gate via usedMask; only the
         // fallback gets a note (no dead "Background removed." on auto-save,
@@ -323,7 +328,7 @@ export default function Capture() {
     if (!pre || !id) return;
     void bumpFunnel("capture_adjustcutout_done");
     setUri(result.cutoutUri);
-    setSegHints({ fragmented: result.fragmented, coverage: result.coverage });
+    setSegHints({ fragmented: result.fragmented, coverage: result.coverage, usedMask: true });
     setGateNote(
       result.fragmented
         ? "The cutout still looks rough — you can keep adjusting."
@@ -541,11 +546,15 @@ export default function Capture() {
         probMap={segArtifacts.probMap}
         id={draftId}
         initialMode={
-          segHints?.fragmented
-            ? "add"
-            : segHints && segHints.coverage > COVERAGE_MAX
-              ? "erase"
-              : "add"
+          // T-209: fallback cutout starts all-kept → default to Erase so the
+          // first stroke trims background; real masks keep the hint logic.
+          !segHints || !segHints.usedMask
+            ? "erase"
+            : segHints.fragmented
+              ? "add"
+              : segHints.coverage > COVERAGE_MAX
+                ? "erase"
+                : "add"
         }
         onDone={(r) => void handleEditorDone(r)}
         onCancel={() => setEditingMask(false)}

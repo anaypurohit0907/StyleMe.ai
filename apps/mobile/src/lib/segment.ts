@@ -484,14 +484,17 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
 
   // T-168a: editor artifacts on the model's 320x320 grid — the freehand
   // editor (T-168b) edits editMask and resizes it with resizeMask on save;
-  // probMap drives edge snap. Both null on the fallback path (nothing to
-  // edit: the cutout is the full photo).
-  let editMask: Uint8Array | null = null;
+  // probMap drives edge snap. T-209: on the fallback path still return an
+  // editable full-frame mask (all kept, zero prob map) so the user can
+  // manually erase the background instead of being stuck with the full photo.
+  let editMask: Uint8Array;
   if (useMask) {
     editMask = new Uint8Array(plane);
     for (let i = 0; i < plane; i++) {
       editMask[i] = (cleaned.mask[i] ?? 0) > 0.5 ? 1 : 0;
     }
+  } else {
+    editMask = new Uint8Array(plane).fill(1);
   }
 
   return {
@@ -502,6 +505,6 @@ export async function segmentGarment(uri: string, id: string): Promise<CutoutRes
     fragmented: st.fragmented,
     qualityScore: st.qualityScore,
     editMask,
-    probMap: useMask ? norm : null,
+    probMap: useMask ? norm : new Float32Array(plane),
   };
 }

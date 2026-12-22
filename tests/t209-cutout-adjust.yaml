@@ -6,7 +6,7 @@ tests:
         hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, then tap "Adjust cutout". If the button is absent (fallback cutout), tap "Retake" and capture again.
         finalScreenAssertion: The cutout editor is open with Add/Erase chips, brush sizes S/M/L, Brush/Pan/Snap/Undo, a Peek button at the bottom right, and "Save cutout"/"Cancel" at the bottom.
       - goal: Paint a stroke on the cutout with one finger in Add mode
-        hint: With Add selected, drag one finger across the middle of the photo in a short line, then lift your finger. Keep the finger down and move slowly for about a second.
+        hint: With the current paint mode (Add or Erase), drag one finger across the middle of the photo in a short line, then lift your finger. Keep the finger down and move slowly for about a second.
         finalScreenAssertion: The Undo chip becomes highlighted/selected (a stroke was recorded); no crash and no error message.
       - goal: Switch to Erase, erase a stroke, and hold Peek
         hint: Tap the "Erase" chip, then drag one finger across a different part of the cutout and lift. Then press and hold the Peek button at the bottom right for about a second and release.
