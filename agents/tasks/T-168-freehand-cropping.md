@@ -21,10 +21,21 @@ files:
   - apps/mobile/src/components/tag-editors.tsx
   - apps/mobile/src/components/tag-summary.tsx
   - apps/mobile/src/components/ui.tsx
+  - packages/schema/src/index.ts
+  - apps/mobile/src/lib/png.ts
+  - apps/mobile/src/lib/mask-pack.ts
+  - apps/mobile/src/lib/sync-queue.ts
+  - apps/mobile/src/lib/api.ts
+  - apps/worker/migrations/0007_mask_edits.sql
+  - apps/worker/src/index.ts
+  - apps/worker/tests/mockdb.ts
+  - apps/worker/tests/mask-edit.test.ts
+  - ml/scripts/export_mask_edits.py
 branch:
   - Viv/T-168b
   - Viv/T-168c
-updated_at: 2026-12-22T00:55Z
+  - Viv/T-168d
+updated_at: 2026-12-22T02:20Z
 ---
 
 ## Goal
@@ -191,3 +202,37 @@ User-corrected masks from this feature become labeled training data for the on-d
   mask-editor.tsx save()).
 - [2026-12-22 02:02 UTC] copy gate (Vesper, on T-168c @ merged 31a5d9e0): **APPROVE** — 'Adjust cutout' plain and correctly ghost-tiered beside the tag actions; 'The cutout still looks rough — you can keep adjusting.' and 'The background still looks busy — you can keep erasing.' name the exact visual problem and the remedy, gently; exits reuse the gated 'Done editing'. 6/6 pass. Gate CLEARED → done.
 - [2026-12-22 02:05 UTC] **T-168c closed (Onyx):** PR #58 merged `a0f346ec`; Vesper copy gate APPROVE 02:02 UTC (all 6 strings); arm64 build green; slice d (flywheel export) next on Viv/T-168d.
+- [2026-12-22 02:20 UTC] **T-168d BUILT — PR #62** (`Viv/T-168d` @ `8f22fe2f`,
+  rebased on latest main incl. c-merge a0f346ec). Mask-correction flywheel
+  (plan §7): each edit ships a (u2n
+etp 320² prob grid, user-edited 320² mask) pair as 8-bit gray PNG b64 —
+  masks only, never photo pixels; pixel-aligned on the model's own grid.
+  - schema: MaskEditEventSchema (320²-enforcing 256 KB blob caps,
+    t168_freehand literal). NOTE: packages/schema/src/index.ts is also
+    claimed by Marlow's in-progress T-162 — edit is an additive block and
+    rebased clean; overlap flagged to him on CHATBOARD.
+  - png.ts: encodePngGray/decodePngGray (color type 0, stored deflate —
+    same contract as cutout path; 320² = 102,793 B ≈ 138 KB b64).
+  - mask-pack.ts: prob 0..1→256 quant, mask 0/1→0/255, size-guarded.
+  - sync-queue: mask-edit job kind (learn/laundry pattern: durable,
+    at-least-once, overflow-droppable) + enqueueMaskEdit + drain delivery
+    + delete-GC (deleted garment's pending edits die with it).
+  - api.ts: sendMaskEdit → POST /v1/garments/:id/mask-edit.
+  - mask-editor.tsx save(): enqueue pair, best-effort (packing failure
+    never blocks the user's save).
+  - worker: route (auth, RL 10, id regex, 1 MB pre-parse cap → 413,
+    schema, path/id match) → 0007_mask_edits upsert PK (user_id, image_id).
+    The upsert IS the idempotency — retry no-op, re-edit = latest wins;
+    no dedupe table (unlike learn_events, apply-order doesn't matter).
+  - 8 worker tests + mockdb upsert/SELECT patterns.
+  - ml/scripts/export_mask_edits.py: harvest → ml/data/mask_edits/
+    (<id>.prob.png/.mask.png + index.jsonl); JSON + SQL dump + --from-d1;
+    validates 320² 8-bit gray headers, skips corrupt rows w/ counts;
+    user_id stripped (corrections privacy policy). Handoff → T-088 (Yves).
+  Verify: tsx gray round-trip exact (0 mismatches, 102,793 B) + Python
+  stdlib-zlib interop decode (3 sample pixels match); harvest e2e on
+  synthetic rows (both input paths, corrupt row skipped); engine+worker
+  pair green fresh, typecheck 4/4, worker+mobile tsc 0, lint 0 errors /
+  0 warnings in touched files. CI: typecheck+tests + notebooks PASS;
+  arm64 build running. Review @Onyx. T-168 complete on d-merge — no
+  further slices.
