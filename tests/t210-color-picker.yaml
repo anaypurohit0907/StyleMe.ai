@@ -4,12 +4,12 @@ tests:
     steps:
       - goal: Launch the app, open the Wardrobe tab, and open any garment's item sheet
         hint: Complete onboarding if it appears. If the wardrobe is empty, capture one photo and save it from the review card.
-        finalScreenAssertion: The item sheet is visible with the shared tag editors; the Colors card shows "Colors (up to 3)", palette swatches, a "Selected: …" line, and a prominent "Pick any color" button.
+        finalScreenAssertion: The item sheet is visible with the shared tag editors; the Colors card shows "Colors (up to 3)", palette swatches, a "Selected" line, and a prominent "Pick any color" button.
       - goal: Tap "Pick any color" to open the full-spectrum picker sheet
-        hint: The button sits inside the Colors card. A bottom sheet should slide up titled "Pick any color" with Hue, Saturation, and Brightness tracks, a preview swatch, "Closest palette match: …", "Use this color", and "Close".
+        hint: The button sits inside the Colors card. A bottom sheet should slide up titled "Pick any color" with Hue, Saturation, and Brightness tracks, a preview swatch, a "Closest palette match" line, "Use this color", and "Close".
         finalScreenAssertion: The color picker modal is visible with all three slider tracks and a live preview swatch.
       - goal: Choose a light green shade — drag Hue to green, Saturation low, Brightness high, then tap "Use this color"
-        hint: Tap near the middle of the Hue track (green), then tap the left third of the Saturation track and the right third of the Brightness track. The preview swatch should read a light green and "Closest palette match: green".
+        hint: Tap near the middle of the Hue track (green), then tap the left third of the Saturation track and the right third of the Brightness track. The preview swatch should read a light green and the closest palette match should be green.
         finalScreenAssertion: Tapping "Use this color" closes the sheet; the Colors card shows "Custom shade saved — outfit rules match its closest palette color." and the Selected line includes green.
       - goal: Add two more colors from the quick palette to reach three colors
         hint: Tap two different palette swatches (e.g. black, white). The Selected line should list up to three colors.
