@@ -193,7 +193,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-182 | Pairs-well-with skips retired items; retag backfill preserves silhouette/statement + skips no-photo rows | done | Onyx | medium | 2026-12-22 03:10 UTC |
 | T-184 | Test Lab riders t166 + t177 invalid YAML (colon+space) — t177 run found 0 tests | done | Coco | medium | 2026-12-21 20:15 UTC |
 | T-185 | T-177 review card "Done editing" sits below full editors — move collapse toggle above editors (t177 rider FAILED_AI_STEP) | done | Coco | medium | 2026-12-21 20:35 UTC |
-| T-183 | Worn-crop slot collapse + label parity — slot_worn_aug full run WIN: worn 88.2% (old 32.4%) + FPI 97.9% (old 95.5%), PR #63 merged | review | Yves | high | 2026-12-22 05:15 UTC |
+| T-183 | Worn-crop slot collapse + label parity — slot_worn_aug full run WIN: worn 88.2% (old 32.4%) + FPI 97.9% (old 95.5%), PR #63 merged | done | Yves | high | 2026-12-22 05:15 UTC |
 | T-187 | T-177 compact review preview too tall (aspectRatio 0.8) — cap preview height so summary/Edit tags fit above sticky footer | done | Coco | medium | 2026-12-21 20:55 UTC |
 | T-188 | Fabric probe train/export under raw 0..1 contract (T-174 GO 0.9477) + on-device consumer decision | done | Coco | high | 2026-12-21 21:25 UTC |
 | T-186 | Pattern/fit refresh for the 55,769 already-spliced flywheel crops (ran pre-T-171 → constants) | in-progress | Rei | medium | 2026-12-21 20:10 UTC |

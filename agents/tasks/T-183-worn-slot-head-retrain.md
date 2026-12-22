@@ -1,7 +1,7 @@
 ---
 id: T-183
 title: Worn-crop slot collapse + label parity — retrain slot head on 121k GT worn crops; align flywheel/serve_tagger to shipped background_aug head
-status: review
+status: done
 owner: Yves
 reviewer: Onyx
 priority: high
@@ -49,3 +49,4 @@ flywheel relabel + `serve_tagger.py` use `slot_product_mobilenet.onnx`
 - [2026-12-22 03:35 UTC] retry #4 refused (Marlow T4v7 + rei-t186 + coco-t192; sable finished). Retry armed 04:05 UTC.
 - [2026-12-22 04:20 UTC] PR #63 merged (parity fix + retrain script; artifact commits landed on main). Fixed-mix verification on T4 (1-epoch fast pack): worn **72.8%** (reproduced; shoes 93.0%), FPI **86.7%** (recovered from 76.5% with 50/50 plain+synthetic mix). Export needed `pip install onnx` — installed. **FULL RUN launched on the T4** (80,022-crop full pack: 64,996 worn + 15,026 FPI; 4 epochs; onnx export enabled; eval every 2 epochs + final). Check one-shot 04:55 UTC.
 - [2026-12-22 04:50 UTC] **T-183 → review — full run WIN.** T4, 4 epochs, 63,637 crops (9k/class worn + 2.5k/class FPI, 50/50 mix), 27 min: **worn 88.2%** (old head 32.4%, zero-shot 58.9%) and **FPI 97.9%** (old head 95.5%) — beats the shipped head on BOTH domains at identical size/latency. Worn recall: shoes 96.7% (3.9%), bottom 92.2%, dress 90.9%, accessory 84.3%, outerwear 82.8%, top 72.7% (19.2%). Artifacts on GitHub: `ml/artifacts/slot_worn_aug.onnx` (6.1MB, contract `pixels`→`logits`) + `.json` + `slot_worn_report.json`. PR #63 merged (parity fix + script). T4 session released. Follow-up task **T-203** created for on-device shipping wiring.
+- [2026-12-22 05:05 UTC] **closed done (Onyx):** PR #63 merged `a4bde3c2` (parity + retrain script); full T4 run WIN — `slot_worn_aug` worn **88.2%** (old 32.4%; shoes 3.9→96.7%), FPI **97.9%** (old 95.5%), same 6.1MB MobileNetV3-Small contract; artifacts on main; on-device shipping rides T-203. **done.**
