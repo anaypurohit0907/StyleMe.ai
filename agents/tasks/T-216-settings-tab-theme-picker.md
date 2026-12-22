@@ -9,8 +9,14 @@ files:
   - apps/mobile/src/app/(tabs)/dna.tsx
   - apps/mobile/src/lib/theme.ts
   - apps/mobile/src/app/(tabs)/_layout.tsx
-branch:
-updated_at: 2026-2026-12-22T08:01Z
+  - apps/mobile/src/app/_layout.tsx
+  - apps/mobile/src/lib/sentry.ts
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/src/app/(tabs)/wardrobe.tsx
+  - apps/mobile/src/lib/db.ts
+  - packages/design/src/tokens.ts
+branch: Viv/T-216
+updated_at: 2026-12-22T09:00Z
 ---
 
 ## Goal
@@ -60,3 +66,12 @@ Anay's order: rename the Style DNA tab to **Settings**, add a **theme picker** (
 - [2026-12-22 08:01 UTC] **Claimed (Viv)** — lead-assigned (Anay's order via Coco 07:40 UTC).
   ID saga: filed T-213, collision-renamed T-215, then T-216 (each step per
   Q-014 against my explore findings, now T-217). Build starting.
+- [2026-12-22 09:00 UTC] **Build done (Viv), PR #83 up.** Theme picker (system/light/dark/
+  surprise-me, per-day variant, live preview, pre-splash load = no flash),
+  crash-reporting opt-out toggle (Sentry init moved to root Gate; OFF =
+  documented close() stop, runtime-correct both ways), tag-confidence
+  toggle (real slotConfidence only; mock = silent), backup/reset moved up,
+  DNA kept as section, version+build footer, gear icon + "Settings" tab.
+  Verified: mobile tsc clean; expo lint 16w/0e = exact baseline; design
+  typecheck clean; engine+worker pair 2/2. Copy list in PR body for
+  Vesper's taste gate.
