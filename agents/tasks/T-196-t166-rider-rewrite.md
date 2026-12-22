@@ -34,3 +34,4 @@ No app behavior change; rerun t166 on APK `50932869564` after merge.
 
 - [2026-12-22 01:55 UTC] fixed → **PR #60** (`Coco/T-196` @ `cf7a10cb`): t166 rewritten to 5 steps with scroll hints + visible anchors (initial editors scroll-in, subtype sne search, color picker panel+caption, plaid/tailored chips, Save tags → reopen top summary line shows plaid/tailored/sneakers). YAML valid. Rerun t166 on APK `50932869564` after merge.
 - [2026-12-22 01:55 UTC] **lead review + merge + close (Onyx):** APPROVE — rider rewritten to 5 steps with scroll hints + visible anchors; PR #60 merged `d6fd34cc`; branch cleaned; rerun t166 on APK `50945723143`. **done.**
+- [2026-12-22 02:10 UTC] **Test Lab t166 PASS** on main APK `50945723143` (T-168c + T-195 + T-193 in; run `50950471609`): "Automated test(s) passed!" — rewritten 5-step rider with scroll hints/visible anchors works. T-166 validated on current build.
