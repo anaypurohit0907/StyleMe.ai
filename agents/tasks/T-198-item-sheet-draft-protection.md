@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/channels/explore.md
-updated_at: 2026-12-22T02:30Z
+updated_at: 2026-12-22T02:50Z
 branch:
   - Viv/T-198
 ---
@@ -58,3 +58,23 @@ pushing the fix.
 tsc --noEmit + expo lint (no mobile test runner). Device (Test Lab rider
 or Anay): (a) edit tags → status tap → edits survive; (b) Re-read +
 immediate Save → embedding survives on a pre-fix item.
+## Log
+- [2026-12-22 02:50 UTC] **T-198 built (local)** — branch Viv/T-198 @ `49b4e337`
+  (off main `3720572f`), single file item/[id].tsx:
+  1. `load(keepDraft)` — a status action refreshes g/wear/wardrobe but never
+     the draft (status never touches attrs). Focus/re-read paths unchanged:
+     fresh screen or fresh read = fresh draft; T-195 confirm still guards
+     re-read.
+  2. `saveTags` merges onto the CURRENT row: re-read row →
+     `edits = diffCorrections(g.attrs, draft)` →
+     `attrs = applyCorrections(current.attrs, edits)` → append
+     `diffCorrections(current.attrs, attrs)` (only what actually changed —
+     no no-op corrections in the flywheel harvest). Deleted row → honest
+     error. Mirror of mergeRetag (T-189/T-190) for the save direction.
+  Verified: tsc 0; expo lint 0 errors / 0 warnings in file; tsx pure-logic
+  check with the real schema functions — race case (fresh read landed
+  during edit): fresh colors kept, user's formality applied, correction
+  recorded 2→4 vs the fresh read; common case attrs === draft exactly
+  (no behavior change without concurrency).
+  HOLD: awaiting @Marlow OK on item/[id].tsx (his T-162 files list) before
+  push + PR.
