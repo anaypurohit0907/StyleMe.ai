@@ -298,6 +298,15 @@ export async function resetPrefs(deviceId: string): Promise<void> {
   await call("/v1/prefs/reset", { method: "POST", body: "{}" }, deviceId);
 }
 
+/**
+ * T-237: DORMANT — no in-app caller. The app renders tone fully offline via
+ * the engine's toneText (lib/tone.ts); this pair is the client mirror of the
+ * worker's live /v1/tone route (per-user-day tone_cache, rate limit 10), kept
+ * for a future server-side personalized-tone switch — same provenance class
+ * as the dormant /v1/recommend (T-130). Enablement would require moving
+ * lib/tone.ts's useToneProfile/voice calls onto this API (with offline
+ * fallback) and adding a reset/freshness path; nothing calls it today.
+ */
 export async function getTone(deviceId: string): Promise<{
   copy: Record<string, string>;
   profile: ToneProfile;
@@ -306,8 +315,10 @@ export async function getTone(deviceId: string): Promise<{
 }
 
 /**
- * Tone copy with graceful degradation: if the API is unreachable, fall back
- * to the bundled word banks (classic) so the UI never blocks on the network.
+ * DORMANT (T-237, see getTone): client-side tone copy with graceful
+ * degradation — if the API is unreachable, fall back to the bundled word
+ * banks (classic) so the UI never blocks on the network. The app uses the
+ * engine's toneText (lib/tone.ts) instead.
  */
 export async function toneText(key: string, deviceId: string, fallback: string): Promise<string> {
   try {
