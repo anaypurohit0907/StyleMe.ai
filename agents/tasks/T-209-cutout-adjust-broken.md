@@ -1,13 +1,18 @@
 ---
 id: T-209
 title: CRITICAL — Cutout adjusting feature broken: only Peek works, brush/paint/erase non-functional
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 priority: critical
 depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
   - apps/mobile/src/lib/segment.ts
+  - apps/mobile/src/components/mask-editor.tsx
+  - agents/tasks/T-209-cutout-adjust-broken.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
 updated_at:
 ---
