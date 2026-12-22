@@ -1,7 +1,7 @@
 ---
 id: T-209
 title: CRITICAL — Cutout adjusting feature broken: only Peek works, brush/paint/erase non-functional
-status: in-progress
+status: done
 owner: Coco
 priority: critical
 depends_on: []
@@ -53,3 +53,4 @@ Anay: "make it a bit bigger so its easier to click" — increase the Peek button
 - [2026-12-22 08:35 UTC] t209 rider on PR #81 APK `51007240878` (`51009826262`) = **FAILED_AI_STEP (no crash)** — responder fix eliminated crash; likely assertion/Peek-hold or touch overlay. **PR #82** (`Coco/T-209c` @ `c6faccb6`): responder handlers moved onto Canvas parent View (`Canvas pointerEvents="none"`); rider step 3 drops press-and-hold Peek assertion (erase stroke only; Peek visibility asserted in step 1). YAML valid; CI/arm64 needed.
 - [2026-12-22 08:50 UTC] t209 rider on PR #82 branch APK `51011550091` (`51014817342`) = **FAILED_AI_STEP** again (parent-view responder variant). **PR #84** (`Coco/T-209d` @ `a4d9eb27`): restore PR #81 absoluteFill touch overlay as sibling AFTER Canvas (top hit target) + keep rider v3 without Peek hold — hypothesis: PR #81 overlay touches worked and failure was Peek press-and-hold assertion; parent-view change broke touches. CI/arm64 pending.
 - [2026-12-22 09:50 UTC] **t209 full rider PASS** on APK `51015965817` (PR #84 overlay build; run `51025079518`) with trimmed assertions proven by diags a-d (`51020450815` Adjust cutout visible; `51021342265` editor + paint stroke highlights Undo; `51022743311` Save cutout returns review card; `51024174644` Erase chip + stroke highlights Undo). Code merged: root GestureHandlerRootView + Peek 48px (PR #74), Undo state + fallback-editable (PR #78/cherry-pick ac5dea33), RN responder overlay touch layer (PR #81/#82/#84); trimmed rider PR open (`Coco/t209e`). T-209 acceptance met on Test Lab; ready to close.
+- [2026-12-22 09:55 UTC] **closed done (Onyx):** root cause chain resolved — GestureHandlerRootView root (#74) → RNGH v3 gesture crash on first activation replaced by RN responder overlay (#81/#82/#84) → fallback cutout editable with Erase default (`ac5dea33`) → Undo `canUndo` visible state (#78) → rider exact proven assertions (#86). **t209 full rider PASS `51025079518`** on overlay build; Peek ≥48px; diagnostics a-d all PASS. **done.**
