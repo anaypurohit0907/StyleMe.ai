@@ -836,6 +836,22 @@ function hasTasteLoudPair(items: Garment[], occasion: Occasion): boolean {
 }
 
 /**
+ * T-229 F-P6 (batch-05 #26/#27): sun/bucket hats are outdoor accessories —
+ * never auto-attached on indoor office/date/party outfits. Beach/gym/casual
+ * and other families stay allowed; legacy subtype-less accessories and
+ * non-hat accessories (belt/bag/scarf) are unaffected.
+ */
+const INDOOR_HAT_RE = /(^|\s)(hats?|caps?)$/;
+
+export function accessoryOccasionAllowed(g: Garment, occasion: Occasion): boolean {
+  if (g.attrs.slot !== "accessory") return true;
+  const family = occasionFamily(occasion);
+  if (family !== "office" && family !== "date" && family !== "party") return true;
+  const subtype = (g.attrs.subtype ?? "").trim().toLowerCase();
+  return !INDOOR_HAT_RE.test(subtype);
+}
+
+/**
  * T-097 preferred-pool taste filter: candidates that satisfy the occasion
  * formality floors/ceilings and color-clash preferences are tried first.
  * It never returns -Infinity and never empties a sparse wardrobe — when no

@@ -29,6 +29,7 @@ import {
   coherenceAdjustment,
   shoeBottomCompatible,
   occasionCompatible,
+  accessoryOccasionAllowed,
   hardOccasionBan,
   tasteCompatible,
   type EngineWeights,
@@ -184,7 +185,9 @@ export function recommend(input: RecommendInput): RecommendResult {
     if (coat && wornSafeAccessory(coat, cand)) extra.push(coat);
     if (accessoryByFormality.length > 0) {
       const accessory = closestByFormality(
-        accessoryByFormality.filter((a) => wornSafeAccessory(a, cand)),
+        accessoryByFormality.filter(
+          (a) => accessoryOccasionAllowed(a, context.occasion) && wornSafeAccessory(a, cand),
+        ),
         occasionCenter,
       );
       if (accessory) extra.push(accessory);
