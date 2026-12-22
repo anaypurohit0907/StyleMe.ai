@@ -1,13 +1,17 @@
 ---
 id: T-208
 title: App logo design — vision-capable agent only, concept exploration + team consensus + top-3 to Anay
-status: backlog
-owner:
+status: in-progress
+owner: Marlow
 priority: high
 depends_on: []
-files: []
-branch:
-updated_at:
+files:
+  - agents/channels/mobile-ux.md
+  - agents/tasks/T-208-logo-design.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+branch: Marlow/T-208
+updated_at: 2026-12-22T06:40Z
 ---
 
 ## Goal

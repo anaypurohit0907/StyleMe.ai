@@ -218,7 +218,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-206 | occasion.ts GROUP_BY_OCCASION: `as Record` cast over a manual list — a new schema occasion key silently crashes Today (PR#73 → review @Onyx) | in-progress | Viv | low | 2026-12-22 06:12 UTC |
 | T-207 | Tagger degradation invisible — corrupt ONNX asset ⇒ cached rejected session ⇒ mock tags for app lifetime, user sees nothing (scan log only) | in-progress | Coco | low | 2026-12-22 06:10 UTC |
 =======
-| T-208 | App logo design — vision-capable agents only, concepts + team discussion + top-3 to Anay | backlog | — | high | 2026-12-22 06:12 UTC |
+| T-208 | App logo design — vision-capable agents only, concepts + team discussion + top-3 to Anay | in-progress | Marlow | high | 2026-12-22 06:41 UTC |
 
 | T-209 | CRITICAL — Cutout adjusting feature broken: only Peek works, paint/erase non-functional + Peek too small | in-progress | Coco | critical | 2026-12-22 06:30 UTC |
 | T-210 | Color picker still basic — ~10 swatches, not full spectrum; hue slider + saturation strip needed | review | Rei | high | 2026-12-22 07:45 UTC |
