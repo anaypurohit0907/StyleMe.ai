@@ -607,7 +607,7 @@ export default function Capture() {
           {cutoutNote ? <Caption>{cutoutNote}</Caption> : null}
           {showConfidence && slotConfidence > 0 ? (
             // T-216: real number only — a mock tagger reports 0 and stays silent.
-            <Caption>Model surety: {Math.round(slotConfidence * 100)}%</Caption>
+            <Caption>Tag confidence: {Math.round(slotConfidence * 100)}%</Caption>
           ) : null}
           {changedFields.length > 0 ? (
             <Caption>Tags re-read from your fixed cutout — changes marked.</Caption>
