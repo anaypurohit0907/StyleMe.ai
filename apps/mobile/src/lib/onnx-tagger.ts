@@ -54,7 +54,9 @@ const subtypeMeta = require("../../assets/vision/subtype_mobilenet.json") as {
   labels: string[];
   slot_by_label: Record<string, string>;
 };
-const slotMeta = require("../../assets/vision/slot_background_aug.json") as { labels: string[] };
+// T-203: worn-robust slot head (T-183 full run: worn 88.2% / FPI 97.9%, 6MB,
+// same MobileNetV3-Small contract). Replaces slot_background_aug (95.5%/32.4%).
+const slotMeta = require("../../assets/vision/slot_worn_aug.json") as { labels: string[] };
 
 function groupRows(group: string): { values: string[]; rows: number[][] } {
   const values: string[] = [];
@@ -558,7 +560,7 @@ class OnnxTagger implements VisionTagger {
   private loadSlot(): Promise<import("onnxruntime-react-native").InferenceSession> {
     if (!this.slotSession) {
       this.slotSession = (async () => {
-        const asset = Asset.fromModule(require("../../assets/vision/slot_background_aug.onnx"));
+        const asset = Asset.fromModule(require("../../assets/vision/slot_worn_aug.onnx"));
         await asset.downloadAsync();
         const path = (asset.localUri ?? asset.uri).replace(/^file:\/\//, "");
         return ort().InferenceSession.create(path, { executionProviders: ["cpu"] });
