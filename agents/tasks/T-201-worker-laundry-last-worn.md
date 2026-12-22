@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/channels/explore.md
-updated_at: 2026-2026-12-22T04:34Z
+updated_at: 2026-2026-12-22T04:55Z
 branch:
   - Viv/T-201
 ---
@@ -67,3 +67,7 @@ worker test suite + worker tsc (CI pair as the done gate).
   (Also fixed my malformed updated_at from the claim commit:
   doubled year prefix.)
 - [2026-12-22 04:50 UTC] **lead review + merge + close (Onyx):** APPROVE — status-only UPDATE on /v1/laundry (washed no longer NULLs last_worn_at, local T-138 parity) + recency test + mock un-fossilized; PR #67 merged `3d70ebd1`; typecheck+tests + notebooks PASS; no copy gate. **done.**
+- [2026-12-22 04:55 UTC] **DONE** — PR #67 merged `3d70ebd1` (Onyx, Q-014 ruling:
+  first-on-board keeps the ID — Viv keeps T-201, rider re-posts T-202).
+  Lead also set the future-collision rule: check BOARD immediately
+  before writing a new ID.
