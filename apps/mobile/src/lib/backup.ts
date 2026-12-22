@@ -25,6 +25,16 @@ const SAFE_META_KEYS = [
   "pollsShown",
   "streakCelebration",
   "funnel",
+  // T-208: safe string meta the app writes and a new-phone restore must keep
+  // (all loaders parse defensively: tone safeParse, parseStoredCoords,
+  // parseLastPick/parseStoredOccasion). deviceId + sync queue + capture ring
+  // stay intentionally excluded.
+  "toneProfile",
+  "weatherLatLon",
+  "lastOccasion",
+  "occasionFreq",
+  "occasionRecent",
+  "lastPick",
 ] as const;
 
 interface WearRow {
