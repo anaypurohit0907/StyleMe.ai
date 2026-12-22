@@ -13,6 +13,7 @@ import type { ColorName, Garment, ScoredOutfit } from "@styleme/schema";
 import { isNeutral, SLOT_MASS } from "@styleme/engine";
 import { colors, radius, space, type as typo } from "@styleme/design";
 import { useToneProfile, voice } from "@/lib/tone";
+import { useTheme } from "@/lib/theme";
 
 /**
  * The two colors most worth binding to a never-mix rule in this outfit:
@@ -42,11 +43,12 @@ export function neverMixPairFor(
 
 /** Qualitative badge: "very you" / "safe bet" / "wildcard". */
 export function OutfitBadge({ score, best }: { score: number; best: number }) {
+  const t = useTheme();
   const gap = best - score;
   const label = gap < 0.01 ? "Very you" : gap <= 0.75 ? "Safe bet" : "Wildcard";
   return (
-    <View style={[b.badge, label === "Very you" && { backgroundColor: colors.accentSoft }]}>
-      <Text style={[b.text, label === "Very you" && { color: colors.accent }]}>{label}</Text>
+    <View style={[b.badge, { backgroundColor: t.surfaceAlt }, label === "Very you" && { backgroundColor: t.accentSoft }]}>
+      <Text style={[b.text, { color: t.inkSoft }, label === "Very you" && { color: t.accent }]}>{label}</Text>
     </View>
   );
 }
@@ -66,6 +68,7 @@ export function WhyPanel({
 }) {
   const [open, setOpen] = useState(false);
   const tone = useToneProfile();
+  const t = useTheme();
   const reasons = outfit.reasons
     .filter((r) => r.score > 0.05)
     .sort((a, b) => b.score - a.score)
@@ -77,7 +80,7 @@ export function WhyPanel({
         accessibilityRole="button"
         accessibilityLabel={open ? "Hide the reasons" : voice("why_these", tone)}
         style={({ pressed }) => [p.toggle, pressed && { opacity: 0.6 }]}>
-        <Text style={p.toggleText}>{open ? "Hide the why" : voice("why_these", tone)}</Text>
+        <Text style={[p.toggleText, { color: t.accent }]}>{open ? "Hide the why" : voice("why_these", tone)}</Text>
       </Pressable>
       {open &&
         (reasons.length > 0 ? (
@@ -101,13 +104,13 @@ export function WhyPanel({
                   }
                 }}
                 style={({ pressed }) => [p.reason, pressed && { opacity: 0.6 }]}>
-                <Text style={p.reasonText}>{r.text}</Text>
+                <Text style={[p.reasonText, { color: t.ink }]}>{r.text}</Text>
               </Pressable>
             ))}
-            <Text style={p.hint}>Press and hold a reason to ban this outfit&apos;s loudest color pair.</Text>
+            <Text style={[p.hint, { color: t.inkFaint }]}>Press and hold a reason to ban this outfit&apos;s loudest color pair.</Text>
           </View>
         ) : (
-          <Text style={p.reasonText}>
+          <Text style={[p.reasonText, { color: t.ink }]}>
             {fallback ? voice("narrate_fallback_why", tone, "fallback-why") : "Complete, coherent, yours."}
           </Text>
         ))}
@@ -130,20 +133,19 @@ export function Toast({ message, onUndo }: { message: string; onUndo?: () => voi
 
 const b = StyleSheet.create({
   badge: {
-    backgroundColor: colors.surfaceAlt,
     borderRadius: radius.pill,
     paddingHorizontal: space.s,
     paddingVertical: 2,
   },
-  text: { ...typo.caption, color: colors.inkSoft },
+  text: { ...typo.caption },
 });
 
 const p = StyleSheet.create({
   toggle: { alignSelf: "flex-start" },
-  toggleText: { ...typo.caption, fontWeight: "600", color: colors.accent },
+  toggleText: { ...typo.caption, fontWeight: "600" },
   reason: { alignSelf: "flex-start" },
-  reasonText: { ...typo.body, color: colors.ink },
-  hint: { ...typo.caption, color: colors.inkFaint },
+  reasonText: { ...typo.body },
+  hint: { ...typo.caption },
 });
 
 const t = StyleSheet.create({
