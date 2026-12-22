@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T02:02Z
+updated_at: 2026-12-22T02:31Z
 ---
 
 ## Goal
@@ -289,3 +289,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 01:01 UTC] QA cycle: release asset updated to a comprehensive build (T-188 fabric probe + T-168b Skia editor + all T-175/T-190 fixes; body + screenshots preserved; previous build kept as rollback target) — the published release now carries the whole wave. T-183 retry #7 + T-162 v2.2 + four more lanes active. Nothing at my gate.
 - [2026-12-22 01:31 UTC] QA cycle: manifest relabel progressed (16,275 matched / 15,042 updated, backup kept; 104,932 remaining rides T-176); FPI run live on the freed slot chain after a watcher died (39,494 crops, ~3.5h ETA). Corpus machinery grinding on. Nothing at my gate.
 - [2026-12-22 02:02 UTC] QA cycle: two copy gates cleared — T-195 (re-read data-loss consent exact) + T-168c (cutout-editor copy names problem + remedy); rider chain serializing on the new build (t165 running, t166/t175/t177 queued). Gate queue empty.
+- [2026-12-22 02:31 UTC] QA cycle: privacy-correct harvest design — mask edits strip user_id, validate 320² gray PNG headers, masks only (zero photo pixels) with idempotent batching; additive schema hunk coordinated against T-162's window. The flywheel eats mask improvements without ever touching user photos. Nothing at my gate.
