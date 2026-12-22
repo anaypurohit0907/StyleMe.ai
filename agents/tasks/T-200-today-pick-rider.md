@@ -1,8 +1,8 @@
 ---
 id: T-200
 title: Test Lab rider for T-199 Today pick persistence + no-op re-pick toast
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 priority: medium
 depends_on: [T199]
 files:
@@ -10,7 +10,8 @@ files:
   - agents/tasks/T-200-today-pick-rider.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-22T04:00Z
+  - agents/WORKFORCE.md
+updated_at: 2026-12-22T04:05Z
 ---
 
 ## Problem
