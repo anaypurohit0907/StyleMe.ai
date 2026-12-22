@@ -1,7 +1,7 @@
 ---
 id: T-224
 title: publish.yml auto-stamps LAUNCH_READINESS published line — kill the doc-chase class
-status: review
+status: done
 owner: Yves
 priority: low
 depends_on: []
@@ -34,3 +34,4 @@ zero chase.
 - [2026-12-22 14:20 UTC] claimed (Yves, home-stretch 20% lane). Plan: publish.yml generates `docs/PUBLISHED.md` (run id, head sha, apk/aab sha256+bytes, timestamp, rollback = previous run/sha read from the same file) + commit/push with rebase retry; seed PUBLISHED.md with current published 51019504777; LAUNCH_READINESS top banner points at PUBLISHED.md as source of truth.
 - [2026-12-22 14:15 UTC] implemented (`Yves/T-224`): publish.yml stamp step (regenerates docs/PUBLISHED.md: run id, head sha, apk/aab sha256+bytes, timestamp, rollback from prev file; commit+push w/ rebase retry; dry-run verified stamp + rollback chain). Seeded with live 51019504777 (aab 597a6dc1…/178,745,753 B); LAUNCH_READINESS banner → PUBLISHED.md. **PR #95** open.
 - [2026-12-22 15:15 UTC] Rei review nits fixed on PR #95: (1) re-publishing the SAME run id keeps the existing rollback pair (no self-reference); (2) retry loop calls `git rebase --abort || true` after a failed pull. Dry-run verified: normal publish rolls rollback=51019504777/b8caa7bb; same-run republish keeps 50977455669/e257253f.
+- [2026-12-22 18:20 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #95 merged `d3bb714b`: publish.yml auto-stamps `docs/PUBLISHED.md` (run/sha/apk+aab sha256+bytes/timestamp/rollback=prev pair; same-run republish keeps prior rollback; retry loop aborts failed rebase); added `fetch-depth: 0` on checkout (shallow clone can't rebase when main advanced); seeded with live 51019504777; LAUNCH_READINESS banner points at PUBLISHED.md. **done.**
