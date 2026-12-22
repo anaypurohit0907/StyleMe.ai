@@ -1,0 +1,19 @@
+tests:
+  - displayName: T-210 full-spectrum color picker — bottom sheet hue/saturation/brightness + 3 colors
+    id: t210-color-picker
+    steps:
+      - goal: Launch the app, open the Wardrobe tab, and open any garment's item sheet
+        hint: Complete onboarding if it appears. If the wardrobe is empty, capture one photo and save it from the review card.
+        finalScreenAssertion: The item sheet is visible with the shared tag editors; the Colors card shows "Colors (up to 3)", palette swatches, a "Selected: …" line, and a prominent "Pick any color" button.
+      - goal: Tap "Pick any color" to open the full-spectrum picker sheet
+        hint: The button sits inside the Colors card. A bottom sheet should slide up titled "Pick any color" with Hue, Saturation, and Brightness tracks, a preview swatch, "Closest palette match: …", "Use this color", and "Close".
+        finalScreenAssertion: The color picker modal is visible with all three slider tracks and a live preview swatch.
+      - goal: Choose a light green shade — drag Hue to green, Saturation low, Brightness high, then tap "Use this color"
+        hint: Tap near the middle of the Hue track (green), then tap the left third of the Saturation track and the right third of the Brightness track. The preview swatch should read a light green and "Closest palette match: green".
+        finalScreenAssertion: Tapping "Use this color" closes the sheet; the Colors card shows "Custom shade saved — outfit rules match its closest palette color." and the Selected line includes green.
+      - goal: Add two more colors from the quick palette to reach three colors
+        hint: Tap two different palette swatches (e.g. black, white). The Selected line should list up to three colors.
+        finalScreenAssertion: Three colors are selected (swatches highlighted) and the Selected line shows three names separated by " + ".
+      - goal: Save tags, reopen the item, and confirm the custom shade and three colors persist
+        hint: Tap "Save tags" (returns to previous screen), reopen the same item from the wardrobe, and look at the Colors card.
+        finalScreenAssertion: The reopened item still shows "Custom shade saved — …" and the same three-color Selected line — no crash and no "Couldn't save" error.
