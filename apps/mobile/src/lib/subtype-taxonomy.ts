@@ -1,7 +1,7 @@
 /**
  * T-166: garment subtype vocabulary for the searchable tag-editor picker.
  *
- * The primary vocabulary is the T-162 v2 classifier's 16-class floor list
+ * T-222: the model vocabulary is the SHIPPED v2 head's exact 15-label set
  * (`MODEL_SUBTYPE_LABELS`, from `ml/experiments/subtype_v2_train.py`) so the
  * editor and the model speak ONE set — model-predictable classes rank first
  * and are labelled "model". A broader fashion vocabulary follows as extended
@@ -23,22 +23,21 @@ export interface SubtypeOption {
 
 /** T-162 harvest floor list (>=500 crops): the v2 model's canonical label set. */
 export const MODEL_SUBTYPE_LABELS = [
-  "dress",
-  "trousers",
-  "t-shirt",
-  "jacket",
-  "sweater",
-  "skirt",
-  "heel",
-  "button-down shirt",
-  "casual shoe",
+  "blazer",
+  "blouse",
+  "boot",
   "coat",
+  "dress",
+  "heel",
+  "jacket",
+  "jeans",
   "sandal",
   "shorts",
+  "skirt",
   "sneaker",
-  "kurta",
-  "jeans",
-  "blouse",
+  "sweater",
+  "t-shirt",
+  "trousers",
 ] as const;
 
 /**
