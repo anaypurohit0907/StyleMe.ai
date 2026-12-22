@@ -117,8 +117,18 @@ class WornDataset(Dataset):
         path, label, _ = self.rows[idx]
         im = ImageOps.exif_transpose(Image.open(path).convert("RGB"))
         if self.kind == "fpi":
-            rng = np.random.default_rng(SEED * 100000 + idx) if not self.train else np.random.default_rng()
-            im = composite(im, rng)
+            if self.train and (idx % 2 == 0):
+                # Half of FPI training crops composited on synthetic surfaces,
+                # half kept plain white-bg — otherwise flat-lay accuracy
+                # collapses (signal run: FPI 95.5% -> 76.5% when 100% composited).
+                rng = np.random.default_rng()
+                im = composite(im, rng)
+            elif self.train:
+                im = self.crop(im)
+                im = transforms.RandomHorizontalFlip()(im)
+                im = self.jitter(im)
+            else:
+                im = transforms.Resize((SIZE, SIZE))(im)
         elif self.train:
             im = self.crop(im)
             im = transforms.RandomHorizontalFlip()(im)
