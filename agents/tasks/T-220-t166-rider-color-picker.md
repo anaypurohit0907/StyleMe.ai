@@ -23,7 +23,3 @@ Matrix on APK `51019504777`: t166 run `51032397802` hung ~16 min (cancelled) bec
 
 Update `tests/t166-tag-editor.yaml` to the T-210 UI labels (button "Pick any color", bottom sheet modal, same tracks/Use this color/custom-shade caption); no app change; validate YAML; rerun t166 on APK `51019504777`.
 - [2026-12-22 10:55 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #90 merged (test-only; t166 rider updated to T-210 "Pick any color" button + bottom-sheet assertions); checks pass; branch cleaned. **done.**
-
-## Log
-
-- [2026-12-22 11:21 UTC] **Test Lab t166 PASS** on APK `51019504777` (run `51043133655`) with T-210 modal assertions — T-220 done.
