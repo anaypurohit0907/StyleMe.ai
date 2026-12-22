@@ -243,3 +243,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 
 | T-229 | Batch-05 findings wave — 8 failure classes from Anay (fabric-heat, summer-at-cold, gym, clashes, hats, outerwear) | in-progress | Wren | critical | 2026-12-22 19:40 UTC |
 | T-230 | Tagger v1→v2 formality-set drift — onnx-tagger casual/formal sets: 4 dead v2 entries (tank top, joggers, running shoes, dress shoes); heels' formal nudge lost (Viv explore #40) | backlog | — | low | 2026-12-22 18:18 UTC |
+| T-231 | T-229 F-P4 + F-P8 — loud complementary clash preferred-pool gate (pink+green, teal+red, red-over-green) + least-bad clash penalty | in-progress | Rei | high | 2026-12-22 19:05 UTC |
