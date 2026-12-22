@@ -1,0 +1,23 @@
+{
+  "batch": 5,
+  "ratedAt": "2026-12-22T19:30:00Z",
+  "rater": "Anay",
+  "source": "relay via Coco session",
+  "ratedPack": "docs/ORACLE_PACKS/batch-05.md",
+  "rows": 60,
+  "thumbsDown": [1, 2, 3, 7, 9, 14, 15, 16, 17, 21, 24, 28, 29, 33, 37, 38, 39, 43, 54, 56, 58],
+  "borderline": [8, 10, 18, 20, 26, 27, 32, 34, 35, 36, 44, 46, 50, 60],
+  "findings": ["F-P1", "F-P2", "F-P3", "F-P4", "F-P5", "F-P6", "F-P7", "F-P8"],
+  "reasoning": {
+    "F-P1": "Heavy fabrics at hot temps (1,2,3,7,9,15,16,17,37,38,39,43 + border 8,10,20,44): wool/velvet/knit/suede/leather boots still ranking top-3 at 26-32 degrees. The dominant class — 12 downs + 4 borderlines. T-226 heat-fabric term was built for this but the pack predates the merge or the weight (0.25) is too weak.",
+    "F-P2": "Summer fabrics at cold temps (24,28,29 + border 18,34,35,36): leather sandals at office 2, linen shorts/dress + sandals + cotton hat at casual 10. The inverse of F-P1 — the weather rules don't block summer fabrics at cold temperatures.",
+    "F-P3": "Gym mismatches (21,33 + border 32): jeans + canvas sneakers + suede bag at gym 30; linen blouse at gym. Not tagged least-bad when the wardrobe has no athletic wear.",
+    "F-P4": "Color clashes persistent (56,58): pink+green and teal+red families — same classes flagged in batches 1-2. The T-103 soft-edge acceptance let these through.",
+    "F-P5": "Navy+black recurrence (14): navy blazer + black dress + brown belt. T-085's 2-color exception may be blocked by the third-color (brown belt) breaking the contrast rule, but the overall look still reads accidental.",
+    "F-P6": "Indoor hats at office (26,27): cotton sun hat attached to a silk-dress office 30 outfit. Accessory attachment doesn't check hat-type vs occasion (sun hat = outdoor).",
+    "F-P7": "Missing outerwear at extreme cold (60 + border 60): casual 2 with no outerwear and not flagged least-bad. The outerwear-need indicator fires below 8 but doesn't flag missing outerwear as a blocking gap at 2 degrees.",
+    "F-P8": "Least-bad coherence miss (54): white + green + red reads jarring even on coherence alone. The F-B2 rubric should catch this but the coherence scoring let it through."
+  },
+  "heldUp": "Tailored/Cold snap wardrobes at cold office & casual (4-6, 12-13, 40-42, 51-53) and Textured at casual/office 2 (19, 22, 23, 25) are genuinely wearable. Subtype/fabric metadata shines when temperature matches the wardrobe. Least-bad rows mostly pass coherence: 11, 30, 31, 45, 47, 48, 49, 55, 57, 59 all clean.",
+  "context": "First pack with correctly normalized inputs + subtype v2 + fabric model + fully re-labeled corpus. 21 downs out of 60 = 35% — worse than batch-04 (6%) but expected: new dimensions surface new failure modes. The fabric model enables fabric-aware rules that don't exist yet. T-226 was built for F-P1 but may need a stronger weight."
+}
