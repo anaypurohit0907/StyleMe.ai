@@ -1,0 +1,13 @@
+tests:
+  - displayName: T-165 diagnostic — capture save, skip, third capture edit Formality save
+    id: t165e-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, and tap "Add to wardrobe"
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, tap "Add to wardrobe".
+        finalScreenAssertion: The camera screen returns with progress advanced.
+      - goal: Take a second photo and tap "Skip this piece"
+        hint: Tap Capture once, wait for the review card, tap "Skip this piece".
+        finalScreenAssertion: The camera screen returns; progress unchanged.
+      - goal: Take a third photo, tap "Edit tags", scroll to Formality, tap a different formality number chip, and tap "Add to wardrobe"
+        hint: Tap Capture once, wait for the review card, tap "Edit tags" (not "Adjust cutout"), scroll to the Formality section, tap a number chip different from the selected one, then tap "Add to wardrobe".
+        finalScreenAssertion: The camera screen returns with progress advanced; no "Couldn't save this one" error.
