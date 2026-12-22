@@ -213,5 +213,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-200 | Test Lab rider for T-199 Today pick persistence + no-op re-pick toast | done | Coco | medium | 2026-12-22 04:05 UTC |
 | T-201 | Worker laundry route clears last_worn_at on "washed" (MVP fossil) — status-only UPDATE (PR#67 merged 3d70ebd1) | done | Viv | low | 2026-12-22 04:50 UTC |
 | T-203 | Ship slot_worn_aug head on-device — vision-v2 bundle + onnx-tagger swap + capture-gate check | in-progress | Yves | high | 2026-12-22 05:00 UTC |
-| T-204 | Local media GC — deleted items / skipped captures leak photo files (no deletion anywhere in the app) | in-progress | Viv | low | 2026-12-22 04:55 UTC |
+| T-204 | Local media GC — deleted items / skipped captures leak photo files (no deletion anywhere in the app) (**PR#71 → review @Onyx**) | in-progress | Viv | low | 2026-12-22 04:55 UTC |
 | T-205 | ML parity — serve_tagger + segment_flywheel prefer shipped slot_worn_aug head (fallback background_aug → product) | review | Onyx | medium | 2026-12-22 05:15 UTC |

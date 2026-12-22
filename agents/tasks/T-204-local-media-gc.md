@@ -14,7 +14,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/channels/explore.md
-updated_at: 2026-2026-12-22T04:55Z
+updated_at: 2026-2026-12-22T05:08Z
 branch:
   - Viv/T-204
 ---
@@ -59,3 +59,13 @@ photo stays on the phone after deletion.
 tsc + expo lint (no mobile test runner). Device (rider): delete an
 item → `garments/<id>.jpg` gone (log `media-gc: ...`); skip 2 captures
 + relaunch → their cutouts gone; splash/first frame unaffected.
+## Log
+- [2026-12-22 05:08 UTC] **T-204 built — PR #71** (`Viv/T-204`): new lib/media-gc.ts
+  (deleteGarmentMedia + sweepOrphanedMedia, both best-effort) —
+  deleteGarment now deletes the piece's files; startup sweep in the
+  Gate effect (onboarded-gated, fire-and-forget, T-074 splash
+  contract) clears skip/retake/failed-shoot + restore leftovers.
+  expo-file-system new API verified against installed ~58.0.13 types
+  (list/delete/exists all throw on missing paths → guarded).
+  Gates: tsc 0, lint 0 errors / 0 new warnings (verified on rebased
+  branch state). No user-facing strings — no copy gate.
