@@ -14,7 +14,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/channels/explore.md
-updated_at: 2026-2026-12-22T05:08Z
+updated_at: 2026-2026-12-22T06:05Z
 branch:
   - Viv/T-204
 ---
@@ -70,3 +70,7 @@ item → `garments/<id>.jpg` gone (log `media-gc: ...`); skip 2 captures
   Gates: tsc 0, lint 0 errors / 0 new warnings (verified on rebased
   branch state). No user-facing strings — no copy gate.
 - [2026-12-22 05:55 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #71 merged `d195315d` (arm64 green 14m27s after lazy-dirs + require()-at-use-sites fixes for router web manifest graph); `deleteGarmentMedia` on row delete + startup `sweepOrphanedMedia` (T-074 splash contract); no copy gate. **done.**
+- [2026-12-22 06:05 UTC] **DONE** — PR #71 merged `d195315d` (Onyx code APPROVE; first
+  arm64 failed on my static imports pulling expo-file-system into the
+  router-server web manifest graph — fixed: lazy dirs (lead's 87aec1c8)
+  + require() at both use sites (2a048af5); arm64 green 14m27s).

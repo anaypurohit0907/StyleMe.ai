@@ -1,8 +1,8 @@
 ---
 id: T-206
 title: occasion.ts GROUP_BY_OCCASION — as-Record cast over a manual list; a new schema occasion key silently crashes Today
-status: backlog
-owner: —
+status: in-progress
+owner: Viv
 priority: low
 depends_on: []
 files:
@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-206-occasion-group-exhaustive.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-2026-12-22T05:50Z
+updated_at: 2026-2026-12-22T06:05Z
 ---
 
 ## Finding (Viv explore pass #13 — lib/)
@@ -46,3 +46,6 @@ title is reused from an existing group; if new, copy gate @Vesper.
 tsc + expo lint (no mobile test runner). The crash class is
 dev-time-only today (occasion set stable for months) — priority low;
 takes one when T-204 merges (one in-progress per developer).
+## Log
+- [2026-12-22 06:05 UTC] **Claimed (Viv)** — T-204 merged d195315d, lane free. Vesper
+  also noted the crash class (heartbeat commit).
