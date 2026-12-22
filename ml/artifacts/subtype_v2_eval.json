@@ -1,0 +1,24 @@
+{
+ "per_class": {
+  "blazer": 0.73,
+  "blouse": 0.8164,
+  "boot": 0.8547,
+  "cardigan": 0.5569,
+  "coat": 0.6218,
+  "dress": 0.878,
+  "heel": 0.6014,
+  "jacket": 0.7906,
+  "jeans": 0.9444,
+  "sandal": 0.8161,
+  "shorts": 0.8604,
+  "skirt": 0.8864,
+  "sneaker": 0.8889,
+  "sweater": 0.7567,
+  "t-shirt": 0.7373,
+  "trousers": 0.9244
+ },
+ "macro": 0.7915262227195131,
+ "parity": 3.084540367126465e-06,
+ "n_train": 53636,
+ "n_val": 9461
+}
