@@ -13,6 +13,7 @@ import {
   rowToGarment,
   type GarmentRow,
 } from "./garment-row";
+import { deleteGarmentMedia } from "./media-gc";
 
 let db: SQLite.SQLiteDatabase | null = null;
 
@@ -168,6 +169,9 @@ export async function getGarment(id: string): Promise<Garment | null> {
 export async function deleteGarment(id: string): Promise<void> {
   const d = await getDb();
   await d.runAsync("DELETE FROM garments WHERE id = ?", id);
+  // T-204: the piece's files die with its row. Best-effort — a GC failure
+  // must never surface as a delete failure (the row is gone either way).
+  deleteGarmentMedia(id);
 }
 
 // --- learning log (local mirror of what we push to the worker) ---------------

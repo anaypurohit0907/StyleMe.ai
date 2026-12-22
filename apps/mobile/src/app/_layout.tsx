@@ -9,6 +9,7 @@ import { NavigationBar } from "expo-navigation-bar";
 import * as SplashScreen from "expo-splash-screen";
 import * as Sentry from "@sentry/react-native";
 import { getDb, metaGet } from "@/lib/db";
+import { sweepOrphanedMedia } from "@/lib/media-gc";
 import { setVisionTagger } from "@/lib/vision";
 import { initPipelineLog, log, logError, logFileHint, logWarn, errorText } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
@@ -81,6 +82,16 @@ function Gate() {
           const { retagStaleGarments } = require("@/lib/retag") as typeof import("@/lib/retag");
           void retagStaleGarments().catch((err: unknown) => {
             logWarn("app", `retag backfill failed: ${errorText(err)}`);
+          });
+        }
+        // T-204: delete media files no garment row references — skipped /
+        // retaken captures, pre-T-204 deletions, restore-replace leftovers.
+        // Fire-and-forget like the backfill: never blocks the splash
+        // (T-074 contract). Safe at startup — a live capture draft is
+        // in-memory state, so the sweep can't race a mid-capture file.
+        if (onboarded) {
+          void sweepOrphanedMedia().catch((err: unknown) => {
+            logWarn("app", `media gc failed: ${errorText(err)}`);
           });
         }
       } catch (err) {
