@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  StyleMe — "Pocket Hanger" mark (T-235, Anay's decision 2026-12-22).
+  Source of truth for all brand rasterizations.
+
+  Geometry (viewBox 1024, hand-tuned):
+  - Patch pocket: rust #B4552D, rounded bottom corners, centered lower field.
+  - Topstitch seams: cream dashed strokes — the flap row + both side runs.
+  - Hanger hook: charcoal #2B2825, 64px round-cap stroke rising from the
+    pocket mouth, curling left at the top — reads as a hanger hook AND a
+    soft question mark: "your pocket stylist asks."
+  Thick hook stroke is the 48px-favicon legibility guarantee.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <path
+    d="M 262 430 L 762 430 L 762 760 Q 762 838 684 838 L 340 838 Q 262 838 262 760 Z"
+    fill="#B4552D"/>
+  <path
+    d="M 292 482 L 732 482"
+    stroke="#F7F2E8" stroke-width="14" stroke-dasharray="34 26" stroke-linecap="round" fill="none"/>
+  <path
+    d="M 292 516 L 292 792"
+    stroke="#F7F2E8" stroke-width="14" stroke-dasharray="34 26" stroke-linecap="round" fill="none"/>
+  <path
+    d="M 732 516 L 732 792"
+    stroke="#F7F2E8" stroke-width="14" stroke-dasharray="34 26" stroke-linecap="round" fill="none"/>
+  <path
+    d="M 512 470 L 512 300 C 512 234 462 196 408 214 C 362 230 340 274 352 318"
+    stroke="#2B2825" stroke-width="88" stroke-linecap="round" fill="none"/>
+</svg>
