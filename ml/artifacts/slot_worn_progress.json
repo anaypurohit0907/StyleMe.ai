@@ -1,0 +1,23 @@
+{
+ "epoch": 1,
+ "epochs": 1,
+ "worn_acc": 0.741,
+ "worn_recall": {
+  "top": 67.0,
+  "bottom": 71.7,
+  "dress": 82.7,
+  "outerwear": 78.3,
+  "shoes": 93.3,
+  "accessory": 51.7
+ },
+ "fpi_acc": 0.765,
+ "fpi_recall": {
+  "top": 63.0,
+  "bottom": 92.5,
+  "dress": 74.0,
+  "outerwear": 80.0,
+  "shoes": 97.0,
+  "accessory": 54.5
+ },
+ "fast": true
+}
