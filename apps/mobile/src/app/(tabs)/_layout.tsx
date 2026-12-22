@@ -14,7 +14,8 @@ const ICONS = {
   today: { ios: "sun.max", android: "light_mode", web: "light_mode" },
   wardrobe: { ios: "square.grid.2x2", android: "grid_view", web: "grid_view" },
   add: { ios: "plus", android: "add", web: "add" },
-  dna: { ios: "circle.lefthalf.filled", android: "contrast", web: "contrast" },
+  // T-216: the tab is now Settings (theme + system choices; DNA lives inside).
+  dna: { ios: "gearshape.fill", android: "settings", web: "settings" },
 } as const;
 
 export default function TabsLayout() {
@@ -71,7 +72,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="dna"
         options={{
-          title: "Style DNA",
+          title: "Settings",
           tabBarIcon: ({ color }) => <SymbolView name={ICONS.dna} tintColor={color} size={22} />,
         }}
       />

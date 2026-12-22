@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Platform, useColorScheme } from "react-native";
+import { Platform } from "react-native";
 import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -12,33 +12,15 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { getDb, metaGet } from "@/lib/db";
 import { setVisionTagger } from "@/lib/vision";
 import { initPipelineLog, log, logError, logFileHint, logWarn, errorText } from "@/lib/pipeline-log";
-import { useTheme } from "@/lib/theme";
+import { loadThemePreference, useTheme } from "@/lib/theme";
+import { setCrashReporting } from "@/lib/sentry";
 import { BlurTargetProvider } from "@/lib/blur-target";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-// Sentry: errors + crashes always send (no sampling on errors).
-// Privacy stance: no default PII — the app promises "No account. No cloud photos."
-// and crash reports should carry no more than the stack.
-// Expo Go has no native Sentry module — skip init there (team runs Expo Go daily).
-if (Constants.appOwnership !== "expo") {
-  Sentry.init({
-    dsn: "https://2c4e33b5d465e0751d603c4684b970bb@o4512051902939136.ingest.de.sentry.io/4512618120872016",
-    sendDefaultPii: false,
-    tracesSampleRate: __DEV__ ? 1.0 : 0.1,
-    integrations: [
-      // Replay only sessions that hit an error — lean for beta, enough to debug.
-      // Mask everything: "No cloud photos" means screenshots of the app must not
-      // leak wardrobe photos or text either.
-      Sentry.mobileReplayIntegration({
-        maskAllText: true,
-        maskAllImages: true,
-      }),
-    ],
-    replaysSessionSampleRate: 0.0,
-    replaysOnErrorSampleRate: 1.0,
-  });
-}
+// T-216: Sentry init moved out of module scope — crash reporting is now the
+// user's choice (Settings), applied in the Gate below before the splash
+// hides. Privacy stance and the Expo Go skip live in lib/sentry.ts.
 
 function Gate() {
   const router = useRouter();
@@ -54,6 +36,12 @@ function Gate() {
           `started v${Constants.expoConfig?.version ?? "?"} on ${Platform.OS}; log=${logFileHint()}`,
         );
         await getDb();
+        // T-216: read the user's choices BEFORE the splash hides — the first
+        // visible frame already wears the saved theme (no flash), and crash
+        // reporting starts only if the user kept it on (default on; meta
+        // absence or failure = on, same as the pre-T-216 behavior).
+        await loadThemePreference();
+        void setCrashReporting((await metaGet("crashReports")) !== "off");
         // Native dev builds can opt into ONNX; Expo Go can use the local server.
         if (process.env.EXPO_PUBLIC_VISION === "onnx") {
           try {
@@ -113,7 +101,6 @@ function Gate() {
 
 function RootLayout() {
   const t = useTheme();
-  const scheme = useColorScheme();
   const [fontsLoaded, fontError] = useFonts({
     DMSerifDisplay: require("../../assets/fonts/DMSerifDisplay-Regular.ttf"),
   });
@@ -129,8 +116,10 @@ function RootLayout() {
   // (the freehand cutout mask editor) receives no touches on Android/iOS.
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
-      {Platform.OS === "android" && <NavigationBar style="auto" />}
+      {/* T-216: follow the EFFECTIVE theme, not the OS scheme — a forced
+          light app on a dark phone must not get light status-bar glyphs. */}
+      <StatusBar style={t.isDark ? "light" : "dark"} />
+      {Platform.OS === "android" && <NavigationBar style={t.isDark ? "light" : "dark"} />}
       <BlurTargetProvider>
         <Gate />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>

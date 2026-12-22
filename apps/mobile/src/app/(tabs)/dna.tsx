@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { View, StyleSheet, TextInput } from "react-native";
+import { Platform, View, StyleSheet, TextInput } from "react-native";
 import * as Sentry from "@sentry/react-native";
 import Animated, {
   useAnimatedStyle,
@@ -8,11 +8,25 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
+import Constants from "expo-constants";
 import { useFocusEffect } from "expo-router";
 import type { PreferenceVector } from "@styleme/schema";
 import { emptyPreference } from "@styleme/schema";
 import { paletteSwatch, space } from "@styleme/design";
-import { Btn, Caption, Card, Confirm, Display, Screen, Scroll, TextLink, Title } from "@/components/ui";
+import {
+  AnimatedPressable,
+  Body,
+  Btn,
+  Caption,
+  Card,
+  Confirm,
+  Display,
+  Screen,
+  Scroll,
+  TextLink,
+  Title,
+  usePressFeedback,
+} from "@/components/ui";
 import { ScanLog } from "@/components/scan-log";
 import { answerPoll, getPendingPoll, loadPrefs, resolveCityWeather, savePrefs, type Poll } from "@/lib/local";
 import { enqueueLearningReset } from "@/lib/sync-queue";
@@ -22,7 +36,14 @@ import { bumpFunnel, getFunnel, getGarment, listGarments, metaGet, metaSet, upse
 import { getTaggerHealth, getVisionTagger, setVisionTagger } from "@/lib/vision";
 import { segmentGarment } from "@/lib/segment";
 import { errorText, log, logError, withTimeout } from "@/lib/pipeline-log";
-import { useTheme } from "@/lib/theme";
+import {
+  currentSurpriseVariant,
+  setThemePreference,
+  useTheme,
+  useThemePreference,
+  type ThemePreference,
+} from "@/lib/theme";
+import { setCrashReporting } from "@/lib/sentry";
 import { exportBackup, formatBackupSize, restoreBackup } from "@/lib/backup";
 import * as FileSystem from "expo-file-system/legacy";
 import { base64ToBytes } from "@styleme/engine";
@@ -77,9 +98,107 @@ function Bars({ data, swatches }: { data: Record<string, number>; swatches?: boo
   );
 }
 
-export default function DNA() {
+/**
+ * T-216 settings rows. No Switch primitive exists in ui.tsx — this small
+ * track+thumb row is the house pattern (AnimatedPressable + press feedback).
+ */
+function Toggle({ on, onToggle, label, hint }: { on: boolean; onToggle: () => void; label: string; hint?: string }) {
+  const t = useTheme();
+  const fb = usePressFeedback();
+  return (
+    <AnimatedPressable
+      onPress={onToggle}
+      onPressIn={fb.onPressIn}
+      onPressOut={fb.onPressOut}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: on }}
+      accessibilityLabel={label}
+      style={{ gap: space.m, ...fb.style }}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Title>{label}</Title>
+        {hint ? <Caption>{hint}</Caption> : null}
+      </View>
+      <View
+        style={[
+          s.toggleTrack,
+          { backgroundColor: on ? t.accent : t.line },
+        ]}>
+        <View
+          style={[
+            s.toggleThumb,
+            { backgroundColor: on ? t.onAccent : t.inkSoft },
+            { transform: [{ translateX: on ? 18 : 0 }] },
+          ]}
+        />
+      </View>
+    </AnimatedPressable>
+  );
+}
+
+const THEME_OPTIONS: { value: ThemePreference; label: string; hint: string }[] = [
+  { value: "system", label: "System", hint: "Follows your phone" },
+  { value: "light", label: "Light", hint: "Always light" },
+  { value: "dark", label: "Dark", hint: "Always dark" },
+  { value: "surprise", label: "Surprise me", hint: "A different theme each day" },
+];
+
+function ThemeOption({
+  option,
+  selected,
+  onPress,
+}: {
+  option: (typeof THEME_OPTIONS)[number];
+  selected: boolean;
+  onPress: () => void;
+}) {
+  const t = useTheme();
+  const fb = usePressFeedback();
+  return (
+    <AnimatedPressable
+      onPress={onPress}
+      onPressIn={fb.onPressIn}
+      onPressOut={fb.onPressOut}
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: space.s,
+        borderWidth: StyleSheet.hairlineWidth,
+        borderRadius: 12,
+        borderColor: selected ? t.accent : t.line,
+        backgroundColor: selected ? t.accentSoft : "transparent",
+        paddingHorizontal: space.m,
+        paddingVertical: space.s,
+        ...fb.style,
+      }}>
+      <View style={{ flex: 1 }}>
+        <Body>
+          {option.label}
+          {option.value === "surprise" ? ` — ${currentSurpriseVariant().name.toLowerCase()}` : ""}
+        </Body>
+        <Caption>{option.hint}</Caption>
+      </View>
+      <View
+        style={[
+          s.radio,
+          {
+            borderColor: selected ? t.accent : t.line,
+            backgroundColor: selected ? t.accent : "transparent",
+          },
+        ]}
+      />
+    </AnimatedPressable>
+  );
+}
+
+export default function Settings() {
   const t = useTheme();
   const tone = useToneProfile();
+  const themePref = useThemePreference();
+  // T-216 toggles — meta-backed, default on (absence = on = pre-T-216 behavior).
+  const [crashOn, setCrashOn] = useState(true);
+  const [confidenceOn, setConfidenceOn] = useState(true);
   const [prefs, setPrefs] = useState<PreferenceVector>(emptyPreference());
   const [poll, setPoll] = useState<Poll | null>(null);
   // T-076: a 2s echo after answering — the answer visibly lands somewhere.
@@ -123,12 +242,22 @@ export default function DNA() {
   useFocusEffect(
     useCallback(() => {
       setTaggerHealth(getTaggerHealth());
-      void Promise.all([loadPrefs(), getPendingPoll(), getFunnel(), metaGet("city"), listGarments()])
-        .then(([next, pending, counts, storedCity, garments]) => {
+      void Promise.all([
+        loadPrefs(),
+        getPendingPoll(),
+        getFunnel(),
+        metaGet("city"),
+        metaGet("crashReports"),
+        metaGet("showTagConfidence"),
+        listGarments(),
+      ])
+        .then(([next, pending, counts, storedCity, crashRaw, confRaw, garments]) => {
           setPrefs(next);
           setPoll(pending);
           setFunnel(counts);
           setCity(storedCity ?? "");
+          setCrashOn(crashRaw !== "off");
+          setConfidenceOn(confRaw !== "off");
           setHasGarments(garments.length > 0);
         })
         .catch(() => {
@@ -419,6 +548,39 @@ export default function DNA() {
     log("scan", "cancel requested");
   }
 
+  // --- T-216 settings handlers -------------------------------------------------
+
+  /** Theme tap: applies immediately (the re-render IS the live preview) and persists. */
+  function pickTheme(p: ThemePreference) {
+    if (p === themePref) return;
+    void setThemePreference(p);
+    void Haptics.selectionAsync();
+  }
+
+  async function toggleCrash() {
+    const next = !crashOn;
+    setCrashOn(next);
+    void Haptics.selectionAsync();
+    // Runtime-correct both ways: ON starts the SDK now, OFF stops it now.
+    await setCrashReporting(next);
+    try {
+      await metaSet("crashReports", next ? "on" : "off");
+    } catch {
+      // In-session toggle still applies; next launch re-defaults to on.
+    }
+  }
+
+  async function toggleConfidence() {
+    const next = !confidenceOn;
+    setConfidenceOn(next);
+    void Haptics.selectionAsync();
+    try {
+      await metaSet("showTagConfidence", next ? "on" : "off");
+    } catch {
+      // In-session display still applies; next launch re-defaults to on.
+    }
+  }
+
   async function reset() {
     setConfirmingReset(false);
     setResetError("");
@@ -440,7 +602,60 @@ export default function DNA() {
   return (
     <Screen>
       <Scroll>
-        <Display>Style DNA</Display>
+        <Display>Settings</Display>
+
+        {/* T-216: theme first — the choice that changes everything below. */}
+        <Card style={{ gap: space.s }}>
+          <Caption>Theme</Caption>
+          {THEME_OPTIONS.map((option) => (
+            <ThemeOption
+              key={option.value}
+              option={option}
+              selected={themePref === option.value}
+              onPress={() => pickTheme(option.value)}
+            />
+          ))}
+        </Card>
+
+        <Card style={{ gap: space.m }}>
+          <Toggle
+            on={crashOn}
+            onToggle={() => void toggleCrash()}
+            label="Crash reports"
+            hint="Helps us fix bugs faster. Never sends your photos or personal data."
+          />
+        </Card>
+
+        <Card style={{ gap: space.m }}>
+          <Toggle
+            on={confidenceOn}
+            onToggle={() => void toggleConfidence()}
+            label="Tag confidence"
+            hint="Shows how sure the on-device model is about each tag."
+          />
+        </Card>
+
+        <Card style={{ gap: space.s }}>
+          <Caption>Your closet lives on this phone.</Caption>
+          <Btn label="Save a backup" onPress={() => void saveBackup()} loading={backupBusy} />
+          <Btn
+            label="Restore from backup"
+            variant="ghost"
+            onPress={() => void pickRestore()}
+            loading={restoring}
+          />
+          {backupMessage ? <Caption>{backupMessage}</Caption> : null}
+          <Caption>
+            Local insurance, not sync. Restore from a backup after a reinstall — it replaces what&apos;s
+            on this phone.
+          </Caption>
+        </Card>
+
+        <Btn label="Reset what I've learned" variant="danger" onPress={() => setConfirmingReset(true)} />
+        {resetError ? <Caption>{resetError}</Caption> : null}
+
+        {/* The learned-taste section the tab used to be. */}
+        <Title>Style DNA</Title>
         <Caption>
           Learned from {prefs.n} pick{prefs.n === 1 ? "" : "s"}. Transparent and resettable.
         </Caption>
@@ -554,24 +769,13 @@ export default function DNA() {
             <Btn label="Retry model load" variant="ghost" onPress={retryTagger} />
           ) : null}
         </Card>
-        <Btn label="Reset what I've learned" variant="danger" onPress={() => setConfirmingReset(true)} />
-        {resetError ? <Caption>{resetError}</Caption> : null}
 
-        <Card style={{ gap: space.s }}>
-          <Caption>Your closet lives on this phone.</Caption>
-          <Btn label="Save a backup" onPress={() => void saveBackup()} loading={backupBusy} />
-          <Btn
-            label="Restore from backup"
-            variant="ghost"
-            onPress={() => void pickRestore()}
-            loading={restoring}
-          />
-          {backupMessage ? <Caption>{backupMessage}</Caption> : null}
-          <Caption>
-            Local insurance, not sync. Restore from a backup after a reinstall — it replaces what&apos;s
-            on this phone.
-          </Caption>
-        </Card>
+        {/* T-216: quiet version footer — the "what am I running" for test
+            riders and support triage. */}
+        <Caption>
+          StyleMe v{Constants.expoConfig?.version ?? "?"} (build {Constants.nativeAppVersion ?? "?"}) ·{" "}
+          {Platform.OS}
+        </Caption>
 
         {/* Debug chrome is tucked away; the pullable styleme.log is the
             release-test source of truth (docs/TESTING.md). */}
@@ -638,6 +842,24 @@ const s = StyleSheet.create({
   dot: { width: 12, height: 12, borderRadius: 6 },
   track: { flex: 1, height: 8, borderRadius: 4, overflow: "hidden" },
   fill: { height: 8, borderRadius: 4 },
+  toggleTrack: {
+    width: 44,
+    height: 26,
+    borderRadius: 13,
+    padding: 3,
+    justifyContent: "center",
+  },
+  toggleThumb: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+  },
+  radio: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    borderWidth: 2,
+  },
   cityInput: {
     alignSelf: "stretch",
     borderWidth: StyleSheet.hairlineWidth,

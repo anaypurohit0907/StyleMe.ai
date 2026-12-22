@@ -76,7 +76,7 @@ export async function metaSet(key: string, value: string): Promise<void> {
 
 // --- privacy-safe funnel counters (T-058) -----------------------------------
 // Counts only. No device id, content, photo, or per-event timestamp leaves
-// this table; the summary is shown in Style DNA → Diagnostics.
+// this table; the summary is shown in Settings → Diagnostics.
 
 export type FunnelEvent =
   | "onboarding_start"
