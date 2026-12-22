@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-211-auth-401-reauth.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-2026-12-22T06:54Z
+updated_at: 2026-2026-12-22T07:26Z
 ---
 
 ## Finding (Viv explore pass #15 — sync/backup layer)
@@ -60,3 +60,5 @@ guarded.
   second 401 throws as today. 1 file, no new strings. Gates: tsc 0,
   lint 0 errors (16 warnings = baseline). Review @Onyx.
 - [2026-12-22 07:20 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #77 merged `bf7b41e3` (arm64 15m47s; typecheck+tests PASS): 401 → drop stale token + clearAuthCache → re-authenticate via registrationSecret → retry once; lost secret still typed 403 consent-gated reset; no new strings/copy gate; branch cleaned. **done.**
+- [2026-12-22 07:26 UTC] **DONE** — PR #77 merged `bf7b41e3` (Onyx APPROVE; arm64
+  15m47s green; typecheck+tests PASS).
