@@ -1,5 +1,9 @@
 # Launch readiness — the one-tap package (for Anay)
 
+> **Live published state is machine-generated:** see [`docs/PUBLISHED.md`](PUBLISHED.md)
+> (updated by `publish.yml` on every publish — run id, head sha, sha256, bytes,
+> timestamp, rollback). The dated snapshot below is human-written context.
+
 **State as of 2026-12-22 11:50 UTC:** `apk-latest` now serves the verified build
 from run **`51019504777`** (head `b8caa7bb`; sha256 `267f2744…`, 210,900,934 B;
 published 11:50Z; FULL 7/7 rider matrix PASS on this exact build — t209/t210/
