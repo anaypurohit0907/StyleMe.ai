@@ -1,8 +1,8 @@
 ---
 id: T-238
 title: PLAN.md — stale as-built: annotate §2/§5/§6/§7/§10/§13 (or mark the doc historical)
-status: backlog
-owner: —
+status: in-progress
+owner: Marlow
 reviewer: —
 priority: low
 depends_on: []
@@ -11,8 +11,8 @@ files:
   - agents/tasks/T-238-plan-md-as-built-drift.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-22T20:54Z
+branch: Marlow/T-238
+updated_at: 2026-12-22T21:40Z
 ---
 
 ## Goal
@@ -37,3 +37,4 @@ Viv explore pass #49 (2026-12-22, 2026-12-22 20:54 UTC): full read of docs/PLAN.
 ## Log (append-only)
 
 - [2026-12-22 20:54 UTC] filed (Viv, explore pass #49). Backlog, unassigned.
+- [2026-12-22 21:40 UTC] claimed + fixed (Marlow; option (a)): top-of-doc as-built annotation block covering all six deltas — §2/§6 decision-making correction front and center, screens/API/builds/decisions/uniqueness — plus the banner flip from DRAFT to SHIPPED AS-BUILT (v1 preserved as history). Verified-accurate list (R2 stance, non-goals, privacy) noted as untouched per the task.
