@@ -386,6 +386,57 @@ const FABRIC_WEIGHT: Partial<Record<FabricClass, Garment["attrs"]["material"]>> 
 };
 const FABRIC_WEIGHT_MIN_CONF = 0.6;
 
+/**
+ * T-226 (batch-05): confident fabric classes that read warm/heavy at summer
+ * heat. `knit` maps to medium on the thermal-weight axis above, but judges
+ * consistently called knit sweaters/scarves wrong at 26–32°; cotton stays
+ * neutral and the light classes (linen/silk/chiffon/lace) are never damped.
+ */
+const HEAT_HEAVY_FABRICS: ReadonlySet<FabricClass> = new Set<FabricClass>([
+  "wool",
+  "velvet",
+  "knit",
+  "leather",
+  "suede",
+  "denim",
+]);
+
+/**
+ * T-226: number of confident warm/heavy-fabric pieces that read wrong at
+ * summer heat (≥26°). Accessory leather/suede/denim reads (belt, bag,
+ * gloves) are tolerated — small trim pieces don't make an outfit hot —
+ * while knit/wool/velvet accessories (scarf) count. `__none__` and
+ * sub-floor reads are ignored.
+ */
+export function heatFabricMismatch(items: Garment[], tempC?: number): number {
+  if (tempC === undefined || tempC < 26) return 0;
+  let n = 0;
+  for (const g of items) {
+    const f = g.attrs.fabric;
+    if (!f || f.confidence < FABRIC_WEIGHT_MIN_CONF) continue;
+    if (!HEAT_HEAVY_FABRICS.has(f.class)) continue;
+    if (
+      g.attrs.slot === "accessory" &&
+      f.class !== "knit" &&
+      f.class !== "wool" &&
+      f.class !== "velvet"
+    ) {
+      continue;
+    }
+    // Leather/suede sandals are hot-weather footwear, not heavy boots.
+    const subtype = (g.attrs.subtype ?? "").toLowerCase();
+    if (
+      g.attrs.slot === "shoes" &&
+      (f.class === "leather" || f.class === "suede") &&
+      (subtype === "sandals" || subtype === "sandal")
+    ) {
+      continue;
+    }
+    n++;
+  }
+  return n;
+}
+
 /** Effective thermal weight: confident fabric read wins over the prompt axis. */
 function effectiveMaterial(g: Garment): Garment["attrs"]["material"] {
   const f = g.attrs.fabric;
@@ -409,6 +460,16 @@ export const weatherRule: Rule = (items, rc) => {
   const heat = heatFormalityPenalty(items, tempC, rc.context.occasion);
   s -= heat.penalty;
   notes.push(...heat.notes);
+
+  // T-226 (batch-05 consensus): fabric weighting must bite from 26° up and
+  // stack across a wool+leather+knit cold-snap look at 30°. Per-piece penalty
+  // capped per outfit; cold branches (<26°) are untouched so heavy layers
+  // keep their warmth value. `__none__` and sub-floor reads are ignored.
+  const warmFabric = heatFabricMismatch(items, tempC);
+  if (warmFabric > 0) {
+    s -= Math.min(TUNABLES.heatFabricMax, TUNABLES.heatFabric * warmFabric);
+    notes.push("heavy fabrics for the heat");
+  }
 
   if (tempC < 5) {
     if (hasOuter) {
@@ -738,6 +799,12 @@ export function tasteCompatible(
     if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) return false;
   }
   if (family === "casual" && body.length > 0 && bodyAvg >= 4) return false;
+  // T-226: heat × heavy-fabric preferred-pool gate — a confident warm fabric
+  // read (wool/velvet/knit/leather/suede/denim) on body/shoes (or a knit/wool
+  // scarf) at ≥26° is not a clean-weather option. When a wardrobe has no
+  // cooler candidate, recommend() falls back to the least-bad pool and marks
+  // it honestly (F-B2: coherent winter layers = wardrobe gap, not clean pick).
+  if (heatFabricMismatch(items, tempC) > 0) return false;
   if (family === "errands" && tempC !== undefined && tempC >= 28) {
     for (const g of items) {
       if (

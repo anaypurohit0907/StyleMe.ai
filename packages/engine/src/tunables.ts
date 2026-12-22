@@ -11,6 +11,10 @@ export interface EngineTunables {
   heatBody: number;
   /** F-O1 heat×formality: heavy-shoe penalty at heat. */
   heatShoes: number;
+  /** T-226: per-piece penalty for a confident warm/heavy fabric at ≥26°. */
+  heatFabric: number;
+  /** T-226: cap on the stacked heat×fabric penalty per outfit. */
+  heatFabricMax: number;
   /** F-O1 gym≥24°: dressed-up body penalty. */
   gymBody: number;
   /** F-O1 gym≥24°: f3+ accessory penalty (oracle #35). */
@@ -40,6 +44,8 @@ export interface EngineTunables {
 export const TUNABLES: EngineTunables = {
   heatBody: 0.6,
   heatShoes: 0.4,
+  heatFabric: 0.25,
+  heatFabricMax: 0.75,
   gymBody: 0.6,
   gymAccessory: 0.4,
   gymShoes: 0.4,
