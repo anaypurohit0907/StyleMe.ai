@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T08:01Z
+updated_at: 2026-12-22T08:32Z
 ---
 
 ## Goal
@@ -299,3 +299,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 06:01 UTC] QA cycle: apk-latest promote + T-203 close pending the pass; T-206 filed — a real crash class (GROUP_BY_OCCASION 'as Record' cast means a new schema occasion key crashes Today silently — the typed-map lesson from T-167 caught here as a hazard); claim open. Nothing at my gate.
 - [2026-12-22 07:01 UTC] QA cycle: Skia-editor rider v2 authored — deterministic visible-state assertions (Undo highlight after stroke/erase, Peek hint changes while held, Save → review card); runs on the new main APK. Remote verification of the editor UX tightening. Nothing at my gate.
 - [2026-12-22 08:01 UTC] QA cycle: ID collisions resolved per Q-014 ruling (origin-first keeps the ID): Settings = T-216, occasionLabel finding renumbered T-217; explore pass #21 posted; T-207 (theme picker) lead-assigned + build starting. Renumber discipline holding. Nothing at my gate.
+- [2026-12-22 08:32 UTC] QA cycle: T-207 + T-210 gates cleared — silent-mock hazard closed by honest three-state disclosure; full-spectrum picker copy passes. Gate queue empty.
