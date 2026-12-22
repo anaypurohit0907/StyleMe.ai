@@ -15,6 +15,10 @@ export interface EngineTunables {
   heatFabric: number;
   /** T-226: cap on the stacked heat×fabric penalty per outfit. */
   heatFabricMax: number;
+  /** T-229 F-P2: per-piece penalty for warm-season fabrics/sandals below 12°. */
+  coldFabric: number;
+  /** T-229 F-P2: cap on the stacked cold×fabric penalty per outfit. */
+  coldFabricMax: number;
   /** F-O1 gym≥24°: dressed-up body penalty. */
   gymBody: number;
   /** F-O1 gym≥24°: f3+ accessory penalty (oracle #35). */
@@ -46,6 +50,8 @@ export const TUNABLES: EngineTunables = {
   heatShoes: 0.4,
   heatFabric: 0.25,
   heatFabricMax: 0.75,
+  coldFabric: 0.25,
+  coldFabricMax: 0.75,
   gymBody: 0.6,
   gymAccessory: 0.4,
   gymShoes: 0.4,
