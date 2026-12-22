@@ -82,8 +82,21 @@ export function occasionName(occasion: Occasion): string {
   return occasionLabel[occasion] ?? occasion;
 }
 
+/**
+ * T-206: total lookup — the `as Record` cast above masks a key that is in
+ * the schema's OCCASION_KEYS but missing from the manual OCCASION_GROUPS
+ * list (every sibling table is exhaustive by construction/compile:
+ * OCCASION_PHRASE and SYNONYMS are Record literals, the engine's
+ * OCCASION_BANDS is generated from OCCASION_KEYS + tested). An ungrouped
+ * key used to make occasionGroup() return undefined and crash
+ * suggestOccasions — which runs on every Today load — on `.title`.
+ * The fallback reuses an existing group (no new user-facing string);
+ * "out" is the least-wrong catch-all for an unknown plan.
+ */
+const UNGROUPED_FALLBACK: OccasionGroup = OCCASION_GROUPS.find((g) => g.id === "out")!;
+
 export function occasionGroup(occasion: Occasion): OccasionGroup {
-  return GROUP_BY_OCCASION[occasion];
+  return GROUP_BY_OCCASION[occasion] ?? UNGROUPED_FALLBACK;
 }
 
 /** Natural phrase for the "{occasion}" slot in tone templates. */
