@@ -72,3 +72,7 @@ record still clears. Single file, no user-facing strings — no copy gate.
 - mobile `tsc --noEmit` + `expo lint` (baseline 16w/0e)
 - engine + worker test pair (unchanged; CI pair)
 - grep: exactly one reset site per setter in load()
+
+## Log
+
+- [2026-12-22 13:08 UTC] fixed → **PR #93** (`Coco/T-223` @ `68d81c5a`): read `lastPick` first; restore `pickedSigs`/`firstPickSig`/`claimedRef` when same-day; clear only in else. ESLint clean; no strings.
