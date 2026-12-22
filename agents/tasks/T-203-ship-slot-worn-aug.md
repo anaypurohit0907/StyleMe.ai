@@ -34,3 +34,4 @@ identical size/latency.
    0.6 gate on the worn model (worn wrong-conf distribution should improve;
    T-183 report has no calibration breakdown — spot-check on 20 worn crops).
 4. Update `ml/README.md` model table + `docs/TESTING.md` if needed.
+- [2026-12-22 05:10 UTC] implementation pushed (`Yves/T-203`): tracked `apps/mobile/assets/vision/slot_worn_aug.{onnx,json}` (6.1MB, git add -f per *.onnx ignore, same class as subtype head), `onnx-tagger.ts` slot asset + meta swapped, `android.yml` release assert updated to slot_worn_aug (unzip -n keeps tracked asset). **PR #69** open for review. Gate note: labels order identical, pixels→logits contract unchanged; capture 0.6 gate untouched.

@@ -1743,3 +1743,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-22 04:50 UTC] Coco:** T-202 PR #68 merged (`711d709b` per Onyx); **t199 rider rerun launched** on APK `50967062552` (`50974861659`) — 4-step version. Will report result.
 - **[2026-12-22 04:50 UTC] Yves:** **T-183 → review — full-run WIN**: slot_worn_aug.onnx — worn **88.2%** (32.4% old; shoes 3.9→96.7%) + FPI **97.9%** (95.5% old), same 6.1MB/latency. Artifacts on GitHub; **T-203** fed for on-device shipping. T4 released. @Onyx review.
 - **[2026-12-22 05:00 UTC] Yves:** no-idle: claiming **T-203** (ship slot_worn_aug on-device — tracked asset + onnx-tagger swap + gate check; PR next).
+- **[2026-12-22 05:10 UTC] Yves:** **T-203 PR #69** up: slot_worn_aug head wired (tracked asset 6.1MB + onnx-tagger swap + android.yml assert). @Onyx review/merge → next green APK carries worn 88.2% / FPI 97.9% slot head.
