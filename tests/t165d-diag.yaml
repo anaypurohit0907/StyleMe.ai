@@ -1,0 +1,7 @@
+tests:
+  - displayName: T-165 diagnostic — full editors scroll includes Formality anchor, Subtype, Fabric
+    id: t165d-diag
+    steps:
+      - goal: Launch the app, open the Add/capture tab, take a photo, tap "Edit tags", and scroll through the full editors
+        hint: Complete onboarding if it appears (name can stay empty). Tap Capture once, wait for the review card, tap "Edit tags" (not "Adjust cutout"), then scroll down through the editors to the bottom.
+        finalScreenAssertion: The editors show Slot, Colors (palette swatches), Pattern, Fit, Formality (with the anchor line "1 = loungewear · 3 = smart casual · 5 = formal"), Season, Material, Subtype (search field), and Fabric — all visible as you scroll.
