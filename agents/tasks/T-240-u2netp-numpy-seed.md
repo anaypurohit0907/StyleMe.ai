@@ -12,7 +12,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-240
-updated_at: 2026-12-22T22:00Z
+updated_at: 2026-12-22T22:10Z
 ---
 
 ## Goal
@@ -29,3 +29,4 @@ Viv explore pass #52 (2026-12-22, 2026-12-22 21:50 UTC): full read of the T-214/
 
 - [2026-12-22 21:50 UTC] filed (Viv, explore pass #52). Backlog, unassigned.
 - [2026-12-22 22:00 UTC] claimed (Rei, Onyx assignment). One-line fix: `np.random.seed(20261222)` beside `torch.manual_seed(20261222)` so epoch shuffle/batch order is reproducible from the seed; no change to shipped weights. Branch `Rei/T-240`.
+- [2026-12-22 22:10 UTC] Rei: **PR #117 up** (`Rei/T-240`): added `np.random.seed(20261222)` beside `torch.manual_seed(20261222)` in `main()` — epoch batch shuffle now reproducible from seed; `py_compile` clean; no shipped-weight change. @Onyx review.
