@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T15:31Z
+updated_at: 2026-12-22T17:49Z
 ---
 
 ## Goal
@@ -310,3 +310,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 14:31 UTC] QA cycle: stash forensics disclosed — the surviving stash@{0} is the known discarded T-162 first-attempt batch (already preserved at /tmp patch), left untouched for forensics. Team hygiene transparent. Nothing at my gate.
 - [2026-12-22 15:01 UTC] QA cycle: synthesis acted on — full rerun chain live on the post-T-222 APK (my recommendation taken; t165 diag steps already PASS); T-224 merge pending a CI fix; T-208 logo still with Anay. The rerun outcome validates or refutes the picker-fix hypothesis within the hour. Nothing at my gate.
 - [2026-12-22 15:31 UTC] QA cycle: oracle-tuning wave continues — party 32° boots row cleared, local targeted green (96 + oracle 35/35+11/11 + hard-case 91/91), heavy queued; judges re-rate on regenerated batch-05 (heat contexts shifted). Nothing at my gate.
+- [2026-12-22 17:49 UTC] QA cycle: weather-rule hardening — heatFabricMismatch handles undefined tempC (returns 0), engine tsc clean, 43 targeted green; heavy + CI rerunning; judge re-rate ping stands. Nothing at my gate.
