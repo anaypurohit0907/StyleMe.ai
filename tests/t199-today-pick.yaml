@@ -1,0 +1,19 @@
+tests:
+  - displayName: T-199 Today pick persistence — logged confirmation + Picked survive refocus and shuffle
+    id: t199-today-pick
+    steps:
+      - goal: Launch the app, capture two wardrobe pieces, and save each with "Add to wardrobe"
+        hint: Complete onboarding if it appears (name can stay empty). Open the Add/capture tab, tap Capture, wait for the review card, then tap "Add to wardrobe" in the sticky footer. Repeat once for a second piece (e.g. a top and a bottom or shoes).
+        finalScreenAssertion: After each save the camera screen returns and the capture session progress advances; no "Couldn't save" error.
+      - goal: Capture a third piece and open the Today tab
+        hint: Capture one more piece in a missing slot (e.g. shoes if you have a top and bottom) and save it with "Add to wardrobe". Then tap the Today tab. If Today still says "Need a few more pieces.", capture one more missing slot and return.
+        finalScreenAssertion: The Today tab shows an outfit card with "Option 1" and a "Wear this" button.
+      - goal: Tap "Wear this" on the offered outfit
+        hint: Tap the "Wear this" button on Option 1. It logs the outfit and the button changes to "Picked".
+        finalScreenAssertion: A confirmation card appears at the top of Today reading "Logged it." or "First one's logged.", and the Option 1 button now reads "Picked".
+      - goal: Switch to the Wardrobe tab and back to Today
+        hint: Tap the Wardrobe tab, wait for the wardrobe to show, then tap the Today tab again.
+        finalScreenAssertion: The confirmation card ("Logged it." or "First one's logged.") is still shown and the Option 1 button still reads "Picked" — the pick persisted across the tab switch; no crash.
+      - goal: Shuffle the outfit options
+        hint: Scroll to the bottom of Today and tap "None of these? Shuffle for another." (or the top-right "Shuffle" button).
+        finalScreenAssertion: Today reloads with an outfit card (or a new option) and the confirmation card ("Logged it." or "First one's logged.") is still visible; no crash and no error message.
