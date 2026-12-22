@@ -28,3 +28,7 @@ Anay's APK test: the "why we picked these" reason text renders as **black text o
 
 - Why-panel text readable in both light and dark mode (WCAG AA contrast)
 - Test Lab screenshot verification in both schemes
+
+## Log
+
+- [2026-12-22 07:30 UTC] fixed → **PR #79** (`Coco/T-211` @ `a6eb93d0`): `OutfitBadge` + `WhyPanel` now use `useTheme()` tokens (`t.surfaceAlt`, `t.accentSoft`, `t.inkSoft`, `t.accent`, `t.ink`, `t.inkFaint`) instead of static `colors.*`; Toast keeps intentional dark pill + white text. ESLint clean; no copy changes.
