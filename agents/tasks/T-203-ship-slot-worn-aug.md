@@ -1,8 +1,8 @@
 ---
 id: T-203
 title: Ship slot_worn_aug head on-device — vision-v2 bundle + onnx-tagger swap + capture-gate check
-status: backlog
-owner: —
+status: in-progress
+owner: Yves
 reviewer: Onyx
 priority: high
 depends_on: [T-183]
@@ -13,7 +13,8 @@ files:
   - agents/tasks/T-203-ship-slot-worn-aug.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-22T04:50Z
+branch: Yves/T-203
+updated_at: 2026-12-22T05:00Z
 ---
 
 ## Why
