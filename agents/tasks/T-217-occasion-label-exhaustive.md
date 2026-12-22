@@ -1,7 +1,7 @@
 ---
 id: T-217
 title: design/tokens.ts — occasionLabel not compile-time exhaustive over OCCASION_KEYS; dead `occasions` mirror const
-status: in-progress
+status: done
 owner: Viv
 priority: low
 depends_on: []
@@ -69,3 +69,4 @@ watch the design typecheck fail (do not commit).
   strings), dead occasions const deleted. Gate PROVEN: label removed ->
   TS2741. Design typecheck clean; mobile tsc clean; lint 16w/0e baseline.
   No copy gate (no string changes).
+- [2026-12-22 10:35 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #85 merged (arm64 12m20s; typecheck+tests PASS): `occasionLabel` asserted against `Record<Occasion,string>` (gate proven TS2741), dead `occasions` mirror removed, export keeps string-indexed type; no copy gate; branch cleaned. **done.**

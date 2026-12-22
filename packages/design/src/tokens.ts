@@ -9,6 +9,7 @@
  *  - No gradients, no shadows on text, no decorative chrome.
  *  - Every screen: one primary action.
  */
+import type { Occasion } from "@styleme/schema";
 
 export const colors = {
   // neutrals (light)
@@ -293,44 +294,18 @@ export const type = {
   caption: { fontSize: 13, fontWeight: "500" as const, lineHeight: 18 },
 } as const;
 
-/** T-167: full fine-grained occasion taxonomy (mirrors OCCASION_KEYS in schema). */
-export const occasions = [
-  "office",
-  "work",
-  "work-from-home",
-  "interview",
-  "presentation",
-  "client-meeting",
-  "casual-friday",
-  "funeral",
-  "date",
-  "coffee",
-  "brunch",
-  "date-night",
-  "party",
-  "night-out",
-  "club",
-  "wedding",
-  "concert",
-  "festival",
-  "photoshoot",
-  "beach",
-  "pool",
-  "errands",
-  "travel",
-  "airport",
-  "gym",
-  "yoga",
-  "run",
-  "hiking",
-  "casual",
-  "day-out",
-  "stay-home",
-  "sick-day",
-  "rainy-day",
-] as const;
-
-export const occasionLabel: Record<string, string> = {
+/**
+ * T-217: label table keyed over the schema's 34 occasions. The inferred
+ * literal below is asserted against Record<Occasion, string> — a key that
+ * exists in OCCASION_KEYS but is missing here is a COMPILE ERROR in this
+ * package (before: the UI silently fell back to the raw key, e.g.
+ * "client-meeting" instead of "Client meeting"). The export keeps the
+ * string-indexed type: wear_log rows carry free-form occasion strings
+ * (legacy data — db.ts WearRow.occasion is `string | null`), so consumers
+ * keep their `?? key` fallback. The old hand-mirrored `occasions` list is
+ * gone: OCCASION_KEYS in the schema is the single source of truth.
+ */
+const occasionLabels = {
   office: "Office",
   work: "Work",
   "work-from-home": "Work from home",
@@ -365,3 +340,10 @@ export const occasionLabel: Record<string, string> = {
   "sick-day": "Sick day",
   "rainy-day": "Rainy day",
 };
+
+// T-217 exhaustiveness gate — missing a schema occasion's label here is a
+// build error. The const exists to be asserted, not used.
+const occasionLabelsExhaustive: Record<Occasion, string> = occasionLabels;
+void occasionLabelsExhaustive;
+
+export const occasionLabel: Record<string, string> = occasionLabels;

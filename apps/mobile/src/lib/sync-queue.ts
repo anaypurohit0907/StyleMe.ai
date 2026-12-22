@@ -22,7 +22,14 @@
  * delivered, re-reading the row after the network awaits so a job enqueued
  * mid-drain is never clobbered (no lost-update window).
  */
-import type { Garment, LaundryEvent, LearnEvent, MaskEditEvent, WardrobeSync } from "@styleme/schema";
+import {
+  WARDROBE_SYNC_CAP,
+  type Garment,
+  type LaundryEvent,
+  type LearnEvent,
+  type MaskEditEvent,
+  type WardrobeSync,
+} from "@styleme/schema";
 import { metaGet, metaSet } from "./db";
 import { getDeviceId } from "./local";
 import { resetPrefs, sendLaundry, sendLearn, sendMaskEdit, syncWardrobe } from "./api";
@@ -39,8 +46,6 @@ const DELETIONS_KEY = "syncDeletedIds";
  */
 const PENDING_RESET_KEY = "syncPendingReset";
 const MAX_JOBS = 200;
-/** Wardrobe snapshots are capped by the worker contract; keep the newest. */
-const SYNC_CAP = 500;
 
 export type SyncJob = {
   id: string;
@@ -85,7 +90,7 @@ async function readDeletions(): Promise<string[]> {
 
 async function writeDeletions(ids: string[]): Promise<void> {
   // Contract cap 500; on an absurd offline backlog keep the newest intent.
-  await metaSet(DELETIONS_KEY, JSON.stringify(ids.slice(-SYNC_CAP)));
+  await metaSet(DELETIONS_KEY, JSON.stringify(ids.slice(-WARDROBE_SYNC_CAP)));
 }
 
 async function writeQueue(jobs: SyncJob[]): Promise<void> {
@@ -121,7 +126,7 @@ export function enqueue(job: NewSyncJob): Promise<void> {
         // T-125: every snapshot carries the undelivered deletions — the
         // durable store is truth, so the field below stays [] and gets
         // filled from the store here, inside the serialized mutation.
-        if (withId.kind === "wardrobe") withId.sync.deletions = (await readDeletions()).slice(-SYNC_CAP);
+        if (withId.kind === "wardrobe") withId.sync.deletions = (await readDeletions()).slice(-WARDROBE_SYNC_CAP);
       }
       jobs.unshift(withId); // newest first; writeQueue trims the oldest tail
       await writeQueue(jobs);
@@ -138,7 +143,7 @@ export function enqueue(job: NewSyncJob): Promise<void> {
 export function enqueueWardrobe(garments: Garment[], ts: number): Promise<void> {
   return enqueue({
     kind: "wardrobe",
-    sync: { upserts: garments.slice(0, SYNC_CAP), deletions: [], ts },
+    sync: { upserts: garments.slice(0, WARDROBE_SYNC_CAP), deletions: [], ts },
   });
 }
 
@@ -182,7 +187,7 @@ export function enqueueDeletion(garmentId: string): Promise<void> {
       const pending = jobs.find((j) => j.kind === "wardrobe");
       if (pending && pending.kind === "wardrobe") {
         // Ride the pending snapshot: merge the store into its deletions.
-        const merged = [...new Set([...pending.sync.deletions, ...(await readDeletions())])].slice(-SYNC_CAP);
+        const merged = [...new Set([...pending.sync.deletions, ...(await readDeletions())])].slice(-WARDROBE_SYNC_CAP);
         const deletionsChanged = merged.length !== pending.sync.deletions.length;
         if (deletionsChanged) pending.sync.deletions = merged;
         // Persist when either changed — a mask-edit-only GC must land too.
@@ -193,7 +198,7 @@ export function enqueueDeletion(garmentId: string): Promise<void> {
         // here would deadlock on the shared mutation chain.
         const withId = {
           kind: "wardrobe",
-          sync: { upserts: [] as Garment[], deletions: (await readDeletions()).slice(-SYNC_CAP), ts: Date.now() },
+          sync: { upserts: [] as Garment[], deletions: (await readDeletions()).slice(-WARDROBE_SYNC_CAP), ts: Date.now() },
           id: newJobId(),
         } as SyncJob;
         jobs.unshift(withId);

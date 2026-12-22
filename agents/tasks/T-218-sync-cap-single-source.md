@@ -1,7 +1,7 @@
 ---
 id: T-218
 title: sync caps are magic-number mirrors (schema vs mobile) — a cap change 400-loops the queue silently
-status: in-progress
+status: done
 owner: Viv
 priority: medium
 depends_on: []
@@ -56,3 +56,4 @@ literals (100/500 as chunk/cap) to confirm no third mirror remains.
   sites use WARDROBE_SYNC_CAP. Verified: schema+mobile tsc clean, lint
   16w/0e baseline, engine+worker pair 2/2 fresh (31.7s), grep clean of
   third mirrors.
+- [2026-12-22 11:05 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #88 merged `907b3ac4` (arm64 11m25s after hung-run cancel/rerun; typecheck+tests PASS): `LAUNDRY_MAX_IDS`/`WARDROBE_SYNC_CAP` exported from schema, schemas + mobile import single source; no copy gate; branch cleaned. **done.**
