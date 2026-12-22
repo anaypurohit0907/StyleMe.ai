@@ -442,8 +442,18 @@ export const LearnEventSchema = z.object({
 });
 export type LearnEvent = z.infer<typeof LearnEventSchema>;
 
+/**
+ * Sync-boundary caps — single source of truth (T-218). The mobile app
+ * imports these so it ships laundry events and wardrobe snapshots in
+ * chunks no larger than what the schemas accept; before, the numbers were
+ * re-typed by hand in both packages — one schema edit away from the worker
+ * 400ing every event and the sync queue stalling silently.
+ */
+export const LAUNDRY_MAX_IDS = 100;
+export const WARDROBE_SYNC_CAP = 500;
+
 export const LaundryEventSchema = z.object({
-  garmentIds: z.array(z.string().min(1).max(64)).min(1).max(100),
+  garmentIds: z.array(z.string().min(1).max(64)).min(1).max(LAUNDRY_MAX_IDS),
   event: z.enum(["in_wash", "washed"]),
   /** When washed=true: available_at. When in_wash: expected back date (nullable). */
   expectedAvailableAt: z.number().nullable().default(null),
@@ -478,8 +488,8 @@ export type MaskEditEvent = z.infer<typeof MaskEditEventSchema>;
 
 export const WardrobeSyncSchema = z.object({
   /** Caps keep one request from shipping an entire D1 row budget. */
-  upserts: z.array(GarmentSchema).max(500),
-  deletions: z.array(z.string().min(1).max(64)).max(500),
+  upserts: z.array(GarmentSchema).max(WARDROBE_SYNC_CAP),
+  deletions: z.array(z.string().min(1).max(64)).max(WARDROBE_SYNC_CAP),
   ts: z.number(),
 });
 export type WardrobeSync = z.infer<typeof WardrobeSyncSchema>;
