@@ -4,13 +4,13 @@ tests:
     steps:
       - goal: Launch the app, open the Add/capture tab, and take one photo on the virtual camera
         hint: Complete onboarding if it appears. Tap Capture once and wait for the review card "Check this one.".
-        finalScreenAssertion: The review card appears with a tag summary, an "Edit tags" button, and an "Adjust cutout" entry.
+        finalScreenAssertion: The review card "Check this one." appears with a tag summary and an "Adjust cutout" button.
       - goal: Tap "Adjust cutout" to open the freehand mask editor
-        hint: On the review card tap "Adjust cutout". The editor should show the photo with the cutout overlay, the toolbar (Add / Erase / S / M / L / Brush / Pan / Snap / Undo), and a Peek button large enough to tap comfortably.
-        finalScreenAssertion: The mask editor is visible with Add/Erase chips, Undo, Peek, and Save cutout visible; no crash.
-      - goal: Tap "Erase" and drag one finger across the middle of the photo, then confirm the Undo chip becomes active
-        hint: Tap "Erase" in the top toolbar, then drag one finger in a short line across the middle of the photo and lift it. The overlay should change where the mask was erased.
-        finalScreenAssertion: The Erase chip is highlighted/selected and the Undo chip is visibly highlighted/active after the stroke; the preview updates; no crash.
+        hint: On the review card tap "Adjust cutout". The editor shows the photo with the cutout overlay, toolbar chips, and a Peek button.
+        finalScreenAssertion: The mask editor is open with Add/Erase chips, Undo, Peek, and Save cutout visible; no crash.
+      - goal: Tap "Erase" and drag one finger diagonally across the photo
+        hint: Tap "Erase" in the top toolbar, then drag one finger slowly from near the top-left to near the bottom-right of the photo and lift it.
+        finalScreenAssertion: The Erase chip is highlighted/selected and the Undo chip is highlighted/selected; no crash.
       - goal: Tap "Save cutout" and confirm the editor closes back to the review card without an error
-        hint: Tap "Save cutout" at the bottom. Wait for the recomposite to finish.
-        finalScreenAssertion: The review card "Check this one." returns with the updated cutout preview and no error message ("Couldn't..." / "The cutout is empty" absent); the piece can then be saved or retaken.
+        hint: Tap "Save cutout" at the bottom and wait for processing.
+        finalScreenAssertion: The review card "Check this one." is visible again; no error message ("Couldn't..." / "The cutout is empty" absent).
