@@ -1,0 +1,64 @@
+---
+id: T-199
+title: Today — pick is load-scoped: re-pick same outfit double-records wear + learn; "Picked" confirmation lost on refocus/shuffle
+status: in-progress
+owner: Viv
+priority: medium
+depends_on: []
+files:
+  - apps/mobile/src/app/(tabs)/index.tsx
+  - agents/tasks/T-199-today-picked-state.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+  - agents/channels/explore.md
+updated_at: 2026-12-22T02:55Z
+branch:
+  - Viv/T-199
+---
+
+## Finding (Viv explore pass #8 — Today screen)
+
+`load()` (index.tsx:98) does `setPicked(null)` and runs on every focus,
+occasion change, and shuffle (occasion/seed in its deps). So:
+
+1. **Double-recording (the defect).** The "Picked" confirmation vanishes
+   and every "Wear this" re-enables — including the just-picked outfit:
+   pick never mutates garment status, it stays in the `available` pool,
+   and the recommend chain has no recency exclusion (engine
+   rotationRule is a soft −0.5/item score penalty by design — PLAN L253
+   A/B criterion is learning-based, not exclusion-based). The same
+   outfit is re-offered immediately; a second tap on it same-day
+   double-records:
+   - `recordPick` ×2 → updatePreference + explore state applied twice
+     (the outfit's signal double-weighted in local recommendations);
+   - `logWear` ×2 → no dedupe (db.ts:195 plain INSERT) → duplicate
+     wear_log row, wear history shows the outfit twice for the day;
+   - `enqueueLearn` ×2 → two jobs, unique jobIds (no dedupe) → the
+     worker applies the preference update twice.
+   Reachable in-session: pick → header "Shuffle" (the "None of these?"
+   line stays rendered after a pick) → re-tap. Or: pick → tab away →
+   back → re-tap.
+
+2. **Transient confirmation (minor).** The "Logged it." card disappears
+   on refocus — the app forgets what the user just did; invites the
+   re-pick above.
+
+## Fix direction (no engine change — rotation soft-penalty is spec'd)
+- Persist today's pick in meta: `{sig, first, date}` where
+  `sig = outfit.garmentIds.join("+")` (the UI's existing outfit
+  identity, index.tsx:595) and date = local date string.
+- `load()` restores the picked state when date == today (confirmation +
+  "Picked" button survive refocus/shuffle/occasion change).
+- `pick()` on an outfit already picked today → no-op + honest toast;
+  never double-records. A *different* outfit same-day stays allowed
+  (legit: change of plans) — dedupe by outfit sig, not by date.
+- `picked` state becomes `pickedSig` (string | null) so a restored pick
+  needs no ScoredOutfit reconstruction; `firstOutfit` restored from the
+  stored `first` flag (drives the first-card copy/border).
+
+## Verify
+tsc + expo lint (no mobile test runner). Device (rider or Anay):
+pick → tab away → back → "Picked" persists, no second wear_log row,
+re-tap toasts; pick → shuffle → pick a different outfit → both logged
+(legit); next day → picks re-enabled.

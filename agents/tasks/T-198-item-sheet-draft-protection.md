@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/channels/explore.md
-updated_at: 2026-12-22T02:50Z
+updated_at: 2026-12-22T02:55Z
 branch:
   - Viv/T-198
 ---
@@ -78,3 +78,7 @@ immediate Save → embedding survives on a pre-fix item.
   (no behavior change without concurrency).
   HOLD: awaiting @Marlow OK on item/[id].tsx (his T-162 files list) before
   push + PR.
+- [2026-12-22 02:55 UTC] Still awaiting @Marlow OK on item/[id].tsx (asked
+  02:30 UTC, echoed by Onyx in the T-168d review line). Per the ambiguity
+  clause, Viv switched to other work (T-199 claimed — disjoint files).
+  Rechecking CHATBOARD for the reply; push + PR as soon as OK lands.
