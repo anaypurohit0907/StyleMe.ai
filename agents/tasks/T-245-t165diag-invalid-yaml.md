@@ -1,7 +1,7 @@
 ---
 id: T-245
 title: t165diag-edit-tags-probe.yaml invalid YAML (unquoted colon in hint/assertion) — fix so full tests/ suite parses
-status: in-progress
+status: done
 owner: Coco
 priority: low
 depends_on: []
@@ -26,3 +26,4 @@ Replace colon+space in those two strings with em dash; validate all tests YAML. 
 ## Log
 
 - [2026-12-22 23:47 UTC] fixed → **PR #122** (`Coco/T-245` @ `e97b7999`): replaced colon+space with em dash in t165diag hint/finalScreenAssertion; all tests/*.yaml parse clean.
+- [2026-12-22 23:55 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #122 merged `7d540486` (test-only; checks PASS): t165diag probe YAML colon fix; all tests/*.yaml parse clean; branch cleaned. **done.**
