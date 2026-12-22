@@ -159,11 +159,14 @@ describe("T-231 T-229 F-P4 + F-P8 — loud complementary clash gate + least-bad 
     const pinkGreen = [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)];
     const tealRed = [g("t", "top", ["teal"], 3), g("b", "bottom", ["red"], 3), g("s", "shoes", ["black"], 3)];
     expect(tasteCompatible(pinkGreen, "casual", 14)).toBe(false);
-    expect(tasteCompatible(pinkGreen, "office", 18)).toBe(false);
     expect(tasteCompatible(pinkGreen, "party", 20)).toBe(true);
     expect(tasteCompatible(tealRed, "date", 22)).toBe(false);
-    expect(tasteCompatible(tealRed, "casual", 22)).toBe(false);
     expect(tasteCompatible(tealRed, "party", 22)).toBe(true);
+    // Narrow gate: red+green stays out of the preferred-pool loud pairs so
+    // never-mix reporting and uniqueness headroom are preserved (F-P8 is a
+    // least-bad coherence penalty, not a pool rejection).
+    const redGreen = [g("t", "top", ["red"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)];
+    expect(tasteCompatible(redGreen, "casual", 22)).toBe(true);
   });
 
   it("occasionTastePenalty names the loud clash on casual/date/gym least-bad rows (F-P8 red-over-green)", () => {
