@@ -8,6 +8,7 @@ import * as SystemUI from "expo-system-ui";
 import { NavigationBar } from "expo-navigation-bar";
 import * as SplashScreen from "expo-splash-screen";
 import * as Sentry from "@sentry/react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { getDb, metaGet } from "@/lib/db";
 import { setVisionTagger } from "@/lib/vision";
 import { initPipelineLog, log, logError, logFileHint, logWarn, errorText } from "@/lib/pipeline-log";
@@ -124,8 +125,10 @@ function RootLayout() {
   // Keep the splash up until the display face is ready; a font failure must
   // not trap the app (fall back to the system face).
   if (!fontsLoaded && !fontError) return null;
+  // T-209: react-native-gesture-handler needs a root view or GestureDetector
+  // (the freehand cutout mask editor) receives no touches on Android/iOS.
   return (
-    <>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       {Platform.OS === "android" && <NavigationBar style="auto" />}
       <BlurTargetProvider>
@@ -136,7 +139,7 @@ function RootLayout() {
           <Stack.Screen name="item/[id]" options={{ presentation: "card" }} />
         </Stack>
       </BlurTargetProvider>
-    </>
+    </GestureHandlerRootView>
   );
 }
 

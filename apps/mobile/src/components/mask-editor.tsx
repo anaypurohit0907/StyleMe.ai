@@ -483,7 +483,12 @@ const s = StyleSheet.create({
     position: "absolute",
     right: space.m,
     bottom: space.m,
-    borderRadius: 20,
+    // T-209: Anay asked for a bigger Peek target — ≥48px hit area.
+    minWidth: 48,
+    minHeight: 48,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 24,
     paddingHorizontal: space.m,
     paddingVertical: space.s,
     borderWidth: StyleSheet.hairlineWidth,

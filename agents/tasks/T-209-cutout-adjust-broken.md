@@ -9,6 +9,8 @@ files:
   - apps/mobile/src/app/(tabs)/capture.tsx
   - apps/mobile/src/lib/segment.ts
   - apps/mobile/src/components/mask-editor.tsx
+  - apps/mobile/src/app/_layout.tsx
+  - tests/t209-cutout-adjust.yaml
   - agents/tasks/T-209-cutout-adjust-broken.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
