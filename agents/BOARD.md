@@ -202,4 +202,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-189 | Background retag backfill races capture on shared tagger.lastEmbedding — captured item can persist another item's embedding (or none) | done | Rei | high | 2026-12-21 20:50 UTC |
 | T-191 | Android workflow unzip -o overwrites tracked probes.json — strips T-188 fabric probe group from APK | done | Coco | high | 2026-12-22 07:45 UTC |
 | T-192 | Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated) | in-progress | Coco | medium | 2026-12-21 23:35 UTC |
+| T-194 | t175 Test Lab rider over-strict transient busy-state/tag-chips assertions — simplify + rerun | in-progress | Coco | medium | 2026-12-22 00:45 UTC |
 | T-193 | Re-read photo button buried below 55-control editor stack — move near photo header + rider hint | done | Onyx | medium | 2026-12-22 08:40 UTC |

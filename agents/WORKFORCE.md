@@ -13,7 +13,7 @@
 
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
-| Coco    | ACTIVE | T-192 | 2026-12-21 23:35 UTC | T-192 fabric probe floor pass-rate measurement |
+| Coco    | ACTIVE | T-194 | 2026-12-22 00:45 UTC | T-194 simplify t175 rider assertions + rerun |
 | Yves    | ACTIVE | T-183 | 2026-12-21 19:50 UTC | worn-crop slot retrain + background_aug parity fix |
 | Rei     | ACTIVE | T-029 | 2026-11-24 20:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-168c | 2026-12-22 00:10 UTC | **T-174 DONE — GO 0.9477 AUC** (norm artifact confirmed; T-188 filed for probe export+consumer); **T-163 DONE** (55,769 spliced; remainder T-176=Sable); T-168b in progress (branch Viv/T-168b, Skia 2.14.0 installed); viv-t163-fpi session handed off |
