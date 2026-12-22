@@ -1,0 +1,25 @@
+---
+id: T-211
+title: Why-panel text unreadable on dark background — black text on dark bg, barely readable
+status: backlog
+owner:
+priority: high
+depends_on: []
+files: []
+branch:
+updated_at:
+---
+
+## Goal
+
+Anay's APK test: the "why we picked these" reason text renders as **black text on a dark background** — barely readable. A contrast/a11y bug in the why-panel component.
+
+## Likely root cause
+
+- The why-panel text uses a hardcoded color instead of the theme token (the T-031/T-032 dark-mode wave fixed most screens; the why-panel text inside the outfit card may have been missed)
+- Check: the reason strings render inside the outfit Card component — look for hardcoded `#000` or a `colors.ink` token that doesn't have a dark-mode variant
+
+## Acceptance
+
+- Why-panel text readable in both light and dark mode (WCAG AA contrast)
+- Test Lab screenshot verification in both schemes
