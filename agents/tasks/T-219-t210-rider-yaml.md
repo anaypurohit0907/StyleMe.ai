@@ -1,7 +1,7 @@
 ---
 id: T-219
 title: t210 Test Lab rider invalid YAML (colon+space in hint) — Firebase finds 0 tests; fix + rerun on APK 51019504777
-status: in-progress
+status: done
 owner: Coco
 priority: high
 depends_on: [T-210]
@@ -26,3 +26,4 @@ Replace colon+space phrases in hints with plain wording (no new app copy); valid
 ## Log
 
 - [2026-12-22 10:15 UTC] fix cherry-picked to main `2130674c` by Onyx (PR #87 closed as superseded); all tests/*.yaml parse clean. t210 rerun queued after current matrix chain on APK `51019504777`.
+- [2026-12-22 11:14 UTC] **Test Lab t210 PASS** on APK `51019504777` (run `51041834138`) after YAML fix `2130674c` — full-spectrum picker rider validated (5 steps, 6m). T-219 done.
