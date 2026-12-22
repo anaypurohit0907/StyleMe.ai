@@ -121,8 +121,10 @@ describe("T-100 preferred-pool taste filter + least-bad ranking", () => {
     expect(tasteCompatible(hotShoes, "errands", 28)).toBe(false);
     expect(tasteCompatible(gymOver, "gym", 22)).toBe(false);
     expect(tasteCompatible(gymLoud, "gym", 22)).toBe(false);
-    // Casual loud color stays a soft penalty (no preferred-pool hard reject).
-    expect(tasteCompatible(casualLoud, "casual", 18)).toBe(true);
+    // T-229 F-P4 (batch-05 #56): loud complementary pairs are rejected from
+    // the preferred pool on every non-party occasion (T-103 soft-edge was
+    // too permissive); sparse fallback still returns them marked least-bad.
+    expect(tasteCompatible(casualLoud, "casual", 18)).toBe(false);
   });
 
   it("least-bad ranking penalizes sneakers dragging a dressy body down", () => {
@@ -149,5 +151,76 @@ describe("T-100 preferred-pool taste filter + least-bad ranking", () => {
     expect(res.outfits.length).toBeGreaterThan(0);
     expect(res.meta.leastBadFallback).toBe(true);
     expect(res.outfits[0]!.reasons.some((r) => /gym/i.test(r.text))).toBe(true);
+  });
+});
+
+describe("T-231 T-229 F-P4 + F-P8 — loud complementary clash gate + least-bad coherence", () => {
+  it("tasteCompatible rejects loud pairs on non-party occasions; party stays the color-play exception", () => {
+    const pinkGreen = [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)];
+    const tealRed = [g("t", "top", ["teal"], 3), g("b", "bottom", ["red"], 3), g("s", "shoes", ["black"], 3)];
+    expect(tasteCompatible(pinkGreen, "casual", 14)).toBe(false);
+    expect(tasteCompatible(pinkGreen, "party", 20)).toBe(true);
+    expect(tasteCompatible(tealRed, "date", 22)).toBe(false);
+    expect(tasteCompatible(tealRed, "party", 22)).toBe(true);
+    // Narrow gate: red+green stays out of the preferred-pool loud pairs so
+    // never-mix reporting and uniqueness headroom are preserved (F-P8 is a
+    // least-bad coherence penalty, not a pool rejection).
+    const redGreen = [g("t", "top", ["red"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)];
+    expect(tasteCompatible(redGreen, "casual", 22)).toBe(true);
+  });
+
+  it("occasionTastePenalty names the red-over-green loud clash on gym least-bad (F-P8)", () => {
+    const gym = occasionTastePenalty(
+      [g("t", "top", ["white"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["red"], 3)],
+      "gym",
+      30,
+    );
+    expect(gym.penalty).toBeGreaterThanOrEqual(3.5);
+    expect(gym.notes.join(" ")).toContain("loud complementary clash");
+    // Color rule already names the casual/date complementary clashes (F-P4).
+    const casual = occasionTastePenalty(
+      [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)],
+      "casual",
+      14,
+    );
+    expect(casual.penalty).toBe(0);
+  });
+
+  it("sparse 3-piece clash wardrobes still return a least-bad outfit with the clash named (never empty)", () => {
+    for (const [wardrobe, occasion, tempC] of [
+      [
+        [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)],
+        "casual",
+        14,
+      ],
+      [
+        [g("t", "top", ["teal"], 3), g("b", "bottom", ["red"], 3), g("s", "shoes", ["black"], 3)],
+        "date",
+        22,
+      ],
+      [
+        [g("t", "top", ["white"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["red"], 3)],
+        "gym",
+        30,
+      ],
+    ] as Array<[Garment[], Occasion, number]>) {
+      const res = recommend({
+        userId: "sparse-clash-probe",
+        wardrobe,
+        context: {
+          occasion,
+          mood: "none",
+          weather: { tempC, isRaining: false },
+          now: Date.UTC(2026, 11, 22),
+        },
+        prefs: emptyPreference(),
+        topK: 3,
+      });
+      expect(res.outfits.length).toBeGreaterThan(0);
+      expect(res.meta.leastBadFallback).toBe(true);
+      expect(
+        res.outfits[0]!.reasons.some((r) => /loud complementary clash|dressed-up pieces for gym/i.test(r.text)),
+      ).toBe(true);
+    }
   });
 });

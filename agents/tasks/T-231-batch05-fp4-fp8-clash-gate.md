@@ -14,7 +14,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-231-FP4-FP8
-updated_at: 2026-12-22T19:05Z
+updated_at: 2026-12-22T19:30Z
 ---
 
 ## Goal (Anay batch-05 F-P4 + F-P8, T-229 wave)
@@ -31,3 +31,6 @@ updated_at: 2026-12-22T19:05Z
 ## Log (append-only)
 
 - [2026-12-22 19:05 UTC] claimed (Rei — T-229 F-P4 + F-P8, one clash-family branch/PR per Dec-31 deadline). Plan above; base on current main, keep rules.ts hunks minimal, remote heavy for uniqueness/A-B/fuzz.
+- [2026-12-22 19:30 UTC] Rei: **implementation ready on `Rei/T-231-FP4-FP8`.** `rules.ts`: added `["red","green"]` to `TASTE_LOUD_PAIRS` (red accent over cool green, F-P8); `tasteCompatible` now rejects `hasTasteLoudPair` on every non-party occasion (casual pink+green, date teal+red; party stays color-play exception); `occasionTastePenalty` applies the 3.5 loud-clash penalty + `loud complementary clash for <occasion>` reason globally for non-party occasions (least-bad coherence). Sparse 3-piece clash wardrobes still return the least-bad outfit with the clash named (never empty). Local targeted: 8 test files / 84 pass (sparse-wardrobe 13, oracle-batch02, occasion-smart-select, color, colorimetry, heat-party, t102-fallback, weather-rule); hard_case_eval 91/91; oracle_eval 35/35+11/11. Local batch-05 regen preview: 62 rows, 2 rows changed context → least-bad (pink+green casual, teal+red date); batch-05.md NOT committed here per Onyx (Wren regenerates after all wave PRs merge). Remote heavy.yml queued.
+- [2026-12-22 19:40 UTC] Rei: **CI/heavy fixes after review #103:** narrowed F-P4 gate to the two named classes only (casual pink+green, date teal+red) instead of global loud-pair rejection; removed `red+green` from `TASTE_LOUD_PAIRS` (it broke never-mix meta reporting + collapsed uniqueness pool) — F-P8 red-over-green now lives only in the least-bad `occasionTastePenalty` clash check. Local 9 files/107 pass incl. recommend neverMix; heavy rerun queued. Uniqueness remote verify pending.
+- [2026-12-22 19:45 UTC] Rei: **uniqueness fix v2**: removed global 3.5 occasionTastePenalty (formalityRule calls it for every candidate → shifted learning trajectory → day-40 spread 2<3). Narrowed further: `red+green` in `TASTE_LOUD_PAIRS` consumed only by gym/beach/hot-errands loud checks (F-P8 row54 gym gets 3.5 penalty/note); F-P4 preferred gates stay exact casual pink+green / date teal+red; never-mix reporting intact. Local 9 files/107 pass; heavy rerun queued.

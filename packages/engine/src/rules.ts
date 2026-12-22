@@ -811,7 +811,17 @@ const TASTE_LOUD_PAIRS: [ColorName, ColorName][] = [
   ["orange", "green"],
   ["yellow", "green"],
   ["teal", "red"],
+  // T-229 F-P8: red accent over a cool green base (batch-05 #54). Consumed
+  // only by the gym/beach/hot-errands loud checks + their least-bad penalty
+  // — not the casual/date preferred gates (keeps never-mix + uniqueness).
+  ["red", "green"],
 ];
+
+/** T-229 F-P4: exact complementary pair check for the two named classes. */
+function hasColorPair(items: Garment[], a: ColorName, b: ColorName): boolean {
+  const colors = new Set(items.flatMap((g) => g.attrs.colors));
+  return colors.has(a) && colors.has(b);
+}
 
 function hasTasteLoudPair(items: Garment[], occasion: Occasion): boolean {
   const family = occasionFamily(occasion);
@@ -856,6 +866,12 @@ export function tasteCompatible(
   // it honestly (F-B2: coherent winter layers = wardrobe gap, not clean pick).
   if (heatFabricMismatch(items, tempC) > 0) return false;
   if (coldFabricMismatch(items, tempC) > 0) return false;
+  // T-229 F-P4 (batch-05 #56/#58): the two named complementary clashes are
+  // not clean preferred picks (casual pink+green, date teal+red). Narrow by
+  // design — the T-103 uniqueness headroom cannot absorb a global loud-pair
+  // pool rejection. Sparse 3-piece fallback still returns least-bad.
+  if (family === "casual" && hasColorPair(items, "pink", "green")) return false;
+  if (family === "date" && hasColorPair(items, "teal", "red")) return false;
   if (family === "errands" && tempC !== undefined && tempC >= 28) {
     for (const g of items) {
       if (
