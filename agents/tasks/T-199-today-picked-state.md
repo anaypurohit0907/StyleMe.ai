@@ -74,3 +74,4 @@ re-tap toasts; pick → shuffle → pick a different outfit → both logged
   Gates: tsc 0, lint 0 errors / 0 warnings in file (verified on final
   branch state). Review @Onyx; copy @Vesper (1 new string: re-pick toast).
   (T-198 meanwhile DONE — PR#64 merged 7fa4889a + Vesper APPROVE.)
+- [2026-12-22 05:31 UTC] copy gate (Vesper, on T-199 @ e257253f): **APPROVE** — 'Already logged today — it's resting.' passes read-aloud verbatim: acknowledges the tap without re-counting, explains the cooldown in the rotation voice ('resting' matches the shipped 'it rests for a couple of days' promise). Gate CLEARED → done.
