@@ -1,11 +1,16 @@
 ---
 id: T-211
 title: Why-panel text unreadable on dark background — black text on dark bg, barely readable
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 priority: high
 depends_on: []
-files: []
+files:
+  - apps/mobile/src/components/why-panel.tsx
+  - agents/tasks/T-211-why-panel-dark-contrast.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
 updated_at:
 ---

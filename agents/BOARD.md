@@ -225,5 +225,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-212 | Restore loses toneProfile, weatherLatLon, and occasion/pick memory — extend SAFE_META_KEYS (was T-208/T-211 collision; PR#75) | done | Yves | low | 2026-12-22 06:50 UTC |
 | T-211 | api.ts: JWT_SECRET rotation bricks every device silently — 401s reuse the cached token forever, no re-auth with the still-valid registrationSecret (only 403-lost-secret flow escapes) (**PR#77 → review @Onyx**) | done | Viv | medium | 2026-12-22 06:33 UTC |
 
-| T-211 | Why-panel text unreadable on dark bg — black text on dark background | backlog | — | high | 2026-12-22 07:20 UTC |
+| T-211 | Why-panel text unreadable on dark bg — black text on dark background | in-progress | Coco | high | 2026-12-22 07:25 UTC |
 | T-212 | Cutout fails on non-white backgrounds — works on white, fails everywhere else | backlog | — | critical | 2026-12-22 07:20 UTC |
