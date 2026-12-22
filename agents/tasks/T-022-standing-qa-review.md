@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-22T20:32Z
+updated_at: 2026-12-22T21:01Z
 ---
 
 ## Goal
@@ -317,3 +317,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-22 19:32 UTC] QA cycle: new hazard fed — a degraded tagger can overwrite REAL tags via persistent re-read paths (backfill/DNA re-scan/item re-read); fix = gate those paths on the T-207 degraded flag. The degradation disclosure gets enforcement teeth. T-233 retrain running as #1 blocker. Nothing at my gate.
 - [2026-12-22 20:07 UTC] QA cycle: comprehensive APK building (street cutout T-233 + T-235 + five finding-wave rules + T-230); on green → full 8-rider matrix + diagonals → promote + close T-214. F-P5/F-P6 re-offered after Sable's silence. Nothing at my gate.
 - [2026-12-22 20:32 UTC] QA cycle: brand-spec one-liner deferred to post-matrix (adaptiveIcon bg to the brand cream — avoid cancelling a running build for it); F-P5/F-P6 complete-all overnight. Build discipline over churn. Nothing at my gate.
+- [2026-12-22 21:01 UTC] QA cycle: T-237 PR up — dormant-provenance comments on the tone path (offline engine live, worker mirror kept with enablement requirements documented); comment-only, no behavior change. Nothing at my gate.
