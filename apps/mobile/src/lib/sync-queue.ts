@@ -22,10 +22,10 @@
  * delivered, re-reading the row after the network awaits so a job enqueued
  * mid-drain is never clobbered (no lost-update window).
  */
-import type { Garment, LaundryEvent, LearnEvent, WardrobeSync } from "@styleme/schema";
+import type { Garment, LaundryEvent, LearnEvent, MaskEditEvent, WardrobeSync } from "@styleme/schema";
 import { metaGet, metaSet } from "./db";
 import { getDeviceId } from "./local";
-import { resetPrefs, sendLaundry, sendLearn, syncWardrobe } from "./api";
+import { resetPrefs, sendLaundry, sendLearn, sendMaskEdit, syncWardrobe } from "./api";
 
 const QUEUE_KEY = "syncQueue";
 /** Durable deletions: garment ids removed locally, not yet acked by the worker.
@@ -48,6 +48,10 @@ export type SyncJob = {
   | { kind: "wardrobe"; sync: WardrobeSync }
   | { kind: "learn"; ev: LearnEvent }
   | { kind: "laundry"; ev: LaundryEvent }
+  /** T-168d: mask-correction flywheel — (model prob grid, user mask) pair,
+   *  masks only. Payload ≈ 280 KB base64; edits are rare, and the worker
+   *  upserts by (user_id, image_id) so retries are idempotent. */
+  | { kind: "mask-edit"; ev: MaskEditEvent }
 );
 
 /** Distributive Omit — keeps each job variant's own payload type. */
@@ -169,15 +173,20 @@ export function enqueueDeletion(garmentId: string): Promise<void> {
       if (!ids.includes(garmentId)) {
         await writeDeletions([...ids, garmentId]);
       }
-      const jobs = await readQueue();
+      const rawJobs = await readQueue();
+      // T-168d GC: pending mask edits for the deleted garment die with it —
+      // masks are not photos, but they belong to a row the user deleted,
+      // and the flywheel shouldn't accumulate supervision for it.
+      const jobs = rawJobs.filter((j) => !(j.kind === "mask-edit" && j.ev.imageId === garmentId));
+      const gcEdits = jobs.length !== rawJobs.length;
       const pending = jobs.find((j) => j.kind === "wardrobe");
       if (pending && pending.kind === "wardrobe") {
         // Ride the pending snapshot: merge the store into its deletions.
         const merged = [...new Set([...pending.sync.deletions, ...(await readDeletions())])].slice(-SYNC_CAP);
-        if (merged.length !== pending.sync.deletions.length) {
-          pending.sync.deletions = merged;
-          await writeQueue(jobs);
-        }
+        const deletionsChanged = merged.length !== pending.sync.deletions.length;
+        if (deletionsChanged) pending.sync.deletions = merged;
+        // Persist when either changed — a mask-edit-only GC must land too.
+        if (deletionsChanged || gcEdits) await writeQueue(jobs);
       } else {
         // No snapshot pending — a deletion-only job still shrinks the D1
         // wardrobe (upserts: []). Inline enqueue body: calling enqueue()
@@ -204,6 +213,16 @@ export function enqueueLearn(ev: LearnEvent): Promise<void> {
 
 export function enqueueLaundry(ev: LaundryEvent): Promise<void> {
   return enqueue({ kind: "laundry", ev });
+}
+
+/**
+ * T-168d: queue a mask-correction pair for the flywheel (masks only —
+ * never photo pixels). Delivery is at-least-once; the worker upserts by
+ * (user_id, image_id), so a retry re-sends the same pair and a re-edit of
+ * the same garment lands as its row's new latest correction.
+ */
+export function enqueueMaskEdit(ev: MaskEditEvent): Promise<void> {
+  return enqueue({ kind: "mask-edit", ev });
 }
 
 let draining = false;
@@ -266,6 +285,9 @@ export async function drain(): Promise<void> {
           // Ack: these deletions reached the worker — clear them from the
           // durable store in the same serialized mutation that drops the job.
           for (const id of job.sync.deletions) deliveredDeletions.add(id);
+        } else if (job.kind === "mask-edit") {
+          // T-168d: idempotent server-side upsert — a retry is a no-op.
+          await sendMaskEdit(deviceId, job.ev);
         } else await sendLaundry(deviceId, job.ev);
         delivered.push(job.id);
       } catch {

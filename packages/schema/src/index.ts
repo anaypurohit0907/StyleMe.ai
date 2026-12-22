@@ -451,6 +451,31 @@ export const LaundryEventSchema = z.object({
 });
 export type LaundryEvent = z.infer<typeof LaundryEventSchema>;
 
+/**
+ * T-168d: mask-correction flywheel payload (plan §7). The freehand editor
+ * (T-168) ships each edited cutout as a (model-output, human-correction)
+ * pair — the u2netp probability grid and the user's edited mask, both
+ * packed as 8-bit grayscale PNGs (base64) on the model's 320×320 grid.
+ *
+ * MASKS ONLY — never photo pixels (design constraint: the worker stores
+ * attributes + embeddings, never photos). A 320² stored-deflate grayscale
+ * PNG is ~103 KB → ~138 KB base64; the caps below enforce the 320² grid
+ * (a 512² grid would be ~4× larger) and reject junk before parse cost.
+ */
+export const MaskEditEventSchema = z.object({
+  /** garment id the mask belongs to (cutouts/<id>.png). */
+  imageId: z.string().min(1).max(64),
+  /** u2netp 320² probability grid (min-max normalized), 8-bit gray PNG b64. */
+  probB64: z.string().min(1).max(256_000),
+  /** user's edited 320² binary mask (0/255), 8-bit gray PNG b64. */
+  maskB64: z.string().min(1).max(256_000),
+  nStrokes: z.number().int().min(0).max(10_000),
+  editMs: z.number().int().min(0).max(3_600_000),
+  source: z.literal("t168_freehand"),
+  ts: z.number(),
+});
+export type MaskEditEvent = z.infer<typeof MaskEditEventSchema>;
+
 export const WardrobeSyncSchema = z.object({
   /** Caps keep one request from shipping an entire D1 row budget. */
   upserts: z.array(GarmentSchema).max(500),

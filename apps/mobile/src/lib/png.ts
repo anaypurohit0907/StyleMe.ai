@@ -227,3 +227,95 @@ export function encodePngRgba(rgba: Uint8Array, width: number, height: number): 
     chunk("IEND", new Uint8Array(0)),
   ]);
 }
+
+/**
+ * T-168d: encode 8-bit grayscale bytes (row-major, 1 byte/pixel) as a PNG
+ * (color type 0). The mask-edit flywheel's wire format: prob grids and
+ * binary masks pack to ~1/4 the bytes of the RGBA path (320² ≈ 103 KB).
+ * Same stored-deflate + filter-0 contract as `encodePngRgba`.
+ */
+export function encodePngGray(gray: Uint8Array, width: number, height: number): Uint8Array {
+  const raw = new Uint8Array((width + 1) * height);
+  for (let y = 0; y < height; y++) {
+    const src = y * width;
+    const dst = y * (width + 1);
+    raw[dst] = 0; // filter: none
+    raw.set(gray.subarray(src, src + width), dst + 1);
+  }
+
+  const ihdr = new Uint8Array(13);
+  const view = new DataView(ihdr.buffer);
+  view.setUint32(0, width);
+  view.setUint32(4, height);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 0; // color type: grayscale
+  ihdr[10] = 0; // compression
+  ihdr[11] = 0; // filter
+  ihdr[12] = 0; // interlace
+
+  return concat([
+    SIGNATURE,
+    chunk("IHDR", ihdr),
+    chunk("IDAT", storedZlib(raw)),
+    chunk("IEND", new Uint8Array(0)),
+  ]);
+}
+
+/**
+ * T-168d: decode the 8-bit grayscale PNGs this module writes (color type 0,
+ * filter 0, stored deflate — exactly what `encodePngGray` emits). Used for
+ * round-trip verification; the ML-side harvest decodes with standard PNG
+ * tooling.
+ */
+export function decodePngGray(bytes: Uint8Array): {
+  data: Uint8Array;
+  width: number;
+  height: number;
+} {
+  if (!isPng(bytes)) throw new Error("PNG: bad signature");
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  const idat: Uint8Array[] = [];
+
+  while (offset + 12 <= bytes.length) {
+    const length = readU32(bytes, offset);
+    const type = String.fromCharCode(
+      bytes[offset + 4] ?? 0,
+      bytes[offset + 5] ?? 0,
+      bytes[offset + 6] ?? 0,
+      bytes[offset + 7] ?? 0,
+    );
+    const data = bytes.subarray(offset + 8, offset + 8 + length);
+    offset += 12 + length;
+    if (type === "IHDR") {
+      width = readU32(data, 0);
+      height = readU32(data, 4);
+      if (data[8] !== 8 || data[9] !== 0) {
+        throw new Error("PNG: only 8-bit grayscale is supported");
+      }
+      if (data[10] !== 0 || data[11] !== 0 || data[12] !== 0) {
+        throw new Error("PNG: unsupported compression/filter/interlace");
+      }
+    } else if (type === "IDAT") {
+      idat.push(data);
+    } else if (type === "IEND") {
+      break;
+    }
+  }
+
+  if (width <= 0 || height <= 0) throw new Error("PNG: missing IHDR");
+  if (idat.length === 0) throw new Error("PNG: missing IDAT");
+
+  const raw = inflateStored(concat(idat));
+  const stride = width;
+  if (raw.length < (stride + 1) * height) throw new Error("PNG: truncated scanlines");
+
+  const data = new Uint8Array(stride * height);
+  for (let y = 0; y < height; y++) {
+    const src = y * (stride + 1);
+    if (raw[src] !== 0) throw new Error("PNG: unsupported scanline filter");
+    data.set(raw.subarray(src + 1, src + 1 + stride), y * stride);
+  }
+  return { data, width, height };
+}

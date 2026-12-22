@@ -72,6 +72,11 @@ class Stmt {
       const entry = this.db.toneCache.get(`${p0}:${this.params[1]}`) ?? null;
       return { results: entry ? [{ copy: entry.copy }] : [] };
     }
+    if (sql.startsWith("SELECT * FROM mask_edits")) {
+      return {
+        results: [...this.db.maskEdits.values()].filter((r) => r.user_id === p0),
+      };
+    }
     return { results: [] };
   }
 
@@ -218,6 +223,32 @@ class Stmt {
     } else if (sql.startsWith("INSERT INTO tone_cache")) {
       this.db.toneCache.set(`${p[0]}:${p[1]}`, { copy: p[2] });
       changes = 1;
+    } else if (sql.startsWith("INSERT INTO mask_edits")) {
+      // T-168d: INSERT ... ON CONFLICT(user_id, image_id) DO UPDATE —
+      // mirrors the worker route (idempotent upsert; a re-edit lands as
+      // the row's new latest correction).
+      const userId = p[0] as string;
+      const imageId = p[1] as string;
+      const key = gkey(userId, imageId);
+      const row = {
+        source: p[2],
+        prob_b64: p[3],
+        mask_b64: p[4],
+        n_strokes: p[5],
+        edit_ms: p[6],
+        ts: p[7],
+        updated_at: p[8],
+      };
+      const existing = this.db.maskEdits.get(key);
+      if (existing) {
+        if (!sql.includes("ON CONFLICT")) {
+          throw new Error(`UNIQUE constraint failed: mask_edits (user_id, image_id)`);
+        }
+        Object.assign(existing, row);
+      } else {
+        this.db.maskEdits.set(key, { user_id: userId, image_id: imageId, ...row });
+      }
+      changes = 1;
     }
     return { meta: { changes } };
   }
@@ -233,6 +264,8 @@ export class MockD1 {
   toneCache = new Map<string, { copy: string }>();
   /** learn_events dedupe table — mirrors migrations/0004 (keyed user+id). */
   learnEvents = new Map<string, { created_at: number }>();
+  /** mask_edits flywheel table — mirrors migrations/0007 (keyed user+image). */
+  maskEdits = new Map<string, Row>();
   /** Test hook: throw once inside DB.batch's users-prefs UPDATE (T-041). */
   failNextUsersPrefsUpdate = false;
   /** Test hook: next `SELECT * FROM users` for this id misses once (race window). */
