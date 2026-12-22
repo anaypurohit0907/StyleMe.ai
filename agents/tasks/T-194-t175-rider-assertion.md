@@ -26,3 +26,7 @@ T-193 moved `Re-read photo` above the fold and fresh main APK `50932869564` (`63
 ## Fix
 
 Rewrite t175 rider around visible anchors: item sheet + photo + `Re-read photo` near top; tap it → no "Couldn't re-read this piece" error / sheet remains stable; reopen item → piece still in wardrobe, no crash. No app behavior change. Rerun t175 on APK `50932869564` (no rebuild needed).
+
+## Log
+
+- [2026-12-22 00:50 UTC] fixed → **PR #57** (`Coco/T-194` @ `0249f010`): t175 rider rewritten around visible anchors (photo + Re-read photo near top; tap → no error/stable; reopen/persist); transient busy-state assertion removed; YAML valid. Rerun t175 on APK `50932869564` after merge.
