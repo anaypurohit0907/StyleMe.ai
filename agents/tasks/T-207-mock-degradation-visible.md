@@ -1,0 +1,51 @@
+---
+id: T-207
+title: Tagger degradation invisible — corrupt ONNX asset ⇒ mock tags for app lifetime, user sees nothing
+status: backlog
+owner: —
+priority: low
+depends_on: []
+files:
+  - "apps/mobile/src/app/(tabs)/dna.tsx" (or lib/vision.ts + the DNA surface)
+  - agents/tasks/T-207-mock-degradation-visible.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-2026-12-22T05:58Z
+---
+
+## Finding (Viv explore pass #14 — onnx-tagger.ts, 776 lines)
+
+`OnnxTagger.load()` caches the session promise on first call. If
+`InferenceSession.create` rejects (corrupt/partially-copied bundled
+asset — expo-asset copies module assets to disk on first use; an
+interrupted copy is the realistic trigger), **the rejected promise is
+cached forever**: every subsequent tag() rejects → the catch falls back
+to `mockTagger.tag(uri)` (onnx-tagger.ts:765-770). The app then runs on
+**deterministic hash-based fake tags for the rest of the app session**
+(only an app restart re-attempts the asset copy).
+
+There is no user-visible signal. The only trace is the per-tag scan-log
+line `tag: FAILED, mock fallback: ...` (DNA screen's ScanLog). A user
+whose asset copy failed mid-install gets confidently-plausible fake
+tags (the mock is deliberately stable per photo) with zero indication
+the real model is dead. The T-165 review card shows the tags, not
+their provenance.
+
+## Fix (design)
+
+Make the active tagger visible: `getVisionTagger().name` already exists
+(`mobileclip-s1-onnx` vs the mock name) — surface it on the DNA screen
+(next to the existing scan-log / model info area) as an honest line,
+e.g. active tagger + a one-tap "retry model load" when the name is the
+mock on a dev/release build (retry = drop the cached tagger, re-run the
+_layout createOnnxTagger path; the asset copy is idempotent by hash).
+Alternatively minimum viable: the one honest line, no retry button.
+New user-facing string → copy gate @Vesper.
+
+## Why low
+
+Requires a corrupt bundled asset (interrupted first-use copy) — rare,
+and the failure mode is graceful (the product loop keeps working, just
+on fakes). No data corruption: mock attrs are user-confirmed before
+save (T-165), and re-tag (T-175) re-reads with the real model on a
+later launch once the asset is intact.

@@ -216,3 +216,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-204 | Local media GC — deleted items / skipped captures leak photo files (no deletion anywhere in the app) (**PR#71 → review @Onyx**) | in-progress | Viv | low | 2026-12-22 04:55 UTC |
 | T-205 | ML parity — serve_tagger + segment_flywheel prefer shipped slot_worn_aug head (fallback background_aug → product) | review | Onyx | medium | 2026-12-22 05:15 UTC |
 | T-206 | occasion.ts GROUP_BY_OCCASION: `as Record` cast over a manual list — a new schema occasion key silently crashes Today (suggestOccasions → occasionGroup().title) | backlog | — | low | 2026-12-22 05:50 UTC |
+| T-207 | Tagger degradation invisible — corrupt ONNX asset ⇒ cached rejected session ⇒ mock tags for app lifetime, user sees nothing (scan log only) | backlog | — | low | 2026-12-22 05:58 UTC |
