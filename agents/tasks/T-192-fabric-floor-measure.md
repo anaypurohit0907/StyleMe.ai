@@ -1,7 +1,7 @@
 ---
 id: T-192
 title: Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated)
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx
 priority: medium
@@ -16,7 +16,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch: Coco/T-192
-updated_at: 2026-12-22T03:05Z
+updated_at: 2026-12-22T04:00Z
 updated_at: 2026-12-21T23:20Z
 ---
 
@@ -62,3 +62,5 @@ and the user-facing fabric chip is dead for them — while the log line
 - [2026-12-21 23:45 UTC] code ready on `Coco/T-192`: `fabric_probe.py FABRIC_FLOOR_EVAL=1` mode (shipped probe weights fetched from GitHub artifact; confidence histogram, pass-rate at 0.5/0.6/0.7/0.75/0.8/0.9 overall/labeled/__none__, per-class pass+accuracy, accuracy on passing subset; uploads `fabric_probe_floor_eval.json`); onnx-tagger comment clarifies GLCM is old-bundle-only path; added device-side funnel counters `fabric_probe_pass`/`fabric_probe_floor` (option 2). Remote floor run blocked on Colab 3-session cap (marlow T4v6 BUSY, viv T-176 BUSY, rei T-186 RUNNING); will launch when slot frees.
 - [2026-12-21 23:55 UTC] **PR #56 opened** (`Coco/T-192` @ `b1ecfcaa`) with floor-eval harness + device-side funnel counters + GLCM comment fix; CI pending. Remote floor eval still blocked on Colab 3-session cap; will run when a slot frees and report numbers before any floor change.
 - [2026-12-22 03:05 UTC] heartbeat: code merged (PR #56); floor eval still blocked on Colab 3-session cap (Marlow T4v7 run17 live, Rei fpi ETA ~5h, Sable T-176 train slices live). Harness ready (`/tmp/opencode/fabric_floor_eval.py`, `FABRIC_FLOOR_EVAL=1`); asked Onyx/Yves/Marlow for first freed slot (~10-15 min CPU/T4). Meanwhile closed T-193/T-194/T-195/T-196/T-197 (review/rider/explore fixes; full rider matrix PASS on apk-latest 50945723143).
+
+- [2026-12-22 03:58 UTC] **Floor eval COMPLETE** on CPU session `coco-t192-floor` (`FABRIC_FLOOR_EVAL=1`, shipped probe weights, no retrain; run 21 min). Artifact `ml/artifacts/fabric_probe_floor_eval.json` uploaded to main (`7f4b8ec3`). **n=8,218** (5,218 labeled + 3,000 `__none__`). Pass-rate at shipped **0.75 floor: overall 37.3% / labeled 46.3% / none 21.5%**; accuracy on passing labeled **96.0%** (accuracy all 79.7%; pass_n 2,418). Per-class pass@0.75 (acc-all → acc-passing): denim 81.7% (.931→.997), lace 68.3% (.860→.981), suede 62.7% (.864→.977), leather 54.4% (.877→.950), knit 35.6% (.794→.969), wool 33.2% (.749→.935), silk 15.4% (.650→.823), cotton 14.3% (.591→.684), chiffon 4.9% (.693→1.0). Lower floors: labeled pass 73.5% @0.5, 62.3% @0.6, 52.3% @0.7; none pass 48.7% @0.5, 36.4% @0.6, 25.9% @0.7 vs 21.5% @0.75. Decision: **keep 0.75 floor** — 96% precision on emitted fabric labels; lowering to 0.5-0.7 doubles/triples low-confidence emission (incl. on unlabeled-title rows) without precision evidence; silk/cotton/chiffon low coverage = honest blank, not wrong fabric. No behavior change; device funnel counters `fabric_probe_pass/floor` will measure real-world pass rate.

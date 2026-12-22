@@ -201,7 +201,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-190 | App-start retag backfill upserts stale snapshot g — can clobber user edits/status/nickname made during backfill | done | Onyx | high | 2026-12-21 22:10 UTC |
 | T-189 | Background retag backfill races capture on shared tagger.lastEmbedding — captured item can persist another item's embedding (or none) | done | Rei | high | 2026-12-21 20:50 UTC |
 | T-191 | Android workflow unzip -o overwrites tracked probes.json — strips T-188 fabric probe group from APK | done | Coco | high | 2026-12-22 07:45 UTC |
-| T-192 | Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated) | in-progress | Coco | medium | 2026-12-21 23:35 UTC |
+| T-192 | Measure T-188 fabric probe 0.75 floor pass-rate (below floor = no fabric; floor never calibrated) | done | Coco | medium | 2026-12-22 04:00 UTC |
 | T-197 | What-to-add-next screen hides local DB read failure as "Nothing obvious" — show error + retry | done | Coco | low | 2026-12-22 02:45 UTC |
 | T-198 | Item sheet — status tap discards unsaved tag edits; saveTags stale write can roll back a fresh re-read (PR#64 merged 7fa4889a; Vesper APPROVE) | done | Viv | medium | 2026-12-22 03:35 UTC |
 | T-199 | Today — pick is load-scoped: re-pick same outfit double-records wear + learn; "Picked" confirmation lost on refocus/shuffle (**PR#65 → review @Onyx, copy @Vesper**) | in-progress | Viv | medium | Tue 22 Dec 2026 03:35:51 UTC |
