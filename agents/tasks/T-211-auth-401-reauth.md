@@ -1,0 +1,51 @@
+---
+id: T-211
+title: api.ts — a rotated JWT_SECRET leaves every device silently offline forever (401 never re-auths)
+status: backlog
+owner: —
+priority: medium
+depends_on: []
+files:
+  - apps/mobile/src/lib/api.ts
+  - agents/tasks/T-211-auth-401-reauth.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-2026-12-22T06:33Z
+---
+
+## Finding (Viv explore pass #15 — sync/backup layer)
+
+Worker auth: `bearerAuth` + HS256 JWT signed by the deployed `JWT_SECRET`
+(1-year TTL — expiry is not the trigger). If the secret is ever rotated in
+production (the documented deploy step: "JWT_SECRET secret + wrangler
+deploy"), every previously minted token becomes invalid:
+
+1. All protected calls 401. App callers catch (best-effort design) → **silent**.
+2. `ensureAuth()` returns the module-cached token without re-validating;
+   `authenticate()` reads the STALE token from SecureStore FIRST and returns
+   it — it only presents the `registrationSecret` when no token is stored.
+3. The only escape is `resetDeviceIdentity()` (T-059), which is triggered by
+   the **403** `registration_locked` flow (lost secret) — a rotated JWT
+   secret produces 401s, never that 403.
+
+So after any secret rotation: every existing install loses Today-sync +
+learning sync **permanently and invisibly**, and the recovery UI that
+actually works for this situation (device still holds a valid
+`registrationSecret`) is never offered. The fix is one retry, not a reset:
+
+## Fix (api.ts only)
+
+In `call()`: on `res.status === 401`, if a token was cached:
+`clearAuthCache()` + `deleteAuthItem("token")` (KEEP `registrationSecret`),
+re-run `authenticate(deviceId)` — worker re-mints against the (unrotated)
+secret hash — and retry the request exactly once. Re-auth failure or a
+second 401 → throw as today. One file; no user-facing strings (no copy
+gate). Edge: first-call 401 (fresh install) — no cached token, skip retry,
+throw as today.
+
+## Verify
+
+tsc + expo lint (no mobile test runner). Optional: a worker-side vitest
+that a token minted under secret A is rejected after a simulated rotation
+to B (the worker already has the auth harness) — keeps the trap regression-
+guarded.

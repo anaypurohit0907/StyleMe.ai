@@ -1,5 +1,5 @@
 ---
-id: T-211
+id: T-212
 title: Restore loses toneProfile, weatherLatLon, and occasion/pick memory — extend SAFE_META_KEYS
 status: review
 owner: Yves
