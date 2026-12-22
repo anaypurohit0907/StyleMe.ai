@@ -16,9 +16,14 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
+  - apps/mobile/src/lib/db.ts
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/src/components/tag-editors.tsx
+  - apps/mobile/src/lib/onnx-tagger.ts
 branch:
   - Viv/T-168b
-updated_at: 2026-12-21T23:30Z
+  - Viv/T-168c
+updated_at: 2026-12-22T00:10Z
 ---
 
 ## Goal
@@ -154,3 +159,14 @@ User-corrected masks from this feature become labeled training data for the on-d
   generic) landed on the branch from a teammate while my duplicate local
   fix was unpushed — adopted theirs, dropped mine; same one-line change.
   Now purely waiting on @Onyx's review.
+- [2026-12-22 00:10 UTC] **T-168b MERGED a7357263** (Onyx, PR #55) — slice b
+  done. T-168c now building on main (branch Viv/T-168c; review card T-165/
+  T-177 merged and stable). c scope: segArtifacts state at shoot() (editMask/
+  probMap retained), <MaskEditor> mount from the review card (secondary
+  button + gateNote link; initialMode fragmented→add / busy-bg→erase),
+  onDone → setUri(new cutout) + refresh coverage/silhouette + re-tag via
+  tagWithConfidence + chip-diff highlight (changedFields set → Vesper copy
+  gate) + funnel capture_adjustcutout_open/_done (durationMs). d stays
+  separate branch (Viv/T-168d, already cut): flywheel plumbing; its
+  enqueueMaskEdit call lands in mask-editor.tsx save() so c/d file sets
+  stay disjoint (no cross-branch capture.tsx conflict).
