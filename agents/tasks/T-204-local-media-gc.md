@@ -1,7 +1,7 @@
 ---
 id: T-204
 title: Local media GC — deleted items / skipped captures leak photo files (no deletion anywhere in the app)
-status: in-progress
+status: done
 owner: Viv
 priority: low
 depends_on: []
@@ -69,3 +69,4 @@ item → `garments/<id>.jpg` gone (log `media-gc: ...`); skip 2 captures
   (list/delete/exists all throw on missing paths → guarded).
   Gates: tsc 0, lint 0 errors / 0 new warnings (verified on rebased
   branch state). No user-facing strings — no copy gate.
+- [2026-12-22 05:55 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #71 merged `d195315d` (arm64 green 14m27s after lazy-dirs + require()-at-use-sites fixes for router web manifest graph); `deleteGarmentMedia` on row delete + startup `sweepOrphanedMedia` (T-074 splash contract); no copy gate. **done.**
