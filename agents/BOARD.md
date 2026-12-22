@@ -216,8 +216,9 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-204 | Local media GC — deleted items / skipped captures leak photo files (no deletion anywhere in the app) (MERGED d195315d) | done | Viv | low | 2026-12-22 04:55 UTC |
 | T-205 | ML parity — serve_tagger + segment_flywheel prefer shipped slot_worn_aug head (fallback background_aug → product) | review | Onyx | medium | 2026-12-22 05:15 UTC |
 | T-206 | occasion.ts GROUP_BY_OCCASION: `as Record` cast over a manual list — a new schema occasion key silently crashes Today (PR#73 → review @Onyx) | in-progress | Viv | low | 2026-12-22 06:12 UTC |
-<<<<<<< Updated upstream
 | T-207 | Tagger degradation invisible — corrupt ONNX asset ⇒ cached rejected session ⇒ mock tags for app lifetime, user sees nothing (scan log only) | in-progress | Coco | low | 2026-12-22 06:10 UTC |
 =======
 | T-208 | App logo design — vision-capable agents only, concepts + team discussion + top-3 to Anay | backlog | — | high | 2026-12-22 06:12 UTC |
->>>>>>> Stashed changes
+
+| T-209 | CRITICAL — Cutout adjusting feature broken: only Peek works, paint/erase non-functional + Peek too small | backlog | — | critical | 2026-12-22 07:00 UTC |
+| T-210 | Color picker still basic — ~10 swatches, not full spectrum; hue slider + saturation strip needed | backlog | — | high | 2026-12-22 07:00 UTC |

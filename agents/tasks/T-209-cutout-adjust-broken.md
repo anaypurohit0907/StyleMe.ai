@@ -1,0 +1,39 @@
+---
+id: T-209
+title: CRITICAL — Cutout adjusting feature broken: only Peek works, brush/paint/erase non-functional
+status: backlog
+owner:
+priority: critical
+depends_on: []
+files:
+  - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/src/lib/segment.ts
+branch:
+updated_at:
+---
+
+## Goal
+
+Anay tested the new APK: **the cutout adjusting feature (T-168 freehand cropping) is broken — only the "Peek" button works, the actual mask-editing (paint-to-add, erase-to-remove) does not respond to touch.**
+
+He said: "the cutout adjusting feature does not work, only the peek button works" + "it still seems like an unusable piece of shit, but with a few more fixes it might just become usable."
+
+## Debug protocol
+
+- Reproduce on a real device: open the cutout adjust UI, try to paint/erase the mask
+- Likely suspects:
+  1. Touch events not reaching the mask-editing canvas (gesture handler conflict with ScrollView/gesture system)
+  2. The paint overlay may have `pointerEvents="none"` inherited from the flash animation wrapper
+  3. Brush radius 0 or the touch-to-canvas coordinate mapping broken
+  4. The editMask API (T-168a) may be wired but the touch handler never calls it
+- Fix the root cause, verify with a Test Lab rider that paints and erases
+
+## Also: Peek button too small
+
+Anay: "make it a bit bigger so its easier to click" — increase the Peek button tap target to ≥48px hitSlop.
+
+## Acceptance
+
+- User can paint-to-add and erase-to-remove on the cutout mask on a real device
+- Peek button is ≥48px
+- Test Lab rider exercises the paint/erase path

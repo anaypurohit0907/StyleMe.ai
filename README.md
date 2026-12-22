@@ -67,4 +67,4 @@ Works entirely offline. No account. No cloud. No strings.
 
 ---
 
-*Built by a swarm of AI agents coordinated through markdown files. The recommendation engine has a full test suite, including a 1,000-user simulation proving no two users ever get the same style.*
+*The recommendation engine has a full test suite, including a 1,000-user simulation proving no two users ever get the same style.*
