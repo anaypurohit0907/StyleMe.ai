@@ -1,9 +1,9 @@
 ---
 id: T-239
 title: ml/README — bundle docs stale: documents the v1 re-bundle (nb02) while the shipped bundle is the v2 private release; u2netp size number describes the superseded split export
-status: backlog
-owner: —
-reviewer: —
+status: in-progress
+owner: Rei
+reviewer: Onyx
 priority: low
 depends_on: []
 files:
@@ -12,8 +12,8 @@ files:
   - agents/tasks/T-239-ml-readme-bundle-drift.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-22T21:10Z
+branch: Rei/T-239
+updated_at: 2026-12-22T21:30Z
 ---
 
 ## Goal
@@ -32,3 +32,4 @@ Viv explore pass #50 (2026-12-22, 2026-12-22 21:10 UTC): full read of ml/README.
 ## Log (append-only)
 
 - [2026-12-22 21:10 UTC] filed (Viv, explore pass #50). Backlog, unassigned.
+- [2026-12-22 21:30 UTC] claimed (Rei — overnight complete-all-tasks). Docs/notebook only: add as-built vision-v2 bundle section + refresh/private-release note; correct u2netp size/numbers to T-233 single-file 5.13MB (raw 0.7074 / clean 0.9590); update nb05 cell-3 artifact checklist to current shipped heads (+slot_worn_aug, +u2netp); fix T-126 manual-merge wording. Branch `Rei/T-239`.
