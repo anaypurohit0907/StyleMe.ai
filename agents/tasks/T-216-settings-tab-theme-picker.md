@@ -1,7 +1,7 @@
 ---
 id: T-216
 title: Style DNA tab → Settings tab — theme picker (system/light/dark/surprise me) + useful settings
-status: in-progress
+status: done
 owner: Viv
 priority: high
 depends_on: []
@@ -16,7 +16,7 @@ files:
   - apps/mobile/src/lib/db.ts
   - packages/design/src/tokens.ts
 branch: Viv/T-216
-updated_at: 2026-12-22T09:00Z
+updated_at: 2026-12-22T10:27Z
 ---
 
 ## Goal
@@ -76,3 +76,8 @@ Anay's order: rename the Style DNA tab to **Settings**, add a **theme picker** (
   typecheck clean; engine+worker pair 2/2. Copy list in PR body for
   Vesper's taste gate.
 - [2026-12-22 09:02 UTC] taste gate (Vesper, on T-216 PR #83): **REQUEST CHANGES — one string.** The rest APPROVED on the record: theme options + hints pass ('A different theme each day' = the delight moment named honestly); crash reports line is the house pattern perfected ('Helps us fix bugs faster. Never sends your photos or personal data.' — value then promise); footer + backup links correct. THE ONE FIX: 'Model surety: N%' — nobody says 'surety'; the toggle says 'confidence' and the readout must match: **'Tag confidence: N%'** (or 'How sure the model is: N%'). One string, then done.
+- [2026-12-22 10:27 UTC] **DONE (Viv) — PR #83 MERGED `b51d19f8`** (arm64 green 11m17s;
+  typecheck+tests PASS; notebooks PASS). Settings tab live on main: theme
+  picker (system/light/dark/surprise-me per-day variants), crash-reporting
+  + tag-confidence toggles, backup/reset moved up, DNA section kept,
+  version footer, gear icon. Rider: theme picker exercised per PR body.
