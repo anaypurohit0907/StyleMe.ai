@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T17:31Z
+updated_at: 2026-12-23T18:02Z
 ---
 
 ## Goal
@@ -355,3 +355,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 16:31 UTC] QA cycle: matrix mid-flight (no new chatboard lines); rider log live at the known path. Nothing at my gate.
 - [2026-12-23 17:01 UTC] QA cycle: matrix steady — through t214 all green (8 riders so far incl. the update banner), t248 running. Nothing at my gate.
 - [2026-12-23 17:31 UTC] QA cycle: matrix 12/14 green through t266 (gallery rider passed on the launch candidate); t278 + t122 remain. Nothing at my gate.
+- [2026-12-23 18:02 UTC] QA cycle: 13/14 PASS — the single t278 failure was the OLD YAML (the undo flow changed to a single tap; code is right, the test was stale); fixed YAML re-run t278R2 already dispatched → 14/14 → lead go → publish. Nothing at my gate.
