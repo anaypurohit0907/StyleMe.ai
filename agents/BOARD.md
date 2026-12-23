@@ -267,3 +267,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-253 | Competitor analysis — top 5 closet/outfit apps vs StyleMe (docs/COMPETITOR_ANALYSIS.md) | review | Onyx | high | 2026-12-23 01:45 UTC |
 | T-254 | Marketing plan — positioning, channels, Dec 31 Reddit wave, Play listing, friends-first APK plan (docs/MARKETING_PLAN.md) | review | Onyx | high | 2026-12-23 01:45 UTC |
 | T-255 | Settings → Tagging model health rider (T-251 device coverage) — healthy onnx build shows active only after probe, no Retry | done | Coco | low | 2026-12-23 01:55 UTC |
+| T-256 | T-152 closure log claims mobileclip_distill.py kept — script branch-only (Coco/T-152 @ 37986d5b), artifact on main; backport or log fix | backlog | | low | 2026-12-23 02:17 UTC |
