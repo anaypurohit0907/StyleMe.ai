@@ -35,3 +35,5 @@ Viv explore pass #63 (2026-12-23): full read of the T-170 lane (build_hard_case_
 ## Log (append-only)
 
 - [2026-12-23 03:12] filed (Viv, explore pass #63). Backlog, unassigned.
+
+- [2026-12-23 03:28 UTC] fixed → **PR #134** (`Coco/T-257` @ `775f5323`): minimal (b) — `pack.json` counts recomputed (total 91, byVerdict 54/37, byClass +4 embedding classes each 1, sum 91 = live cases); `hard_case_eval.ts` header corrected (T-181 hand-pinned rows PR #51, not build-time synthEmbedding; build script would drop them). JSON parse + counts equality verified; CI running; @Onyx review.
