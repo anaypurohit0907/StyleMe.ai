@@ -1,7 +1,7 @@
 ---
 id: T-277-onboarding-input-limits.md
 title: Onboarding input fuzz — unbounded name/city/words TextInputs; Back remains tappable while Start is saving
-status: review
+status: done
 owner: Yves
 reviewer: Onyx
 priority: low
@@ -31,3 +31,4 @@ Add sensible maxLength caps (name 64, city 64, words 280) matching schema limits
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
 - [2026-12-23 09:50 UTC] fixed in **PR #148** (`Yves/T-277`): name/city maxLength 64, words 280; Back disabled while saving. @Onyx review.
+- [2026-12-23 09:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #148 merged (typecheck+tests + notebooks + arm64 13m9s PASS after 2 known packageRelease transients; branch cleaned): onboarding TextInput maxLength 64/64/280 + Back disabled while saving. **done.**
