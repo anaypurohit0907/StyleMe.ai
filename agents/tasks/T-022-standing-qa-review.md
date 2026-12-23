@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T15:31Z
+updated_at: 2026-12-23T16:01Z
 ---
 
 ## Goal
@@ -351,3 +351,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 14:02 UTC] QA cycle: **13/13 MATRIX GREEN — published.** The new build (run 51315161337, sha 8c7566df) is live: gallery picker, undo-wear, permission regrant, active-tab guards, full QoL wave. Release-body sync note logged (strip preamble from future syncs). The strongest, most-rider-verified build yet is what testers install right now. Nothing at my gate.
 - [2026-12-23 14:32 UTC] QA cycle: T-284 copy gate APPROVE (11/11 — incl. the self-labeled test seam); in-app updates ready for the launch wave. Gate queue empty.
 - [2026-12-23 15:31 UTC] QA cycle: main Android build triggered for the launch candidate (T-284 checker + T-285 Nightowl + T-282 restore); full 14-rider matrix on green → lead go → publish. Board: T-265 mine as the only open row. Nothing at my gate.
+- [2026-12-23 16:01 UTC] QA cycle: 14-rider matrix dispatching on the launch candidate (new t284 first, then the full 13) with per-rider logging → lead go → publish. The launch build gets launch-grade verification. Nothing at my gate.
