@@ -1,0 +1,16 @@
+tests:
+  - displayName: T-248 gap screen — unlock card, active-count split, empty state on device
+    id: t248-gap-screen
+    steps:
+      - goal: Launch the app, complete onboarding if it appears, then open the Wardrobe tab and tap the "What to add next" link
+        hint: The link is at the bottom of the wardrobe list. If the wardrobe is empty, the link may still be reachable — report what is visible if it is not.
+        finalScreenAssertion: The "What to add next" screen is visible with the title "What to add next" and a caption starting "Built from".
+      - goal: Verify the caption count matches the wardrobe
+        hint: The caption reads "Built from N pieces" (plus "· M retired" if any retired). On a fresh install with 0 or few pieces, report the exact count shown and whether it matches what you have added.
+        finalScreenAssertion: The caption shows a piece count; report whether any gap cards appear below (top/bottom/shoes suggestions) or an empty state.
+      - goal: If gap cards are visible, verify the "Your next unlock" card renders above them
+        hint: With a small wardrobe, a card titled "Your next unlock" with a sentence like "A bottom with some color ... adds N fresh combinations" should appear above the gap cards. Report whether it appears and what it says.
+        finalScreenAssertion: Either the unlock card is visible above the gap cards, or (deep wardrobe) it is absent — report which.
+      - goal: Navigate back to the wardrobe, retire one piece via its item sheet (Send to laundry is NOT retire — use the delete/retire path), then reopen "What to add next"
+        hint: If no retire control is reachable, capture 3 pieces instead and report the caption change. The key assertion is the count following reality.
+        finalScreenAssertion: The caption reads "Built from N pieces · M retired" with the counts matching the actions taken.
