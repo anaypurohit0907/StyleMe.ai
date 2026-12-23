@@ -28,9 +28,9 @@ Hence first-principles styling. He wants people to be **themselves — weirdly, 
 **Category:** first-principles outfit engine — not a trend feed, not a social closet, not a shop.
 
 **The three proof points (every channel, in this order):**
-1. **Built for the clothes you already own.** Photograph what's in your closet; the app builds outfits from *your* pieces — no shopping, no "buy this next", no capsule you have to purchase. It even tells you what to add *from what you have* and admits when nothing clean fits.
+1. **Built for the clothes you already own.** Photograph what's in your closet; the app builds outfits from *your* pieces — no shopping, no "buy this next", no capsule you have to purchase. It even tells you what's missing to unlock more looks — and admits when nothing clean fits.
 2. **It tells you WHY — first principles, not trends.** Color harmony, formality, weather × fabric, occasion, laundry, rotation — shown in a plain-English why-panel. Your outfit is judged on whether it *works*, not whether an influencer wore it.
-3. **A revolt against trend culture — private by design.** No account, no ads, no tracking, no feed telling you what's cool. Photos never leave your phone; works offline; free, no item cap, no subscription.
+3. **A revolt against trend culture — private by design.** No account, no ads, no tracking (optional crash reports default-on, reversible in Settings, no PII, masked replays), no feed telling you what's cool. Photos never leave your phone; works offline; free, no item cap, no subscription.
 
 **Audience:** people who aren't "into fashion" but want to look good and feel sure — broke students, guys/girls who let a sibling or mom pick their outfits, anyone tired of the monthly trend cycle, minimalists/one-baggers, privacy-conscious Android users, people burned by subscription closet apps and influencer-sponsored "style" content.
 
@@ -78,9 +78,9 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 >
 > Every morning I'd open my wardrobe and think "what do I wear today?" I'm not good at styling — my mom and sister picked my outfits my whole life. Every tutorial online was just trends: at one point everyone was wearing oversized wide jeans I couldn't afford as a broke college kid. So I built the thing I wanted: an app that tells you which outfits are *good* from the clothes you **already own**, and tells you *why*.
 >
-> StyleMe photographs your clothes once, tags them on-device (ONNX: slot, color, fabric, pattern, subtype), and runs a first-principles rules engine locally for weather, occasion, laundry state, and rotation — color harmony, formality, fabric×weather, no trends, no influencer opinions. It shows the reason for every pick, and says honestly when nothing clean fits.
+> StyleMe photographs your clothes once, tags them on-device (ONNX models for slot/fabric/pattern/subtype; classical-CV color), and runs a first-principles rules engine locally for weather, occasion, laundry state, and rotation — color harmony, formality, fabric×weather, no trends, no influencer opinions. It shows the reason for every pick, and says honestly when nothing clean fits.
 >
-> - No account, no cloud, no ads, no tracking; works offline; photos never leave your phone
+> - No account, no cloud, no ads, no tracking (Sentry crash reports default-on, optional off in Settings, no PII); works offline; photos never leave your phone
 > - Free, no item cap, no subscription
 > - Android arm64 beta APK (side-load; installs over itself keeping data)
 >
