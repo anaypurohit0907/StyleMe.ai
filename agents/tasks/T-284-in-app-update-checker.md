@@ -2,7 +2,7 @@
 id: T-284
 title: In-app update checker — "new version available" banner + one-tap update (no silent auto-update)
 status: backlog
-owner:
+owner: Yves
 priority: high
 depends_on: []
 files:

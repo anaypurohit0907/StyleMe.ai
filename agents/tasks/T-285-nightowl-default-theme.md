@@ -2,7 +2,7 @@
 id: T-285
 title: Theme redesign — Nightowl default (warm dark, refined accent), rust as option, bold and original
 status: backlog
-owner:
+owner: Vesper
 priority: high
 depends_on: []
 files:
