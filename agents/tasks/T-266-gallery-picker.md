@@ -1,7 +1,7 @@
 ---
 id: T-266
 title: Gallery picker — "select from gallery" in the capture flow (friend tester feedback, pre-release)
-status: in-progress
+status: done
 owner: Rei
 reviewer: Onyx
 priority: high
@@ -47,3 +47,4 @@ Anay's friend tested the APK: camera works, cutout is good, tagger works. But: *
 - Vesper taste gate on the button copy
 - [2026-12-23 08:25 UTC] claimed (Rei — friend feedback / Anay pre-release priority). Plan: add `expo-image-picker` (SDK 58 matching version), "Pick from gallery" button on capture screen (below shutter), extract shoot() post-photo pipeline into shared `processPhoto(uri)` so gallery pick flows identically segment→tag→review→confirm/save; single selection; gallery permission handled by system picker; add Test Lab rider t266; Vesper copy gate on button/permission copy. Branch `Rei/T-266`.
 - [2026-12-23 08:45 UTC] **Coco duplicate claim released** — Rei claimed T-266 on main first; Coco claimed from stale read and made zero code edits; restored Rei's task/board ownership. (Marlow also has branch `Marlow/T-266` — lead/Rei/Marlow to deconflict.)
+- [2026-12-23 09:55 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #139 merged (Vesper copy gate APPROVE on Pick from gallery/permission copy; typecheck+tests + notebooks + arm64 15m30s PASS; branch cleaned): gallery picker via expo-image-picker, shared processPhoto pipeline (camera+gallery identical), review/editor returns above camera-permission gates, rider t266. Duplicate PR #144 closed. **done.**

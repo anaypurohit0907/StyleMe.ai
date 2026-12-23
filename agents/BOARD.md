@@ -280,7 +280,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-264 | Board/task index drift — 6 safe fixes (T-142/T-248 rows, T-230 file, T-043 frontmatter, T-191 dup) + 2 live ID collisions routed to owners (T-127 Wren, T-178 Vesper) | done | Viv | low | 2026-12-23 06:01 UTC |
 | T-265 | Inter-item color contrast (ΔE) — CIEDE2000 clash-demotion + depth note (pod-4 #5, was T-178) | in-progress | Vesper | medium | 2026-12-23 06:03 UTC |
 
-| T-266 | Gallery picker — select from gallery in the capture flow (friend tester feedback) | in-progress | Rei | high | 2026-12-23 08:25 UTC |
+| T-266 | Gallery picker — select from gallery in the capture flow (friend tester feedback) | done | Rei | high | 2026-12-23 08:25 UTC |
 | T-267 | Camera permission regrant is stale — after "Open Settings" + grant, capture stays on the denied screen until app restart | review | Yves | high | 2026-12-23 08:35 UTC |
 | T-268 | CameraView stays active on background tabs (no active={isFocused}) + shoot() lacks re-entry guard | review | Yves | medium | 2026-12-23 08:35 UTC |
 | T-269 | Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once | done | Yves | medium | 2026-12-23 08:45 UTC |
