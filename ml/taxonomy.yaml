@@ -10,7 +10,7 @@
 # No retraining required.
 
 palette:
-  # name: [R, G, B] — nearest anchor by RGB squared distance from the center-region/mask-box median RGB (onnx-tagger.ts dominantColor + serve_tagger.py dominant_color; HSV only feeds the separate colorimetry consumer)
+  # name: [R, G, B] — nearest anchor by RGB squared distance from the center-region/mask-box median RGB (onnx-tagger.ts dominantColor + serve_tagger.py dominant_color; on-device/engine pipelines are LAB-free — the only full-Lab computation is the offline prior extractor ml/scripts/extract_street_colors.py, labDist consumed by oracle_priors.ts; sheen probe is L*-only NO-GO)
   black:  [24, 24, 24]
   white:  [250, 250, 248]
   cream:  [240, 230, 205]

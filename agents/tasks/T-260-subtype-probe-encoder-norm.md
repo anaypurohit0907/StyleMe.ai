@@ -1,8 +1,8 @@
 ---
 id: T-260
 title: Subtype probe trainers embed MobileCLIP with ImageNet MEAN/STD (T-161 anti-pattern) + taxonomy.yaml LAB wording refinement (T-259 item 11 / refined item 10)
-status: backlog
-owner:
+status: review
+owner: Onyx
 reviewer:
 priority: low
 depends_on: []
@@ -26,3 +26,4 @@ Two leftover provenance items from Viv explore pass #65, added after T-259 close
 ## Gates
 
 Comments/docs only, no behavior change; py_compile on touched py files; notebook validation unaffected; review LGTM.
+- [2026-12-23 04:40 UTC] **fix (Onyx):** implemented; PR open for independent review.

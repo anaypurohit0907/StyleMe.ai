@@ -4,15 +4,15 @@ import { evaluatePack, loadPack } from "../../../ml/scripts/hard_case_eval";
 /**
  * T-170 — the persistent oracle hard-case pack is wired into the engine test
  * suite so every rule/perception change is checked against the historical
- * judge misses (batch-01..04) + accepted soft edges.
+ * judge misses (batch-01..04 + T-181 batch-5 emb rows) + accepted soft edges.
  */
 describe("T-170 oracle hard-case pack", () => {
   const pack = loadPack();
 
-  it("contains ≥30 annotated cases across all four batches with valid failure classes", () => {
+  it("contains ≥30 annotated cases across all five batches with valid failure classes", () => {
     expect(pack.cases.length).toBeGreaterThanOrEqual(30);
     const batches = new Set(pack.cases.map((c) => c.batch));
-    for (const b of [1, 2, 3, 4]) expect(batches.has(b)).toBe(true);
+    for (const b of [1, 2, 3, 4, 5]) expect(batches.has(b)).toBe(true);
     for (const c of pack.cases) {
       expect(c.failureClass.length, c.id).toBeGreaterThan(0);
       expect(["block", "penalize", "soft-edge", "correction"]).toContain(c.expectation);
@@ -23,6 +23,21 @@ describe("T-170 oracle hard-case pack", () => {
         expect(c.sources.length, c.id).toBeGreaterThan(0);
       }
     }
+  });
+
+  it("T-261: counts block matches the live cases (T-257 staleness guard)", () => {
+    const counts = pack.counts as {
+      total: number;
+      byClass: Record<string, number>;
+      byVerdict: Record<string, number>;
+    };
+    expect(counts, "pack.json must carry a counts block").toBeDefined();
+    expect(counts.total).toBe(pack.cases.length);
+    expect(Object.values(counts.byClass).reduce((a, b) => a + b, 0)).toBe(pack.cases.length);
+    expect(Object.values(counts.byVerdict).reduce((a, b) => a + b, 0)).toBe(pack.cases.length);
+    const actualClass = new Map<string, number>();
+    for (const c of pack.cases) actualClass.set(c.failureClass, (actualClass.get(c.failureClass) ?? 0) + 1);
+    for (const [cls, n] of actualClass) expect(counts.byClass[cls], cls).toBe(n);
   });
 
   it("has real coverage of the hard failure classes (not just one bucket)", () => {

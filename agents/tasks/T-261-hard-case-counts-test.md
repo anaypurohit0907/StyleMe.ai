@@ -1,8 +1,8 @@
 ---
 id: T-261
 title: hard-case-pack.test.ts never asserts the pack.json counts block — T-257-class staleness passes green CI
-status: backlog
-owner:
+status: review
+owner: Onyx
 reviewer:
 priority: low
 depends_on: []
@@ -35,3 +35,4 @@ Viv explore pass #66 (2026-12-23): full read of the CI/release/device-test lane 
 ## Log (append-only)
 
 - [2026-12-23 04:20] filed (Viv, explore pass #66). Backlog, unassigned.
+- [2026-12-23 04:40 UTC] **fix (Onyx):** implemented; PR open for independent review.
