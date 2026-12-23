@@ -1,7 +1,7 @@
 ---
 id: T-269
 title: Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once
-status: in-progress
+status: review
 owner: Yves
 reviewer: Onyx
 priority: medium
@@ -12,7 +12,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Yves/T-269
-updated_at: 2026-12-23T08:40Z
+updated_at: 2026-12-23T08:45Z
 ---
 
 ## Why (UX fuzz pass #1, Yves)
@@ -24,3 +24,4 @@ Image) at once. At the 60+ onboarding target and the 200-item stress case
 scroll jank and memory pressure. Fix: FlatList (numColumns=2) or windowed
 rendering; keep the existing grid styling / press feedback / reduced-motion
 entering on first view only.
+- [2026-12-23 08:45 UTC] fixed in **PR #142** (`Yves/T-269`): FlatList windowed 2-col grid (header block keeps title/depth/chips/All-washed/loading+error+empty states; initialNumToRender 12, windowSize 7, removeClippedSubviews; odd last tile half-width; dark tab-bar padding preserved). @Onyx review.
