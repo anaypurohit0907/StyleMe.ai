@@ -1,7 +1,7 @@
 ---
 id: T-280
 title: Mask editor fuzz — save() lacks a synchronous re-entry guard (same-frame double-tap can run recomposite + flywheel enqueue twice); Cancel stays enabled while saving
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx
 priority: low
@@ -35,3 +35,4 @@ Add a `savingRef` guard to `save()` (early return if already saving; reset in fi
 - [2026-12-23 09:20 UTC] filed + claimed Coco (QoL/UX-fuzz pass #3).
 
 - [2026-12-23 09:25 UTC] fixed → **PR #151** (`Coco/T-280` @ `a9be0f6d`): synchronous `savingRef` guard in `save()` (reset in finally) + Cancel disabled while saving; 1 file, no copy changes. CI running; @Onyx review.
+- [2026-12-23 10:00 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #151 merged `6affb3af` (typecheck+tests + notebooks + arm64 15m51s PASS; branch cleaned): savingRef re-entry guard + Cancel disabled while saving in mask editor. **done.**

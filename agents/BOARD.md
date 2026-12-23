@@ -294,4 +294,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-277 | Onboarding input fuzz — unbounded name/city/words TextInputs; Back remains tappable while Start is saving | done | Yves | low | 2026-12-23 09:50 UTC |
 | T-278 | QoL — accidental 'Wear this' cannot be undone (no undo toast; pick permanently logs wear/learn and disables button for the day) | in-progress | Viv | medium | 2026-12-23 08:34 UTC |
 | T-279 | Confirm modal double-tap fires onConfirm twice (Delete/Reset/Restore) — add one-shot guard in ui.tsx | done | Yves | low | 2026-12-23 09:35 UTC |
-| T-280 | Mask editor fuzz — save() lacks a synchronous re-entry guard (same-frame double-tap can run recomposite + flywheel enqueue twice); Cancel stays enabled while saving | in-progress | Coco | low | 2026-12-23 09:20 UTC |
+| T-280 | Mask editor fuzz — save() lacks a synchronous re-entry guard (same-frame double-tap can run recomposite + flywheel enqueue twice); Cancel stays enabled while saving | done | Coco | low | 2026-12-23 09:20 UTC |
