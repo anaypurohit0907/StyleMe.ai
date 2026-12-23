@@ -213,6 +213,31 @@ export async function logWear(garmentIds: string[], occasion: string, ts: number
 }
 
 /**
+ * T-278: reverse the wear row that `logWear(garmentIds, ts)` just wrote.
+ * Deletes only the row with the same (garment_ids, ts) pair, and restores
+ * `last_worn_at` only when THIS pick's stamp is still current (a newer wear
+ * of the same garment inside the undo window wins). If no wear row for a
+ * garment remains, `last_worn_at` goes back to NULL (never worn).
+ */
+export async function undoWear(garmentIds: string[], ts: number): Promise<void> {
+  const d = await getDb();
+  await d.runAsync(
+    "DELETE FROM wear_log WHERE garment_ids = ? AND ts = ?",
+    JSON.stringify(garmentIds),
+    ts,
+  );
+  for (const id of garmentIds) {
+    const escaped = id.replace(/[\\%_]/g, (m) => `\\${m}`);
+    await d.runAsync(
+      "UPDATE garments SET last_worn_at = COALESCE((SELECT MAX(worn_at) FROM wear_log WHERE garment_ids LIKE ? ESCAPE '\\'), NULL) WHERE id = ? AND last_worn_at = ?",
+      `%"${escaped}"%`,
+      id,
+      ts,
+    );
+  }
+}
+
+/**
  * T-138: stamp a manual "wearing today" wear. Only `last_worn_at` — no
  * wear_log row: streak/first-outfit and the learn loop are outfit-pick
  * concepts from Today's "Wear this"; a status flip must not consume them.

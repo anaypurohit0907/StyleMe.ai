@@ -9,12 +9,13 @@ depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/index.tsx
   - apps/mobile/src/lib/local.ts
+  - apps/mobile/src/lib/db.ts
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/tasks/T-278-undo-wear-pick.md
   - agents/WORKFORCE.md
 branch: Viv/T-278
-updated_at: 2026-12-23 08:34 2026-12-23T08:55Z
+updated_at: 2026-12-23T09:31Z
 ---
 
 ## Why (Coco QoL/UX-fuzz pass, Anay order)
@@ -35,3 +36,4 @@ After a pick, show a short toast with Undo (reuse Toast pattern) that reverses t
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
 - [2026-12-23 08:34 UTC] claimed (Viv — Anay's pick-it-up order; QoL wave per the 10:10 directive). Plan: snapshot the pre-pick state (wear log tail, prefs, lastPick/pickedSigs, button state) inside pick() BEFORE recordPick/logWear/learn; on success show the existing Toast-with-Undo pattern (never-mix precedent) with a short settle window; Undo = restore the snapshot + re-enable the outfit, guarded one-shot (double-tap safe); streak celebration only counts settled picks (delay/confirm after the window). Worker learn event is queued server-side — document as the known limit (best effort: no compensating event for beta; note it in the log). Taste gate (Vesper) on the toast copy with the PR.
+- [2026-12-23 09:31 UTC] implemented (Viv, branch Viv/T-278). Design as planned, with the wear-log half in db.ts (storage layer, files: extended): new `undoWear(garmentIds, ts)` deletes the exact row logWear wrote (garment_ids + ts pair) and restores each garment's last_worn_at from the newest REMAINING wear row (COALESCE→NULL = never worn), guarded by last_worn_at = ts so a newer wear of the same garment inside the window wins. pick() now snapshots prefs/explore/lastPick/pickedSigs/firstPickSig BEFORE recordPick and passes them to the undo closure; the pick's toast (6s) carries Undo; the streak celebration claim+toast is delayed past the window (a celebrated-then-undone pick must not celebrate); undo is one-shot (pickUndoRef), clears the pending celebration, restores everything, deletes the claim, re-recommends via load() (which re-reads lastPick), and recomputes the streak. Copy (plain, never-mix-toast precedent, Vesper taste gate pending): "Wear it. Tap Undo if it was a slip." / "Unlogged — that one's back in rotation." Known limits documented in the function: queued worker learn event not compensated, wear_logged/first_wear funnel counters not decremented. T-275 (Coco) already lifts the Toast above the glass tab bar — Undo is tappable on the same component.
