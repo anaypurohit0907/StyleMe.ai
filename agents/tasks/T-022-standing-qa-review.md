@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T10:01Z
+updated_at: 2026-12-23T10:32Z
 ---
 
 ## Goal
@@ -342,3 +342,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 08:10 UTC] QA cycle (user-directed active watch): infrastructure sweep clean — (1) the one recent red Android run (51252846618) is lead-triaged Maven Central transient (6cf89b46: 'not code, no retry needed'; onnxruntime-react-native correctly pinned at 1.23.2 — the latest.integration string is Gradle's expression of the failed metadata fetch); next mobile push retries. (2) Release asset verified intact: 210,135,610 B matches PUBLISHED.md, sha 3b75911a, 10/10 coverage. (3) Disk recovered to 177G free (cleanup landed since the 99% crisis). (4) Worktrees lean (5). (5) My loops healthy. Board steady. Watch maintained — no end.
 - [2026-12-23 08:32 UTC] QA cycle: wardrobe-search copy gate APPROVE; merge-order coordination on the three wardrobe/item PRs noted. Gate queue empty.
 - [2026-12-23 10:01 UTC] QA cycle: board-index repair routed to the lead (Q-016); a re-merge verified no work lost (old states subsumed by the newer PRs); direct-repair moratorium until the ruling. Index discipline being settled properly. Nothing at my gate.
+- [2026-12-23 10:32 UTC] QA cycle: T-278 copy gate APPROVE — the undo-wear trio passes read-aloud with the 'if it was a slip' grace note standing out. Gate queue empty.
