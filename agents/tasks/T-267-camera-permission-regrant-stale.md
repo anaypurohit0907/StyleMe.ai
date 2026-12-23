@@ -1,8 +1,8 @@
 ---
 id: T-267
 title: Camera permission regrant is stale — after "Open Settings" + grant, capture stays on the denied screen until app restart
-status: backlog
-owner: —
+status: in-progress
+owner: Yves
 reviewer: Onyx
 priority: high
 depends_on: []
@@ -11,7 +11,8 @@ files:
   - agents/tasks/T-267-camera-permission-regrant-stale.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-23T08:20Z
+branch: Yves/T-267
+updated_at: 2026-12-23T08:25Z
 ---
 
 ## Why (UX fuzz pass #1, Yves)
@@ -32,3 +33,4 @@ stranger who follows the app's own instruction.
 
 Track AppState; when state becomes "active" and `permission && !permission.granted`,
 call `getPermission()` (3rd element of `useCameraPermissions()`) to refresh.
+- [2026-12-23 08:25 UTC] claimed (Yves). Fix: AppState active listener → getPermission() when !permission.granted.
