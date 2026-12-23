@@ -1,7 +1,7 @@
 ---
 id: T-274-today-load-race.md
 title: Today rapid Shuffle / occasion switch race — overlapping async load() calls can land out of order; shuffle logs duplicate learn events
-status: review
+status: done
 owner:
 reviewer: Onyx
 priority: medium
@@ -32,3 +32,4 @@ Add a monotonically increasing request ref in load(): capture id at start, ignor
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
 - [2026-12-23 09:20 UTC] fixed in **PR #145** (`Yves/T-274`): loadSeqRef staleness at every await boundary (state writes, recommend result, logging side-effects, catch, loading clear); rejectAndShuffle 400ms throttle (one learn per burst). T-199/T-223 pick restore untouched. @Onyx review.
+- [2026-12-23 08:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #145 merged `ebd6e851` (typecheck+tests + notebooks + arm64 13m39s PASS; branch cleaned): Today load request-sequence staleness + reject-shuffle 400ms throttle. **done.**

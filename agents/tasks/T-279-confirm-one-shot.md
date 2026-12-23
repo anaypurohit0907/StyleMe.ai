@@ -1,7 +1,7 @@
 ---
 id: T-279
 title: Confirm modal double-tap fires onConfirm twice (Delete/Reset/Restore) — add one-shot guard in ui.tsx
-status: review
+status: done
 owner: Yves
 reviewer: Onyx
 priority: low
@@ -32,3 +32,4 @@ Add a `firedRef` / one-shot guard to `Confirm` (reset when `visible` flips true;
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass; renumbered from T-274 to avoid Onyx T-271 collision).
 - [2026-12-23 09:35 UTC] fixed in **PR #147** (`Yves/T-279`): firedRef one-shot guard re-armed on visible→true; confirmOnce wraps onConfirm; cancel/close unchanged. @Onyx review.
+- [2026-12-23 08:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #147 merged `7f5e4d2a` (typecheck+tests + notebooks + arm64 11m7s PASS; branch cleaned): Confirm modal one-shot guard (firedRef re-armed per open). **done.**
