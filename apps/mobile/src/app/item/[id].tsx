@@ -220,7 +220,7 @@ export default function ItemDetail() {
   if (!g || !draft) {
     return (
       <Screen>
-        <Scroll>
+        <Scroll keyboardShouldPersistTaps="handled">
           <Title>{loadFailed ? "Couldn't open this piece." : "Not found."}</Title>
           {loadFailed ? (
             <>
