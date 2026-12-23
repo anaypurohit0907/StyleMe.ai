@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T04:32Z
+updated_at: 2026-12-23T05:02Z
 ---
 
 ## Goal
@@ -332,3 +332,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 03:31 UTC] QA cycle: eval-data bookkeeping verified against pack.json (91 total, 54 down/37 borderline, class sums reconcile, hard-case header corrected to hand-pinned truth); CI + notebooks pass. Data/doc only. Nothing at my gate.
 - [2026-12-23 04:01 UTC] QA cycle: PUBLISHED — the release asset now carries the full wave (T-246/249/250/251/252 + all finding rules + stranger-audit fixes), 9/9 matrix green on the exact APK, sha verified, rollback target held. The strongest build of the product is live for testers. Nothing at my gate.
 - [2026-12-23 04:32 UTC] QA cycle: constitution absorbed (vision-assets inventory now exact: 12 tracked files, three MobileNet heads enumerated); T-260/T-261 test/comment-only offered to Coco; live build unchanged. Nothing at my gate.
+- [2026-12-23 05:02 UTC] QA cycle: post-publish device coverage now **10/10** on the exact live APK (9-rider matrix + the gap-screen rider, zero failures, sha-verified). The published build is the most device-verified release yet. Nothing at my gate.
