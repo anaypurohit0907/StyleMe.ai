@@ -12,7 +12,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Rei/T-249
-updated_at: 2026-12-23T01:05Z
+updated_at: 2026-12-23T01:15Z
 ---
 
 ## Finding (T-247 app audit on published 51161004807)
@@ -32,3 +32,4 @@ In `handleEditorDone`, clear the fallback note on a successful edit (`setCutoutN
 ## Log (append-only)
 
 - [2026-12-23 01:05 UTC] filed from T-247 audit (Rei); claimed (Rei). One-line clear in handleEditorDone + PR.
+- [2026-12-23 01:15 UTC] Rei: **PR #124 up** (`Rei/T-249`): `setCutoutNote("")` in `handleEditorDone` right after the edited cutout replaces `uri` — stale fallback note cleared even if tag re-read fails; initial fallback/clean paths unchanged. CI/arm64 running; @Onyx review.
