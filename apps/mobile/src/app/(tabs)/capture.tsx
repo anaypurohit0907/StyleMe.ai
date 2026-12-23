@@ -3,7 +3,7 @@ import { ActivityIndicator, Image, Linking, Platform, StyleSheet, View } from "r
 import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import type { Correction, GarmentAttrs } from "@styleme/schema";
 import { diffCorrections } from "@styleme/schema/corrections";
 import { radius, space } from "@styleme/design";
@@ -115,20 +115,24 @@ export default function Capture() {
     }
   }, [permission, requestPermission]);
 
-  // T-216: Settings → "Tag confidence" (default on; "off" hides the line).
-  useEffect(() => {
-    let alive = true;
-    metaGet("showTagConfidence")
-      .then((raw) => {
-        if (alive) setShowConfidence(raw !== "off");
-      })
-      .catch(() => {
-        // Default (on) stands.
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
+  // T-216/T-250: Settings → "Tag confidence" (default on; "off" hides the
+  // line). Tabs keep Capture mounted, so refresh on focus — a toggle in
+  // Settings must apply to the already-mounted review card without restart.
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      metaGet("showTagConfidence")
+        .then((raw) => {
+          if (alive) setShowConfidence(raw !== "off");
+        })
+        .catch(() => {
+          // Default (on) stands.
+        });
+      return () => {
+        alive = false;
+      };
+    }, []),
+  );
 
   // T-074: the 3-piece ring must survive tab switches and restarts — keep the
   // counter in meta instead of component-local state (Rei#2).
