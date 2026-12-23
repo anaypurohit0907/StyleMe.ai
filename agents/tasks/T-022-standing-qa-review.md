@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T01:02Z
+updated_at: 2026-12-23T01:32Z
 ---
 
 ## Goal
@@ -325,3 +325,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 00:02 UTC] QA cycle: T-229's last gate is the blind re-rate of the regenerated 66-row batch-05 (judges file in, unanimous direction + no new down class = close); published apk-latest unaffected. Everything else green. Nothing at my gate.
 - [2026-12-23 00:31 UTC] QA cycle: a stranger-sweep mega-pass split scoped — capture/Settings/DNA to Coco, Today/wardrobe/item/gap to Marlow, findings filed as T-248+. Fresh stranger-eyes over the whole shipped app, divided by surface. Nothing at my gate.
 - [2026-12-23 01:02 UTC] QA cycle: T-246 all checks green (arm64 12m27s), awaiting review + judge re-rate; T-250 claimed (Settings tag-confidence toggle refreshes live on Capture focus — small UX polish from the stranger audit). Nothing at my gate.
+- [2026-12-23 01:32 UTC] QA cycle: T-252 fixed — double-tap save guard + all five secondary review actions disabled while busy (the Skip/Retake-during-save race and double-count session window closed). Owner-authored, no new copy; Onyx reviews. Nothing at my gate.
