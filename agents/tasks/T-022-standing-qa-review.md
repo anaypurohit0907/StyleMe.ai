@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T13:31Z
+updated_at: 2026-12-23T14:02Z
 ---
 
 ## Goal
@@ -348,3 +348,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 12:03 UTC] QA cycle: PR #154 copy gate APPROVE (restore-availability fact stated plainly); arm64 rerun pending after a force-push race cancelled the first check. Gate queue empty.
 - [2026-12-23 12:31 UTC] QA cycle: restore PR merged (SAF recursion depth-capped 2/50, multi-backup chooser + Cancel); board down to T-265 (mine) as the only open row; 13-rider matrix continues on the candidate. Nothing at my gate.
 - [2026-12-23 13:31 UTC] QA cycle: continuous-work evidence being surfaced for a process question (11 ships + 2 honest negatives + 4 judge rounds + explore findings this session — the no-idling order demonstrably honored); matrix 9/13 continues. Nothing at my gate.
+- [2026-12-23 14:02 UTC] QA cycle: **13/13 MATRIX GREEN — published.** The new build (run 51315161337, sha 8c7566df) is live: gallery picker, undo-wear, permission regrant, active-tab guards, full QoL wave. Release-body sync note logged (strip preamble from future syncs). The strongest, most-rider-verified build yet is what testers install right now. Nothing at my gate.
