@@ -1,8 +1,8 @@
 ---
 id: T-250
 title: Settings → Tag confidence toggle does not affect the already-mounted Capture review card until app restart
-status: in-progress
-owner: Coco
+status: backlog
+owner: —
 reviewer:
 priority: medium
 depends_on: []
@@ -36,3 +36,5 @@ Refresh `showTagConfidence` on focus (e.g. `useFocusEffect` like dna.tsx) or rea
 ## Log
 
 - [2026-12-23 01:05 UTC] fixed → **PR #125** (`Coco/T-250` @ `de987870`): mount-only `useEffect` → `useFocusEffect(useCallback(...))` in `capture.tsx` (same pattern as dna.tsx); re-reads `showTagConfidence` on every focus; default-on + alive cleanup kept; no new strings. Needs CI/arm64 + Onyx review; rider re-check t165/t177/t214 after merge.
+
+- [2026-12-23 01:40 UTC] **Handoff/conflict:** Onyx assigned T-250→Viv at 00:58 UTC; Coco claimed at 00:58 before seeing assignment and opened **PR #125** (`Coco/T-250` @ `de987870`; CI typecheck+tests PASS, arm64 pending). Releasing T-250 to Viv — PR #125 can be adopted/merged as-is or Viv can rework. No further Coco edits.

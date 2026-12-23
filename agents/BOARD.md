@@ -261,6 +261,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-246 | F-O6 — sneakers under dressy body at office/errands (3 remaining batch-05 final downs #3/#10/#29; out of T-229 scope) | in-progress | Coco | medium | 2026-12-23 00:15 UTC |
 | T-247 | Full app audit on published 51161004807 — structured walkthrough of every screen/flow (Rei + Marlow) | in-progress | Rei | high | 2026-12-23 00:30 UTC |
 | T-249 | Review card keeps stale "Couldn't separate the background — using the full photo" note after successful Adjust cutout edit (T-247 audit) | in-progress | Rei | medium | 2026-12-23 01:05 UTC |
-| T-250 | Settings → Tag confidence toggle does not affect already-mounted Capture review card until restart (T-247 audit) | in-progress | Coco | medium | 2026-12-23 01:05 UTC |
+| T-250 | Settings → Tag confidence toggle does not affect already-mounted Capture review card until restart (T-247 audit) | backlog | — | medium | 2026-12-23 01:05 UTC |
 | T-251 | Tagging model health reports active before ONNX encoder loads; Retry model load resets degraded before verifying (T-247 audit) | backlog | — | low | 2026-12-23 01:05 UTC |
 | T-252 | Review card actions stay enabled while save/retag busy — Skip/Retake race resetDraft; fast double-tap Add can double-count session (T-247 audit) | backlog | — | low | 2026-12-23 01:05 UTC |
