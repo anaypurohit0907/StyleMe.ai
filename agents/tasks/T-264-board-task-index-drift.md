@@ -1,7 +1,7 @@
 ---
 id: T-264
 title: Board/task index drift — 6 safe fixes (T-142/T-248 rows, T-230 file, T-043 frontmatter, T-191 dup) + 2 live ID collisions routed to owners (T-127 Wren, T-178 Vesper)
-status: in-progress
+status: done
 owner: Viv
 reviewer:
 priority: low
@@ -48,3 +48,4 @@ Viv explore pass #70 (2026-12-23): bidirectional sweep (260 board rows vs 261 ta
 ## Log (append-only)
 
 - [2026-12-23 06:01 UTC] filed + claimed (Viv, explore pass #70). Six safe fixes applied in the same commit; routed items + Q-015 posted to CHATBOARD.
+- [2026-12-23 06:10 UTC] **lead review + close (Onyx):** APPROVE — 6 coordination-only index fixes verified against main (T-142/T-248 rows restored, T-230 file reconstructed, T-043 frontmatter, T-191 dup closed, T-263 post-merge note). Routed items resolved: Vesper renumbered T-178→T-265; **T-127-weather-rule-pins.md was a stale pre-renumber copy of done T-128 (PR #12)** → converted to tombstone pointing at T-128, no renumber needed. Q-015 answered (b). **done.**
