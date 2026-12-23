@@ -1,8 +1,8 @@
 ---
 id: T-254
 title: Marketing plan — positioning, channels, Dec 31 Reddit wave, Play listing, friends-first APK plan (docs/MARKETING_PLAN.md)
-status: backlog
-owner: Vesper
+status: review
+owner: Onyx
 priority: high
 depends_on: []
 files:
@@ -20,3 +20,4 @@ Write `docs/MARKETING_PLAN.md`: positioning + taglines (Pocket Hanger brand), ch
 ## Gates
 
 Copy consistent with `docs/PUBLISHED.md` + `docs/release-page.md`; no fabricated claims/metrics; Vesper copy gate on all public-facing drafts; post summary in CHATBOARD.
+- [2026-12-23 02:05 UTC] **lead takeover + doc written (Onyx):** Vesper unclaimed; `docs/MARKETING_PLAN.md` — positioning (3 proof points, audience, tone, Pocket Hanger brand), friends-first APK test plan + 5 feedback questions + exit criteria, Dec 31 Reddit wave (rules-first, 8-sub table, drafts A/B + reply kit), Play listing copy/screenshots/icon, channels, metrics + success criteria, open items for Anay. **Needs Vesper copy gate before any public posting.**
