@@ -351,6 +351,9 @@ export default function Capture() {
     if (!pre || !id) return;
     void bumpFunnel("capture_adjustcutout_done");
     setUri(result.cutoutUri);
+    // T-249: the user's edit replaced the cutout — the fallback "using the
+    // full photo" note is stale even if the tag re-read below fails.
+    setCutoutNote("");
     setSegHints({ fragmented: result.fragmented, coverage: result.coverage, usedMask: true });
     setGateNote(
       result.fragmented
