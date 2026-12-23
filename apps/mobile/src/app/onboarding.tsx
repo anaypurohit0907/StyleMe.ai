@@ -107,6 +107,7 @@ export default function Onboarding() {
             <TextInput
               value={name}
               onChangeText={setName}
+              maxLength={64}
               placeholder="What should I call you? — optional"
               placeholderTextColor={t.inkFaint}
               style={[s.input, { backgroundColor: t.surface, borderColor: t.line, color: t.ink }]}
@@ -115,6 +116,7 @@ export default function Onboarding() {
             <TextInput
               value={city}
               onChangeText={setCity}
+              maxLength={64}
               placeholder="City (for weather) — optional"
               placeholderTextColor={t.inkFaint}
               style={[s.input, { backgroundColor: t.surface, borderColor: t.line, color: t.ink }]}
@@ -122,6 +124,7 @@ export default function Onboarding() {
             <TextInput
               value={words}
               onChangeText={setWords}
+              maxLength={280}
               placeholder="Describe your style in your own words — optional"
               placeholderTextColor={t.inkFaint}
               style={[s.input, s.words, { backgroundColor: t.surface, borderColor: t.line, color: t.ink }]}
@@ -177,7 +180,9 @@ export default function Onboarding() {
         ) : (
           <Btn label="Start" onPress={finish} loading={saving} />
         )}
-        {step > 0 && <Btn label="Back" variant="ghost" onPress={() => setStep((x) => x - 1)} />}
+        {step > 0 && (
+          <Btn label="Back" variant="ghost" disabled={saving} onPress={() => setStep((x) => x - 1)} />
+        )}
       </Scroll>
     </Screen>
   );
