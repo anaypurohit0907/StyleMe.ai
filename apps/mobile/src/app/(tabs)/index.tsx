@@ -89,6 +89,9 @@ function parseLastPick(raw: string | null): LastPickRecord | null {
   }
 }
 
+/** T-278: pick-undo toast window (ms) — the streak celebration settles after it. */
+const UNDO_WINDOW_MS = 6000;
+
 /** Local day key — a pick is "today's" until the device date rolls over. */
 const dateKey = () => new Date().toDateString();
 
@@ -137,6 +140,10 @@ export default function Today() {
   const [reconnect, setReconnect] = useState(false);
   const reconnectDismissed = useRef(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // T-278: one-shot guard for the pick-undo (a double-tap on Undo must not
+  // run the reversal twice) + the delayed streak-celebration timer.
+  const pickUndoRef = useRef(false);
+  const celebrateTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const occasionInitialized = useRef(false);
 
   useEffect(() => {
@@ -249,6 +256,7 @@ export default function Today() {
   useEffect(() => {
     return () => {
       if (toastTimer.current) clearTimeout(toastTimer.current);
+      if (celebrateTimer.current) clearTimeout(celebrateTimer.current);
     };
   }, []);
 
@@ -394,14 +402,10 @@ export default function Today() {
       }
       // Confirmed: a short success haptic, not a celebration.
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      let nextStreak = { days: 0 };
       try {
-        const nextStreak = await getWearStreak();
+        nextStreak = await getWearStreak();
         setStreak(nextStreak);
-        // One tone-voiced milestone toast per streak per day, never on every pick.
-        if (await claimStreakCelebration(nextStreak.days)) {
-          await bumpFunnel("streak_milestone");
-          showToast(voice("streak", tone, "streak"));
-        }
       } catch (err) {
         logError("today", `streak update failed: ${errorText(err)}`);
       }
