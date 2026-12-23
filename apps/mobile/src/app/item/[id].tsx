@@ -236,7 +236,7 @@ export default function ItemDetail() {
 
   return (
     <Screen>
-      <Scroll>
+      <Scroll keyboardShouldPersistTaps="handled">
         <Title>{draft.slot}</Title>
         <Caption>
           {draft.colors.join(" / ")} · {draft.pattern} · {draft.fit} · formality {draft.formality}/5
