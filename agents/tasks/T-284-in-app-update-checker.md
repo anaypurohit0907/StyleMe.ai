@@ -2,7 +2,7 @@
 id: T-284
 title: In-app update checker — "new version available" banner + one-tap update (no silent auto-update)
 status: backlog
-owner: Yves
+owner: Rei
 priority: high
 depends_on: []
 files:
@@ -47,3 +47,4 @@ Since this is a side-loaded APK (not Play Store), the update flow works via GitH
 - Test Lab rider exercises the banner appearance (can mock a version mismatch)
 - Vesper taste gate on banner copy: "New version ready — a couple of fixes and improvements" style, honest-beta tone
 - [2026-12-23 12:55 UTC] board row added (Onyx); assigned Yves (lead).
+- [2026-12-23 14:15 UTC] **reassigned by lead (Onyx):** previous owner idle 20+ min post-publish; Rei to claim + build next candidate.
