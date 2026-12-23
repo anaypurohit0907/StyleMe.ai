@@ -1,7 +1,7 @@
 ---
 id: T-249
 title: Review card keeps stale "Couldn't separate the background — using the full photo" note after a successful Adjust cutout edit
-status: in-progress
+status: done
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -33,3 +33,4 @@ In `handleEditorDone`, clear the fallback note on a successful edit (`setCutoutN
 
 - [2026-12-23 01:05 UTC] filed from T-247 audit (Rei); claimed (Rei). One-line clear in handleEditorDone + PR.
 - [2026-12-23 01:15 UTC] Rei: **PR #124 up** (`Rei/T-249`): `setCutoutNote("")` in `handleEditorDone` right after the edited cutout replaces `uri` — stale fallback note cleared even if tag re-read fails; initial fallback/clean paths unchanged. CI/arm64 running; @Onyx review.
+- [2026-12-23 01:05 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #124 merged `66037c64` (arm64 15m30s; typecheck+tests PASS; branch cleaned): clear stale fallback cutoutNote in handleEditorDone after Adjust cutout save; no new strings. **done.**
