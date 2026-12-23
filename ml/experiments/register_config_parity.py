@@ -43,6 +43,10 @@ Remote CPU Colab only:
     colab new --session viv-t160-config-parity
     colab upload -s viv-t160-config-parity /tmp/opencode/t160_pack.tar /content/t160_pack.tar
     colab exec -s viv-t160-config-parity --file <this file (local path)> --env GH_TOKEN=$(gh auth token) --timeout 14400
+
+Artifact note: the 2x2 parity output was never persisted to
+`ml/artifacts/register_config_parity.json` (superseded by
+`ml/artifacts/register_baseline_check.json`, T-160 canonical). Do not regenerate.
 """
 from __future__ import annotations
 

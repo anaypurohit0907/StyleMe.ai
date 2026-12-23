@@ -71,7 +71,7 @@ npm run mobile:start
 
 ## Gotchas
 
-- **Vision assets: split tracked/bundled** — the small models + metadata are tracked in git (`slot_background_aug`, `subtype_mobilenet`, `u2netp` ONNX + json, probes/embeddings, taxonomy; `ml/artifacts/` + `ml/data/` stay ignored). The big **MobileCLIP encoder (`mobileclip_s1_image.onnx`, ~89MB) is NOT tracked** — it comes from the GitHub release bundle: `android.yml` curls `vision-v2` (101.7MB zip) into `apps/mobile/assets/vision/`. A clean checkout still needs that bundle for a working tagger; missing encoder = native build fine but ONNX tagging broken at runtime.
+- **Vision assets: split tracked/bundled** — the small models + metadata are tracked in git (12 files: the three MobileNet heads `slot_background_aug`, `slot_product_mobilenet`, `slot_worn_aug` + `subtype_mobilenet` ONNX+json, `u2netp.onnx`, `probes.json`, `prompt_embeddings.json`, `taxonomy.json`; `ml/artifacts/` + `ml/data/` stay ignored). The big **MobileCLIP encoder (`mobileclip_s1_image.onnx`, ~89MB) is NOT tracked** — it comes from the GitHub release bundle: `android.yml` curls `vision-v2` (101.7MB zip) into `apps/mobile/assets/vision/`. A clean checkout still needs that bundle for a working tagger; missing encoder = native build fine but ONNX tagging broken at runtime.
 - **Expo Go runs a deterministic mock tagger.** The real ONNX pipeline needs a dev/release build (`EXPO_PUBLIC_VISION=onnx`). Don't "fix" tagging observed in Expo Go.
 - **`apps/mobile/android/` + `ios/` are generated** by `expo prebuild` and ignored — configure via `app.json` + config plugins, never by hand.
 - `packages/engine/tests/uniqueness.property.test.ts` simulates 1,000 users over 40 days and takes ~20s alone — the engine suite is quiet that long by design, not hung.

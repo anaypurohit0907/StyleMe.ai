@@ -1,7 +1,9 @@
 /**
- * Pair-coherence head (T-095): a small logistic scorer over frozen
- * MobileCLIP-S1 garment embeddings, trained on DeepFashion2 co-worn pairs
- * (T-080: held-out AUC 0.982, n_val 4,811). Pure TS — the weights are
+ * Pair-coherence head (T-095/T-141): a small logistic scorer over frozen
+ * MobileCLIP-S1 garment embeddings. The baked weights are T-141's v5 union
+ * retrain on DeepFashion2 + T-104 flywheel pairs (street-val AUC 0.8825,
+ * DF2-val 0.9745; artifact 0.9849/0.8825); T-080's original DF2-only signal
+ * check was held-out AUC 0.982 (n_val 4,811). Pure TS — the weights are
  * baked in as constants, so the same score runs in the engine offline, in
  * the app, and in the worker with no ONNX runtime.
  *

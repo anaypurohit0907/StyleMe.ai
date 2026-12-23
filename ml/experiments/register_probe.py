@@ -61,8 +61,6 @@ MAX_NEGATIVES = 3000
 MAX_NEGATIVES_SHOE = 3000
 MAX_ROWS_SEEN = 120000
 SIZE = 256
-MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
-STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
 # --- D1 style register: retail style-facet vocab (Pod-2 axis #1). Ordered:
 # first match wins multi-label ties. Word boundaries (not substring) —

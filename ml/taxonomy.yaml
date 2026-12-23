@@ -10,7 +10,7 @@
 # No retraining required.
 
 palette:
-  # name: [R, G, B] — used by classical-CV color extraction (HSV->LAB->nearest anchor)
+  # name: [R, G, B] — nearest anchor by RGB squared distance from the center-region/mask-box median RGB (onnx-tagger.ts dominantColor + serve_tagger.py dominant_color; HSV only feeds the separate colorimetry consumer)
   black:  [24, 24, 24]
   white:  [250, 250, 248]
   cream:  [240, 230, 205]
