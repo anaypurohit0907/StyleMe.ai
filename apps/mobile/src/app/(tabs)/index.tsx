@@ -104,6 +104,12 @@ export default function Today() {
   // Sync claim for fast double-taps (render state commits are async): the
   // pick guard below reads this, not the state.
   const claimedRef = useRef<Set<string>>(new Set());
+  // T-274: monotonically increasing load request id — overlapping loads
+  // (rapid Shuffle / occasion switch / focus) ignore their writes + logs when
+  // a newer request has started. Plus a short reject-shuffle throttle so a
+  // rapid tap burst queues one learn event, not N.
+  const loadSeqRef = useRef(0);
+  const shuffleAtRef = useRef(0);
   const [streak, setStreak] = useState<WearStreak>({ days: 0 });
   const [seed, setSeed] = useState(0);
   const [name, setName] = useState<string | null>(null);
@@ -133,6 +139,8 @@ export default function Today() {
   }
 
   const load = useCallback(async () => {
+    const seq = ++loadSeqRef.current;
+    const stale = () => seq !== loadSeqRef.current;
     setLoading(true);
     setError(false);
     try {
@@ -141,6 +149,7 @@ export default function Today() {
       // claimedRef never empties while a same-day pick exists (no refocus-tap
       // double-record window). Clear only when there is no same-day record.
       const stored = parseLastPick(await metaGet("lastPick"));
+      if (stale()) return;
       if (stored && stored.date === dateKey()) {
         setPickedSigs(stored.sigs);
         setFirstPickSig(stored.firstSig);
@@ -151,10 +160,12 @@ export default function Today() {
         claimedRef.current = new Set();
       }
       const all = await listGarments();
+      if (stale()) return;
       const free = all.filter((g) => g.status === "available");
       setGarments(all);
       setAvailable(free);
       const w = await getWeather();
+      if (stale()) return;
       setWeather(w);
       const nowClock = currentClock(w);
       setClock(nowClock);
@@ -165,17 +176,25 @@ export default function Today() {
           await metaGet("occasionRecent"),
           await metaGet("occasionFreq"),
         );
+        if (stale()) return;
         setOccasionHistory(history);
         const storedOccasion = parseStoredOccasion(await metaGet("lastOccasion"));
+        if (stale()) return;
         const nextOccasion = storedOccasion ?? defaultOccasion(nowClock, history);
         occasionInitialized.current = true;
         if (nextOccasion !== occasion) setOccasion(nextOccasion);
       }
-      setName(await metaGet("name"));
+      const nextName = await metaGet("name");
+      if (stale()) return;
+      setName(nextName);
       setTarget(await sessionTargetOrNull());
       setStreak(await getWearStreak());
+      if (stale()) return;
       if (free.length >= 3) {
         const result = await recommendLocal(free, occasion, w, seed);
+        // T-274: a slower earlier request must never overwrite the latest
+        // outfits or log a duplicate suggestion.
+        if (stale()) return;
         // Keep the result even when a never-mix rule emptied it — the skip
         // line ("skipped rust + pink — you said never") must survive.
         const keep = result.outfits.length > 0 || result.skippedNeverMix.length > 0;
@@ -197,11 +216,12 @@ export default function Today() {
         setToday(null);
       }
     } catch {
+      if (stale()) return;
       setToday(null);
       // Engine/data failure is not "need more pieces" — say so honestly.
       setError(true);
     } finally {
-      setLoading(false);
+      if (!stale()) setLoading(false);
     }
   }, [occasion, seed]);
 
@@ -371,6 +391,11 @@ export default function Today() {
    * pickedId null (worker records the explore-state update), then reshuffle.
    */
   function rejectAndShuffle() {
+    // T-274: rapid taps on "None of these? Shuffle" must not queue one learn
+    // event per tap — throttle the rejection to one per 400ms.
+    const now = nowMs();
+    if (now - shuffleAtRef.current < 400) return;
+    shuffleAtRef.current = now;
     if (today) {
       // Learning loop: log exactly what was OFFERED. In depth mode that is
       // the one shown card — never the two unseen near-twins.
