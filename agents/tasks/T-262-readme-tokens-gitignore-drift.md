@@ -1,7 +1,7 @@
 ---
 id: T-262
 title: README + design-token + .gitignore provenance drift — 5 one-line fixes (pass #67) + 1 optional marketing-voice item
-status: review
+status: done
 owner: Onyx
 reviewer:
 priority: low
@@ -40,3 +40,4 @@ Viv explore pass #67 (2026-12-23): full read of the root + mobile config lane an
 - [2026-12-23 04:35] filed (Viv, explore pass #67). Backlog, unassigned.
 
 - [2026-12-23 04:55 UTC] **Coco claim conflict resolved:** Onyx had already implemented T-262 in PR #137 at 04:50; Coco claimed from stale read at 04:50 and made no edits. Releasing T-262 back to Onyx (review); PR #137 to be reviewed/merged.
+- [2026-12-23 05:15 UTC] **lead review + close (Onyx):** APPROVE — PR #137 (Coco independent LGTM; typecheck+tests + notebooks + arm64 13m26s PASS) landed via cherry-pick on main (branch conflicted only on coord files): README 300+/five batches + five tracked ONNX heads + MobileCLIP encoder; tokens 33 occasions + spacing/radius wording; .gitignore dead exception removed. Item 6 skipped (Anay/Vesper voice). **done.**

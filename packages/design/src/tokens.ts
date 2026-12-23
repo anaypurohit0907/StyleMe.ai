@@ -4,8 +4,8 @@
  * Rules this system enforces:
  *  - ONE accent color. Neutrals do the rest.
  *  - Two type sizes per screen, max (display + body).
- *  - 8pt spacing grid, no exceptions.
- *  - 16px radius, one corner language.
+ *  - 8pt spacing grid; xs 4 is reserved for tight chrome (no other exceptions).
+ *  - 16px primary radius, with small/large/pill steps (one corner language).
  *  - No gradients, no shadows on text, no decorative chrome.
  *  - Every screen: one primary action.
  */
@@ -295,7 +295,7 @@ export const type = {
 } as const;
 
 /**
- * T-217: label table keyed over the schema's 34 occasions. The inferred
+ * T-217: label table keyed over the schema's 33 occasions. The inferred
  * literal below is asserted against Record<Occasion, string> — a key that
  * exists in OCCASION_KEYS but is missing here is a COMPILE ERROR in this
  * package (before: the UI silently fell back to the raw key, e.g.
