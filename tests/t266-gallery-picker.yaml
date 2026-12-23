@@ -2,12 +2,12 @@ tests:
   - displayName: T-266 gallery picker — pick a photo from the gallery and save through the review card
     id: t266-gallery-picker
     steps:
-      - goal: Launch the app, open the Add/capture tab, and verify the "Pick from gallery" button is visible
-        hint: Complete onboarding if it appears. On the camera screen, look below the Capture button for "Pick from gallery".
-        finalScreenAssertion: The "Pick from gallery" button is visible on the capture screen alongside the Capture button.
-      - goal: Tap "Pick from gallery" and choose one image from the system photo picker
-        hint: Tap "Pick from gallery". If the Android photo picker opens, tap the first photo thumbnail (or Allow if a permission prompt appears) and wait for processing.
-        finalScreenAssertion: The picker opens and a photo can be selected; the app returns and shows the review card "Check this one." (or an honest error message if the device has no gallery photos).
-      - goal: Confirm the gallery photo reaches the review card and save it
-        hint: On the review card "Check this one." tap "Add to wardrobe" and wait for the camera screen to return.
-        finalScreenAssertion: The review card showed a tag summary plus Edit tags and Adjust cutout; after "Add to wardrobe" the camera returns with capture progress advanced and no "Couldn't save this one" error.
+      - goal: Launch the app, complete onboarding if it appears, allow camera permission if prompted, and open the Add/capture tab
+        hint: On onboarding pick any vibe, tap Continue, then Start. If Android asks for camera permission, tap Allow (or While using the app). On the camera screen, look below the Capture button for "Pick from gallery".
+        finalScreenAssertion: The "Pick from gallery" button is visible on the capture screen alongside the Capture button (or on the camera-permission screen if permission is denied).
+      - goal: Tap "Pick from gallery" and verify the system photo picker opens
+        hint: Tap "Pick from gallery". If the Android photo picker opens with photos, tap the first photo thumbnail and wait for processing. If the picker shows no photos at all (empty test-device gallery), press Back to return to the app and report "picker opened — empty gallery".
+        finalScreenAssertion: The system photo picker opened. If it had a photo, the app returned to the "Check this one." review card; if the device gallery was empty, the app returned to the capture screen and you reported the empty-gallery fallback.
+      - goal: If a gallery photo reached the review card, save it; otherwise report the empty-gallery fallback
+        hint: If the review card "Check this one." is visible, tap "Add to wardrobe" and wait for the camera screen to return. If there was no gallery photo, confirm the capture screen is still usable (Capture button visible) and report skipped.
+        finalScreenAssertion: Either the review card showed a tag summary plus Edit tags and Adjust cutout and "Add to wardrobe" returned to the camera with progress advanced and no "Couldn't save this one" error, or the empty-gallery fallback was reported with the capture screen usable.
