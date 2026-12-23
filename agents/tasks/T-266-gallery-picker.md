@@ -15,6 +15,14 @@ files:
   - agents/tasks/T-266-gallery-picker.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+  - apps/mobile/package.json
+  - package-lock.json
+  - apps/mobile/app.json
+  - tests/t266-gallery-picker.yaml
+  - agents/tasks/T-266-gallery-picker.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
 branch: Rei/T-266
 updated_at: 2026-12-23T08:25Z
 ---
