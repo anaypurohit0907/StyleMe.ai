@@ -1,7 +1,7 @@
 ---
 id: T-274-today-load-race.md
 title: Today rapid Shuffle / occasion switch race — overlapping async load() calls can land out of order; shuffle logs duplicate learn events
-status: backlog
+status: in-progress
 owner:
 reviewer: Onyx
 priority: medium
@@ -10,7 +10,7 @@ files:
   - apps/mobile/src/app/(tabs)/index.tsx
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
+branch: Yves/T-274
 updated_at: 2026-12-23T08:55Z
 ---
 
