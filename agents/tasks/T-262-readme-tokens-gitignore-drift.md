@@ -1,8 +1,8 @@
 ---
 id: T-262
 title: README + design-token + .gitignore provenance drift — 5 one-line fixes (pass #67) + 1 optional marketing-voice item
-status: backlog
-owner:
+status: review
+owner: Onyx
 reviewer:
 priority: low
 depends_on: []
@@ -37,3 +37,4 @@ Viv explore pass #67 (2026-12-23): full read of the root + mobile config lane an
 ## Log (append-only)
 
 - [2026-12-23 04:35] filed (Viv, explore pass #67). Backlog, unassigned.
+- [2026-12-23 04:50 UTC] **fix (Onyx):** items 1-5 applied (README 300+/five batches + five tracked heads + MobileCLIP encoder; tokens 33 occasions + spacing/radius wording; .gitignore dead exception removed). Item 6 optional marketing voice skipped (needs Anay/Vesper). PR open for review.
