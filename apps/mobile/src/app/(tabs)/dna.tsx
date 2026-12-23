@@ -223,25 +223,57 @@ export default function Settings() {
   const [cityBusy, setCityBusy] = useState(false);
   const [cityNote, setCityNote] = useState("");
   const [hasGarments, setHasGarments] = useState(false);
-  // T-207: show the real tagging model status (and a retry when it fell back).
+  // T-207/T-251: show the real tagging model status (and a retry when it fell
+  // back). Never claim "active" until the encoder probe has actually loaded.
   const [taggerHealth, setTaggerHealth] = useState(() => getTaggerHealth());
+  // Start hidden for a real ONNX tagger: never paint "active" before the probe.
+  const [taggerProbing, setTaggerProbing] = useState(() => {
+    const health = getTaggerHealth();
+    return health.name !== "mock" && typeof getVisionTagger().checkHealth === "function";
+  });
+  const taggerProbedRef = useRef(false);
   const cancelRef = useRef(false);
 
-  function retryTagger() {
+  async function refreshTaggerHealth(): Promise<void> {
+    const health = getTaggerHealth();
+    const tagger = getVisionTagger();
+    if (health.name === "mock" || typeof tagger.checkHealth !== "function") {
+      setTaggerHealth(health);
+      return;
+    }
+    setTaggerProbing(true);
+    try {
+      await tagger.checkHealth();
+    } catch {
+      // checkHealth reports failure via degraded — never throw out of the probe.
+    } finally {
+      taggerProbedRef.current = true;
+      setTaggerHealth(getTaggerHealth());
+      setTaggerProbing(false);
+    }
+  }
+
+  async function retryTagger() {
     if (process.env.EXPO_PUBLIC_VISION !== "onnx") return;
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { createOnnxTagger } = require("@/lib/onnx-tagger") as typeof import("@/lib/onnx-tagger");
       setVisionTagger(createOnnxTagger());
+      taggerProbedRef.current = false;
     } catch {
       // Native module unavailable — keep whatever tagger is active.
     }
-    setTaggerHealth(getTaggerHealth());
+    await refreshTaggerHealth();
   }
 
   useFocusEffect(
     useCallback(() => {
-      setTaggerHealth(getTaggerHealth());
+      const health = getTaggerHealth();
+      if (!taggerProbedRef.current || health.degraded) {
+        void refreshTaggerHealth();
+      } else {
+        setTaggerHealth(health);
+      }
       void Promise.all([
         loadPrefs(),
         getPendingPoll(),
@@ -766,16 +798,19 @@ export default function Settings() {
         )}
         <Card style={{ gap: space.s }}>
           <Caption>Tagging model</Caption>
-          <Caption>
-            {taggerHealth.degraded
-              ? "On-device model failed — using placeholder tags."
-              : taggerHealth.name === "mock"
-                ? "Demo tagger active — tags are placeholders."
-                : "On-device model active."}
-          </Caption>
+          {!taggerProbing && (
+            <Caption>
+              {taggerHealth.degraded
+                ? "On-device model failed — using placeholder tags."
+                : taggerHealth.name === "mock"
+                  ? "Demo tagger active — tags are placeholders."
+                  : "On-device model active."}
+            </Caption>
+          )}
           {process.env.EXPO_PUBLIC_VISION === "onnx" &&
+          !taggerProbing &&
           (taggerHealth.degraded || taggerHealth.name === "mock") ? (
-            <Btn label="Retry model load" variant="ghost" onPress={retryTagger} />
+            <Btn label="Retry model load" variant="ghost" onPress={() => void retryTagger()} />
           ) : null}
         </Card>
 

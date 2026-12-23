@@ -30,6 +30,8 @@ export interface VisionTagger {
   readonly name: string;
   /** T-207: true when the real model failed to load and tag() is on mock fallback. */
   readonly degraded?: boolean;
+  /** T-251: optional async probe — attempts the real model load and reports health. */
+  checkHealth?(): Promise<boolean>;
 }
 
 const SLOTS = ["top", "bottom", "dress", "shoes", "outerwear", "accessory"] as const;
@@ -123,6 +125,7 @@ function serializeTagger(inner: VisionTagger): VisionTagger {
             run(() => inner.tagWithConfidence!(uri)),
         }
       : {}),
+    ...(inner.checkHealth ? { checkHealth: () => inner.checkHealth!() } : {}),
   };
   Object.defineProperty(wrapped, "lastEmbedding", {
     get() {

@@ -541,6 +541,17 @@ class OnnxTagger implements VisionTagger {
   /** b64(raw LE float32) of the last tag() call's 512-d MobileCLIP embedding — T-095. */
   lastEmbedding: string | undefined;
 
+  /** T-251: probe the main encoder so health reflects a real load attempt.
+   * Never throws — a failed load sets `degraded` and returns false. */
+  async checkHealth(): Promise<boolean> {
+    try {
+      await this.load();
+      return !this.degraded;
+    } catch {
+      return false;
+    }
+  }
+
   private load(): Promise<import("onnxruntime-react-native").InferenceSession> {
     if (!this.session) {
       this.session = (async () => {
