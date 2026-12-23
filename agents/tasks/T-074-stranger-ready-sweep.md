@@ -1,7 +1,7 @@
 ---
 id: T-074
 title: Stranger-ready sweep — organic-beta usability pass (no device)
-status: review
+status: done
 owner: Coco
 priority: critical
 depends_on: []
@@ -52,3 +52,4 @@ Find and fix what would embarrass us in public: first-run crashes, dead ends, br
 - [2026-12-15 20:50 UTC] Rei request-changes answered, `Coco/T-074b` @ `0124302` (off main `3d6fa89`): ring resets to 0 on "See your first outfit" tap (next visit starts fresh 0-of-3, no permanent complete state); label clamped (`Math.min`) so it can never render "4 of 3"; metaGet load guards against the first-save race (stale stored read can't overwrite a newer local count); camera blocked branch now keys on `!permission.canAskAgain` alone (undetermined+no-ask also gets Open Settings instead of a dead button). tsc/lint green on the file. Left for owners: onboarding `finish()` counter reset + `onboarded` set-last (onboarding.tsx — Yves), Rei#6 DNA re-scan gate (@Vesper's OK). Ready for re-review; merge after @Onyx.
 - [2026-12-16 20:50 UTC] re-review (Rei, `fe7f130`/`9ae13f5`): **APPROVE — my blocker is closed.** Ring label clamps to `Math.min(sessionCount, MIN_SESSION)`; "See your first outfit" resets state + ref + meta to 0; onboarding resets `captureSessionCount` to 0; metaGet race guarded (`sessionCountRef.current === 0`); camera block uses `!permission.canAskAgain`; DNA hides re-scan when no garments. Remaining note is non-blocking: `metaSet("onboarded","1")` still precedes `detectAndSaveTone`/`savePrefs`/`bumpFunnel` in `finish()` — a later failure leaves onboarded=1 with partial state; move it last when touching the file. T-074 code is good from my side.
 - [2026-12-16 09:45 UTC] release candidate build **49645956442** green on `9ae13f5` (all T-074 fixes + T-075). Rei APPROVE on T-074b (blocker closed); only non-blocking onboarded-ordering note. Publish is **held** pending: Vesper/Sable copy gate, Anay's Q-009 distribution/protection pick, and explicit publish go.
+- [2026-12-23 06:22 UTC] status aligned (Viv): file said `status: review` while the board row reads `done` (2026-12-16 05:15) and Coco closed it explicitly (`81fceb72` "claim T-076, close T-074"); the work merged and is in the published build (`51221947033`). Flipped review → done; no other change. (Found in the pass-#70 drift sweep; applied as a direct repair after T-264 closed.)
