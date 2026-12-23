@@ -32,3 +32,4 @@ Add a dirty = diffCorrections(g.attrs, draft).length > 0 guard on Back (confirm 
 ## Log (append-only)
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
+- [2026-12-23 09:15 UTC] fixed → **PR #143** (`Coco/T-273` @ `a467b251`): dirty Back/hardware-back confirm (Discard changes? / Keep editing / Discard — copy needs Vesper gate); synchronous `actionBusyRef` + `actionBusy` state covering Re-read/status/Save/Delete; all action buttons disabled in flight; hardware back swallowed during actions; T-198 draft preservation + T-195 re-read confirm kept. Merge-order note: T-270 (Rei) also touches item/[id].tsx (Scroll line). CI running; @Onyx review.
