@@ -1,0 +1,44 @@
+{
+  "judge": "Rei",
+  "batch": 5,
+  "pack": "65-row T-246 regen (PR #123 / Coco/T-246, all wave rules + F-O6 sneaker gate)",
+  "thumbsDown": [
+    30,
+    59,
+    61,
+    63
+  ],
+  "borderline": [
+    7,
+    13,
+    15,
+    18,
+    24,
+    29,
+    31,
+    32,
+    39,
+    50,
+    51,
+    52
+  ],
+  "reasons": {
+    "7": "f4 silk blouse + f3 sneakers at date 26\u00b0 \u2014 F-O6 edge (sneakers under dressy top)",
+    "13": "least-bad office 30\u00b0 knit + velvet trousers + leather sandals \u2014 knit/sandal season mix (coherence)",
+    "15": "least-bad office 30\u00b0 knit sweater + jeans + leather sandals \u2014 knit with sandals incoherent (coherence)",
+    "18": "least-bad date 26\u00b0 knit + suede skirt + sandals \u2014 knit/sandal season mix (coherence)",
+    "24": "jeans + denim jacket + suede bag at beach 16\u00b0 \u2014 suede/denim at beach",
+    "29": "cotton tee + lace skirt + sneakers + hat at casual 10\u00b0 \u2014 short sleeves/lace at 10\u00b0",
+    "30": "pink silk dress + tan sandals + hat at casual 10\u00b0 \u2014 sandals/silk at 10\u00b0 cold mismatch (F-P2 class)",
+    "31": "cotton tee + cotton shorts + sneakers + hat at casual 10\u00b0 \u2014 shorts at 10\u00b0",
+    "32": "pink silk dress + white sneakers at date 26\u00b0 \u2014 sneakers under silk dress (date-tolerant but borderline)",
+    "39": "linen shorts + sandals at gym 30\u00b0 \u2014 sandals at gym",
+    "50": "least-bad gym 30\u00b0 tee + jeans + leather boots + knit scarf \u2014 scarf with tee incoherent (coherence)",
+    "51": "least-bad gym 30\u00b0 tee + suede skirt + leather boots + knit scarf \u2014 scarf with tee incoherent (coherence)",
+    "52": "least-bad gym 30\u00b0 tee + suede skirt + black boots + knit scarf \u2014 scarf with tee incoherent (coherence)",
+    "59": "red f3 shoes over green bottom + white top (least-bad) \u2014 F-O4 red-shoe pop over cool green base",
+    "61": "pink top + green bottom + white shoes (least-bad) \u2014 F-O4 loud pink+green complements",
+    "63": "teal top + red bottom + black shoes (least-bad) \u2014 F-O4 loud teal/red complement"
+  },
+  "notes": "Re-rate on PR #123's 65-row regen (post T-226/F-P2..F-P8/F-P5/F-P6 + T-246 subtype-only sneaker gate). Wave classes hold: office-30\u00b0 clean rows are light fabrics, cold-snap/Textured office-30\u00b0 rows are least-bad, indoor hats gone, navy+black dress row gone, sneakers-under-dressy office/errands clean rows gone. Remaining downs are the persistent sparse F-O4 clash probes (59/61/63, least-bad coherence) + one cold mismatch (30 sandals/silk at 10\u00b0; sandals have no fabric read so coldFabricMismatch's zero-shot material path doesn't catch material=medium). Borderlines are F-O6 edges, knit+sandal least-bad coherence, and cold-weather light layers (29/31)."
+}
