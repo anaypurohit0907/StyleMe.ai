@@ -31,3 +31,4 @@ Offset the Toast above the tab bar/safe area (use useSafeAreaInsets + dark-mode 
 ## Log (append-only)
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
+- [2026-12-23 09:32 UTC] fixed → **PR #146** (`Coco/T-275` @ `d2e54980`): `Toast` in `why-panel.tsx` reads `useTheme()` + `useSafeAreaInsets()`; bottom offset `space.l + (isDark ? 64 + insets.bottom : 0)`, lifting it above the absolute glass tab bar only in dark mode; light mode unchanged; no copy/strings. CI running; @Onyx review.
