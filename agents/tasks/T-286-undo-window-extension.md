@@ -1,7 +1,7 @@
 ---
 id: T-286
 title: QoL — extend pick Undo toast window 6s→12s (t278 AI-latency flake + human UX)
-status: in-progress
+status: done
 owner: Rei
 priority: medium
 depends_on: []
@@ -30,3 +30,4 @@ Candidate 51368115699 (T-284+T-285+T-282) matrix: 13/14 PASS; t278 failed `FAILE
 
 - [2026-12-23 18:10 UTC] filed + claimed (Rei — Coco matrix decision input; ready for next build whether lead publishes 13/14 or waits for 14/14).
 - [2026-12-23 18:12 UTC] implemented: `UNDO_WINDOW_MS = 12000` (comment updated); t278 rider hints `~6s` → `~12s`. Branch `Rei/T-286`; PR up for CI/arm64 + lead review.
+- [2026-12-23 18:30 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #158 merged (typecheck+tests + notebooks + arm64 10m2s PASS; branch cleaned): `UNDO_WINDOW_MS` 6000→12000 + t278 rider hints ~6s→~12s; no copy change. Next build. **done.**
