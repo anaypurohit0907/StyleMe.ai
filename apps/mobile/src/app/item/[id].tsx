@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Image, StyleSheet, TextInput, View } from "react-native";
+import { BackHandler, Image, StyleSheet, TextInput, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { Garment, GarmentAttrs, GarmentStatus } from "@styleme/schema";
@@ -45,6 +45,11 @@ export default function ItemDetail() {
   const [loadFailed, setLoadFailed] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [confirmingReread, setConfirmingReread] = useState(false);
+  // T-273: one synchronous guard for every async action on this screen —
+  // rapid taps must never double-enqueue laundry/wear or race Save/Delete.
+  const [actionBusy, setActionBusy] = useState(false);
+  const actionBusyRef = useRef(false);
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false);
 
   useEffect(
     () => () => {
@@ -80,6 +85,43 @@ export default function ItemDetail() {
     }, [load]),
   );
 
+  const dirty = !!g && !!draft && diffCorrections(g.attrs, draft).length > 0;
+
+  // T-273: hardware back gets the same unsaved-edit guard as the Back button;
+  // while an action is in flight, swallow back so writes can't be orphaned.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (actionBusyRef.current) return true;
+      if (dirty) {
+        setConfirmingDiscard(true);
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [dirty]);
+
+  function beginAction(): boolean {
+    if (actionBusyRef.current) return false;
+    actionBusyRef.current = true;
+    setActionBusy(true);
+    return true;
+  }
+
+  function endAction() {
+    actionBusyRef.current = false;
+    setActionBusy(false);
+  }
+
+  function requestBack() {
+    if (actionBusyRef.current) return;
+    if (dirty) {
+      setConfirmingDiscard(true);
+      return;
+    }
+    router.back();
+  }
+
   /**
    * T-175: Re-read this piece's photo — refreshes the on-device tag read
    * (slot/pattern/fit/formality/material) and persists the embedding so
@@ -88,7 +130,7 @@ export default function ItemDetail() {
    * tags verbatim.
    */
   async function rereadPhoto() {
-    if (!g) return;
+    if (!g || !beginAction()) return;
     setRetagging(true);
     setSaveError("");
     try {
@@ -102,12 +144,14 @@ export default function ItemDetail() {
       setSaveError("Couldn't re-read this piece — try again.");
     } finally {
       setRetagging(false);
+      endAction();
     }
   }
 
   /** T-195: Re-read replaces the draft with the fresh DB read; guard unsaved edits. */
   function onRereadPress() {
-    if (g && draft && diffCorrections(g.attrs, draft).length > 0) {
+    if (actionBusyRef.current) return;
+    if (dirty) {
       setConfirmingReread(true);
       return;
     }
@@ -115,7 +159,7 @@ export default function ItemDetail() {
   }
 
   async function setStatus(status: GarmentStatus, laundry?: "in_wash" | "washed") {
-    if (!id) return;
+    if (!id || !beginAction()) return;
     setSaveError("");
     try {
       await setGarmentStatus([id], status);
@@ -132,38 +176,39 @@ export default function ItemDetail() {
           ts: nowMs(),
         });
       }
+      // T-076: say what happened — the rested-days number comes from the real
+      // lastWornAt, never invented; without a date the line stays plain.
+      if (laundry === "washed") {
+        const days = g?.lastWornAt
+          ? Math.max(1, Math.round((nowMs() - g.lastWornAt) / 86_400_000))
+          : null;
+        setStatusNote(
+          days !== null
+            ? voice("narrate_wash_back", tone, id).replace("{d}", String(days))
+            : voice("narrate_wash_back_plain", tone, id),
+        );
+      } else if (laundry === "in_wash") {
+        setStatusNote(voice("narrate_wash_sent", tone, id));
+      }
+      if (statusNoteTimer.current) clearTimeout(statusNoteTimer.current);
+      statusNoteTimer.current = setTimeout(() => setStatusNote(null), 3000);
+      // "Washed it" / "back in the closet" is a small win — mark it with the
+      // success haptic.
+      if (status === "available") {
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      }
+      // T-198: keep the in-progress draft — status never touches attrs.
+      await load(true);
     } catch {
       // T-120: never a dead button / unhandled rejection on a local write fail.
       setSaveError("Couldn't update this piece — try again.");
-      return;
+    } finally {
+      endAction();
     }
-    // T-076: say what happened — the rested-days number comes from the real
-    // lastWornAt, never invented; without a date the line stays plain.
-    if (laundry === "washed") {
-      const days = g?.lastWornAt
-        ? Math.max(1, Math.round((nowMs() - g.lastWornAt) / 86_400_000))
-        : null;
-      setStatusNote(
-        days !== null
-          ? voice("narrate_wash_back", tone, id).replace("{d}", String(days))
-          : voice("narrate_wash_back_plain", tone, id),
-      );
-    } else if (laundry === "in_wash") {
-      setStatusNote(voice("narrate_wash_sent", tone, id));
-    }
-    if (statusNoteTimer.current) clearTimeout(statusNoteTimer.current);
-    statusNoteTimer.current = setTimeout(() => setStatusNote(null), 3000);
-    // "Washed it" / "back in the closet" is a small win — mark it with the
-    // success haptic.
-    if (status === "available") {
-      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    }
-    // T-198: keep the in-progress draft — status never touches attrs.
-    await load(true);
   }
 
   async function remove() {
-    if (!id) return;
+    if (!id || !beginAction()) return;
     setConfirmingDelete(false);
     try {
       await deleteGarment(id);
@@ -173,11 +218,13 @@ export default function ItemDetail() {
       router.back();
     } catch {
       setSaveError("Couldn't delete this piece — try again.");
+    } finally {
+      endAction();
     }
   }
 
   async function saveTags() {
-    if (!g || !draft) return;
+    if (!g || !draft || !beginAction()) return;
     setSaving(true);
     setSaveError("");
     try {
@@ -209,6 +256,7 @@ export default function ItemDetail() {
       setSaveError("Couldn't save these tags — try again. Nothing leaves this phone.");
     } finally {
       setSaving(false);
+      endAction();
     }
   }
 
@@ -262,7 +310,7 @@ export default function ItemDetail() {
             full editor stack) so it is discoverable without scrolling past
             55 controls; hidden when the photo is gone. */}
         {g.photoRef ? (
-          <Btn label="Re-read photo" variant="ghost" onPress={onRereadPress} loading={retagging} />
+          <Btn label="Re-read photo" variant="ghost" onPress={onRereadPress} loading={retagging} disabled={actionBusy} />
         ) : null}
 
         <Card style={{ gap: space.s }}>
@@ -306,28 +354,30 @@ export default function ItemDetail() {
             <Caption>{saveError}</Caption>
           </Card>
         ) : null}
-        <Btn label="Save tags" onPress={() => void saveTags()} loading={saving} />
+        <Btn label="Save tags" onPress={() => void saveTags()} loading={saving} disabled={actionBusy} />
 
         {g.status === "in_wash" ? (
           <Btn
             label="I washed it — back in rotation"
             onPress={() => void setStatus("available", "washed")}
+            disabled={actionBusy}
           />
         ) : g.status === "in_use" ? (
-          <Btn label="Back in the closet" onPress={() => void setStatus("available")} />
+          <Btn label="Back in the closet" onPress={() => void setStatus("available")} disabled={actionBusy} />
         ) : (
           <>
-            <Btn label="Wearing it today" variant="ghost" onPress={() => void setStatus("in_use")} />
+            <Btn label="Wearing it today" variant="ghost" onPress={() => void setStatus("in_use")} disabled={actionBusy} />
             <Btn
               label="Send to laundry"
               variant="ghost"
               onPress={() => void setStatus("in_wash", "in_wash")}
+              disabled={actionBusy}
             />
           </>
         )}
         {statusNote ? <Caption>{statusNote}</Caption> : null}
-        <Btn label="Delete piece" variant="danger" onPress={() => setConfirmingDelete(true)} />
-        <Btn label="Back" variant="ghost" onPress={() => router.back()} />
+        <Btn label="Delete piece" variant="danger" onPress={() => setConfirmingDelete(true)} disabled={actionBusy} />
+        <Btn label="Back" variant="ghost" onPress={requestBack} disabled={actionBusy} />
       </Scroll>
       <Confirm
         visible={confirmingDelete}
@@ -349,6 +399,19 @@ export default function ItemDetail() {
           void rereadPhoto();
         }}
         onCancel={() => setConfirmingReread(false)}
+      />
+      <Confirm
+        visible={confirmingDiscard}
+        title="Discard changes?"
+        body="Your edits to this piece haven't been saved."
+        confirmLabel="Discard"
+        cancelLabel="Keep editing"
+        danger
+        onConfirm={() => {
+          setConfirmingDiscard(false);
+          router.back();
+        }}
+        onCancel={() => setConfirmingDiscard(false)}
       />
     </Screen>
   );
