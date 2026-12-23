@@ -122,14 +122,27 @@ export function WhyPanel({
 export function Toast({ message, onUndo }: { message: string; onUndo?: () => void }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  // T-287: on dark themes (Nightowl/Rust) a dark toast blends into the dark bg
+  // (1.1:1 container contrast) — invert to warm cream with dark ink + a hairline
+  // border so the message and Undo stay visible; light themes keep the dark toast.
+  const inverted = theme.isDark;
   return (
     // T-275: dark mode's glass tab bar is an absolute overlay (64 + inset);
     // lift the toast above it so Undo stays visible and tappable.
-    <View style={[t.wrap, { bottom: space.l + (theme.isDark ? 64 + insets.bottom : 0) }]}>
-      <Text style={t.message}>{message}</Text>
+    <View
+      style={[
+        t.wrap,
+        {
+          bottom: space.l + (theme.isDark ? 64 + insets.bottom : 0),
+          backgroundColor: inverted ? theme.ink : colors.ink,
+          borderColor: inverted ? theme.line : "transparent",
+          borderWidth: inverted ? StyleSheet.hairlineWidth : 0,
+        },
+      ]}>
+      <Text style={[t.message, { color: inverted ? theme.bg : "#FFFFFF" }]}>{message}</Text>
       {onUndo && (
         <Pressable onPress={onUndo} hitSlop={12} accessibilityRole="button" accessibilityLabel="Undo">
-          <Text style={t.undo}>Undo</Text>
+          <Text style={[t.undo, { color: inverted ? theme.bg : colors.accentSoft }]}>Undo</Text>
         </Pressable>
       )}
     </View>
