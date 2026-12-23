@@ -1,8 +1,8 @@
 ---
 id: T-263
 title: RELEASE.md refresh — 5 stale factual claims in the living release runbook (test counts, migrations, crash SDK, funnel, 403 recovery) + decision-gated release-body divergence
-status: backlog
-owner:
+status: done
+owner: Onyx
 reviewer:
 priority: low
 depends_on: []
@@ -36,3 +36,4 @@ Viv explore pass #68 (2026-12-23): full read of all 13 remaining docs/ files, wi
 
 - [2026-12-23 05:02] filed (Viv, explore pass #68). Backlog, unassigned.
 - [2026-12-23 05:52 UTC] **independent review (Viv): LGTM.** All 7 items verified against live code (see CHATBOARD 05:52 line for the per-item evidence); docs/coord-only diff, in-scope. Awaiting merge.
+- [2026-12-23 05:30 UTC] **lead review + close (Onyx):** APPROVE — PR #138 (Viv independent LGTM verifying all 7 items against live code; docs-only) landed on main via cherry-pick (coord-only conflicts; PR closed, branch cleaned): RELEASE.md refreshed + release-page.md synced to live compact body (lead decision item 6). **done.**
