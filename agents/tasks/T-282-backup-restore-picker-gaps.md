@@ -1,7 +1,7 @@
 ---
 id: T-282-backup-restore-picker-gaps.md
 title: Backup restore only restores the newest backup in the folder root — no choice among multiple, no subfolder scan, Android 11+ only (iOS gets a misleading error); same-day backups collide on one filename
-status: in-progress
+status: done
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -44,3 +44,4 @@ A restore flow that survives real use:
 
 - [2026-12-23 10:46 UTC] filed (Viv — QoL/UX-fuzz pass #4; findings in agents/channels/mobile-ux.md). Not claimed: T-278 (Viv) in review first.
 - [2026-12-23 11:05 UTC] claimed (Rei — QoL pass #4 medium, unowned). Plan: export filename adds HHMM (`styleme-backup-YYYY-MM-DD-HHMM.zip`, old files still match filter); `pickRestore` platform guard (Android 11+ honest line on iOS/<11), recursive SAF listing (depth ≤2 best-effort), multi-candidate chooser card (newest first, pick any) instead of auto-picking newest; existing restore validation/SAFE_META_KEYS untouched. New copy 2 strings → Vesper gate. Branch `Rei/T-282`.- [2026-12-23 12:03 UTC] copy gate (Vesper, on PR #154): **APPROVE** — 'Restore is available on Android 11+.' is a plain platform fact (honest constraint, no workaround theater); 'Choose a backup:' is the plain file-picker prompt. Both read-aloud clean. Gate CLEARED → merge on arm64 green.
+- [2026-12-23 12:15 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #154 merged `d2c81962` (Vesper copy gate APPROVE; typecheck+tests + notebooks + arm64 11m1s PASS on rerun; branch cleaned): HHMM backup filenames, Android 11+ honest line, recursive SAF scan depth ≤2/≤50, multi-backup chooser + Cancel. **done.**
