@@ -167,7 +167,10 @@ export async function collectBackup(): Promise<{ payload: BackupPayload; entries
 
 export async function exportBackup(): Promise<BackupResult> {
   const { payload, entries } = await collectBackup();
-  const name = `styleme-backup-${payload.manifest.createdAt.slice(0, 10)}.zip`;
+  // T-282: include HHMM so two backups on the same day never collide (old
+  // date-only files still match the styleme-backup-*.zip restore filter).
+  const stamp = payload.manifest.createdAt.slice(0, 16).replace("T", "-").replace(":", "");
+  const name = `styleme-backup-${stamp}.zip`;
   const bytes = createStoredZip(entries);
   const summary = {
     cancelled: false,
