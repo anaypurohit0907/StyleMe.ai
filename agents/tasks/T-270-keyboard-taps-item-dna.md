@@ -1,8 +1,8 @@
 ---
 id: T-270
 title: Keyboard two-tap papercut — item sheet + DNA city inputs sit in Scroll without keyboardShouldPersistTaps
-status: backlog
-owner: —
+status: in-progress
+owner: Rei
 reviewer: Onyx
 priority: low
 depends_on: []
@@ -23,3 +23,4 @@ any chip while the keyboard is open only dismisses the keyboard (button needs
 a second tap). onboarding.tsx and subtype-picker.tsx already pass
 `keyboardShouldPersistTaps="handled"` (T-074) — do the same on these two
 Scrolls.
+- [2026-12-23 08:50 UTC] claimed (Rei — UX fuzz pass #1, low). Add `keyboardShouldPersistTaps="handled"` to `Scroll` in `item/[id].tsx` + `dna.tsx` (matches onboarding/subtype-picker T-074 pattern). Branch `Rei/T-270`.
