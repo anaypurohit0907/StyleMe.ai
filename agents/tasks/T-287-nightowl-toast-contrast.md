@@ -1,7 +1,7 @@
 ---
 id: T-287
 title: Nightowl toast contrast — Toast hardcoded dark bg #141414 on Nightowl bg #0F0D0A (1.1:1); invert to cream on dark themes + relax t278 toast assertions
-status: review
+status: done
 owner: Onyx
 reviewer: Rei / Vesper (visual look)
 priority: high
@@ -28,3 +28,4 @@ Rei t278 failure-pattern diagnosis: all 4 t278 FAILED_AI_STEP runs (`51393169614
 ## Gates
 
 CI + arm64; rebuild next candidate → rerun t278 (expect PASS with visible cream toast) + matrix → publish polish build.
+- [2026-12-23 20:00 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #159 merged `01a2d8ea` (Rei code LGTM; typecheck+tests + notebooks + arm64 PASS; branch cleaned): Toast inverts on dark themes to cream bg + dark ink + hairline border (Nightowl/Rust/surprise-dark); light keeps dark toast; t278 rider relaxed to durable proof. **done.**
