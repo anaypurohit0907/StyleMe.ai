@@ -1,0 +1,25 @@
+---
+id: T-269
+title: Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once
+status: backlog
+owner: —
+reviewer: Onyx
+priority: medium
+depends_on: []
+files:
+  - apps/mobile/src/app/(tabs)/wardrobe.tsx
+  - agents/tasks/T-269-wardrobe-scrollview-200-items.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-12-23T08:20Z
+---
+
+## Why (UX fuzz pass #1, Yves)
+
+`wardrobe.tsx` renders `<Scroll>{shown.map((g, i) => <Tile …>)}</Scroll>` —
+ScrollView mounts ALL tiles (each an Animated.View with FadeInDown entering +
+Image) at once. At the 60+ onboarding target and the 200-item stress case
+(Anay's UX-fuzzing list) that is hundreds of live images + animation nodes →
+scroll jank and memory pressure. Fix: FlatList (numColumns=2) or windowed
+rendering; keep the existing grid styling / press feedback / reduced-motion
+entering on first view only.
