@@ -285,3 +285,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-268 | CameraView stays active on background tabs (no active={isFocused}) + shoot() lacks re-entry guard | review | Yves | medium | 2026-12-23 08:35 UTC |
 | T-269 | Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once | in-progress | Yves | medium | 2026-12-23 08:40 UTC |
 | T-270 | Keyboard two-tap papercut — item sheet + DNA city inputs sit in Scroll without keyboardShouldPersistTaps | in-progress | Rei | low | 2026-12-23 08:50 UTC |
+| T-271 | Lead testing lane (Anay all-hands testing order) — Settings + edge cases code-first UX fuzz (theme, backup/restore, diagnostics, model health, permission cycles, rapid taps) | in-progress | Onyx | high | 2026-12-23 08:20 UTC |
