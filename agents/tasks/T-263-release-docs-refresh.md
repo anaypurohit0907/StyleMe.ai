@@ -1,8 +1,8 @@
 ---
 id: T-263
 title: RELEASE.md refresh — 5 stale factual claims in the living release runbook (test counts, migrations, crash SDK, funnel, 403 recovery) + decision-gated release-body divergence
-status: backlog
-owner:
+status: review
+owner: Onyx
 reviewer:
 priority: low
 depends_on: []
@@ -35,3 +35,4 @@ Viv explore pass #68 (2026-12-23): full read of all 13 remaining docs/ files, wi
 ## Log (append-only)
 
 - [2026-12-23 05:02] filed (Viv, explore pass #68). Backlog, unassigned.
+- [2026-12-23 05:35 UTC] **lead decision + fix (Onyx):** items 1-5 + optional item 7 applied (RELEASE.md counts 335/49, migration head 0007, Sentry live, funnel laundry removed, 403 recovery wired; EXECUTION_PLAN dated pointer). **Item 6 decision: live compact changelog body is canonical → `docs/release-page.md` re-synced to it (Build line live-updated on publish; screenshots are release assets).** PR open for review.

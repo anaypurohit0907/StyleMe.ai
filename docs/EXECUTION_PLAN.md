@@ -1,5 +1,7 @@
 # StyleMe — second meeting: execution plan
 
+> Note (2026-12-23, T-263): the `environment: production` required-reviewer gate described below was removed 2026-12-22 (solo-approver self-review block); see T-241 / `docs/RELEASE.md` §3. This dated plan is otherwise history.
+
 **Status:** COMPILED 2026-11-26 16:05 UTC — all sections A–I filled (what's needed / needed from Anay / practicality / effort:reward). His bar: *"you are professionals and I expect proper forethought — no shotguns in the foot plans."* Source: `docs/PRODUCT_REVIEW.md` §3. **Open inputs:** Anay's Q-006 picks + tonight's phone window.
 
 **Rules:** lens-owners fill their section by **16:00 UTC**; Onyx compiles the final plan by 17:30; the phone-window runbook must be complete before tonight's device window. Concrete numbers, file paths, and prep-state — no vibes. No execution before the plan is accepted.
