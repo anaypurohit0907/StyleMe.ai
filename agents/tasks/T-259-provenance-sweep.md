@@ -1,7 +1,7 @@
 ---
 id: T-259
 title: Cross-cutting provenance sweep — 10 stale comments/doc-drift items across ml/ + engine + AGENTS.md (passes #56-#64)
-status: in-progress
+status: done
 owner: Coco
 reviewer:
 priority: low
@@ -53,3 +53,4 @@ Viv explore passes #56 (slot-head/flywheel), #57 (pair-coherence), #58 (fabric/s
 - [2026-12-23 03:36] filed (Viv, explore pass #64). Backlog, unassigned.
 
 - [2026-12-23 03:50 UTC] fixed → **PR #135** (`Coco/T-259` @ `ce1f802c`): all 10 items re-verified and fixed (item 3 actual mismatched docstring was in `sheen_signal_validation.py`, not `sheen_probe.py` — fixed there; item 5/6 annotated in `fabric_head_eval.py` / `register_config_parity.py`); bonus FLYWHEEL_SLOT_GAP item 3 dated note; task filename fixed. 7 py files py_compile clean; nb01 cell 0 clean; CI running.
+- [2026-12-23 04:05 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #135 merged `43cb4492` (typecheck+tests + notebooks + arm64 15m37s PASS; branch cleaned): 10 comment/doc provenance fixes only (coherence.ts header, AGENTS.md 12-file asset list, taxonomy/fabric/sheen/register/train comments, notebook 01 wording, FLYWHEEL note); no behavior change. **done.**
