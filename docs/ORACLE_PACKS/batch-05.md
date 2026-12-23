@@ -61,7 +61,7 @@ _Light fabrics for hot days — linen, chiffon, lace, silk; sandal, shorts, dres
 | 38 | gym 30° | 🟨 cream top·f2 (t-shirt) [cotton]; 🟨 cream bottom·f2 (shorts) [linen]; ⬜ white shoes·f2 (sneakers); 🟨 cream accessory·f2 (hat) [cotton] |
 | 39 | gym 30° | 🟨 cream top·f2 (t-shirt) [cotton]; 🟨 cream bottom·f2 (shorts) [linen]; 🟫 tan shoes·f2 (sandals); 🟨 cream accessory·f2 (hat) [cotton] |
 | 40 | beach 16° | 🟨 cream dress·f2 (dress) [linen]; ⬜ white shoes·f2 (sneakers); 🟨 cream accessory·f2 (hat) [cotton] |
-| 41 | office 2° · least-bad | 🟨 cream top·f2 (t-shirt) [cotton]; ⬜ white bottom·f2 (skirt) [lace]; ⬜ white shoes·f2 (sneakers) |
+| 41 | office 2° · least-bad | 🟨 cream top·f2 (t-shirt) [cotton]; ⬜ white bottom·f2 (skirt) [lace]; 🟫 tan shoes·f2 (sandals) |
 
 ## Cold snap
 _Heavy layers — wool coat, leather jacket, knit, boot, jeans for the coldest contexts._

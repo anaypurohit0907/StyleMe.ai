@@ -890,18 +890,16 @@ function navyBlackMismatch(items: Garment[]): boolean {
 /** T-246 F-O6: sneakers under a dressy body at office/errands — a clean
  * preferred pick only when the body is casual (bodyAvg ≤3, no dress f3+).
  * Sneakers are typed by v2 subtype (`sneakers` / `running shoes`); legacy
- * subtype-less rows fall back to formality ≤2. Casual/athleisure/casual-friday
- * (casual family), travel/airport, gym and beach are untouched. */
+ * subtype-less rows are left alone (no reliable sneaker signal). Casual/
+ * athleisure/casual-friday (casual family), travel/airport, gym and beach
+ * are untouched. */
 const SNEAKER_SUBTYPES = new Set(["sneakers", "running shoes"]);
 function sneakerDressyMismatch(items: Garment[], occasion: Occasion): boolean {
   const family = occasionFamily(occasion);
   if (family !== "office" && occasion !== "errands") return false;
   const shoes = items.find((g) => g.attrs.slot === "shoes");
-  if (!shoes) return false;
-  const isSneaker = shoes.attrs.subtype
-    ? SNEAKER_SUBTYPES.has(shoes.attrs.subtype)
-    : shoes.attrs.formality <= 2;
-  if (!isSneaker) return false;
+  if (!shoes || !shoes.attrs.subtype) return false;
+  if (!SNEAKER_SUBTYPES.has(shoes.attrs.subtype)) return false;
   const body = items.filter(
     (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
   );

@@ -84,12 +84,12 @@ describe("T-246 F-O6 sneakers under dressy body at office/errands", () => {
     });
     expect(res.outfits.length).toBeGreaterThan(0);
     expect(res.meta.leastBadFallback).toBe(true);
-    expect(res.outfits[0]!.reasons.map((r) => r.text).join(" ")).toContain("sneakers drag a dressy body down");
+    expect(occasionTastePenalty(items, "office", 22).notes).toContain("sneakers drag a dressy body down");
   });
 
-  it("legacy subtype-less sneakers (formality ≤2) still gated on dressy office body", () => {
+  it("legacy subtype-less rows are not gated (no reliable sneaker subtype signal); heels allowed", () => {
     const legacy = [g("d", "dress", 4), g("s", "shoes", 2)];
-    expect(tasteCompatible(legacy, "office", 22)).toBe(false);
+    expect(tasteCompatible(legacy, "office", 22)).toBe(true);
     const heels = [g("d", "dress", 4), g("s", "shoes", 4, "heels")];
     expect(tasteCompatible(heels, "office", 22)).toBe(true);
   });
