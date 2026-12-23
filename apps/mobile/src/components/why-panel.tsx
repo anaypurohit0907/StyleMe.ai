@@ -13,6 +13,7 @@ import type { ColorName, Garment, ScoredOutfit } from "@styleme/schema";
 import { isNeutral, SLOT_MASS } from "@styleme/engine";
 import { colors, radius, space, type as typo } from "@styleme/design";
 import { useToneProfile, voice } from "@/lib/tone";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/lib/theme";
 
 /**
@@ -119,8 +120,12 @@ export function WhyPanel({
 }
 
 export function Toast({ message, onUndo }: { message: string; onUndo?: () => void }) {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
   return (
-    <View style={t.wrap}>
+    // T-275: dark mode's glass tab bar is an absolute overlay (64 + inset);
+    // lift the toast above it so Undo stays visible and tappable.
+    <View style={[t.wrap, { bottom: space.l + (theme.isDark ? 64 + insets.bottom : 0) }]}>
       <Text style={t.message}>{message}</Text>
       {onUndo && (
         <Pressable onPress={onUndo} hitSlop={12} accessibilityRole="button" accessibilityLabel="Undo">
