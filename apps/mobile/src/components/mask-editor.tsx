@@ -124,6 +124,9 @@ export function MaskEditor({
   const [snapOn, setSnapOn] = useState(true);
   const [peeking, setPeeking] = useState(false);
   const [saving, setSaving] = useState(false);
+  // T-280: synchronous re-entry guard — Btn loading is state-async, so a
+  // same-frame double-tap could otherwise recomposite + enqueue twice.
+  const savingRef = useRef(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   // Zoom/pan viewport: scale around the contain-fit rect + offsets.
   const [view, setView] = useState({ scale: 1, ox: 0, oy: 0 });
@@ -340,6 +343,8 @@ export function MaskEditor({
   }, [undoStack, publish]);
 
   const save = useCallback(async () => {
+    if (savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     setSaveError(null);
     try {
@@ -371,6 +376,7 @@ export function MaskEditor({
     } catch (err) {
       setSaveError(errorText(err));
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }, [photoUri, id, onDone, startTime, probMap]);
@@ -480,7 +486,7 @@ export function MaskEditor({
         ]}>
         {saveError ? <Caption>{saveError}</Caption> : null}
         <Btn label="Save cutout" onPress={() => void save()} loading={saving} />
-        <Btn label="Cancel" variant="ghost" onPress={onCancel} />
+        <Btn label="Cancel" variant="ghost" onPress={onCancel} disabled={saving} />
       </View>
     </Screen>
   );
