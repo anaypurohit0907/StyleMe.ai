@@ -223,6 +223,8 @@ export default function Settings() {
   const crashRef = useRef(true);
   const confidenceRef = useRef(true);
   const [restoreCandidate, setRestoreCandidate] = useState<{ uri: string; name: string } | null>(null);
+  // T-282: multiple backups found in the picked folder → let the user choose.
+  const [restoreChoices, setRestoreChoices] = useState<{ uri: string; name: string }[] | null>(null);
   const [confirmingRestore, setConfirmingRestore] = useState(false);
   const [funnel, setFunnel] = useState<Partial<Record<FunnelEvent, number>>>({});
   const [city, setCity] = useState("");
@@ -505,33 +507,75 @@ export default function Settings() {
     }
   }
 
+  /** T-282: decode a SAF/content URI to its display filename. */
+  function backupLabel(uri: string): string {
+    const raw = uri.split("/").pop() ?? "";
+    let name = raw;
+    try {
+      name = decodeURIComponent(raw);
+    } catch {
+      // keep raw
+    }
+    return name.split(":").pop() ?? name;
+  }
+
+  /** T-282: best-effort recursive SAF scan (depth 2, ≤50 files) — share-sheet
+   * backups often land in subfolders; unreadable children are skipped. */
+  async function listBackupsIn(
+    uri: string,
+    depth: number,
+    out: { uri: string; name: string }[],
+    seen: Set<string>,
+  ): Promise<void> {
+    if (depth < 0 || out.length >= 50 || seen.size > 30) return;
+    let listing: string[];
+    try {
+      listing = await FileSystem.readDirectoryAsync(uri);
+    } catch {
+      return;
+    }
+    for (const child of listing) {
+      if (out.length >= 50) break;
+      const name = backupLabel(child);
+      if (/^styleme-backup-.*\.zip$/i.test(name)) {
+        out.push({ uri: child, name });
+        continue;
+      }
+      if (depth > 0 && !seen.has(child)) {
+        seen.add(child);
+        await listBackupsIn(child, depth - 1, out, seen);
+      }
+    }
+  }
+
   async function pickRestore() {
     if (restoring || pickingRestore || backupBusy || retagging) return;
+    // T-282: SAF directory picker is Android 11+ only — don't offer a retry
+    // for a capability that can never work on this platform.
+    if (Platform.OS !== "android" || Number(Platform.Version) < 30) {
+      setBackupMessage("Restore is available on Android 11+.");
+      return;
+    }
     setPickingRestore(true);
+    setRestoreChoices(null);
     setBackupMessage("");
     try {
       const permission = await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
       if (!permission.granted) return;
-      const listing = await FileSystem.readDirectoryAsync(permission.directoryUri);
-      const candidates = listing
-        .map((uri) => {
-          const raw = uri.split("/").pop() ?? "";
-          let name = raw;
-          try {
-            name = decodeURIComponent(raw);
-          } catch {
-            // keep raw
-          }
-          return { uri, name: name.split(":").pop() ?? name };
-        })
-        .filter((f) => /^styleme-backup-.*\.zip$/i.test(f.name))
-        .sort((a, b) => b.name.localeCompare(a.name));
+      const candidates: { uri: string; name: string }[] = [];
+      await listBackupsIn(permission.directoryUri, 2, candidates, new Set([permission.directoryUri]));
+      candidates.sort((a, b) => b.name.localeCompare(a.name));
       if (candidates.length === 0) {
         setBackupMessage("No StyleMe backup found in that folder.");
         return;
       }
-      setRestoreCandidate(candidates[0]!);
-      setConfirmingRestore(true);
+      if (candidates.length === 1) {
+        setRestoreCandidate(candidates[0]!);
+        setConfirmingRestore(true);
+        return;
+      }
+      // T-282: several backups — newest first, let the user pick (no auto-pick).
+      setRestoreChoices(candidates);
     } catch (err) {
       logError("backup", `restore pick failed: ${errorText(err)}`);
       setBackupMessage("Couldn't open that folder — try again. Details are in the scan log.");
@@ -735,6 +779,24 @@ export default function Settings() {
             disabled={backupBusy || retagging}
           />
           {backupMessage ? <Caption>{backupMessage}</Caption> : null}
+          {restoreChoices && restoreChoices.length > 0 ? (
+            <>
+              <Caption>Choose a backup:</Caption>
+              {restoreChoices.map((c) => (
+                <Btn
+                  key={c.uri}
+                  label={c.name}
+                  variant="ghost"
+                  onPress={() => {
+                    setRestoreChoices(null);
+                    setRestoreCandidate(c);
+                    setConfirmingRestore(true);
+                  }}
+                />
+              ))}
+              <Btn label="Cancel" variant="ghost" onPress={() => setRestoreChoices(null)} />
+            </>
+          ) : null}
           <Caption>
             Local insurance, not sync. Restore from a backup after a reinstall — it replaces what&apos;s
             on this phone.
