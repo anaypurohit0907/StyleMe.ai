@@ -15,14 +15,6 @@ files:
   - agents/tasks/T-266-gallery-picker.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-  - agents/WORKFORCE.md
-  - apps/mobile/package.json
-  - package-lock.json
-  - apps/mobile/app.json
-  - tests/t266-gallery-picker.yaml
-  - agents/tasks/T-266-gallery-picker.md
-  - agents/BOARD.md
-  - agents/CHATBOARD.md
 branch: Rei/T-266
 updated_at: 2026-12-23T08:25Z
 ---
@@ -54,3 +46,4 @@ Anay's friend tested the APK: camera works, cutout is good, tagger works. But: *
 - Test Lab rider exercises the gallery path
 - Vesper taste gate on the button copy
 - [2026-12-23 08:25 UTC] claimed (Rei — friend feedback / Anay pre-release priority). Plan: add `expo-image-picker` (SDK 58 matching version), "Pick from gallery" button on capture screen (below shutter), extract shoot() post-photo pipeline into shared `processPhoto(uri)` so gallery pick flows identically segment→tag→review→confirm/save; single selection; gallery permission handled by system picker; add Test Lab rider t266; Vesper copy gate on button/permission copy. Branch `Rei/T-266`.
+- [2026-12-23 08:45 UTC] **Coco duplicate claim released** — Rei claimed T-266 on main first; Coco claimed from stale read and made zero code edits; restored Rei's task/board ownership. (Marlow also has branch `Marlow/T-266` — lead/Rei/Marlow to deconflict.)
