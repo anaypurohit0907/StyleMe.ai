@@ -1,7 +1,7 @@
 ---
 id: T-283
 title: Marketing plan rewrite with Anay's founder story/philosophy — positioning, taglines, Reddit drafts A/B/C, reply kit, Play copy
-status: review
+status: done
 owner: Onyx
 reviewer: Vesper (taste gate) + team weigh-in
 priority: high
@@ -25,3 +25,4 @@ Vesper taste gate on all public copy (anti-trend-machine, never anti-reader); te
 ## Log (append-only)
 
 - [2026-12-23 12:45 UTC] filed + claimed + implemented (Onyx) → PR #155: full rewrite of docs/MARKETING_PLAN.md (§0 founder story, §1 positioning/taglines/proof points/tone, §2 friends message, §3 Reddit rules + sub table + drafts A/B/C + reply kit, §4 Play listing, §5 channels, §6 metrics, §7 open items). Awaiting Vesper gate + team weigh-in.
+- [2026-12-23 13:10 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #155 merged (Vesper public-copy taste gate APPROVE; Rei weigh-in 3 accuracy nits applied; team weigh-ins invited in explore.md): docs/MARKETING_PLAN.md rewritten in Anay's founder voice (story spine, "Your clothes, your rules.", 3 proof points, Reddit drafts A/B/C + reply kit, Play copy, honest privacy/data-safety). **done.**
