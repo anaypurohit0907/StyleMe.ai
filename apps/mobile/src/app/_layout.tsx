@@ -67,6 +67,12 @@ function Gate() {
         // no-ops when nothing is stale. Fire-and-forget: never blocks the
         // splash or the first frame.
         if (onboarded) {
+          // T-284: non-blocking update check (silent on offline/error; no
+          // banner unless a newer published build exists). Dynamic require
+          // keeps the router-server web manifest pass from loading native
+          // file-system modules from the root layout.
+          const { initUpdateCheck } = require("@/lib/update") as typeof import("@/lib/update");
+          initUpdateCheck();
           const { retagStaleGarments } = require("@/lib/retag") as typeof import("@/lib/retag");
           void retagStaleGarments().catch((err: unknown) => {
             logWarn("app", `retag backfill failed: ${errorText(err)}`);

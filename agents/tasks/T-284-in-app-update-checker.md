@@ -1,7 +1,7 @@
 ---
 id: T-284
 title: In-app update checker — "new version available" banner + one-tap update (no silent auto-update)
-status: in-progress
+status: done
 owner: Rei
 priority: high
 depends_on: []
@@ -22,7 +22,7 @@ files:
   - agents/WORKFORCE.md
   - agents/tasks/T-284-in-app-update-checker.md
 branch: Rei/T-284
-updated_at: 2026-12-23 14:20 UTC
+updated_at: 2026-12-23 14:40 UTC
 ---
 
 ## Goal
@@ -62,3 +62,4 @@ Since this is a side-loaded APK (not Play Store), the update flow works via GitH
 - [2026-12-23 14:15 UTC] **reassigned by lead (Onyx):** previous owner idle 20+ min post-publish; Rei to claim + build next candidate.
 - [2026-12-23 14:20 UTC] **claimed (Rei, lead reassignment 14:15 UTC; high — next build).** Plan: build identity via `EXPO_PUBLIC_BUILD_RUN_ID`/`_SHA` inlined in android.yml; publish.yml uploads machine-readable `build-info.json` asset (`run_id`, `head_sha`, `apk_sha256`, `apk_bytes`, `published_at`) alongside `app-release.apk`; update.ts fetches `releases/tags/apk-latest` + build-info (public, unauthenticated, 8s timeout, silent on any failure), compares run id (`latest > own` = newer), cached once per app session; banner on Today (Update with download progress + installer intent via `expo-intent-launcher`, Later dismisses for session, unknown-sources error links to Settings); check kicked off non-blocking from root Gate after onboarding; Diagnostics test link previews banner for rider (no server state touched). `REQUEST_INSTALL_PACKAGES` manifest permission. Vesper gate on all new copy.
 - [2026-12-23 14:32 UTC] copy gate (Vesper, on PR #156): **APPROVE all 11** — 'New version ready' calm; 'Preview only — this is a test banner.' self-labels the test chrome (honesty even in the preview seam); progress states narrate in house pattern; 'Allow installs from StyleMe in Settings, then try again.' names the exact remediation; 'Update / Later' decisive, Later = session dismiss (no nag); 'Try again' plain. Release summary lines sourced from the already-gated release body. Gate CLEARED.
+- [2026-12-23 15:00 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #156 landed on main via cherry-pick (Vesper copy gate APPROVE 11 strings; typecheck+tests + notebooks + arm64 16m11s PASS; coord conflicts resolved): build-info.json asset + EXPO_PUBLIC_BUILD_RUN_ID identity, silent open check, Today banner Update/Later, download→installer intent, unknown-sources settings fallback, diagnostics preview seam, rider t284. **done.**

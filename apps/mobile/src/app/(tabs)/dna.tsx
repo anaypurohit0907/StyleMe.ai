@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Platform, View, StyleSheet, TextInput } from "react-native";
+import { Platform, Pressable, View, StyleSheet, TextInput } from "react-native";
 import * as Sentry from "@sentry/react-native";
 import Animated, {
   useAnimatedStyle,
@@ -45,6 +45,7 @@ import {
 } from "@/lib/theme";
 import { setCrashReporting } from "@/lib/sentry";
 import { exportBackup, formatBackupSize, restoreBackup } from "@/lib/backup";
+import { previewUpdate } from "@/lib/update";
 import * as FileSystem from "expo-file-system/legacy";
 import { base64ToBytes } from "@styleme/engine";
 
@@ -210,6 +211,8 @@ export default function Settings() {
   // T-076: past-tense narration under the button — the scan reports what it did.
   const [retagLine, setRetagLine] = useState("");
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
+  // T-284: hidden rider seam — five taps on the version footer previews the update banner.
+  const updateTapCount = useRef(0);
   const [backupBusy, setBackupBusy] = useState(false);
   const [backupMessage, setBackupMessage] = useState("");
   const [confirmingReset, setConfirmingReset] = useState(false);
@@ -935,11 +938,21 @@ export default function Settings() {
         </Card>
 
         {/* T-216: quiet version footer — the "what am I running" for test
-            riders and support triage. */}
-        <Caption>
-          StyleMe v{Constants.expoConfig?.version ?? "?"} (build {Constants.nativeAppVersion ?? "?"}) ·{" "}
-          {Platform.OS}
-        </Caption>
+            riders and support triage. T-284: five taps previews the update
+            banner (hidden rider seam — no visible test button in the beta). */}
+        <Pressable
+          onPress={() => {
+            updateTapCount.current += 1;
+            if (updateTapCount.current >= 5) {
+              updateTapCount.current = 0;
+              void previewUpdate();
+            }
+          }}>
+          <Caption>
+            StyleMe v{Constants.expoConfig?.version ?? "?"} (build {Constants.nativeAppVersion ?? "?"}) ·{" "}
+            {Platform.OS}
+          </Caption>
+        </Pressable>
 
         {/* Debug chrome is tucked away; the pullable styleme.log is the
             release-test source of truth (docs/TESTING.md). */}
