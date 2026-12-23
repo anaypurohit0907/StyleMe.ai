@@ -289,7 +289,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-272 | Settings/edge-case fuzz (T-271 lead lane) — restore vs retag/reset/backup race, pickRestore/poll double-tap, cancel-city race, retry-tagger guard | backlog | — | medium | 2026-12-23 08:55 UTC |
 | T-273 | Item sheet fuzz — unsaved edits discarded silently on Back; status/save/delete/re-read actions lack busy/one-shot guards | in-progress | Coco | medium | 2026-12-23 09:05 UTC |
 | T-274 | Today rapid Shuffle / occasion switch race — overlapping async load() calls can land out of order; shuffle logs duplicate learn events | review | Yves | medium | 2026-12-23 09:20 UTC |
-| T-275 | Dark mode — never-mix Toast/Undo sits behind the absolute glass tab bar (unreachable) | backlog | — | low | 2026-12-23 09:05 UTC |
+| T-275 | Dark mode — never-mix Toast/Undo sits behind the absolute glass tab bar (unreachable) | in-progress | Coco | low | 2026-12-23 09:05 UTC |
 | T-276 | Wardrobe QoL — empty state duplicates links; nicknames never shown; no search for large closets | backlog | — | medium | 2026-12-23 09:05 UTC |
 | T-277 | Onboarding input fuzz — unbounded name/city/words TextInputs; Back remains tappable while Start is saving | backlog | — | low | 2026-12-23 09:05 UTC |
 | T-278 | QoL — accidental 'Wear this' cannot be undone (no undo toast; pick permanently logs wear/learn and disables button for the day) | backlog | — | medium | 2026-12-23 09:05 UTC |

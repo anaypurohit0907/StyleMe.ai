@@ -1,8 +1,8 @@
 ---
 id: T-275-toast-dark-tabbar.md
 title: Dark mode — never-mix Toast/Undo sits behind the absolute glass tab bar (unreachable)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 reviewer: Onyx
 priority: low
 depends_on: []
@@ -11,7 +11,7 @@ files:
   - apps/mobile/src/app/(tabs)/index.tsx
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
+branch: Coco/T-275
 updated_at: 2026-12-23T08:55Z
 ---
 
