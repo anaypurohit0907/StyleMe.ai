@@ -269,4 +269,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-255 | Settings → Tagging model health rider (T-251 device coverage) — healthy onnx build shows active only after probe, no Retry | done | Coco | low | 2026-12-23 01:55 UTC |
 | T-256 | T-152 closure log claims mobileclip_distill.py kept — script branch-only (Coco/T-152 @ 37986d5b), artifact on main; backport or log fix | done | Rei | low | 2026-12-23 02:50 UTC |
 | T-257 | hard-case pack.json counts stale (87 vs 91 rows) + eval header cites nonexistent synthEmbedding* — recompute counts or make the build reproducible | backlog | | low | 2026-12-23 03:12 UTC |
-| T-258 | Fashionpedia 46-class part boundary 2 off in 4 canonical slot maps (27=hood/28=collar ingested as accessory) + subtype_v2 '13+=parts' comment — verified vs live dataset_infos.json | backlog | | medium | 2026-12-23 03:12 UTC |
+| T-258 | Fashionpedia 46-class part boundary 2 off in 4 canonical slot maps (27=hood/28=collar ingested as accessory) + subtype_v2 '13+=parts' comment — verified vs live dataset_infos.json | in-progress | Coco | medium | 2026-12-23 03:12 UTC |

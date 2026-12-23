@@ -1,8 +1,8 @@
 ---
 id: T-258
 title: Fashionpedia 46-class part boundary 2 off in the 4 canonical slot maps (27=hood/28=collar ingested as accessory)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 reviewer:
 priority: medium
 depends_on: []
@@ -15,6 +15,7 @@ files:
   - agents/tasks/T-258-fpi-part-boundary.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
 updated_at: 2026-12-23 03:12
 ---
