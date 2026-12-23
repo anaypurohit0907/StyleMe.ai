@@ -887,6 +887,27 @@ function navyBlackMismatch(items: Garment[]): boolean {
   return hasNavy && hasBlack && !lightContrast && blackMass >= 0.75 && navyMass >= 0.75;
 }
 
+/** T-246 F-O6: sneakers under a dressy body at office/errands — a clean
+ * preferred pick only when the body is casual (bodyAvg ≤3, no dress f3+).
+ * Sneakers are typed by v2 subtype (`sneakers` / `running shoes`); legacy
+ * subtype-less rows are left alone (no reliable sneaker signal). Casual/
+ * athleisure/casual-friday (casual family), travel/airport, gym and beach
+ * are untouched. */
+const SNEAKER_SUBTYPES = new Set(["sneakers", "running shoes"]);
+function sneakerDressyMismatch(items: Garment[], occasion: Occasion): boolean {
+  const family = occasionFamily(occasion);
+  if (family !== "office" && occasion !== "errands") return false;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  if (!shoes || !shoes.attrs.subtype) return false;
+  if (!SNEAKER_SUBTYPES.has(shoes.attrs.subtype)) return false;
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  if (body.length === 0) return false;
+  const bodyAvg = body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length;
+  return bodyAvg > 3 || body.some((g) => g.attrs.slot === "dress" && g.attrs.formality >= 3);
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -904,6 +925,9 @@ export function tasteCompatible(
     if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) return false;
   }
   if (family === "casual" && body.length > 0 && bodyAvg >= 4) return false;
+  // T-246 F-O6: sneakers under a dressy body at office/errands route to the
+  // least-bad pool (honest mismatch line) instead of a clean top-3 pick.
+  if (sneakerDressyMismatch(items, occasion)) return false;
   // T-226: heat × heavy-fabric preferred-pool gate — a confident warm fabric
   // read (wool/velvet/knit/leather/suede/denim) on body/shoes (or a knit/wool
   // scarf) at ≥26° is not a clean-weather option. When a wardrobe has no
@@ -982,7 +1006,9 @@ export function occasionTastePenalty(
   };
   const dressyBody = body.length > 0 && bodyAvg >= 4;
   const sneakerDrag = !!shoes && dressyBody && shoes.attrs.formality <= 2 && bodyAvg - shoes.attrs.formality >= 2;
+  const dressySneaker = sneakerDressyMismatch(items, occasion);
   const family = occasionFamily(occasion);
+  if (dressySneaker) pushNote("sneakers drag a dressy body down");
 
   if (family === "office") {
     if (body.length > 0 && bodyAvg < 3) {
