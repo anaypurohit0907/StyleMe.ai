@@ -1,8 +1,8 @@
 ---
 id: T-279
 title: Confirm modal double-tap fires onConfirm twice (Delete/Reset/Restore) — add one-shot guard in ui.tsx
-status: backlog
-owner:
+status: in-progress
+owner: Yves
 reviewer: Onyx
 priority: low
 depends_on: []
@@ -11,7 +11,8 @@ files:
   - agents/tasks/T-278-confirm-one-shot.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-23T08:55Z
+branch: Yves/T-279
+updated_at: 2026-12-23T09:30Z
 ---
 
 ## Why (Coco QoL/UX-fuzz pass, Anay order)

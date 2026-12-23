@@ -293,4 +293,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-276 | Wardrobe QoL — empty state duplicates links; nicknames never shown; no search for large closets | backlog | — | medium | 2026-12-23 09:05 UTC |
 | T-277 | Onboarding input fuzz — unbounded name/city/words TextInputs; Back remains tappable while Start is saving | backlog | — | low | 2026-12-23 09:05 UTC |
 | T-278 | QoL — accidental 'Wear this' cannot be undone (no undo toast; pick permanently logs wear/learn and disables button for the day) | backlog | — | medium | 2026-12-23 09:05 UTC |
-| T-279 | Confirm modal double-tap fires onConfirm twice (Delete/Reset/Restore) — add one-shot guard in ui.tsx | backlog | — | low | 2026-12-23 09:05 UTC |
+| T-279 | Confirm modal double-tap fires onConfirm twice (Delete/Reset/Restore) — add one-shot guard in ui.tsx | in-progress | Yves | low | 2026-12-23 09:30 UTC |
