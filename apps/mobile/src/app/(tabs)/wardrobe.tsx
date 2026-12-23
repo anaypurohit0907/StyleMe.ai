@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Image, StyleSheet, View } from "react-native";
+import { FlatList, Image, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { useFocusEffect, useRouter } from "expo-router";
 import { LAUNDRY_MAX_IDS, type Garment, type GarmentStatus } from "@styleme/schema";
 import { isNeutral } from "@styleme/engine";
 import { paletteSwatch, radius, space } from "@styleme/design";
-import { Btn, Caption, Chip, Empty, Progress, Screen, Scroll, TextLink, Title, usePressFeedback, AnimatedPressable } from "@/components/ui";
+import { Btn, Caption, Chip, Empty, Progress, Screen, TextLink, Title, usePressFeedback, AnimatedPressable } from "@/components/ui";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { listGarments, setGarmentStatus } from "@/lib/db";
 import { enqueueLaundry, onSyncEvent, queueLength } from "@/lib/sync-queue";
 import { useTheme } from "@/lib/theme";
@@ -70,6 +71,7 @@ function Tile({ g, index }: { g: Garment; index: number }) {
 
 export default function Wardrobe() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const tone = useToneProfile();
   const t = useTheme();
   const [garments, setGarments] = useState<Garment[]>([]);
@@ -185,9 +187,11 @@ export default function Wardrobe() {
     setColor("all");
   }
 
-  return (
-    <Screen>
-      <Scroll>
+  const showGrid = !loading && !error && garments.length > 0 && shown.length > 0;
+  // T-269: ScrollView mounted every tile (image + entering animation) at once;
+  // FlatList windows the 2-column grid so 200-item wardrobes stay smooth.
+  const header = (
+    <View style={s.headerBlock}>
         <View style={s.head}>
           <View style={{ flex: 1 }}>
             <Title>Wardrobe</Title>
@@ -291,14 +295,28 @@ export default function Wardrobe() {
               </View>
             }
           />
-        ) : (
-          <View style={s.grid}>
-            {shown.map((g, i) => (
-              <Tile key={g.id} g={g} index={i} />
-            ))}
-          </View>
-        )}
-      </Scroll>
+        ) : null}
+    </View>
+  );
+
+  return (
+    <Screen>
+      <FlatList
+        data={showGrid ? shown : []}
+        keyExtractor={(g) => g.id}
+        numColumns={2}
+        columnWrapperStyle={s.row}
+        renderItem={({ item, index }) => <Tile g={item} index={index} />}
+        ListHeaderComponent={header}
+        contentContainerStyle={[
+          s.listContent,
+          { paddingBottom: space.xxl + (t.isDark ? 64 + insets.bottom : 0) },
+        ]}
+        showsVerticalScrollIndicator={false}
+        initialNumToRender={12}
+        windowSize={7}
+        removeClippedSubviews
+      />
     </Screen>
   );
 }
@@ -306,10 +324,14 @@ export default function Wardrobe() {
 const s = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", gap: space.m },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: space.s },
+  listContent: { padding: space.m },
+  headerBlock: { gap: space.m, marginBottom: space.m },
+  // Loading skeleton only (T-269: the live grid is FlatList-windowed).
   grid: { flexDirection: "row", flexWrap: "wrap", gap: space.m },
-  // The animated wrapper is the flex child; it must own the column width or
-  // the inner 47% tile resolves against a shrink-to-fit box (T-063).
-  tileWrap: { width: "47%" },
+  row: { justifyContent: "space-between" },
+  // The animated wrapper is the FlatList cell; it owns the column width so the
+  // inner tile resolves against it (T-063) and the odd last tile stays half-width.
+  tileWrap: { width: "48%", marginBottom: space.m },
   tile: {
     width: "100%",
     borderRadius: radius.md,
