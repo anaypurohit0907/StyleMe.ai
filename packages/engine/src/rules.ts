@@ -1010,10 +1010,7 @@ export function occasionTastePenalty(
   const sneakerDrag = !!shoes && dressyBody && shoes.attrs.formality <= 2 && bodyAvg - shoes.attrs.formality >= 2;
   const dressySneaker = sneakerDressyMismatch(items, occasion);
   const family = occasionFamily(occasion);
-  if (dressySneaker) {
-    penalty += 6.0;
-    pushNote("sneakers drag a dressy body down");
-  }
+  if (dressySneaker) pushNote("sneakers drag a dressy body down");
 
   if (family === "office") {
     if (body.length > 0 && bodyAvg < 3) {
@@ -1051,7 +1048,7 @@ export function occasionTastePenalty(
         pushNote("overdressed for hot errands");
       }
     }
-    if (sneakerDrag && !dressySneaker) {
+    if (sneakerDrag) {
       penalty += 6.0;
       pushNote("sneakers drag a dressy body down");
     }
