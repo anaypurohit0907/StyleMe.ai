@@ -116,6 +116,9 @@ jobs:
         env:
           EXPO_PUBLIC_API_BASE: https://styleme-api.style-me.workers.dev
           EXPO_PUBLIC_VISION: onnx
+          # T-284: build identity for the in-app update checker (public release build-info.json).
+          EXPO_PUBLIC_BUILD_RUN_ID: ${{ github.run_id }}
+          EXPO_PUBLIC_BUILD_SHA: ${{ github.sha }}
         run: npx expo export --platform android --output-dir /tmp/styleme-export
 
       - name: Generate native project
@@ -123,6 +126,8 @@ jobs:
         env:
           EXPO_PUBLIC_API_BASE: https://styleme-api.style-me.workers.dev
           EXPO_PUBLIC_VISION: onnx
+          EXPO_PUBLIC_BUILD_RUN_ID: ${{ github.run_id }}
+          EXPO_PUBLIC_BUILD_SHA: ${{ github.sha }}
         run: npx expo prebuild --platform android --clean --no-install
 
       - name: Configure release signing
@@ -141,6 +146,8 @@ jobs:
         env:
           EXPO_PUBLIC_API_BASE: https://styleme-api.style-me.workers.dev
           EXPO_PUBLIC_VISION: onnx
+          EXPO_PUBLIC_BUILD_RUN_ID: ${{ github.run_id }}
+          EXPO_PUBLIC_BUILD_SHA: ${{ github.sha }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           STYLEME_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           STYLEME_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -157,6 +164,8 @@ jobs:
         env:
           EXPO_PUBLIC_API_BASE: https://styleme-api.style-me.workers.dev
           EXPO_PUBLIC_VISION: onnx
+          EXPO_PUBLIC_BUILD_RUN_ID: ${{ github.run_id }}
+          EXPO_PUBLIC_BUILD_SHA: ${{ github.sha }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           STYLEME_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           STYLEME_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}

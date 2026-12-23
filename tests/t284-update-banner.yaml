@@ -1,0 +1,13 @@
+tests:
+  - displayName: T-284 Update banner — no false banner on a current build; hidden preview seam shows the banner; Later dismisses cleanly
+    id: t284-update-banner
+    steps:
+      - goal: Finish onboarding if it appears and check Today for a false update banner
+        hint: Complete onboarding if it appears (name can stay empty). Wait for the Today tab to finish loading (an outfit card or "Need a few more pieces." empty state is fine).
+        finalScreenAssertion: Today shows its normal content and there is NO "New version ready" banner (a current build must not nag).
+      - goal: Preview the update banner from the hidden version-footer seam and open Today
+        hint: Tap the Settings tab (gear icon). Scroll all the way to the bottom. Find the small version line starting with "StyleMe v" (just below the "Tagging model" card). Tap that version line 5 times, then tap the Today tab.
+        finalScreenAssertion: Today shows a card titled "New version ready" with a short summary, a "Preview only — this is a test banner." caption, an "Update" button, and a "Later" button; no crash or error.
+      - goal: Dismiss the banner with Later
+        hint: Tap the "Later" button on the "New version ready" card.
+        finalScreenAssertion: The "New version ready" card is gone; Today still shows its normal content (no crash, no error message).

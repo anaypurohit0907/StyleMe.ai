@@ -8,6 +8,7 @@ import { paletteSwatch, radius, space } from "@styleme/design";
 import { Btn, Caption, Card, Confirm, Display, Empty, Screen, Scroll, Title } from "@/components/ui";
 import { OccasionPicker } from "@/components/occasion-picker";
 import { OutfitBadge, Toast, WhyPanel } from "@/components/why-panel";
+import { UpdateBanner } from "@/components/update-banner";
 import { bumpFunnel, listGarments, logSuggestion, logWear, metaGet, metaSet, undoWear, upsertGarment } from "@/lib/db";
 import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
 import { onAuthLocked } from "@/lib/api";
@@ -612,6 +613,9 @@ export default function Today() {
           </View>
           <Btn label="Shuffle" variant="ghost" onPress={() => setSeed((x) => x + 1)} />
         </View>
+
+        {/* T-284: gentle update banner — only when a newer published build exists. */}
+        <UpdateBanner />
 
         <OccasionPicker
           value={occasion}

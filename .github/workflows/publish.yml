@@ -55,10 +55,32 @@ jobs:
       - name: Publish to apk-latest release
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
         run: |
+          set -euo pipefail
           gh release view apk-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
             || gh release create apk-latest --repo "$GITHUB_REPOSITORY" --title "APK latest" --notes-file docs/release-page.md
-          gh release upload apk-latest dist/apk/*.apk --repo "$GITHUB_REPOSITORY" --clobber
+          # T-284: machine-readable build identity for the in-app update checker.
+          # The running APK embeds its own android.yml run id; this asset lets it
+          # compare against the published run id without parsing release prose.
+          APK=$(ls dist/apk/*.apk | head -1)
+          APK_SHA=$(sha256sum "$APK" | awk '{print $1}')
+          APK_BYTES=$(stat -c%s "$APK")
+          BUILD_SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .head_sha)
+          PUBLISHED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          python3 - "$RUN_ID" "$BUILD_SHA" "$APK_SHA" "$APK_BYTES" "$PUBLISHED_AT" <<'PY'
+          import json, sys
+          run_id, head_sha, apk_sha256, apk_bytes, published_at = sys.argv[1:6]
+          with open("dist/build-info.json", "w") as f:
+              json.dump({
+                  "run_id": int(run_id),
+                  "head_sha": head_sha,
+                  "apk_sha256": apk_sha256,
+                  "apk_bytes": int(apk_bytes),
+                  "published_at": published_at,
+              }, f, indent=2)
+          PY
+          gh release upload apk-latest "$APK" dist/build-info.json --repo "$GITHUB_REPOSITORY" --clobber
 
       - name: Publish to aab-latest release
         env:
