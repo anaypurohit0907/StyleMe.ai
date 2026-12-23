@@ -38,7 +38,7 @@ export function PairsWellWith({ current, wardrobe, onPick }: Props) {
 function PairTile({ garment, onPress }: { garment: Garment; onPress: () => void }) {
   const t = useTheme();
   const fb = usePressFeedback();
-  const label = `${garment.attrs.slot}, ${garment.attrs.colors.join(" and ")}`;
+  const label = `${garment.attrs.nickname ? `${garment.attrs.nickname}, ` : ""}${garment.attrs.slot}, ${garment.attrs.colors.join(" and ")}`;
   return (
     <AnimatedPressable
       onPress={onPress}
@@ -62,7 +62,7 @@ function PairTile({ garment, onPress }: { garment: Garment; onPress: () => void 
           ]}
         />
       )}
-      <Caption>{garment.attrs.slot}</Caption>
+      <Caption>{garment.attrs.nickname ?? garment.attrs.slot}</Caption>
       <Caption>{garment.attrs.colors.join(" · ")}</Caption>
     </AnimatedPressable>
   );

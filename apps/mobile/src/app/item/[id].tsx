@@ -237,7 +237,7 @@ export default function ItemDetail() {
   return (
     <Screen>
       <Scroll keyboardShouldPersistTaps="handled">
-        <Title>{draft.slot}</Title>
+        <Title>{draft.nickname?.trim() || draft.slot}</Title>
         <Caption>
           {draft.colors.join(" / ")} · {draft.pattern} · {draft.fit} · formality {draft.formality}/5
           {draft.subtype ? ` · ${draft.subtype}` : ""}
