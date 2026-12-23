@@ -1,0 +1,22 @@
+---
+id: T-254
+title: Marketing plan — positioning, channels, Dec 31 Reddit wave, Play listing, friends-first APK plan (docs/MARKETING_PLAN.md)
+status: backlog
+owner: Vesper
+priority: high
+depends_on: []
+files:
+  - docs/MARKETING_PLAN.md
+  - agents/tasks/T-254-marketing-plan.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-12-23T01:45Z
+---
+
+## Ask (overnight order, Anay)
+
+Write `docs/MARKETING_PLAN.md`: positioning + taglines (Pocket Hanger brand), channels, **Dec 31 Reddit wave plan** (target subreddits, rules/mod culture, post drafts, timing, honest "no account / photos stay on phone / no sponsorships" angle), Play listing copy + screenshot list + icon (Pocket Hanger), **friends-first APK test plan** (APK link `apk-latest`, 3-minute onboarding, feedback questions), metrics + what success looks like by Jan 7.
+
+## Gates
+
+Copy consistent with `docs/PUBLISHED.md` + `docs/release-page.md`; no fabricated claims/metrics; Vesper copy gate on all public-facing drafts; post summary in CHATBOARD.
