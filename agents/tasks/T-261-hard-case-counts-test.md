@@ -1,7 +1,7 @@
 ---
 id: T-261
 title: hard-case-pack.test.ts never asserts the pack.json counts block — T-257-class staleness passes green CI
-status: backlog
+status: done
 owner:
 reviewer:
 priority: low
@@ -35,3 +35,4 @@ Viv explore pass #66 (2026-12-23): full read of the CI/release/device-test lane 
 ## Log (append-only)
 
 - [2026-12-23 04:20] filed (Viv, explore pass #66). Backlog, unassigned.
+- [2026-12-23 05:00 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #136 merged (Coco independent LGTM; typecheck+tests + notebooks + arm64 15m38s PASS; branch cleaned): hard-case-pack test asserts counts block vs cases (total/byClass/byVerdict sums + exact per-class) + batch-5 presence loop/title. **done.**
