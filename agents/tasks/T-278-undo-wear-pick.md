@@ -1,8 +1,8 @@
 ---
 id: T-278-undo-wear-pick.md
 title: QoL — accidental Wear this cannot be undone (no undo toast; pick permanently logs wear/learn and disables button for the day)
-status: backlog
-owner:
+status: in-progress
+owner: Viv
 reviewer: Onyx
 priority: medium
 depends_on: []
@@ -11,8 +11,10 @@ files:
   - apps/mobile/src/lib/local.ts
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-23T08:55Z
+  - agents/tasks/T-278-undo-wear-pick.md
+  - agents/WORKFORCE.md
+branch: Viv/T-278
+updated_at: 2026-12-23 08:34 2026-12-23T08:55Z
 ---
 
 ## Why (Coco QoL/UX-fuzz pass, Anay order)
@@ -32,3 +34,4 @@ After a pick, show a short toast with Undo (reuse Toast pattern) that reverses t
 ## Log (append-only)
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
+- [2026-12-23 08:34 UTC] claimed (Viv — Anay's pick-it-up order; QoL wave per the 10:10 directive). Plan: snapshot the pre-pick state (wear log tail, prefs, lastPick/pickedSigs, button state) inside pick() BEFORE recordPick/logWear/learn; on success show the existing Toast-with-Undo pattern (never-mix precedent) with a short settle window; Undo = restore the snapshot + re-enable the outfit, guarded one-shot (double-tap safe); streak celebration only counts settled picks (delay/confirm after the window). Worker learn event is queued server-side — document as the known limit (best effort: no compensating event for beta; note it in the log). Taste gate (Vesper) on the toast copy with the PR.
