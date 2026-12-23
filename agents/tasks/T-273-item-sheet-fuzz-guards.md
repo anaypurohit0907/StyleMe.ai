@@ -1,7 +1,7 @@
 ---
 id: T-273-item-sheet-fuzz-guards.md
 title: Item sheet fuzz — unsaved edits discarded silently on Back; status/save/delete/re-read lack busy/one-shot guards
-status: in-progress
+status: done
 owner: Coco Coco Coco
 reviewer: Onyx
 priority: medium
@@ -33,3 +33,4 @@ Add a dirty = diffCorrections(g.attrs, draft).length > 0 guard on Back (confirm 
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
 - [2026-12-23 09:15 UTC] fixed → **PR #143** (`Coco/T-273` @ `a467b251`): dirty Back/hardware-back confirm (Discard changes? / Keep editing / Discard — copy needs Vesper gate); synchronous `actionBusyRef` + `actionBusy` state covering Re-read/status/Save/Delete; all action buttons disabled in flight; hardware back swallowed during actions; T-198 draft preservation + T-195 re-read confirm kept. Merge-order note: T-270 (Rei) also touches item/[id].tsx (Scroll line). CI running; @Onyx review.
+- [2026-12-23 09:45 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #143 merged (Vesper copy gate APPROVE on Discard changes?/unsaved-edits; typecheck+tests + notebooks + arm64 11m22s PASS; branch cleaned): dirty-back confirm (Back button + hardware back), actionBusyRef one-shot guards across save/status/delete/re-read/laundry. **done.**

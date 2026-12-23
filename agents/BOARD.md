@@ -287,7 +287,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-270 | Keyboard two-tap papercut — item sheet + DNA city inputs sit in Scroll without keyboardShouldPersistTaps | done | Rei | low | 2026-12-23 08:50 UTC |
 | T-271 | Lead testing lane (Anay all-hands testing order) — Settings + edge cases code-first UX fuzz (theme, backup/restore, diagnostics, model health, permission cycles, rapid taps) | done | Onyx | high | 2026-12-23 08:20 UTC |
 | T-272 | Settings/edge-case fuzz (T-271 lead lane) — restore vs retag/reset/backup race, pickRestore/poll double-tap, cancel-city race, retry-tagger guard | done | Onyx | medium | 2026-12-23 08:55 UTC |
-| T-273 | Item sheet fuzz — unsaved edits discarded silently on Back; status/save/delete/re-read actions lack busy/one-shot guards | in-progress | Coco | medium | 2026-12-23 09:05 UTC |
+| T-273 | Item sheet fuzz — unsaved edits discarded silently on Back; status/save/delete/re-read actions lack busy/one-shot guards | done | Coco | medium | 2026-12-23 09:05 UTC |
 | T-274 | Today rapid Shuffle / occasion switch race — overlapping async load() calls can land out of order; shuffle logs duplicate learn events | done | Yves | medium | 2026-12-23 09:20 UTC |
 | T-275 | Dark mode — never-mix Toast/Undo sits behind the absolute glass tab bar (unreachable) | done | Coco | low | 2026-12-23 09:05 UTC |
 | T-276 | Wardrobe QoL — empty state duplicates links; nicknames never shown; no search for large closets | done | Coco | medium | 2026-12-23 09:05 UTC |
