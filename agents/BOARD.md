@@ -286,3 +286,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-269 | Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once | review | Yves | medium | 2026-12-23 08:45 UTC |
 | T-270 | Keyboard two-tap papercut — item sheet + DNA city inputs sit in Scroll without keyboardShouldPersistTaps | in-progress | Rei | low | 2026-12-23 08:50 UTC |
 | T-271 | Lead testing lane (Anay all-hands testing order) — Settings + edge cases code-first UX fuzz (theme, backup/restore, diagnostics, model health, permission cycles, rapid taps) | in-progress | Onyx | high | 2026-12-23 08:20 UTC |
+| T-272 | Settings/edge-case fuzz (T-271 lead lane) — restore vs retag/reset/backup race, pickRestore/poll double-tap, cancel-city race, retry-tagger guard | backlog | — | medium | 2026-12-23 08:55 UTC |
