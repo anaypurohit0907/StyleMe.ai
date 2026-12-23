@@ -32,3 +32,7 @@ Refresh `showTagConfidence` on focus (e.g. `useFocusEffect` like dna.tsx) or rea
 ## Log (append-only)
 
 - [2026-12-23 01:05 UTC] filed from T-247 audit (Rei). Backlog, unassigned.
+
+## Log
+
+- [2026-12-23 01:05 UTC] fixed → **PR #125** (`Coco/T-250` @ `de987870`): mount-only `useEffect` → `useFocusEffect(useCallback(...))` in `capture.tsx` (same pattern as dna.tsx); re-reads `showTagConfidence` on every focus; default-on + alive cleanup kept; no new strings. Needs CI/arm64 + Onyx review; rider re-check t165/t177/t214 after merge.
