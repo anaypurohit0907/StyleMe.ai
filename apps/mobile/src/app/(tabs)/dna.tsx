@@ -137,9 +137,10 @@ function Toggle({ on, onToggle, label, hint, disabled }: { on: boolean; onToggle
 }
 
 const THEME_OPTIONS: { value: ThemePreference; label: string; hint: string }[] = [
+  { value: "dark", label: "Nightowl", hint: "Warm dark, amber glow — default" },
   { value: "system", label: "System", hint: "Follows your phone" },
   { value: "light", label: "Light", hint: "Always light" },
-  { value: "dark", label: "Dark", hint: "Always dark" },
+  { value: "rust", label: "Rust", hint: "Classic dark with rust accent" },
   { value: "surprise", label: "Surprise me", hint: "A different theme each day" },
 ];
 

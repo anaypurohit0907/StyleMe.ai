@@ -73,7 +73,7 @@ export type ThemeColors = {
   bad: string;
 };
 
-export const themes: Record<"light" | "dark", ThemeColors> = {
+export const themes: Record<"light" | "dark" | "rust", ThemeColors> = {
   light: {
     bg: "#FAF9F7",
     surface: "#FFFFFF",
@@ -97,6 +97,31 @@ export const themes: Record<"light" | "dark", ThemeColors> = {
     bad: "#A83A32",
   },
   dark: {
+    // T-285 Nightowl — the default: deep warm dark, warm cream text, bold
+    // amber-gold accent (not rust). Candlelit wardrobe, not corporate dark.
+    bg: "#0F0D0A",
+    surface: "#1A1714",
+    surfaceAlt: "#26201A",
+    ink: "#EDE6DA",
+    inkSoft: "#B8AC9A",
+    inkFaint: "#7E7364",
+    line: "#332B22",
+    overlayStrong: "rgba(15,13,10,0.97)",
+    overlaySoft: "rgba(15,13,10,0.92)",
+    chrome: "rgba(26,23,20,0.72)",
+    chromeBorder: "rgba(51,43,34,0.72)",
+    isDark: true,
+    accent: "#E8B04B",
+    accentSoft: "#3A2E18",
+    onAccent: "#1A1408",
+    actionBg: "#E8B04B",
+    onAction: "#1A1408",
+    ok: "#6FBF7F",
+    warn: "#E0A83C",
+    bad: "#E06A5C",
+  },
+  rust: {
+    // T-285: classic dark with the original rust accent — kept as an option.
     bg: "#111110",
     surface: "#1C1C1A",
     surfaceAlt: "#262624",
@@ -120,9 +145,11 @@ export const themes: Record<"light" | "dark", ThemeColors> = {
   },
 };
 
-/** Light is the default; null/undefined schemes (web, pre-hydration) fall back safely. */
-export function getTheme(scheme: "light" | "dark" | null | undefined): ThemeColors {
-  return scheme === "dark" ? themes.dark : themes.light;
+/** T-285: Nightowl dark is the app default; light/rust stay selectable; null/undefined schemes fall back safely. */
+export function getTheme(scheme: "light" | "dark" | "rust" | null | undefined): ThemeColors {
+  if (scheme === "dark") return themes.dark;
+  if (scheme === "rust") return themes.rust;
+  return themes.light;
 }
 
 /**

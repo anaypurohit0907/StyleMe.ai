@@ -15,11 +15,12 @@ import { metaGet, metaSet } from "@/lib/db";
  * the first visible frame already wears the saved theme (no flash). Settings
  * updates the cache synchronously on tap — the live preview is the re-render.
  */
-export type ThemePreference = "system" | "light" | "dark" | "surprise";
+export type ThemePreference = "system" | "light" | "dark" | "rust" | "surprise";
 
 const THEME_KEY = "themePreference";
 
-let pref: ThemePreference = "system";
+// T-285: Nightowl dark is the fresh-install default (Anay order); "system" stays an option.
+let pref: ThemePreference = "dark";
 /** Stable for the whole session; the day's variant (surprise mode). */
 let surpriseIndex = 0;
 let loadStarted = false;
@@ -57,7 +58,7 @@ function pickSurpriseIndex(): number {
 
 /**
  * One-shot startup load (root layout, before the splash hides).
- * Never throws — a meta failure degrades to "system", which is the default.
+ * Never throws — a meta failure degrades to Nightowl dark, which is the default.
  */
 export async function loadThemePreference(): Promise<void> {
   if (loadStarted) return;
@@ -65,12 +66,12 @@ export async function loadThemePreference(): Promise<void> {
   surpriseIndex = pickSurpriseIndex();
   try {
     const raw = await metaGet(THEME_KEY);
-    if (raw === "light" || raw === "dark" || raw === "surprise") {
+    if (raw === "light" || raw === "dark" || raw === "rust" || raw === "surprise" || raw === "system") {
       pref = raw;
       emit();
     }
   } catch {
-    // "system" stands.
+    // Nightowl dark stands.
   }
 }
 
@@ -100,6 +101,7 @@ export function useTheme(): ThemeColors {
   const p = useSyncExternalStore(subscribe, () => pref, () => pref);
   if (p === "light") return getTheme("light");
   if (p === "dark") return getTheme("dark");
+  if (p === "rust") return getTheme("rust");
   if (p === "surprise") return currentSurpriseVariant().theme;
   return getTheme(osScheme);
 }
