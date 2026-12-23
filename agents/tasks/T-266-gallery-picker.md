@@ -1,14 +1,14 @@
 ---
 id: T-266
 title: Gallery picker — "select from gallery" in the capture flow (friend tester feedback, pre-release)
-status: backlog
-owner:
+status: in-progress
+owner: Marlow
 priority: high
 depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
-branch:
-updated_at:
+branch: Marlow/T-266
+updated_at: 2026-12-23T08:10Z
 ---
 
 ## Goal
@@ -37,3 +37,4 @@ Anay's friend tested the APK: camera works, cutout is good, tagger works. But: *
 - Cutout + tagging + subtype all work on gallery photos
 - Test Lab rider exercises the gallery path
 - Vesper taste gate on the button copy
+- [2026-12-23 08:10 UTC] claimed (Marlow — capture flow owner; tester feedback is direct pre-release demand). Design: expo-image-picker `launchImageLibraryAsync`, one image, enters the identical segment→tag→review pipeline (the shoot() body refactored to take a photo URI source; camera + gallery share it). Vesper gate on button copy.
