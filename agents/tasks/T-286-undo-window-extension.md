@@ -13,7 +13,7 @@ files:
   - agents/WORKFORCE.md
   - agents/tasks/T-286-undo-window-extension.md
 branch: Rei/T-286
-updated_at: 2026-12-23 18:10 UTC
+updated_at: 2026-12-23 18:12 UTC
 ---
 
 ## Why
@@ -29,3 +29,4 @@ Candidate 51368115699 (T-284+T-285+T-282) matrix: 13/14 PASS; t278 failed `FAILE
 ## Log (append-only)
 
 - [2026-12-23 18:10 UTC] filed + claimed (Rei — Coco matrix decision input; ready for next build whether lead publishes 13/14 or waits for 14/14).
+- [2026-12-23 18:12 UTC] implemented: `UNDO_WINDOW_MS = 12000` (comment updated); t278 rider hints `~6s` → `~12s`. Branch `Rei/T-286`; PR up for CI/arm64 + lead review.
