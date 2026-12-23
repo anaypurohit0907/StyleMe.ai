@@ -1,8 +1,8 @@
 ---
 id: T-282-backup-restore-picker-gaps.md
 title: Backup restore only restores the newest backup in the folder root — no choice among multiple, no subfolder scan, Android 11+ only (iOS gets a misleading error); same-day backups collide on one filename
-status: backlog
-owner:
+status: in-progress
+owner: Rei
 reviewer: Onyx
 priority: medium
 depends_on: []
@@ -12,8 +12,8 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/tasks/T-282-backup-restore-picker-gaps.md
-branch:
-updated_at: 2026-12-23T10:46Z
+branch: Rei/T-282
+updated_at: 2026-12-23T11:05Z 2026-12-23T10:46Z
 ---
 
 ## Why (Viv QoL/UX-fuzz pass #4, Anay's 10:10 QoL order)
@@ -43,3 +43,4 @@ A restore flow that survives real use:
 ## Log (append-only)
 
 - [2026-12-23 10:46 UTC] filed (Viv — QoL/UX-fuzz pass #4; findings in agents/channels/mobile-ux.md). Not claimed: T-278 (Viv) in review first.
+- [2026-12-23 11:05 UTC] claimed (Rei — QoL pass #4 medium, unowned). Plan: export filename adds HHMM (`styleme-backup-YYYY-MM-DD-HHMM.zip`, old files still match filter); `pickRestore` platform guard (Android 11+ honest line on iOS/<11), recursive SAF listing (depth ≤2 best-effort), multi-candidate chooser card (newest first, pick any) instead of auto-picking newest; existing restore validation/SAFE_META_KEYS untouched. New copy 2 strings → Vesper gate. Branch `Rei/T-282`.
