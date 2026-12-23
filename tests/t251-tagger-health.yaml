@@ -1,0 +1,10 @@
+tests:
+  - displayName: T-251 Settings tagging model health — active only after encoder probe
+    id: t251-tagger-health
+    steps:
+      - goal: Launch the app, complete onboarding if it appears, and open the Settings tab
+        hint: Settings is the fourth tab (labeled "Settings"). Wait a moment for the screen to settle.
+        finalScreenAssertion: The Settings screen is visible with the title "Settings" and the Theme card.
+      - goal: Scroll to the bottom and verify the "Tagging model" card health line
+        hint: Scroll down past Style DNA and Diagnostics to the "Tagging model" card just above the version footer. On this onnx release build with the bundled encoder, the status should read "On-device model active." — there should be no "Retry model load" button and no "failed — using placeholder tags" text.
+        finalScreenAssertion: The "Tagging model" card shows "On-device model active." (not the failed/placeholder line) and no "Retry model load" button is visible; report the exact status text if different.
