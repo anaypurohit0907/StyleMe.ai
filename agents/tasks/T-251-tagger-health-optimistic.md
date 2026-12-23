@@ -34,3 +34,5 @@ Probe/load the main model (or expose an async `checkHealth()` / have `createOnnx
 ## Log (append-only)
 
 - [2026-12-23 01:05 UTC] filed from T-247 audit (Rei). Backlog, unassigned.
+
+- [2026-12-23 01:22 UTC] fixed → **PR #127** (`Coco/T-251` @ `b3f9546b`): `VisionTagger.checkHealth?()` forwarded by `serializeTagger`; `OnnxTagger.checkHealth()` awaits real encoder `load()` (failure sets `degraded`, returns false, never throws); dna.tsx probes on focus with status hidden while probing (initial probing true for real tagger → never paints active before probe), `retryTagger` async awaits probe before updating health. No new copy. CI/arm64 running; needs Settings → Tagging model device check (healthy shows active after load; broken shows failed before capture; retry on broken stays failed).
