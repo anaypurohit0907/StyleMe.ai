@@ -1,8 +1,8 @@
 ---
 id: T-262
 title: README + design-token + .gitignore provenance drift — 5 one-line fixes (pass #67) + 1 optional marketing-voice item
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 reviewer:
 priority: low
 depends_on: []
@@ -13,6 +13,7 @@ files:
   - agents/tasks/T-262-readme-tokens-gitignore-drift.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
 updated_at: 2026-12-23 04:35
 ---
