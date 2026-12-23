@@ -1,0 +1,28 @@
+---
+id: T-246
+title: F-O6 — sneakers under dressy body at office/errands (3 remaining batch-05 final downs #3/#10/#29; out of T-229 scope)
+status: backlog
+owner:
+priority: medium
+depends_on: [T-229]
+files:
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/
+  - docs/ORACLE_PACKS/batch-05.md
+  - agents/tasks/T-246-fo6-sneakers-dressy.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+updated_at: 2026-12-23T00:15Z
+---
+
+## Problem
+
+Wren's final T-229 re-rate on the 66-row all-wave batch-05 pack: **3 down / 3 borderline — GO**, and the 3 remaining downs (#3/#10/#29) are all **F-O6: sneakers under a dressy body at office/errands** — a different failure class, out of T-229's 8 findings scope.
+
+## Ask
+
+Extend the existing sneaker-drag rule (occasionTastePenalty "sneakers drag a dressy body down") into the preferred-pool gate or strengthen for office/errands when body formality ≥4 with sneakers (slot_by_label / subtype sneakers): route to least-bad rather than clean top-3. Keep casual/athleisure/casual-friday sneakers allowed; gym/beach unaffected.
+
+## Gates
+
+batch-05 final (66 rows) 3/3 down clear + no regression; batch-01/02 35/35+11/11; hard-case 91/91; sparse fallback non-empty; heavy (A/B ≥40%, uniqueness, fuzz); judges re-rate on regen; Vesper copy gate only if a new reason string is added (existing reason preferred).

@@ -258,3 +258,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-242 | T-229 F-P6 — indoor sun-hat block: cotton/bucket/sun hats blocked on office/date/party accessory attachment (beach/gym allowed) | done | Rei | high | 2026-12-22 22:30 UTC |
 | T-245 | t165diag-edit-tags-probe.yaml invalid YAML (unquoted colon) — fix so full tests/ suite parses | done | Coco | low | 2026-12-22 23:45 UTC |
 | T-244 | T-229 F-P5 — navy+black dark-core gate (batch-05 #13): 2-color exception must not fire with third dark neutral (brown belt) | done | Onyx | high | 2026-12-22 23:05 UTC |
+| T-246 | F-O6 — sneakers under dressy body at office/errands (3 remaining batch-05 final downs #3/#10/#29; out of T-229 scope) | backlog | — | medium | 2026-12-23 00:15 UTC |
