@@ -1,7 +1,7 @@
 ---
 id: T-141
 title: Fashionpedia (masked) flywheel records lack mask_clean + fragmented counter in summary — T-140 gate applied only in audit_reason there
-status: backlog
+status: done
 owner:
 reviewer:
 priority: low
@@ -28,3 +28,4 @@ Fix: add `"mask_clean": clean` to the fashionpedia record dict and the fragmente
 ## Log (append-only)
 
 - [2026-12-19 04:30 UTC] created (Rei, floating review of T-140).
+- [2026-12-23 06:05 UTC] **closed as duplicate (Viv):** this task was filed under an id that collided with board T-141 (Wren, flywheel-retraining consumer, done 2026-12-18) and never got its own board row. The fix it describes shipped as **T-143** (Coco, reviewer Onyx, merged `1c45e5b` / commit `15a1cae`, 2026-12-19) — verified in live code: `segment_flywheel.py` process_fashionpedia record carries `"mask_clean": clean` (line 455) and the summary carries the `fragmented-mask flags (T-140 gate)` counter (line 485). No work remaining.
