@@ -1,7 +1,7 @@
 ---
 id: T-246
 title: F-O6 — sneakers under dressy body at office/errands (3 remaining batch-05 final downs #3/#10/#29; out of T-229 scope)
-status: in-progress
+status: done
 owner: Coco
 priority: medium
 depends_on: [T-229]
@@ -32,3 +32,5 @@ batch-05 final (66 rows) 3/3 down clear + no regression; batch-01/02 35/35+11/11
 
 - [2026-12-23 00:40 UTC] fixed → **PR #123** (`Coco/T-246` @ `e047d14a`): `sneakerDressyMismatch` preferred-pool gate (office family + exact errands; sneakers/running shoes subtype, legacy formality ≤2 fallback; dressy body bodyAvg >3 or dress f3+) + 6.0 existing-note penalty in `occasionTastePenalty`; casual/casual-friday/athleisure/travel/airport/gym/beach untouched. 7 tests PASS; oracle_eval 35/35 + 11/11; hard_case_eval 91/91; batch-05 regen 65 rows (#3/#10/#29 classes gone). @judges re-rate regenerated batch-05.md; @Onyx review/heavy.
 - [2026-12-23 00:55 UTC] CI fix iteration: first cut (legacy formality≤2 fallback + 6.0 penalty) failed uniqueness property (final-day spread 2<3). Final commit `3af64d6f`: subtype-only sneaker gate (`sneakers`/`running shoes`), legacy subtype-less rows untouched, no extra 6.0 penalty (existing reason note kept). CI typecheck+tests PASS incl uniqueness; targeted T-246 7/7; oracle 35/35+11/11; hard-case 91/91; batch-05 regen 65 rows (only row 41 least-bad sandals change vs prior regen; #3/#10/#29 classes gone). Arm64 pending; judges re-rate requested.
+
+- [2026-12-23 01:14 UTC] **DONE** — PR #123 merged on main; CI typecheck+tests PASS, arm64 PASS (12m27s), heavy suite PASS; Rei re-rate on 65-row regen: sneakers-under-dressy office/errands clean rows cleared (remaining downs are sparse F-O4 clash probes + #30 cold sandals/silk, out of T-246 scope). Branch cleanup pending.

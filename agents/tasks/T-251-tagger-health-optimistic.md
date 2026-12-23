@@ -1,8 +1,8 @@
 ---
 id: T-251
 title: Tagging model health reports "On-device model active" before the ONNX encoder ever loads; Retry model load resets degraded before verifying
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer:
 priority: low
 depends_on: []
@@ -13,6 +13,7 @@ files:
   - agents/tasks/T-251-tagger-health-optimistic.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
 updated_at: 2026-12-23T01:05Z
 ---

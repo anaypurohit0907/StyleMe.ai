@@ -258,9 +258,9 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-242 | T-229 F-P6 — indoor sun-hat block: cotton/bucket/sun hats blocked on office/date/party accessory attachment (beach/gym allowed) | done | Rei | high | 2026-12-22 22:30 UTC |
 | T-245 | t165diag-edit-tags-probe.yaml invalid YAML (unquoted colon) — fix so full tests/ suite parses | done | Coco | low | 2026-12-22 23:45 UTC |
 | T-244 | T-229 F-P5 — navy+black dark-core gate (batch-05 #13): 2-color exception must not fire with third dark neutral (brown belt) | done | Onyx | high | 2026-12-22 23:05 UTC |
-| T-246 | F-O6 — sneakers under dressy body at office/errands (3 remaining batch-05 final downs #3/#10/#29; out of T-229 scope) | in-progress | Coco | medium | 2026-12-23 00:15 UTC |
+| T-246 | F-O6 — sneakers under dressy body at office/errands (3 remaining batch-05 final downs #3/#10/#29; out of T-229 scope) | done | Coco | medium | 2026-12-23 00:15 UTC |
 | T-247 | Full app audit on published 51161004807 — structured walkthrough of every screen/flow (Rei + Marlow) | in-progress | Rei | high | 2026-12-23 00:30 UTC |
 | T-249 | Review card keeps stale "Couldn't separate the background — using the full photo" note after successful Adjust cutout edit (T-247 audit) | done | Rei | medium | 2026-12-23 01:05 UTC |
 | T-250 | Settings → Tag confidence toggle does not affect already-mounted Capture review card until restart (T-247 audit) | backlog | — | medium | 2026-12-23 01:05 UTC |
-| T-251 | Tagging model health reports active before ONNX encoder loads; Retry model load resets degraded before verifying (T-247 audit) | backlog | — | low | 2026-12-23 01:05 UTC |
+| T-251 | Tagging model health reports active before ONNX encoder loads; Retry model load resets degraded before verifying (T-247 audit) | in-progress | Coco | low | 2026-12-23 01:05 UTC |
 | T-252 | Review card actions stay enabled while save/retag busy — Skip/Retake race resetDraft; fast double-tap Add can double-count session (T-247 audit) | backlog | — | low | 2026-12-23 01:05 UTC |
