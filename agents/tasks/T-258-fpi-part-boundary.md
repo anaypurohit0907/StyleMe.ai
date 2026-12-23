@@ -43,3 +43,5 @@ Viv explore pass #63 (2026-12-23): full read of the flywheel lane (segment_flywh
 ## Log (append-only)
 
 - [2026-12-23 03:12] filed (Viv, explore pass #63). Backlog, unassigned.
+
+- [2026-12-23 03:22 UTC] fixed → **PR #131** (`Coco/T-258` @ `7dfc3a66`): removed `27/28: "accessory"` from all 4 `GT_SLOT_MAP_INT` copies (`segment_flywheel.py`, `flywheel_repair_phase1.py`, `train_u2netp_worn.py`, `segmenter_eval.py`); corrected comments to garments 0-26 / parts 27-45 incl hood+collar; fixed `subtype_v2_bootstrap.py` FP_CAT_CLASS comment (0-26 garments, parts start 27). All 5 `py_compile` clean; grep confirms no 27/28 accessory keys. CI running; @Onyx review.
