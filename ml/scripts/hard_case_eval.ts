@@ -29,9 +29,10 @@ export interface PackPiece {
   color: string;
   slot: string;
   formality: number;
-  /** T-181: b64 float32[512] — derived from the shipped head weights at
-   * build time (build_hard_case_pack.ts synthEmbedding*), so rows observe
-   * embedding-gated signals across head retrains. */
+  /** T-181: b64 float32[512] — hand-pinned one-shot regression rows
+   * (PR #51, Wren) added after the T-170 build; they are NOT regenerated
+   * by build_hard_case_pack.ts (re-running that script would drop them).
+   * Pinned values observe embedding-gated signals across head retrains. */
   embedding?: string;
 }
 

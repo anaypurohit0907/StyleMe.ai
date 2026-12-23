@@ -19,7 +19,7 @@
     "correctionRows": 0
   },
   "counts": {
-    "total": 87,
+    "total": 91,
     "byClass": {
       "color-clash": 32,
       "party-underdressed": 5,
@@ -28,11 +28,15 @@
       "occasion-overdressed": 10,
       "shoe-body-gap": 7,
       "occasion-underdressed": 11,
-      "occasion-ban": 1
+      "occasion-ban": 1,
+      "embedding-coherence-fire": 1,
+      "embedding-coherence-clean": 1,
+      "embedding-register-fire": 1,
+      "embedding-register-clean": 1
     },
     "byVerdict": {
-      "down": 52,
-      "borderline": 35
+      "down": 54,
+      "borderline": 37
     }
   },
   "cases": [
