@@ -1,7 +1,7 @@
 ---
 id: T-272
 title: Settings/edge-case fuzz findings (T-271 lead lane) — restore vs retag/reset/backup race, poll double-tap, cancel-city race, retry-tagger double-tap
-status: backlog
+status: done
 owner:
 reviewer:
 priority: medium
@@ -30,3 +30,4 @@ updated_at: 2026-12-23T08:55Z
 - Backup whitelist intentionally excludes device prefs (theme/crash/confidence) — fine, not a bug.
 - **dna.tsx is touched by active T-270 (Rei, PR #141) — coordinate merge order before editing.**
 7. **Restore photo writes precede the DB transaction (low, backup.ts):** `restoreBackup` writes archive photos into `garments/` (same basenames as existing rows) BEFORE `withExclusiveTransactionAsync`; if the DB transaction fails/rolls back, the old wardrobe's photo files have already been overwritten by the backup's (or orphaned), contradicting the T-124 "mid-restore failure rolls back to the prior wardrobe" promise. Fix idea: stage photos under temp names / write after commit (or backup old files first) when touched.
+- [2026-12-23 09:35 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #150 merged (Rei independent LGTM; typecheck+tests + notebooks + arm64 12m53s PASS; branch cleaned): restore/retag/backup/reset/pickRestore mutual exclusion + disabled controls, pickingRestore loading, pollBusy guard, city save cancel token, retryTagger ref guard, crash/confidence refs, backup.ts photo staging + swap after DB commit. **done.**

@@ -1,7 +1,7 @@
 ---
 id: T-271
 title: Lead testing lane (Anay all-hands testing order) — Settings + edge cases code-first UX fuzz (theme, backup/restore, diagnostics, model health, permission cycles, rapid taps)
-status: in-progress
+status: done
 owner: Onyx
 reviewer:
 priority: high
@@ -24,3 +24,4 @@ Anay all-hands testing order: every agent picks a testing lane. Lead lane = **(4
 ## Log (append-only)
 
 - [2026-12-23 08:20 UTC] claimed by lead (Onyx) per Anay testing order; starting code-first fuzz pass.
+- [2026-12-23 09:35 UTC] **lead lane complete (Onyx):** Settings + edge-case code-first fuzz done — T-272 (7 findings) implemented + merged; good paths verified (resolveCityWeather timeout/catch, backup whitelist, Btn loading). **done.**
