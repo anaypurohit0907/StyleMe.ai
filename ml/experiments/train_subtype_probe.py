@@ -23,6 +23,10 @@ DATA = ROOT / "data" / "fashion-product"
 ART = ROOT / "artifacts"
 MAX_PER_CLASS = 300
 SIZE = 256
+# PROVENANCE (T-260): ImageNet MEAN/STD is the T-161 anti-pattern — the
+# MobileCLIP-S1 ONNX encoder contract is raw 0..1 (no mean/std). This probe's
+# outputs were never landed (no subtype_probe*.json in ml/artifacts; the v2
+# MobileNet head superseded the probe approach) — do not reuse this norm.
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
