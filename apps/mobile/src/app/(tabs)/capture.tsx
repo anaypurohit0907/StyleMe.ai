@@ -80,6 +80,9 @@ export default function Capture() {
     [],
   );
   const [busy, setBusy] = useState(false);
+  /** T-252: double-tap guard — state re-render lags the second tap, so the
+   *  save gate needs a ref. Add double-counts the session ring otherwise. */
+  const savingRef = useRef(false);
   const [stage, setStage] = useState("");
   const [cutoutNote, setCutoutNote] = useState("");
   // T-216: the model's slot confidence (0..1) for the review line. 0 = the
@@ -502,7 +505,17 @@ export default function Capture() {
   }
 
   async function save() {
+    if (savingRef.current) return; // T-252: fast double-tap saves once
     if (!uri || !attrs || !draftId) return;
+    savingRef.current = true;
+    try {
+      await saveDraftInner();
+    } finally {
+      savingRef.current = false;
+    }
+  }
+
+  async function saveDraftInner() {
     // T-165: inline edits are real corrections — diff against the model's
     // untouched read so the flywheel (T-008/T-135/retraining) learns from
     // confirm-time fixes exactly like item-sheet fixes.
@@ -633,7 +646,7 @@ export default function Capture() {
                 </View>
                 {segArtifacts ? (
                   <View style={s.footerBtn}>
-                    <Btn label="Adjust cutout" variant="ghost" onPress={openEditor} />
+                    <Btn label="Adjust cutout" variant="ghost" onPress={openEditor} disabled={busy} />
                   </View>
                 ) : null}
               </View>
@@ -644,11 +657,11 @@ export default function Capture() {
               <TagSummary attrs={attrs} changed={changedFields} />
               <View style={s.footerRow}>
                 <View style={s.footerBtn}>
-                  <Btn label="Edit tags" variant="ghost" onPress={() => setEditingTags(true)} />
+                  <Btn label="Edit tags" variant="ghost" onPress={() => setEditingTags(true)} disabled={busy} />
                 </View>
                 {segArtifacts ? (
                   <View style={s.footerBtn}>
-                    <Btn label="Adjust cutout" variant="ghost" onPress={openEditor} />
+                    <Btn label="Adjust cutout" variant="ghost" onPress={openEditor} disabled={busy} />
                   </View>
                 ) : null}
               </View>
@@ -675,11 +688,12 @@ export default function Capture() {
           <Btn label="Add to wardrobe" onPress={() => void save()} loading={busy} />
           <View style={s.footerRow}>
             <View style={s.footerBtn}>
-              <Btn label="Retake" variant="ghost" onPress={() => retake()} />
+              <Btn label="Retake" variant="ghost" onPress={() => retake()} disabled={busy} />
             </View>
             <View style={s.footerBtn}>
               <Btn
                 label="Skip this piece"
+                disabled={busy}
                 variant="ghost"
                 onPress={() => {
                   void bumpFunnel("capture_skip");
