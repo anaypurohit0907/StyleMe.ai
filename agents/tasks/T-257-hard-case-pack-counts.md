@@ -1,8 +1,8 @@
 ---
 id: T-257
 title: hard-case pack.json counts stale (87 vs 91 rows); eval header cites nonexistent build-time synthEmbedding*
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 reviewer:
 priority: low
 depends_on: []
@@ -12,6 +12,7 @@ files:
   - agents/tasks/T-257-hard-case-pack-counts.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
 updated_at: 2026-12-23 03:12
 ---
