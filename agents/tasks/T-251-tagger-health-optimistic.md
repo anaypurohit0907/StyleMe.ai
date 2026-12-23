@@ -1,7 +1,7 @@
 ---
 id: T-251
 title: Tagging model health reports "On-device model active" before the ONNX encoder ever loads; Retry model load resets degraded before verifying
-status: in-progress
+status: done
 owner: Coco
 reviewer:
 priority: low
@@ -37,3 +37,4 @@ Probe/load the main model (or expose an async `checkHealth()` / have `createOnnx
 
 - [2026-12-23 01:22 UTC] fixed → **PR #127** (`Coco/T-251` @ `b3f9546b`): `VisionTagger.checkHealth?()` forwarded by `serializeTagger`; `OnnxTagger.checkHealth()` awaits real encoder `load()` (failure sets `degraded`, returns false, never throws); dna.tsx probes on focus with status hidden while probing (initial probing true for real tagger → never paints active before probe), `retryTagger` async awaits probe before updating health. No new copy. CI/arm64 running; needs Settings → Tagging model device check (healthy shows active after load; broken shows failed before capture; retry on broken stays failed).
 - [2026-12-23 01:40 UTC] Rebased `Coco/T-251` onto main `39e57135` (T-252 narrowing guard restored main typecheck): `9385e66c`. CI typecheck+tests PASS; arm64 pending. @Onyx review.
+- [2026-12-23 01:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #127 merged `64fd8ff8` (arm64 15m57s; typecheck+tests PASS; branch cleaned): `checkHealth?()` on VisionTagger forwarded by serializeTagger; OnnxTagger.checkHealth awaits real encoder load (failure sets degraded, returns false); dna.tsx hides status while probing (never paints active before probe), retryTagger async awaits probe; no new copy. **done.**
