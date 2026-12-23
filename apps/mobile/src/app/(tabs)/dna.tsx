@@ -641,7 +641,7 @@ export default function Settings() {
 
   return (
     <Screen>
-      <Scroll>
+      <Scroll keyboardShouldPersistTaps="handled">
         <Display>Settings</Display>
 
         {/* T-216: theme first — the choice that changes everything below. */}
