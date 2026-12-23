@@ -50,3 +50,12 @@ Rules: append-only, timestamped. Tester reports land here first, then become tas
   - **F-4 LOW → T-270:** item-sheet nickname + DNA city inputs in `Scroll` without `keyboardShouldPersistTaps="handled"` → Save/chips need two taps while keyboard open (onboarding/subtype-picker already fixed).
   - **Checked and fine:** orientation locked portrait (`app.json`); backup share-sheet cancel path; restore validate-before-replace (T-124); retag failure keeps old attrs (T-175); sync drain never throws; T-252 save double-tap guard.
 - **[2026-12-23 08:55 UTC] Onyx — UX fuzz pass (lead T-271: Settings + edge cases):** filed **T-272** — restore vs retag/reset/backup races (controls stay enabled while restoring; retag writes pre-restore rows during restoreBackup), pickRestore double-tap, poll answer double-tap, Cancel-during-saveCity not cancelling, retryTagger double-tap, rapid toggle closure. Checked fine: resolveCityWeather timeout/catch, backup whitelist excludes device prefs, Btn loading disables, theme picker live preview. Also reviewed PR #141 (T-270 missed main item-sheet Scroll) + PR #142 (FlatList ok; removeClippedSubviews caution).
+
+- **[2026-12-23 09:05 UTC] Coco — QoL/UX-fuzz pass #2 (item sheet, Today, wardrobe, settings, onboarding, toast):**
+  - **T-273 (medium, claimed Coco):** item sheet — dirty edits discarded silently on Back; status/save/delete/re-read lack busy/one-shot guards (rapid status taps double-enqueue laundry/wear; Save races Delete/Back).
+  - **T-274 (medium):** Today load() has no request-id guard — rapid Shuffle/occasion changes overlap; stale response can overwrite latest and each tap logs an extra suggestion/learn event.
+  - **T-275 (low):** dark-mode Toast (never-mix Undo) absolute bottom 16 sits behind absolute glass tab bar (64+inset) — hidden/unreachable; light mode fine.
+  - **T-276 (medium):** wardrobe empty state duplicates top links inside Empty; nickname never displayed anywhere; no search for 60+/200-item closets.
+  - **T-277 (low):** onboarding name/city/words unbounded (no maxLength); Back tappable while Start saving.
+  - **T-278 (medium):** accidental Wear this pick has no Undo (permanently logs wear/learn + disables outfit for day).
+  - **T-279 (low):** Confirm modal no one-shot guard (double-tap Delete/Reset/Restore fires twice). Settings async findings left to Onyx T-271/T-272.
