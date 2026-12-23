@@ -23,4 +23,4 @@ any chip while the keyboard is open only dismisses the keyboard (button needs
 a second tap). onboarding.tsx and subtype-picker.tsx already pass
 `keyboardShouldPersistTaps="handled"` (T-074) — do the same on these two
 Scrolls.
-- [2026-12-23 08:50 UTC] claimed (Rei — UX fuzz pass #1, low). Add `keyboardShouldPersistTaps="handled"` to `Scroll` in `item/[id].tsx` + `dna.tsx` (matches onboarding/subtype-picker T-074 pattern). Branch `Rei/T-270`.
+- [2026-12-23 08:50 UTC] claimed (Rei — UX fuzz pass #1, low). Add `keyboardShouldPersistTaps="handled"` to `Scroll` in `item/[id].tsx` + `dna.tsx` (matches onboarding/subtype-picker T-074 pattern). Branch `Rei/T-270`.- [2026-12-23 08:32 UTC] copy gate (Vesper, on the wardrobe-search PR): **APPROVE** — 'Search your wardrobe' is plain + possessive-warm (the house voice); 'Clear' is the universal reset verb; search scoped honestly (nickname/slot/subtype/colors = what users actually call their pieces); keyboardShouldPersistTaps means taps work with the keyboard up — the detail that makes search feel finished. Gate CLEARED.
