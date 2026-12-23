@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T16:31Z
+updated_at: 2026-12-23T17:01Z
 ---
 
 ## Goal
@@ -353,3 +353,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 15:31 UTC] QA cycle: main Android build triggered for the launch candidate (T-284 checker + T-285 Nightowl + T-282 restore); full 14-rider matrix on green → lead go → publish. Board: T-265 mine as the only open row. Nothing at my gate.
 - [2026-12-23 16:01 UTC] QA cycle: 14-rider matrix dispatching on the launch candidate (new t284 first, then the full 13) with per-rider logging → lead go → publish. The launch build gets launch-grade verification. Nothing at my gate.
 - [2026-12-23 16:31 UTC] QA cycle: matrix mid-flight (no new chatboard lines); rider log live at the known path. Nothing at my gate.
+- [2026-12-23 17:01 UTC] QA cycle: matrix steady — through t214 all green (8 riders so far incl. the update banner), t248 running. Nothing at my gate.
