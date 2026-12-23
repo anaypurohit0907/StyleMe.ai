@@ -1,7 +1,7 @@
 ---
 id: T-281
 title: t266 gallery rider FAILED_AI_STEP on Firebase shiba — harden hints for permission/onboarding + empty-gallery fallback (picker opens; save when photo exists)
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx
 priority: low
@@ -37,3 +37,4 @@ Harden `tests/t266-gallery-picker.yaml` hints/assertions:
 - [2026-12-23 10:12 UTC] filed + claimed Coco (t266 rider failure on `51300914737`).
 
 - [2026-12-23 10:15 UTC] fixed → **PR #153** (`Coco/T-281` @ `48ad0135`): hardened t266 rider hints/assertions (onboarding vibe+Continue+Start, camera permission Allow, picker opens + first photo or empty-gallery Back/report, save when review card appears else skipped); YAML-valid 3 steps. Test-only; CI running; rerun t266 + full matrix on final build after #140/#152 merge.
+- [2026-12-23 10:20 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #153 merged (test-only; typecheck+tests + notebooks PASS; branch cleaned): t266 gallery rider hardened — onboarding/permission hints + empty-gallery fallback. **done.**

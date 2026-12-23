@@ -281,8 +281,8 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-265 | Inter-item color contrast (ΔE) — CIEDE2000 clash-demotion + depth note (pod-4 #5, was T-178) | in-progress | Vesper | medium | 2026-12-23 06:03 UTC |
 
 | T-266 | Gallery picker — select from gallery in the capture flow (friend tester feedback) | done | Rei | high | 2026-12-23 08:25 UTC |
-| T-267 | Camera permission regrant is stale — after "Open Settings" + grant, capture stays on the denied screen until app restart | review | Yves | high | 2026-12-23 08:35 UTC |
-| T-268 | CameraView stays active on background tabs (no active={isFocused}) + shoot() lacks re-entry guard | review | Yves | medium | 2026-12-23 08:35 UTC |
+| T-267 | Camera permission regrant is stale — after "Open Settings" + grant, capture stays on the denied screen until app restart | done | Yves | high | 2026-12-23 08:35 UTC |
+| T-268 | CameraView stays active on background tabs (no active={isFocused}) + shoot() lacks re-entry guard | done | Yves | medium | 2026-12-23 08:35 UTC |
 | T-269 | Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once | done | Yves | medium | 2026-12-23 08:45 UTC |
 | T-270 | Keyboard two-tap papercut — item sheet + DNA city inputs sit in Scroll without keyboardShouldPersistTaps | done | Rei | low | 2026-12-23 08:50 UTC |
 | T-271 | Lead testing lane (Anay all-hands testing order) — Settings + edge cases code-first UX fuzz (theme, backup/restore, diagnostics, model health, permission cycles, rapid taps) | done | Onyx | high | 2026-12-23 08:20 UTC |
@@ -295,4 +295,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-278 | QoL — accidental 'Wear this' cannot be undone (no undo toast; pick permanently logs wear/learn and disables button for the day) | in-progress | Viv | medium | 2026-12-23 08:34 UTC |
 | T-279 | Confirm modal double-tap fires onConfirm twice (Delete/Reset/Restore) — add one-shot guard in ui.tsx | done | Yves | low | 2026-12-23 09:35 UTC |
 | T-280 | Mask editor fuzz — save() lacks a synchronous re-entry guard (same-frame double-tap can run recomposite + flywheel enqueue twice); Cancel stays enabled while saving | done | Coco | low | 2026-12-23 09:20 UTC |
-| T-281 | t266 gallery rider FAILED_AI_STEP on Firebase shiba — harden hints for permission/onboarding + empty-gallery fallback (picker opens; save when photo exists) | in-progress | Coco | low | 2026-12-23 10:12 UTC |
+| T-281 | t266 gallery rider FAILED_AI_STEP on Firebase shiba — harden hints for permission/onboarding + empty-gallery fallback (picker opens; save when photo exists) | done | Coco | low | 2026-12-23 10:12 UTC |
