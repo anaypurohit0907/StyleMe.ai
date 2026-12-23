@@ -300,3 +300,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-283 | Marketing plan rewrite with Anay's founder story/philosophy — positioning, taglines, Reddit drafts A/B/C, reply kit, Play copy | done | Onyx | high | 2026-12-23 12:45 UTC |
 | T-284 | In-app update checker — new version banner + one-tap update, no silent auto-update | done | Rei | high | 2026-12-23 14:20 UTC |
 | T-285 | Nightowl default theme — warm dark, refined accent, rust as option (Anay: the orange is meh, go crazy) — renumbered from Coco T-283 (ID collision with marketing T-283) | done | Onyx | high | 2026-12-23 12:30 UTC |
+| T-286 | QoL — extend pick Undo toast window 6s→12s (t278 AI-latency flake + human UX); rider hint update | in-progress | Rei | medium | 2026-12-23 18:10 UTC |
