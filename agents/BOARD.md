@@ -296,3 +296,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-279 | Confirm modal double-tap fires onConfirm twice (Delete/Reset/Restore) — add one-shot guard in ui.tsx | done | Yves | low | 2026-12-23 09:35 UTC |
 | T-280 | Mask editor fuzz — save() lacks a synchronous re-entry guard (same-frame double-tap can run recomposite + flywheel enqueue twice); Cancel stays enabled while saving | done | Coco | low | 2026-12-23 09:20 UTC |
 | T-281 | t266 gallery rider FAILED_AI_STEP on Firebase shiba — harden hints for permission/onboarding + empty-gallery fallback (picker opens; save when photo exists) | done | Coco | low | 2026-12-23 10:12 UTC |
+| T-282 | Backup restore only restores newest backup in folder root — no choice among multiple, no subfolder scan, Android 11+ only (iOS misleading error); same-day filename collision | backlog | — | medium | 2026-12-23 10:46 UTC |
