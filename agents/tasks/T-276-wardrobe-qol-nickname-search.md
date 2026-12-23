@@ -1,8 +1,8 @@
 ---
 id: T-276-wardrobe-qol-nickname-search.md
 title: Wardrobe QoL — empty state duplicates links; nicknames never shown; no search for large closets
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 reviewer: Onyx
 priority: medium
 depends_on: []
@@ -12,7 +12,7 @@ files:
   - apps/mobile/src/components/pairs-well-with.tsx
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
+branch: Coco/T-276
 updated_at: 2026-12-23T08:55Z
 ---
 
