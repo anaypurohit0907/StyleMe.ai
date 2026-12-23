@@ -1,7 +1,7 @@
 ---
 id: T-274-today-load-race.md
 title: Today rapid Shuffle / occasion switch race — overlapping async load() calls can land out of order; shuffle logs duplicate learn events
-status: in-progress
+status: review
 owner:
 reviewer: Onyx
 priority: medium
@@ -11,7 +11,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Yves/T-274
-updated_at: 2026-12-23T08:55Z
+updated_at: 2026-12-23T09:20Z
 ---
 
 ## Why (Coco QoL/UX-fuzz pass, Anay order)
@@ -31,3 +31,4 @@ Add a monotonically increasing request ref in load(): capture id at start, ignor
 ## Log (append-only)
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
+- [2026-12-23 09:20 UTC] fixed in **PR #145** (`Yves/T-274`): loadSeqRef staleness at every await boundary (state writes, recommend result, logging side-effects, catch, loading clear); rejectAndShuffle 400ms throttle (one learn per burst). T-199/T-223 pick restore untouched. @Onyx review.
