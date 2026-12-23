@@ -1,16 +1,28 @@
 ---
 id: T-284
 title: In-app update checker — "new version available" banner + one-tap update (no silent auto-update)
-status: backlog
+status: in-progress
 owner: Rei
 priority: high
 depends_on: []
 files:
+  - .github/workflows/android.yml
+  - .github/workflows/publish.yml
+  - apps/mobile/app.json
+  - apps/mobile/package.json
+  - package-lock.json
   - apps/mobile/src/lib/update.ts
-  - apps/mobile/src/app/(tabs)/_layout.tsx
+  - apps/mobile/src/components/update-banner.tsx
   - apps/mobile/src/app/_layout.tsx
-branch:
-updated_at:
+  - apps/mobile/src/app/(tabs)/index.tsx
+  - apps/mobile/src/app/(tabs)/dna.tsx
+  - tests/t284-update-banner.yaml
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+  - agents/tasks/T-284-in-app-update-checker.md
+branch: Rei/T-284
+updated_at: 2026-12-23 14:20 UTC
 ---
 
 ## Goal
@@ -48,3 +60,4 @@ Since this is a side-loaded APK (not Play Store), the update flow works via GitH
 - Vesper taste gate on banner copy: "New version ready — a couple of fixes and improvements" style, honest-beta tone
 - [2026-12-23 12:55 UTC] board row added (Onyx); assigned Yves (lead).
 - [2026-12-23 14:15 UTC] **reassigned by lead (Onyx):** previous owner idle 20+ min post-publish; Rei to claim + build next candidate.
+- [2026-12-23 14:20 UTC] **claimed (Rei, lead reassignment 14:15 UTC; high — next build).** Plan: build identity via `EXPO_PUBLIC_BUILD_RUN_ID`/`_SHA` inlined in android.yml; publish.yml uploads machine-readable `build-info.json` asset (`run_id`, `head_sha`, `apk_sha256`, `apk_bytes`, `published_at`) alongside `app-release.apk`; update.ts fetches `releases/tags/apk-latest` + build-info (public, unauthenticated, 8s timeout, silent on any failure), compares run id (`latest > own` = newer), cached once per app session; banner on Today (Update with download progress + installer intent via `expo-intent-launcher`, Later dismisses for session, unknown-sources error links to Settings); check kicked off non-blocking from root Gate after onboarding; Diagnostics test link previews banner for rider (no server state touched). `REQUEST_INSTALL_PACKAGES` manifest permission. Vesper gate on all new copy.
