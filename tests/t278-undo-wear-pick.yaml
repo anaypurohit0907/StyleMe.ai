@@ -6,10 +6,10 @@ tests:
         hint: Complete onboarding if it appears (name can stay empty). On the Add/capture tab, do this for each piece — tap Capture, wait for the review card, tap "Edit tags" (an "Adjust cutout" button may sit beside it — do NOT tap it), scroll to the Slot chips if needed and tap the slot (piece 1 = "top", piece 2 = "bottom", piece 3 = "shoes"), then tap "Add to wardrobe" in the sticky footer. After the third save, tap the Today tab.
         finalScreenAssertion: The Today tab shows an outfit card with "Option 1" and a "Wear this" button (no "Need a few more pieces." message).
       - goal: Tap "Wear this" on the offered outfit, then quickly tap the "Undo" action in the toast that appears
-        hint: Tap the "Wear this" button on Option 1. A toast slides up at the bottom reading "Wear it. Tap Undo if it was a slip." with a tappable "Undo" — tap that "Undo" promptly (the toast disappears after a few seconds).
+        hint: Tap the "Wear this" button on Option 1. A toast slides up at the bottom reading "Wear it. Tap Undo if it was a slip." with a tappable "Undo" — tap that "Undo" promptly (the toast disappears after a few seconds). If the toast disappears before you can tap it, tap "Wear this" again to make it reappear, then tap "Undo" within a couple of seconds.
         finalScreenAssertion: After the undo, a toast reading "Unlogged — that one's back in rotation." appears, and the Option 1 button reads "Wear this" again (NOT "Picked") — the pick was reversed and the outfit re-enabled; no crash or error message.
       - goal: Pick again, then double-tap the "Undo" action in the toast
-        hint: Tap "Wear this" on Option 1 again, wait for the toast, then tap its "Undo" action twice in quick succession.
+        hint: Tap "Wear this" on Option 1 again, wait for the toast to appear, then tap its "Undo" action twice in quick succession (the second tap is a guarded no-op). If the toast disappears before you can tap it, tap "Wear this" once more to re-show it, then double-tap "Undo".
         finalScreenAssertion: The pick is undone exactly once — Option 1 reads "Wear this" again, the "Unlogged — that one's back in rotation." toast is shown, and there is no crash, no doubled side effect, and no error message.
       - goal: Confirm the wardrobe still shows all three pieces and no error state
         hint: Tap the Wardrobe tab, wait for it to render, then tap the Today tab again.
