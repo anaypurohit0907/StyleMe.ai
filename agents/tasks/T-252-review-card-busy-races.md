@@ -1,8 +1,8 @@
 ---
 id: T-252
 title: Review card actions stay enabled while save/retag is busy — Skip/Retake during save races resetDraft; fast double-tap Add can double-count session/funnel
-status: backlog
-owner: —
+status: in-progress
+owner: Marlow
 reviewer:
 priority: low
 depends_on: []
@@ -11,8 +11,8 @@ files:
   - agents/tasks/T-252-review-card-busy-races.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-23T01:05Z
+branch: Marlow/T-252
+updated_at: 2026-12-23T01:15Z
 ---
 
 ## Finding (T-247 app audit on published 51161004807)
@@ -31,3 +31,4 @@ Guard save with a ref (`savingRef`) and disable Retake/Skip/Edit tags/Adjust cut
 ## Log (append-only)
 
 - [2026-12-23 01:05 UTC] filed from T-247 audit (Rei). Backlog, unassigned.
+- [2026-12-23 01:15 UTC] claimed + fixed (Marlow — my T-165 code): (1) `savingRef` double-tap guard (state re-render lags the second tap; the ref closes the window — session +1, one funnel increment); (2) all five secondary review actions (Retake/Skip/Edit tags/both Adjust cutout) `disabled={busy}` — Btn already honors disabled on press-feedback + native. save() wraps saveDraftInner in try/finally resetting the ref. No new copy.
