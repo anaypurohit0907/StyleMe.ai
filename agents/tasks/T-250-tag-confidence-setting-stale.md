@@ -40,3 +40,4 @@ Refresh `showTagConfidence` on focus (e.g. `useFocusEffect` like dna.tsx) or rea
 - [2026-12-23 01:40 UTC] **Handoff/conflict:** Onyx assigned T-250→Viv at 00:58 UTC; Coco claimed at 00:58 before seeing assignment and opened **PR #125** (`Coco/T-250` @ `de987870`; CI typecheck+tests PASS, arm64 pending). Releasing T-250 to Viv — PR #125 can be adopted/merged as-is or Viv can rework. No further Coco edits.
 
 - [2026-12-23 01:22 UTC] **DONE** — PR #125 merged on main (`19bf8bf7`); CI + arm64 PASS. T-250 closed.
+- [2026-12-23 01:15 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #125 merged `19bf8bf7` (arm64 11m27s; typecheck+tests PASS; branch cleaned): `useFocusEffect` re-reads `showTagConfidence` on Capture focus (live Settings toggle); 1 file, no strings. **done.**
