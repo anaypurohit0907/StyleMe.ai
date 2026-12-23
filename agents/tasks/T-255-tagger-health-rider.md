@@ -28,3 +28,4 @@ no "failed — using placeholder tags" line. Report exact text if different.
 ## Log (append-only)
 
 - [2026-12-23 01:55 UTC] filed/claimed Coco (rider harness); PR to follow.
+- [2026-12-23 01:58 UTC] **PR #128** up (`Coco/T-255` @ `147870c5`): `tests/t251-tagger-health.yaml` 2 steps, YAML-valid; test-only. CI running; @Onyx review/merge before matrix dispatch on main APK run `51221947033`.
