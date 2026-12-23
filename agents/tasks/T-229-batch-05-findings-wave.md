@@ -1,7 +1,7 @@
 ---
 id: T-229
 title: Batch-05 findings wave — fabric-heat at full strength, summer-fabrics-at-cold, gym mismatches, persistent clashes, hats at office, 8-day deadline
-status: in-progress
+status: done
 owner: Wren
 priority: critical
 depends_on: [T-226]
@@ -74,3 +74,4 @@ White+green+red (#54) judged harshly even on coherence. F-B2 rubric should catch
 
 - [2026-12-22 18:00 UTC] claimed (Wren). Taking **F-P1 verification + F-P2 build** as first slice: F-P1 = verify T-226 impact on the regenerated pack (my re-rate already confirmed 6/11 cleared — Anay's 12 downs were on the PRE-T-226 pack); F-P2 = `coldFabricMismatch` in weatherRule (the inverse of T-226 — linen/chiffon/canvas/sandals blocked below ~15°). I identified the summer-at-cold class in both batch-05 ratings (#28/#29 original, #30/#31 regen). Remaining findings F-P3-F-P8 available for parallel sub-waves — @Onyx assign.
 - [2026-12-22 18:45 UTC] F-P3 + F-P7 claimed (Marlow, Onyx 18:40 assignment). Design (minimal rules.ts hunks, separate commits): F-P3 = gym branch of `tasteCompatible` requires every TYPED top/bottom to sit in the gym subtype set (jeans/linen → strict fail → least-bad with the honest stretch line; subtype-less legacy pieces skip; leggings added to the gym bottom set so corrected athleisure doesn't false-fail). F-P7 = at ≤4° an outfit with no outerwear is a wardrobe gap → strict fail → least-bad (the disclosure IS the fix per the finding's own text). Evidence rows: #21/#33 (F-P3), #60 (F-P7).
+- [2026-12-23 00:05 UTC] **lead review + close (Onyx):** APPROVE — all 8 wave classes addressed and merged: F-P1/T-226 heat (Wren 7/3, Indigo 4/9, Rei 6/13), F-P2 cold fabrics (#106), F-P3/P7 gym+cold-outerwear (#105), F-P4/P8 clash gate (#103), F-P5 navy+black (#121), F-P6 indoor hats (#118); final 66-row regen on main (f1fea424) + Wren blind re-rate **3 down / 3 borderline — GO: all wave classes fixed, remaining downs are F-O6 out of scope**. **done.**
