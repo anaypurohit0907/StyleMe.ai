@@ -215,11 +215,17 @@ export async function logWear(garmentIds: string[], occasion: string, ts: number
 /**
  * T-278: reverse the wear row that `logWear(garmentIds, ts)` just wrote.
  * Deletes only the row with the same (garment_ids, ts) pair, and restores
- * `last_worn_at` only when THIS pick's stamp is still current (a newer wear
- * of the same garment inside the undo window wins). If no wear row for a
- * garment remains, `last_worn_at` goes back to NULL (never worn).
+ * each garment's `last_worn_at` to its exact pre-pick value (`lastWornBefore`,
+ * NULL = never worn) — including T-138 manual "wearing today" stamps, which
+ * have no wear_log row and a recomputation from remaining rows would erase.
+ * The `last_worn_at = ts` guard restores only when THIS pick's stamp is still
+ * current: a newer wear of the same garment inside the undo window wins.
  */
-export async function undoWear(garmentIds: string[], ts: number): Promise<void> {
+export async function undoWear(
+  garmentIds: string[],
+  ts: number,
+  lastWornBefore: Record<string, number | null>,
+): Promise<void> {
   const d = await getDb();
   await d.runAsync(
     "DELETE FROM wear_log WHERE garment_ids = ? AND ts = ?",
@@ -227,10 +233,9 @@ export async function undoWear(garmentIds: string[], ts: number): Promise<void> 
     ts,
   );
   for (const id of garmentIds) {
-    const escaped = id.replace(/[\\%_]/g, (m) => `\\${m}`);
     await d.runAsync(
-      "UPDATE garments SET last_worn_at = COALESCE((SELECT MAX(worn_at) FROM wear_log WHERE garment_ids LIKE ? ESCAPE '\\'), NULL) WHERE id = ? AND last_worn_at = ?",
-      `%"${escaped}"%`,
+      "UPDATE garments SET last_worn_at = ? WHERE id = ? AND last_worn_at = ?",
+      lastWornBefore[id] ?? null,
       id,
       ts,
     );

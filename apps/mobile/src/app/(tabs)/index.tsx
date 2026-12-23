@@ -68,6 +68,7 @@ interface PickUndoSnapshot {
   lastPickBefore: string | null;
   pickedSigsBefore: string[];
   firstPickSigBefore: string | null;
+  lastWornBefore: Record<string, number | null>;
 }
 
 function parseLastPick(raw: string | null): LastPickRecord | null {
@@ -351,13 +352,17 @@ export default function Today() {
       const isFirstOutfit = (await getWearCount()) === 0;
       // T-278: snapshot the pre-pick writes so the undo toast can reverse
       // them — prefs + explore are full-state snapshots (restore = undo the
-      // preference/explore update), lastPick is the raw stored value, and
-      // the wear row is keyed by (garment_ids, ts).
+      // preference/explore update), lastPick is the raw stored value, the
+      // wear row is keyed by (garment_ids, ts), and each garment's
+      // last_worn_at is the value logWear is about to overwrite (may be a
+      // T-138 manual "wearing today" stamp with no wear_log row).
       const prefsBefore = await loadPrefs();
       const exploreBefore = await loadExplore();
       const lastPickBefore = await metaGet("lastPick");
       const pickedSigsBefore = pickedSigs;
       const firstPickSigBefore = firstPickSig;
+      const lastWornBefore: Record<string, number | null> = {};
+      for (const g of available) lastWornBefore[g.id] = g.lastWornAt ?? null;
       const wearTs = nowMs();
       // T-132: core writes — a failure must surface, never look like a dead tap.
       await recordPick(available, outfit, offered, today.context);
@@ -433,6 +438,7 @@ export default function Today() {
           lastPickBefore,
           pickedSigsBefore,
           firstPickSigBefore,
+          lastWornBefore,
         });
       }, UNDO_WINDOW_MS);
     } catch (err) {
@@ -447,8 +453,10 @@ export default function Today() {
   /**
    * T-278: reverse a just-made pick. Restores the pre-pick prefs/explore/
    * lastPick, deletes the wear row (same-ts guard; a newer wear of the same
-   * garment inside the window wins), re-enables the outfit, and re-recommends
-   * — load() re-reads lastPick, so the restored state is what persists.
+   * garment inside the window wins), restores each garment's last_worn_at to
+   * its exact pre-pick value (T-138 manual "wearing today" stamps included —
+   * they have no wear_log row), re-enables the outfit, and re-recommends —
+   * load() re-reads lastPick, so the restored state is what persists.
    * Known limits (beta, documented): the worker learn event already queued is
    * not compensated, and the wear_logged/first_wear funnel counters are not
    * decremented — both are best-effort signals, not user-visible state.
@@ -463,7 +471,7 @@ export default function Today() {
     try {
       await savePrefs(snap.prefsBefore);
       await saveExplore(snap.exploreBefore);
-      await undoWear(snap.garmentIds, snap.ts);
+      await undoWear(snap.garmentIds, snap.ts, snap.lastWornBefore);
       await metaSet("lastPick", snap.lastPickBefore ?? "");
       claimedRef.current.delete(snap.sig);
       setPickedSigs(snap.pickedSigsBefore);
