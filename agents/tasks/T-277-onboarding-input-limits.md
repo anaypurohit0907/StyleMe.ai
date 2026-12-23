@@ -1,8 +1,8 @@
 ---
 id: T-277-onboarding-input-limits.md
 title: Onboarding input fuzz — unbounded name/city/words TextInputs; Back remains tappable while Start is saving
-status: backlog
-owner:
+status: in-progress
+owner: Yves
 reviewer: Onyx
 priority: low
 depends_on: []
@@ -10,8 +10,8 @@ files:
   - apps/mobile/src/app/onboarding.tsx
   - agents/BOARD.md
   - agents/CHATBOARD.md
-branch:
-updated_at: 2026-12-23T08:55Z
+branch: Yves/T-277
+updated_at: 2026-12-23T09:45Z
 ---
 
 ## Why (Coco QoL/UX-fuzz pass, Anay order)

@@ -291,6 +291,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-274 | Today rapid Shuffle / occasion switch race — overlapping async load() calls can land out of order; shuffle logs duplicate learn events | review | Yves | medium | 2026-12-23 09:20 UTC |
 | T-275 | Dark mode — never-mix Toast/Undo sits behind the absolute glass tab bar (unreachable) | in-progress | Coco | low | 2026-12-23 09:05 UTC |
 | T-276 | Wardrobe QoL — empty state duplicates links; nicknames never shown; no search for large closets | backlog | — | medium | 2026-12-23 09:05 UTC |
-| T-277 | Onboarding input fuzz — unbounded name/city/words TextInputs; Back remains tappable while Start is saving | backlog | — | low | 2026-12-23 09:05 UTC |
+| T-277 | Onboarding input fuzz — unbounded name/city/words TextInputs; Back remains tappable while Start is saving | in-progress | Yves | low | 2026-12-23 09:45 UTC |
 | T-278 | QoL — accidental 'Wear this' cannot be undone (no undo toast; pick permanently logs wear/learn and disables button for the day) | backlog | — | medium | 2026-12-23 09:05 UTC |
 | T-279 | Confirm modal double-tap fires onConfirm twice (Delete/Reset/Restore) — add one-shot guard in ui.tsx | review | Yves | low | 2026-12-23 09:35 UTC |
