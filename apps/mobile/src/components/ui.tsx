@@ -346,6 +346,17 @@ export function Confirm({
   onCancel: () => void;
 }) {
   const t = useTheme();
+  // T-279: one-shot confirm — a rapid double-tap on Delete/Reset/Restore must
+  // fire onConfirm once per open (re-armed whenever the modal opens).
+  const firedRef = useRef(false);
+  useEffect(() => {
+    if (visible) firedRef.current = false;
+  }, [visible]);
+  const confirmOnce = () => {
+    if (firedRef.current) return;
+    firedRef.current = true;
+    onConfirm();
+  };
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
       <View style={[s.confirmBackdrop, { backgroundColor: t.overlayStrong }]}>
@@ -354,7 +365,7 @@ export function Confirm({
           <Text style={[s.body, { color: t.inkSoft }]}>{body}</Text>
           <View style={s.confirmActions}>
             <Btn label={cancelLabel} variant="ghost" onPress={onCancel} />
-            <Btn label={confirmLabel} variant={danger ? "danger" : "primary"} onPress={onConfirm} />
+            <Btn label={confirmLabel} variant={danger ? "danger" : "primary"} onPress={confirmOnce} />
           </View>
         </View>
       </View>
