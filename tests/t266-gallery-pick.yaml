@@ -1,0 +1,16 @@
+tests:
+  - displayName: T-266 gallery picker — "Pick from gallery" flows the same review pipeline
+    id: t266-gallery-pick
+    steps:
+      - goal: Launch the app and go to the Add/capture tab
+        hint: Complete onboarding if it appears. The capture screen shows the camera preview with a Capture button.
+        finalScreenAssertion: The capture screen is visible with both a "Capture" button and a "Pick from gallery" button.
+      - goal: Tap "Pick from gallery" and select one image from the device gallery
+        hint: If the gallery permission dialog appears, allow it. Pick any image — a clothing photo if available. If the picker opens and you can select an image, that is the key assertion.
+        finalScreenAssertion: The gallery picker opened and an image was selected — processing begins (a working/busy state shows, then the review card appears).
+      - goal: Verify the review card appears for the picked photo with tag editors
+        hint: After processing, the review card "Check this one." should appear with the compact summary and "Edit tags" — same as a camera capture.
+        finalScreenAssertion: The review card titled "Check this one." is visible with the "Edit tags" button and the "Add to wardrobe" primary action.
+      - goal: Tap "Add to wardrobe" to save the gallery-sourced piece
+        hint: The save should complete and return to the capture screen with the session progress advanced.
+        finalScreenAssertion: The camera screen returns and the capture session progress has advanced by one piece with no error message.

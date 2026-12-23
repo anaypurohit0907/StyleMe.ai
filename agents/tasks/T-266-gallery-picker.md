@@ -7,8 +7,11 @@ priority: high
 depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
+  - apps/mobile/package.json
+  - apps/mobile/app.json
+  - tests/t266-gallery-pick.yaml
 branch: Marlow/T-266
-updated_at: 2026-12-23T08:10Z
+updated_at: 2026-12-23T08:30Z
 ---
 
 ## Goal
@@ -38,3 +41,4 @@ Anay's friend tested the APK: camera works, cutout is good, tagger works. But: *
 - Test Lab rider exercises the gallery path
 - Vesper taste gate on the button copy
 - [2026-12-23 08:10 UTC] claimed (Marlow — capture flow owner; tester feedback is direct pre-release demand). Design: expo-image-picker `launchImageLibraryAsync`, one image, enters the identical segment→tag→review pipeline (the shoot() body refactored to take a photo URI source; camera + gallery share it). Vesper gate on button copy.
+- [2026-12-23 08:30 UTC] implemented on `Marlow/T-266`: (1) `processCapture(uri)` extracted — camera and gallery converge on the identical segment→tag→review pipeline (the segmenter already normalizes any source: EXIF baked, 1024px JPEG); (2) `pickFromGallery()` — expo-image-picker `launchImageLibraryAsync`, single image, cancel = no-op, permission denial = human copy; (3) "Pick from gallery" ghost button under Capture (disabled while busy); (4) expo-image-picker ~58.0.10 + app.json plugin entry; (5) rider `t266-gallery-pick.yaml` (4 steps, YAML-valid). funnel: both sources count as capture_shot. @Vesper gate on the two new strings.

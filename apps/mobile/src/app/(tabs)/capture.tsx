@@ -3,6 +3,7 @@ import { ActivityIndicator, Image, Linking, Platform, StyleSheet, View } from "r
 import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
+import * as ImagePicker from "expo-image-picker";
 import { useFocusEffect, useRouter } from "expo-router";
 import type { Correction, GarmentAttrs } from "@styleme/schema";
 import { diffCorrections } from "@styleme/schema/corrections";
@@ -177,7 +178,6 @@ export default function Capture() {
     draftEmbeddingRef.current = undefined;
     // Shutter moment: a single firm tap, not a buzz.
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    const start = Date.now();
     log("capture", "taking picture");
     try {
       const photo = await cameraRef.current?.takePictureAsync({ quality: 0.85, skipProcessing: true });
@@ -188,18 +188,72 @@ export default function Capture() {
       }
       log("capture", `picture ready ${photo.width ?? "?"}x${photo.height ?? "?"}`);
       void bumpFunnel("capture_shot");
-      const id = `g_${Date.now().toString(36)}`;
-      setDraftId(id);
-      setOriginalUri(photo.uri);
-      let coverage = 0;
-      let silhouette: import("@/lib/segment").SilhouetteProfile | null = null;
-      let fragmented = false;
-      let source = photo.uri;
-      try {
-        setStage(voice("narrate_capture_finding", tone));
-        const seg = await segmentGarment(photo.uri, id);
-        coverage = seg.coverage;
-        fragmented = seg.fragmented;
+      await processCapture(photo.uri);
+    } catch (err) {
+      logError("capture", `shoot FAILED: ${errorText(err)}`);
+      // T-120: strangers read the stage line; details stay in the log.
+      setStage("Capture failed — try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** T-266: gallery source — the tester-asked alternate input. Cancel is a
+   *  no-op; the picked URI enters the identical pipeline (the segmenter
+   *  normalizes any source: EXIF baked, 1024px JPEG). */
+  async function pickFromGallery() {
+    if (busy) return;
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      setSaveError("Gallery access is off — enable it in system settings for StyleMe.");
+      return;
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsMultipleSelection: false,
+      quality: 0.85,
+    });
+    if (result.canceled || !result.assets?.[0]?.uri) return;
+    const asset = result.assets[0]!;
+    log("capture", `gallery pick ${asset.width ?? "?"}x${asset.height ?? "?"}`);
+    setBusy(true);
+    setCutoutNote("");
+    setGateNote(null);
+    setSaveError(null);
+    setSegArtifacts(null);
+    setSegHints(null);
+    setChangedFields([]);
+    setRetagNote(null);
+    setPreviewSrc(null);
+    setStage("Adding your photo…");
+    draftEmbeddingRef.current = undefined;
+    try {
+      void bumpFunnel("capture_shot");
+      await processCapture(asset.uri);
+    } catch (err) {
+      logError("capture", `gallery pick FAILED: ${errorText(err)}`);
+      setStage("Couldn't use that photo — try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Shared capture pipeline (T-266 refactor): camera and gallery converge
+   *  here — segment, tag, review card. The caller owns busy/stage/reset. */
+  async function processCapture(photoUri: string) {
+    const start = Date.now();
+    const id = `g_${Date.now().toString(36)}`;
+    setDraftId(id);
+    setOriginalUri(photoUri);
+    let coverage = 0;
+    let silhouette: import("@/lib/segment").SilhouetteProfile | null = null;
+    let fragmented = false;
+    let source = photoUri;
+    try {
+      setStage(voice("narrate_capture_finding", tone));
+      const seg = await segmentGarment(photoUri, id);
+      coverage = seg.coverage;
+      fragmented = seg.fragmented;
         source = seg.cutoutUri;
         // T-115: silhouette profile rides the attrs (absent = legacy no-op).
         silhouette = seg.silhouette;
@@ -223,8 +277,8 @@ export default function Capture() {
       } catch (err) {
         logWarn("capture", `cutout path failed: ${errorText(err)}`);
         setCutoutNote("Couldn't separate the background — using the full photo. A plain surface helps.");
-        setUri(photo.uri);
-        setPreviewSrc(photo.uri);
+        setUri(photoUri);
+        setPreviewSrc(photoUri);
       }
       // T-076 narration: one honest line through cutout + tagging, then the
       // success line. The review card keeps the promise visible.
@@ -271,13 +325,6 @@ export default function Capture() {
       );
       setStage("");
       log("capture", `ready in ${Date.now() - start}ms`);
-    } catch (err) {
-      logError("capture", `shoot FAILED: ${errorText(err)}`);
-      // T-120: strangers read the stage line; details stay in the log.
-      setStage("Capture failed — try again.");
-    } finally {
-      setBusy(false);
-    }
   }
 
   function resetDraft() {
@@ -776,6 +823,9 @@ export default function Capture() {
           loading={busy}
           disabled={!cameraReady}
         />
+        {/* T-266: tester-asked alternate input — picked photos run the same
+            segment → tag → review pipeline; no separate flow. */}
+        <Btn label="Pick from gallery" variant="ghost" onPress={() => void pickFromGallery()} disabled={busy || !cameraReady} />
         {sessionCount >= MIN_SESSION ? (
           <Btn
             label="See your first outfit"
