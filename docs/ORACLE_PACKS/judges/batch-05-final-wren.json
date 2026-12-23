@@ -1,0 +1,16 @@
+{
+  "judge": "Wren",
+  "batch": 5,
+  "final": true,
+  "thumbsDown": [3, 10, 29],
+  "borderline": [18, 32, 33],
+  "reasons": {
+    "3": "white f4 silk blouse + black f3 sneakers at office 30° — F-O6 formality gap under f4 silk at office (batch-04 #2/#5 class)",
+    "10": "black f4 velvet dress + black f3 sneakers at errands 20° — F-O6 dressy dress + casual sneakers",
+    "29": "pink silk f3 dress + white f2 sneakers at office 30° — F-O6 sneakers under a dressy dress at office",
+    "18": "blue denim jacket + blue jeans — denim-on-denim (Canadian tuxedo); the task names texture-mixing as a future rule",
+    "32": "pink silk dress + tan sandals at casual 10° — silk+ sandals read cold for 10° casual; cold-fabric penalty may be sub-threshold here",
+    "33": "blue cotton shorts at casual 10° — cotton shorts at cold temp; cotton not in COLD_LIGHT set so the term doesn't catch it"
+  },
+  "notes": "FINAL T-229 gate verdict: **GO — the wave fixed the wave's classes.** Down count across ratings: 11 (original) → 7 (post-T-226 regen) → **3 (final, all wave rules)**. The 3 remaining downs are ALL F-O6 (sneakers-under-dressy at non-gym contexts) — a different failure class, not in the T-229 findings scope. Per-class verification: F-P1 heat×fabric ✓ (cold-snap office-30° least-bad, tailored 30° now silk/cotton), F-P2 cold×fabric ✓ (heatwave-at-cold re-ranked, some least-bad), F-P3/P7 gym+cold-outerwear ✓ (jeans at gym now least-bad #23/24), F-P4/F-P8 clash ✓ (pink+green #62 and teal+red #64 now least-bad, were unmarked), F-P5 navy+black ✓ (no navy+black down in this pack), F-P6 indoor hats ✓ (hats removed from all office-30° rows, remain at casual/gym/beach where allowed). **No new down class appeared. T-229 closes.**"
+}
