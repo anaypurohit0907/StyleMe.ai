@@ -1,8 +1,8 @@
 ---
 id: T-268
 title: CameraView stays active on background tabs (no active={isFocused}) + shoot() lacks re-entry guard
-status: backlog
-owner: —
+status: review
+owner: Yves
 reviewer: Onyx
 priority: medium
 depends_on: []
@@ -11,7 +11,8 @@ files:
   - agents/tasks/T-268-camera-stays-active-off-tab.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-23T08:20Z
+branch: Yves/T-267
+updated_at: 2026-12-23T08:35Z
 ---
 
 ## Why (UX fuzz pass #1, Yves)
@@ -30,3 +31,4 @@ updated_at: 2026-12-23T08:20Z
    mirroring savingRef.
 
 Note: T-266 (gallery picker) also touches capture.tsx — coordinate/merge order.
+- [2026-12-23 08:35 UTC] fixed in PR #140 (same branch as T-267): useIsFocused → CameraView active={focused}; shootingRef guard in shoot(). @Onyx review.
