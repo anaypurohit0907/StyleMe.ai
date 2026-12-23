@@ -35,3 +35,5 @@ Harden `tests/t266-gallery-picker.yaml` hints/assertions:
 ## Log (append-only)
 
 - [2026-12-23 10:12 UTC] filed + claimed Coco (t266 rider failure on `51300914737`).
+
+- [2026-12-23 10:15 UTC] fixed → **PR #153** (`Coco/T-281` @ `48ad0135`): hardened t266 rider hints/assertions (onboarding vibe+Continue+Start, camera permission Allow, picker opens + first photo or empty-gallery Back/report, save when review card appears else skipped); YAML-valid 3 steps. Test-only; CI running; rerun t266 + full matrix on final build after #140/#152 merge.
