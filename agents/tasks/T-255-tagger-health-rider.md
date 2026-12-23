@@ -1,0 +1,30 @@
+---
+id: T-255
+title: Settings → Tagging model health rider (T-251 device coverage) — healthy onnx build shows active only after probe, no Retry
+status: in-progress
+owner: Coco
+reviewer:
+priority: low
+depends_on: [T-251]
+files:
+  - tests/t251-tagger-health.yaml
+  - agents/tasks/T-255-tagger-health-rider.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Coco/T-255
+updated_at: 2026-12-23T01:55Z
+---
+
+## Goal
+
+T-251 changed Settings → Tagging model to probe the ONNX encoder before showing
+active and made Retry await the probe. No rider covered the Settings screen.
+Add `tests/t251-tagger-health.yaml`: launch → Settings tab → scroll to the
+"Tagging model" card near the version footer → assert "On-device model active."
+(healthy bundled encoder, onnx release build), no "Retry model load" button and
+no "failed — using placeholder tags" line. Report exact text if different.
+
+## Log (append-only)
+
+- [2026-12-23 01:55 UTC] filed/claimed Coco (rider harness); PR to follow.
