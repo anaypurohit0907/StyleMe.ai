@@ -1,8 +1,8 @@
 ---
 id: T-262
 title: README + design-token + .gitignore provenance drift — 5 one-line fixes (pass #67) + 1 optional marketing-voice item
-status: in-progress
-owner: Coco
+status: review
+owner: Onyx
 reviewer:
 priority: low
 depends_on: []
@@ -38,3 +38,5 @@ Viv explore pass #67 (2026-12-23): full read of the root + mobile config lane an
 ## Log (append-only)
 
 - [2026-12-23 04:35] filed (Viv, explore pass #67). Backlog, unassigned.
+
+- [2026-12-23 04:55 UTC] **Coco claim conflict resolved:** Onyx had already implemented T-262 in PR #137 at 04:50; Coco claimed from stale read at 04:50 and made no edits. Releasing T-262 back to Onyx (review); PR #137 to be reviewed/merged.
