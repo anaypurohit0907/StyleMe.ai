@@ -4,7 +4,7 @@ import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-re
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useIsFocused, useRouter } from "expo-router";
 import type { Correction, GarmentAttrs } from "@styleme/schema";
 import { diffCorrections } from "@styleme/schema/corrections";
 import { radius, space } from "@styleme/design";
@@ -31,11 +31,16 @@ const CAMERA_STYLE = { flex: 1 } as const;
 
 export default function Capture() {
   const router = useRouter();
+  // T-268: Tabs keep Capture mounted — pause the camera stream on background
+  // tabs (privacy indicator + battery) via CameraView active={focused}.
+  const focused = useIsFocused();
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const tone = useToneProfile();
   const reduce = useReducedMotion();
   const cameraRef = useRef<CameraView>(null);
+  // T-268: same-frame double-tap guard for the shutter (T-252 covered save()).
+  const shootingRef = useRef(false);
   const [permission, requestPermission, getPermission] = useCameraPermissions();
   const [uri, setUri] = useState<string | null>(null);
   const [originalUri, setOriginalUri] = useState<string | null>(null);
@@ -280,6 +285,8 @@ export default function Capture() {
   }
 
   async function shoot() {
+    if (shootingRef.current) return;
+    shootingRef.current = true;
     setBusy(true);
     clearDraftForShot();
     setStage("Capturing…");
@@ -298,6 +305,7 @@ export default function Capture() {
       // T-120: strangers read the stage line; details stay in the log.
       setStage("Capture failed — try again.");
     } finally {
+      shootingRef.current = false;
       setBusy(false);
     }
   }
@@ -305,7 +313,8 @@ export default function Capture() {
   /** T-266: pick one image from the phone's gallery and run the exact same
    * capture pipeline as a live shot (segment → tag → review → confirm/save). */
   async function pickFromGallery() {
-    if (busy) return;
+    if (busy || shootingRef.current) return;
+    shootingRef.current = true;
     setBusy(true);
     setStage("");
     setSaveError(null);
@@ -328,6 +337,7 @@ export default function Capture() {
       logError("capture", `gallery pick FAILED: ${errorText(err)}`);
       setStage("Couldn't open the gallery — try again.");
     } finally {
+      shootingRef.current = false;
       setBusy(false);
     }
   }
@@ -773,6 +783,7 @@ export default function Capture() {
         <CameraView
           ref={cameraRef}
           style={CAMERA_STYLE}
+          active={focused}
           facing="back"
           onCameraReady={onCameraReady}
           onMountError={onCameraMountError}
