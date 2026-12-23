@@ -8,7 +8,7 @@ import { paletteSwatch, radius, space } from "@styleme/design";
 import { Btn, Caption, Card, Confirm, Display, Empty, Screen, Scroll, Title } from "@/components/ui";
 import { OccasionPicker } from "@/components/occasion-picker";
 import { OutfitBadge, Toast, WhyPanel } from "@/components/why-panel";
-import { bumpFunnel, listGarments, logSuggestion, logWear, metaGet, metaSet, upsertGarment } from "@/lib/db";
+import { bumpFunnel, listGarments, logSuggestion, logWear, metaGet, metaSet, undoWear, upsertGarment } from "@/lib/db";
 import { depthRead, unlockPhrase } from "@/lib/wardrobe-depth";
 import { onAuthLocked } from "@/lib/api";
 import { useToneProfile, voice } from "@/lib/tone";
@@ -32,10 +32,12 @@ import {
   getWearStreak,
   getWeather,
   isStreakMilestone,
+  loadExplore,
   loadPrefs,
   recommendLocal,
   recordPick,
   resetDeviceIdentity,
+  saveExplore,
   savePrefs,
   sessionTargetOrNull,
   type LocalToday,
@@ -54,6 +56,19 @@ interface LastPickRecord {
   firstSig: string | null;
   /** Local date string the record belongs to. */
   date: string;
+}
+
+/** T-278: pre-pick state the undo toast restores (snapshot in pick()). */
+interface PickUndoSnapshot {
+  sig: string;
+  garmentIds: string[];
+  ts: number;
+  prefsBefore: Awaited<ReturnType<typeof loadPrefs>>;
+  exploreBefore: Awaited<ReturnType<typeof loadExplore>>;
+  lastPickBefore: string | null;
+  pickedSigsBefore: string[];
+  firstPickSigBefore: string | null;
+  lastWornBefore: Record<string, number | null>;
 }
 
 function parseLastPick(raw: string | null): LastPickRecord | null {
@@ -327,9 +342,23 @@ export default function Today() {
     claimedRef.current.add(sig);
     try {
       const isFirstOutfit = (await getWearCount()) === 0;
+      // T-278: snapshot the pre-pick writes so the undo toast can reverse
+      // them — prefs + explore are full-state snapshots (restore = undo the
+      // preference/explore update), lastPick is the raw stored value, the
+      // wear row is keyed by (garment_ids, ts), and each garment's
+      // last_worn_at is the value logWear is about to overwrite (may be a
+      // T-138 manual "wearing today" stamp with no wear_log row).
+      const prefsBefore = await loadPrefs();
+      const exploreBefore = await loadExplore();
+      const lastPickBefore = await metaGet("lastPick");
+      const pickedSigsBefore = pickedSigs;
+      const firstPickSigBefore = firstPickSig;
+      const lastWornBefore: Record<string, number | null> = {};
+      for (const g of available) lastWornBefore[g.id] = g.lastWornAt ?? null;
+      const wearTs = nowMs();
       // T-132: core writes — a failure must surface, never look like a dead tap.
       await recordPick(available, outfit, offered, today.context);
-      await logWear(outfit.garmentIds, occasion, nowMs());
+      await logWear(outfit.garmentIds, occasion, wearTs);
       // T-199: make the pick a day-scoped fact — restored on the next load,
       // and it blocks a same-day re-pick of this outfit. The state updates
       // are plain (can't fail); the meta write is best-effort — if it
@@ -376,12 +405,86 @@ export default function Today() {
       } catch (err) {
         logError("today", `streak update failed: ${errorText(err)}`);
       }
+      // T-278: the pick's toast carries the Undo; the streak celebration is
+      // delayed past the window so a pick that gets undone is not both
+      // celebrated and erased. claimStreakCelebration stays the once-per-day
+      // gate — a non-milestone streak makes the timer a no-op.
+      if (isStreakMilestone(nextStreak.days)) {
+        celebrateTimer.current = setTimeout(() => {
+          celebrateTimer.current = null;
+          void (async () => {
+            try {
+              if (await claimStreakCelebration(nextStreak.days)) {
+                await bumpFunnel("streak_milestone");
+                showToast(voice("streak", tone, "streak"));
+              }
+            } catch (err) {
+              logError("today", `streak update failed: ${errorText(err)}`);
+            }
+          })();
+        }, UNDO_WINDOW_MS);
+      }
+      showToast("Wear it. Tap Undo if it was a slip.", () => {
+        void undoPick({
+          sig,
+          garmentIds: outfit.garmentIds,
+          ts: wearTs,
+          prefsBefore,
+          exploreBefore,
+          lastPickBefore,
+          pickedSigsBefore,
+          firstPickSigBefore,
+          lastWornBefore,
+        });
+      }, UNDO_WINDOW_MS);
     } catch (err) {
       // T-199: release the claim — nothing was recorded, the outfit may
       // be picked again.
       claimedRef.current.delete(sig);
       logError("today", `pick failed: ${errorText(err)}`);
       showToast("Couldn't log that one — try again. Details are in the scan log.");
+    }
+  }
+
+  /**
+   * T-278: reverse a just-made pick. Restores the pre-pick prefs/explore/
+   * lastPick, deletes the wear row (same-ts guard; a newer wear of the same
+   * garment inside the window wins), restores each garment's last_worn_at to
+   * its exact pre-pick value (T-138 manual "wearing today" stamps included —
+   * they have no wear_log row), re-enables the outfit, and re-recommends —
+   * load() re-reads lastPick, so the restored state is what persists.
+   * Known limits (beta, documented): the worker learn event already queued is
+   * not compensated, and the wear_logged/first_wear funnel counters are not
+   * decremented — both are best-effort signals, not user-visible state.
+   */
+  async function undoPick(snap: PickUndoSnapshot): Promise<void> {
+    if (pickUndoRef.current) return;
+    pickUndoRef.current = true;
+    if (celebrateTimer.current) {
+      clearTimeout(celebrateTimer.current);
+      celebrateTimer.current = null;
+    }
+    try {
+      await savePrefs(snap.prefsBefore);
+      await saveExplore(snap.exploreBefore);
+      await undoWear(snap.garmentIds, snap.ts, snap.lastWornBefore);
+      await metaSet("lastPick", snap.lastPickBefore ?? "");
+      claimedRef.current.delete(snap.sig);
+      setPickedSigs(snap.pickedSigsBefore);
+      setFirstPickSig(snap.firstPickSigBefore);
+      try {
+        setStreak(await getWearStreak());
+      } catch {
+        // load() below recomputes the streak; a read failure here is not
+        // an undo failure (the reversal above already happened).
+      }
+      void load();
+      showToast("Unlogged — that one's back in rotation.");
+    } catch (err) {
+      logError("today", `pick undo failed: ${errorText(err)}`);
+      showToast("Couldn't undo that — try again. Details are in the scan log.");
+    } finally {
+      pickUndoRef.current = false;
     }
   }
 
