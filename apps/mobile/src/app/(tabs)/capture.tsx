@@ -3,6 +3,7 @@ import { ActivityIndicator, Image, Linking, Platform, StyleSheet, View } from "r
 import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
+import * as ImagePicker from "expo-image-picker";
 import { useFocusEffect, useRouter } from "expo-router";
 import type { Correction, GarmentAttrs } from "@styleme/schema";
 import { diffCorrections } from "@styleme/schema/corrections";
@@ -161,8 +162,8 @@ export default function Capture() {
     return () => clearTimeout(t);
   }, [flash]);
 
-  async function shoot() {
-    setBusy(true);
+  /** T-266: shared pre-shot reset for camera captures and gallery picks. */
+  function clearDraftForShot() {
     setCutoutNote("");
     setGateNote(null);
     setSaveError(null);
@@ -173,12 +174,106 @@ export default function Capture() {
     setChangedFields([]);
     setRetagNote(null);
     setPreviewSrc(null);
-    setStage("Capturing…");
     draftEmbeddingRef.current = undefined;
+  }
+
+  /** T-266: the capture pipeline after a photo exists (camera or gallery) —
+   * segment → tag → narration → review card. Identical for both inputs. */
+  async function processPhoto(photoUri: string, width?: number, height?: number) {
+    const start = Date.now();
+    log("capture", `picture ready ${width ?? "?"}x${height ?? "?"}`);
+    void bumpFunnel("capture_shot");
+    const id = `g_${Date.now().toString(36)}`;
+    setDraftId(id);
+    setOriginalUri(photoUri);
+    let coverage = 0;
+    let silhouette: import("@/lib/segment").SilhouetteProfile | null = null;
+    let fragmented = false;
+    let source = photoUri;
+    try {
+      setStage(voice("narrate_capture_finding", tone));
+      const seg = await segmentGarment(photoUri, id);
+      coverage = seg.coverage;
+      fragmented = seg.fragmented;
+      source = seg.cutoutUri;
+      // T-115: silhouette profile rides the attrs (absent = legacy no-op).
+      silhouette = seg.silhouette;
+      setUri(seg.cutoutUri);
+      // T-168c/T-209: retain the editable mask artifacts + failure hints
+      // for the freehand editor (fallback now ships an all-kept mask so
+      // the user can manually erase a background the model couldn't cut).
+      setSegArtifacts(
+        seg.editMask && seg.probMap ? { editMask: seg.editMask, probMap: seg.probMap } : null,
+      );
+      setSegHints({ fragmented: seg.fragmented, coverage: seg.coverage, usedMask: seg.usedMask });
+      setPreviewSrc(seg.cutoutUri);
+      // T-087/T-089: segment.ts owns the mask gate via usedMask; only the
+      // fallback gets a note (no dead "Background removed." on auto-save,
+      // no contradictory captions in the low-confidence band).
+      setCutoutNote(
+        seg.usedMask
+          ? ""
+          : "Couldn't separate the background — using the full photo. A plain surface helps.",
+      );
+    } catch (err) {
+      logWarn("capture", `cutout path failed: ${errorText(err)}`);
+      setCutoutNote("Couldn't separate the background — using the full photo. A plain surface helps.");
+      setUri(photoUri);
+      setPreviewSrc(photoUri);
+    }
+    // T-076 narration: one honest line through cutout + tagging, then the
+    // success line. The review card keeps the promise visible.
+    const taggedLine = voice("narrate_capture_tagged", tone, id);
+    const tagger = getVisionTagger();
+    const tagged = tagger.tagWithConfidence
+      ? await tagger.tagWithConfidence(source)
+      : { attrs: await tagger.tag(source), slotConfidence: 0 };
+    // T-189: snapshot immediately after this tag call resolves (the tagger
+    // queue guarantees no other call interleaves); saveDraft reuses it.
+    draftEmbeddingRef.current = (tagger as { lastEmbedding?: string }).lastEmbedding;
+    // T-115: attach the measured silhouette before any save/review path.
+    if (silhouette) tagged.attrs.silhouette = silhouette;
+    // T-150: accessory statement mass — cutout area × chroma (sheen factor
+    // deferred per the T-149 negative). Silhouette presence gates on a
+    // good mask: a fallback's coverage reads full-frame and would inflate.
+    if (silhouette && tagged.attrs.slot === "accessory" && tagged.attrs.chroma != null) {
+      const areaNorm = Math.min(1, coverage / 0.35);
+      tagged.attrs.statement =
+        Math.round(Math.min(1, areaNorm * tagged.attrs.chroma) * 100) / 100;
+    }
+    log(
+      "capture",
+      `tags slot=${tagged.attrs.slot} subtype=${tagged.attrs.subtype ?? "-"} color=${tagged.attrs.colors.join(",")} conf=${tagged.slotConfidence.toFixed(2)} cov=${coverage.toFixed(2)}`,
+    );
+    setSlotConfidence(tagged.slotConfidence);
+    // T-165 (Anay's order): NO auto-save — every capture pauses on the
+    // review card with the full tag editors; saving is always an explicit
+    // user confirmation. The old confident/auto-save path is gone, which
+    // also simplifies the T-164 lifecycle: every reset comes from the
+    // review card, so the camera always re-gates on onCameraReady.
+    setStage(taggedLine);
+    // Let "Tagged — check me." breathe ~1.2s before the review card,
+    // so the narration line isn't a flash (skip when reduce-motion).
+    if (!reduce) await new Promise((r) => setTimeout(r, 1200));
+    setAttrs(tagged.attrs);
+    setModelAttrs(tagged.attrs);
+    setGateNote(
+      fragmented
+        ? "The cutout came out rough — check this one before it joins your wardrobe."
+        : coverage > COVERAGE_MAX
+          ? "The background looks busy — check this one before it joins your wardrobe."
+          : null,
+    );
+    setStage("");
+    log("capture", `ready in ${Date.now() - start}ms`);
+  }
+
+  async function shoot() {
+    setBusy(true);
+    clearDraftForShot();
+    setStage("Capturing…");
     // Shutter moment: a single firm tap, not a buzz.
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    const start = Date.now();
-    log("capture", "taking picture");
     try {
       const photo = await cameraRef.current?.takePictureAsync({ quality: 0.85, skipProcessing: true });
       if (!photo?.uri) {
@@ -186,95 +281,41 @@ export default function Capture() {
         setStage("Capture failed: no photo");
         return;
       }
-      log("capture", `picture ready ${photo.width ?? "?"}x${photo.height ?? "?"}`);
-      void bumpFunnel("capture_shot");
-      const id = `g_${Date.now().toString(36)}`;
-      setDraftId(id);
-      setOriginalUri(photo.uri);
-      let coverage = 0;
-      let silhouette: import("@/lib/segment").SilhouetteProfile | null = null;
-      let fragmented = false;
-      let source = photo.uri;
-      try {
-        setStage(voice("narrate_capture_finding", tone));
-        const seg = await segmentGarment(photo.uri, id);
-        coverage = seg.coverage;
-        fragmented = seg.fragmented;
-        source = seg.cutoutUri;
-        // T-115: silhouette profile rides the attrs (absent = legacy no-op).
-        silhouette = seg.silhouette;
-        setUri(seg.cutoutUri);
-        // T-168c/T-209: retain the editable mask artifacts + failure hints
-        // for the freehand editor (fallback now ships an all-kept mask so
-        // the user can manually erase a background the model couldn't cut).
-        setSegArtifacts(
-          seg.editMask && seg.probMap ? { editMask: seg.editMask, probMap: seg.probMap } : null,
-        );
-        setSegHints({ fragmented: seg.fragmented, coverage: seg.coverage, usedMask: seg.usedMask });
-        setPreviewSrc(seg.cutoutUri);
-        // T-087/T-089: segment.ts owns the mask gate via usedMask; only the
-        // fallback gets a note (no dead "Background removed." on auto-save,
-        // no contradictory captions in the low-confidence band).
-        setCutoutNote(
-          seg.usedMask
-            ? ""
-            : "Couldn't separate the background — using the full photo. A plain surface helps.",
-        );
-      } catch (err) {
-        logWarn("capture", `cutout path failed: ${errorText(err)}`);
-        setCutoutNote("Couldn't separate the background — using the full photo. A plain surface helps.");
-        setUri(photo.uri);
-        setPreviewSrc(photo.uri);
-      }
-      // T-076 narration: one honest line through cutout + tagging, then the
-      // success line. The review card keeps the promise visible.
-      const taggedLine = voice("narrate_capture_tagged", tone, id);
-      const tagger = getVisionTagger();
-      const tagged = tagger.tagWithConfidence
-        ? await tagger.tagWithConfidence(source)
-        : { attrs: await tagger.tag(source), slotConfidence: 0 };
-      // T-189: snapshot immediately after this tag call resolves (the tagger
-      // queue guarantees no other call interleaves); saveDraft reuses it.
-      draftEmbeddingRef.current = (tagger as { lastEmbedding?: string }).lastEmbedding;
-      // T-115: attach the measured silhouette before any save/review path.
-      if (silhouette) tagged.attrs.silhouette = silhouette;
-      // T-150: accessory statement mass — cutout area × chroma (sheen factor
-      // deferred per the T-149 negative). Silhouette presence gates on a
-      // good mask: a fallback's coverage reads full-frame and would inflate.
-      if (silhouette && tagged.attrs.slot === "accessory" && tagged.attrs.chroma != null) {
-        const areaNorm = Math.min(1, coverage / 0.35);
-        tagged.attrs.statement =
-          Math.round(Math.min(1, areaNorm * tagged.attrs.chroma) * 100) / 100;
-      }
-      log(
-        "capture",
-        `tags slot=${tagged.attrs.slot} subtype=${tagged.attrs.subtype ?? "-"} color=${tagged.attrs.colors.join(",")} conf=${tagged.slotConfidence.toFixed(2)} cov=${coverage.toFixed(2)}`,
-      );
-      setSlotConfidence(tagged.slotConfidence);
-      // T-165 (Anay's order): NO auto-save — every capture pauses on the
-      // review card with the full tag editors; saving is always an explicit
-      // user confirmation. The old confident/auto-save path is gone, which
-      // also simplifies the T-164 lifecycle: every reset comes from the
-      // review card, so the camera always re-gates on onCameraReady.
-      setStage(taggedLine);
-      // Let "Tagged — check me." breathe ~1.2s before the review card,
-      // so the narration line isn't a flash (skip when reduce-motion).
-      if (!reduce) await new Promise((r) => setTimeout(r, 1200));
-      setAttrs(tagged.attrs);
-      setModelAttrs(tagged.attrs);
-      setGateNote(
-        fragmented
-          ? "The cutout came out rough — check this one before it joins your wardrobe."
-          : coverage > COVERAGE_MAX
-            ? "The background looks busy — check this one before it joins your wardrobe."
-            : null,
-      );
-      setStage("");
-      log("capture", `ready in ${Date.now() - start}ms`);
+      await processPhoto(photo.uri, photo.width, photo.height);
     } catch (err) {
       logError("capture", `shoot FAILED: ${errorText(err)}`);
       // T-120: strangers read the stage line; details stay in the log.
       setStage("Capture failed — try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** T-266: pick one image from the phone's gallery and run the exact same
+   * capture pipeline as a live shot (segment → tag → review → confirm/save). */
+  async function pickFromGallery() {
+    if (busy) return;
+    setBusy(true);
+    setStage("");
+    setSaveError(null);
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsMultipleSelection: false,
+        quality: 1,
+      });
+      if (result.canceled) return;
+      const asset = result.assets?.[0];
+      if (!asset?.uri) {
+        setStage("Capture failed — try again.");
+        return;
+      }
+      clearDraftForShot();
+      setStage("Capturing…");
+      await processPhoto(asset.uri, asset.width, asset.height);
+    } catch (err) {
+      logError("capture", `gallery pick FAILED: ${errorText(err)}`);
+      setStage("Couldn't open the gallery — try again.");
     } finally {
       setBusy(false);
     }
@@ -545,43 +586,6 @@ export default function Capture() {
     );
   }
 
-  if (!permission) {
-    return (
-      <Screen>
-        <Scroll>
-          <Title>Camera</Title>
-          <ActivityIndicator color={t.accent} style={{ marginTop: space.m }} />
-          <Caption>Checking permission…</Caption>
-        </Scroll>
-      </Screen>
-    );
-  }
-
-  if (!permission.granted) {
-    // Blocked covers "denied forever" AND any no-ask state (Rei T-074 review):
-    // once canAskAgain is false, the request button can never succeed.
-    const blocked = !permission.canAskAgain;
-    return (
-      <Screen>
-        <Scroll>
-          <Title>Camera</Title>
-          <Caption>StyleMe photographs your clothes to tag them. Photos stay on your phone.</Caption>
-          {blocked ? (
-            <>
-              <Caption>
-                Camera access is off. Enable it in your system settings for StyleMe, then come back.
-              </Caption>
-              <Btn label="Open Settings" onPress={() => void Linking.openSettings()} />
-            </>
-          ) : (
-            <Btn label="Allow camera" onPress={() => void requestPermission()} />
-          )}
-          <Btn label="Go to wardrobe" variant="ghost" onPress={() => router.replace("/(tabs)/wardrobe")} />
-        </Scroll>
-      </Screen>
-    );
-  }
-
   // T-168c: the freehand editor is a full screen. It saves over the cutout
   // and returns the edited grid + telemetry; onDone re-tags + marks flips.
   if (editingMask && uri && originalUri && draftId && segArtifacts) {
@@ -714,6 +718,44 @@ export default function Capture() {
     );
   }
 
+  if (!permission) {
+    return (
+      <Screen>
+        <Scroll>
+          <Title>Camera</Title>
+          <ActivityIndicator color={t.accent} style={{ marginTop: space.m }} />
+          <Caption>Checking permission…</Caption>
+        </Scroll>
+      </Screen>
+    );
+  }
+
+  if (!permission.granted) {
+    // Blocked covers "denied forever" AND any no-ask state (Rei T-074 review):
+    // once canAskAgain is false, the request button can never succeed.
+    const blocked = !permission.canAskAgain;
+    return (
+      <Screen>
+        <Scroll>
+          <Title>Camera</Title>
+          <Caption>StyleMe photographs your clothes to tag them. Photos stay on your phone.</Caption>
+          {blocked ? (
+            <>
+              <Caption>
+                Camera access is off. Enable it in your system settings for StyleMe, then come back.
+              </Caption>
+              <Btn label="Open Settings" onPress={() => void Linking.openSettings()} />
+            </>
+          ) : (
+            <Btn label="Allow camera" onPress={() => void requestPermission()} />
+          )}
+          <Btn label="Pick from gallery" onPress={() => void pickFromGallery()} loading={busy} />
+          <Btn label="Go to wardrobe" variant="ghost" onPress={() => router.replace("/(tabs)/wardrobe")} />
+        </Scroll>
+      </Screen>
+    );
+  }
+
   return (
     <Screen style={{ padding: 0 }}>
       {cameraMounted ? (
@@ -775,6 +817,12 @@ export default function Capture() {
           onPress={() => void shoot()}
           loading={busy}
           disabled={!cameraReady}
+        />
+        <Btn
+          label="Pick from gallery"
+          variant="ghost"
+          onPress={() => void pickFromGallery()}
+          disabled={busy}
         />
         {sessionCount >= MIN_SESSION ? (
           <Btn
