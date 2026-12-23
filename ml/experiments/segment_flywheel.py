@@ -60,7 +60,7 @@ SLOT_CONF_MIN = 0.5
 # Fashionpedia category -> our 6-slot taxonomy. GT is the audit side only:
 # a disagreement between GT slot and tagger slot is a queue flag, never a
 # silent override. Two shapes exist: raw parquet rows carry int ids from
-# test.json (0-28 garments; 29-45 are part annotations — sleeve, pocket,
+# test.json (0-26 garments; 27-45 are part annotations — hood, collar, sleeve, pocket,
 # neckline — skipped), HF `detection-datasets/fashionpedia` carries class
 # names (same map as notebook 04). Unknown names are parts -> skip.
 GT_SLOT_MAP_INT: dict[int, str] = {
@@ -72,7 +72,6 @@ GT_SLOT_MAP_INT: dict[int, str] = {
     13: "accessory", 14: "accessory", 15: "accessory", 16: "accessory",
     17: "accessory", 18: "accessory", 19: "accessory", 20: "accessory",
     22: "accessory", 24: "accessory", 25: "accessory", 26: "accessory",
-    27: "accessory", 28: "accessory",
 }
 GT_SLOT_MAP_NAME: dict[str, str] = {
     "shirt, blouse": "top", "top, t-shirt, sweatshirt": "top", "sweater": "top",
@@ -98,7 +97,7 @@ def resolve_gt(cat: object) -> tuple[str | None, bool]:
             return None, False
         if cat_int in GT_SLOT_MAP_INT:
             return GT_SLOT_MAP_INT[cat_int], True
-        return None, False  # 29-45 = part annotations
+        return None, False  # 27-45 = part annotations
     name = str(cat)
     if name in GT_SLOT_MAP_NAME:
         return GT_SLOT_MAP_NAME[name], True

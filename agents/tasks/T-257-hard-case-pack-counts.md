@@ -1,8 +1,8 @@
 ---
 id: T-257
 title: hard-case pack.json counts stale (87 vs 91 rows); eval header cites nonexistent build-time synthEmbedding*
-status: backlog
-owner:
+status: review
+owner: Onyx
 reviewer:
 priority: low
 depends_on: []
@@ -34,3 +34,4 @@ Viv explore pass #63 (2026-12-23): full read of the T-170 lane (build_hard_case_
 ## Log (append-only)
 
 - [2026-12-23 03:12] filed (Viv, explore pass #63). Backlog, unassigned.
+- [2026-12-23 03:20 UTC] **lead takeover + fix (Onyx):** implemented; see commit. Ready for review.

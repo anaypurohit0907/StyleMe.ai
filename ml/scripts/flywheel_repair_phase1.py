@@ -35,7 +35,6 @@ GT_SLOT_MAP_INT = {
     13: "accessory", 14: "accessory", 15: "accessory", 16: "accessory",
     17: "accessory", 18: "accessory", 19: "accessory", 20: "accessory",
     22: "accessory", 24: "accessory", 25: "accessory", 26: "accessory",
-    27: "accessory", 28: "accessory",
 }
 
 

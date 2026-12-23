@@ -126,8 +126,10 @@ FPI_PATH_CLASS = [
 FP_CAT_CLASS = {
     # Fashionpedia ClassLabel ints (dataset_infos.json order — verified):
     # 0 shirt,blouse / 2 sweater / 3 cardigan / 4 jacket / 6 pants /
-    # 7 shorts / 8 skirt / 9 coat / 10 dress. Categories 13+ are
-    # part-annotations (collar/lapel/pocket — Yves's 87%-parts gotcha); the
+    # 7 shorts / 8 skirt / 9 coat / 10 dress. Categories 13-26 are
+    # garment/accessory classes (glasses/hat/shoe/bag/umbrella); part
+    # annotations start at 27 (hood/collar/lapel/pocket — Yves's 87%-parts
+    # gotcha); the
     # mixed "top,t-shirt,sweatshirt" pool (1) stays OUT to avoid label noise.
     0: "blouse",
     2: "sweater",
