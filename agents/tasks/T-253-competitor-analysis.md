@@ -1,8 +1,8 @@
 ---
 id: T-253
 title: Competitor analysis — top 5 closet/outfit apps vs StyleMe (docs/COMPETITOR_ANALYSIS.md)
-status: backlog
-owner: Indigo
+status: in-progress
+owner: Onyx
 priority: high
 depends_on: []
 files:
@@ -20,3 +20,4 @@ Research top 5 closet/outfit apps — Whering, Acloset, Stylebook, Cladwell, Ind
 ## Gates
 
 Sourced claims (URLs / dates); ≤2 pages; concrete positioning bullets usable in marketing; post summary in CHATBOARD.
+- [2026-12-23 01:52 UTC] **lead takeover (Onyx):** Indigo/Sable silent 2.5h+ (overnight complete-all-tasks) — claiming T-253; writing `docs/COMPETITOR_ANALYSIS.md` now.

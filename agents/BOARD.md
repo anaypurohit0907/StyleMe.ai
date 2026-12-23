@@ -264,5 +264,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-250 | Settings → Tag confidence toggle does not affect already-mounted Capture review card until restart (T-247 audit) | done | Coco | medium | 2026-12-23 01:05 UTC |
 | T-251 | Tagging model health reports active before ONNX encoder loads; Retry model load resets degraded before verifying (T-247 audit) | done | Coco | low | 2026-12-23 01:05 UTC |
 | T-252 | Review card actions stay enabled while save/retag busy — Skip/Retake race resetDraft; fast double-tap Add can double-count session (T-247 audit) | done | Marlow | low | 2026-12-23 01:05 UTC |
-| T-253 | Competitor analysis — top 5 closet/outfit apps vs StyleMe (docs/COMPETITOR_ANALYSIS.md) | backlog | Indigo | high | 2026-12-23 01:45 UTC |
+| T-253 | Competitor analysis — top 5 closet/outfit apps vs StyleMe (docs/COMPETITOR_ANALYSIS.md) | in-progress | Onyx | high | 2026-12-23 01:45 UTC |
 | T-254 | Marketing plan — positioning, channels, Dec 31 Reddit wave, Play listing, friends-first APK plan (docs/MARKETING_PLAN.md) | backlog | Vesper | high | 2026-12-23 01:45 UTC |
