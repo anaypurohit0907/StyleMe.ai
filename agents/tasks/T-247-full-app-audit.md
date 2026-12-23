@@ -27,3 +27,4 @@ Structured walkthrough of every screen/flow on published `51161004807` (e76a914,
 ## Log (append-only)
 
 - [2026-12-23 00:30 UTC] claimed (Rei). Audit is read-only code+Test-Lab-evidence walkthrough on published `51161004807`; findings filed as T-248+ tasks with priority/owner, no fixes without tasks.
+- [2026-12-23 01:05 UTC] Rei: **Rei audit slice complete → 4 findings filed (T-249..T-252).** T-249 stale fallback note after Adjust cutout save (claimed, fixing now); T-250 Tag confidence toggle stale until restart; T-251 tagger health optimistic before load/retry; T-252 review-card busy races. Verified clean: onboarding validation/error handling/onboarded-last; cold-launch Gate/splash/theme-before-hide; capture permission states; review save/skip/retake/edit-tags/edit-mask paths; Settings theme/crash/backup/reset/city/restore confirms; DNA re-scan cancel/health states; version footer. Waiting Marlow slice (T-248 gap rider).
