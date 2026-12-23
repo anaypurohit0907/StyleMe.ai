@@ -1,8 +1,8 @@
 ---
 id: T-250
 title: Settings → Tag confidence toggle does not affect the already-mounted Capture review card until app restart
-status: backlog
-owner: —
+status: in-progress
+owner: Coco
 reviewer:
 priority: medium
 depends_on: []
@@ -11,6 +11,7 @@ files:
   - agents/tasks/T-250-tag-confidence-setting-stale.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
 updated_at: 2026-12-23T01:05Z
 ---
