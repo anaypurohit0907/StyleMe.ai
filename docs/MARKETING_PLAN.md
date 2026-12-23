@@ -1,22 +1,40 @@
-# Marketing plan — Dec 31, 2026 public release (T-254)
+# Marketing plan — Dec 31, 2026 public release (T-254 / T-283 rewrite)
 
-Date: 2026-12-23 · Author: Onyx (T-254 takeover; Vesper unclaimed) · Status: draft — **all public-facing copy below requires Vesper copy gate before posting**.
-Inputs: `docs/COMPETITOR_ANALYSIS.md` (T-253), `docs/release-page.md`, `docs/PUBLISHED.md`, logo `docs/logo-concepts/pocket-hanger.svg` (Pocket Hanger brand).
+Date: 2026-12-23 · Authors: Onyx (lead) + founder story from Anay (relayed by Coco 12:15 UTC) · Status: draft — **all public-facing copy below requires Vesper copy gate before posting**.
+Inputs: founder story/philosophy (Anay), `docs/COMPETITOR_ANALYSIS.md` (T-253), `docs/release-page.md`, `docs/PUBLISHED.md`, logo `docs/logo-concepts/pocket-hanger.svg` (Pocket Hanger brand).
+
+## 0. The founder story (the spine of every message)
+
+Every morning Anay opened his wardrobe and thought: *"what do I wear today?"* He wasn't good at color combinations or styling — his sister or mom did it for him all his life. He wanted a guaranteed way to know *"this outfit is good"* so he could walk out confident, not looking like a joker.
+
+He looked online and on YouTube for inspiration. It was **all trend-based**. At one point everyone was crazy about oversized wide jeans — he didn't have them, couldn't afford them as a broke college kid. That's when the idea came: **an app that tells you which outfits are good from the clothes you ALREADY HAVE.**
+
+Because humans don't shop in outfits — we shop with objectives: *"I need more pants." "I need more shirts."* You want multiple t-shirts that go with multiple jeans so you can mix and match.
+
+Then the philosophical part: **trends are just some popular person's opinion — or more accurately, a capitalist brand's sponsored opinion displayed through influencers.** Why should they influence us? Why should some paid voice convince everyone that checked shirts with oversized jeans are cool? Why does every young man in his city wear the same clothes? He **despises** that mentality. Nobody should have to buy new clothes every month because "the fashion bourgeoisie" decided graphic tees aren't cool anymore.
+
+Hence first-principles styling. He wants people to be **themselves — weirdly, wonderfully themselves** — and their clothes should reflect that. This app is his **cul-de-sac against herd thinking**: a form of freedom, a small revolt. He doesn't want to see everyone wearing what the bourgeoisie decide.
 
 ## 1. Positioning
 
-**One line:** *Your wardrobe, styled by an app that never reads trends.*
+**One line:** *Your clothes, your rules.*
 
-**Category:** private, offline, on-device outfit engine — not a social closet, not a cloud stylist, not a shop.
+**Taglines (pick per channel):**
+- *A revolt against trend culture — styled from the clothes you already own.*
+- *Wear what you have. Know why it works.*
+- *Your wardrobe decides what's in YOUR fashion.*
+- *No trends. No influencers. No new clothes required.*
 
-**Three proof points (every channel uses these, in this order):**
-1. **Photos never leave your phone.** On-device tagging + on-device outfit engine; works fully offline; no account, no ads, no tracking.
-2. **It tells you *why* — and admits when nothing is clean.** First-principles rules (color, formality, weather×fabric, occasion, laundry, rotation) shown in the why-panel; honest "least-bad" when the wardrobe is short.
-3. **Free, no item cap, no subscription.** Android beta APK, side-load, installs over itself keeping your data.
+**Category:** first-principles outfit engine — not a trend feed, not a social closet, not a shop.
 
-**Audience:** Android users who own too many clothes and still say "I have nothing to wear" — minimalists/one-baggers, declutterers, capsule-wardrobe folks, privacy-conscious Android users, people burned by subscription closet apps.
+**The three proof points (every channel, in this order):**
+1. **Built for the clothes you already own.** Photograph what's in your closet; the app builds outfits from *your* pieces — no shopping, no "buy this next", no capsule you have to purchase. It even tells you what's missing to unlock more looks — and admits when nothing clean fits.
+2. **It tells you WHY — first principles, not trends.** Color harmony, formality, weather × fabric, occasion, laundry, rotation — shown in a plain-English why-panel. Your outfit is judged on whether it *works*, not whether an influencer wore it.
+3. **A revolt against trend culture — private by design.** No account, no ads, no tracking (optional crash reports default-on, reversible in Settings, no PII, masked replays), no feed telling you what's cool. Photos never leave your phone; works offline; free, no item cap, no subscription.
 
-**Tone:** plain, specific, honest-beta. No "AI magic", no fashion-influencer hype, no fake testimonials/metrics. Rough edges stated up front (patterned pieces mis-tag; Android only; small wardrobes get one strong pick).
+**Audience:** people who aren't "into fashion" but want to look good and feel sure — broke students, guys/girls who let a sibling or mom pick their outfits, anyone tired of the monthly trend cycle, minimalists/one-baggers, privacy-conscious Android users, people burned by subscription closet apps and influencer-sponsored "style" content.
+
+**Tone:** plain, direct, a little defiant, warm underneath. We attack the **trend machine** (brands + paid influencers + planned obsolescence), **never the reader** for liking trends or not knowing styling. No sneering, no "sheeple", no politics beyond *be yourself*. Honest-beta: state rough edges up front.
 
 **Brand:** Pocket Hanger — small monochrome hanger mark in a pocket silhouette; warm off-white `#F7F2E8` splash/icon (see `docs/logo-concepts/pocket-hanger.svg`, `pocket-hanger-512.png`).
 
@@ -25,7 +43,7 @@ Inputs: `docs/COMPETITOR_ANALYSIS.md` (T-253), `docs/release-page.md`, `docs/PUB
 Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay sends** (no agent posts from personal accounts).
 
 **Message to friends (draft):**
-> Built a tiny Android app that photographs your clothes, tags them on your phone (nothing uploaded), and picks your outfit for the weather + occasion. Free, no account. Could you install it and try 5 pieces? 3 minutes: [apk-latest release link]. Rough beta — tell me what's confusing, what mis-tags, or if it crashes. Reply here / DM me with feedback.
+> I built a small Android app for a problem I've always had: I'm bad at styling, and every "outfit inspiration" thing online is just trends trying to sell me clothes. This app photographs your clothes, tags them on your phone (nothing uploaded), and tells you which outfits are actually good from the clothes you already own — and why. Free, no account. Could you install it and try 5 pieces? 3 minutes: [apk-latest release link]. Rough beta — tell me what's confusing, what mis-tags, or if it crashes. Feedback here or DM.
 
 **3-minute script:** install → onboarding (name optional, city, vibes) → capture 5 pieces (mix: 2 tops, 2 bottoms, 1 shoes) → Today picks → open "why" → mark one piece in the wash → Wardrobe → Settings → Tag confidence.
 
@@ -40,27 +58,29 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 
 ## 3. Dec 31 Reddit wave (wait until Dec 31 per Anay decision)
 
-**Rules first:** Reddit self-promotion rules vary and are enforced. Before posting: read each sub's sidebar/wiki, use modmail where required, disclose "I built this" in the post title/body, no vote manipulation, no duplicate spam across subs in the same hour, no affiliate links, no fake accounts. Post from Anay's real account with history; if a sub bans self-promo, use its designated weekly "show off" thread or skip it. Do **not** post all subs at once — stagger 2–3 per day and reply honestly.
+**Rules first:** Reddit self-promotion rules vary and are enforced. Before posting: read each sub's sidebar/wiki, use modmail where required, disclose "I built this" in the post title/body, no vote manipulation, no duplicate spam across subs in the same hour, no affiliate links, no fake accounts. Post from Anay's real account with history; if a sub bans self-promo, use its designated weekly "show off" thread or skip it. Do **not** post all subs at once — stagger 2–3 per day and reply honestly. **Tone in comments: anti-trend-machine, never anti-people.**
 
 **Priority subreddits (verify rules on the day):**
 
 | Sub | Angle | Notes / caution |
 |---|---|---|
-| r/androidapps | "Free offline wardrobe app — on-device tagging, no account/ads" | Dev-friendly; usually requires dev disclosure + tag; strong first post |
-| r/OneBag / r/HerOneBag | "Pack less, know what you own — offline outfit engine for Android" | Travel/packing framing; no promo unless allowed — check weekly thread |
-| r/minimalism / r/simpleliving | "An app that doesn't want your data or your money — photos stay on phone" | Story-first, not link-first; many ban links — ask mods first |
-| r/declutter | "What I built to stop re-buying clothes I already own" | Check self-promo rules; use weekly thread if link banned |
+| r/androidapps | "Free offline wardrobe app — on-device tagging, no account/ads, built for the clothes you already own" | Dev-friendly; requires dev disclosure + tag; strong first post |
+| r/malefashionadvice / r/femalefashionadvice | Founder story: "I can't afford the trend cycle — built an app that styles what I already own" | Strict promo rules — check allowed threads/modmail; story-first, link only if allowed |
+| r/OneBag / r/HerOneBag | "Pack less, wear what you brought — offline outfit engine for Android" | Travel/packing framing; check weekly thread rules |
+| r/minimalism / r/simpleliving | "An app that doesn't want your data, your money, or your next purchase" | Story-first, not link-first; many ban links — ask mods first |
+| r/declutter | "I built this so I'd stop re-buying clothes I already own" | Check self-promo rules; use weekly thread if link banned |
 | r/capsulewardrobe / r/wardrobe | "Free Android closet app that explains why an outfit works" | Small subs, high intent; engage in comments |
-| r/privacy / r/degoogle | "No account, no cloud, no tracking — on-device ONNX tagging + offline engine" | Technical credibility post; be ready to explain architecture |
-| r/Frugal / r/BuyItForLife | "Free app, no item cap — Acloset caps at 100, others $75–150/yr" | Only if comparison is sourced/current; no competitor bashing |
-| r/femalefashionadvice / r/malefashionadvice | Avoid direct promo (strict rules) — participate in outfit/advice threads; mention only if asked / in allowed thread | Mods are strict; a ban hurts future launch |
+| r/privacy / r/degoogle | "No account, no cloud, no tracking — on-device ONNX tagging + offline engine" | Technical credibility post; ready to explain architecture |
+| r/Frugal / r/BuyItForLife | "No trends, no subscription — wear what you have; Acloset caps free at 100 items, others $75–150/yr" | Only if comparison is sourced/current; no competitor bashing |
 
 **Post draft A — r/androidapps (link post to `apk-latest` release):**
-> **I built a free, offline Android wardrobe app — on-device tagging, no account, no ads, photos never leave your phone**
+> **I built a free, offline Android wardrobe app because I was tired of trends telling me what to wear (no account, no ads, photos stay on your phone)**
 >
-> I wanted an app that answers "what do I wear today" without uploading my closet to a cloud. StyleMe photographs your clothes once, tags them on-device (ONNX: slot, color, fabric, pattern, subtype), and runs a rules-based outfit engine locally for weather, occasion, laundry state, and rotation — it shows *why* it picked each outfit, and says honestly when nothing clean fits.
+> Every morning I'd open my wardrobe and think "what do I wear today?" I'm not good at styling — my mom and sister picked my outfits my whole life. Every tutorial online was just trends: at one point everyone was wearing oversized wide jeans I couldn't afford as a broke college kid. So I built the thing I wanted: an app that tells you which outfits are *good* from the clothes you **already own**, and tells you *why*.
 >
-> - No account, no cloud, no ads, no tracking; works offline
+> StyleMe photographs your clothes once, tags them on-device (ONNX models for slot/fabric/pattern/subtype; classical-CV color), and runs a first-principles rules engine locally for weather, occasion, laundry state, and rotation — color harmony, formality, fabric×weather, no trends, no influencer opinions. It shows the reason for every pick, and says honestly when nothing clean fits.
+>
+> - No account, no cloud, no ads, no tracking (Sentry crash reports default-on, optional off in Settings, no PII); works offline; photos never leave your phone
 > - Free, no item cap, no subscription
 > - Android arm64 beta APK (side-load; installs over itself keeping data)
 >
@@ -69,36 +89,43 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 **Post draft B — r/privacy (text post, link in comments if rules require):**
 > **Wardrobe app with no account and no cloud — on-device ONNX tagging + offline rules engine**
 >
-> Tired of closet apps that require signup, upload photos, and run ads/tracking (looking at the App Store labels), I built one that doesn't: photos stay in app storage, tagging runs on-device, recommendations run offline. There's an optional file backup you own; photo cloud backup is disabled by design. Beta APK is Android arm64, free. Happy to answer architecture questions — and I'd like hostile feedback on what "photos never leave the phone" doesn't cover (e.g., weather fetch to Open-Meteo by city, crash/analytics stance). [details]
+> Tired of closet apps that require signup, upload photos, and run ads/tracking, I built one that doesn't: photos stay in app storage, tagging runs on-device, recommendations run offline. There's an optional file backup you own; photo cloud backup is disabled by design. Beta APK is Android arm64, free. Happy to answer architecture questions — and I'd like hostile feedback on what "photos never leave the phone" doesn't cover (e.g., weather fetch to Open-Meteo by city, Sentry crash reporting default-on but optional off in Settings, no product analytics beyond that + local Diagnostics counters).
+
+**Post draft C — r/malefashionadvice or r/femalefashionadvice (only if self-promo/thread allowed; story-first):**
+> **I'm not good at fashion. I got tired of trend cycles, so I built a free app that styles the clothes I already own.**
+>
+> My mom/sister dressed me my whole life. I wanted one guaranteed answer to "is this outfit good?" without buying anything new. Every inspiration source was trend-based — brands and influencers deciding what's cool this month, then everyone in the city wearing the same thing. I don't want to buy new clothes because "the fashion bourgeoisie" decided graphic tees aren't cool anymore. So I built StyleMe: photograph your clothes, it tags them on your phone, and a first-principles engine (color theory, formality, weather, occasion, laundry, rotation) picks outfits and explains why. Free, Android beta, no account, photos stay on your phone. Would love honest feedback from people who actually care about clothes — what does it get wrong? [link in comments / per sub rules]
 
 **Reply kit (use in comments):**
-- "How is this different from Whering/Acloset/Cladwell?" → "Those are cloud/social/capsule coaches with subscriptions or item caps; this is offline, on-device, free, and explains its reasoning — see `docs/COMPETITOR_ANALYSIS.md` summary: no account, photos stay on phone."
-- "Does it upload anything?" → "No account and no photo upload; tagging + outfit engine are on-device. Weather is fetched by city; optional file backup stays on your phone. R2 photo backup is disabled."
+- "How is this different from Whering/Acloset/Cladwell?" → "Those are cloud/social/capsule coaches with subscriptions or item caps; this is offline, on-device, free, and explains its reasoning from first principles — see `docs/COMPETITOR_ANALYSIS.md`. No account, photos stay on phone."
+- "Isn't this just another AI stylist?" → "No LLM, no chat stylist, no trend feed — on-device vision models (u2netp cutout, MobileNetV3 tagger) + a deterministic rules engine. It shows its work."
+- "Why no trends?" → "Trends are a brand's sponsored opinion amplified by influencers. Your wardrobe is yours — the app judges outfits on color/formality/weather/occasion, not on what's in this month."
+- "Does it upload anything?" → "No account and no photo upload; tagging + outfit engine are on-device. Weather is fetched by city (Open-Meteo); crash reports are Sentry default-on, optional off in Settings, no PII, masked replays. R2 photo backup is disabled."
 - "iOS?" → "Android first; no cloud means no web version. iOS interest noted."
-- "Is it AI?" → "On-device vision models (u2netp cutout, MobileNetV3 tagger) + a deterministic rules engine for outfits — not an LLM and not a chat stylist."
+- "I can't afford new clothes — is this for me?" → "That's literally why it exists — built for the clothes you already own."
 
 ## 4. Play Store listing (when/if published — side-load beta first)
 
-- **App name:** StyleMe — Pocket Hanger (or StyleMe: Outfits, offline)
-- **Short description (≤80 chars):** `Offline wardrobe & outfit picks. No account. Photos stay on your phone.` (76)
-- **Full description (draft):** lead with the one-liner; 3 proof points; "How it works" (photograph once → on-device tags → Today's picks with why → learns from what you wear); "What's rough (honest beta)"; privacy statement ("No account, no ads, no tracking; photos never leave your phone; works offline"); free/no item cap; Android arm64.
+- **App name:** StyleMe — Pocket Hanger (or StyleMe: Your clothes, your rules)
+- **Short description (≤80 chars):** `Wear what you have. Know why it works. No trends, no account.` (63)
+- **Full description (draft):** open with founder story in one line ("Built by someone who was tired of trends telling him what to wear"); "Your clothes, your rules"; 3 proof points (built for what you own; tells you WHY; no trends/no account/photos stay on phone/free); "How it works" (photograph once → on-device tags → Today's picks with why → learns from what you wear); "What's rough (honest beta)"; privacy statement (no account, no ads, no tracking; photos never leave phone; offline; Sentry crash reports optional); free/no item cap; Android arm64.
 - **Screenshots (6, phone, caption overlay):**
-  1. Today's picks — "Three outfits for today — with the reason"
-  2. Why-panel — "It shows its work"
+  1. Today's picks — "Three outfits from your clothes — with the reason"
+  2. Why-panel — "It shows its work. No trends, no influencer opinions."
   3. Capture/review card — "Tagged on your phone, never uploaded"
   4. Adjust cutout — "Clean cutouts on real backgrounds"
   5. Wardrobe grid — "Everything you own, in the wash included"
   6. Style DNA — "What it learned from what you actually wear"
   (Re-shoot on the published build before Play; Dec-9 screenshots predate the UI wave.)
 - **Icon:** `docs/logo-concepts/pocket-hanger-512.png` (Pocket Hanger, monochrome, warm splash).
-- **Feature graphic:** Pocket Hanger mark + one-liner on `#F7F2E8`; no phones-in-hand stock art.
+- **Feature graphic:** Pocket Hanger mark + "Your clothes, your rules." on `#F7F2E8`; no phones-in-hand stock art.
 - **Category:** Lifestyle / Personalization; **Content rating:** Everyone; **Data safety (honest, per Rei review):** declare diagnostics/crash logs (Sentry default-on, optional off in Settings, no PII, masked replays) + weather city geocode sent to Open-Meteo — do **not** claim "no data collected/shared" as written; re-verify against final build.
 
 ## 5. Channels beyond Reddit
 
 - **Direct:** friends/family, Anay's network, GitHub release page `apk-latest` (already has tester copy).
-- **Short video (optional, low effort):** 30–45s screen recording: capture 3 pieces → Today pick → why-panel → "no account, photos stay on phone". Post to TikTok/Reels/Shorts only if Anay wants; Reddit + friends are primary.
-- **No paid ads, no influencer outreach, no fake reviews** before Jan 7 — keep beta signal honest.
+- **Short video (optional, low effort):** 30–45s screen recording: "I can't style. Every tutorial was just trends. So I built an app that styles the clothes I already own — and tells me why." capture 3 pieces → Today pick → why-panel → "no account, photos stay on phone". Post to TikTok/Reels/Shorts only if Anay wants; Reddit + friends are primary.
+- **No paid ads, no influencer outreach, no fake reviews** before Jan 7 — keep beta signal honest. (We are literally anti-influencer; don't pay one to promote us.)
 - **Press/communities later:** Android Police / XDA tip line, Hacker News "Show HN" (after Reddit signal + Play listing), privacy newsletters.
 
 ## 6. Metrics + success criteria
@@ -110,6 +137,7 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 
 ## 7. Open items for Anay
 
-- Approve Reddit account + which subs to post first (r/androidapps vs r/privacy), and whether to disclose solo-dev framing.
+- Approve Reddit account + which subs to post first (r/androidapps vs r/malefashionadvice/r/privacy), and whether to disclose solo-dev framing.
 - Approve whether to push Play Store listing now or stay side-load beta through January.
+- Approve how direct the anti-trend/"fashion bourgeoisie" language goes in public copy (Vesper to gate; Reddit-safe version targets the trend machine, not readers).
 - Screenshot re-shoot on the next published build (phone window) — required before Play.
