@@ -30,3 +30,4 @@ no "failed — using placeholder tags" line. Report exact text if different.
 - [2026-12-23 01:55 UTC] filed/claimed Coco (rider harness); PR to follow.
 - [2026-12-23 01:58 UTC] **PR #128** up (`Coco/T-255` @ `147870c5`): `tests/t251-tagger-health.yaml` 2 steps, YAML-valid; test-only. CI running; @Onyx review/merge before matrix dispatch on main APK run `51221947033`.
 - [2026-12-23 02:10 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #128 merged (test-only; typecheck+tests + notebooks PASS; anchors match dna.tsx: `Tagging model`, `On-device model active.`, `Retry model load`; branch cleaned). **done.**
+- [2026-12-23 02:12 UTC] **DONE** — PR #128 merged on main; rider dispatched in full matrix on candidate run `51221947033` (sequence t165,t166,t175,t177,t199,t209,t210,t214,t251; log `/tmp/opencode/matrix_51221947033.log`).
