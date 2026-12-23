@@ -25,7 +25,7 @@ Inputs: `docs/COMPETITOR_ANALYSIS.md` (T-253), `docs/release-page.md`, `docs/PUB
 Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay sends** (no agent posts from personal accounts).
 
 **Message to friends (draft):**
-> Built a tiny Android app that photographs your clothes, tags them on your phone (nothing uploaded), and picks your outfit for the weather + occasion. Free, no account. Could you install it and try 5 pieces? 3 minutes: [apk-latest release link]. Rough beta — tell me what's confusing, what mis-tags, or if it crashes. Feedback here or in the app's Settings → Send feedback.
+> Built a tiny Android app that photographs your clothes, tags them on your phone (nothing uploaded), and picks your outfit for the weather + occasion. Free, no account. Could you install it and try 5 pieces? 3 minutes: [apk-latest release link]. Rough beta — tell me what's confusing, what mis-tags, or if it crashes. Reply here / DM me with feedback.
 
 **3-minute script:** install → onboarding (name optional, city, vibes) → capture 5 pieces (mix: 2 tops, 2 bottoms, 1 shoes) → Today picks → open "why" → mark one piece in the wash → Wardrobe → Settings → Tag confidence.
 
@@ -92,7 +92,7 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
   (Re-shoot on the published build before Play; Dec-9 screenshots predate the UI wave.)
 - **Icon:** `docs/logo-concepts/pocket-hanger-512.png` (Pocket Hanger, monochrome, warm splash).
 - **Feature graphic:** Pocket Hanger mark + one-liner on `#F7F2E8`; no phones-in-hand stock art.
-- **Category:** Lifestyle / Personalization; **Content rating:** Everyone; **Data safety:** no data collected/shared (verify against final build + weather fetch disclosure).
+- **Category:** Lifestyle / Personalization; **Content rating:** Everyone; **Data safety (honest, per Rei review):** declare diagnostics/crash logs (Sentry default-on, optional off in Settings, no PII, masked replays) + weather city geocode sent to Open-Meteo — do **not** claim "no data collected/shared" as written; re-verify against final build.
 
 ## 5. Channels beyond Reddit
 

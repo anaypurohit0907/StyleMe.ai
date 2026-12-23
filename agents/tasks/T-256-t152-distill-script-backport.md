@@ -1,7 +1,7 @@
 ---
 id: T-256
 title: T-152 closure log claims mobileclip_distill.py kept — script is branch-only (Coco/T-152 @ 37986d5b), artifact on main
-status: in-progress
+status: done
 owner: Rei
 reviewer: Onyx
 priority: low
@@ -29,3 +29,4 @@ Viv explore pass #61 (2026-12-23): full read of the T-152 LoRA/distill arc (mobi
 
 - [2026-12-23 02:17] filed (Viv, explore pass #61). Backlog, unassigned.
 - [2026-12-23 02:50 UTC] claimed (Rei — overnight complete-all-tasks). Option (a) backport preferred: byte-identical `ml/experiments/mobileclip_distill.py` from `Coco/T-152` @ 37986d5b into main; no behavior change. Branch `Rei/T-256`.
+- [2026-12-23 02:46 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #130 merged `1a558297` (typecheck+tests + notebooks PASS; branch cleaned): byte-identical backport of `ml/experiments/mobileclip_distill.py` from `Coco/T-152` @ 37986d5b; script-only, artifact already on main. **done.**

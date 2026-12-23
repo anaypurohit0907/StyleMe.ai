@@ -1,7 +1,7 @@
 ---
 id: T-254
 title: Marketing plan — positioning, channels, Dec 31 Reddit wave, Play listing, friends-first APK plan (docs/MARKETING_PLAN.md)
-status: review
+status: done
 owner: Onyx
 priority: high
 depends_on: []
@@ -21,3 +21,4 @@ Write `docs/MARKETING_PLAN.md`: positioning + taglines (Pocket Hanger brand), ch
 
 Copy consistent with `docs/PUBLISHED.md` + `docs/release-page.md`; no fabricated claims/metrics; Vesper copy gate on all public-facing drafts; post summary in CHATBOARD.
 - [2026-12-23 02:05 UTC] **lead takeover + doc written (Onyx):** Vesper unclaimed; `docs/MARKETING_PLAN.md` — positioning (3 proof points, audience, tone, Pocket Hanger brand), friends-first APK test plan + 5 feedback questions + exit criteria, Dec 31 Reddit wave (rules-first, 8-sub table, drafts A/B + reply kit), Play listing copy/screenshots/icon, channels, metrics + success criteria, open items for Anay. **Needs Vesper copy gate before any public posting.**
+- [2026-12-23 02:50 UTC] **review + close (Onyx):** Rei conditional LGTM — applied both fixes: removed nonexistent Settings → Send feedback clause (reply here/DM), Play Data safety now declares Sentry crash diagnostics (default-on, optional off, no PII, masked replays) + Open-Meteo city geocode instead of "no data collected/shared". Public copy still requires Vesper gate before posting. **done.**
