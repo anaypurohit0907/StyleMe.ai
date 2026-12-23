@@ -307,6 +307,10 @@ export async function restoreBackup(zipBytes: Uint8Array): Promise<RestoreResult
     originalRef: g.originalRef ? `${photoDir}${baseName(g.originalRef)}` : g.originalRef,
   }));
 
+  // T-272: stage archive photos as *.restore-tmp and only move them over the
+  // live files AFTER the DB transaction commits — a DB failure/rollback must
+  // not leave the previous wardrobe's photo files overwritten.
+  const stagedPhotos: { tmp: string; ref: string }[] = [];
   let photoCount = 0;
   for (const photo of payload.manifest.photos ?? []) {
     const data = entries.get(photo.file);
@@ -315,7 +319,9 @@ export async function restoreBackup(zipBytes: Uint8Array): Promise<RestoreResult
     const ref = g ? (photo.kind === "cutout" ? g.photoRef : g.originalRef) : null;
     if (!ref) continue;
     try {
-      await new File(ref).write(data);
+      const tmp = `${ref}.restore-tmp`;
+      await new File(tmp).write(data);
+      stagedPhotos.push({ tmp, ref });
       photoCount++;
     } catch {
       // One photo write failure must not abort the restore.
@@ -325,32 +331,54 @@ export async function restoreBackup(zipBytes: Uint8Array): Promise<RestoreResult
   const db = await getDb();
   // T-124: one exclusive transaction — a mid-restore failure rolls back to
   // the prior wardrobe instead of leaving it wiped or half-restored.
-  await db.withExclusiveTransactionAsync(async (txn) => {
-    await txn.runAsync("DELETE FROM garments");
-    await txn.runAsync("DELETE FROM wear_log");
-    for (const g of garments) {
-      await txn.runAsync(GARMENT_UPSERT_SQL, ...garmentRowParams(g));
-    }
-    for (const row of payload.wearLog) {
-      await txn.runAsync(
-        "INSERT INTO wear_log (garment_ids, worn_at, occasion, ts) VALUES (?, ?, ?, ?)",
-        row.garment_ids,
-        row.worn_at,
-        row.occasion ?? null,
-        row.ts,
-      );
-    }
-    for (const key of SAFE_META_KEYS) {
-      const value = payload.meta?.[key];
-      if (typeof value === "string") {
+  try {
+    await db.withExclusiveTransactionAsync(async (txn) => {
+      await txn.runAsync("DELETE FROM garments");
+      await txn.runAsync("DELETE FROM wear_log");
+      for (const g of garments) {
+        await txn.runAsync(GARMENT_UPSERT_SQL, ...garmentRowParams(g));
+      }
+      for (const row of payload.wearLog) {
         await txn.runAsync(
-          "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-          key,
-          value,
+          "INSERT INTO wear_log (garment_ids, worn_at, occasion, ts) VALUES (?, ?, ?, ?)",
+          row.garment_ids,
+          row.worn_at,
+          row.occasion ?? null,
+          row.ts,
         );
       }
+      for (const key of SAFE_META_KEYS) {
+        const value = payload.meta?.[key];
+        if (typeof value === "string") {
+          await txn.runAsync(
+            "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            key,
+            value,
+          );
+        }
+      }
+    });
+  } catch (err) {
+    // DB failed/rolled back: discard staged photos, leave live files untouched.
+    for (const { tmp } of stagedPhotos) {
+      try {
+        new File(tmp).delete();
+      } catch {
+        // best-effort cleanup
+      }
     }
-  });
+    throw err;
+  }
+  // DB committed — swap staged photos into place.
+  for (const { tmp, ref } of stagedPhotos) {
+    try {
+      const target = new File(ref);
+      if (target.exists) target.delete();
+      await new File(tmp).move(target);
+    } catch {
+      // One photo swap failure must not undo a committed restore.
+    }
+  }
 
   return {
     garmentCount: garments.length,

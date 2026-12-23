@@ -102,12 +102,13 @@ function Bars({ data, swatches }: { data: Record<string, number>; swatches?: boo
  * T-216 settings rows. No Switch primitive exists in ui.tsx — this small
  * track+thumb row is the house pattern (AnimatedPressable + press feedback).
  */
-function Toggle({ on, onToggle, label, hint }: { on: boolean; onToggle: () => void; label: string; hint?: string }) {
+function Toggle({ on, onToggle, label, hint, disabled }: { on: boolean; onToggle: () => void; label: string; hint?: string; disabled?: boolean }) {
   const t = useTheme();
-  const fb = usePressFeedback();
+  const fb = usePressFeedback({ disabled });
   return (
     <AnimatedPressable
       onPress={onToggle}
+      disabled={disabled}
       onPressIn={fb.onPressIn}
       onPressOut={fb.onPressOut}
       accessibilityRole="switch"
@@ -214,6 +215,13 @@ export default function Settings() {
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [resetError, setResetError] = useState("");
   const [restoring, setRestoring] = useState(false);
+  const [pickingRestore, setPickingRestore] = useState(false);
+  const [pollBusy, setPollBusy] = useState(false);
+  const pollBusyRef = useRef(false);
+  const citySaveRef = useRef(0);
+  const retryBusyRef = useRef(false);
+  const crashRef = useRef(true);
+  const confidenceRef = useRef(true);
   const [restoreCandidate, setRestoreCandidate] = useState<{ uri: string; name: string } | null>(null);
   const [confirmingRestore, setConfirmingRestore] = useState(false);
   const [funnel, setFunnel] = useState<Partial<Record<FunnelEvent, number>>>({});
@@ -255,6 +263,8 @@ export default function Settings() {
 
   async function retryTagger() {
     if (process.env.EXPO_PUBLIC_VISION !== "onnx") return;
+    if (retryBusyRef.current) return;
+    retryBusyRef.current = true;
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { createOnnxTagger } = require("@/lib/onnx-tagger") as typeof import("@/lib/onnx-tagger");
@@ -263,7 +273,11 @@ export default function Settings() {
     } catch {
       // Native module unavailable — keep whatever tagger is active.
     }
-    await refreshTaggerHealth();
+    try {
+      await refreshTaggerHealth();
+    } finally {
+      retryBusyRef.current = false;
+    }
   }
 
   useFocusEffect(
@@ -288,8 +302,10 @@ export default function Settings() {
           setPoll(pending);
           setFunnel(counts);
           setCity(storedCity ?? "");
-          setCrashOn(crashRaw !== "off");
-          setConfidenceOn(confRaw !== "off");
+          crashRef.current = crashRaw !== "off";
+          confidenceRef.current = confRaw !== "off";
+          setCrashOn(crashRef.current);
+          setConfidenceOn(confidenceRef.current);
           setHasGarments(garments.length > 0);
         })
         .catch(() => {
@@ -299,6 +315,9 @@ export default function Settings() {
   );
 
   async function answer(pending: Poll, choice: string, label: string) {
+    if (pollBusyRef.current) return;
+    pollBusyRef.current = true;
+    setPollBusy(true);
     try {
       const next = await answerPoll(pending, choice);
       await bumpFunnel("poll_answered");
@@ -312,11 +331,14 @@ export default function Settings() {
       pollNoteTimer.current = setTimeout(() => setPollNote(null), 2000);
     } catch {
       // Keep the poll on screen if the local write failed.
+    } finally {
+      pollBusyRef.current = false;
+      setPollBusy(false);
     }
   }
 
   async function retagAll() {
-    if (retagging) return;
+    if (retagging || restoring || pickingRestore) return;
     // T-234: a degraded tagger (T-207) would overwrite real model tags with
     // placeholder tags — refuse and keep the honest existing status line.
     const health = getTaggerHealth();
@@ -462,6 +484,7 @@ export default function Settings() {
   }
 
   async function saveBackup() {
+    if (backupBusy || restoring || pickingRestore) return;
     setBackupBusy(true);
     setBackupMessage("");
     try {
@@ -483,6 +506,8 @@ export default function Settings() {
   }
 
   async function pickRestore() {
+    if (restoring || pickingRestore || backupBusy || retagging) return;
+    setPickingRestore(true);
     setBackupMessage("");
     try {
       const permission = await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
@@ -510,10 +535,13 @@ export default function Settings() {
     } catch (err) {
       logError("backup", `restore pick failed: ${errorText(err)}`);
       setBackupMessage("Couldn't open that folder — try again. Details are in the scan log.");
+    } finally {
+      setPickingRestore(false);
     }
   }
 
   async function doRestore() {
+    if (restoring || retagging || backupBusy || pickingRestore) return;
     const candidate = restoreCandidate;
     setConfirmingRestore(false);
     setRestoreCandidate(null);
@@ -554,6 +582,7 @@ export default function Settings() {
   }
 
   function closeCityEditor() {
+    citySaveRef.current++;
     setCityEditing(false);
     setCityDraft("");
     setCityBusy(false);
@@ -566,21 +595,29 @@ export default function Settings() {
       return;
     }
     setCityBusy(true);
+    const token = ++citySaveRef.current;
     const coords = await resolveCityWeather(trimmed);
-    if (coords) {
-      await metaSet("city", trimmed);
-      setCity(trimmed);
-      setCityNote(`Weather now follows ${trimmed}.`);
-      closeCityEditor();
-    } else {
-      const kept = city.trim();
-      setCityNote(
-        kept
-          ? `Couldn't find "${trimmed}" — still following ${kept}.`
-          : `Couldn't find "${trimmed}" — weather stays an offline guess.`,
-      );
+    if (token !== citySaveRef.current) return; // cancelled via closeCityEditor
+    try {
+      if (coords) {
+        await metaSet("city", trimmed);
+        if (token !== citySaveRef.current) return;
+        setCity(trimmed);
+        setCityNote(`Weather now follows ${trimmed}.`);
+        closeCityEditor();
+      } else {
+        const kept = city.trim();
+        setCityNote(
+          kept
+            ? `Couldn't find "${trimmed}" — still following ${kept}.`
+            : `Couldn't find "${trimmed}" — weather stays an offline guess.`,
+        );
+      }
+    } catch {
+      setCityNote("Couldn't save that city — try again.");
+    } finally {
+      if (token === citySaveRef.current) setCityBusy(false);
     }
-    setCityBusy(false);
   }
 
   function cancelRetag() {
@@ -598,7 +635,9 @@ export default function Settings() {
   }
 
   async function toggleCrash() {
-    const next = !crashOn;
+    if (restoring) return;
+    const next = !crashRef.current;
+    crashRef.current = next;
     setCrashOn(next);
     void Haptics.selectionAsync();
     // Runtime-correct both ways: ON starts the SDK now, OFF stops it now.
@@ -611,7 +650,9 @@ export default function Settings() {
   }
 
   async function toggleConfidence() {
-    const next = !confidenceOn;
+    if (restoring) return;
+    const next = !confidenceRef.current;
+    confidenceRef.current = next;
     setConfidenceOn(next);
     void Haptics.selectionAsync();
     try {
@@ -622,6 +663,7 @@ export default function Settings() {
   }
 
   async function reset() {
+    if (restoring || retagging) return;
     setConfirmingReset(false);
     setResetError("");
     const fresh = emptyPreference();
@@ -660,6 +702,7 @@ export default function Settings() {
         <Card style={{ gap: space.m }}>
           <Toggle
             on={crashOn}
+            disabled={restoring}
             onToggle={() => void toggleCrash()}
             label="Crash reports"
             hint="Helps us fix bugs faster. Never sends your photos or personal data."
@@ -669,6 +712,7 @@ export default function Settings() {
         <Card style={{ gap: space.m }}>
           <Toggle
             on={confidenceOn}
+            disabled={restoring}
             onToggle={() => void toggleConfidence()}
             label="Tag confidence"
             hint="Shows how sure the on-device model is about each tag."
@@ -677,12 +721,18 @@ export default function Settings() {
 
         <Card style={{ gap: space.s }}>
           <Caption>Your closet lives on this phone.</Caption>
-          <Btn label="Save a backup" onPress={() => void saveBackup()} loading={backupBusy} />
+          <Btn
+            label="Save a backup"
+            onPress={() => void saveBackup()}
+            loading={backupBusy}
+            disabled={restoring || pickingRestore || retagging}
+          />
           <Btn
             label="Restore from backup"
             variant="ghost"
             onPress={() => void pickRestore()}
-            loading={restoring}
+            loading={restoring || pickingRestore}
+            disabled={backupBusy || retagging}
           />
           {backupMessage ? <Caption>{backupMessage}</Caption> : null}
           <Caption>
@@ -691,7 +741,12 @@ export default function Settings() {
           </Caption>
         </Card>
 
-        <Btn label="Reset what I've learned" variant="danger" onPress={() => setConfirmingReset(true)} />
+        <Btn
+          label="Reset what I've learned"
+          variant="danger"
+          disabled={restoring || retagging}
+          onPress={() => setConfirmingReset(true)}
+        />
         {resetError ? <Caption>{resetError}</Caption> : null}
 
         {/* The learned-taste section the tab used to be. */}
@@ -710,6 +765,7 @@ export default function Settings() {
                   key={option.key}
                   label={option.label}
                   variant="ghost"
+                  disabled={pollBusy}
                   onPress={() => void answer(poll, option.key, option.label)}
                 />
               ))}
@@ -789,7 +845,9 @@ export default function Settings() {
               variant="ghost"
               onPress={() => void retagAll()}
               loading={retagging}
-              disabled={taggerHealth.degraded && taggerHealth.name !== "mock"}
+              disabled={
+                (taggerHealth.degraded && taggerHealth.name !== "mock") || restoring || pickingRestore
+              }
             />
             {retagging && <Btn label="Cancel scan" variant="ghost" onPress={cancelRetag} />}
             <Caption>Applies the latest on-device model to clothes you already added.</Caption>
