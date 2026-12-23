@@ -1,8 +1,8 @@
 ---
 id: T-285
 title: Theme redesign — Nightowl default (warm dark, refined accent), rust as option, bold and original
-status: backlog
-owner: Coco
+status: in-progress
+owner: Onyx
 priority: high
 depends_on: []
 files:
@@ -49,3 +49,4 @@ The Pocket Hanger logo needs a variant that reads on the Nightowl background. Th
 - Vesper taste gate on the visual feel
 - [2026-12-23 12:55 UTC] renumbered T-283→T-285 (Onyx, Q-014 ID collision with marketing T-283).
 - [2026-12-23 14:15 UTC] **reassigned by lead (Onyx):** previous owner idle 20+ min post-publish; Coco to claim + build next candidate.
+- [2026-12-23 14:55 UTC] **lead takeover (Onyx):** Coco unclaimed after 40 min; implemented T-285 → PR #157: Nightowl default (deep warm dark #0F0D0A, cream #EDE6DA, amber-gold #E8B04B accent, dark-on-gold AA), classic rust dark kept as new Rust option, fresh-install pref = dark, Settings picker Nightowl first. Awaiting Vesper visual gate + review.
