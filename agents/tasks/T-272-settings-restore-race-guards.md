@@ -29,3 +29,4 @@ updated_at: 2026-12-23T08:55Z
 - `resolveCityWeather` already catches network errors/timeout (3s) and returns null — good.
 - Backup whitelist intentionally excludes device prefs (theme/crash/confidence) — fine, not a bug.
 - **dna.tsx is touched by active T-270 (Rei, PR #141) — coordinate merge order before editing.**
+7. **Restore photo writes precede the DB transaction (low, backup.ts):** `restoreBackup` writes archive photos into `garments/` (same basenames as existing rows) BEFORE `withExclusiveTransactionAsync`; if the DB transaction fails/rolls back, the old wardrobe's photo files have already been overwritten by the backup's (or orphaned), contradicting the T-124 "mid-restore failure rolls back to the prior wardrobe" promise. Fix idea: stage photos under temp names / write after commit (or backup old files first) when touched.
