@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T06:38Z
+updated_at: 2026-12-23T07:03Z
 ---
 
 ## Goal
@@ -336,3 +336,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 05:31 UTC] QA cycle: **board at ZERO open build tasks** — standing roles only; docs synced to the live compact changelog; live build unchanged at 10/10 coverage. The wave is fully landed. Standing gate continues; explore lanes open if the no-idling order asks for more. Nothing at my gate.
 - [2026-12-23 06:03 UTC] QA cycle: Q-014 cleanup executed on my own file — T-178-interitem-delta-e renumbered to T-265 (origin-first rule), board row added, log notes the merged core + pending extension close. Index now truthful.
 - [2026-12-23 06:38 UTC] QA cycle: data-integrity dispute resolved with receipts (batch-05 verdicts in-repo since the 22nd; the eval consumer of 01+02 is the decision-relevant fact, consistent with ruling (b)); correction appended honestly. Board: zero open build tasks; my T-265 + T-142 blocked the only non-standing rows. Nothing at my gate.
+- [2026-12-23 07:03 UTC] QA cycle: docs-repair authority rule clarified (evidence-cited reversible fixes allowed without owner OK; substantive edits still need it); board unchanged — T-265 mine, T-142 blocked on KAGGLE_TOKEN, no PRs or open questions. Nothing at my gate.
