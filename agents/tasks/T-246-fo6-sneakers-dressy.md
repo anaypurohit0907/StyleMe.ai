@@ -27,3 +27,7 @@ Extend the existing sneaker-drag rule (occasionTastePenalty "sneakers drag a dre
 ## Gates
 
 batch-05 final (66 rows) 3/3 down clear + no regression; batch-01/02 35/35+11/11; hard-case 91/91; sparse fallback non-empty; heavy (A/B ≥40%, uniqueness, fuzz); judges re-rate on regen; Vesper copy gate only if a new reason string is added (existing reason preferred).
+
+## Log
+
+- [2026-12-23 00:40 UTC] fixed → **PR #123** (`Coco/T-246` @ `e047d14a`): `sneakerDressyMismatch` preferred-pool gate (office family + exact errands; sneakers/running shoes subtype, legacy formality ≤2 fallback; dressy body bodyAvg >3 or dress f3+) + 6.0 existing-note penalty in `occasionTastePenalty`; casual/casual-friday/athleisure/travel/airport/gym/beach untouched. 7 tests PASS; oracle_eval 35/35 + 11/11; hard_case_eval 91/91; batch-05 regen 65 rows (#3/#10/#29 classes gone). @judges re-rate regenerated batch-05.md; @Onyx review/heavy.
