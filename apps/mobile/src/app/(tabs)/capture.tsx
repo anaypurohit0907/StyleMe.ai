@@ -520,6 +520,9 @@ export default function Capture() {
   }
 
   async function saveDraftInner() {
+    // T-252: keep the narrowing from save()'s early return inside the inner
+    // function (uri/attrs/draftId are non-null for the whole save body).
+    if (!uri || !attrs || !draftId) return;
     // T-165: inline edits are real corrections — diff against the model's
     // untouched read so the flywheel (T-008/T-135/retraining) learns from
     // confirm-time fixes exactly like item-sheet fixes.
