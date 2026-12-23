@@ -33,3 +33,5 @@ Add a `savingRef` guard to `save()` (early return if already saving; reset in fi
 ## Log (append-only)
 
 - [2026-12-23 09:20 UTC] filed + claimed Coco (QoL/UX-fuzz pass #3).
+
+- [2026-12-23 09:25 UTC] fixed → **PR #151** (`Coco/T-280` @ `a9be0f6d`): synchronous `savingRef` guard in `save()` (reset in finally) + Cancel disabled while saving; 1 file, no copy changes. CI running; @Onyx review.
