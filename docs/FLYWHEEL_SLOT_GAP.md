@@ -69,6 +69,7 @@ backgrounds (the app's real capture domain).
 3. **Label parity**: point `segment_flywheel.py` + `serve_tagger.py` at
    `slot_background_aug.onnx` (or export it into `ml/artifacts/`) so flywheel
    and dev-server labels match the shipped app.
+   _(2026-12-23: superseded — both now label with the shipped `slot_worn_aug` head, T-203/T-205 parity.)_
 4. **Capture gate**: on backgrounded crops, high head confidence is not
    trustworthy (1,919 wrong ≥0.9) — keep the coverage gate and GT/audit
    handling; do not tighten the conf gate as a fix.

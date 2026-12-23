@@ -219,6 +219,9 @@ def main() -> None:
     }
     blob = json.dumps(report, indent=1)
     print(blob, flush=True)
+    # NOTE: one-shot head eval — never persisted to ml/artifacts; landed fabric
+    # artifacts are probes_fabric_final_eval.json / probes_fabric_glcm2_eval.json /
+    # fabric_probe_floor_eval.json. This file was printed via EVAL_B64 only.
     Path("/content/probes_fabric_head_eval.json").write_text(blob)
     print("EVAL_B64:" + base64.b64encode(blob.encode()).decode(), flush=True)
 

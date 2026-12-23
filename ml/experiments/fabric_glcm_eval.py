@@ -163,7 +163,7 @@ DISTANCES = [1, 2, 4]
 
 
 def fabric_features(rgb: np.ndarray) -> np.ndarray:
-    """rgb: (h, w, 3) uint8 array -> 81-dim v2 feature vector (72 GLCM + 9 HSV)."""
+    """rgb: (h, w, 3) uint8 array -> 27-dim v2 feature vector (18 GLCM + 9 HSV; parity with packages/engine/src/fabric.ts)."""
     gray128 = box_resize(rgb.astype(np.float64), 128, 128)
     # integer-luma formula applied to area-averaged pixels (v2 definition):
     # L = (19595R + 38470G + 7471B + 32768) / 65536, then floor + quantize.

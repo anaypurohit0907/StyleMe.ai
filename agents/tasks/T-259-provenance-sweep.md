@@ -12,6 +12,8 @@ files:
   - ml/01_taxonomy_and_zero_shot.ipynb
   - ml/experiments/fabric_glcm_eval.py
   - ml/experiments/sheen_probe.py
+  - ml/experiments/sheen_signal_validation.py
+  - ml/experiments/fabric_head_eval.py
   - ml/experiments/fabric_probe.py
   - ml/experiments/register_probe.py
   - ml/experiments/train_slot_worn.py

@@ -19,7 +19,8 @@ masking — every opaque pixel is garment.
 Metric per crop: sRGB -> CIELAB L* over garment pixels (composite-over-white
 for RGBA, matching the deployment tagger), ratio = mean(top-1% L*) − median L*.
 Report: arm AUC + per-subclass ordering (metallic > satin > matte) + band
-cutoffs. Gate: AUC >= 0.65 AND metallic > matte median ratio.
+cutoffs. Gate: AUC >= 0.65 (code gates on AUC only; metallic > matte median
+ordering and bands are reported, not gating).
 """
 from __future__ import annotations
 

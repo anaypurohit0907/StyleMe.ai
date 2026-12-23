@@ -50,7 +50,7 @@ CAP_PER_CLASS_WORN = 600 if FAST else 9000
 CAP_PER_CLASS_FPI = 200 if FAST else 2500
 VAL_CAP_WORN = 300 if FAST else 100000
 VAL_CAP_FPI = 200 if FAST else 100000
-EPOCHS = 1 if FAST else 6
+EPOCHS = 1 if FAST else 6  # shipped slot_worn_aug artifact = 4-epoch run (2026-12-21); default is for future full runs
 LABELS = ["top", "bottom", "dress", "outerwear", "shoes", "accessory"]
 LABEL_TO_ID = {label: i for i, label in enumerate(LABELS)}
 MEAN = [0.485, 0.456, 0.406]

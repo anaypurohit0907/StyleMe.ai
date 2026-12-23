@@ -62,8 +62,6 @@ MIN_PER_CLASS = 200
 MAX_NEGATIVES = 3000
 MAX_ROWS_SEEN = 45000
 SIZE = 256
-MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
-STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
 # Ordered: first match wins multi-label ties ("wool coat" -> wool).
 FABRIC_CLASSES = [
