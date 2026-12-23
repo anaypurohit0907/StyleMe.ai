@@ -1,8 +1,8 @@
 ---
 id: T-246
 title: F-O6 — sneakers under dressy body at office/errands (3 remaining batch-05 final downs #3/#10/#29; out of T-229 scope)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 priority: medium
 depends_on: [T-229]
 files:
@@ -12,6 +12,7 @@ files:
   - agents/tasks/T-246-fo6-sneakers-dressy.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 updated_at: 2026-12-23T00:15Z
 ---
 
