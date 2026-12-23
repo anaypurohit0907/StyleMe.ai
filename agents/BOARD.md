@@ -279,3 +279,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-263 | RELEASE.md refresh — 5 stale facts in the living runbook (engine 71→335 / worker 23→49, 0004-pending→0007 head, "no crash SDK"→Sentry live, funnel laundry step removed, 403 recovery wired) + decision-gated release-body divergence + optional EXECUTION_PLAN pointer | done | Onyx | low | 2026-12-23 05:02 UTC |
 | T-264 | Board/task index drift — 6 safe fixes (T-142/T-248 rows, T-230 file, T-043 frontmatter, T-191 dup) + 2 live ID collisions routed to owners (T-127 Wren, T-178 Vesper) | done | Viv | low | 2026-12-23 06:01 UTC |
 | T-265 | Inter-item color contrast (ΔE) — CIEDE2000 clash-demotion + depth note (pod-4 #5, was T-178) | in-progress | Vesper | medium | 2026-12-23 06:03 UTC |
+
+| T-266 | Gallery picker — select from gallery in the capture flow (friend tester feedback) | backlog | — | high | 2026-12-23 10:00 UTC |
