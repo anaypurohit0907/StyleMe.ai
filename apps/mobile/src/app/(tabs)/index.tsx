@@ -90,8 +90,9 @@ function parseLastPick(raw: string | null): LastPickRecord | null {
   }
 }
 
-/** T-278: pick-undo toast window (ms) — the streak celebration settles after it. */
-const UNDO_WINDOW_MS = 6000;
+/** T-278/T-286: pick-undo toast window (ms) — the streak celebration settles after it.
+ * 12s (was 6s) gives humans and the Firebase AI rider time to tap Undo. */
+const UNDO_WINDOW_MS = 12000;
 
 /** Local day key — a pick is "today's" until the device date rolls over. */
 const dateKey = () => new Date().toDateString();
