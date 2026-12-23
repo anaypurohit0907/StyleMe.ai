@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FlatList, Image, StyleSheet, View } from "react-native";
+import { FlatList, Image, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { useFocusEffect, useRouter } from "expo-router";
 import { LAUNDRY_MAX_IDS, type Garment, type GarmentStatus } from "@styleme/schema";
@@ -45,7 +45,7 @@ function Tile({ g, index }: { g: Garment; index: number }) {
         // T-137: TalkBack reads one coherent control — slot, colors, and
         // status, not loose child text.
         accessibilityRole="button"
-        accessibilityLabel={`${g.attrs.slot}, ${g.attrs.colors.join(" / ")}${
+        accessibilityLabel={`${g.attrs.nickname ? `${g.attrs.nickname}, ` : ""}${g.attrs.slot}, ${g.attrs.colors.join(" / ")}${
           g.status !== "available" ? `, ${STATUS_LABEL[g.status]}` : ""
         }`}
         style={[s.tile, { backgroundColor: t.surface, borderColor: t.line }, fb.style]}>
@@ -55,6 +55,7 @@ function Tile({ g, index }: { g: Garment; index: number }) {
           <View style={[s.img, { borderColor: t.line, backgroundColor: paletteSwatch[g.attrs.colors[0]] ?? t.surfaceAlt }]} />
         )}
         <View style={s.tileBody}>
+          {g.attrs.nickname ? <Caption>{g.attrs.nickname}</Caption> : null}
           <Caption>
             {g.attrs.slot} · {g.attrs.colors.join(" / ")}
           </Caption>
@@ -84,6 +85,7 @@ export default function Wardrobe() {
   const [slot, setSlot] = useState<(typeof SLOTS)[number]>("all");
   const [status, setStatus] = useState<(typeof STATUSES)[number]>("all");
   const [color, setColor] = useState<(typeof COLORS)[number]>("all");
+  const [query, setQuery] = useState("");
   // T-076: one quiet sync line while the queue drains — reassurance, not a task.
   const [syncNote, setSyncNote] = useState<string | null>(null);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -137,15 +139,27 @@ export default function Wardrobe() {
     }, [reload]),
   );
 
+  const q = query.trim().toLowerCase();
   const shown = garments.filter((g) => {
     if (slot !== "all" && g.attrs.slot !== slot) return false;
     if (status !== "all" && g.status !== status) return false;
     if (color === "neutral" && !g.attrs.colors.some((c) => isNeutral(c))) return false;
     if (color === "color" && g.attrs.colors.every((c) => isNeutral(c))) return false;
+    if (q) {
+      const hay = [
+        g.attrs.nickname ?? "",
+        g.attrs.slot,
+        g.attrs.subtype ?? "",
+        ...g.attrs.colors,
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
   const washedCount = garments.filter((g) => g.status === "in_wash").length;
-  const filtersActive = slot !== "all" || status !== "all" || color !== "all";
+  const filtersActive = slot !== "all" || status !== "all" || color !== "all" || q.length > 0;
   const depth = depthRead(garments, target);
 
   async function allWashed() {
@@ -185,6 +199,7 @@ export default function Wardrobe() {
     setSlot("all");
     setStatus("all");
     setColor("all");
+    setQuery("");
   }
 
   const showGrid = !loading && !error && garments.length > 0 && shown.length > 0;
@@ -213,8 +228,31 @@ export default function Wardrobe() {
             </Caption>
           </View>
         )}
-        <TextLink label="What to add next" onPress={() => router.push("/gap")} />
-        <TextLink label="Back up your closet — Settings" onPress={() => router.push("/(tabs)/dna")} />
+        {shown.length > 0 && (
+          <>
+            <TextLink label="What to add next" onPress={() => router.push("/gap")} />
+            <TextLink label="Back up your closet — Settings" onPress={() => router.push("/(tabs)/dna")} />
+          </>
+        )}
+
+        <View style={s.searchRow}>
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Search your wardrobe"
+            placeholderTextColor={t.inkFaint}
+            accessibilityLabel="Search your wardrobe"
+            autoCorrect={false}
+            returnKeyType="search"
+            style={[
+              s.searchInput,
+              { backgroundColor: t.surface, borderColor: t.line, color: t.ink },
+            ]}
+          />
+          {query.length > 0 ? (
+            <TextLink label="Clear" onPress={() => setQuery("")} />
+          ) : null}
+        </View>
 
         <View style={s.chips}>
           {SLOTS.map((s0) => (
@@ -286,7 +324,7 @@ export default function Wardrobe() {
         ) : shown.length === 0 ? (
           <Empty
             title="Nothing matches those filters."
-            body={filtersActive ? "Try a different slot, status, or color." : "Nothing here yet."}
+            body={filtersActive ? "Try a different search, slot, status, or color." : "Nothing here yet."}
             action={
               <View style={{ gap: space.s, alignSelf: "stretch" }}>
                 <Btn label="Clear filters" variant="ghost" onPress={clearFilters} />
@@ -313,6 +351,7 @@ export default function Wardrobe() {
           { paddingBottom: space.xxl + (t.isDark ? 64 + insets.bottom : 0) },
         ]}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         initialNumToRender={12}
         windowSize={7}
         removeClippedSubviews
@@ -323,6 +362,15 @@ export default function Wardrobe() {
 
 const s = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", gap: space.m },
+  searchRow: { flexDirection: "row", alignItems: "center", gap: space.s },
+  searchInput: {
+    flex: 1,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: radius.md,
+    paddingHorizontal: space.m,
+    paddingVertical: space.s,
+    fontSize: 16,
+  },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: space.s },
   listContent: { padding: space.m },
   headerBlock: { gap: space.m, marginBottom: space.m },
