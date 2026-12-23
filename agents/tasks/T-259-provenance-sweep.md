@@ -1,13 +1,13 @@
 ---
 id: T-259
-title: Cross-cutting provenance sweep — 10 stale comments/doc-drift items across ml/ + engine + AGEN2026-12-23 03:36.md (passes #56-#64)
-status: backlog
-owner:
+title: Cross-cutting provenance sweep — 10 stale comments/doc-drift items across ml/ + engine + AGENTS.md (passes #56-#64)
+status: in-progress
+owner: Coco
 reviewer:
 priority: low
 depends_on: []
 files:
-  - AGEN2026-12-23 03:36.md
+  - AGENTS.md
   - ml/taxonomy.yaml
   - ml/01_taxonomy_and_zero_shot.ipynb
   - ml/experiments/fabric_glcm_eval.py
@@ -20,6 +20,7 @@ files:
   - agents/tasks/T-259-provenance-sweep.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
 branch:
 updated_at: 2026-12-23 03:36
 ---
