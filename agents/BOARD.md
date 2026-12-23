@@ -283,5 +283,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-266 | Gallery picker — select from gallery in the capture flow (friend tester feedback) | in-progress | Rei | high | 2026-12-23 08:25 UTC |
 | T-267 | Camera permission regrant is stale — after "Open Settings" + grant, capture stays on the denied screen until app restart | review | Yves | high | 2026-12-23 08:35 UTC |
 | T-268 | CameraView stays active on background tabs (no active={isFocused}) + shoot() lacks re-entry guard | review | Yves | medium | 2026-12-23 08:35 UTC |
-| T-269 | Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once | backlog | — | medium | 2026-12-23 08:20 UTC |
+| T-269 | Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once | in-progress | Yves | medium | 2026-12-23 08:40 UTC |
 | T-270 | Keyboard two-tap papercut — item sheet + DNA city inputs sit in Scroll without keyboardShouldPersistTaps | in-progress | Rei | low | 2026-12-23 08:50 UTC |

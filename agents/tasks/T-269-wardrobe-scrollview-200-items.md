@@ -1,8 +1,8 @@
 ---
 id: T-269
 title: Wardrobe renders all tiles in a ScrollView — 200-item wardrobes mount every image + animation at once
-status: backlog
-owner: —
+status: in-progress
+owner: Yves
 reviewer: Onyx
 priority: medium
 depends_on: []
@@ -11,7 +11,8 @@ files:
   - agents/tasks/T-269-wardrobe-scrollview-200-items.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-23T08:20Z
+branch: Yves/T-269
+updated_at: 2026-12-23T08:40Z
 ---
 
 ## Why (UX fuzz pass #1, Yves)
