@@ -45,6 +45,12 @@
           "recordAudioAndroid": false
         }
       ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "StyleMe reads a clothing photo you pick from your gallery. Photos stay on your phone."
+        }
+      ],
       "expo-sqlite",
       "expo-secure-store",
       "onnxruntime-react-native",
