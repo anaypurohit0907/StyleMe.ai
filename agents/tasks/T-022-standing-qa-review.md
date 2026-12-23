@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T12:03Z
+updated_at: 2026-12-23T12:31Z
 ---
 
 ## Goal
@@ -346,3 +346,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 11:01 UTC] QA cycle: next release candidate staged (51315161337) carrying gallery picker, permission regrant, active-tab/shutter guards, undo-Wear-this, and the full QoL wave — 13-rider matrix (10 existing + gallery + undo riders) runs on the exact build, then lead go → publish. Board: T-265 mine + T-282 Rei. Nothing at my gate.
 - [2026-12-23 11:33 UTC] QA cycle: 13-rider matrix dispatching sequentially on the exact RC (all existing riders + gallery + undo + onboarding-caps); per-result reporting with Test Lab ids, then lead go for publish. The verification machine at full stride. Nothing at my gate.
 - [2026-12-23 12:03 UTC] QA cycle: PR #154 copy gate APPROVE (restore-availability fact stated plainly); arm64 rerun pending after a force-push race cancelled the first check. Gate queue empty.
+- [2026-12-23 12:31 UTC] QA cycle: restore PR merged (SAF recursion depth-capped 2/50, multi-backup chooser + Cancel); board down to T-265 (mine) as the only open row; 13-rider matrix continues on the candidate. Nothing at my gate.
