@@ -152,6 +152,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-139 | Reset ack can clear a newer pending learning reset — compare-and-clear pending key (T-130 follow-up) | done | Rei | low | 2026-12-19 03:30 UTC |
 | T-140 | Flywheel follow-ups — DF2 val (Kaggle token), crop-quality gate, retraining consumer | done | Coco | medium | 2026-12-19 04:15 UTC |
 | T-141 | Flywheel retraining consumer — 105k crops → pair-coherence/fabric/register retrain | done | Wren | high | 2026-12-18 23:02 UTC |
+| T-142 | DF2 val flywheel source — Kaggle-token-gated corpus expansion (blocked on Anay's KAGGLE_TOKEN) | blocked | | low | 2026-12-18 21:35 UTC |
 | T-143 | Fashionpedia (masked) flywheel records lack mask_clean + fragmented counter in summary (T-140 follow-up) | done | Coco | low | 2026-12-19 04:55 UTC |
 | T-144 | "Send test error" debug button is visible to public-beta users in Diagnostics | done | Coco | low | 2026-12-18 22:35 UTC |
 | T-145 | Android APK workflow path filter misses packages/** — engine/schema changes never rebuild APK on main (release blocker for T-141 weights) | done | Onyx | high | 2026-12-18 23:20 UTC |
@@ -260,6 +261,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-244 | T-229 F-P5 — navy+black dark-core gate (batch-05 #13): 2-color exception must not fire with third dark neutral (brown belt) | done | Onyx | high | 2026-12-22 23:05 UTC |
 | T-246 | F-O6 — sneakers under dressy body at office/errands (3 remaining batch-05 final downs #3/#10/#29; out of T-229 scope) | done | Coco | medium | 2026-12-23 00:15 UTC |
 | T-247 | Full app audit on published 51161004807 — structured walkthrough of every screen/flow (Rei + Marlow) | done | Rei | high | 2026-12-23 03:05 UTC |
+| T-248 | Gap screen has no device rider — the one major surface outside the Test Lab matrix (T-247 audit finding) | done | Marlow | medium | 2026-12-23 02:50 UTC |
 | T-249 | Review card keeps stale "Couldn't separate the background — using the full photo" note after successful Adjust cutout edit (T-247 audit) | done | Rei | medium | 2026-12-23 01:05 UTC |
 | T-250 | Settings → Tag confidence toggle does not affect already-mounted Capture review card until restart (T-247 audit) | done | Coco | medium | 2026-12-23 01:05 UTC |
 | T-251 | Tagging model health reports active before ONNX encoder loads; Retry model load resets degraded before verifying (T-247 audit) | done | Coco | low | 2026-12-23 01:05 UTC |
@@ -275,3 +277,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-261 | hard-case-pack.test.ts never asserts the pack.json counts block (total/byClass/byVerdict vs cases) — T-257-class staleness passes green CI; 3 one-line assertions + 'four batches' wording (pack now has 5) | done | Onyx | low | 2026-12-23 04:20 UTC |
 | T-262 | README + design-token + .gitignore provenance drift — 5 one-line fixes (4-batches/5-ONNX stale, 34-occasions comment, 8pt-grid vs xs-4 wording, dead register_config_parity exception) + 1 optional marketing-voice reword | done | Onyx | low | 2026-12-23 04:35 UTC |
 | T-263 | RELEASE.md refresh — 5 stale facts in the living runbook (engine 71→335 / worker 23→49, 0004-pending→0007 head, "no crash SDK"→Sentry live, funnel laundry step removed, 403 recovery wired) + decision-gated release-body divergence + optional EXECUTION_PLAN pointer | done | Onyx | low | 2026-12-23 05:02 UTC |
+| T-264 | Board/task index drift — 6 safe fixes (T-142/T-248 rows, T-230 file, T-043 frontmatter, T-191 dup) + 2 live ID collisions routed to owners (T-127 Wren, T-178 Vesper) | in-progress | Viv | low | 2026-12-23 06:01 UTC |
