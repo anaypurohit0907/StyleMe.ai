@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Image, Linking, Platform, StyleSheet, View } from "react-native";
+import { ActivityIndicator, AppState, Image, Linking, Platform, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, FadeOut, useReducedMotion } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { CameraView, useCameraPermissions } from "expo-camera";
@@ -36,7 +36,7 @@ export default function Capture() {
   const tone = useToneProfile();
   const reduce = useReducedMotion();
   const cameraRef = useRef<CameraView>(null);
-  const [permission, requestPermission] = useCameraPermissions();
+  const [permission, requestPermission, getPermission] = useCameraPermissions();
   const [uri, setUri] = useState<string | null>(null);
   const [originalUri, setOriginalUri] = useState<string | null>(null);
   const [draftId, setDraftId] = useState<string | null>(null);
@@ -115,6 +115,17 @@ export default function Capture() {
       void requestPermission();
     }
   }, [permission, requestPermission]);
+
+  // T-267: useCameraPermissions has no foreground refresh — after the user
+  // follows "Open Settings" and grants camera access, re-read the permission
+  // when the app returns to the foreground so the denied screen clears.
+  useEffect(() => {
+    if (!permission || permission.granted) return;
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") void getPermission();
+    });
+    return () => sub.remove();
+  }, [permission, getPermission]);
 
   // T-216/T-250: Settings → "Tag confidence" (default on; "off" hides the
   // line). Tabs keep Capture mounted, so refresh on focus — a toggle in
