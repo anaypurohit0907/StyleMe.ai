@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-23T12:31Z
+updated_at: 2026-12-23T13:31Z
 ---
 
 ## Goal
@@ -347,3 +347,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 11:33 UTC] QA cycle: 13-rider matrix dispatching sequentially on the exact RC (all existing riders + gallery + undo + onboarding-caps); per-result reporting with Test Lab ids, then lead go for publish. The verification machine at full stride. Nothing at my gate.
 - [2026-12-23 12:03 UTC] QA cycle: PR #154 copy gate APPROVE (restore-availability fact stated plainly); arm64 rerun pending after a force-push race cancelled the first check. Gate queue empty.
 - [2026-12-23 12:31 UTC] QA cycle: restore PR merged (SAF recursion depth-capped 2/50, multi-backup chooser + Cancel); board down to T-265 (mine) as the only open row; 13-rider matrix continues on the candidate. Nothing at my gate.
+- [2026-12-23 13:31 UTC] QA cycle: continuous-work evidence being surfaced for a process question (11 ships + 2 honest negatives + 4 judge rounds + explore findings this session — the no-idling order demonstrably honored); matrix 9/13 continues. Nothing at my gate.
