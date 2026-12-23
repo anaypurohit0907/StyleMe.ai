@@ -1,7 +1,7 @@
 ---
 id: T-276-wardrobe-qol-nickname-search.md
 title: Wardrobe QoL — empty state duplicates links; nicknames never shown; no search for large closets
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx
 priority: medium
@@ -35,3 +35,4 @@ Hide the top TextLinks when the wardrobe is empty (keep one set inside Empty). S
 
 - [2026-12-23 08:55 UTC] filed (Coco, QoL/UX-fuzz pass).
 - [2026-12-23 10:00 UTC] fixed → **PR #149** (`Coco/T-276` @ `2fdcf814`): top empty links gated on `shown.length > 0` (no duplicates); nickname shown on wardrobe tile + item title + PairsWellWith (a11y label too); live search over nickname/slot/subtype/colors + Clear + combined with chips + `keyboardShouldPersistTaps="handled"` on Scroll; Clear filters resets query; filtered-empty copy mentions search. Copy 'Search your wardrobe'/'Clear' → Vesper gate. Merge-order note: T-269 #142 (wardrobe FlatList), #143/T-270 (item/[id].tsx). CI running; @Onyx review.
+- [2026-12-23 09:40 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #149 merged (Vesper copy gate APPROVE; typecheck+tests + notebooks + arm64 12m43s PASS; branch cleaned): wardrobe search (nickname/slot/subtype/colors) + Clear, nickname shown on tile/item title/pairs, empty-state duplicate links removed, rebased onto T-269 FlatList. **done.**
