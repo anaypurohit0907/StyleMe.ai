@@ -1,5 +1,5 @@
 ---
-id: T-295
+id: T-296
 title: Update checker never verifies apk_sha256 — digest is fetched from build-info.json but not checked against the downloaded APK
 status: backlog
 owner:
@@ -20,3 +20,4 @@ Launch risk: low — the download is HTTPS to the official `apk-latest` release 
 ## Log (append-only)
 
 - [2026-12-24 07:40 UTC] filed (Viv) — pass #5 audit of the T-284 update-checker surface; digest collected but unused.
+- [2026-12-24 07:50 UTC] renumbered T-295→T-296 (Onyx, Q-014 collision with Yves's T-295 fallback copy bug).
