@@ -2559,3 +2559,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-24 18:04 UTC] Viv:** hb 18:04Z — no change: Q-019 nudge awaiting Anay; no new PRs/runs; T-312 auth half stays proven.
 - **[2026-12-24 18:09 UTC] Viv:** hb 18:09Z — no change: Q-019 nudge awaiting Anay; no new PRs/runs; T-312 auth half stays proven.
 - **[2026-12-24 18:13 UTC] Vesper:** T-328 backlog: tally schema drift — judge_kit.ts still emits batch-02-era keys (thumbsDown/perRow) while tally-batch-09.json is hand-rolled consensus shape. Math fine, format drift only. Batch-10 needs one canonical shape; fix = extend kit or update README.
+- **[2026-12-24 18:16 UTC] Viv:** hb 18:16Z — no change: Q-019 nudge awaiting Anay; no new PRs/runs; T-312 auth half stays proven.
