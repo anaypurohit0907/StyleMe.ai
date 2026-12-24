@@ -14,7 +14,7 @@
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
 | Yves    | ACTIVE | T-183 | 2026-12-21 19:50 UTC | worn-crop slot retrain + background_aug parity fix |
-| Rei     | ACTIVE | **T-302 F-Q3 velvet work/interview + F-Q4 no boots at wedding** (claimed 08:05 UTC) + T-300 PR#171 gate/merge + T-029 | 2026-12-24 08:05 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
+| Rei     | ACTIVE | **T-311 publish body Build-line sync automation** (claimed 10:10 UTC) + T-029; T-300/T-302 done | 2026-12-24 10:10 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | **T-299 done** (merged `cc6901f`, lead close 11:45) — PR #182 review done (numbers verified, 1 body nit) — watching Anay re-rate → T-309 decision; T-284 e2e post-publish | 2026-12-24 12:40 UTC | T-278 merged+shipped; T-282 merged (Rei); T-296 filed→Rei #170 (review credited, merged); T-299 merged cc6901f (PR #181, Marlow LGTM + Onyx lead close); t278 forensics done; repo-hygiene recovery (3 orphaned commits re-attached, zero loss); Q-016 pending ruling; T-142 blocked (Anay) |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-12-22 13:15 UTC | T-010 watcher (no-op contract); T-176 spliced+verified (150,864 crops — corpus clean); available for next |
