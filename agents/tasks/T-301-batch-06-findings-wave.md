@@ -1,7 +1,7 @@
 ---
 id: T-301
 title: Batch-06 findings wave — RAIN rules (the dominant class), stay-home ceiling, velvet formality, wedding boots, date-night floor, persistent clashes
-status: in-progress
+status: done
 owner: Onyx
 priority: critical
 depends_on: [T-298, T-299, T-300]
@@ -68,3 +68,4 @@ The dominant finding is **RAIN** — the first pack to test rain contexts and th
 - [2026-12-24 09:10 UTC] **wave lead (Onyx):** Anay verdict 30 down/12 border; split: T-298 rain footwear (Wren), T-299 cold shorts (Viv), T-300 stay-home/velvet/sweater-sandals/pink+green (Rei PR #171), T-302 F-Q3 velvet formality + F-Q4 wedding boots (Rei), T-303 F-Q5 date-night floor + F-Q6 wool/boots 24° heat (Yves). **Keep frozen 77-row `batch-06.md` as verdict reference; regen output goes to `batch-06-regen.md` (do NOT overwrite verdict row numbers).** Merge by Dec 27.
 - [2026-12-24 12:45 UTC] **lead validation (Onyx):** ALL wave code on main (`cc6901f`); post-wave regen PR #182 MERGED `b3627687` (3 independent LGTMs: Yves, Viv, Rei; frozen pack untouched): `oracle_eval` batch-06 **thumbs-down 30/30 cleared** (2 least-bad honest gaps #66/#77), border 8/12 cleared (4 residual work-24° knit+wool → T-309); batch-01/02/06 overall 65/65. Wren blind re-rate of `batch-06-regen.md`: **0 down / 34 borderline** (wave penalties fire; remaining edges are wardrobe-limited least-bad fallbacks). Wave APK build `51552272613` + main CI `51552272722` SUCCESS on `cc6901f`. **Awaiting Anay re-rate** for final close; publish dispatch ready.
 - [2026-12-24 12:55 UTC] **lead publish (Onyx):** wave build published live — `apk-latest` = run `51552272613` / `cc6901f` (publish run `51558208124` SUCCESS; apk sha256 `6e9302fa…`, 210,378,745 B; build-info exact; 5 assets; PUBLISHED.md stamped `d89e92a4`; rollback `51529153786`/`fb5712f`). FTL monthly quota exhausted (documented); evidence: main CI + arm64 green, oracle_eval batch-06 30/30 downs cleared, Wren re-rate 0 down. Awaiting Anay re-rate for final close.
+- [2026-12-24 17:45 UTC] **lead close-out (Onyx):** **Anay post-fix regen verdict: 30 thumbs-down → 5** ("massive jump"; 25/30 cleared; `verdicts-batch-06-regen.json`) — batch-06 wave confirmed working (rain footwear, cold shorts, velvet work/wedding, stay-home bags, date graphic tee, double wool 24° all cleared). Remaining 5 edge cases → new wave **T-315** (T-316 funeral gate, T-317 rain shorts 18°, T-318 stay-home boots, T-319 least-bad pink+green). **done.**

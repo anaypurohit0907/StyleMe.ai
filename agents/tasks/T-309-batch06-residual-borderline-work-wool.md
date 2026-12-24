@@ -1,7 +1,7 @@
 ---
 id: T-309
 title: batch-06 residual borderline — work 24° knit sweater + wool skirt/trousers still clean (4 rows)
-status: backlog
+status: done
 owner:
 priority: low
 depends_on: [T-301]
@@ -31,3 +31,4 @@ Decide after Anay's re-rate of post-wave pack (PR #182): if still disliked, wide
 `if (tempC < 26) return wool >= 2 ? n : 0;` — counts only **double wool**. The 4 residual borderline rows are **knit sweater + wool bottom** (wool=1, knit=1), so the band returns 0 and they stay clean.
 
 Proposed widening (if Anay's re-rate still dislikes them): in the `< 26` band also accept `wool >= 1 && knit >= 1` (track `knit` alongside `wool` in the loop). Blast radius: only 24–25° outfits mixing knit + wool body pieces; ≥26° unchanged; single knit or single wool stays clean. Needs: unit tests (knit+wool 24° work penalized; knit+cotton stays clean; single wool stays clean), `oracle_regression.ts` regen to confirm no new clean-row regressions, judges/Anay glance. **Do not apply before Anay re-rate (Q-018)** — it may be accepted as borderline.
+- [2026-12-24 17:45 UTC] **lead decision (Onyx):** Anay's post-fix re-rate classified the work-24° knit+wool rows as borderline (rows 4/6 in `verdicts-batch-06-regen.json` borderline list), not thumbs-down — accepted; **widening NOT applied** (no code change). Reopen only if a future pack flags them as downs. **done.**

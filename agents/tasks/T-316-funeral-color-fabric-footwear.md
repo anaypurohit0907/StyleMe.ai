@@ -1,0 +1,31 @@
+---
+id: T-316
+title: F-S1 — funeral color+fabric+footwear gate: pink chiffon / green floral silk + sandals at 12° funeral (rows 65, 66)
+status: backlog
+owner:
+priority: high
+depends_on: [T-315]
+files:
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/
+updated_at: 2026-12-24T14:00Z
+---
+
+## Finding (Anay F-S1, verdicts-batch-06-regen.json)
+
+- Row 65 funeral 12°: pink dress f3 chiffon relaxed + black heels f4 + black wool blazer f4 + black bag → thumbs-down.
+- Row 66 funeral 12°: green dress f4 silk floral slim + tan sandals f3 + black wool blazer f4 + black bag → thumbs-down.
+- Anay: "Bright/floral/open-toe must not clear funeral rules even under a black blazer. The engine needs a funeral-specific color + fabric + footwear gate."
+
+## Ask
+
+Add a funeral occasion gate (additive function in rules.ts + tasteCompatible preferred-pool rejection + penalty/note in occasionTastePenalty for least-bad ranking):
+- Bright colors (pink/green/red/orange/yellow/purple etc.) on body pieces fail clean funeral; black/white/grey/navy/brown/muted OK.
+- Floral pattern / chiffon/silk bright body fail clean funeral; black/neutral formal fabrics OK.
+- Open-toe (sandals/heels? — heels black OK per row 65? Anay says open-toe: sandals clearly; heels are closed-toe pumps, row 65 fails mainly pink chiffon) — sandals fail clean funeral.
+- Note for least-bad pool (Vesper copy gate) e.g. "too bright for a funeral" / "not funeral-appropriate".
+- Sparse fallback stays least-bad honestly.
+
+## Gates
+
+Unit tests (rows 65/66 shapes fail preferred → least-bad with note; black/neutral funeral stays clean); regen confirms 65/66 clear or least-bad; no regression in batch-06 cleared rows; Vesper gate; CI+arm64.

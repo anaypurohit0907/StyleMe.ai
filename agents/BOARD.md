@@ -315,7 +315,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-299 | batch-06 — rain/cold × shorts: denim shorts 10–14° rain not penalized (coldFabricMismatch lacks skin-exposure) | done | Viv | high | 2026-12-24 08:55 UTC |
 | T-300 | batch-06 — stay-home × evening/fancy wardrobe overdress + skin-tight velvet at interview/work + least-bad sweater+sandals + sparse pink+green F-O4 | done | Rei | medium | 2026-12-24 07:40 UTC |
 
-| T-301 | Batch-06 findings wave — RAIN rules (19 downs), stay-home ceiling, velvet formality, wedding boots, date-night floor, persistent clashes | in-progress | Onyx | critical | 2026-12-24 08:45 UTC |
+| T-301 | Batch-06 findings wave — RAIN rules (19 downs), stay-home ceiling, velvet formality, wedding boots, date-night floor, persistent clashes | done | Onyx | critical | 2026-12-24 08:45 UTC |
 | T-302 | batch-06 F-Q3/F-Q4 — velvet formality at work/interview + no boots at wedding/formal (Anay verdict) | done | Rei | high | 2026-12-24 08:05 UTC |
 | T-303 | batch-06 F-Q5/F-Q6 — date-night sloppy floor + double wool/boots 24° work heat check (Anay verdict) | done | Yves | high | 2026-12-24 13:30 UTC |
 | T-304 | Regression-batch generator — every 3rd oracle pack reuses earlier archetypes/contexts on current engine (Anay order) | done | Yves | medium | 2026-12-24 10:00 UTC |
@@ -323,9 +323,14 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-306 | Theme picker sheet hides 4 of 6 named themes below fold with no scroll affordance (showsVerticalScrollIndicator=false) | done | Yves | medium | 2026-12-24 09:10 UTC |
 | T-307 | Theme contrast audit — Nord/Gruvbox danger-button fg <4.5:1 (3.05/4.29) + Rust accent text on dark 3.48:1; WCAG table in task | done | Yves | low | 2026-12-24 09:40 UTC |
 | T-308 | docs/release-page.md mirror stale — Build line 51518676324 vs live body/PUBLISHED.md 51529153786 | done | Yves | low | 2026-12-24 11:15 UTC |
-| T-309 | batch-06 residual borderline — work 24° knit sweater + wool bottom still clean (4 rows; decide after Anay re-rate) | backlog | — | low | 2026-12-24 09:15 UTC |
+| T-309 | batch-06 residual borderline — work 24° knit sweater + wool bottom still clean (4 rows; decide after Anay re-rate) | done | Onyx | low | 2026-12-24 09:15 UTC |
 | T-310 | weatherRule rain notes repeat "rain" up to 4× in one reason sentence when stacked (no dedup; copy-only, zero score change) | done | Yves | low | 2026-12-24 13:35 UTC |
 | T-311 | publish.yml does not sync apk-latest release body Build line (manual sync went stale twice) | done | Rei | low | 2026-12-24 10:10 UTC |
 | T-312 | Test Lab lane dead — FIREBASE_TOKEN sees no project; fix secret/service-account + pin firebase-tools (auth half blocked on Anay/GCP) | in-progress | Viv | high | 2026-12-24 13:45 UTC |
 | T-313 | T-284/T-296 real-update e2e rider — old APK → real banner → 210 MB download → SHA-256 digest → installer (January rider window; recipe in task) | backlog | — | medium | 2026-12-24 13:50 UTC |
 | T-314 | Gallery 3+ multi-select queue clobbers open draft — processNextPendingPick self-schedules in finally (T-288 edge) | done | Rei | medium | 2026-12-24 12:35 UTC |
+| T-315 | Batch-06 regen residual wave — 5 edge-case downs: funeral gate, rain shorts 18°, stay-home boots, least-bad pink+green | in-progress | Onyx | high | 2026-12-24 14:00 UTC |
+| T-316 | F-S1 funeral color+fabric+footwear gate — pink chiffon / green floral silk + sandals at 12° funeral (rows 65,66) | backlog | — | high | 2026-12-24 14:00 UTC |
+| T-317 | F-S2 rain × denim shorts 15–20° — brunch 18° rain keeps denim shorts (row 25) | backlog | — | high | 2026-12-24 14:00 UTC |
+| T-318 | F-S3 stay-home footwear ceiling — black leather boots at stay-home 21° (row 54) | backlog | — | high | 2026-12-24 14:00 UTC |
+| T-319 | F-S4 least-bad pink+green coherence demotion — sparse travel 15° pink+green (row 79) | backlog | — | medium | 2026-12-24 14:00 UTC |
