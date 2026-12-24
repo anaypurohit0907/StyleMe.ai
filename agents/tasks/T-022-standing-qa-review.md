@@ -803,3 +803,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:43 UTC] QA work cycle: three wave PRs — #194/#195 fully green, #196 at 1/3; all copy gates cleared. Watching CI to full green + lead merges.
 - [2026-12-24 15:43 UTC] QA work cycle: unchanged; #196 arm64 grinding. Watching.
 - [2026-12-24 15:43 UTC] QA work cycle: no change; watching.
+- [2026-12-24 15:43 UTC] QA work cycle: #196 now 2/3 green; all three PRs approaching full green. Watching.
