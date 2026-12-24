@@ -1011,6 +1011,18 @@ function hasTasteLoudPair(items: Garment[], occasion: Occasion): boolean {
   );
 }
 
+/** T-325 F-T4: least-bad loud-pair check — errands/travel use the existing
+ * hasTasteLoudPair; photoshoot (party family, where loud is normally a
+ * deliberate look) is the batch-08 coherence-flagged probe, so loud pairs
+ * count there in the least-bad pass only. */
+function hasLeastBadLoudPair(items: Garment[], occasion: Occasion): boolean {
+  if (occasion === "photoshoot") {
+    const colors = new Set(items.flatMap((g) => g.attrs.colors));
+    return TASTE_LOUD_PAIRS.some(([a, b]) => colors.has(a) && colors.has(b));
+  }
+  return hasTasteLoudPair(items, occasion);
+}
+
 /**
  * T-229 F-P6 (batch-05 #26/#27): sun/bucket hats are outdoor accessories —
  * never auto-attached on indoor office/date/party outfits. Beach/gym/casual
@@ -1428,20 +1440,21 @@ export function occasionTastePenalty(
       pushNote("loud complementary clash for hot errands");
     }
   }
-  // T-319 F-S4 (Anay row 79): least-bad coherence scorer demotes loud
-  // complementary clashes in fallback rows too — sparse travel 15° pink+green
-  // probe was ranked coherent. Scoped to the least-bad pass only (normal
-  // preferred-pool scoring unchanged: the uniqueness sim showed an
-  // always-on errands penalty narrowed top-1 spread) and to the errands
-  // family (travel/errands); casual/date keep T-231 and sparse fallback
-  // stays non-empty.
+  // T-319 F-S4 (Anay row 79) + T-325 F-T4 (batch-08 row 64): least-bad
+  // coherence scorer demotes loud complementary clashes in fallback rows —
+  // sparse travel 15° pink+green and photoshoot 21° pink+green were ranked
+  // coherent. Scoped to the least-bad pass only (normal preferred-pool
+  // scoring unchanged: the uniqueness sim showed an always-on penalty
+  // narrowed top-1 spread); errands/travel + photoshoot, casual/date keep
+  // T-231 and sparse fallback stays non-empty. Weight 3.5 ranks coherent
+  // fallbacks clearly above the loud pair.
   if (
     leastBad &&
-    family === "errands" &&
-    !(tempC !== undefined && tempC >= 28) &&
-    hasTasteLoudPair(items, occasion)
+    (family === "errands" || occasion === "photoshoot") &&
+    !(family === "errands" && tempC !== undefined && tempC >= 28) &&
+    hasLeastBadLoudPair(items, occasion)
   ) {
-    penalty += 2.0;
+    penalty += 3.5;
     pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
   }
   if (family === "gym" || family === "beach") {
