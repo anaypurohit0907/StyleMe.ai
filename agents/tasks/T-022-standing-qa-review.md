@@ -808,3 +808,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:44 UTC] QA work cycle: no change; watching.
 - [2026-12-24 15:44 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:44 UTC] QA work cycle: T-325 PR #197 opened — the fourth wave family (loud-pair weight bump 2.0→3.5 + photoshoot least-bad scope); same gated note string reused (no new copy); tests 34 pass; sparse probes honestly noted as needing wardrobe alternatives, not scoring changes. Independent read: clean design, uniqueness-safe. Watching CI.
+- [2026-12-24 15:44 UTC] QA work cycle: four wave PRs open; #194/#195/#196 at code review (copy cleared), #197 CI starting. Watching.
