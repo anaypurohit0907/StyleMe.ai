@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T15:48Z
+updated_at: 2026-12-24T15:49Z
 ---
 
 ## Goal
@@ -831,3 +831,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:45 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:45 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:49 UTC] QA work cycle: conflict window resolved in background; wave PRs unchanged at 2/3 green. Watching.
+- [2026-12-24 15:49 UTC] QA work cycle: topology restored (union-merge, 0 markers); process ask posted — detach tools must re-checkout main after build-sha verification or heartbeats re-split. Wave PRs unchanged. Watching.
