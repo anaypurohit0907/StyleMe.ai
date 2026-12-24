@@ -1,0 +1,16 @@
+tests:
+- displayName: T-313 real update e2e — old APK sees real banner, downloads, verifies digest, installer, no banner after install
+  id: t313-update-e2e
+  steps:
+  - goal: Launch the old pre-publish build, complete onboarding if it appears, and open the Today tab
+    hint: Complete onboarding if needed. Today should show a real update card reading New version ready (with Update and Later actions and a download-size line). There must be NO Preview only — this is a test banner caption. If no update card appears, report what is shown and stop.
+    finalScreenAssertion: Today shows the real New version ready card with Update/Later and no Preview only test-banner caption.
+  - goal: Tap Update and wait for the ~210 MB download to finish and the Android package installer prompt to appear
+    hint: Tap Update on the banner. Wait for the download to complete; if Android asks to allow installs from this source or Open any ways to install, allow it. The system package installer prompt for the new StyleMe build should appear.
+    finalScreenAssertion: The Android package installer prompt for StyleMe appears after the download (or an honest error message if the download/digest check fails); no crash.
+  - goal: Confirm the install and verify the relaunched app has no update banner
+    hint: Tap Install/Update in the package installer and wait for StyleMe to relaunch (or open it if it does not auto-open). On Today, confirm normal content appears and the New version ready banner is gone.
+    finalScreenAssertion: StyleMe relaunches on the new build; Today shows normal content with no New version ready banner and no error.
+  - goal: 'Optional: open Settings and check the version footer run-id'
+    hint: Open the Settings tab and scroll to the version footer near the bottom. Report the version/build line shown; it should reflect the newly installed published run.
+    finalScreenAssertion: Settings version footer is visible and reports the new build/run; report exact text if different.
