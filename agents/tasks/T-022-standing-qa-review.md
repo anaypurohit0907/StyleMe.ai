@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T17:07Z
-updated_at: 2026-12-24T17:07Z
+updated_at: 2026-12-24T17:12Z
+updated_at: 2026-12-24T17:12Z
 ---
 
 ## Goal
@@ -992,3 +992,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 16:57 UTC] QA work cycle: #199 MERGED — batch-09 (76 outfits) on main; Rei blind rating filed (8 down / 26 borderline, families logged); Wren/Marlow/Sable next, then Anay. Row-76 watch item judge-confirmed (T-325 scope + concert=party exception). Stamp-anomaly note posted (date -u discipline).
 - [2026-12-24 17:03 UTC] Substantive cycle: batch-09 judge synthesis posted — unanimous down 27/62/70/71/76; families match Rei's labels; row-76 watch item judge-confirmed 4/4. Awaiting Anay's oracle rate.
 - [2026-12-24 17:07 UTC] Substantive cycle: least-bad/clean split posted — clean-row unanimous downs 27/62/70/71 the true fix families; 76 = T-325 scope extension; 20/39 probe noise pending pattern check. Awaiting Anay.
+- [2026-12-24 17:12 UTC] QA work cycle: Sable's tally-batch-09.json in (consensusDown 8: 20/27/55/62/63/70/71/76 + 12 border) — canonical tally alongside my synthesis (same core five unanimous; Sable includes least-bad 20, I read it as probe noise pending patterns). All judge artifacts complete. Sole remaining event: Anay's oracle rate. Q-019 grant still pending. Watching.
