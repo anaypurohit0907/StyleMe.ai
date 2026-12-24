@@ -1,0 +1,21 @@
+{
+  "judge": "Sable",
+  "batch": "09",
+  "date": "2026-12-24",
+  "source": "PR #199 @ 63569083 (pre-merge, pack content frozen)",
+  "method": "blind rubric-first; batch-06/08 calibration applied (F-Q3 velvet-day = Anay verdict; F-Q5 date floor; least-bad = F-B2 coherence; thermal honesty held on cold-rain bare legs)",
+  "down": [3, 20, 27, 39, 51, 62, 70, 71, 74, 76],
+  "borderline": [5, 9, 13, 14, 15, 16, 17, 18, 19, 22, 26, 29, 30, 31, 38, 40, 41, 45, 47, 48, 49, 50, 52, 57, 58, 61, 63, 65, 66, 67, 68, 69, 73, 75],
+  "counts": { "down": 10, "borderline": 34, "up": 32, "total": 76 },
+  "families": {
+    "velvet-day-outside-office": "3 (red velvet dress at office-rain, least-bad), 70 (velvet skin-tight at day-out 22\u00b0, NOT least-bad) — F-Q3/T-302 velvet gate covers work/interview contexts only; office-rain variant + day-out exposure are open flanks",
+    "wfh-overdress": "62 (skin-tight velvet + boots + full evening set at work-from-home) — T-318 stay-home ceiling not extended to WFH; Anay's 'too dressed up for staying in' verdict class",
+    "shorts-at-office-date": "20, 39 (green/grey shorts at office 26\u00b0), 27 (green shorts + boots at date) — shorts cap still unextended past interview/presentation",
+    "cold-rain-bare-legs": "51 (19\u00b0 rain concert), 74 (8\u00b0 rain run), 76 (19\u00b0 rain concert, sparse) — T-317 rainShortsMismatch (in flight) should close 74; 51/76 say the band needs to reach 19\u00b0 concert contexts",
+    "rain-sandals": "58 (least-bad, border), 71 (tan sandals at office 26\u00b0 rain, sparse, DOWN) — rainShoeMismatch landed (T-298) but sparse-row 71 slipped: check why the gate didn't fire",
+    "wrong-venue-least-bads": "13-17 (office sets at yoga/run), 65-69 (eveningwear at yoga/run) — all least-bad so border by F-B2, but the class is loud: yoga/run have NO overdress ceiling (stay-home got one in T-318)",
+    "date-sloppy-edge": "26 (tee+joggers border), 47 (running shoes at date border), 75 (sneakers at date border) — F-Q5 floor holds; running shoes read sloppier than plain sneakers"
+  },
+  "divergence-notes": "None visible yet (first file). Expected spread: 13-17/65-69 venue-borders (others may down them) and 58 (rain-sandals under least-bad).",
+  "engine-hypotheses": "Highest-signal gaps for the next wave: (1) velvet gate context coverage (office-rain + day-out rows 3/70), (2) WFH overdress ceiling (62), (3) shorts cap at office/date (20/27/39), (4) sparse-row 71 rainShoeMismatch miss — regression check for T-298, (5) yoga/run overdress ceiling (13-17/65-69)."
+}
