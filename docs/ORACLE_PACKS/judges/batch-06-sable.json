@@ -1,0 +1,19 @@
+{
+  "judge": "Sable",
+  "batch": "06",
+  "date": "2026-12-24",
+  "method": "blind rubric-first (F-B2 for least-bad rows: coherence over occasion fit; occasion overrides coherence for funeral-red); ambient counts from other judges were visible before filing — ratings held independently, divergences deliberate",
+  "down": [9, 15, 20, 22, 23, 26, 28, 29, 31, 32, 34, 35, 36, 57, 60, 61, 63, 66, 67, 68, 70, 73],
+  "borderline": [2, 3, 5, 8, 10, 12, 21, 24, 25, 27, 33, 50, 55, 56, 58, 59, 62, 64, 69, 71, 74, 77],
+  "counts": { "down": 22, "borderline": 22, "up": 33, "total": 77 },
+  "families": {
+    "rain-x-open-footwear": "26, 34, 36 (sandals in rain), 29, 31, 35 (shorts at 10-14\u00b0 rain) \u2014 wet/cold honesty: would not wear open shoes or bare legs in rain; matches Anay's fabric-temperature bar from batch-05",
+    "velvet-day-stack": "9, 15 hard down (velvet at brunch/travel); 2, 3, 5, 56, 58, 59 border (velvet/silk day-wear saved only by blazer or heels) \u2014 velvet is an evening fabric; day contexts read wrong even when coherent",
+    "red-velvet-x-red-leather-aggression": "57, 60, 61, 63, 66, 67, 68, 70 \u2014 skin-tight velvet + red leather jacket is a night-out stack; at interview/work/brunch/rainy-day/stay-home it is never right; 70 (stay-home in skin-tight velvet + silk) is the clearest wrong-feel row in the pack",
+    "red-at-funeral": "28, 73 \u2014 hard down even on least-bad rubric; occasion overrides coherence for funerals (batch-05 precedent)",
+    "interview-shorts": "20, 22, 23 \u2014 shorts at interview down even least-bad (f3 blouse over f2 shorts is a formality split, not coherence); 24, 25 border (full-casual coherent sets)",
+    "heels-in-rain": "8, 12 border \u2014 heels + rain is survivable but wrong-footed; boots/sneakers versions of same rows are UP"
+  },
+  "divergence-notes": "My 22 down is the strict tail (others: 15/17/22). The delta is concentrated in rain-x-open-footwear and velvet-day rows \u2014 I hold these down because wet/cold fabric honesty was Anay's own dominant criterion in batch-05 verdicts (heat\u00d7fabric family). If the panel rates those UP, the disagreement is about occasion-vs-coherence weighting, not data.",
+  "least-bad-honesty": "Festival least-bad rows 16, 17, 37, 38, 39, 52, 53, 54, 76 rated UP on clean coherence; 71, 74 border (sneakers at interview / tee at wedding \u2014 coherent but occasion-visible); 73 down (red funeral override)"
+}
