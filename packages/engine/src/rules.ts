@@ -612,6 +612,40 @@ export function rainCanvasSneakerMismatch(items: Garment[], isRaining: boolean):
   return false;
 }
 
+/** T-322 (batch-08 F-T1): cool-rain outerwear band — a 15–16° rainy day
+ * with no jacket (Anay rows 48/56/57: white linen / teal chiffon dress) is
+ * not a clean pick; hot rain (≥24°) stays soft per T-298. */
+export const RAIN_OUTERWEAR_MIN_TEMP = 10;
+export const RAIN_OUTERWEAR_MAX_TEMP = 18;
+
+/** T-322: light-fabric body (linen/chiffon) — the F-T1 rows; narrow gate
+ * so approved no-outerwear denim/cotton rain rows don't flip least-bad. */
+const RAIN_LIGHT_BODY_FABRICS: ReadonlySet<FabricClass> = new Set<FabricClass>([
+  "linen",
+  "chiffon",
+]);
+function rainLightFabricBody(items: Garment[]): boolean {
+  return items.some((g) => {
+    if (g.attrs.slot !== "top" && g.attrs.slot !== "bottom" && g.attrs.slot !== "dress") return false;
+    const f = g.attrs.fabric;
+    return !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && RAIN_LIGHT_BODY_FABRICS.has(f.class);
+  });
+}
+
+/** T-322 (batch-08 F-T1): cool rain (10–20°) with a light-fabric body
+ * (linen/chiffon) and no outerwear is not a clean pick — rows 48/56/57.
+ * Warm rain (≥20°) stays soft; dry and jacketed looks stay clean. */
+export function rainMissingOuterwear(
+  items: Garment[],
+  isRaining: boolean,
+  tempC?: number,
+): boolean {
+  if (!isRaining || tempC === undefined) return false;
+  if (tempC < RAIN_OUTERWEAR_MIN_TEMP || tempC >= RAIN_OUTERWEAR_MAX_TEMP) return false;
+  if (items.some((g) => g.attrs.slot === "outerwear")) return false;
+  return rainLightFabricBody(items);
+}
+
 /** Effective thermal weight: confident fabric read wins over the prompt axis. */
 function effectiveMaterial(g: Garment): Garment["attrs"]["material"] {
   const f = g.attrs.fabric;
@@ -782,7 +816,11 @@ export const weatherRule: Rule = (items, rc) => {
   }
 
   if (isRaining && !hasOuter) {
-    s -= 0.3;
+    // T-322 (F-T1): cool rain + light-fabric body + no jacket is a stronger
+    // miss; base no-cover penalty + note unchanged (T-310 rain-once).
+    const coolRain =
+      tempC >= RAIN_OUTERWEAR_MIN_TEMP && tempC < RAIN_OUTERWEAR_MAX_TEMP;
+    s -= 0.3 + (coolRain && rainLightFabricBody(items) ? 0.35 : 0);
     notes.push("no cover for the rain");
   } else if (isRaining && hasOuter) {
     s += 0.2;
@@ -1195,6 +1233,31 @@ function funeralMismatch(items: Garment[], occasion: Occasion): boolean {
   return funeralBrightOrFloral(items) || funeralSandals(items);
 }
 
+/**
+ * T-324 F-T3 (Anay batch-08 rows 43/46): professional presentation/client-
+ * meeting contexts — beach-y body fabrics (chiffon/linen/canvas), denim
+ * outerwear, canvas accessories and sandals/canvas shoes are not clean picks.
+ * Scoped to presentation/client-meeting so work/interview keep their existing
+ * gates and rated-clean regen rows (e.g. work 24° pink chiffon dress) hold.
+ */
+const PROFESSIONAL_BEACHY_FABRICS = new Set(["chiffon", "linen", "canvas"]);
+
+function professionalCasualMismatch(items: Garment[], occasion: Occasion): boolean {
+  if (occasion !== "presentation" && occasion !== "client-meeting") return false;
+  for (const g of items) {
+    const slot = g.attrs.slot;
+    const fab = g.attrs.fabric?.class;
+    const sub = (g.attrs.subtype ?? "").trim().toLowerCase();
+    if ((slot === "top" || slot === "bottom" || slot === "dress") && fab && PROFESSIONAL_BEACHY_FABRICS.has(fab)) {
+      return true;
+    }
+    if (slot === "outerwear" && fab === "denim") return true;
+    if (slot === "accessory" && fab === "canvas") return true;
+    if (slot === "shoes" && (sub === "sandals" || sub === "sandal" || fab === "canvas")) return true;
+  }
+  return false;
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -1226,6 +1289,9 @@ export function tasteCompatible(
   if (bootsAtWedding(items, occasion)) return false;
   // T-316 F-S1: funeral — bright/floral body or sandals is not a clean pick.
   if (funeralMismatch(items, occasion)) return false;
+  // T-324 F-T3: professional presentation/client-meeting — beach-y fabrics,
+  // denim outerwear, canvas accessories/shoes, sandals route to least-bad.
+  if (professionalCasualMismatch(items, occasion)) return false;
   // T-246 F-O6: sneakers under a dressy body at office/errands route to the
   // least-bad pool (honest mismatch line) instead of a clean top-3 pick.
   if (sneakerDressyMismatch(items, occasion)) return false;
@@ -1244,6 +1310,9 @@ export function tasteCompatible(
   // clean preferred picks; sparse wardrobes fall back to least-bad honestly.
   if (rainFabricMismatch(items, isRaining) > 0) return false;
   if (rainCanvasSneakerMismatch(items, isRaining)) return false;
+  // T-322 (batch-08 F-T1): cool rain (10–20°) without outerwear is not a
+  // clean preferred pick — least-bad pool + "no cover for the rain".
+  if (rainMissingOuterwear(items, isRaining, tempC)) return false;
   // T-299 (batch-06 judge family): bare legs below 15° are not a clean
   // preferred pick — the least-bad pool marks the cold-shorts mismatch.
   if (coldShortsMismatch(items, tempC) > 0) return false;
@@ -1371,6 +1440,16 @@ export function occasionTastePenalty(
     }
   }
   if (family === "office") {
+    // T-324 F-T3: professional presentation/client-meeting — beach-y pieces
+    // rank down with an honest occasion-specific line.
+    if (professionalCasualMismatch(items, occasion)) {
+      penalty += 1.8;
+      pushNote(
+        occasion === "client-meeting"
+          ? "too casual for a client meeting"
+          : "too casual for a presentation",
+      );
+    }
     // T-300: skin-tight body pieces read too bold for conservative office/
     // interview contexts (penalty ranks least-bad; preferred gate above).
     const skinTight = body.filter((g) => g.attrs.fit === "skin-tight");
