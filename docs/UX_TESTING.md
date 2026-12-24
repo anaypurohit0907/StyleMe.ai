@@ -63,3 +63,19 @@ For each theme (Nightowl, Catppuccin Mocha, Gruvbox, Tokyo Night, Nord, Rust,
 Light), open Today, Wardrobe, Add/Capture review, Settings and Gap; verify
 contrast/readability. The theme dropdown rider (`t293`) covers the switch path;
 the vision agent checks the screenshots for contrast/overlap per theme.
+
+## 5. Known blockers (2026-12-24, T-312)
+
+- **Auth:** all `testlab.yml` dispatches fail at "Resolve Firebase project" —
+  `FIREBASE_TOKEN` sees no project (last green run 51531146670, 06:56Z; 10
+  straight failures 07:00–08:00Z). Not a tools regression: both sides installed
+  firebase-tools 16.0.1 (now pinned in the workflow). Fix needs GCP access:
+  regenerate the CI token (`firebase login:ci`) or switch to a service account
+  (`GOOGLE_APPLICATION_CREDENTIALS` repo secret, drop `--token`). Blocked on
+  Anay; tracked in `agents/tasks/T-312-testlab-firebase-auth-blocker.md`.
+- **Quota:** the Dec monthly device quota (200 tests) is exhausted — even with
+  auth fixed, riders cannot run until January (daily 10 virtual + 5 physical on
+  top of the monthly cap).
+- **Reading failures:** while blocked, a dispatch burns a run but zero devices;
+  a failure at the "Resolve Firebase project" step is the auth blocker, not an
+  app regression.
