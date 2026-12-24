@@ -17,6 +17,7 @@
 import { useSyncExternalStore } from "react";
 import { Platform } from "react-native";
 import Constants from "expo-constants";
+import { File } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
 import { logError, errorText } from "./pipeline-log";
 
@@ -281,6 +282,7 @@ export async function downloadAndInstall(info: UpdateInfo): Promise<void> {
   const startKind = currentState().kind;
   if (startKind === "downloading" || startKind === "installing") return;
   setState({ kind: "downloading", info, progress: 0 });
+  let checkFailed = false;
   try {
     const dir = FileSystem.cacheDirectory;
     if (!dir) throw new Error("no cache directory");
@@ -302,6 +304,21 @@ export async function downloadAndInstall(info: UpdateInfo): Promise<void> {
     if (!result || result.status < 200 || result.status >= 300) {
       throw new Error(`download HTTP ${result?.status ?? "?"}`);
     }
+    // T-296: verify the downloaded APK against the published build-info digest
+    // before handing it to the installer. previewUpdate sets apkSha256 null → skip.
+    if (info.apkSha256) {
+      let digest: string;
+      try {
+        digest = (await new File(result.uri).digest("SHA-256")).toLowerCase();
+      } catch (err) {
+        checkFailed = true;
+        throw err;
+      }
+      if (digest !== info.apkSha256.toLowerCase()) {
+        checkFailed = true;
+        throw new Error(`apk sha256 mismatch: got ${digest}, expected ${info.apkSha256}`);
+      }
+    }
     setState({ kind: "installing", info });
     await openInstaller(result.uri);
     // startActivityAsync resolves when the user returns to StyleMe. If the
@@ -314,19 +331,26 @@ export async function downloadAndInstall(info: UpdateInfo): Promise<void> {
     const failedKind = currentState().kind;
     if (failedKind === "downloading" || failedKind === "installing") {
       setState(
-        failedKind === "installing"
+        checkFailed
           ? {
               kind: "error",
               info,
-              message: "Couldn't open the installer. Allow installs from StyleMe in Settings, then try again.",
-              settings: true,
-            }
-          : {
-              kind: "error",
-              info,
-              message: "Update failed — check your connection and try again.",
+              message: "Download check failed — try again.",
               settings: false,
-            },
+            }
+          : failedKind === "installing"
+            ? {
+                kind: "error",
+                info,
+                message: "Couldn't open the installer. Allow installs from StyleMe in Settings, then try again.",
+                settings: true,
+              }
+            : {
+                kind: "error",
+                info,
+                message: "Update failed — check your connection and try again.",
+                settings: false,
+              },
       );
     }
   }
