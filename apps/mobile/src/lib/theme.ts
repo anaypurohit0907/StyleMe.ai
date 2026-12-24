@@ -15,7 +15,17 @@ import { metaGet, metaSet } from "@/lib/db";
  * the first visible frame already wears the saved theme (no flash). Settings
  * updates the cache synchronously on tap — the live preview is the re-render.
  */
-export type ThemePreference = "system" | "light" | "dark" | "rust" | "surprise";
+export type ThemePreference =
+  | "system"
+  | "light"
+  | "dark"
+  | "surprise"
+  | "nightowl"
+  | "catppuccin"
+  | "gruvbox"
+  | "tokyo-night"
+  | "nord"
+  | "rust";
 
 const THEME_KEY = "themePreference";
 
@@ -66,8 +76,11 @@ export async function loadThemePreference(): Promise<void> {
   surpriseIndex = pickSurpriseIndex();
   try {
     const raw = await metaGet(THEME_KEY);
-    if (raw === "light" || raw === "dark" || raw === "rust" || raw === "surprise" || raw === "system") {
-      pref = raw;
+    const valid: ThemePreference[] = [
+      "system", "light", "dark", "surprise", "nightowl", "catppuccin", "gruvbox", "tokyo-night", "nord", "rust",
+    ];
+    if (raw && (valid as string[]).includes(raw)) {
+      pref = raw as ThemePreference;
       emit();
     }
   } catch {
@@ -99,9 +112,7 @@ export function useThemePreference(): ThemePreference {
 export function useTheme(): ThemeColors {
   const osScheme = useColorScheme();
   const p = useSyncExternalStore(subscribe, () => pref, () => pref);
-  if (p === "light") return getTheme("light");
-  if (p === "dark") return getTheme("dark");
-  if (p === "rust") return getTheme("rust");
+  if (p === "system") return getTheme(osScheme);
   if (p === "surprise") return currentSurpriseVariant().theme;
-  return getTheme(osScheme);
+  return getTheme(p);
 }
