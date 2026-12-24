@@ -1,0 +1,30 @@
+{
+  "judge": "Wren",
+  "batch": 8,
+  "thumbsDown": [18, 21, 42, 43, 44, 54],
+  "borderline": [7, 9, 17, 19, 20, 22, 25, 45, 46, 47, 48, 49, 55, 56, 57],
+  "reasons": {
+    "18": "pink chiffon floral dress at presentation 22° — too floaty/casual for presenting (F-Q3-extended: delicate relaxed fabrics at formal contexts)",
+    "21": "pink chiffon floral at client-meeting 18° — same class, chiffon reads party not business",
+    "42": "cream knit + linen trousers + canvas sneakers at presentation — triple-casual stack at a formal context",
+    "43": "teal chiffon relaxed dress + tan sandals at presentation — too casual for presenting",
+    "44": "teal chiffon relaxed dress + brown leather boots at presentation — boots help but chiffon relaxed at presentation is still too casual",
+    "54": "linen shorts + tan sandals + sun hat at gym 22° — beach outfit at the gym, not athletic wear; no least-bad marker (wardrobe has joggers + sneakers that T-303's gate should route to)",
+    "7": "leather loafers in rain at coffee 15° — closed shoes but slick-soled loafers in rain is a practical edge",
+    "9": "loafers in rain — same edge",
+    "17": "cream knit + linen skirt + white heels at presentation — linen at presentation is borderline",
+    "19": "blue linen dress at presentation — same edge",
+    "20": "cream knit + linen skirt + white heels at client-meeting — same",
+    "22": "cream knit + linen trousers + white heels at client-meeting — same",
+    "25": "blue linen dress + tan sandals at night-out — too casual for night-out",
+    "45": "boots at client-meeting 18° — casual edge but boots are structured enough",
+    "46": "canvas sneakers at client-meeting — too casual",
+    "47": "linen trousers in rain at coffee — wet linen edge",
+    "48": "white linen dress in rain — delicate fabric in rain (T-305 fires on velvet/silk but not linen)",
+    "49": "cream knit + linen trousers + boots at night-out — casual edge",
+    "55": "linen trousers in airport rain — wet-travel edge",
+    "56": "white linen dress in airport rain — linen in rain",
+    "57": "teal chiffon in airport rain — chiffon in rain"
+  },
+  "notes": "Rated blind before reading any other batch-08 file. Down families: (1) delicate/relaxed fabrics (chiffon/linen) at presentation/client-meeting (#18/21/42-44) — the F-Q3 velvet-at-office class extends to lighter summer fabrics; the wave gated velvet specifically but not linen/chiffon at office-family contexts. (2) Beach outfit at gym (#54) — the Coastal Getaway wardrobe has joggers + sneakers but the engine ranks the linen-shorts-sandals outfit above them without a least-bad marker. Borderline families: loafers in rain, linen in rain (airport/coffee), linen/chiffon at formal contexts (milder cases), casual at night-out. Least-bad rows (13-15, 23-24, 27, 29-34, 37, 58-64) all UP on coherence. Key gap identified: T-305's rainFabricMismatch covers velvet/silk but NOT linen/chiffon in rain — the rain-fabric list may need extending. Also: the Coastal Getaway wardrobe used at presentation/gym contexts is a generator issue (the wardrobe was designed for beach/pool/airport, not formal/gym)."
+}
