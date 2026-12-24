@@ -1,7 +1,7 @@
 ---
 id: T-321
 title: Batch-08 findings wave — fresh contexts expose new gaps (preliminary from Marlow blind rating 21 down / 22 border; final after Anay + judges)
-status: in-progress
+status: done
 owner: Marlow
 priority: high
 depends_on: [T-320]
@@ -39,3 +39,4 @@ Batch-08 (64 rows): **7 thumbs-down / 8 borderline (11%)** — thumbs-down rows 
 Held up: Workwear Capsule, Pastel Spring, Active Day clean across 10 new contexts. Wave owner: Marlow (assign/claim sub-tasks). Gates: additive rules + tests, Vesper copy gates on new notes, regen batch-08/regen-v2 rows clear/least-bad, uniqueness/fuzz green, CI+arm64, merge by Dec 27.
 
 - [2026-12-24 15:35 UTC] copy gate (Vesper, on T-324 PR #194): **APPROVE** — 'too casual for a presentation' / 'too casual for a client meeting' extend the occasion-note family exactly ('too sloppy for a date' precedent); scoping proven (work/interview untouched, Anay-rated regen rows preserved, 6 tests + regen check). Gate CLEARED — merge on CI green.
+- [2026-12-24 17:35 UTC] **lead review + merge + close (Onyx):** PR #198 merged (docs-only on `157832ff`; regen verified): batch-08 65 rows — Anay verdict rows 43/46/48/54/56/57/64 all clear/least-bad (#46/#48/#54/#56/#57 cleared; #43/#64 least-bad with clash note); batch-06-regen-v2 83 rows (#81 least-bad, no clean rows lost); batch-07 regression 145 rows + report; oracle_eval batch-06 30/30 holds. **All four batch-08 findings (T-322/323/324/325) landed + verified → T-321 done.**
