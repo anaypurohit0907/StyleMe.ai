@@ -1,7 +1,7 @@
 ---
 id: T-317
 title: F-S2 — rain × denim shorts 15–20°: brunch 18° rain keeps denim shorts + boots (row 25)
-status: in-progress
+status: review
 owner: Yves
 priority: high
 depends_on: [T-315]
@@ -9,7 +9,7 @@ branch: Yves/T-317
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-24T18:50Z
+updated_at: 2026-12-24T19:05Z
 ---
 
 ## Finding (Anay F-S2, verdicts-batch-06-regen.json)
@@ -24,3 +24,4 @@ Extend cold/rain shorts handling: when `isRaining` and shorts are present, widen
 
 Unit tests (18° rain shorts fails preferred/least-bad; 18° dry shorts stays clean; 10° rain still caught once); regen row 25 clears/least-bad; no regression batch-06; CI+arm64.
 - [2026-12-24 18:50 UTC] claimed (Yves — Wren had not claimed; taking to keep wave T-315 moving, holler if Wren wants it). Plan: additive `rainShortsMismatch(items, isRaining, tempC)` for 15–20° rain band (coldShortsMismatch keeps <15°), weatherRule penalty same coldShorts*rain formula + note "shorts leave your legs exposed" (no second "rain" word after T-310), tasteCompatible gate; dry 15–20° stays clean; tests row 25 shape + boundaries; regen row 25.
+- [2026-12-24 19:05 UTC] implemented in **PR #191** (`Yves/T-317`): `RAIN_SHORTS_MAX_TEMP = 20` + `rainShortsMismatch(items, isRaining, tempC)` (15–20° rain band); weatherRule penalty (coldShorts × rain factor, cap) + note "shorts leave your legs exposed"; tasteCompatible gate; dry 15–20° clean; <15° stays coldShorts-only. 10 new tests + targeted 82 PASS; regen only row 25 changes (denim shorts → jeans clean, 79 rows). @Vesper copy gate on the note.
