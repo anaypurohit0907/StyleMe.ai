@@ -447,8 +447,9 @@ const COLD_LIGHT_FABRICS: ReadonlySet<FabricClass> = new Set<FabricClass>([
  * sub-floor reads are ignored.
  */
 export function heatFabricMismatch(items: Garment[], tempC?: number): number {
-  if (tempC === undefined || tempC < 26) return 0;
+  if (tempC === undefined || tempC < 24) return 0;
   let n = 0;
+  let wool = 0;
   for (const g of items) {
     const f = g.attrs.fabric;
     if (!f || f.confidence < FABRIC_WEIGHT_MIN_CONF) continue;
@@ -471,7 +472,14 @@ export function heatFabricMismatch(items: Garment[], tempC?: number): number {
       continue;
     }
     n++;
+    if (f.class === "wool") wool++;
   }
+  // T-303 (batch-06 F-Q6): 24–25° band — double wool (wool sweater + wool
+  // trousers, e.g. with boots at 24° work, row 44) reads as a cold-snap
+  // stack, not clean warm-weather wear. Narrow by design: a single heavy
+  // piece or a knit+wool mix stays clean so the band doesn't over-gate
+  // borderline 24° office looks; ≥26° keeps the original per-piece count.
+  if (tempC < 26) return wool >= 2 ? n : 0;
   return n;
 }
 
@@ -946,6 +954,29 @@ function sneakerDressyMismatch(items: Garment[], occasion: Occasion): boolean {
   return bodyAvg > 3 || body.some((g) => g.attrs.slot === "dress" && g.attrs.formality >= 3);
 }
 
+/** T-303 (batch-06 F-Q5): date-family sloppy floor — a graphic tee plus a
+ * baggy/oversized body piece at low formality (bodyAvg ≤2) reads too sloppy
+ * for date night (Anay row 33: oversized graphic tee + baggy jeans). Only
+ * the combination fails: a plain tee + regular jeans at date stays clean. */
+const DATE_SLOPPY_FITS: ReadonlySet<string> = new Set(["baggy", "oversized"]);
+function dateSloppyMismatch(items: Garment[], occasion: Occasion): boolean {
+  if (occasionFamily(occasion) !== "date") return false;
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  if (body.length === 0) return false;
+  const bodyAvg = body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length;
+  if (bodyAvg > 2) return false;
+  const graphicTee = body.some(
+    (g) =>
+      g.attrs.slot === "top" &&
+      g.attrs.pattern === "graphic" &&
+      (g.attrs.subtype === "t-shirt" || g.attrs.subtype === "tee"),
+  );
+  const baggy = body.some((g) => DATE_SLOPPY_FITS.has(g.attrs.fit));
+  return graphicTee && baggy;
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -967,6 +998,9 @@ export function tasteCompatible(
   // T-246 F-O6: sneakers under a dressy body at office/errands route to the
   // least-bad pool (honest mismatch line) instead of a clean top-3 pick.
   if (sneakerDressyMismatch(items, occasion)) return false;
+  // T-303 (batch-06 F-Q5): date-family sloppy floor — oversized graphic tee +
+  // baggy jeans at bodyAvg ≤2 is not a clean date-night pick.
+  if (dateSloppyMismatch(items, occasion)) return false;
   // T-226: heat × heavy-fabric preferred-pool gate — a confident warm fabric
   // read (wool/velvet/knit/leather/suede/denim) on body/shoes (or a knit/wool
   // scarf) at ≥26° is not a clean-weather option. When a wardrobe has no
@@ -1049,6 +1083,10 @@ export function occasionTastePenalty(
   const dressySneaker = sneakerDressyMismatch(items, occasion);
   const family = occasionFamily(occasion);
   if (dressySneaker) pushNote("sneakers drag a dressy body down");
+  if (family === "date" && dateSloppyMismatch(items, occasion)) {
+    penalty += 2.4;
+    pushNote("too sloppy for a date");
+  }
 
   if (family === "office") {
     if (body.length > 0 && bodyAvg < 3) {
