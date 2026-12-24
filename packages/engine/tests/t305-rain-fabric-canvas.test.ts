@@ -104,7 +104,7 @@ describe("T-305 row 66 shape — double velvet at rainy-day 10°", () => {
     const wet = weatherRule(row66, {
       context: makeContext({ occasion: "rainy-day", tempC: 10, isRaining: true }),
     } as never);
-    expect(wet.text.toLowerCase()).toContain("velvet and silk don't belong in the rain");
+    expect(wet.text.toLowerCase()).toContain("velvet and silk don't belong");
     const dry = weatherRule(row66, {
       context: makeContext({ occasion: "rainy-day", tempC: 10, isRaining: false }),
     } as never);
@@ -128,7 +128,7 @@ describe("T-305 row 66 shape — double velvet at rainy-day 10°", () => {
     expect(res.outfits.length).toBeGreaterThan(0);
     expect(res.meta.leastBadFallback).toBe(true);
     const text = res.outfits[0]!.reasons.map((r) => r.text).join(" ");
-    expect(text.toLowerCase()).toContain("velvet and silk don't belong in the rain");
+    expect(text.toLowerCase()).toContain("velvet and silk don't belong");
   });
 });
 
@@ -144,7 +144,7 @@ describe("T-305 rows 13/14 shape — canvas sneakers vs leather boots in rain", 
     const wet = weatherRule([sweater, skirt, coat, bag, canvasSneakers], {
       context: makeContext({ occasion: "travel", tempC: 14, isRaining: true }),
     } as never);
-    expect(wet.text.toLowerCase()).toContain("canvas sneakers soak in the rain");
+    expect(wet.text.toLowerCase()).toContain("canvas sneakers soak");
     const boots = weatherRule([sweater, skirt, coat, bag, leatherBoots], {
       context: makeContext({ occasion: "travel", tempC: 14, isRaining: true }),
     } as never);
@@ -167,6 +167,6 @@ describe("T-305 rows 13/14 shape — canvas sneakers vs leather boots in rain", 
     expect(res.outfits.length).toBeGreaterThan(0);
     expect(res.meta.leastBadFallback).toBe(true);
     const text = res.outfits[0]!.reasons.map((r) => r.text).join(" ");
-    expect(text.toLowerCase()).toContain("canvas sneakers soak in the rain");
+    expect(text.toLowerCase()).toContain("canvas sneakers soak");
   });
 });

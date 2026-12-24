@@ -105,7 +105,7 @@ describe("coldShortsMismatch weatherRule integration", () => {
   it("rain amplifies: 10° rain sinks below 10° dry (rain note)", () => {
     const rain = run(shorts, 10, true);
     const dry = run(shorts, 10, false);
-    expect(rain.text.toLowerCase()).toContain("shorts in the cold rain");
+    expect(rain.text.toLowerCase()).toContain("shorts in the cold");
     expect(dry.text.toLowerCase()).toContain("shorts in the cold");
     expect(rain.score).toBeLessThan(dry.score);
   });

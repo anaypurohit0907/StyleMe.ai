@@ -5,7 +5,7 @@ import { makeContext } from "./helpers";
 
 /**
  * T-298: rain × open footwear — sandals/heels in rain carry a penalty and
- * the "open shoes in rain" note; boots/closed shoes are the rain standard.
+ * the "open shoes" note; boots/closed shoes are the rain standard.
  * Cold-rain (0.35/shoe) reads worse than hot-rain (0.15/shoe).
  */
 
@@ -71,11 +71,11 @@ describe("rainShoeMismatch", () => {
 describe("rainShoeMismatch weatherRule integration", () => {
   const body = [item("t", { slot: "top" }), item("b", { slot: "bottom" })];
 
-  it("sandals in rain carry the 'open shoes in rain' note", () => {
+  it("sandals in rain carry the 'open shoes' note", () => {
     const items = [...body, item("s", SANDALS), item("o", { slot: "outerwear", colors: ["navy"] })];
     const ctx = makeContext({ occasion: "casual", tempC: 12, isRaining: true });
     const res = weatherRule(items, { context: ctx } as never);
-    expect(res.text.toLowerCase()).toContain("open shoes in rain");
+    expect(res.text.toLowerCase()).toContain("open shoes");
     // With outerwear +0.25 and rain-cover +0.2, the 0.35 penalty doesn't
     // make the total negative — but the note must fire.
   });
@@ -84,14 +84,14 @@ describe("rainShoeMismatch weatherRule integration", () => {
     const items = [...body, item("s", BOOTS), item("o", { slot: "outerwear", colors: ["navy"] })];
     const ctx = makeContext({ occasion: "casual", tempC: 12, isRaining: true });
     const res = weatherRule(items, { context: ctx } as never);
-    expect(res.text.toLowerCase()).not.toContain("open shoes in rain");
+    expect(res.text.toLowerCase()).not.toContain("open shoes");
   });
 
   it("sandals WITHOUT rain: no penalty or note (non-rain untouched)", () => {
     const items = [...body, item("s", SANDALS)];
     const ctxDry = makeContext({ occasion: "casual", tempC: 20, isRaining: false });
     const res = weatherRule(items, { context: ctxDry } as never);
-    expect(res.text.toLowerCase()).not.toContain("open shoes in rain");
+    expect(res.text.toLowerCase()).not.toContain("open shoes");
   });
 
   it("tasteCompatible gates cold-rain sandals (0.35 > 0.3 threshold) but not hot-rain (0.15)", () => {

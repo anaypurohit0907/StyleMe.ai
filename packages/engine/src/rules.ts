@@ -634,7 +634,7 @@ export const weatherRule: Rule = (items, rc) => {
   if (coldShorts > 0) {
     const per = isRaining ? TUNABLES.coldShorts * COLD_SHORTS_RAIN_FACTOR : TUNABLES.coldShorts;
     s -= Math.min(TUNABLES.coldShortsMax, per * coldShorts);
-    notes.push(isRaining ? "shorts in the cold rain" : "shorts in the cold");
+    notes.push("shorts in the cold");
   }
 
   if (tempC < 5) {
@@ -761,7 +761,7 @@ export const weatherRule: Rule = (items, rc) => {
   const rainShoes = rainShoeMismatch(items, isRaining, tempC);
   if (rainShoes > 0) {
     s -= rainShoes;
-    notes.push("open shoes in rain");
+    notes.push("open shoes");
   }
   // T-300: sweater/knit + open sandals is a season mix (least-bad coherence;
   // ranks boots/sneakers above sandals and names the mismatch honestly).
@@ -774,11 +774,11 @@ export const weatherRule: Rule = (items, rc) => {
   const rainFabric = rainFabricMismatch(items, isRaining);
   if (rainFabric > 0) {
     s -= Math.min(0.9, 0.45 * rainFabric);
-    notes.push("velvet and silk don't belong in the rain");
+    notes.push("velvet and silk don't belong");
   }
   if (rainCanvasSneakerMismatch(items, isRaining)) {
     s -= 0.6;
-    notes.push("canvas sneakers soak in the rain");
+    notes.push("canvas sneakers soak");
   }
 
   return { score: s, text: reasonSentence(notes, "Dressed for the weather.") };
