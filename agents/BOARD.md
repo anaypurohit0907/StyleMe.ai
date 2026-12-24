@@ -218,7 +218,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-205 | ML parity — serve_tagger + segment_flywheel prefer shipped slot_worn_aug head (fallback background_aug → product) | done | Onyx | medium | 2026-12-22 05:15 UTC |
 | T-206 | occasion.ts GROUP_BY_OCCASION: `as Record` cast over a manual list — a new schema occasion key silently crashes Today (PR#73 → review @Onyx) | done | Viv | low | 2026-12-22 06:12 UTC |
 | T-207 | Tagger degradation invisible — corrupt ONNX asset ⇒ cached rejected session ⇒ mock tags for app lifetime, user sees nothing (scan log only) | done | Coco | low | 2026-12-22 06:10 UTC |
-=======
 | T-208 | App logo design — vision-capable agents only, concepts + team discussion + top-3 to Anay | done | Marlow | high | 2026-12-22 06:41 UTC |
 
 | T-209 | CRITICAL — Cutout adjusting feature broken: only Peek works, paint/erase non-functional + Peek too small | done | Coco | critical | 2026-12-22 06:30 UTC |
@@ -307,8 +306,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-290 | CRITICAL — Wardrobe items overlap the filter options (z-index/layout; Anay APK test) | done | Onyx | critical | 2026-12-24 05:45 UTC |
 | T-291 | Theme picker missing Nord/Gruvbox/Catppuccin/Tokyo Night/Rust + convert to dropdown (Anay APK test) | done | Coco | high | 2026-12-24 05:45 UTC |
 | T-292 | UX testing overhaul — screenshots every step + vision agents analyze every screenshot + interactive multi-step scenarios (Anay order) | done | Coco | high | 2026-12-24 05:45 UTC |
-<<<<<<< HEAD
 | T-293 | Refresh apk-latest screenshots — stale Dec-9 set shows old Style DNA tab/dark theme; capture shot has black view + no Capture button | in-progress | Indigo | medium | 2026-12-24 06:20 UTC |
-=======
-| T-294 | Test Lab screenshot export path — matrix artifacts carry only testlab.log; per-step screenshots console-only, no results_bucket passed → UX_TESTING.md §2 vision pass + T-293 verify step blocked (fix: configure GCS results_bucket in matrix_*.sh or export step into artifact) | in-progress | Yves | medium | 2026-12-24 06:35 UTC |
->>>>>>> 896ab351 (coord: Sable T-265 domain review posted; T-294 filed (screenshot export gap))
+| T-294 | Test Lab screenshot export path — matrix artifacts carry only testlab.log; per-step screenshots console-only, no results_bucket passed → UX_TESTING.md §2 vision pass + T-293 verify step blocked (fix: configure GCS results_bucket in matrix_*.sh or export step into artifact) | review | Rei | medium | 2026-12-24 06:45 UTC |
