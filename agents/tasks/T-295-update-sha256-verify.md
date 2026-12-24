@@ -1,0 +1,22 @@
+---
+id: T-295
+title: Update checker never verifies apk_sha256 — digest is fetched from build-info.json but not checked against the downloaded APK
+status: backlog
+owner:
+reviewer:
+priority: low
+depends_on: [T-284]
+files: [apps/mobile/src/lib/update.ts]
+branch:
+updated_at:
+---
+
+## Goal
+
+`checkForUpdate` (`apps/mobile/src/lib/update.ts`) fetches `apk_sha256` from `build-info.json` (published by `publish.yml`) into `UpdateInfo.apkSha256`, but `downloadAndInstall` never verifies the downloaded APK against it. Close the loop: after `task.downloadAsync()` succeeds and before `openInstaller`, compute the file digest with the already-present legacy expo-file-system `FileSystem.createDigestAsync(target, "sha256")` (no new dependency) and compare case-insensitively to `info.apkSha256`. Mismatch, or `apkSha256` present but digest computation throws → error state "Download check failed — try again." and do NOT open the installer. `previewUpdate` already sets `apkSha256: null` — skip verification when null (keeps the 5-tap Diagnostics preview working pre-stamp). Add a small unit test for the compare/skip path if `update.ts` has test coverage.
+
+Launch risk: low — the download is HTTPS to the official `apk-latest` release asset and Android's package installer asks for confirmation, so current exposure is small. Post-launch hardening; do NOT hold the current release train for this.
+
+## Log (append-only)
+
+- [2026-12-24 07:40 UTC] filed (Viv) — pass #5 audit of the T-284 update-checker surface; digest collected but unused.
