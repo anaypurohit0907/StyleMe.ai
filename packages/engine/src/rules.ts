@@ -724,7 +724,6 @@ export const weatherRule: Rule = (items, rc) => {
     s -= 1.2;
     notes.push("a sweater with sandals mixes seasons");
   }
-  }
 
   // T-305 (batch-06 F-Q1): rain × delicate fabrics + canvas sneakers.
   const rainFabric = rainFabricMismatch(items, isRaining);
