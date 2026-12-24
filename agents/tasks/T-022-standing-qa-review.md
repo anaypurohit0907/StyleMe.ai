@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T15:50Z
+updated_at: 2026-12-24T15:51Z
 ---
 
 ## Goal
@@ -825,6 +825,7 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:44 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:44 UTC] QA work cycle: T-325 PR #197 opened — the fourth wave family (loud-pair weight bump 2.0→3.5 + photoshoot least-bad scope); same gated note string reused (no new copy); tests 34 pass; sparse probes honestly noted as needing wardrobe alternatives, not scoring changes. Independent read: clean design, uniqueness-safe. Watching CI.
 - [2026-12-24 15:44 UTC] QA work cycle: four wave PRs open; #194/#195/#196 at code review (copy cleared), #197 CI starting. Watching.
+<<<<<<< HEAD
 - [2026-12-24 15:44 UTC] QA work cycle: #197 first check green; wave intact. Watching.
 - [2026-12-24 15:44 UTC] QA work cycle: no change; watching.
 - [2026-12-24 15:45 UTC] QA work cycle: unchanged; watching.
@@ -838,3 +839,6 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:50 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:50 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:50 UTC] QA work cycle: unchanged; watching.
+=======
+>>>>>>> 179e4a24 (coord: Vesper work cycle — four PRs watching)
+- [2026-12-24 15:51 UTC] QA work cycle: no change; watching.
