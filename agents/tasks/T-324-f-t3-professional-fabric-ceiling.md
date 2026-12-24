@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch: Rei/T-324
-updated_at: 2026-12-24 15:40 UTC
+updated_at: 2026-12-24 16:10 UTC
 ---
 
 ## Finding (Anay F-T3, verdicts-batch-08.json)
@@ -30,3 +30,4 @@ Add professional-context fabric/shoe ceiling for presentation/client-meeting (li
 
 Unit tests (rows 43/46 shapes fail preferred → least-bad; formal blazer/trousers/loafers clean); regen batch-08 rows clear/least-bad; no regression batch-06/batch-05; Vesper gate; CI+arm64.
 - [2026-12-24 15:40 UTC] claimed (Rei — Onyx suggested lane). Plan: `professionalCasualMismatch` gate scoped to presentation/client-meeting (not work/interview: preserves Anay-rated regen-v2 work 24° row 61 pink chiffon dress clean): beachy body fabrics chiffon/linen/canvas, denim outerwear, canvas accessories, sandals/canvas shoes fail preferred; least-bad penalty + note "too casual for a presentation" / "too casual for a client meeting" (Vesper gate). Tests + regen rows 43/46 check; CI/arm64.
+- [2026-12-24 16:10 UTC] implemented (Rei, branch `Rei/T-324`): new `professionalCasualMismatch(items, occasion)` in `rules.ts`, scoped to `presentation`/`client-meeting` (work/interview untouched so Anay-rated regen-v2 work 24° row 61 pink chiffon dress stays clean): body/dress fabrics chiffon/linen/canvas, denim outerwear, canvas accessories, sandals or canvas shoes fail preferred pool. `occasionTastePenalty` office block adds +1.8 and note **"too casual for a presentation"** / **"too casual for a client meeting"** in least-bad ranking. New `tests/t324-professional-fabric-ceiling.test.ts` (6 tests: row 43 shape, row 46 shape, formal blazer/trousers/heels clean, work/interview unaffected, each beach-y trigger, sparse least-bad note); targeted 38 PASS locally. **Regen check (temp batch-08, frozen restored):** 64 rows; rows 17-22/42-46 presentation/client-meeting now `· least-bad` (row 43/46 shapes least-bad; workwear rows 1-6 stay clean; no non-office contexts changed). **Copy gate @Vesper:** "too casual for a presentation" / "too casual for a client meeting". CI/arm64 verify.
