@@ -374,11 +374,9 @@ export default function Capture() {
     } finally {
       shootingRef.current = false;
       setBusy(false);
-      if (pendingPicksRef.current.length > 0) {
-        setTimeout(() => {
-          void processNextPendingPick();
-        }, 120);
-      }
+      // T-314: do NOT self-schedule here — with 3+ picks this fired 120ms
+      // after opening B's review card and overwrote B's draft with C.
+      // Advancement happens solely from resetDraft() on Save/Skip/Retake.
     }
   }
 
