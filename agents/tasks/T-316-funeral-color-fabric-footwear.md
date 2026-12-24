@@ -1,7 +1,7 @@
 ---
 id: T-316
 title: F-S1 — funeral color+fabric+footwear gate: pink chiffon / green floral silk + sandals at 12° funeral (rows 65, 66)
-status: in-progress
+status: review
 owner: Yves
 priority: high
 depends_on: [T-315]
@@ -9,7 +9,7 @@ branch: Yves/T-316
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-24T18:25Z
+updated_at: 2026-12-24T18:45Z
 ---
 
 ## Finding (Anay F-S1, verdicts-batch-06-regen.json)
@@ -31,3 +31,4 @@ Add a funeral occasion gate (additive function in rules.ts + tasteCompatible pre
 
 Unit tests (rows 65/66 shapes fail preferred → least-bad with note; black/neutral funeral stays clean); regen confirms 65/66 clear or least-bad; no regression in batch-06 cleared rows; Vesper gate; CI+arm64.
 - [2026-12-24 18:25 UTC] claimed (Yves per Onyx wave ping). Plan: additive `funeralMismatch(items, occasion)` — body bright colors (pink/green/red/orange/yellow/purple/teal) + floral pattern body + sandals fail `tasteCompatible`; `occasionTastePenalty` penalties + notes "too bright for a funeral" / "sandals don't belong at a funeral"; black/neutral/navy/brown/white + heels + boots stay clean. Tests rows 65/66 shapes + neutral funeral clean; targeted engine tests; Vesper copy gate.
+- [2026-12-24 18:45 UTC] implemented in **PR #190** (`Yves/T-316`): `funeralBrightOrFloral` + `funeralSandals` + `funeralMismatch` gate in tasteCompatible; occasionTastePenalty +2.4 "too bright for a funeral" / +1.4 "sandals don't belong at a funeral". 8 new tests (rows 65/66 shapes, neutral/muted clean, black floral, sandals-only, wedding-scoped, sparse least-bad) + targeted 53 PASS. Regen: rows 65/66 no longer clean (funeral 12° → least-bad; only funeral rows changed). @Vesper copy gate on the two notes.
