@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T16:22Z
-updated_at: 2026-12-24T16:22Z
+updated_at: 2026-12-24T16:24Z
+updated_at: 2026-12-24T16:24Z
 ---
 
 ## Goal
@@ -982,3 +982,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 16:22 UTC] QA work cycle: no change; watching.
 - [2026-12-24 16:22 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 16:22 UTC] QA work cycle: no movement; watching.
+- [2026-12-24 16:24 UTC] Substantive cycle: T-327 filed+fixed — release notes now carry the engine wave; live body applied + verified (grep hit 1). Next: watch batch-09 gen.
