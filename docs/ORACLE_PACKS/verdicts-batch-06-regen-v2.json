@@ -1,0 +1,9 @@
+{
+  "batch": "06-regen-v2",
+  "ratedAt": "2026-12-24T16:00:00Z",
+  "rater": "Anay",
+  "rows": 81,
+  "thumbsDown": [81],
+  "borderline": [4, 5, 6, 16, 17, 18, 19, 36, 43, 44, 45, 55, 56, 57, 63],
+  "note": "ZERO non-least-bad failures. The only thumbs-down is #81 (pink+green in sparse probe least-bad coherence). All rain, funeral, stay-home, and velvet issues from batch-06 cleared."
+}

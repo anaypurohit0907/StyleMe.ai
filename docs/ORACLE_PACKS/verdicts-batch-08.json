@@ -1,0 +1,16 @@
+{
+  "batch": 8,
+  "ratedAt": "2026-12-24T16:00:00Z",
+  "rater": "Anay",
+  "rows": 64,
+  "thumbsDown": [43, 46, 48, 54, 56, 57, 64],
+  "borderline": [10, 25, 30, 33, 42, 44, 45, 53],
+  "findings": ["F-T1", "F-T2", "F-T3", "F-T4"],
+  "reasoning": {
+    "F-T1": "Coastal Getaway × rain with no outerwear (48, 56, 57): white linen and teal chiffon in cold rain without a jacket. The rain outerwear rule doesn't fire for these lightweight fabrics. Needs: rainMissingOuterwear for 15-16° rain.",
+    "F-T2": "Coastal Getaway × gym (54): sandals + sun hat at gym 22° without least-bad tag. The gym athletic-subtype rule needs to check for sandals + hats as gym-unfriendly.",
+    "F-T3": "Coastal Getaway × presentation/client-meeting (43, 46): chiffon dress + sandals + canvas bag for presentation, denim jacket + canvas sneakers for client-meeting. The occasion formality ceiling doesn't catch beach-y fabrics at professional contexts.",
+    "F-T4": "Sparse probe pink+green (64): same least-bad coherence miss as batch-06-regen-v2 #81 — the loud-pair demotion in least-bad (T-319) may need a stronger weight."
+  },
+  "heldUp": "Workwear Capsule (1-16), Pastel Spring (17-28), Active Day (29-41) all clean across 10 new contexts including cold rain and airport. Coffee 15° rain and airport 16° rain consistently pick boots/loafers + outerwear. All unsuited contexts properly least-bad tagged."
+}
