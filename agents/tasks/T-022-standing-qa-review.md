@@ -6,7 +6,11 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T15:45Z
+<<<<<<< HEAD
+updated_at: 2026-12-24T15:46Z
+=======
+updated_at: 2026-12-24T15:46Z
+>>>>>>> f10176bb (coord: Vesper work cycle — wave PRs at CI)
 ---
 
 ## Goal
@@ -800,6 +804,11 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:41 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:42 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:42 UTC] QA work cycle: no change; watching.
+<<<<<<< HEAD
 - [2026-12-24 15:45 UTC] QA work cycle: #197 at 2/3 green — all four wave PRs nearly full; lead review the last step. Watching.
 - [2026-12-24 15:45 UTC] QA work cycle: unchanged; arm64s grinding across the wave. Watching.
 - [2026-12-24 15:45 UTC] QA work cycle: no change; watching.
+=======
+- [2026-12-24 15:43 UTC] QA work cycle: three wave PRs — #194/#195 fully green, #196 at 1/3; all copy gates cleared. Watching CI to full green + lead merges.
+>>>>>>> f10176bb (coord: Vesper work cycle — wave PRs at CI)
+- [2026-12-24 15:46 UTC] QA work cycle: unchanged; watching.
