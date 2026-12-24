@@ -1,9 +1,11 @@
 name: Firebase Test Lab
 
 # T-101 — phone-free device smoke via Firebase App Testing agent.
-# FIREBASE_TOKEN is a Firebase CI token: it authenticates firebase-tools
-# (apptesting:execute), NOT gcloud. Classic Test Lab robo lives in
-# `gcloud firebase test android run` and needs a GCP service account key.
+# T-312 / Q-017 (2026-12-24): auth is the GCP service account stored in the
+# GCP_SA_KEY repo secret — each firebase step writes it to a temp file and
+# exports GOOGLE_APPLICATION_CREDENTIALS (ADC); no --token flags. The old
+# FIREBASE_TOKEN CI-token path died on 2026-12-24 (token no longer sees the
+# project) and is no longer used anywhere in this workflow.
 # Preview caveat: the App Testing agent must be opted into in the Firebase
 # console for the project; if not, the run fails with a clear API error.
 
@@ -81,18 +83,22 @@ jobs:
       - name: Resolve Firebase project + Android app id
         id: project
         env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROJECT_ID_INPUT: ${{ inputs.project_id }}
           APP_ID_INPUT: ${{ inputs.app_id }}
         run: |
           set -euo pipefail
-          projects="$(firebase projects:list --token "$FIREBASE_TOKEN" --json 2>/dev/null | jq -r '.. | .projectId? // empty' || true)"
+          # T-312/Q-017: ADC via the GCP service-account key (no --token)
+          umask 077
+          printf '%s' "$GCP_SA_KEY" > /tmp/gcp-sa.json
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/gcp-sa.json
+          projects="$(firebase projects:list --json 2>/dev/null | jq -r '.. | .projectId? // empty' || true)"
           project="$PROJECT_ID_INPUT"
           if [ -z "$project" ]; then
             project="$(printf '%s\n' "$projects" | head -1 || true)"
           fi
           if [ -z "$project" ]; then
-            echo "::error::No Firebase project visible to FIREBASE_TOKEN — check FIREBASE_TOKEN / project_id"
+            echo "::error::No Firebase project visible to the GCP service account — check the GCP_SA_KEY secret / project_id"
             exit 1
           fi
           if ! printf '%s\n' "$projects" | grep -qx "$project"; then
@@ -100,7 +106,7 @@ jobs:
           fi
           app_id="$APP_ID_INPUT"
           if [ -z "$app_id" ]; then
-            app_id="$(firebase apps:list ANDROID --project "$project" --token "$FIREBASE_TOKEN" --json 2>/dev/null | jq -r '.. | .appId? // empty | select(type=="string") | select(startswith("1:"))' | head -1 || true)"
+            app_id="$(firebase apps:list ANDROID --project "$project" --json 2>/dev/null | jq -r '.. | .appId? // empty | select(type=="string") | select(startswith("1:"))' | head -1 || true)"
           fi
           if [ -z "$app_id" ]; then
             echo "::error::No Android app registered in Firebase project $project — register the StyleMe Android app (or pass app_id input)"
@@ -117,11 +123,15 @@ jobs:
 
       - name: Run App Testing smoke
         env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROJECT: ${{ steps.project.outputs.project }}
           APP_ID: ${{ steps.project.outputs.app_id }}
         run: |
           set -euo pipefail
+          # T-312/Q-017: ADC via the GCP service-account key (no --token)
+          umask 077
+          printf '%s' "$GCP_SA_KEY" > /tmp/gcp-sa.json
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/gcp-sa.json
           rm -rf /tmp/testlab-results && mkdir -p /tmp/testlab-results
           date -u +"%Y-%m-%dT%H:%M:%SZ" > /tmp/testlab-started
           extra=()
@@ -129,7 +139,6 @@ jobs:
           if [ -n "${{ inputs.test_name_pattern }}" ]; then extra+=(--test-name-pattern "${{ inputs.test_name_pattern }}"); fi
           if [ -n "${{ inputs.results_bucket }}" ]; then extra+=(--results-bucket "${{ inputs.results_bucket }}"); fi
           if firebase apptesting:execute "${{ steps.apk.outputs.apk }}" \
-            --token "$FIREBASE_TOKEN" \
             --project "$PROJECT" \
             --app "$APP_ID" \
             --test-dir ./tests \
@@ -145,9 +154,13 @@ jobs:
       - name: Fetch App Testing screenshots (T-294)
         if: always()
         env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
         run: |
           set -uo pipefail
+          # T-312/Q-017: the script mints its own access token from the SA key
+          umask 077
+          printf '%s' "$GCP_SA_KEY" > /tmp/gcp-sa.json
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/gcp-sa.json
           RELEASE_ID="$(grep -Eo 'releases/[a-z0-9]+' /tmp/testlab.log 2>/dev/null | head -1 | cut -d/ -f2 || true)"
           if [ -z "$RELEASE_ID" ]; then
             echo "no release id in testlab.log — skipping screenshot fetch"

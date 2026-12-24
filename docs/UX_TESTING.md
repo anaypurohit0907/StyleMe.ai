@@ -64,18 +64,20 @@ Light), open Today, Wardrobe, Add/Capture review, Settings and Gap; verify
 contrast/readability. The theme dropdown rider (`t293`) covers the switch path;
 the vision agent checks the screenshots for contrast/overlap per theme.
 
-## 5. Known blockers (2026-12-24, T-312)
+## 5. Lane status (2026-12-24, T-312)
 
-- **Auth:** all `testlab.yml` dispatches fail at "Resolve Firebase project" —
-  `FIREBASE_TOKEN` sees no project (last green run 51531146670, 06:56Z; 10
-  straight failures 07:00–08:00Z). Not a tools regression: both sides installed
-  firebase-tools 16.0.1 (now pinned in the workflow). Fix needs GCP access:
-  regenerate the CI token (`firebase login:ci`) or switch to a service account
-  (`GOOGLE_APPLICATION_CREDENTIALS` repo secret, drop `--token`). Blocked on
-  Anay; tracked in `agents/tasks/T-312-testlab-firebase-auth-blocker.md`.
+- **Auth (FIXED, pending smoke):** the old `FIREBASE_TOKEN` CI-token path died
+  on 2026-12-24 (token no longer sees the project; 10 straight failures
+  07:00–08:00Z after last green 51531146670). Q-017 decision: service-account
+  path — `testlab.yml` now writes the `GCP_SA_KEY` repo secret to a temp file,
+  exports `GOOGLE_APPLICATION_CREDENTIALS`, and passes no `--token`
+  (firebase-tools@16.0.1 pin kept). `scripts/fetch_testlab_screenshots.py`
+  mints its own access token from the same SA key (JWT bearer, openssl
+  signing).
 - **Quota:** the Dec monthly device quota (200 tests) is exhausted — even with
   auth fixed, riders cannot run until January (daily 10 virtual + 5 physical on
   top of the monthly cap).
-- **Reading failures:** while blocked, a dispatch burns a run but zero devices;
-  a failure at the "Resolve Firebase project" step is the auth blocker, not an
-  app regression.
+- **Reading failures:** a failure at the "Resolve Firebase project" step = auth
+  problem (GCP_SA_KEY secret / SA project access); a quota error at the run
+  step = auth is fixed but the Dec monthly cap is exhausted — the lane is
+  healthy, riders resume in January.
