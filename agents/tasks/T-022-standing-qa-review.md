@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T16:21Z
-updated_at: 2026-12-24T16:21Z
+updated_at: 2026-12-24T16:22Z
+updated_at: 2026-12-24T16:22Z
 ---
 
 ## Goal
@@ -977,3 +977,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 16:21 UTC] QA work cycle: no change; watching.
 - [2026-12-24 16:21 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 16:21 UTC] QA work cycle: no movement; watching.
+- [2026-12-24 16:22 UTC] QA work cycle: publish stamped — the live apk-latest carries ALL batch-08 wave fixes (F-T1..F-T4), CI + arm64 green on record; T-326 (batch-09 fresh pack) in progress with Coco; Q-019 role grant still yours. Watching.
