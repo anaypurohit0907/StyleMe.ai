@@ -55,6 +55,113 @@ export function isNeutral(c: ColorName): boolean {
   return PALETTE[c]?.neutral ?? false;
 }
 
+/**
+ * T-178 — inter-item color contrast (ΔE, CIEDE2000 approximated on the
+ * palette anchors). HSL anchors → Lab, then the CIEDE2000-style distance
+ * with the standard chroma/hue rotations. Measured "fight vs harmony":
+ * hue bands alone can't see black-vs-pastel (harmony by hue, fight to the
+ * eye) or muted complementary pairs (clash by hue, deliberate to the eye).
+ */
+
+/** HSL (h in degrees, s/l 0..1) → CIELAB (D65-ish, fixed white point). */
+function hslToLab(h: number, s: number, l: number): [number, number, number] {
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const hp = h / 60;
+  const x = c * (1 - Math.abs((hp % 2) - 1));
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  if (hp >= 0 && hp < 1) [r, g, b] = [c, x, 0];
+  else if (hp < 2) [r, g, b] = [x, c, 0];
+  else if (hp < 3) [r, g, b] = [0, c, x];
+  else if (hp < 4) [r, g, b] = [0, x, c];
+  else if (hp < 5) [r, g, b] = [x, 0, c];
+  else [r, g, b] = [c, 0, x];
+  const m = l - c / 2;
+  const rn = (r + m) * 255;
+  const gn = (g + m) * 255;
+  const bn = (b + m) * 255;
+  // sRGB → linear → XYZ (D65) → Lab.
+  const lin = (v: number) => {
+    const u = v / 255;
+    return u <= 0.04045 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4;
+  };
+  const X = (0.4124 * lin(rn) + 0.3576 * lin(gn) + 0.1805 * lin(bn)) / 0.95047;
+  const Y = 0.2126 * lin(rn) + 0.7152 * lin(gn) + 0.0722 * lin(bn);
+  const Z = (0.0193 * lin(rn) + 0.1192 * lin(gn) + 0.9505 * lin(bn)) / 1.08883;
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const fx = f(X);
+  const fy = f(Y);
+  const fz = f(Z);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
+const ANCHOR_LAB: Record<ColorName, [number, number, number]> = Object.fromEntries(
+  (Object.keys(PALETTE) as ColorName[]).map((name) => {
+    const p = PALETTE[name]!;
+    return [name, hslToLab(p.h, p.s, p.l)];
+  }),
+) as Record<ColorName, [number, number, number]>;
+
+/** CIEDE2000-style color difference between two palette anchors (0 = identical). */
+export function deltaE(a: ColorName, b: ColorName): number {
+  if (a === b) return 0;
+  const [L1, a1, b1] = ANCHOR_LAB[a]!;
+  const [L2, a2, b2] = ANCHOR_LAB[b]!;
+  const C1 = Math.hypot(a1, b1);
+  const C2 = Math.hypot(a2, b2);
+  const Cavg = (C1 + C2) / 2;
+  const G = 0.5 * (1 - Math.sqrt(Cavg ** 7 / (Cavg ** 7 + 25 ** 7)));
+  const ap1 = (1 + G) * a1;
+  const bp1 = (1 + G) * b1;
+  const ap2 = (1 + G) * a2;
+  const bp2 = (1 + G) * b2;
+  const Cp1 = Math.hypot(ap1, bp1);
+  const Cp2 = Math.hypot(ap2, bp2);
+  const dL = L2 - L1;
+  const dC = Cp2 - Cp1;
+  let dh = 0;
+  let h1 = 0;
+  if (Cp1 * Cp2 > 0) {
+    h1 = (Math.atan2(bp1, ap1) * 180) / Math.PI;
+    if (h1 < 0) h1 += 360;
+    let h2 = (Math.atan2(bp2, ap2) * 180) / Math.PI;
+    if (h2 < 0) h2 += 360;
+    dh = h2 - h1;
+    if (dh > 180) dh -= 360;
+    else if (dh < -180) dh += 360;
+  }
+  const dH = 2 * Math.sqrt(Cp1 * Cp2) * Math.sin((dh * Math.PI) / 360);
+  const Lavg = (L1 + L2) / 2;
+  const Cpavg = (Cp1 + Cp2) / 2;
+  let havg = h1;
+  if (Cp1 * Cp2 > 0) {
+    let h2 = h1 + dh;
+    if (Math.abs(dh) > 180) h2 = h1 + dh + (h1 + h2 > 360 ? -0 : 0);
+    havg = (h1 + h2) / 2;
+    if (Math.abs(h1 - h2) > 180) havg += 180;
+    if (havg >= 360) havg -= 360;
+  }
+  const T =
+    1 -
+    0.17 * Math.cos(((havg - 30) * Math.PI) / 180) +
+    0.24 * Math.cos((2 * havg * Math.PI) / 180) +
+    0.32 * Math.cos(((3 * havg + 6) * Math.PI) / 180) -
+    0.2 * Math.cos(((4 * havg - 63) * Math.PI) / 180);
+  const dTheta = 30 * Math.exp(-(((havg - 275) / 25) ** 2));
+  const Rc = 2 * Math.sqrt(Cpavg ** 7 / (Cpavg ** 7 + 25 ** 7));
+  const Sl = 1 + (0.015 * (Lavg - 50) ** 2) / Math.sqrt(20 + (Lavg - 50) ** 2);
+  const Sc = 1 + 0.045 * Cpavg;
+  const Sh = 1 + 0.015 * Cpavg * T;
+  const Rt = -Math.sin((2 * dTheta * Math.PI) / 180) * Rc;
+  return Math.sqrt(
+    (dL / Sl) ** 2 +
+      (dC / Sc) ** 2 +
+      (dH / Sh) ** 2 +
+      Rt * ((dC / Sc) * (dH / Sh)),
+  );
+}
+
 /** Circular hue distance in degrees, 0..180. */
 export function hueDistance(a: ColorName, b: ColorName): number {
   const da = PALETTE[a]!;
@@ -222,7 +329,13 @@ export function colorHarmony(
         const massA = slotByColor[a] ?? 0;
         const massB = slotByColor[b] ?? 0;
         const minorMass = Math.min(massA, massB);
-        if (minorMass >= 0.75) clashing = true;
+        if (minorMass >= 0.75) {
+          // T-178: a complementary pair the eye reads as CLOSE in measured
+          // contrast (low anchor ΔE) is a deliberate play, not a fight —
+          // demote the clash to a pop. Classification only, no new penalty.
+          clashing = deltaE(a, b) >= 12;
+          if (!clashing) accentPop = true;
+        }
         else accentPop = true;
       } else if (d >= 120 && d < 150) {
         // T-112: a near-complementary pair where the minor side *measures*
@@ -298,7 +411,19 @@ export function colorHarmony(
     Math.max(...valueScores) - Math.min(...valueScores) <= 0.15;
   if (sharedFamily || valueTonal) {
     score += TUNABLES.tonalLayering;
-    notes.push("tonal layering in the same family");
+    // T-178: a same-family pair at WIDE measured value spread (light tee +
+    // dark jeans, both "blue") is a deliberate depth play — same bonus,
+    // the note tells the truth. Anchor-ΔE alone can't see this (palette
+    // anchors collapse value); measured valueScore does.
+    const valueSpread =
+      valueScores.length === chromatic.length && chromatic.length >= 2
+        ? Math.max(...valueScores) - Math.min(...valueScores)
+        : 0;
+    notes.push(
+      sharedFamily && valueSpread > 0.5
+        ? "a same-family play at different depths"
+        : "tonal layering in the same family",
+    );
   }
 
   // --- all neutral -----------------------------------------------------------
