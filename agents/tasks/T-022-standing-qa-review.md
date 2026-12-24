@@ -959,3 +959,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 16:18 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 16:18 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 16:19 UTC] QA work cycle: **PUBLISH SUCCESS (51622990311)** — the batch-08 wave build is live on apk-latest: all four rule families (rain-light-fabrics, gym sandals/hat, professional ceiling, loud-pair demotion) + full QoL stack, CI + APK + publish all green. The strongest engine build yet is what testers install right now. Batch-09 generation next. Watching.
+- [2026-12-24 16:19 UTC] QA work cycle: published and steady; batch-09 generation the active lane. Watching.
