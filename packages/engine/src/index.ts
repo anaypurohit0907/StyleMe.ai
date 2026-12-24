@@ -208,8 +208,11 @@ export function recommend(input: RecommendInput): RecommendResult {
 
   const scorePass = (relaxOccasion: boolean, relaxTaste: boolean): Scored[] => {
     const out: Scored[] = [];
+    // T-319: least-bad-only rule context (errands loud-pair demotion).
+    const passRc: RuleCtx =
+      relaxOccasion || relaxTaste ? { ...rc, leastBad: true } : rc;
     for (const cand of candidates) {
-      const comp = completenessRule(cand.items, rc);
+      const comp = completenessRule(cand.items, passRc);
       if (!Number.isFinite(comp.score)) continue;
 
       const extra = attach(cand);
@@ -238,7 +241,7 @@ export function recommend(input: RecommendInput): RecommendResult {
       let total = comp.score;
       let disqualified = false;
       for (const { name, weightKey, fn } of RULES) {
-        const res = fn(items, rc);
+        const res = fn(items, passRc);
         if (!Number.isFinite(res.score)) {
           disqualified = true;
           if (res.neverMix) skippedNeverMix.set(res.neverMix.join("|"), res.neverMix);

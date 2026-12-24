@@ -45,11 +45,14 @@ const coherent = [
 
 describe("T-319 least-bad loud complementary demotion (F-S4)", () => {
   it("travel 15° pink+green least-bad gets +2.0 penalty and names the clash", () => {
-    const pen = occasionTastePenalty(pinkGreen, "travel", 15);
+    const pen = occasionTastePenalty(pinkGreen, "travel", 15, true);
     expect(pen.penalty).toBeGreaterThanOrEqual(2.0);
     expect(pen.notes.join(" ")).toContain("loud complementary clash for travel");
     // Preferred pool still rejects it (T-300 gate untouched).
     expect(tasteCompatible(pinkGreen, "travel", 15)).toBe(false);
+    // T-319 scoping: normal (non-least-bad) pass is unchanged — the penalty
+    // only runs on the least-bad fallback pass so uniqueness spread holds.
+    expect(occasionTastePenalty(pinkGreen, "travel", 15).penalty).toBe(0);
   });
 
   it("sparse 3-piece travel pink+green still returns a least-bad outfit with the clash named", () => {
@@ -71,13 +74,13 @@ describe("T-319 least-bad loud complementary demotion (F-S4)", () => {
   });
 
   it("coherent sparse travel fallback is unaffected (no loud-pair penalty)", () => {
-    const pen = occasionTastePenalty(coherent, "travel", 15);
+    const pen = occasionTastePenalty(coherent, "travel", 15, true);
     expect(pen.penalty).toBe(0);
     expect(pen.notes.join(" ")).not.toContain("loud complementary clash");
   });
 
   it("errands (non-travel) loud pair is also demoted with the occasion word", () => {
-    const pen = occasionTastePenalty(pinkGreen, "errands", 15);
+    const pen = occasionTastePenalty(pinkGreen, "errands", 15, true);
     expect(pen.penalty).toBeGreaterThanOrEqual(2.0);
     expect(pen.notes.join(" ")).toContain("loud complementary clash for errands");
   });
