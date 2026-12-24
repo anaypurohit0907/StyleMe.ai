@@ -57,6 +57,8 @@ const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 /** Hold before Peek engages (ms) — a deliberate compare, not a tap accident. */
 const PEEK_MS = 350;
+/** T-289: canvas-dp slop outside the fitted photo that still paints its border. */
+const EDGE_SLOP = 48;
 
 export interface MaskEditorResult extends EditComposited {
   /** The edited 320² grid; the caller owns it (do not mutate after onDone). */
@@ -195,10 +197,17 @@ export function MaskEditor({
   const toGrid = useCallback(
     (px: number, py: number): SnapPoint | null => {
       if (imgW <= 0 || imgH <= 0) return null;
-      const lx = (px - rx) / imgW;
-      const ly = (py - ry) / imgH;
-      if (lx < 0 || ly < 0 || lx >= 1 || ly >= 1) return null;
-      return { x: lx * SIZE, y: ly * SIZE };
+      const dx = px - rx;
+      const dy = py - ry;
+      // T-289: allow touches slightly outside the fitted photo and clamp to
+      // its bounds — a finger erasing a cutout border naturally sits on/just
+      // outside the edge, and dropping those points left the border unpainted.
+      if (dx < -EDGE_SLOP || dx > imgW + EDGE_SLOP || dy < -EDGE_SLOP || dy > imgH + EDGE_SLOP) {
+        return null;
+      }
+      const lx = Math.min(1, Math.max(0, dx / imgW));
+      const ly = Math.min(1, Math.max(0, dy / imgH));
+      return { x: lx * (SIZE - 1), y: ly * (SIZE - 1) };
     },
     [imgW, imgH, rx, ry],
   );

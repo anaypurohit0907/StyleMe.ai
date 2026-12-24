@@ -162,6 +162,29 @@ async function prepare(uri: string): Promise<{
 }
 
 /**
+ * T-289: the exact image the mask editor must display. Same manipulateAsync
+ * resize/EXIF-bake as `prepare()` uses at save time, so the editor's touch
+ * coordinates and the recomposited pixels share one orientation and aspect.
+ */
+export async function prepareEditPhoto(uri: string): Promise<string> {
+  try {
+    const prepared = await withTimeout(
+      manipulateAsync(
+        uri,
+        [{ resize: { width: WORK_MAX } }],
+        { compress: 0.92, format: SaveFormat.JPEG },
+      ),
+      45_000,
+      "prepare edit photo",
+    );
+    return prepared.uri;
+  } catch (err) {
+    logWarn("cutout", `prepare edit photo failed, using original: ${errorText(err)}`);
+    return uri;
+  }
+}
+
+/**
  * Nearest-neighbor upsample of the 320x320 model grid to full resolution.
  * Exported for T-168a: the freehand edit path resizes the user-edited 320x320
  * grid with the exact same op the model path uses (identical cutout semantics).

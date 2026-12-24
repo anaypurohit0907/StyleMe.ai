@@ -67,6 +67,17 @@ describe("stampStroke", () => {
     expect(at(grid, 35, 32)).toBe(1); // ring survives
   });
 
+  it("erase reaches the grid border cells (T-289)", () => {
+    const grid = new Uint8Array(S * S).fill(1);
+    stampStroke(grid, S, 0, 0, 0, 0, 3, 0);
+    expect(at(grid, 0, 0)).toBe(0);
+    expect(at(grid, 3, 0)).toBe(0);
+    expect(at(grid, 0, 3)).toBe(0);
+    stampStroke(grid, S, S - 1, S - 1, S - 1, S - 1, 3, 0);
+    expect(at(grid, S - 1, S - 1)).toBe(0);
+    expect(at(grid, S - 4, S - 1)).toBe(0);
+  });
+
   it("returns 0 when nothing changes (no-op stroke)", () => {
     const grid = blankGrid();
     expect(stampStroke(grid, S, 10, 10, 20, 20, 2, 0)).toBe(0);
