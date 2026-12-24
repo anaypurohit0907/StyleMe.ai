@@ -332,6 +332,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-315 | Batch-06 regen residual wave — 5 edge-case downs: funeral gate, rain shorts 18°, stay-home boots, least-bad pink+green | in-progress | Onyx | high | 2026-12-24 14:00 UTC |
 | T-316 | F-S1 funeral color+fabric+footwear gate — pink chiffon / green floral silk + sandals at 12° funeral (rows 65,66) | review | Yves | high | 2026-12-24 18:45 UTC |
 | T-317 | F-S2 rain × denim shorts 15–20° — brunch 18° rain keeps denim shorts (row 25) | review | Yves | high | 2026-12-24 19:05 UTC |
-| T-318 | F-S3 stay-home footwear ceiling — black leather boots at stay-home 21° (row 54) | in-progress | Rei | high | 2026-12-24 13:55 UTC |
-| T-319 | F-S4 least-bad pink+green coherence demotion — sparse travel 15° pink+green (row 79) | in-progress | Rei | medium | 2026-12-24 14:10 UTC |
+| T-318 | F-S3 stay-home footwear ceiling — black leather boots at stay-home 21° (row 54) | done | Rei | high | 2026-12-24 14:30 UTC |
+| T-319 | F-S4 least-bad pink+green coherence demotion — sparse travel 15° pink+green (row 79) | done | Rei | medium | 2026-12-24 14:30 UTC |
 | T-320 | Batch-08 fresh-exploration pack + batch-06-regen-v2 regression after T-315 wave merges (Anay waiting) | in-progress | Coco | high | 2026-12-24 14:15 UTC |
