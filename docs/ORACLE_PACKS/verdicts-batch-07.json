@@ -1,0 +1,18 @@
+{
+  "batch": 7,
+  "type": "regression",
+  "ratedAt": "2026-12-24T11:30:00Z",
+  "rater": "Anay",
+  "source": "relay via Coco session",
+  "ratedPack": "docs/ORACLE_PACKS/batch-07-regression.md",
+  "rows": 141,
+  "thumbsDown": [30, 31, 32, 40, 60, 62, 64, 71, 74, 76, 77, 78, 79, 80, 83, 84, 91, 94, 96, 98, 99, 100, 101, 109, 113, 121, 123, 124, 125, 126, 127, 130, 131, 132, 134, 141],
+  "borderline": [16, 39, 41, 50, 52, 56, 68, 70, 72, 75, 85, 97, 108, 110, 120, 133],
+  "findings": ["F-R1", "F-R2"],
+  "reasoning": {
+    "F-R1": "BATCH-05 FIXES HELD: Tailored 12/12 clean (wool/velvet at 30° dropped for cotton/silk). Textured all least-bad tagged correctly. Heatwave sun hat gone, linen at gym gone. Cold snap least-bad tagged. Sparse probes all tagged. The fabric-heat, coldFabric, and least-bad tagging rules work.",
+    "F-R2": "BATCH-06 FIXES DID NOT CLEAR: Every batch-06 thumbs-down came back unchanged — rain footwear (18 rows), stay-home overdress (3), velvet at interview/work/wedding (5), heatwave 10° casual without outerwear (3), date-night sloppy (1), double wool at 24° (1), pink+green travel (1). Root cause: T-298 (rainShoeMismatch) merged but the pack was generated on a build BEFORE the merge, OR the rule weight isn't strong enough to change top-3 ranking. T-301 sub-waves T-300 (velvet/stay-home), T-303 (date-night/wool-heat), T-302 (wedding boots) may not be merged yet."
+  },
+  "verdict": "The regression pack proves batch-05 fixes landed and hold. Batch-06 fixes are partially deployed — the rules exist but the pack may predate the merge or the weights need strengthening. Next pack MUST be generated on a build that includes ALL batch-06 rule merges.",
+  "context": "36 downs out of 141 = 25.5%. But if we exclude the batch-06 regression rows (which need a post-merge regeneration), the fresh rows are passing at a much higher rate. The batch-05 fixes are structurally sound."
+}
