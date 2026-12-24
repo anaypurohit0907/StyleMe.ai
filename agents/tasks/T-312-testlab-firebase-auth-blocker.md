@@ -10,7 +10,7 @@ files:
   - scripts/fetch_testlab_screenshots.py
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2026-12-24T15:18Z
+updated_at: 2026-12-24T15:22Z
 ---
 
 ## Problem
@@ -40,3 +40,4 @@ updated_at: 2026-12-24T15:18Z
 - [2026-12-24 15:16 UTC] code committed + PR #193 (Viv/T-312-auth, 3 files: workflow SA auth, script JWT mint, docs §5). Next: review → merge → smoke dispatch.
 - [2026-12-24 15:18 UTC] #193 merged 36cf72f6 (15:12Z; lead diff + Vesper independent PASS). Smoke dispatch fired: testlab run 51612732060 (APK android run 51604011173, pattern t278). Verdict: resolve-pass + quota error at run step = lane fixed.
 - [2026-12-24 15:20 UTC] **smoke run `51612732060` (post-#193):** auth works — "Resolve Firebase project + Android app id" **PASSED** (SA sees `styleme-1f63b`), run step failed at upload with **403 caller does not have permission** (`firebaseappdistribution.googleapis.com/upload/.../releases:upload`). SA `firebase-adminsdk-fbsvc@styleme-1f63b.iam.gserviceaccount.com` needs App Distribution Admin role. **Q-019 opened for Anay/GCP: grant `roles/firebaseappdistadmin`**; then re-fire smoke (expect quota error at run step until Jan).
+- [2026-12-24 15:22 UTC] smoke 51612732060 verdict: AUTH FIXED — resolve step PASSED with SA (projects:list/apps:list OK, no --token); smoke step failed at upload: HTTP 403 'The caller does not have permission' (firebaseappdistribution.googleapis.com …/releases:upload) = SA missing App Distribution IAM role. Q-019 filed by Onyx 15:20 (grant roles/firebaseappdistadmin on styleme-1f63b; Anay/GCP). Next: on grant, re-fire smoke (expect Dec quota error at run step = lane fixed).
