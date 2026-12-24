@@ -9,7 +9,7 @@ files:
   - .github/workflows/testlab.yml
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2026-12-24T13:35Z
+updated_at: 2026-12-24T14:40Z
 ---
 
 ## Problem
