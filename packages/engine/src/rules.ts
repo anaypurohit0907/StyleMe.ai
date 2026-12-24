@@ -1069,7 +1069,6 @@ function dateSloppyMismatch(items: Garment[], occasion: Occasion): boolean {
   );
   const baggy = body.some((g) => DATE_SLOPPY_FITS.has(g.attrs.fit));
   return graphicTee && baggy;
-  return graphicTee && baggy;
 }
 
 /** T-302 F-Q4: boots at a wedding are a hard fashion miss (subtype boot/boots;
@@ -1080,7 +1079,6 @@ function bootsAtWedding(items: Garment[], occasion: Occasion): boolean {
   if (!shoes) return false;
   const sub = (shoes.attrs.subtype ?? "").trim().toLowerCase();
   return /\bboots?$/.test(sub);
-}
 }
 
 export function tasteCompatible(
