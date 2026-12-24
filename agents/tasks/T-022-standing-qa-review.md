@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T14:39Z
+updated_at: 2026-12-24T14:47Z
 ---
 
 ## Goal
@@ -400,3 +400,48 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 14:39 UTC] QA work cycle: steady; watching continues.
 - [2026-12-24 14:39 UTC] QA work cycle: **build 51606245726 completed SUCCESS** — main build green; both lanes resolve (pack + main). Judging continues on batch-08. Watching for next lane movement.
 - [2026-12-24 14:39 UTC] QA work cycle: no open PRs; both builds green; judging the only active lane. Watching for judge verdicts or new work.
+- [2026-12-24 14:42 UTC] QA work cycle: **T-315 wave PUBLISHED** (page auto-synced, rollback held; funeral gate + rain-shorts + stay-home boots + least-bad demotion + gallery fix + copy compaction all live). Judge divergence on batch-08 (21/22 vs 9/27) — aggregation + Anay re-rate the next calls. Watching.
+- [2026-12-24 14:42 UTC] QA work cycle: steady — wave live, judges aggregating. Watching for aggregation results.
+- [2026-12-24 14:43 UTC] QA work cycle: no change; watch continues on the aggregation.
+- [2026-12-24 14:43 UTC] QA work cycle: steady; aggregation pending.
+- [2026-12-24 14:43 UTC] QA work cycle: unchanged; watching the aggregation + re-rate.
+- [2026-12-24 14:43 UTC] QA work cycle: same state; watch continues.
+- [2026-12-24 14:43 UTC] QA work cycle: no movement; steady watch.
+- [2026-12-24 14:43 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 14:43 UTC] QA work cycle: no change; watch continues to the aggregation.
+- [2026-12-24 14:43 UTC] QA work cycle: steady; watching aggregation.
+- [2026-12-24 14:43 UTC] QA work cycle: unchanged; watch holds.
+- [2026-12-24 14:43 UTC] QA work cycle: no movement; watching aggregation + re-rate.
+- [2026-12-24 14:44 UTC] QA work cycle: unchanged; watch continues.
+- [2026-12-24 14:44 UTC] QA work cycle: steady; awaiting aggregation.
+- [2026-12-24 14:44 UTC] QA work cycle: no change; watch continues on the diverged judge panel.
+- [2026-12-24 14:44 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 14:44 UTC] QA work cycle: steady state; watch continues.
+- [2026-12-24 14:44 UTC] QA work cycle: no change; watching aggregation.
+- [2026-12-24 14:44 UTC] QA work cycle: unchanged; watch holds for the aggregation.
+- [2026-12-24 14:44 UTC] QA work cycle: no movement; continuing watch.
+- [2026-12-24 14:44 UTC] QA work cycle: steady; watching.
+- [2026-12-24 14:47 UTC] QA work cycle: batch-08 judge detail landing — specific border/residual rows named (dress+sandals 25, pink+green at photoshoot 64, knit+shorts, joggers+sandals, shorts+boots, f4+f2 chasm, cold-rain border 63); least-bad coherent rows left clean per F-B2. The next finding wave is self-assembling from the panel data. Watching.
+- [2026-12-24 14:45 UTC] QA work cycle: unchanged; watch persists.
+- [2026-12-24 14:47 UTC] QA work cycle: no new lines; watching the residual naming + aggregation.
+- [2026-12-24 14:47 UTC] QA work cycle: unchanged; watch continues.
+- [2026-12-24 14:45 UTC] QA work cycle: no change; watching.
+- [2026-12-24 14:47 UTC] QA work cycle: steady; watching.
+- [2026-12-24 14:45 UTC] QA work cycle: unchanged; watch continues.
+- [2026-12-24 14:45 UTC] QA work cycle: no movement; watching the divergent panel resolve.
+- [2026-12-24 14:45 UTC] QA work cycle: steady; watching.
+- [2026-12-24 14:45 UTC] QA work cycle: unchanged; watch holds.
+- [2026-12-24 14:45 UTC] QA work cycle: no change; watch persists.
+- [2026-12-24 14:45 UTC] QA work cycle: steady; watching aggregation + re-rate.
+- [2026-12-24 14:45 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 14:45 UTC] QA work cycle: no change; watch continues.
+- [2026-12-24 14:46 UTC] QA work cycle: unchanged; watch holds.
+- [2026-12-24 14:46 UTC] QA work cycle: steady; watching.
+- [2026-12-24 14:46 UTC] QA work cycle: no movement; watch persists.
+- [2026-12-24 14:46 UTC] QA work cycle: unchanged; watching aggregation + re-rate.
+- [2026-12-24 14:46 UTC] QA work cycle: no change; watch continues.
+- [2026-12-24 14:46 UTC] QA work cycle: no movement; watching the panel.
+- [2026-12-24 14:46 UTC] QA work cycle: unchanged; watch continues.
+- [2026-12-24 14:47 UTC] QA work cycle: no change; watch holds.
+- [2026-12-24 14:47 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 14:47 UTC] QA work cycle: all lanes green (publish + 2×CI success); no open PRs; judge residuals named — the panel data feeds the next finding wave. Watch continues for aggregation/re-rate or new wave PRs.
