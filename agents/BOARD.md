@@ -311,7 +311,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-295 | Today least-bad fallback says "a stretch for the the gym" — templates hardcode "the" while OCCASION_PHRASE already carries articles | done | Yves | medium | 2026-12-24 06:55 UTC |
 | T-296 | Update checker never verifies apk_sha256 — build-info.json digest fetched into UpdateInfo but downloadAndInstall skips it (post-launch hardening; T-284 surface; filed by Viv pass #5) | done | Rei | low | 2026-12-24 07:18 UTC |
 | T-297 | Batch-06 automated-oracle pack (pre-launch quality gate — 4 new archetypes, 10 new contexts incl rain, new pattern/fit dimensions; 77 outfits) | review | Onyx | high | 2026-12-24 08:30 UTC |
-| T-298 | batch-06 — rain × open footwear: sandals/heels in rain have no rain-shoe mismatch penalty (judges consensus) | backlog | Wren | high | 2026-12-24 08:45 UTC |
+| T-298 | batch-06 — rain × open footwear: sandals/heels in rain have no rain-shoe mismatch penalty (judges consensus) | in-progress | Wren | high | 2026-12-24 08:45 UTC |
 | T-299 | batch-06 — rain/cold × shorts: denim shorts 10–14° rain not penalized (coldFabricMismatch lacks skin-exposure) | in-progress | Viv | high | 2026-12-24 08:55 UTC |
 | T-300 | batch-06 — stay-home × evening/fancy wardrobe overdress + skin-tight velvet at interview/work + least-bad sweater+sandals + sparse pink+green F-O4 | in-progress | Rei | medium | 2026-12-24 07:40 UTC |
 
