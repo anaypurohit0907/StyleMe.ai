@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, Image, StyleSheet, TextInput, View } from "react-native";
-import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";
+import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
 import { useFocusEffect, useRouter } from "expo-router";
 import { LAUNDRY_MAX_IDS, type Garment, type GarmentStatus } from "@styleme/schema";
 import { isNeutral } from "@styleme/engine";
@@ -37,7 +37,10 @@ function Tile({ g, index }: { g: Garment; index: number }) {
   return (
     <Animated.View
       style={s.tileWrap}
-      entering={reduce ? undefined : FadeInDown.duration(220).delay(Math.min(index, 8) * 35)}>
+      // T-290: opacity-only entrance — FadeInDown translated tiles upward over
+      // the filter header while animating (tiles appeared to overlap the
+      // filters on first paint).
+      entering={reduce ? undefined : FadeIn.duration(180).delay(Math.min(index, 8) * 30)}>
       <AnimatedPressable
         onPress={() => router.push(`/item/${g.id}`)}
         onPressIn={fb.onPressIn}
@@ -354,7 +357,6 @@ export default function Wardrobe() {
         keyboardShouldPersistTaps="handled"
         initialNumToRender={12}
         windowSize={7}
-        removeClippedSubviews
       />
     </Screen>
   );
