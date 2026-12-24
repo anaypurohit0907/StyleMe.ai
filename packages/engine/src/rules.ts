@@ -34,6 +34,8 @@ export interface RuleCtx {
   prefs: PreferenceVector;
   /** Does the wardrobe contain any neutral item? (relaxes 60-30-10) */
   wardrobeHasNeutral: boolean;
+  /** T-319: true only on the least-bad fallback scoring pass. */
+  leastBad?: boolean;
 }
 
 export type Rule = (items: Garment[], rc: RuleCtx) => RuleScore;
@@ -214,7 +216,7 @@ export const formalityRule: Rule = (items, rc) => {
   // T-097 sparse-wardrobe fix: occasion formality floors/ceilings are strong
   // penalties, not hard candidate rejections — a sparse wardrobe still gets
   // its least-bad outfit ranked down instead of a silent empty screen.
-  const taste = occasionTastePenalty(items, rc.context.occasion, rc.context.weather.tempC);
+  const taste = occasionTastePenalty(items, rc.context.occasion, rc.context.weather.tempC, rc.leastBad);
   score -= taste.penalty;
   const tasteNote = taste.notes.length > 0 ? ` ${taste.notes[0]}.` : "";
 
@@ -1308,6 +1310,7 @@ export function occasionTastePenalty(
   items: Garment[],
   occasion: Occasion,
   tempC?: number,
+  leastBad = false,
 ): { penalty: number; notes: string[] } {
   const notes: string[] = [];
   let penalty = 0;
@@ -1424,6 +1427,22 @@ export function occasionTastePenalty(
       penalty += 3.5;
       pushNote("loud complementary clash for hot errands");
     }
+  }
+  // T-319 F-S4 (Anay row 79): least-bad coherence scorer demotes loud
+  // complementary clashes in fallback rows too — sparse travel 15° pink+green
+  // probe was ranked coherent. Scoped to the least-bad pass only (normal
+  // preferred-pool scoring unchanged: the uniqueness sim showed an
+  // always-on errands penalty narrowed top-1 spread) and to the errands
+  // family (travel/errands); casual/date keep T-231 and sparse fallback
+  // stays non-empty.
+  if (
+    leastBad &&
+    family === "errands" &&
+    !(tempC !== undefined && tempC >= 28) &&
+    hasTasteLoudPair(items, occasion)
+  ) {
+    penalty += 2.0;
+    pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
   }
   if (family === "gym" || family === "beach") {
     for (const g of items) {
