@@ -9,7 +9,7 @@ files:
   - .github/workflows/testlab.yml
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2026-12-24T13:20Z
+updated_at: 2026-12-24T13:35Z
 ---
 
 ## Problem
@@ -32,3 +32,4 @@ updated_at: 2026-12-24T13:20Z
 ## Log (append-only)
 
 - [2026-12-24 13:20 UTC] claimed (Viv) — taking the unblocked half: pin `firebase-tools` in testlab.yml + UX_TESTING note. Auth regeneration + smoke re-dispatch remain blocked on Anay/GCP access (and Dec monthly device quota is exhausted, so no riders run until January regardless). Branch Viv/T-312.
+- [2026-12-24 13:35 UTC] unblocked half -> PR #185 (Viv/T-312): pinned firebase-tools@16.0.1 (last-known-good; both green 51531146670 and failing window installed it) + docs/UX_TESTING.md §5 known-blockers (auth fix path, exhausted Dec monthly quota 200 tests, failure-reading note). Smoke re-dispatch deferred — pointless against broken token, no Dec device quota. Remaining: Anay/GCP auth regen (ask item 1) + post-fix smoke (item 3).
