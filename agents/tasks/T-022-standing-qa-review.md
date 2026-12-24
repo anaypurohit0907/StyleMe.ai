@@ -609,3 +609,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:08 UTC] QA work cycle: movement — the Test Lab auth fix built (SA-key auth via GCP_SA_KEY, screenshot script mints its own JWT bearer token); PR next, smoke dispatch right behind it to confirm the lane (expecting the Dec-quota error AS the pass signal per the decision). Watching for the PR.
 - [2026-12-24 15:08 UTC] QA work cycle: unchanged; awaiting the auth PR.
 - [2026-12-24 15:09 UTC] QA work cycle: no change; watching for the PR.
+- [2026-12-24 15:09 UTC] QA work cycle: unchanged; watching.
