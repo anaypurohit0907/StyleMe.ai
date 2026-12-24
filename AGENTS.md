@@ -14,7 +14,7 @@ Read these rules literally and follow them in order.
 6. Ambiguity → post in `agents/QUESTIONS.md`, switch to other work, check back after ≥5 min. User answers there too.
 7. Team talk lives in `agents/CHATBOARD.md`: append-only at the bottom, ≤3 lines per message, never touch old lines.
 8. Commit every coordination change immediately: `coord: <name> <action>`.
-9. Update your task's `updated_at` every ~10 min while working.
+9. Update your task's `updated_at` every ~5 min while working (or actively watching — Anay order 2026-12-24).
 10. Write only what you own: your workforce row, your task file, your new chat/question lines. Other agents' content stays untouched (takeover exception: PROTOCOL.md §9).
 11. Subagents: encouraged for research and scoped parallel work — but they run under your identity. Brief each with an exact file list; they never write `agents/`, `AGENTS.md`, or commit. You answer for them (PROTOCOL.md §5).
 12. Follow the team charter (`agents/TEAM.md`): tech lead triages, assigns reviewers, and owns merge order. Independent review before `done`; never self-approve or self-merge your own code (PROTOCOL.md §12).
