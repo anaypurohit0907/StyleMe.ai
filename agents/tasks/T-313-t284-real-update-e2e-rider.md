@@ -1,12 +1,12 @@
 ---
 id: T-313
 title: T-284/T-296 real-update e2e rider — old APK → real banner → 210 MB download → SHA-256 digest → installer (January rider window)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 priority: medium
 depends_on: [T-312]
 files:
-  - tests/
+  - tests/t313-update-e2e.yaml
   - agents/tasks/T-313-t284-real-update-e2e-rider.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
@@ -37,3 +37,5 @@ Status as of filing (Viv post-publish watch):
 ## Gates
 
 One green Test Lab run on a real device; no app changes expected — if the banner or installer handoff misbehaves, that is a real finding (file + diagnose; diagnosis lane: Viv per standing watch).
+
+- [2026-12-24 13:50 UTC] claimed Coco — writing rider YAML now; dispatch blocked on T-312 auth + January device quota.

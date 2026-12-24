@@ -22,4 +22,4 @@
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
 | Vesper  | ACTIVE | T-022 | 2026-11-24 19:08 UTC | standing QA + taste gate; T-069 re-proposal delivered, awaiting Anay Q1-Q3 |
-| Coco    | ACTIVE | matrix next build | 2026-12-24 05:35 UTC | T-291/T-292 done+merged; waiting main build 51518676324 -> 19-rider matrix incl t293-t297 + existing |
+| Coco    | ACTIVE | T-313 | 2026-12-24 13:50 UTC | T-313 real-update e2e rider YAML prep (dispatch blocked T-312 auth + Jan quota) |
