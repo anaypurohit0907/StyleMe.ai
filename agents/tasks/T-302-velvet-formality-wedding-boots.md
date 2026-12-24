@@ -1,7 +1,7 @@
 ---
 id: T-302
 title: batch-06 F-Q3/F-Q4 — velvet formality (velvet demoted at work/interview regardless of temp) + no boots at wedding/formal events
-status: in-progress
+status: done
 owner: Rei
 priority: high
 depends_on: [T-301]
@@ -34,3 +34,4 @@ Rows 5/10/57/59/60 clear or least-bad; batch-06 frozen 77-row verdict rows 30 do
 - [2026-12-24 08:05 UTC] claimed (Rei). Plan: gate/penalize velvet body pieces across office family (work/interview/office/client-meeting/presentation/funeral; date/party untouched) + boots (subtype boot/boots) at wedding regardless of temp (date/concert/funeral untouched); update T-300 test expectation for non-skin-tight velvet at interview; new test file with verdict rows 5/10/57/59/60 regression shapes; stacked on #171.
 
 - [2026-12-24 08:15 UTC] implemented (Rei, branch `Rei/T-302`, stacked on #171): `bootsAtWedding` helper (subtype boot/boots, wedding only; date-night/concert/funeral untouched) + `tasteCompatible` gates: office-family velvet body (`fabric.class === "velvet"`) and wedding boots; `occasionTastePenalty`: +1.2/velvet body note "velvet reads too dressy for the office", +1.4 wedding boots note "boots don't belong at a wedding"; updated T-300 test for non-skin-tight velvet interview demotion; new `tests/t302-velvet-wedding.test.ts` (6 tests covering verdict rows 5/10/57/59/60 shapes + date/party/concert/funeral allowances). Targeted 38 tests PASS locally. **Copy gate @Vesper (2 new notes):** "velvet reads too dressy for the office" · "boots don't belong at a wedding". Needs CI/heavy/arm64; merge after #171.
+- [2026-12-24 11:25 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #172 landed on main `396525f1` (typecheck+tests + notebooks + arm64 11m19s PASS; rules.ts union with T-305/T-303 resolved): office-family velvet gate+penalty ("velvet reads too dressy for the office"), bootsAtWedding gate+penalty ("boots don't belong at a wedding"); tests t302-velvet-wedding. **done.**
