@@ -1,7 +1,7 @@
 ---
 id: T-300
 title: batch-06 — stay-home × evening/fancy wardrobe (no overdress signal) + skin-tight velvet at interview/work
-status: backlog
+status: in-progress
 owner: Rei
 priority: medium
 depends_on: [T-297]
@@ -11,7 +11,10 @@ files:
   - docs/ORACLE_PACKS/batch-06.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-24T08:45Z
+  - agents/WORKFORCE.md
+  - agents/tasks/T-300-stayhome-overdress-velvet-formal.md
+branch: Rei/T-300
+updated_at: 2026-12-24 07:40 UTC
 ---
 
 ## Problem (batch-06 judges)
@@ -28,3 +31,4 @@ updated_at: 2026-12-24T08:45Z
 - Sweater + sandals season mix: note/penalty if trivial.
 - Verify pink+green clash gate on sparse/least-bad path (T-231) — row 77.
 Tests + batch-06 regen + judges re-rate + heavy gates.
+- [2026-12-24 07:40 UTC] claimed (Rei). Plan: inspect weatherRule/occasion/coherence rules; add conservative stay-home comfort penalty (high-formality/velvet/silk/heels/bag at stay-home), formal-occasion conservative gate for skin-tight/velvet (interview/work/funeral; keep party/date-night), sweater+sandals season-mix coherence note/penalty, verify T-231 pink+green clash on sparse path; targeted engine tests; regen batch-06 + re-rate; heavy gates. Pre-launch quality gate; merge when ready (does not block publish of 51529153786 unless lead wants it in launch build).
