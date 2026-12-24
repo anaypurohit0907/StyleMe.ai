@@ -1118,6 +1118,45 @@ function bootsAtWedding(items: Garment[], occasion: Occasion): boolean {
   return /\bboots?$/.test(sub);
 }
 
+/** T-316 F-S1: funeral — bright body colors read wrong at a funeral even
+ * under a black blazer (Anay rows 65/66: pink chiffon / green floral silk).
+ * Muted/dark neutrals (black/white/grey/navy/brown/cream/tan/blue) stay OK. */
+const FUNERAL_BRIGHT_COLORS: ReadonlySet<ColorName> = new Set<ColorName>([
+  "pink",
+  "green",
+  "red",
+  "orange",
+  "yellow",
+  "purple",
+  "teal",
+]);
+
+function funeralBrightOrFloral(items: Garment[]): boolean {
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  return body.some(
+    (g) =>
+      g.attrs.colors.some((c) => FUNERAL_BRIGHT_COLORS.has(c)) ||
+      g.attrs.pattern === "floral",
+  );
+}
+
+/** T-316 F-S1: open-toe sandals don't belong at a funeral; closed heels,
+ * boots, flats stay allowed (Anay row 66 tan sandals; black heels in row 65
+ * are not the miss). */
+function funeralSandals(items: Garment[]): boolean {
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  if (!shoes) return false;
+  const sub = (shoes.attrs.subtype ?? "").trim().toLowerCase();
+  return sub === "sandals" || sub === "sandal";
+}
+
+function funeralMismatch(items: Garment[], occasion: Occasion): boolean {
+  if (occasion !== "funeral") return false;
+  return funeralBrightOrFloral(items) || funeralSandals(items);
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -1147,6 +1186,8 @@ export function tasteCompatible(
   if (family === "office" && body.some((g) => g.attrs.fabric?.class === "velvet")) return false;
   // T-302 F-Q4 (Anay batch-06 10): no boots at a wedding, any temperature.
   if (bootsAtWedding(items, occasion)) return false;
+  // T-316 F-S1: funeral — bright/floral body or sandals is not a clean pick.
+  if (funeralMismatch(items, occasion)) return false;
   // T-246 F-O6: sneakers under a dressy body at office/errands route to the
   // least-bad pool (honest mismatch line) instead of a clean top-3 pick.
   if (sneakerDressyMismatch(items, occasion)) return false;
@@ -1271,6 +1312,18 @@ export function occasionTastePenalty(
   if (bootsAtWedding(items, occasion)) {
     penalty += 1.4;
     pushNote("boots don't belong at a wedding");
+  }
+  // T-316 F-S1: funeral — bright/floral body and sandals rank down in the
+  // least-bad pool with honest notes.
+  if (occasion === "funeral") {
+    if (funeralBrightOrFloral(items)) {
+      penalty += 2.4;
+      pushNote("too bright for a funeral");
+    }
+    if (funeralSandals(items)) {
+      penalty += 1.4;
+      pushNote("sandals don't belong at a funeral");
+    }
   }
   if (family === "office") {
     // T-300: skin-tight body pieces read too bold for conservative office/
