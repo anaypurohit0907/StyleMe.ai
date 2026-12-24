@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T16:47Z
-updated_at: 2026-12-24T16:47Z
+updated_at: 2026-12-24T16:52Z
+updated_at: 2026-12-24T16:52Z
 ---
 
 ## Goal
@@ -988,3 +988,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 16:37 UTC] QA work cycle: no movement; batch-09 pack not yet in ORACLE_PACKS (T-326 generating); Q-019 sole open question. Watching.
 - [2026-12-24 16:42 UTC] QA work cycle: release assets verified intact post-body-edit (APK 210MB, sha matches PUBLISHED.md); batch-09 generator ~22min in, no commits yet; Q-019 nudge posted by Viv with exact gcloud line. Watching.
 - [2026-12-24 16:47 UTC] Substantive cycle: batch-09.md pack verified for Anay's rate — blind (no expected-answer leakage), 81 rows, 4 new wardrobes × 10 new contexts, least-bad rubric marks present, regression half separate and green (65/65, batch-07 145 unchanged). Rotation compliant. CI 51627943381 in progress on Coco's pack commit. Watching it to green.
+- [2026-12-24 16:52 UTC] QA work cycle: batch-09 CI green (51627943381). WATCH ITEM for Anay's rate: row 76 (concert sparse probe) pink+green least-bad persists — T-325 loud-pair demotion is photoshoot-scoped + concert=party exception leaves concert uncovered. If Anay flags it, next-wave fix family = loud-pair demotion scope (engine rule, T-103 constraints). No pre-emptive patch — loop waits on the oracle. Judges rating blind.
