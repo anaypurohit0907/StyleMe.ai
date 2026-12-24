@@ -38,3 +38,4 @@ Batch-08 (64 rows): **7 thumbs-down / 8 borderline (11%)** — thumbs-down rows 
 
 Held up: Workwear Capsule, Pastel Spring, Active Day clean across 10 new contexts. Wave owner: Marlow (assign/claim sub-tasks). Gates: additive rules + tests, Vesper copy gates on new notes, regen batch-08/regen-v2 rows clear/least-bad, uniqueness/fuzz green, CI+arm64, merge by Dec 27.
 
+- [2026-12-24 15:35 UTC] copy gate (Vesper, on T-324 PR #194): **APPROVE** — 'too casual for a presentation' / 'too casual for a client meeting' extend the occasion-note family exactly ('too sloppy for a date' precedent); scoping proven (work/interview untouched, Anay-rated regen rows preserved, 6 tests + regen check). Gate CLEARED — merge on CI green.
