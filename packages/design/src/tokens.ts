@@ -62,8 +62,10 @@ export type ThemeColors = {
   isDark: boolean;
   accent: string;
   accentSoft: string;
-  /** Text/icon color on accent- and bad-filled surfaces — white in both themes. */
+  /** Text/icon color on accent-filled surfaces (toggles, radio dots). */
   onAccent: string;
+  /** Text/icon color on danger (bad) fills — per-theme so buttons hit 4.5:1. */
+  onBad: string;
   /** Primary action fill: rust in light, restrained ink in dark. */
   actionBg: string;
   /** Text/icon on the primary action fill. */
@@ -90,6 +92,7 @@ export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin
     accent: "#B4552D",
     accentSoft: "#F3E2D7",
     onAccent: "#FFFFFF",
+    onBad: "#FFFFFF",
     actionBg: "#B4552D",
     onAction: "#FFFFFF",
     ok: "#3E7C4F",
@@ -114,6 +117,7 @@ export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin
     accent: "#E8B04B",
     accentSoft: "#3A2E18",
     onAccent: "#1A1408",
+    onBad: "#1A1408",
     actionBg: "#E8B04B",
     onAction: "#1A1408",
     ok: "#6FBF7F",
@@ -134,9 +138,10 @@ export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin
     chrome: "rgba(28,28,26,0.72)",
     chromeBorder: "rgba(46,46,43,0.72)",
     isDark: true,
-    accent: "#B4552D",
-    accentSoft: "#F3E2D7",
+    accent: "#D2754A",
+    accentSoft: "#382218",
     onAccent: "#FFFFFF",
+    onBad: "#FFFFFF",
     actionBg: "#262624",
     onAction: "#F2F0EB",
     ok: "#3E7C4F",
@@ -160,6 +165,7 @@ export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin
     accent: "#E8B04B",
     accentSoft: "#3A2E18",
     onAccent: "#1A1408",
+    onBad: "#1A1408",
     actionBg: "#E8B04B",
     onAction: "#1A1408",
     ok: "#6FBF7F",
@@ -183,6 +189,7 @@ export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin
     accent: "#CBA6F7",
     accentSoft: "#3A2D52",
     onAccent: "#1E1E2E",
+    onBad: "#1E1E2E",
     actionBg: "#CBA6F7",
     onAction: "#1E1E2E",
     ok: "#A6E3A1",
@@ -206,6 +213,7 @@ export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin
     accent: "#FABD2F",
     accentSoft: "#4A3F1F",
     onAccent: "#282828",
+    onBad: "#141414",
     actionBg: "#FABD2F",
     onAction: "#282828",
     ok: "#B8BB26",
@@ -229,6 +237,7 @@ export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin
     accent: "#7AA2F7",
     accentSoft: "#26335A",
     onAccent: "#1A1B26",
+    onBad: "#1A1B26",
     actionBg: "#7AA2F7",
     onAction: "#1A1B26",
     ok: "#9ECE6A",
@@ -252,6 +261,7 @@ export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin
     accent: "#88C0D0",
     accentSoft: "#2F434C",
     onAccent: "#2E3440",
+    onBad: "#0F0F0F",
     actionBg: "#88C0D0",
     onAction: "#2E3440",
     ok: "#A3BE8C",
@@ -297,9 +307,10 @@ export const themeVariants: readonly ThemeVariant[] = [
       chrome: "rgba(33,27,22,0.72)",
       chromeBorder: "rgba(58,49,40,0.72)",
       isDark: true,
-      accent: "#C4713B",
-      accentSoft: "#F3E2D7",
+      accent: "#D58650",
+      accentSoft: "#3A2A1E",
       onAccent: "#FFFFFF",
+      onBad: "#FFFFFF",
       actionBg: "#2C241D",
       onAction: "#F3EAE0",
       ok: "#3E7C4F",
@@ -323,9 +334,10 @@ export const themeVariants: readonly ThemeVariant[] = [
       chrome: "rgba(26,32,41,0.72)",
       chromeBorder: "rgba(44,54,68,0.72)",
       isDark: true,
-      accent: "#5E9C96",
-      accentSoft: "#DCE9E7",
+      accent: "#6FB3AD",
+      accentSoft: "#1E3033",
       onAccent: "#FFFFFF",
+      onBad: "#FFFFFF",
       actionBg: "#242C38",
       onAction: "#E9F0F7",
       ok: "#3E7C4F",
@@ -352,6 +364,7 @@ export const themeVariants: readonly ThemeVariant[] = [
       accent: "#A64B2A",
       accentSoft: "#EFD9CC",
       onAccent: "#FFFFFF",
+      onBad: "#FFFFFF",
       actionBg: "#A64B2A",
       onAction: "#FFFFFF",
       ok: "#3E7C4F",
@@ -375,9 +388,10 @@ export const themeVariants: readonly ThemeVariant[] = [
       chrome: "rgba(14,14,14,0.72)",
       chromeBorder: "rgba(61,61,61,0.72)",
       isDark: true,
-      accent: "#E06A33",
-      accentSoft: "#F3E2D7",
+      accent: "#F0783F",
+      accentSoft: "#33241C",
       onAccent: "#FFFFFF",
+      onBad: "#000000",
       // Inverted action: the loudest surface in the scheme.
       actionBg: "#FFFFFF",
       onAction: "#000000",
