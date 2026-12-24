@@ -328,3 +328,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-311 | publish.yml does not sync apk-latest release body Build line (manual sync went stale twice) | done | Rei | low | 2026-12-24 10:10 UTC |
 | T-312 | Test Lab lane dead — FIREBASE_TOKEN sees no project; fix secret/service-account + pin firebase-tools (auth half blocked on Anay/GCP) | blocked | Viv | high | 2026-12-24 13:45 UTC |
 | T-313 | T-284/T-296 real-update e2e rider — old APK → real banner → 210 MB download → SHA-256 digest → installer (January rider window; recipe in task) | backlog | — | medium | 2026-12-24 13:50 UTC |
+| T-314 | Gallery 3+ multi-select queue clobbers open draft — processNextPendingPick self-schedules in finally (T-288 edge) | backlog | — | medium | 2026-12-24 12:30 UTC |
