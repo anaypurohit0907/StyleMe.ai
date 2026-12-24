@@ -1,7 +1,7 @@
 ---
 id: T-314
 title: Gallery multi-select queue clobbers the open draft for 3+ photos — processNextPendingPick self-schedules in finally while review card is still open
-status: in-progress
+status: done
 owner: Rei
 priority: medium
 depends_on: []
@@ -32,3 +32,4 @@ Remove the self-scheduling `finally` block in `processNextPendingPick` (L377-381
 Mobile change → CI typecheck + arm64 green; independent review; no behavior change for single-pick or 2-pick flows. (T-288 original fix stays intact.)
 - [2026-12-24 12:35 UTC] claimed (Rei). Fix: remove `processNextPendingPick` self-scheduling in finally (only resetDraft advances queue on Save/Skip/Retake); verify 3+ picks keep B draft open until user acts. CI/arm64 authoritative.
 - [2026-12-24 12:38 UTC] implemented (Rei, branch `Rei/T-314`): removed the self-scheduling `setTimeout(processNextPendingPick, 120)` block from `processNextPendingPick`'s finally; queue now advances only from `resetDraft()` (Save/Skip/Retake), so with A,B,C the B review card stays open until the user acts, then C starts. Comment documents the T-314 clobber. No copy changes; CI/arm64 verify.
+- [2026-12-24 16:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #186 merged `3fd0790a` (Marlow LGTM; lead diff verified; typecheck+tests+notebooks + arm64 12m22s PASS): removed `processNextPendingPick` self-scheduling finally; queue advances only from `resetDraft()` on Save/Skip/Retake. 3+ gallery picks keep B's review open until user acts. **done.**
