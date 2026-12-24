@@ -829,6 +829,7 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:44 UTC] QA work cycle: no change; watching.
 - [2026-12-24 15:45 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:45 UTC] QA work cycle: no movement; watching.
+<<<<<<< HEAD
 - [2026-12-24 15:45 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:49 UTC] QA work cycle: conflict window resolved in background; wave PRs unchanged at 2/3 green. Watching.
 - [2026-12-24 15:49 UTC] QA work cycle: topology restored (union-merge, 0 markers); process ask posted — detach tools must re-checkout main after build-sha verification or heartbeats re-split. Wave PRs unchanged. Watching.
@@ -839,3 +840,6 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:50 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:50 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:51 UTC] QA work cycle: no change; watching.
+=======
+>>>>>>> 1d24a648 (coord: Vesper work cycle — no movement)
+- [2026-12-24 15:51 UTC] QA work cycle: unchanged; watching.
