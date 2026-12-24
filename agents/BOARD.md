@@ -302,7 +302,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-285 | Nightowl default theme — warm dark, refined accent, rust as option (Anay: the orange is meh, go crazy) — renumbered from Coco T-283 (ID collision with marketing T-283) | done | Onyx | high | 2026-12-23 12:30 UTC |
 | T-286 | QoL — extend pick Undo toast window 6s→12s (t278 AI-latency flake + human UX); rider hint update | done | Rei | medium | 2026-12-23 18:10 UTC |
 | T-287 | Nightowl toast contrast — Toast hardcoded dark bg #141414 on Nightowl #0F0D0A (1.1:1); invert to cream on dark themes + relax t278 toast assertions | done | Onyx | high | 2026-12-23 19:40 UTC |
-| T-288 | CRITICAL — Gallery picker lets you select multiple but only processes one (Anay APK test) | in-progress | Viv | critical | 2026-12-24 05:45 UTC |
+| T-288 | CRITICAL — Gallery picker lets you select multiple but only processes one (Anay APK test) | in-progress | Onyx | critical | 2026-12-24 05:45 UTC |
 | T-289 | CRITICAL — Freehand crop erase doesn't reach border — blue background leaves thick colored border around cutout (Anay APK test) | in-progress | Rei | critical | 2026-12-24 05:50 UTC |
 | T-290 | CRITICAL — Wardrobe items overlap the filter options (z-index/layout; Anay APK test) | in-progress | Onyx | critical | 2026-12-24 05:45 UTC |
 | T-291 | Theme picker missing Nord/Gruvbox/Catppuccin/Tokyo Night/Rust + convert to dropdown (Anay APK test) | in-progress | Coco | high | 2026-12-24 05:45 UTC |
