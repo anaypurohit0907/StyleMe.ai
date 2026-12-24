@@ -342,4 +342,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-325 | F-T4 least-bad loud-pair weight bump (batch-08 row 64 + regen-v2 #81) | done | Yves | high | 2026-12-24 17:25 UTC |
 | T-326 | Batch-09 fresh-exploration pack (Anay rotation 2 fresh + 1 regression; Coco generator) | in-progress | Coco | high | 2026-12-24 17:50 UTC |
 | T-327 | Release notes omit the batch-08 engine wave the live apk-latest build carries | done | Vesper | medium | 2026-12-24 16:25 UTC |
-| T-328 | Tally schema drift — judge_kit.ts old keys vs hand-rolled tally-batch-09 shape | in-progress | Rei | low | 2026-12-24 18:25 UTC |
+| T-328 | Tally schema drift — judge_kit.ts old keys vs hand-rolled tally-batch-09 shape | done | Rei | low | 2026-12-24 18:25 UTC |
