@@ -337,6 +337,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-320 | Batch-08 fresh-exploration pack + batch-06-regen-v2 regression after T-315 wave merges (Anay waiting) | done | Coco | high | 2026-12-24 14:15 UTC |
 | T-321 | Batch-08 findings wave — fresh contexts expose new gaps (preliminary from Marlow 21 down/22 border; final after Anay + judges) | in-progress | Marlow | high | 2026-12-24 14:40 UTC |
 | T-322 | F-T1 rain + light fabrics without outerwear at 15–16° rain (batch-08 rows 48,56,57) | done | Yves | high | 2026-12-24 17:35 UTC |
-| T-323 | F-T2 gym sandals + sun hat (batch-08 row 54) | review | Yves | high | 2026-12-24 17:00 UTC |
+| T-323 | F-T2 gym sandals + sun hat (batch-08 row 54) | done | Yves | high | 2026-12-24 17:00 UTC |
 | T-324 | F-T3 professional-occasion fabric/shoe ceiling (batch-08 rows 43,46) | done | Rei | high | 2026-12-24 15:55 UTC |
 | T-325 | F-T4 least-bad loud-pair weight bump (batch-08 row 64 + regen-v2 #81) | review | Yves | high | 2026-12-24 17:25 UTC |
