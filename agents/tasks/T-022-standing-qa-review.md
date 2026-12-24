@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T13:31Z
+updated_at: 2026-12-24T14:01Z
 ---
 
 ## Goal
@@ -370,3 +370,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 12:31 UTC] QA cycle: update-check lifecycle fix — self-scheduling removed from finally; queue advances only on user action (Save/Skip/Retake) so the A→B review card stays open until acted on; 2-pick unchanged, no copy. At Onyx review. Nothing at my gate.
 - [2026-12-24 13:01 UTC] QA cycle: T-314 done (update-check lifecycle) — next build queues as the live candidate; Q-017/Q-018 with Anay + T-301 re-rate remain the user-gated items. Nothing at my gate.
 - [2026-12-24 13:31 UTC] QA cycle: Test Lab auth path being fixed with an SA key (the FIREBASE_TOKEN project-visibility gap bypassed; key available locally + for CI secrets) — the January-window quota/auth blockers clearing ahead of schedule. Nothing at my gate.
+- [2026-12-24 14:01 UTC] QA cycle: T-299 cold-shorts note gate APPROVE — the 'legs exposed' consequence phrasing honors the no-repetition rule; gate queue empty.
