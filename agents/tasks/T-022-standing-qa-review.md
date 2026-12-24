@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T11:01Z
+updated_at: 2026-12-24T11:31Z
 ---
 
 ## Goal
@@ -365,3 +365,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 10:01 UTC] QA cycle: T-310 note-compaction gate APPROVE — rapid-fire cadence beats the run-on; zero score change + 98 tests verified by author. Gate queue empty.
 - [2026-12-24 10:31 UTC] QA cycle: Maven-blip transient diagnosed again (same onnxruntime-android resolution class; CI itself green on the paired run); rerun requested — the next build carrying the T-310 compaction needs it green. Nothing at my gate.
 - [2026-12-24 11:01 UTC] QA cycle: real-update e2e rider filed for the January window (old APK → banner → download → digest → installer → no-banner relaunch — the full T-284/T-296 loop tested for real); FTL quota exhausted pending Q-017 (Anay); Q-018 + T-301 re-rate open. Nothing at my gate.
+- [2026-12-24 11:31 UTC] QA cycle: numbers dispute resolved with receipts — the '13 rows' confusion was frozen-pack vs regen counting; cleared-check stands on oracle_eval context+descriptor match: batch-06 30/30 downs cleared, borderlines 8/12 (4 residual = T-309). Correction posted on the PR. Honesty maintained on both sides. Nothing at my gate.
