@@ -81,6 +81,15 @@ jobs:
               }, f, indent=2)
           PY
           gh release upload apk-latest "$APK" dist/build-info.json --repo "$GITHUB_REPOSITORY" --clobber
+          # T-311: keep the live release body Build line on the published run id
+          # (manual sync went stale twice). Preserve all body copy; replace run id only.
+          gh release view apk-latest --repo "$GITHUB_REPOSITORY" --json body -q .body > /tmp/release-body.md
+          if grep -qE 'verified run [0-9]+' /tmp/release-body.md; then
+            sed -i -E "s/verified run [0-9]+/verified run $RUN_ID/" /tmp/release-body.md
+          else
+            printf '\n**Build**: verified run %s · sha256 (see docs/PUBLISHED.md)\n' "$RUN_ID" >> /tmp/release-body.md
+          fi
+          gh release edit apk-latest --repo "$GITHUB_REPOSITORY" --notes-file /tmp/release-body.md
 
       - name: Publish to aab-latest release
         env:
@@ -129,9 +138,11 @@ jobs:
             printf '%s\n' "- rollback run id: \`${PREV_RUN:-none}\`"
             printf '%s\n' "- rollback head sha: \`${PREV_SHA:-none}\`"
           } > docs/PUBLISHED.md
+          # T-311: keep the tracked release-page mirror's Build line in sync too.
+          sed -i -E "s/(\*\*Build\*\*: verified run )[0-9]+/\1$RUN_ID/" docs/release-page.md
           git config user.name "styleme-publish-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/PUBLISHED.md
+          git add docs/PUBLISHED.md docs/release-page.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "docs: published state -> run $RUN_ID ($BUILD_SHA)"
           for i in 1 2 3; do
