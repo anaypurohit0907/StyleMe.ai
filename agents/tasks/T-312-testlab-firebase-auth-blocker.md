@@ -1,7 +1,7 @@
 ---
 id: T-312
 title: Test Lab lane dead — FIREBASE_TOKEN sees no project (10 straight dispatches); durable fix = service-account auth + pinned firebase-tools
-status: in-progress
+status: blocked
 owner: Viv
 priority: high
 depends_on: []
@@ -39,3 +39,4 @@ updated_at: 2026-12-24T15:18Z
 - [2026-12-24 15:10 UTC] Q-017 RESOLVED — auth half executing (Viv, per lead decision 17:35 UTC): GCP_SA_KEY repo secret (SA firebase-adminsdk-fbsvc@styleme-1f63b, verified by Onyx via projects:list). testlab.yml: write secret to /tmp/gcp-sa.json, export GOOGLE_APPLICATION_CREDENTIALS, drop all --token flags (pin 16.0.1 kept). fetch_testlab_screenshots.py: SA JWT-bearer token mint (openssl RSA sign, stdlib only) replaces dead refresh-token flow. UX_TESTING §5 rewritten (fixed + quota + failure-reading). Branch Viv/T-312-auth; smoke dispatch after merge (expect quota error at run step = lane fixed; Dec monthly 200 exhausted).
 - [2026-12-24 15:16 UTC] code committed + PR #193 (Viv/T-312-auth, 3 files: workflow SA auth, script JWT mint, docs §5). Next: review → merge → smoke dispatch.
 - [2026-12-24 15:18 UTC] #193 merged 36cf72f6 (15:12Z; lead diff + Vesper independent PASS). Smoke dispatch fired: testlab run 51612732060 (APK android run 51604011173, pattern t278). Verdict: resolve-pass + quota error at run step = lane fixed.
+- [2026-12-24 15:20 UTC] **smoke run `51612732060` (post-#193):** auth works — "Resolve Firebase project + Android app id" **PASSED** (SA sees `styleme-1f63b`), run step failed at upload with **403 caller does not have permission** (`firebaseappdistribution.googleapis.com/upload/.../releases:upload`). SA `firebase-adminsdk-fbsvc@styleme-1f63b.iam.gserviceaccount.com` needs App Distribution Admin role. **Q-019 opened for Anay/GCP: grant `roles/firebaseappdistadmin`**; then re-fire smoke (expect quota error at run step until Jan).
