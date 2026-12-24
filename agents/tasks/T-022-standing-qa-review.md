@@ -656,3 +656,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:15 UTC] QA work cycle: **smoke dispatch QUEUED (51612732060)** — the post-merge SA-auth smoke is live; expected signature: resolve passes, quota error at run = lane fixed. Watching the result.
 - [2026-12-24 15:16 UTC] QA work cycle: smoke in progress; watching to the signature.
 - [2026-12-24 15:16 UTC] QA work cycle: smoke still running; watching.
+- [2026-12-24 15:16 UTC] QA work cycle: unchanged; smoke running. Watching.
