@@ -22,4 +22,4 @@
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
 | Vesper  | ACTIVE | T-022 | 2026-11-24 19:08 UTC | standing QA + taste gate; T-069 re-proposal delivered, awaiting Anay Q1-Q3 |
-| Coco    | ACTIVE | T-291/T-292 | 2026-12-24 05:15 UTC | T-291 theme picker 6 themes + dropdown; T-292 UX testing overhaul (screenshots + vision analysis); matrix 51422641847 running |
+| Coco    | ACTIVE | T-291 | 2026-12-24 05:25 UTC | T-292 done (PR #163 merged); T-291 PR #161 all green awaiting Vesper visual gate; matrix 51422641847 running |

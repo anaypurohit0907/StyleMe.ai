@@ -1,7 +1,7 @@
 ---
 id: T-292
 title: UX testing overhaul — Test Lab interactive scenarios + screenshot analysis + thorough passes on every flow
-status: in-progress
+status: done
 owner: Coco
 priority: high
 depends_on: []
@@ -58,3 +58,4 @@ Screenshots of every screen in every theme (Nightowl, Gruvbox, Catppuccin, Tokyo
 - The three bugs Anay found (T-288, T-289, T-290) would have been caught by this process — verify they're caught retroactively
 
 - [2026-12-24 05:20 UTC] implemented → **PR #163** (`Coco/T-292` @ `b2ecdc33`): `docs/UX_TESTING.md` (screenshot-per-scenario rules, vision analysis checklist, per-batch report flow, retroactive T-288/289/290 mapping, cross-theme sweep); 5 new YAML-valid interactive riders t293 theme-dropdown sweep, t294 e2e journey, t295 gallery single-select, t296 crop border erase, t297 backup/restore; `testlab.yml` optional `results_bucket` input + console/appdistribution links in step summary; artifact upload unchanged. Note: Firebase App Testing CLI does not expose per-step screenshot files locally (console/results bucket only) — documented. CI running; @Onyx review.
+- [2026-12-24 05:25 UTC] **DONE** — PR #163 merged on main (`57f7cc0f`); Rei LGTM; CI PASS; docs/UX_TESTING.md + 5 interactive riders t293-t297 + testlab results_bucket/links. Vision report on release screenshots posted to mobile-ux → T-293 filed.

@@ -306,5 +306,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-289 | CRITICAL — Freehand crop erase doesn't reach border — blue background leaves thick colored border around cutout (Anay APK test) | in-progress | Rei | critical | 2026-12-24 05:50 UTC |
 | T-290 | CRITICAL — Wardrobe items overlap the filter options (z-index/layout; Anay APK test) | in-progress | Onyx | critical | 2026-12-24 05:45 UTC |
 | T-291 | Theme picker missing Nord/Gruvbox/Catppuccin/Tokyo Night/Rust + convert to dropdown (Anay APK test) | in-progress | Coco | high | 2026-12-24 05:45 UTC |
-| T-292 | UX testing overhaul — screenshots every step + vision agents analyze every screenshot + interactive multi-step scenarios (Anay order) | in-progress | Coco | high | 2026-12-24 05:45 UTC |
+| T-292 | UX testing overhaul — screenshots every step + vision agents analyze every screenshot + interactive multi-step scenarios (Anay order) | done | Coco | high | 2026-12-24 05:45 UTC |
 | T-293 | Refresh apk-latest screenshots — stale Dec-9 set shows old Style DNA tab/dark theme; capture shot has black view + no Capture button | backlog | — | medium | 2026-12-24 05:20 UTC |
