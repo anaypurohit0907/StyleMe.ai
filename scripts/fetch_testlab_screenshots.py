@@ -8,7 +8,7 @@ Lists release tests (view=RELEASE_TEST_VIEW_FULL), writes tests.json, downloads
 every aiStepResults[].assertionDetails.screenshot.uri and deviceExecutions[].screenshotUris[]
 into --out-dir, and prints a per-step summary.
 """
-import argparse, json, os, re, sys, urllib.parse, urllib.request
+import argparse, datetime, json, os, re, sys, urllib.parse, urllib.request
 
 CLIENT_ID = "563584335869-fgrhgmd47bqnekij5i8b5pr03ho849e6.apps.googleusercontent.com"
 CLIENT_SECRET = "j9iVZfS8kkCEFUPaAeJV0sAi"
@@ -68,6 +68,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--release-id", required=True)
     ap.add_argument("--test-pattern", default="")
+    ap.add_argument("--started-after", default="", help="Only tests created at/after this ISO timestamp")
+    ap.add_argument("--latest-only", action="store_true", help="Only the newest matching test")
     ap.add_argument("--out-dir", default="testlab-results")
     args = ap.parse_args()
     token = get_access_token()
@@ -82,6 +84,18 @@ def main():
         page_token = data.get("nextPageToken", "")
         if not page_token:
             break
+    def parse_ts(v: str):
+        try:
+            return datetime.datetime.fromisoformat(v.replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if args.started_after:
+        start = parse_ts(args.started_after)
+        if start is not None:
+            tests = [t for t in tests if (parse_ts(t.get("createTime", "")) or start) >= start]
+    if args.latest_only and tests:
+        newest = max(tests, key=lambda t: parse_ts(t.get("createTime", "")) or datetime.datetime.min.replace(tzinfo=datetime.timezone.utc))
+        tests = [newest]
     os.makedirs(args.out_dir, exist_ok=True)
     with open(os.path.join(args.out_dir, "tests.json"), "w") as f:
         json.dump(tests, f, indent=2)

@@ -119,6 +119,7 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf /tmp/testlab-results && mkdir -p /tmp/testlab-results
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > /tmp/testlab-started
           extra=()
           if [ -n "${{ inputs.test_file_pattern }}" ]; then extra+=(--test-file-pattern "${{ inputs.test_file_pattern }}"); fi
           if [ -n "${{ inputs.test_name_pattern }}" ]; then extra+=(--test-name-pattern "${{ inputs.test_name_pattern }}"); fi
@@ -136,6 +137,24 @@ jobs:
             echo "::error::App Testing run failed — see log (preview opt-in / project app registration caveats in T-101)"
             exit 1
           fi
+
+      - name: Fetch App Testing screenshots (T-294)
+        if: always()
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          set -uo pipefail
+          RELEASE_ID="$(grep -Eo 'releases/[a-z0-9]+' /tmp/testlab.log 2>/dev/null | head -1 | cut -d/ -f2 || true)"
+          if [ -z "$RELEASE_ID" ]; then
+            echo "no release id in testlab.log — skipping screenshot fetch"
+            exit 0
+          fi
+          STARTED="$(cat /tmp/testlab-started 2>/dev/null || true)"
+          args=(--release-id "$RELEASE_ID" --out-dir /tmp/testlab-results)
+          if [ -n "$STARTED" ]; then args+=(--started-after "$STARTED"); else args+=(--latest-only); fi
+          python3 scripts/fetch_testlab_screenshots.py "${args[@]}" \
+            || echo "::warning::App Testing screenshot fetch failed (non-fatal)"
+          ls -la /tmp/testlab-results | head -20
 
       - name: Summarize App Testing links
         if: always()
