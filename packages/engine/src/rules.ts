@@ -509,6 +509,48 @@ export function coldFabricMismatch(items: Garment[], tempC?: number): number {
   return n;
 }
 
+/**
+ * T-305 (batch-06 F-Q1): rain × delicate fabrics — confident velvet/silk
+ * body pieces get ruined in rain (Anay rows 66–68: double velvet/silk at
+ * 10° rain). Counts raw pieces; weatherRule applies the weight/cap and
+ * tasteCompatible routes to the least-bad pool with the honest note.
+ */
+const RAIN_DELICATE_FABRICS: ReadonlySet<FabricClass> = new Set<FabricClass>([
+  "velvet",
+  "silk",
+]);
+export function rainFabricMismatch(items: Garment[], isRaining: boolean): number {
+  if (!isRaining) return 0;
+  let n = 0;
+  for (const g of items) {
+    if (g.attrs.slot !== "top" && g.attrs.slot !== "bottom" && g.attrs.slot !== "dress") continue;
+    const f = g.attrs.fabric;
+    if (!f || f.confidence < FABRIC_WEIGHT_MIN_CONF) continue;
+    if (!RAIN_DELICATE_FABRICS.has(f.class)) continue;
+    n++;
+  }
+  return n;
+}
+
+/**
+ * T-305 (batch-06 F-Q1): canvas sneakers in rain — fabric sneakers soak
+ * (Anay rows 13/14/35/46/51 where leather boots were available). Confident
+ * canvas on sneakers/running shoes only; leather/waterproof shoes and
+ * legacy fabric-less sneakers no-op (sparse row 77 probe unaffected).
+ */
+export function rainCanvasSneakerMismatch(items: Garment[], isRaining: boolean): boolean {
+  if (!isRaining) return false;
+  for (const g of items) {
+    if (g.attrs.slot !== "shoes") continue;
+    const subtype = (g.attrs.subtype ?? "").toLowerCase();
+    if (subtype !== "sneakers" && subtype !== "running shoes") continue;
+    const f = g.attrs.fabric;
+    if (!f || f.confidence < FABRIC_WEIGHT_MIN_CONF) continue;
+    if (f.class === "canvas") return true;
+  }
+  return false;
+}
+
 /** Effective thermal weight: confident fabric read wins over the prompt axis. */
 function effectiveMaterial(g: Garment): Garment["attrs"]["material"] {
   const f = g.attrs.fabric;
@@ -682,6 +724,17 @@ export const weatherRule: Rule = (items, rc) => {
     s -= 1.2;
     notes.push("a sweater with sandals mixes seasons");
   }
+  }
+
+  // T-305 (batch-06 F-Q1): rain × delicate fabrics + canvas sneakers.
+  const rainFabric = rainFabricMismatch(items, isRaining);
+  if (rainFabric > 0) {
+    s -= Math.min(0.9, 0.45 * rainFabric);
+    notes.push("velvet and silk don't belong in the rain");
+  }
+  if (rainCanvasSneakerMismatch(items, isRaining)) {
+    s -= 0.6;
+    notes.push("canvas sneakers soak in the rain");
   }
 
   return { score: s, text: reasonSentence(notes, "Dressed for the weather.") };
@@ -992,7 +1045,7 @@ export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
   tempC?: number,
-  isRaining?: boolean,
+  isRaining = false,
 ): boolean {
   const body = items.filter(
     (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
@@ -1022,6 +1075,10 @@ export function tasteCompatible(
   if (heatFabricMismatch(items, tempC) > 0) return false;
   if (coldFabricMismatch(items, tempC) > 0) return false;
   if (rainShoeMismatch(items, isRaining === true, tempC) > 0.3) return false;
+  // T-305 (batch-06 F-Q1): rain × velvet/silk body + canvas sneakers are not
+  // clean preferred picks; sparse wardrobes fall back to least-bad honestly.
+  if (rainFabricMismatch(items, isRaining) > 0) return false;
+  if (rainCanvasSneakerMismatch(items, isRaining)) return false;
   // T-229 F-P5 (batch-05 #13): navy+black dark core with a third dark neutral
   // (brown belt) and no white/cream contrast is not a clean preferred pick.
   if (navyBlackMismatch(items)) return false;
