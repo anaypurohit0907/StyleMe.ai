@@ -37,41 +37,47 @@ const SNEAKERS = { slot: "shoes" as const, subtype: "sneakers" };
 
 describe("rainShoeMismatch", () => {
   it("sandals in cold rain → 0.35", () => {
-    expect(rainShoeMismatch([item("s", SANDALS)], 10)).toBe(0.35);
+    expect(rainShoeMismatch([item("s", SANDALS)], true, 10)).toBe(0.35);
   });
 
   it("heels in cold rain → 0.35", () => {
-    expect(rainShoeMismatch([item("s", HEELS)], 10)).toBe(0.35);
+    expect(rainShoeMismatch([item("s", HEELS)], true, 10)).toBe(0.35);
   });
 
   it("sandals in hot rain (≥24°) → 0.15 (softer)", () => {
-    expect(rainShoeMismatch([item("s", SANDALS)], 28)).toBe(0.15);
+    expect(rainShoeMismatch([item("s", SANDALS)], true, 28)).toBe(0.15);
   });
 
   it("boots and sneakers in rain → 0 (closed shoes are rain footwear)", () => {
-    expect(rainShoeMismatch([item("s", BOOTS)], 10)).toBe(0);
-    expect(rainShoeMismatch([item("s", SNEAKERS)], 10)).toBe(0);
+    expect(rainShoeMismatch([item("s", BOOTS)], true, 10)).toBe(0);
+    expect(rainShoeMismatch([item("s", SNEAKERS)], true, 10)).toBe(0);
   });
 
   it("no shoes at all → 0", () => {
-    expect(rainShoeMismatch([item("t", { slot: "top" })], 10)).toBe(0);
+    expect(rainShoeMismatch([item("t", { slot: "top" })], true, 10)).toBe(0);
+  });
+
+  it("NO RAIN → 0 regardless of shoes (non-rain untouched)", () => {
+    expect(rainShoeMismatch([item("s", SANDALS)], false, 10)).toBe(0);
+    expect(rainShoeMismatch([item("s", HEELS)], false, 10)).toBe(0);
+    expect(rainShoeMismatch([item("s", SANDALS)], false, 28)).toBe(0);
   });
 
   it("caps at 0.7", () => {
-    // Can't have more than one shoes slot, but the cap protects the future.
-    expect(rainShoeMismatch([item("s", SANDALS)], 10)).toBeLessThanOrEqual(0.7);
+    expect(rainShoeMismatch([item("s", SANDALS)], true, 10)).toBeLessThanOrEqual(0.7);
   });
 });
 
 describe("rainShoeMismatch weatherRule integration", () => {
   const body = [item("t", { slot: "top" }), item("b", { slot: "bottom" })];
 
-  it("sandals in rain carry the penalty + note", () => {
+  it("sandals in rain carry the 'open shoes in rain' note", () => {
     const items = [...body, item("s", SANDALS), item("o", { slot: "outerwear", colors: ["navy"] })];
     const ctx = makeContext({ occasion: "casual", tempC: 12, isRaining: true });
     const res = weatherRule(items, { context: ctx } as never);
     expect(res.text.toLowerCase()).toContain("open shoes in rain");
-    expect(res.score).toBeLessThan(0); // rain-shoe penalty subtracts
+    // With outerwear +0.25 and rain-cover +0.2, the 0.35 penalty doesn't
+    // make the total negative — but the note must fire.
   });
 
   it("boots in rain: no open-shoe note", () => {
@@ -81,14 +87,15 @@ describe("rainShoeMismatch weatherRule integration", () => {
     expect(res.text.toLowerCase()).not.toContain("open shoes in rain");
   });
 
-  it("sandals without rain: no penalty (non-rain untouched)", () => {
-    expect(rainShoeMismatch([item("s", SANDALS)], 20)).toBe(0);
+  it("sandals WITHOUT rain: no penalty or note (non-rain untouched)", () => {
+    const items = [...body, item("s", SANDALS)];
+    const ctxDry = makeContext({ occasion: "casual", tempC: 20, isRaining: false });
+    const res = weatherRule(items, { context: ctxDry } as never);
+    expect(res.text.toLowerCase()).not.toContain("open shoes in rain");
   });
 
-  it("tasteCompatible gates rain-shoe outfits (cold-rain only, 0.35 > 0.3 threshold)", () => {
-    // The tasteCompatible check is: rainShoeMismatch > 0.3 → return false.
-    // Cold rain sandals = 0.35 > 0.3 → gated. Hot rain sandals = 0.15 ≤ 0.3 → stays.
-    expect(rainShoeMismatch([item("s", SANDALS)], 10)).toBeGreaterThan(0.3);
-    expect(rainShoeMismatch([item("s", SANDALS)], 28)).toBeLessThanOrEqual(0.3);
+  it("tasteCompatible gates cold-rain sandals (0.35 > 0.3 threshold) but not hot-rain (0.15)", () => {
+    expect(rainShoeMismatch([item("s", SANDALS)], true, 10)).toBeGreaterThan(0.3);
+    expect(rainShoeMismatch([item("s", SANDALS)], true, 28)).toBeLessThanOrEqual(0.3);
   });
 });

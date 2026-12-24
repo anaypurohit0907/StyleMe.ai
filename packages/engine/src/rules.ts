@@ -364,7 +364,8 @@ export const statementRule: Rule = (items, rc) => {
  * in a warm drizzle are less wrong than heels in a cold downpour).
  * Boots, sneakers, and other closed shoes are fine.
  */
-export function rainShoeMismatch(items: Garment[], tempC?: number): number {
+export function rainShoeMismatch(items: Garment[], isRaining: boolean, tempC?: number): number {
+  if (!isRaining) return 0;
   let n = 0;
   let hasOpen = false;
   for (const g of items) {
@@ -670,7 +671,7 @@ export const weatherRule: Rule = (items, rc) => {
   // T-298: rain × open footwear — sandals and heels in rain have no
   // weather-appropriate shoe. Boots and closed shoes are the rain footwear.
   // Softer at ≥24° (hot-rain sandals are less wrong than cold-rain heels).
-  const rainShoes = rainShoeMismatch(items, tempC);
+  const rainShoes = rainShoeMismatch(items, isRaining, tempC);
   if (rainShoes > 0) {
     s -= rainShoes;
     notes.push("open shoes in rain");
@@ -972,7 +973,7 @@ export function tasteCompatible(
   // it honestly (F-B2: coherent winter layers = wardrobe gap, not clean pick).
   if (heatFabricMismatch(items, tempC) > 0) return false;
   if (coldFabricMismatch(items, tempC) > 0) return false;
-  if (rainShoeMismatch(items, tempC) > 0.3) return false;
+  if (rainShoeMismatch(items, isRaining === true, tempC) > 0.3) return false;
   // T-229 F-P5 (batch-05 #13): navy+black dark core with a third dark neutral
   // (brown belt) and no white/cream contrast is not a clean preferred pick.
   if (navyBlackMismatch(items)) return false;
