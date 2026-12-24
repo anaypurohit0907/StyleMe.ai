@@ -326,3 +326,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-309 | batch-06 residual borderline — work 24° knit sweater + wool bottom still clean (4 rows; decide after Anay re-rate) | backlog | — | low | 2026-12-24 09:15 UTC |
 | T-310 | weatherRule rain notes repeat "rain" up to 4× in one reason sentence when stacked (no dedup; copy-only, zero score change) | review | Yves | low | 2026-12-24 13:35 UTC |
 | T-311 | publish.yml does not sync apk-latest release body Build line (manual sync went stale twice) | done | Rei | low | 2026-12-24 10:10 UTC |
+| T-312 | Test Lab lane dead — FIREBASE_TOKEN sees no project; fix secret/service-account + pin firebase-tools (blocked on Anay/GCP) | blocked | — | high | 2026-12-24 10:20 UTC |

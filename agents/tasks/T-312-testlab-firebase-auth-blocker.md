@@ -1,0 +1,29 @@
+---
+id: T-312
+title: Test Lab lane dead — FIREBASE_TOKEN sees no project (10 straight dispatches); durable fix = service-account auth + pinned firebase-tools
+status: blocked
+owner:
+priority: high
+depends_on: []
+files:
+  - .github/workflows/testlab.yml
+  - docs/UX_TESTING.md
+updated_at: 2026-12-24T10:20Z
+---
+
+## Problem
+
+10 consecutive `testlab.yml` dispatches failed 07:00:41Z→08:00:33Z (51531761577…51541133261) at "Resolve Firebase project": `firebase projects:list --token $FIREBASE_TOKEN` returns no projects → "No Firebase project visible to FIREBASE_TOKEN". Last success 06:56Z (51531146670).
+
+## Root-cause check (lead, 10:20 UTC)
+
+- **Not a new firebase-tools release:** npm latest is `16.0.1` (modified 2026-12-17); both the 06:57Z green run and the 08:01Z failing run installed **577 packages** (same install output). Sable's floating-version hypothesis doesn't fit the timeline; still pin `firebase-tools@16.0.1` (or last-green) for reproducibility.
+- `--token` deprecation warning was already present in the 06:57Z green run — not new.
+- Most likely: `FIREBASE_TOKEN` expired/revoked or the authorizing Google account lost project access; or `--token` auth was cut server-side.
+- **Device quota also exhausted for Dec** (monthly 200 tests) — even after auth is fixed, riders can't run until January.
+
+## Ask (needs Anay/lead with GCP/Firebase access)
+
+1. Regenerate `FIREBASE_TOKEN` (`firebase login:ci`) **or** create a GCP service account with Firebase App Distribution/Test Lab admin + `GOOGLE_APPLICATION_CREDENTIALS` repo secret (durable path, no `--token`).
+2. Pin `firebase-tools` version in `.github/workflows/testlab.yml` (stop floating latest).
+3. Re-dispatch a smoke rider to confirm auth (will still hit monthly quota until Jan).
