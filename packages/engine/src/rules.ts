@@ -567,6 +567,30 @@ export function coldShortsMismatch(items: Garment[], tempC?: number): number {
   return n;
 }
 
+/** T-317 (batch-06 F-S2): rain widens the shorts gap to ~20° — an 18° rainy
+ * brunch with denim shorts (Anay row 25) is still bare legs in the wet. */
+export const RAIN_SHORTS_MAX_TEMP = 20;
+
+/**
+ * T-317: shorts in the 15–20° rain band. coldShortsMismatch keeps the cold
+ * axis (<15°, rain or dry); this handles the warm-ish rain band where cold
+ * does not apply but rain still makes bare legs wrong. Dry 15°+ stays clean.
+ */
+export function rainShortsMismatch(
+  items: Garment[],
+  isRaining: boolean,
+  tempC?: number,
+): number {
+  if (!isRaining || tempC === undefined) return 0;
+  if (tempC < COLD_SHORTS_MAX_TEMP || tempC >= RAIN_SHORTS_MAX_TEMP) return 0;
+  let n = 0;
+  for (const g of items) {
+    if (g.attrs.slot !== "bottom") continue;
+    if ((g.attrs.subtype ?? "").toLowerCase() === "shorts") n++;
+  }
+  return n;
+}
+
 /**
  * T-305 (batch-06 F-Q1): canvas sneakers in rain — fabric sneakers soak
  * (Anay rows 13/14/35/46/51 where leather boots were available). Confident
@@ -635,6 +659,14 @@ export const weatherRule: Rule = (items, rc) => {
     const per = isRaining ? TUNABLES.coldShorts * COLD_SHORTS_RAIN_FACTOR : TUNABLES.coldShorts;
     s -= Math.min(TUNABLES.coldShortsMax, per * coldShorts);
     notes.push("shorts in the cold");
+  } else {
+    // T-317 (batch-06 F-S2): 15–20° rain still makes shorts a wet-legs miss.
+    const rainShorts = rainShortsMismatch(items, isRaining, tempC);
+    if (rainShorts > 0) {
+      const per = TUNABLES.coldShorts * COLD_SHORTS_RAIN_FACTOR;
+      s -= Math.min(TUNABLES.coldShortsMax, per * rainShorts);
+      notes.push("shorts leave your legs exposed");
+    }
   }
 
   if (tempC < 5) {
@@ -1168,6 +1200,8 @@ export function tasteCompatible(
   // T-299 (batch-06 judge family): bare legs below 15° are not a clean
   // preferred pick — the least-bad pool marks the cold-shorts mismatch.
   if (coldShortsMismatch(items, tempC) > 0) return false;
+  // T-317 (batch-06 F-S2): rain widens the shorts gap to 20°.
+  if (rainShortsMismatch(items, isRaining, tempC) > 0) return false;
   // T-229 F-P5 (batch-05 #13): navy+black dark core with a third dark neutral
   // (brown belt) and no white/cream contrast is not a clean preferred pick.
   if (navyBlackMismatch(items)) return false;
