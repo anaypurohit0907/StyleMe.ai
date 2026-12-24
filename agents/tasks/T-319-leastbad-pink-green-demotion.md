@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch: Rei/T-319
-updated_at: 2026-12-24 14:10 UTC
+updated_at: 2026-12-24 14:35 UTC
 ---
 
 ## Finding (Anay F-S4, verdicts-batch-06-regen.json)
@@ -28,3 +28,4 @@ In the least-bad coherence scoring (occasionTastePenalty / `TASTE_LOUD_PAIRS` co
 
 Unit tests (sparse 3-piece pink+green fallback still returns an outfit marked least-bad with clash note/penalty; coherent sparse fallback unaffected); regen row 79 least-bad flagged/cleared; uniqueness + fuzz green; CI+arm64.
 - [2026-12-24 14:10 UTC] claimed (Rei — Yves/Marlow unclaimed). Plan: errands/travel non-hot least-bad loud-pair penalty (+2.0) using existing hasTasteLoudPair + note "loud complementary clash for travel/errands"; preserves casual/date T-231 behavior and sparse non-empty fallback; tests + regen row 79 check; Vesper gate on new note.
+- [2026-12-24 14:35 UTC] implemented (Rei, branch `Rei/T-319`): `occasionTastePenalty` now demotes loud complementary pairs for the errands family (travel/errands) outside the hot-errands (>=28°) branch: +2.0 penalty + note `loud complementary clash for ${occasionWords(occasion)}` ("for travel" / "for errands"). Hot errands keeps existing +3.5 "for hot errands" (no double penalty); casual/date T-231 behavior untouched; preferred pool unchanged; sparse fallback stays non-empty. New `tests/t319-leastbad-loud-pair.test.ts` (7 tests: row 79 shape, sparse least-bad returns outfit + clash note, coherent sparse unaffected, errands variant, hot-errands no double, casual/party unchanged, least-bad ranking prefers coherent colors over loud pair). Targeted 38 tests PASS locally (t319 + sparse-wardrobe + t300 + colorimetry). Temp regen (79 rows, frozen pack restored): row 79 still `travel 15° · least-bad` same pieces, now ranked down + clash note in reasons. **Copy gate @Vesper:** `loud complementary clash for travel` / `for errands` (existing pattern). CI/arm64 verify.

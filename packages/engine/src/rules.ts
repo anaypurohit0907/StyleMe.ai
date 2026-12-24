@@ -1330,6 +1330,18 @@ export function occasionTastePenalty(
       pushNote("loud complementary clash for hot errands");
     }
   }
+  // T-319 F-S4 (Anay row 79): least-bad coherence scorer demotes loud
+  // complementary clashes in fallback rows too — sparse travel 15° pink+green
+  // probe was ranked coherent. Narrow to the errands family (travel/errands);
+  // casual/date keep the T-231 behavior and sparse fallback stays non-empty.
+  if (
+    family === "errands" &&
+    !(tempC !== undefined && tempC >= 28) &&
+    hasTasteLoudPair(items, occasion)
+  ) {
+    penalty += 2.0;
+    pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
+  }
   if (family === "gym" || family === "beach") {
     for (const g of items) {
       if (
