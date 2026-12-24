@@ -5,7 +5,7 @@ Status per old rated row (same context + same pieces): **cleared** (row no longe
 
 ## batch-05
 
-### Thumbs-down — 21 rated: cleared 2, least-bad 4, still flagged clean 15
+### Thumbs-down — 21 rated: cleared 3, least-bad 5, still flagged clean 13
 
 - #1 office 30° — **STILL FLAGGED**: black shoes·f4 (heels); brown accessory·f3 (belt) [leather]; grey bottom·f3 (trousers) [cotton]; navy top·f3 (blouse) [cotton]
 - #2 office 30° — **STILL FLAGGED**: black shoes·f4 (heels); brown accessory·f3 (belt) [leather]; grey bottom·f3 (trousers) [cotton]; white top·f4 (blouse) [silk]
@@ -22,8 +22,8 @@ Status per old rated row (same context + same pieces): **cleared** (row no longe
 - #29 casual 10° — **STILL FLAGGED**: cream accessory·f2 (hat) [cotton]; cream top·f2 (t-shirt) [cotton]; white bottom·f2 (skirt) [lace]; white shoes·f2 (sneakers)
 - #33 date 26° — **STILL FLAGGED**: cream bottom·f2 (shorts) [linen]; white shoes·f2 (sneakers); white top·f2 (blouse) [linen]
 - #37 party 32° — **least-bad**: cream dress·f2 (dress) [linen]; white shoes·f2 (sneakers)
-- #38 gym 30° — **STILL FLAGGED**: cream accessory·f2 (hat) [cotton]; cream bottom·f2 (shorts) [linen]; cream top·f2 (t-shirt) [cotton]; white shoes·f2 (sneakers)
-- #39 gym 30° — **STILL FLAGGED**: cream accessory·f2 (hat) [cotton]; cream bottom·f2 (shorts) [linen]; cream top·f2 (t-shirt) [cotton]; tan shoes·f2 (sandals)
+- #38 gym 30° — **least-bad**: cream accessory·f2 (hat) [cotton]; cream bottom·f2 (shorts) [linen]; cream top·f2 (t-shirt) [cotton]; white shoes·f2 (sneakers)
+- #39 gym 30° — **cleared**: cream accessory·f2 (hat) [cotton]; cream bottom·f2 (shorts) [linen]; cream top·f2 (t-shirt) [cotton]; tan shoes·f2 (sandals)
 - #43 office 30° — **least-bad**: blue bottom·f3 (jeans) [denim]; brown shoes·f4 (boot) [leather]; grey accessory·f3 (scarf) [knit]; navy top·f3 (sweater) [wool]
 - #54 beach 16° — **least-bad**: black top·f2 (t-shirt) [cotton]; blue bottom·f3 (jeans) [denim]; brown outerwear·f3 (jacket) [leather]; brown shoes·f4 (boot) [leather]; grey accessory·f3 (scarf) [knit]
 - #56 office 2° — **STILL FLAGGED**: black bottom·f4 (trousers) [wool]; black shoes·f4 (boot) [leather]; cream top·f3 (sweater) [knit]; grey accessory·f3 (scarf) [knit]; grey outerwear·f4 (coat) [wool]

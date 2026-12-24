@@ -95,12 +95,14 @@ _Jewel tones, silk/velvet/lace, heels/sandals, dresses and blazers for night-out
 | 66 | funeral 12° · least-bad | ⬛ black top·f4 (blouse) [lace] slim; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (heels); ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
 | 67 | funeral 12° · least-bad | ⬛ black dress·f4 (dress) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
 | 68 | funeral 12° · least-bad | ⬛ black top·f4 (blouse) [lace] slim; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
-| 69 | rainy-day 10° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
-| 70 | date-night 20° | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 71 | date-night 20° | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 72 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather] |
-| 73 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels) |
-| 74 | stay-home 21° · least-bad | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather] |
+| 69 | rainy-day 10° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
+| 70 | rainy-day 10° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
+| 71 | date-night 20° | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 72 | date-night 20° | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 73 | travel 14° · rain · least-bad | 🟩 green dress·f4 (dress) [silk] floral slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 74 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather] |
+| 75 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels) |
+| 76 | stay-home 21° · least-bad | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather] |
 
 ## Sparse 3-piece probes
 
@@ -108,14 +110,14 @@ _Minimal wardrobes covering the silent-empty regression class — least-bad rank
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 75 | interview 20° · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
-| 76 | rainy-day 8° · rain | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); ⬛ black shoes·f2 (sneakers) |
-| 77 | funeral 16° · least-bad | 🟥 red top·f2 (t-shirt); 🟦 blue bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
-| 78 | wedding 24° · least-bad | ⬜ white top·f2 (t-shirt); 🟦 navy bottom·f2 (trousers); ⬛ black shoes·f2 (sneakers) |
-| 79 | date-night 19° | ⬛ black top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬛ black shoes·f4 (heels) |
-| 80 | festival 10° · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); 🟫 tan shoes·f2 (sandals) |
-| 81 | travel 15° · least-bad | 🩷 pink top·f2 (t-shirt); 🟩 green bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
+| 77 | interview 20° · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
+| 78 | rainy-day 8° · rain | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); ⬛ black shoes·f2 (sneakers) |
+| 79 | funeral 16° · least-bad | 🟥 red top·f2 (t-shirt); 🟦 blue bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
+| 80 | wedding 24° · least-bad | ⬜ white top·f2 (t-shirt); 🟦 navy bottom·f2 (trousers); ⬛ black shoes·f2 (sneakers) |
+| 81 | date-night 19° | ⬛ black top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬛ black shoes·f4 (heels) |
+| 82 | festival 10° · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); 🟫 tan shoes·f2 (sandals) |
+| 83 | travel 15° · least-bad | 🩷 pink top·f2 (t-shirt); 🟩 green bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
 
-**Total outfits:** 81 across 4 fresh wardrobes + 7 sparse probes.
+**Total outfits:** 83 across 4 fresh wardrobes + 7 sparse probes.
 
 _Generated from `recommend()` on current main — do not hand-edit._

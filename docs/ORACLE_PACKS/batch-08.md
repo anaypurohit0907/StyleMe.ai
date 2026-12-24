@@ -31,12 +31,12 @@ _Pastel color story — pink/cream/blue/green/yellow with floral/striped pattern
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 17 | presentation 22° | 🟨 cream top·f3 (sweater) [knit] striped relaxed; 🟨 cream bottom·f3 (skirt) [linen] relaxed; ⬜ white shoes·f4 (heels) |
-| 18 | presentation 22° | 🩷 pink dress·f3 (dress) [chiffon] floral relaxed; ⬜ white shoes·f4 (heels) |
-| 19 | presentation 22° | 🟦 blue dress·f3 (dress) [linen] relaxed; ⬜ white shoes·f4 (heels) |
-| 20 | client-meeting 18° | 🟨 cream top·f3 (sweater) [knit] striped relaxed; 🟨 cream bottom·f3 (skirt) [linen] relaxed; ⬜ white shoes·f4 (heels); 🟨 cream outerwear·f3 (jacket) [cotton] relaxed |
-| 21 | client-meeting 18° | 🩷 pink dress·f3 (dress) [chiffon] floral relaxed; ⬜ white shoes·f4 (heels); 🟨 cream outerwear·f3 (jacket) [cotton] relaxed |
-| 22 | client-meeting 18° | 🟨 cream top·f3 (sweater) [knit] striped relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; ⬜ white shoes·f4 (heels); 🟨 cream outerwear·f3 (jacket) [cotton] relaxed |
+| 17 | presentation 22° · least-bad | 🟨 cream top·f3 (sweater) [knit] striped relaxed; 🟨 cream bottom·f3 (skirt) [linen] relaxed; ⬜ white shoes·f4 (heels) |
+| 18 | presentation 22° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] floral relaxed; ⬜ white shoes·f4 (heels) |
+| 19 | presentation 22° · least-bad | 🟦 blue dress·f3 (dress) [linen] relaxed; ⬜ white shoes·f4 (heels) |
+| 20 | client-meeting 18° · least-bad | 🟨 cream top·f3 (sweater) [knit] striped relaxed; 🟨 cream bottom·f3 (skirt) [linen] relaxed; ⬜ white shoes·f4 (heels); 🟨 cream outerwear·f3 (jacket) [cotton] relaxed |
+| 21 | client-meeting 18° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] floral relaxed; ⬜ white shoes·f4 (heels); 🟨 cream outerwear·f3 (jacket) [cotton] relaxed |
+| 22 | client-meeting 18° · least-bad | 🟨 cream top·f3 (sweater) [knit] striped relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; ⬜ white shoes·f4 (heels); 🟨 cream outerwear·f3 (jacket) [cotton] relaxed |
 | 23 | coffee 15° · rain · least-bad | 🩷 pink dress·f3 (dress) [chiffon] floral relaxed; 🟫 tan shoes·f3 (sandals) [leather]; 🟨 cream outerwear·f3 (jacket) [cotton] relaxed |
 | 24 | coffee 15° · rain · least-bad | 🟦 blue dress·f3 (dress) [linen] relaxed; 🟫 tan shoes·f3 (sandals) [leather]; 🟨 cream outerwear·f3 (jacket) [cotton] relaxed |
 | 25 | night-out 19° | 🟦 blue dress·f3 (dress) [linen] relaxed; 🟫 tan shoes·f3 (sandals) [leather] |
@@ -68,22 +68,23 @@ _Beach/pool/airport light wardrobe — linen/cotton/chiffon, shorts/skirts/dress
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 42 | presentation 22° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; ⬜ white shoes·f2 (sneakers) [canvas]; 🟫 tan accessory·f2 (bag) [canvas] |
-| 43 | presentation 22° | 🟩 teal dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f2 (sandals) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
-| 44 | presentation 22° | 🟩 teal dress·f3 (dress) [chiffon] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
-| 45 | client-meeting 18° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟫 tan accessory·f2 (bag) [canvas] |
-| 46 | client-meeting 18° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; ⬜ white shoes·f2 (sneakers) [canvas]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟫 tan accessory·f2 (bag) [canvas] |
+| 42 | presentation 22° · least-bad | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; ⬜ white shoes·f2 (sneakers) [canvas]; 🟫 tan accessory·f2 (bag) [canvas] |
+| 43 | presentation 22° · least-bad | 🟩 teal dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f2 (sandals) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
+| 44 | presentation 22° · least-bad | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
+| 45 | client-meeting 18° · least-bad | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟫 tan accessory·f2 (bag) [canvas] |
+| 46 | client-meeting 18° · least-bad | 🟩 teal dress·f3 (dress) [chiffon] relaxed; ⬜ white shoes·f2 (sneakers) [canvas]; 🟫 tan accessory·f2 (bag) [canvas] |
 | 47 | coffee 15° · rain | 🟩 teal top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟫 tan accessory·f2 (bag) [canvas] |
-| 48 | coffee 15° · rain | ⬜ white dress·f2 (dress) [linen] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
-| 49 | night-out 19° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
+| 48 | coffee 15° · rain | ⬜ white top·f2 (blouse) [linen] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟫 tan accessory·f2 (bag) [canvas] |
+| 49 | night-out 19° | 🟩 teal dress·f3 (dress) [chiffon] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
 | 50 | beach 26° | 🟩 teal top·f2 (t-shirt) [cotton]; 🟨 cream bottom·f2 (shorts) [linen]; ⬜ white shoes·f2 (sneakers) [canvas]; 🟨 cream accessory·f2 (hat) [cotton] |
 | 51 | beach 26° | ⬜ white dress·f2 (dress) [linen] relaxed; 🟫 tan shoes·f2 (sandals) [leather]; 🟨 cream accessory·f2 (hat) [cotton] |
 | 52 | beach 26° | ⬜ white top·f2 (blouse) [linen] relaxed; 🟨 cream bottom·f2 (shorts) [linen]; 🟫 tan shoes·f2 (sandals) [leather]; 🟨 cream accessory·f2 (hat) [cotton] |
 | 53 | pool 28° | ⬜ white dress·f2 (dress) [linen] relaxed; ⬜ white shoes·f2 (sneakers) [canvas]; 🟨 cream accessory·f2 (hat) [cotton] |
-| 54 | gym 22° | 🟩 teal top·f2 (t-shirt) [cotton]; 🟨 cream bottom·f2 (shorts) [linen]; 🟫 tan shoes·f2 (sandals) [leather]; 🟨 cream accessory·f2 (hat) [cotton] |
-| 55 | airport 16° · rain | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟨 cream accessory·f2 (hat) [cotton] |
-| 56 | airport 16° · rain | ⬜ white dress·f2 (dress) [linen] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟨 cream accessory·f2 (hat) [cotton] |
-| 57 | airport 16° · rain | 🟩 teal dress·f3 (dress) [chiffon] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟨 cream accessory·f2 (hat) [cotton] |
+| 54 | gym 22° · least-bad | ⬜ white top·f2 (blouse) [linen] relaxed; 🟨 cream bottom·f2 (shorts) [linen]; ⬜ white shoes·f2 (sneakers) [canvas]; 🟨 cream accessory·f2 (hat) [cotton] |
+| 55 | gym 22° · least-bad | 🟩 teal top·f2 (t-shirt) [cotton]; 🩷 pink bottom·f2 (skirt) [cotton] relaxed; ⬜ white shoes·f2 (sneakers) [canvas]; 🟨 cream accessory·f2 (hat) [cotton] |
+| 56 | airport 16° · rain | 🟨 cream top·f3 (sweater) [knit] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟨 cream accessory·f2 (hat) [cotton] |
+| 57 | airport 16° · rain | ⬜ white top·f2 (blouse) [linen] relaxed; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟨 cream accessory·f2 (hat) [cotton] |
+| 58 | airport 16° · rain | 🟩 teal top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f3 (trousers) [linen] wide-leg; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; 🟨 cream accessory·f2 (hat) [cotton] |
 
 ## Sparse 3-piece probes
 
@@ -91,14 +92,14 @@ _Minimal wardrobes covering the silent-empty regression class — least-bad rank
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 58 | presentation 22° · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
-| 59 | coffee 15° · rain · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); 🟫 tan shoes·f2 (sandals) |
-| 60 | beach 26° · least-bad | ⬜ white top·f2 (t-shirt); 🟨 cream bottom·f2 (shorts); 🟫 brown shoes·f3 (boot) |
-| 61 | pool 28° · least-bad | 🟨 cream top·f3 (sweater); ⬛ black bottom·f3 (trousers); ⬛ black shoes·f3 (boot) |
-| 62 | gym 22° · least-bad | ⬜ white top·f4 (blouse); 🩶 grey bottom·f3 (trousers); ⬜ white shoes·f2 (sneakers) |
-| 63 | airport 16° · rain · least-bad | 🩷 pink top·f2 (t-shirt); 🟨 cream bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
-| 64 | photoshoot 21° · least-bad | 🩷 pink top·f3 (blouse); 🟩 green bottom·f3 (skirt); ⬜ white shoes·f2 (sneakers) |
+| 59 | presentation 22° · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
+| 60 | coffee 15° · rain · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); 🟫 tan shoes·f2 (sandals) |
+| 61 | beach 26° · least-bad | ⬜ white top·f2 (t-shirt); 🟨 cream bottom·f2 (shorts); 🟫 brown shoes·f3 (boot) |
+| 62 | pool 28° · least-bad | 🟨 cream top·f3 (sweater); ⬛ black bottom·f3 (trousers); ⬛ black shoes·f3 (boot) |
+| 63 | gym 22° · least-bad | ⬜ white top·f4 (blouse); 🩶 grey bottom·f3 (trousers); ⬜ white shoes·f2 (sneakers) |
+| 64 | airport 16° · rain · least-bad | 🩷 pink top·f2 (t-shirt); 🟨 cream bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
+| 65 | photoshoot 21° · least-bad | 🩷 pink top·f3 (blouse); 🟩 green bottom·f3 (skirt); ⬜ white shoes·f2 (sneakers) |
 
-**Total outfits:** 64 across 4 fresh wardrobes + 7 sparse probes.
+**Total outfits:** 65 across 4 fresh wardrobes + 7 sparse probes.
 
 _Generated from `recommend()` on current main — do not hand-edit._
