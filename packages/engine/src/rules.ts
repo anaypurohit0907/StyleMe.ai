@@ -1066,8 +1066,12 @@ function stayHomeOverdressed(items: Garment[]): boolean {
   if (bodyAvg >= 4) return true;
   if (body.some((g) => g.attrs.fabric && DRESSY_FABRICS.has(g.attrs.fabric.class))) return true;
   const shoes = items.find((g) => g.attrs.slot === "shoes");
-  const shoeSub = (shoes?.attrs.subtype ?? "").toLowerCase();
-  if (shoes && (shoes.attrs.formality >= 4 || shoeSub === "heels")) return true;
+  const shoeSub = (shoes?.attrs.subtype ?? "").trim().toLowerCase();
+  // T-318 F-S3 (Anay row 54): boots are outdoor footwear too — boots at any
+  // formality fail stay-home (leather boots f3 previously passed).
+  if (shoes && (shoes.attrs.formality >= 4 || shoeSub === "heels" || /\bboots?$/.test(shoeSub))) {
+    return true;
+  }
   return false;
 }
 
@@ -1260,8 +1264,12 @@ export function occasionTastePenalty(
       }
     }
     if (shoes) {
-      const shoeSub = (shoes.attrs.subtype ?? "").toLowerCase();
-      if (shoes.attrs.formality >= 4 || shoeSub === "heels") {
+      const shoeSub = (shoes.attrs.subtype ?? "").trim().toLowerCase();
+      if (/\bboots?$/.test(shoeSub)) {
+        // T-318 F-S3: boots are outdoor footwear — honest note + penalty.
+        penalty += 1.0;
+        pushNote("boots aren't for staying in");
+      } else if (shoes.attrs.formality >= 4 || shoeSub === "heels") {
         penalty += 0.8;
         pushNote("too dressed up for staying in");
       }

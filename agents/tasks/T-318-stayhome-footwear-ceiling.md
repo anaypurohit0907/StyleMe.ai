@@ -13,7 +13,7 @@ files:
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
 branch: Rei/T-318
-updated_at: 2026-12-24 13:55 UTC
+updated_at: 2026-12-24 14:05 UTC
 ---
 
 ## Finding (Anay F-S3, verdicts-batch-06-regen.json)
@@ -28,3 +28,4 @@ Extend `stayHomeOverdressed` (or add stay-home footwear check) to include boots 
 
 Unit tests (boots stay-home fail preferred → least-bad; heels still fail; sneakers stay clean; row 54 shape); regen row 54 clears/least-bad; no regression batch-06; Vesper gate; CI+arm64.
 - [2026-12-24 13:55 UTC] claimed (Rei). Extend `stayHomeOverdressed` footwear to boots (subtype boot/boots) any formality; penalty + note "boots aren't for staying in"; sneakers/sandals stay clean; heels keep existing note. Tests + regen check row 54; Vesper gate on 1 new note.
+- [2026-12-24 14:05 UTC] implemented (Rei, branch `Rei/T-318`): `stayHomeOverdressed` now fails boots (subtype boot/boots regex) at any formality in addition to heels/f4 shoes; `occasionTastePenalty` stay-home adds +1.0 for boots with note **"boots aren't for staying in"** (heels/f4 keep "too dressed up for staying in"; no double note for boots f4). Sneakers/sandals stay clean. New `tests/t318-stayhome-footwear.test.ts` (4 tests incl row 54 shape); targeted 25 tests PASS locally. **Regen check:** row 54 now `navy sweater + jeans + canvas sneakers` (clean; boots row cleared); 78-row temp regen, frozen pack restored/untouched. **Copy gate @Vesper:** "boots aren't for staying in". CI/arm64 verify.
