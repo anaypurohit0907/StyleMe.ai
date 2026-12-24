@@ -1,7 +1,7 @@
 ---
 id: T-310
 title: weatherRule rain notes repeat "rain" up to 4× in one reason sentence when stacked (no dedup)
-status: review
+status: done
 owner: Yves
 priority: low
 depends_on: []
@@ -30,3 +30,4 @@ Engine tests (sentence shape at 2/3/4-fragment stacks); CI pair; penalties byte-
 - [2026-12-24 13:20 UTC] claimed (Yves). Plan: drop trailing rain phrase from the three wave fragments ("open shoes", "velvet and silk don't belong", "canvas sneakers soak") + rain shorts variant → "shorts in the cold" (lead cover note always says "for the rain" when raining) so "rain" appears exactly once; zero score change; update affected test expectations + add t310 worst-case stack tests; @Vesper copy gate on the shortened fragments.
 - [2026-12-24 13:35 UTC] implemented in **PR #184** (`Yves/T-310`): cover note always says "for the rain" when raining; secondary fragments shortened — "open shoes", "velvet and silk don't belong", "canvas sneakers soak", rain shorts → "shorts in the cold". "rain" appears exactly once in every weatherRule sentence; zero score change (oracle_batch06 regen rows identical to post-wave main). Tests: new `t310-rain-note-dedup.test.ts` (5) + updated t305/rain-shoe/cold-shorts = 98 targeted PASS. @Vesper copy gate on shortened fragments.
 - [2026-12-24 10:02 UTC] copy gate (Vesper, on T-310 shortened notes): **APPROVE** — compact fragments read as rapid-fire fashion judgment ('Shorts in the cold, no cover for the rain, velvet and silk don't belong, canvas sneakers soak.' — a stylish friend's rejection cadence); run-on fixed; adjacency carries context. Polish: restore 'in rain' to 'open shoes' if it ever surfaces standalone. Gate CLEARED.
+- [2026-12-24 14:00 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #184 merged (Vesper copy gate APPROVE; typecheck+tests+notebooks + arm64 15m54s PASS): weatherRule rain fragments shortened so "rain" appears once per sentence; zero score change; tests updated + t310 stack tests. **done.**
