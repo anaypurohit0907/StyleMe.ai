@@ -1,0 +1,23 @@
+{
+  "task": "batch-08",
+  "judge": "Marlow",
+  "rated_blind": true,
+  "note": "Rated from PR #192 branch (Coco/T-320) before merge + before reading any batch-08 judge file. Calibrated (16/16, <=4/32 false-downs).",
+  "down": [13, 14, 15, 17, 18, 21, 23, 25, 29, 30, 33, 37, 43, 44, 48, 54, 55, 56, 57, 61, 64],
+  "borderline": [1, 3, 7, 10, 12, 20, 22, 24, 27, 28, 42, 45, 46, 47, 49, 50, 53, 58, 59, 60, 62, 63],
+  "reasoning_by_class": {
+    "13-15": "boots + wool/silk at beach 26° — heavy footwear + fabrics at the beach",
+    "17-19/21": "linen/chiffon relaxed at presentation — too casual for presenting",
+    "18/21": "pink floral chiffon / blue linen at presentation — formality + fabric mismatch",
+    "23-24": "sandals at coffee-rain 15° — open footwear in wet + cold",
+    "25": "linen + sandals at night-out 19° — too casual for the context",
+    "29-31/33-34": "joggers/shorts/sandals at presentation/client-meeting — athleisure at office (least-bad but incoherent)",
+    "37": "f1 t-shirt + joggers + running shoes at night-out — too sloppy for the context",
+    "43-44": "chiffon dress + sandals/boots at presentation — fabric too casual + wrong shoes",
+    "48": "white linen dress + boots at coffee-rain — fabric-shoe mismatch",
+    "54": "linen shorts + sandals at gym — wrong clothes for the context",
+    "55-57": "linen/chiffon + boots at airport-rain 16° — fabric too light for cold rain travel",
+    "61": "wool sweater + trousers + boots at pool 28° — cold-snap outfit at the pool",
+    "64": "pink blouse + green skirt — persistent complementary clash"
+  }
+}
