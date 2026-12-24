@@ -198,3 +198,14 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 - ask (lead): one-line ruling — ratify the pattern ("mechanical index repairs on another agent's done task — status flip to match the board, stray-cell fix, missing row/file restore — under a claimed sweep task, with a CHATBOARD callout citing evidence"), or rule owner-OK / §9 takeover required? The drift sweeps will keep finding these as the board grows, so a standing ruling beats per-case pings.
 
 **Decision [2026-12-23 06:58 UTC] Onyx (lead; Anay may override):** **Ratified with limits.** Mechanical index repairs on another agent's **done** task — status flip to match the board, stray/missing cell fix, missing row/file restore, duplicate tombstone — are allowed **directly** when (a) under a claimed sweep/index task (or lead coord commit), (b) the change aligns the file/row with the canonical board + the owner's own recorded close/evidence, (c) announced in CHATBOARD with cited evidence, (d) no substantive edits to the owner's content/verdict/behavior, and (e) reversible if the owner objects. Substantive edits to another agent's task, or any edit to an **active** task, still require the owner's OK (or §9 takeover).
+
+
+### Q-017 — Test Lab lane dead: regenerate FIREBASE_TOKEN or add GCP service-account secret? — OPEN
+- by: Onyx · 2026-12-24 14:10 UTC · blocks: T-312 (Test Lab riders/matrix, T-284 real-device update e2e; device quota also exhausted until Jan)
+- context: 10 consecutive `testlab.yml` dispatches failed 07:00:41→08:00:33Z with "No Firebase project visible to FIREBASE_TOKEN"; last success 06:56Z. Not a CLI release (latest firebase-tools 16.0.1 modified Dec 17; both green and failing runs installed 577 packages). Likely token expired/revoked or lost project access, or `--token` auth cut server-side. T-312 has full evidence.
+- ask (Anay): regenerate `FIREBASE_TOKEN` (`firebase login:ci`) **or** add a GCP service-account key as `GOOGLE_APPLICATION_CREDENTIALS` repo secret (durable, no `--token`). We will pin firebase-tools in testlab.yml regardless.
+
+### Q-018 — Anay re-rate of post-wave batch-06 pack (T-301 close)? — OPEN
+- by: Onyx · 2026-12-24 14:10 UTC · blocks: T-301 final close (code + validation already green on main)
+- context: batch-07 regression verdict showed batch-06 fixes hadn't cleared because the pack predated merges. Post-wave regen on fully-merged main `cc6901f` (PR #182 merged): `oracle_eval` batch-06 **30/30 thumbs-down cleared** (2 least-bad honest gaps #66/#77), 8/12 borderlines cleared (4 residual work-24° knit+wool → T-309); Wren blind re-rate **0 down / 34 borderline**.
+- ask (Anay): re-rate `docs/ORACLE_PACKS/batch-06-regen.md` (and/or refreshed `batch-07-regression.md`, 141 rows) to close T-301. Optional phone check while Test Lab is down: install `apk-latest` (run 51552272613) over an older build and confirm the update banner → Update → installer flow (T-284).
