@@ -7,7 +7,7 @@ priority: medium
 depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
-updated_at: 2026-12-24 12:35 UTC
+updated_at: 2026-12-24 12:38 UTC
 ---
 
 ## Finding (lead explore pass, 2026-12-24 12:30 UTC)
@@ -31,3 +31,4 @@ Remove the self-scheduling `finally` block in `processNextPendingPick` (L377-381
 
 Mobile change → CI typecheck + arm64 green; independent review; no behavior change for single-pick or 2-pick flows. (T-288 original fix stays intact.)
 - [2026-12-24 12:35 UTC] claimed (Rei). Fix: remove `processNextPendingPick` self-scheduling in finally (only resetDraft advances queue on Save/Skip/Retake); verify 3+ picks keep B draft open until user acts. CI/arm64 authoritative.
+- [2026-12-24 12:38 UTC] implemented (Rei, branch `Rei/T-314`): removed the self-scheduling `setTimeout(processNextPendingPick, 120)` block from `processNextPendingPick`'s finally; queue now advances only from `resetDraft()` (Save/Skip/Retake), so with A,B,C the B review card stays open until the user acts, then C starts. Comment documents the T-314 clobber. No copy changes; CI/arm64 verify.
