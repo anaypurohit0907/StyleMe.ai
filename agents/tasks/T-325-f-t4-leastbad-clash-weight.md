@@ -1,7 +1,7 @@
 ---
 id: T-325
 title: F-T4 — least-bad loud-pair weight bump (batch-08 row 64 + batch-06-regen-v2 #81)
-status: review
+status: done
 owner: Yves
 priority: high
 depends_on: [T-321]
@@ -28,3 +28,4 @@ Unit tests (sparse pink+green least-bad ranked down/note; coherent fallback unaf
 - [2026-12-24 17:10 UTC] claimed (Yves per Onyx ping). Plan: least-bad loud-pair penalty 2.0 -> 3.5 + extend least-bad-only scope to photoshoot (party family excluded by hasTasteLoudPair; add least-bad helper for pink/green etc. on photoshoot only); keep preferred pool untouched (uniqueness safe); tests sparse travel/photoshoot + coherent fallback unaffected; regen.
 - [2026-12-24 17:25 UTC] implemented in **PR #197** (`Yves/T-325`): least-bad loud-pair penalty 2.0→3.5; photoshoot scope via `hasLeastBadLoudPair` (least-bad pass only; preferred pool/normal pass untouched). 6 new tests + t319/sparse/t300 = 34 PASS. Regen batch-08 (64) + batch-06-regen-v2 (81) identical — sparse probes have only pink+green+white so #64/#81 stay least-bad (now clash note + stronger demotion); clean rows untouched.
 - [2026-12-24 15:58 UTC] one-line copy confirm (Vesper, on T-325): **APPROVE** — 'loud complementary clash for photoshoot' reuses the gated template verbatim, occasion word swapped; read-aloud clean. Merge clear.
+- [2026-12-24 17:25 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #197 merged `157832ff` (Vesper gate APPROVE on photoshoot template; lead diff reviewed; arm64 10m9s + CI PASS): least-bad-only loud-pair penalty 2.0→3.5 + photoshoot scope; preferred pool untouched. **done.**
