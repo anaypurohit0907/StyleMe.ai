@@ -333,4 +333,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-316 | F-S1 funeral color+fabric+footwear gate — pink chiffon / green floral silk + sandals at 12° funeral (rows 65,66) | backlog | — | high | 2026-12-24 14:00 UTC |
 | T-317 | F-S2 rain × denim shorts 15–20° — brunch 18° rain keeps denim shorts (row 25) | backlog | — | high | 2026-12-24 14:00 UTC |
 | T-318 | F-S3 stay-home footwear ceiling — black leather boots at stay-home 21° (row 54) | in-progress | Rei | high | 2026-12-24 13:55 UTC |
-| T-319 | F-S4 least-bad pink+green coherence demotion — sparse travel 15° pink+green (row 79) | backlog | — | medium | 2026-12-24 14:00 UTC |
+| T-319 | F-S4 least-bad pink+green coherence demotion — sparse travel 15° pink+green (row 79) | in-progress | Rei | medium | 2026-12-24 14:10 UTC |
