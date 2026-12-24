@@ -1,0 +1,16 @@
+tests:
+  - displayName: T-289 Crop border erase — Erase strokes reach the photo border and Save keeps the cutout clean
+    id: t289-crop-border
+    steps:
+      - goal: Launch the app, capture a photo, and open the freehand cutout editor
+        hint: Complete onboarding if it appears (name can stay empty). Tap the Add/capture tab, tap Capture once, wait for the review card, then tap "Adjust cutout".
+        finalScreenAssertion: The cutout editor is open with Add/Erase chips, Undo, Peek, and Save cutout visible.
+      - goal: Tap Erase and drag along the left border of the photo
+        hint: Tap "Erase" in the top toolbar. Place your finger near the left edge of the photo (about halfway down, right on or just outside the border) and drag straight down along the border toward the bottom-left corner, then lift.
+        finalScreenAssertion: The Erase chip is highlighted/selected and the Undo chip is highlighted/selected (the border stroke was recorded); no crash.
+      - goal: Drag along the bottom border of the photo
+        hint: Place your finger near the bottom-left corner of the photo and drag straight across along the bottom border toward the bottom-right, then lift.
+        finalScreenAssertion: The Erase chip stays selected and the Undo chip stays highlighted/selected; no crash or error message.
+      - goal: Save the cutout and confirm the review card returns cleanly
+        hint: Tap the "Save cutout" button at the bottom and wait a few seconds for re-reading.
+        finalScreenAssertion: The review card "Check this one." is visible again with the photo preview and no error message.

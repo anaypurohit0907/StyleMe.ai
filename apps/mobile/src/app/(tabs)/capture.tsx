@@ -14,7 +14,7 @@ import { TagSummary } from "@/components/tag-summary";
 import { MaskEditor, type MaskEditorResult } from "@/components/mask-editor";
 import { bumpFunnel, metaGet, metaSet, upsertGarment } from "@/lib/db";
 import { newGarment, persistPhoto } from "@/lib/local";
-import { cutoutPreviewDataUri, segmentGarment } from "@/lib/segment";
+import { cutoutPreviewDataUri, prepareEditPhoto, segmentGarment } from "@/lib/segment";
 import { getVisionTagger } from "@/lib/vision";
 import { errorText, log, logError, logWarn } from "@/lib/pipeline-log";
 import { useTheme } from "@/lib/theme";
@@ -44,6 +44,9 @@ export default function Capture() {
   const [permission, requestPermission, getPermission] = useCameraPermissions();
   const [uri, setUri] = useState<string | null>(null);
   const [originalUri, setOriginalUri] = useState<string | null>(null);
+  // T-289: prepared (EXIF-baked, ≤1024) copy shown in the mask editor so its
+  // coordinates match the image recompositeFromMask saves against.
+  const [editPhotoUri, setEditPhotoUri] = useState<string | null>(null);
   const [draftId, setDraftId] = useState<string | null>(null);
   const [attrs, setAttrs] = useState<GarmentAttrs | null>(null);
   /** T-189: this capture's embedding, snapshotted at tag time (never read
@@ -69,6 +72,7 @@ export default function Capture() {
   } | null>(null);
   /** T-168c: the freehand editor is mounted (it replaces the whole screen). */
   const [editingMask, setEditingMask] = useState(false);
+  const [openingEditor, setOpeningEditor] = useState(false);
   /** T-168c: fields the post-edit re-tag flipped — highlighted, never silent. */
   const [changedFields, setChangedFields] = useState<string[]>([]);
   /** T-168c: the re-tag is running (caption; `busy` separately gates Save). */
@@ -364,6 +368,8 @@ export default function Capture() {
     setSegArtifacts(null);
     setSegHints(null);
     setEditingMask(false);
+    setEditPhotoUri(null);
+    setOpeningEditor(false);
     setChangedFields([]);
     setRetagging(false);
     setRetagNote(null);
@@ -384,12 +390,22 @@ export default function Capture() {
   /** T-168c: open the freehand cutout editor (plan §3). The default mode
    *  follows the failure hint: fragmented → add the missing pieces; busy
    *  background (high coverage) → erase the extras. */
-  function openEditor() {
-    if (!segArtifacts) return;
+  async function openEditor() {
+    if (!segArtifacts || !originalUri || openingEditor) return;
     void bumpFunnel("capture_adjustcutout_open");
     setChangedFields([]);
     setRetagNote(null);
-    setEditingMask(true);
+    setOpeningEditor(true);
+    try {
+      // T-289: open on the same prepared (EXIF-baked, ≤1024) image the save
+      // path recomposites against — raw originalUri can differ in orientation
+      // / aspect, shifting strokes off the border the user sees.
+      const prepared = await prepareEditPhoto(originalUri);
+      setEditPhotoUri(prepared);
+      setEditingMask(true);
+    } finally {
+      setOpeningEditor(false);
+    }
   }
 
   /** Stable per-field reading of the chip-able attrs (the diff vocabulary). */
@@ -417,6 +433,7 @@ export default function Capture() {
     const pre = attrs;
     const id = draftId;
     setEditingMask(false);
+    setEditPhotoUri(null);
     if (!pre || !id) return;
     void bumpFunnel("capture_adjustcutout_done");
     setUri(result.cutoutUri);
@@ -609,10 +626,10 @@ export default function Capture() {
 
   // T-168c: the freehand editor is a full screen. It saves over the cutout
   // and returns the edited grid + telemetry; onDone re-tags + marks flips.
-  if (editingMask && uri && originalUri && draftId && segArtifacts) {
+  if (editingMask && uri && editPhotoUri && draftId && segArtifacts) {
     return (
       <MaskEditor
-        photoUri={originalUri}
+        photoUri={editPhotoUri}
         cutoutUri={uri}
         editMask={segArtifacts.editMask}
         probMap={segArtifacts.probMap}
@@ -629,7 +646,10 @@ export default function Capture() {
                 : "add"
         }
         onDone={(r) => void handleEditorDone(r)}
-        onCancel={() => setEditingMask(false)}
+        onCancel={() => {
+          setEditingMask(false);
+          setEditPhotoUri(null);
+        }}
       />
     );
   }
@@ -678,7 +698,7 @@ export default function Capture() {
                 </View>
                 {segArtifacts ? (
                   <View style={s.footerBtn}>
-                    <Btn label="Adjust cutout" variant="ghost" onPress={openEditor} disabled={busy} />
+                    <Btn label="Adjust cutout" variant="ghost" onPress={() => void openEditor()} disabled={busy} loading={openingEditor} />
                   </View>
                 ) : null}
               </View>
@@ -693,7 +713,7 @@ export default function Capture() {
                 </View>
                 {segArtifacts ? (
                   <View style={s.footerBtn}>
-                    <Btn label="Adjust cutout" variant="ghost" onPress={openEditor} disabled={busy} />
+                    <Btn label="Adjust cutout" variant="ghost" onPress={() => void openEditor()} disabled={busy} loading={openingEditor} />
                   </View>
                 ) : null}
               </View>

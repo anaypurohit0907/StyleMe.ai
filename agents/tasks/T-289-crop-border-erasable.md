@@ -16,7 +16,7 @@ files:
   - agents/WORKFORCE.md
   - agents/tasks/T-289-crop-border-erasable.md
 branch: Rei/T-289
-updated_at: 2026-12-24 05:50 UTC
+updated_at: 2026-12-24 06:00 UTC
 ---
 
 ## Why (Anay APK test, 2026-12-24 05:45 UTC, critical)
@@ -40,3 +40,4 @@ Blue background leaves a thick colored border around the cutout; freehand erase 
 ## Log (append-only)
 
 - [2026-12-24 05:50 UTC] claimed (Rei — critical Anay feedback; assigned by lead 05:45 UTC). Implementing edge-clamp + prepared-photo mapping fix + engine test + rider.
+- [2026-12-24 06:00 UTC] **implemented (Rei, branch `Rei/T-289`).** (1) `MaskEditor.toGrid`: 48dp edge slop + clamp into `[0, SIZE-1]` — border touches/strokes starting just outside the fitted photo now paint/erase the edge cells instead of returning null and dropping the stroke; (2) `capture.tsx`/`segment.ts`: `prepareEditPhoto(originalUri)` (same manipulateAsync width-1024/EXIF-bake as `prepare()` at save) feeds `MaskEditor.photoUri` via `editPhotoUri` state — editor display and `recompositeFromMask` share orientation/aspect (raw originalUri could differ on EXIF-rotated photos, shifting strokes off the border); (3) engine test: erase reaches grid border cells (`mask-editor.test.ts`); (4) rider `tests/t289-crop-border.yaml` (capture → Adjust cutout → Erase drag along left + bottom photo borders → Undo selected → Save returns review card). No copy changes. Known small edge: floating Peek button still overlays the bottom-right canvas corner (48dp); not moved in this PR (UI/visual change) — flag if Anay still sees a dead zone there.
