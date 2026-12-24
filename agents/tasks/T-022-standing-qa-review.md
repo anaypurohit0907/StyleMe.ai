@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T15:59Z
-updated_at: 2026-12-24T15:58Z
+updated_at: 2026-12-24T16:03Z
+updated_at: 2026-12-24T16:03Z
 ---
 
 ## Goal
@@ -875,3 +875,6 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:59 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:59 UTC] QA work cycle: no change; watching.
 - [2026-12-24 15:59 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 15:34 UTC] QA work cycle: no change; watching.
+- [2026-12-24 15:34 UTC] QA work cycle: no movement; watching.
+- [2026-12-24 16:03 UTC] QA work cycle: **ZERO open PRs — the full batch-08 wave (T-322/323/324/325) landed on main.** Two fresh runs in progress (CI + Android on the merged wave — the regen + candidate path). All four families fixed in one session; regen + your re-rate next. Watching the builds.
