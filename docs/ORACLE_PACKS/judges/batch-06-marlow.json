@@ -1,0 +1,24 @@
+{
+  "task": "batch-06",
+  "judge": "Marlow",
+  "rated_blind": true,
+  "note": "Rated before reading any batch-06 judge file. Calibrated (16/16, <=4/32 false-downs).",
+  "down": [7, 10, 13, 15, 20, 26, 27, 28, 29, 34, 36, 50, 55, 57, 61, 62, 63, 64, 66, 67, 68, 73],
+  "borderline": [1, 3, 5, 8, 9, 12, 14, 17, 18, 21, 22, 25, 30, 31, 33, 35, 38, 43, 46, 47, 51, 58, 65, 70, 72, 76],
+  "reasoning_by_class": {
+    "7-9": "heels at rain-brunch — open footwear in wet context (Rei's finding too)",
+    "10": "velvet dress at a WEDDING — the bride's day, not velvet-black",
+    "13-15": "travel-rain with heels (13/15) — formality + rain mismatch; 14 = grey tee + wool skirt + white sneakers + cream coat: sneaker-under-f4 skirt, borderline",
+    "20-22": "denim shorts + sandals at interview — least-bad but incoherent even by F-B2",
+    "26": "graphic tee + baggy jeans + SANDALS at rain-brunch — wrong on multiple axes",
+    "27-28": "graphic tee + baggy jeans at WEDDING / red check at FUNERAL — least-bad but tone-deaf",
+    "29-31": "rainy-day with SHORTS + sandals/boots mix — shorts in rain context wrong",
+    "34/36": "travel-rain with SANDALS — open shoes in wet travel",
+    "50": "navy sweater + jeans + white sneakers at date-night — formality too low for date-night",
+    "55": "GREEN FLORAL SILK dress at interview — occasion misread",
+    "57/60-61/63/66-68": "RED velvet + red leather jacket stack — the red×red leather stack reads aggressive everywhere; skin-tight at interview (57) especially wrong; 60-61/63/66-68 double-down: red leather + red velvet + heels/sandals in rain",
+    "62": "pink CHIFFON + tan sandals at rain-brunch — wrong fabric-weather AND formality-occasion",
+    "64": "black VELVET + tan SANDALS at a wedding — fabric + shoe + occasion all wrong",
+    "73": "red tee + blue shorts + white sneakers at a FUNERAL — tone-deaf even least-bad"
+  }
+}
