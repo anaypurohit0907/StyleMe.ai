@@ -950,6 +950,7 @@ export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
   tempC?: number,
+  isRaining?: boolean,
 ): boolean {
   const body = items.filter(
     (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",

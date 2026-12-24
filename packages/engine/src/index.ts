@@ -227,7 +227,7 @@ export function recommend(input: RecommendInput): RecommendResult {
       if (!relaxOccasion && !occasionCompatible(items, rc.context.occasion, rc.context.weather.tempC)) {
         continue;
       }
-      if (!relaxTaste && !tasteCompatible(items, rc.context.occasion, rc.context.weather.tempC)) {
+      if (!relaxTaste && !tasteCompatible(items, rc.context.occasion, rc.context.weather.tempC, rc.context.weather.isRaining)) {
         continue;
       }
 
