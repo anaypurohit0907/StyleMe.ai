@@ -1,0 +1,13 @@
+tests:
+- displayName: T-297 backup/restore — Save a backup and Restore from backup entry points are honest and safe
+  id: t297-backup-restore
+  steps:
+  - goal: Launch the app, complete onboarding if it appears, and open Settings
+    hint: Complete onboarding if needed, open the Settings tab, and find the Your closet lives on this phone card.
+    finalScreenAssertion: Settings shows Save a backup and Restore from backup buttons.
+  - goal: Tap Save a backup, verify the share sheet or saved message appears, then cancel/return
+    hint: Tap Save a backup; wait for the Android share sheet or backup message. Dismiss the share sheet with Back/Cancel; confirm the app returns without a crash and shows a backup status line.
+    finalScreenAssertion: The share sheet opened (or backup saved message appeared); returning leaves Settings usable with no crash.
+  - goal: Tap Restore from backup and verify the folder picker or honest message, then cancel
+    hint: Tap Restore from backup. On Android 11+ a system folder picker should open; on older/unsupported devices an honest message appears. Press Back/Cancel to dismiss without restoring.
+    finalScreenAssertion: The folder picker opens or an honest message is shown; cancelling returns to Settings with no crash and no destructive action.
