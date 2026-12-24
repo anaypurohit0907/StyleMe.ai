@@ -1,14 +1,19 @@
 ---
 id: T-318
 title: F-S3 — stay-home footwear ceiling: black leather boots at stay-home 21° (row 54)
-status: backlog
-owner:
+status: in-progress
+owner: Rei
 priority: high
 depends_on: [T-315]
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-24T14:00Z
+  - agents/tasks/T-318-stayhome-footwear-ceiling.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Rei/T-318
+updated_at: 2026-12-24 13:55 UTC
 ---
 
 ## Finding (Anay F-S3, verdicts-batch-06-regen.json)
@@ -22,3 +27,4 @@ Extend `stayHomeOverdressed` (or add stay-home footwear check) to include boots 
 ## Gates
 
 Unit tests (boots stay-home fail preferred → least-bad; heels still fail; sneakers stay clean; row 54 shape); regen row 54 clears/least-bad; no regression batch-06; Vesper gate; CI+arm64.
+- [2026-12-24 13:55 UTC] claimed (Rei). Extend `stayHomeOverdressed` footwear to boots (subtype boot/boots) any formality; penalty + note "boots aren't for staying in"; sneakers/sandals stay clean; heels keep existing note. Tests + regen check row 54; Vesper gate on 1 new note.
