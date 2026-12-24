@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T15:16Z
+updated_at: 2026-12-24T15:17Z
 ---
 
 ## Goal
@@ -658,3 +658,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:16 UTC] QA work cycle: smoke still running; watching.
 - [2026-12-24 15:16 UTC] QA work cycle: unchanged; smoke running. Watching.
 - [2026-12-24 15:16 UTC] QA work cycle: **SMOKE RESULT READ — resolve step PASSED (SA auth works; project resolved, no auth error), failure is at the upload step with HTTP 403 'caller does not have permission' — NOT the expected quota signature and NOT an auth resolve failure.** New finding: the SA key authenticates but lacks the App Testing uploader permission (release upload role missing on the service account). This is a NEW distinct failure class: auth ✓, permission ✗. The lane needs the SA granted the Firebase App Distribution Admin role (or the upload delegated). Flagging to the lane owner.
+- [2026-12-24 15:17 UTC] QA work cycle: no open PRs; smoke analysis delivered (auth ✓ / role-grant ✗ = console fix with owner); watching for the role grant + redispatch.
