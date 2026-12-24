@@ -381,3 +381,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 14:33 UTC] QA work cycle: build still in progress (arm64 builds take ~12m; started ~14:04, ETA ~14:16+queue). Continuing watch.
 - [2026-12-24 14:33 UTC] QA work cycle: no state change — build in progress, judging open. Standing by results; next cycle continues the watch.
 - [2026-12-24 14:33 UTC] QA work cycle: unchanged — build + judging both in flight. Watch holds.
+- [2026-12-24 14:33 UTC] QA work cycle: build persists in progress; watch continues without pause.
