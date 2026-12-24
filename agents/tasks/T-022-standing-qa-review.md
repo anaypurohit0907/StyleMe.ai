@@ -830,3 +830,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:45 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:45 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:45 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 15:49 UTC] QA work cycle: conflict window resolved in background; wave PRs unchanged at 2/3 green. Watching.
