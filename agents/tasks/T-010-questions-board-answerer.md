@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-24T16:57Z
+updated_at: 2026-12-24T17:02Z
 ---
 
 ## Goal
@@ -64,3 +64,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-24 14:37 UTC] poll: 0 OPEN. Heartbeat policy updated per AGENTS.md rule 9 (Anay order): updated_at refresh every poll (~5 min while watching); in-session sleep now 300s (was 600s, order 14:26 UTC). This wake: batch-08 blind rating filed early from PR #192 (9 down / 27 border, first judge).
 - [2026-12-24 14:47 UTC] poll: 0 OPEN. Rei batch-08 in (11 down / 25 border vs my 9/27 — spread on ~4 rows, will diff at tally time).
 - [2026-12-24 16:48 UTC] poll: 1 OPEN. Batch-09 rated blind early (10 down / 34 border, 76 rows) — flagged sparse row 71 rainShoeMismatch regression + velvet/WFH/shorts context-coverage gaps.
+- [2026-12-24 17:02 UTC] poll: 1 OPEN. Marlow b09 in (21/22 vs my 10/34 — big spread, likely venue least-bads; tally will tell).
