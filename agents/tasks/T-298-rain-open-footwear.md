@@ -1,7 +1,7 @@
 ---
 id: T-298
 title: batch-06 — rain × open footwear: sandals/heels in rain have no rain-shoe mismatch penalty
-status: in-progress
+status: done
 owner: Wren
 priority: high
 depends_on: [T-297]
@@ -27,3 +27,4 @@ Add rain × open-shoe penalty/gate: sandals (subtype sandals/sandal) and heels (
 batch-06 rain rows clear (or least-bad marked); no regression batch-01/02/05/hard-case; heavy green; judges re-rate.
 
 - [2026-12-24 08:00 UTC] claimed (Wren — the class I identified first in my batch-06 rating). Design: `rainShoeMismatch(items, isRaining)` — sandals + heels in rain → per-shoe penalty + note; boots/closed shoes clean; softer at ≥24° (hot-rain sandals are less wrong than cold-rain); `tasteCompatible` gate routes to least-bad.
+- [2026-12-24 10:15 UTC] **done** — PR #176 merged `87faab80`: rainShoeMismatch live (sandals/heels in rain, cold 0.35 / hot 0.15, boots clean, taste gate 0.3); branch/worktree cleaned.
