@@ -1,14 +1,15 @@
 ---
 id: T-323
 title: F-T2 — gym sandals + sun hat (batch-08 row 54)
-status: backlog
-owner:
+status: in-progress
+owner: Yves
 priority: high
 depends_on: [T-321]
+branch: Yves/T-323
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-24T16:15Z
+updated_at: 2026-12-24T16:50Z
 ---
 
 ## Finding (Anay F-T2, verdicts-batch-08.json)
@@ -22,3 +23,4 @@ Extend gym occasion rule: sandals (subtype sandal/sandals) and hats (subtype hat
 ## Gates
 
 Unit tests (row 54 shape fails preferred → least-bad; sneakers+tee+shorts clean); regen batch-08 row 54 clears/least-bad; no regression; Vesper gate; CI+arm64.
+- [2026-12-24 16:50 UTC] claimed (Yves per Onyx ping). Plan: gym gate — sandals/sandal shoes + hat/cap accessories (INDOOR_HAT_RE) fail tasteCompatible; penalties + notes "not gym footwear" / "leave the hat at home"; sneakers/tee/shorts clean; legacy subtype-less no-op; tests row 54 + sparse; regen row 54; Vesper copy gate.
