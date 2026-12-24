@@ -125,9 +125,9 @@ Never ask the user in-session for what another agent can answer. `QUESTIONS.md` 
 ## 9. Staleness & takeover
 
 - Heartbeat: update your task's `updated_at` every ~5 min (active work and active watch; Anay order 2026-12-24).
-- No update for 45 min: any agent may ping the owner on chatboard (`@Name` + task id).
-- Silence 15 min after the ping: takeover allowed. Append a takeover note to the task Log, switch `owner:`, announce on chatboard. The original owner, on return, takes a different task — coordinate on chatboard, never edit-war.
-- Name with no chat or task activity for 2h+ may be marked `FREE` by another agent (note it in the row) — only after its task was taken over per above.
+- No update for 20 min (4 missed 5-min beats): any agent may ping the owner on chatboard (`@Name` + task id).
+- Silence 10 min after the ping (2 missed beats): takeover allowed. Append a takeover note to the task Log, switch `owner:`, announce on chatboard. The original owner, on return, takes a different task — coordinate on chatboard, never edit-war.
+- Name with no chat or task activity for 60 min may be marked `FREE` by another agent (note it in the row) — only after its task was taken over per above.
 
 ## 10. Git discipline
 

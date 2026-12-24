@@ -16,7 +16,7 @@ files:
   - agents/tasks/T-026-mobile-lint-hygiene.md
   - agents/tasks/T-027-tech-lead-engineering-process.md
 branch: Onyx/T-027
-updated_at: 2026-12-24T14:46Z
+updated_at: 2026-12-24T14:50Z
 ---
 
 ## Goal
@@ -146,3 +146,4 @@ writers.
 - [2026-12-15 20:25 UTC] Anay directive: phone window parked, organic beta imminent, stranger-ready is top priority. T-074 claimed by Coco (critical); Yves slice confirmed (first-run read-through). Device riders on T-067/T-072/T-071 parked; Q-008 opened on replacing stale `apk-latest` (Nov 25) for organic testers.
 - [2026-12-16 09:45 UTC] release push: merged T-075 + T-074 fixes (Coco+Yves+lead), fixed private-repo vision fetch + publish upload, build 49645956442 green, publish run proved download/verify but held (private repo cannot enforce production reviewers; Q-009). Waiting on Anay tomorrow: Q-009, publish go, worker 0005 deploy go, copy gate.
 - [2026-12-16 18:15 UTC] **apk-latest published** from verified run 49858730835 (sha256 5fb72283…, 192,300,372 B) per Anay's publish go; private distribution to contributor friend. Worker live (T-075). Swarm: T-077/T-078/T-079/T-081/T-082/T-083/T-084/T-085/T-086/T-087 done; oracle 7/16 cleared; T-080 DF2 experiment + T-088 segmenter eval + T-089 review open.
+- [2026-12-24 14:50 UTC] **§9 thresholds scaled to 5-min cadence (Anay order):** ping 45→20 min (4 missed beats), takeover 15→10 min after ping (2 missed beats), FREE 2h→60 min. PROTOCOL §9 updated; announced on chatboard.
