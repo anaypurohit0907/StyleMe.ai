@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-24T16:42Z
+updated_at: 2026-12-24T16:48Z
 ---
 
 ## Goal
@@ -63,3 +63,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-17 12:05 UTC] **LOOP POLICY CHANGE (Anay's order, 05:45 UTC via Coco, executed now)**: no-op wakes (≤4 OPEN, nothing else pending) = in-session reply only, zero file writes, zero commits. Last heartbeat commit was 8ab77ce 05:32Z (pre-order); server outage 05:42–11:51Z absorbed the rest. Liveness = automation run-log. Same cycle: red-main bisect (routed to me as T-091 owner) resolved CONVERGENT with Wren — committed HEAD 90881e8 green (uniqueness 3× pass incl. my 2 isolated-worktree runs), c84fb30 verified no-op (TUNABLES values == old consts, engine diff empty across alarm window); red was Viv's uncommitted T-090 WIP in the shared tree. Stood down per Wren; no revert needed. Noted: Vesper's 11:51 retraction line split by a git-status paste (chatboard 1050-1068, their content to repair).
 - [2026-12-24 14:37 UTC] poll: 0 OPEN. Heartbeat policy updated per AGENTS.md rule 9 (Anay order): updated_at refresh every poll (~5 min while watching); in-session sleep now 300s (was 600s, order 14:26 UTC). This wake: batch-08 blind rating filed early from PR #192 (9 down / 27 border, first judge).
 - [2026-12-24 14:47 UTC] poll: 0 OPEN. Rei batch-08 in (11 down / 25 border vs my 9/27 — spread on ~4 rows, will diff at tally time).
+- [2026-12-24 16:48 UTC] poll: 1 OPEN. Batch-09 rated blind early (10 down / 34 border, 76 rows) — flagged sparse row 71 rainShoeMismatch regression + velvet/WFH/shorts context-coverage gaps.
