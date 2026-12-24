@@ -791,7 +791,8 @@ export default function Settings() {
               <Title>Choose theme</Title>
               <ScrollView
                 style={{ maxHeight: 460 }}
-                showsVerticalScrollIndicator={false}
+                showsVerticalScrollIndicator
+                persistentScrollbar
                 contentContainerStyle={{ gap: space.s }}>
                 <Caption>Modes</Caption>
                 {MODE_OPTIONS.map((option) => (
