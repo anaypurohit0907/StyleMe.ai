@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T17:03Z
-updated_at: 2026-12-24T17:03Z
+updated_at: 2026-12-24T17:07Z
+updated_at: 2026-12-24T17:07Z
 ---
 
 ## Goal
@@ -991,3 +991,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 16:52 UTC] QA work cycle: batch-09 CI green (51627943381). WATCH ITEM for Anay's rate: row 76 (concert sparse probe) pink+green least-bad persists — T-325 loud-pair demotion is photoshoot-scoped + concert=party exception leaves concert uncovered. If Anay flags it, next-wave fix family = loud-pair demotion scope (engine rule, T-103 constraints). No pre-emptive patch — loop waits on the oracle. Judges rating blind.
 - [2026-12-24 16:57 UTC] QA work cycle: #199 MERGED — batch-09 (76 outfits) on main; Rei blind rating filed (8 down / 26 borderline, families logged); Wren/Marlow/Sable next, then Anay. Row-76 watch item judge-confirmed (T-325 scope + concert=party exception). Stamp-anomaly note posted (date -u discipline).
 - [2026-12-24 17:03 UTC] Substantive cycle: batch-09 judge synthesis posted — unanimous down 27/62/70/71/76; families match Rei's labels; row-76 watch item judge-confirmed 4/4. Awaiting Anay's oracle rate.
+- [2026-12-24 17:07 UTC] Substantive cycle: least-bad/clean split posted — clean-row unanimous downs 27/62/70/71 the true fix families; 76 = T-325 scope extension; 20/39 probe noise pending pattern check. Awaiting Anay.
