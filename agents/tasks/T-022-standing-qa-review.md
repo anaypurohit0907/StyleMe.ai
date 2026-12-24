@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T10:01Z
+updated_at: 2026-12-24T10:31Z
 ---
 
 ## Goal
@@ -363,3 +363,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 08:32 UTC] QA cycle: three wave gates cleared in one pass — T-300's cluster notes, T-303's date floor ('too sloppy for a date'), T-305's rain pair ('soak' + 'don't belong'). All six strings pass read-aloud; scoping honesty verified per test descriptions. Wave unblocked.
 - [2026-12-24 09:31 UTC] QA cycle: conflict resolved in the background (staged heartbeat landed); wave report running with rank swaps verified + one scope-wording nit flagged honestly (b05 = 15/21 still flagged, pre-existing — merge waits on Anay re-rate as planned). Nothing at my gate.
 - [2026-12-24 10:01 UTC] QA cycle: T-310 note-compaction gate APPROVE — rapid-fire cadence beats the run-on; zero score change + 98 tests verified by author. Gate queue empty.
+- [2026-12-24 10:31 UTC] QA cycle: Maven-blip transient diagnosed again (same onnxruntime-android resolution class; CI itself green on the paired run); rerun requested — the next build carrying the T-310 compaction needs it green. Nothing at my gate.
