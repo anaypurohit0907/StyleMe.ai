@@ -6,11 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-<<<<<<< HEAD
 updated_at: 2026-12-24T15:48Z
-=======
-updated_at: 2026-12-24T15:48Z
->>>>>>> f10176bb (coord: Vesper work cycle — wave PRs at CI)
 ---
 
 ## Goal
@@ -805,6 +801,7 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:42 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:42 UTC] QA work cycle: no change; watching.
 <<<<<<< HEAD
+<<<<<<< HEAD
 - [2026-12-24 15:45 UTC] QA work cycle: #197 at 2/3 green — all four wave PRs nearly full; lead review the last step. Watching.
 - [2026-12-24 15:45 UTC] QA work cycle: unchanged; arm64s grinding across the wave. Watching.
 - [2026-12-24 15:45 UTC] QA work cycle: no change; watching.
@@ -823,3 +820,19 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:47 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:47 UTC] QA work cycle: four wave PRs all at 2/3 green (arm64 x4 grinding in parallel); copy gates all cleared (#194/#196 approved, #195/#197 zero-new-strings); lead review the last step. Watching the arm64 batch.
 - [2026-12-24 15:48 UTC] QA work cycle: unchanged; watching the arm64 batch.
+=======
+- [2026-12-24 15:43 UTC] QA work cycle: three wave PRs — #194/#195 fully green, #196 at 1/3; all copy gates cleared. Watching CI to full green + lead merges.
+- [2026-12-24 15:43 UTC] QA work cycle: unchanged; #196 arm64 grinding. Watching.
+- [2026-12-24 15:43 UTC] QA work cycle: no change; watching.
+- [2026-12-24 15:43 UTC] QA work cycle: #196 now 2/3 green; all three PRs approaching full green. Watching.
+- [2026-12-24 15:43 UTC] QA work cycle: unchanged; #196 arm64 finishing. Watching.
+- [2026-12-24 15:44 UTC] QA work cycle: no change; watching.
+- [2026-12-24 15:44 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 15:44 UTC] QA work cycle: T-325 PR #197 opened — the fourth wave family (loud-pair weight bump 2.0→3.5 + photoshoot least-bad scope); same gated note string reused (no new copy); tests 34 pass; sparse probes honestly noted as needing wardrobe alternatives, not scoring changes. Independent read: clean design, uniqueness-safe. Watching CI.
+- [2026-12-24 15:44 UTC] QA work cycle: four wave PRs open; #194/#195/#196 at code review (copy cleared), #197 CI starting. Watching.
+- [2026-12-24 15:44 UTC] QA work cycle: #197 first check green; wave intact. Watching.
+- [2026-12-24 15:44 UTC] QA work cycle: no change; watching.
+- [2026-12-24 15:45 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 15:45 UTC] QA work cycle: no movement; watching.
+- [2026-12-24 15:45 UTC] QA work cycle: unchanged; watching.
+>>>>>>> main
