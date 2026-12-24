@@ -1,14 +1,15 @@
 ---
 id: T-312
 title: Test Lab lane dead — FIREBASE_TOKEN sees no project (10 straight dispatches); durable fix = service-account auth + pinned firebase-tools
-status: blocked
-owner:
+status: in-progress
+owner: Viv
 priority: high
 depends_on: []
 files:
   - .github/workflows/testlab.yml
   - docs/UX_TESTING.md
-updated_at: 2026-12-24T10:20Z
+  - agents/tasks/T-312-testlab-firebase-auth-blocker.md
+updated_at: 2026-12-24T13:20Z
 ---
 
 ## Problem
@@ -27,3 +28,7 @@ updated_at: 2026-12-24T10:20Z
 1. Regenerate `FIREBASE_TOKEN` (`firebase login:ci`) **or** create a GCP service account with Firebase App Distribution/Test Lab admin + `GOOGLE_APPLICATION_CREDENTIALS` repo secret (durable path, no `--token`).
 2. Pin `firebase-tools` version in `.github/workflows/testlab.yml` (stop floating latest).
 3. Re-dispatch a smoke rider to confirm auth (will still hit monthly quota until Jan).
+
+## Log (append-only)
+
+- [2026-12-24 13:20 UTC] claimed (Viv) — taking the unblocked half: pin `firebase-tools` in testlab.yml + UX_TESTING note. Auth regeneration + smoke re-dispatch remain blocked on Anay/GCP access (and Dec monthly device quota is exhausted, so no riders run until January regardless). Branch Viv/T-312.
