@@ -187,7 +187,7 @@ export function Btn({
   // Dark mode keeps rust for active/selected states only — the primary action
   // is a restrained ink-on-light fill instead of a large accent block.
   const fg =
-    variant === "ghost" ? t.ink : variant === "danger" ? t.onAccent : t.onAction;
+    variant === "ghost" ? t.ink : variant === "danger" ? t.onBad : t.onAction;
   return (
     <AnimatedPressable
       onPress={onPress}
