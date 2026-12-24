@@ -340,3 +340,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-323 | F-T2 gym sandals + sun hat (batch-08 row 54) | done | Yves | high | 2026-12-24 17:00 UTC |
 | T-324 | F-T3 professional-occasion fabric/shoe ceiling (batch-08 rows 43,46) | done | Rei | high | 2026-12-24 15:55 UTC |
 | T-325 | F-T4 least-bad loud-pair weight bump (batch-08 row 64 + regen-v2 #81) | done | Yves | high | 2026-12-24 17:25 UTC |
+| T-326 | Batch-09 fresh-exploration pack (Anay rotation 2 fresh + 1 regression; Coco generator) | in-progress | Coco | high | 2026-12-24 17:50 UTC |
