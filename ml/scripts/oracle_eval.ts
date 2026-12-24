@@ -10,7 +10,7 @@
  *
  *   npx vite-node ml/scripts/oracle_eval.ts
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const BATCHES = [
   {
@@ -24,6 +24,15 @@ const BATCHES = [
     verdicts: "docs/ORACLE_PACKS/verdicts-batch-02.json",
     rated: "docs/ORACLE_PACKS/batch-02-rated.md",
     current: "docs/ORACLE_PACKS/batch-02.md",
+  },
+  // T-301 (batch-06 wave): frozen 77-row verdict pack vs the current-engine
+  // regen. T-301 gate: all 30 thumbs-down + 12 borderlines must clear (the
+  // same context+pieces must no longer be offered clean).
+  {
+    label: "batch-06",
+    verdicts: "docs/ORACLE_PACKS/verdicts-batch-06.json",
+    rated: "docs/ORACLE_PACKS/batch-06.md",
+    current: "docs/ORACLE_PACKS/batch-06-regen.md",
   },
 ] as const;
 
@@ -76,6 +85,10 @@ let totalBorder = 0;
 let clearedBorder = 0;
 
 for (const b of BATCHES) {
+  if (!existsSync(b.verdicts) || !existsSync(b.rated) || !existsSync(b.current)) {
+    console.log(`\n${b.label}: skipped — missing ${[b.verdicts, b.rated, b.current].find((f) => !existsSync(f))} (run the regen first)`);
+    continue;
+  }
   const verdicts = JSON.parse(readFileSync(b.verdicts, "utf8")) as Verdicts;
   const rated = parseRows(b.rated);
   const current = parseRows(b.current);
