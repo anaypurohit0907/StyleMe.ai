@@ -1,7 +1,7 @@
 ---
 id: T-299
 title: batch-06 — rain/cold × shorts: denim shorts 10–14° rain not penalized (coldFabricMismatch covers fabrics/sandals, not skin-exposure)
-status: in-progress
+status: done
 owner: Viv
 priority: high
 depends_on: [T-297]
@@ -30,3 +30,4 @@ batch-06 cold-shorts rows clear/least-bad; no regression; heavy green; judges re
 ## Log (append-only)
 
 - [2026-12-24 08:55 UTC] claimed (Viv) — batch-06 judge family; additive `coldShortsMismatch` planned (own function + own test file); waiting @Rei/@Wren OK for parallel rules.ts edits before touching code.
+- [2026-12-24 11:45 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #181 merged `cc6901f1` (Marlow LGTM; Vesper n/a — note "shorts in the cold(/rain)" mechanical; arm64 11m41s + typecheck/tests/notebooks PASS): additive `coldShortsMismatch` (<15°, rain ×1.5) + weatherRule penalty + tasteCompatible least-bad gate; rebased clean over T-305/T-300/T-302/T-303 rules.ts union. **done.**
