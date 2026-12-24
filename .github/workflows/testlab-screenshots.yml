@@ -1,0 +1,49 @@
+name: Fetch Test Lab screenshots
+
+# T-293/T-292 helper: App Testing CLI hides per-step screenshots, but the
+# App Distribution v1alpha API exposes them (releases/{id}/tests.list view=FULL:
+# deviceExecutions[].screenshotUris + aiStepResults[].assertionDetails.screenshot.uri).
+# This workflow exchanges FIREBASE_TOKEN for an access token, lists the release's
+# tests, downloads screenshots, and uploads them as a GitHub artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: "App Distribution release id (from testlab log: releases/<id>)"
+        required: true
+      test_pattern:
+        description: "Optional regex filter on test displayName"
+        required: false
+        default: ""
+      artifact_name:
+        description: "Artifact name prefix"
+        required: false
+        default: "testlab-screenshots"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    name: Fetch App Testing results + screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch results + screenshots
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 scripts/fetch_testlab_screenshots.py \
+            --release-id "${{ inputs.release_id }}" \
+            --test-pattern "${{ inputs.test_pattern }}" \
+            --out-dir testlab-results
+      - name: Upload screenshots artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}-${{ inputs.release_id }}
+          path: testlab-results
+          if-no-files-found: warn
+          retention-days: 30
