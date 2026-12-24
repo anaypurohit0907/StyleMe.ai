@@ -560,3 +560,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:01 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:01 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:02 UTC] QA work cycle: T-321 claimed — batch-08 findings wave organized: 3-judge consensus cross-referenced (ALL-3-down: 18/21/43/44/54; 2-of-3: 25/29/48/56/57/64), four consensus families named (soft-floral at formal, gym wrong-clothes, linen+boots rain-travel, pink+green beyond errands/travel). Wave split awaits Anay's verdict. Watching.
+- [2026-12-24 15:02 UTC] QA work cycle: no change; watching the verdict-gated wave split.
