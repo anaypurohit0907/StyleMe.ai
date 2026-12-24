@@ -132,66 +132,68 @@ _Denim on denim + patterns (striped, check, graphic, polka-dot) and relaxed/over
 | 84 | work 24° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (shorts) [denim]; 🟫 brown shoes·f3 (boot) [leather] |
 | 85 | work 24° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather] |
 | 86 | work 24° · least-bad | 🟥 red top·f2 (sweater) [knit] check oversized; ⬛ black bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [canvas] |
-| 87 | brunch 18° · rain | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (shorts) [denim]; 🟫 brown shoes·f3 (boot) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy |
-| 88 | brunch 18° · rain | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy |
+| 87 | brunch 18° · rain | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy |
+| 88 | brunch 18° · rain | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; ⬛ black bottom·f2 (jeans) [denim] baggy; 🟫 brown shoes·f3 (boot) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy |
 | 89 | wedding 22° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (shorts) [denim]; ⬛ black shoes·f2 (sandals) [leather] |
 | 90 | wedding 22° · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; ⬛ black bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [canvas] |
 | 91 | wedding 22° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (shorts) [denim]; ⬜ white shoes·f2 (sneakers) [canvas] |
-| 92 | rainy-day 10° · rain | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; ⬛ black bottom·f2 (jeans) [denim] baggy; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
-| 93 | rainy-day 10° · rain | 🟥 red top·f2 (sweater) [knit] check oversized; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
-| 94 | rainy-day 10° · rain | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
-| 95 | date-night 20° | 🟥 red top·f2 (sweater) [knit] check oversized; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather] |
-| 96 | travel 14° · rain | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; ⬛ black bottom·f2 (jeans) [denim] baggy; 🟫 brown shoes·f3 (boot) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
-| 97 | festival 28° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (shorts) [denim]; ⬛ black shoes·f2 (sandals) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
-| 98 | festival 28° · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; ⬛ black bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
-| 99 | festival 28° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (shorts) [denim]; ⬜ white shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
-| 100 | stay-home 21° | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; ⬛ black bottom·f2 (jeans) [denim] baggy; ⬛ black shoes·f2 (sandals) [leather] |
+| 92 | funeral 12° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; ⬛ black bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [canvas]; ⬛ black outerwear·f3 (jacket) [leather] boxy |
+| 93 | funeral 12° · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; ⬛ black bottom·f2 (jeans) [denim] baggy; 🟫 brown shoes·f3 (boot) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy |
+| 94 | rainy-day 10° · rain | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; ⬛ black bottom·f2 (jeans) [denim] baggy; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
+| 95 | rainy-day 10° · rain | 🟥 red top·f2 (sweater) [knit] check oversized; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
+| 96 | rainy-day 10° · rain | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
+| 97 | date-night 20° | 🟥 red top·f2 (sweater) [knit] check oversized; 🟦 blue bottom·f2 (jeans) [denim] relaxed; 🟫 brown shoes·f3 (boot) [leather] |
+| 98 | travel 14° · rain | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; ⬛ black bottom·f2 (jeans) [denim] baggy; 🟫 brown shoes·f3 (boot) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
+| 99 | festival 28° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (shorts) [denim]; ⬛ black shoes·f2 (sandals) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
+| 100 | festival 28° · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; ⬛ black bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
+| 101 | festival 28° · least-bad | 🟦 blue top·f3 (blouse) [cotton] striped relaxed; 🟦 blue bottom·f2 (shorts) [denim]; ⬜ white shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
 
 ## batch-06 · Rainy City
 _Rain contexts + layered coats/boots/denim/wool — wet-weather coverage and warmth._
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 101 | interview 4° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; 🟦 navy outerwear·f4 (coat) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
-| 102 | interview 4° | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; 🟦 navy outerwear·f4 (coat) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
-| 103 | interview 4° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; 🟫 brown shoes·f4 (boot) [leather]; 🟦 navy outerwear·f4 (coat) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
-| 104 | work 24° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 105 | work 24° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; 🟫 brown shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 106 | work 24° | 🟨 cream top·f3 (sweater) [knit] relaxed; ⬛ black bottom·f3 (trousers) [wool] tailored; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 107 | brunch 18° · rain | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; 🟫 tan outerwear·f3 (coat) [cotton] relaxed; ⬛ black accessory·f3 (bag) [leather] |
-| 108 | brunch 18° · rain | 🟦 navy top·f3 (sweater) [wool]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f3 (boot) [leather]; 🟫 tan outerwear·f3 (coat) [cotton] relaxed; ⬛ black accessory·f3 (bag) [leather] |
-| 109 | brunch 18° · rain | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; 🟫 tan outerwear·f3 (coat) [cotton] relaxed; ⬛ black accessory·f3 (bag) [leather] |
-| 110 | wedding 22° · least-bad | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
-| 111 | wedding 22° · least-bad | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
-| 112 | wedding 22° · least-bad | 🟦 navy top·f3 (sweater) [wool]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
-| 113 | date-night 20° | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 114 | festival 28° · least-bad | ⬜ white top·f3 (blouse) [cotton] tailored; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
-| 115 | festival 28° · least-bad | ⬜ white top·f3 (blouse) [cotton] tailored; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
-| 116 | stay-home 21° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather] |
-| 117 | stay-home 21° | 🟦 navy top·f3 (sweater) [wool]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f2 (sneakers) [canvas] |
-| 118 | stay-home 21° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas] |
+| 102 | interview 4° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; 🟦 navy outerwear·f4 (coat) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
+| 103 | interview 4° | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; 🟦 navy outerwear·f4 (coat) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
+| 104 | interview 4° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; 🟫 brown shoes·f4 (boot) [leather]; 🟦 navy outerwear·f4 (coat) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
+| 105 | work 24° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 106 | work 24° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; 🟫 brown shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 107 | work 24° | 🟨 cream top·f3 (sweater) [knit] relaxed; ⬛ black bottom·f3 (trousers) [wool] tailored; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 108 | brunch 18° · rain | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; 🟫 tan outerwear·f3 (coat) [cotton] relaxed; ⬛ black accessory·f3 (bag) [leather] |
+| 109 | brunch 18° · rain | 🟦 navy top·f3 (sweater) [wool]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f3 (boot) [leather]; 🟫 tan outerwear·f3 (coat) [cotton] relaxed; ⬛ black accessory·f3 (bag) [leather] |
+| 110 | brunch 18° · rain | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; 🟫 tan outerwear·f3 (coat) [cotton] relaxed; ⬛ black accessory·f3 (bag) [leather] |
+| 111 | wedding 22° · least-bad | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
+| 112 | wedding 22° · least-bad | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
+| 113 | wedding 22° · least-bad | 🟦 navy top·f3 (sweater) [wool]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
+| 114 | date-night 20° | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 115 | festival 28° · least-bad | ⬜ white top·f3 (blouse) [cotton] tailored; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
+| 116 | festival 28° · least-bad | ⬜ white top·f3 (blouse) [cotton] tailored; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f3 (bag) [leather] |
+| 117 | stay-home 21° | 🟨 cream top·f3 (sweater) [knit] relaxed; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas] |
+| 118 | stay-home 21° | 🟦 navy top·f3 (sweater) [wool]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f2 (sneakers) [canvas] |
+| 119 | stay-home 21° | 🟦 navy top·f3 (sweater) [wool]; 🩶 grey bottom·f3 (trousers) [wool]; ⬛ black shoes·f2 (sneakers) [canvas] |
 
 ## batch-06 · Evening Edit
 _Jewel tones, silk/velvet/lace, heels/sandals, dresses and blazers for night-out contexts._
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 119 | interview 4° | 🟩 green dress·f4 (dress) [silk] floral slim; ⬛ black shoes·f4 (heels); ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
-| 120 | interview 4° | 🟩 green dress·f4 (dress) [silk] floral slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
-| 121 | work 24° | 🟩 green dress·f4 (dress) [silk] floral slim; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
-| 122 | work 24° | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
-| 123 | work 24° | 🟪 purple top·f4 (blouse) [silk] floral tailored; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
-| 124 | brunch 18° · rain | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 125 | wedding 22° | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 126 | wedding 22° | ⬛ black dress·f4 (dress) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
-| 127 | funeral 12° | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels); ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
-| 128 | funeral 12° | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
-| 129 | rainy-day 10° · rain · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 130 | rainy-day 10° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
-| 131 | date-night 20° | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
-| 132 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather] |
-| 133 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels) |
-| 134 | stay-home 21° · least-bad | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather] |
+| 120 | interview 4° | 🟩 green dress·f4 (dress) [silk] floral slim; ⬛ black shoes·f4 (heels); ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
+| 121 | interview 4° | 🟩 green dress·f4 (dress) [silk] floral slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
+| 122 | work 24° | 🟩 green dress·f4 (dress) [silk] floral slim; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
+| 123 | work 24° | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
+| 124 | work 24° | 🟪 purple top·f4 (blouse) [silk] floral tailored; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
+| 125 | brunch 18° · rain | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 126 | wedding 22° | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 127 | wedding 22° | ⬛ black dress·f4 (dress) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
+| 128 | funeral 12° · least-bad | ⬛ black top·f4 (blouse) [lace] slim; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (heels); ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
+| 129 | funeral 12° · least-bad | ⬛ black dress·f4 (dress) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
+| 130 | funeral 12° · least-bad | ⬛ black top·f4 (blouse) [lace] slim; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
+| 131 | rainy-day 10° · rain · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 132 | rainy-day 10° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
+| 133 | date-night 20° | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
+| 134 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather] |
+| 135 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels) |
+| 136 | stay-home 21° · least-bad | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather] |
 
 ## batch-06 · Sparse 3-piece probes
 
@@ -199,14 +201,14 @@ _Minimal wardrobes covering the silent-empty regression class — least-bad rank
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 135 | interview 20° · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
-| 136 | rainy-day 8° · rain | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); ⬛ black shoes·f2 (sneakers) |
-| 137 | funeral 16° · least-bad | 🟥 red top·f2 (t-shirt); 🟦 blue bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
-| 138 | wedding 24° · least-bad | ⬜ white top·f2 (t-shirt); 🟦 navy bottom·f2 (trousers); ⬛ black shoes·f2 (sneakers) |
-| 139 | date-night 19° | ⬛ black top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬛ black shoes·f4 (heels) |
-| 140 | festival 10° · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); 🟫 tan shoes·f2 (sandals) |
-| 141 | travel 15° · least-bad | 🩷 pink top·f2 (t-shirt); 🟩 green bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
+| 137 | interview 20° · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
+| 138 | rainy-day 8° · rain | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); ⬛ black shoes·f2 (sneakers) |
+| 139 | funeral 16° · least-bad | 🟥 red top·f2 (t-shirt); 🟦 blue bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
+| 140 | wedding 24° · least-bad | ⬜ white top·f2 (t-shirt); 🟦 navy bottom·f2 (trousers); ⬛ black shoes·f2 (sneakers) |
+| 141 | date-night 19° | ⬛ black top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬛ black shoes·f4 (heels) |
+| 142 | festival 10° · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); 🟫 tan shoes·f2 (sandals) |
+| 143 | travel 15° · least-bad | 🩷 pink top·f2 (t-shirt); 🟩 green bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
 
-**Total outfits:** 141 (batch-05 regression + batch-06 regression, including sparse probes).
+**Total outfits:** 143 (batch-05 regression + batch-06 regression, including sparse probes).
 
 _Generated from `recommend()` on current main — do not hand-edit._
