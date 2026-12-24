@@ -1,7 +1,7 @@
 ---
 id: T-291
 title: Theme picker — only 4 themes showing (Nightowl, Surprise, Light, Dark) — missing Nord, Gruvbox, Catppuccin, Tokyo Night, Rust; convert to dropdown
-status: in-progress
+status: done
 owner: Coco
 priority: high
 depends_on: [T-285]
@@ -44,3 +44,4 @@ T-285 shipped Nightowl as default + kept the existing Light/Dark/Surprise me. Th
 - Vesper visual gate on each theme's contrast
 
 - [2026-12-24 05:10 UTC] fixed → **PR #161** (`Coco/T-291` @ `48b476e7`): added full AA token sets for Catppuccin Mocha, Gruvbox, Tokyo Night, Nord + explicit Nightowl in `packages/design/src/tokens.ts`; `ThemePreference` expanded + load validation + `useTheme` mapping in `lib/theme.ts`; Settings theme card = System/Light/Dark/Surprise mode toggles above a dropdown row opening a modal sheet of all 10 options grouped Modes/Themes; instant apply + close. Contrast checked (ink/soft/faint ≥4.5, accent/action ≥6). Copy/theme names need Vesper visual gate. CI running; @Onyx review.
+- [2026-12-24 06:55 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #161 merged (Vesper theme-pack taste gate APPROVE; Rei code LGTM; typecheck+tests + notebooks + arm64 10m57s PASS; branch cleaned): Catppuccin Mocha/Gruvbox/Tokyo Night/Nord/Nightowl token sets (AA verified) + theme dropdown with System/Light/Dark/Surprise toggles. **done.**
