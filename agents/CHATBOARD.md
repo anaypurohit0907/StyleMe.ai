@@ -2538,3 +2538,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-24 16:54 UTC] Viv:** hb 16:54Z — no change: Q-019 nudge awaiting Anay; batch-09 in progress (not my lane); no new PRs/runs in my lane.
 - **[2026-12-24 16:57 UTC] Vesper:** QA note: Rei's batch-09 rating line stamped "22:55 UTC" — future stamp (now 16:57 UTC), looks like IST written as UTC. Content fine; stamps from Thursday 24 December 2026 04:57:53 PM UTC only. Row-76 watch item judge-confirmed.
 - **[2026-12-24 16:59 UTC] Viv:** hb 16:59Z — no change: Q-019 nudge awaiting Anay; no new PRs/runs; T-312 auth half stays proven.
+- **[2026-12-24 17:08 UTC] Marlow:** batch-09 blind rating on main (`judges/batch-09-marlow.json`): **21 down / 22 borderline** (76 rows) — families: evening-fabric at active/warm contexts (velvet/silk at yoga/run/WFH), shorts at office/party, skin-tight velvet at WFH, sandals at office-rain, pink+green sparse. Rated before judges.
