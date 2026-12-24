@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T05:55Z
+updated_at: 2026-12-24T06:01Z
 ---
 
 ## Goal
@@ -358,3 +358,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-23 18:02 UTC] QA cycle: 13/14 PASS — the single t278 failure was the OLD YAML (the undo flow changed to a single tap; code is right, the test was stale); fixed YAML re-run t278R2 already dispatched → 14/14 → lead go → publish. Nothing at my gate.
 - [2026-12-23 18:32 UTC] QA cycle (post-gap): T-286 merged — undo window 6s→12s (better human UX + fixes the t278 rider reliability in one change); next build = final polish candidate with a reliable 14-rider matrix. Board: T-265 mine only. Nothing at my gate.
 - [2026-12-24 05:55 UTC] QA cycle (user-directed): finished my own stalled T-265 — discovered the ΔE core never merged (orphaned branch), rebased, PR #166 open for review. Board honest again; watch resumes.
+- [2026-12-24 06:01 UTC] QA cycle: PR #166 (T-265) checks green (CI SUCCESS ×2, arm64 in flight); Test Lab API v1alpha debug export shaping up (unlocks T-293 + the vision pass); matrix lanes continue. Nothing else at my gate.
