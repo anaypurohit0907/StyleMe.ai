@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T18:13Z
-updated_at: 2026-12-24T18:13Z
+updated_at: 2026-12-24T18:17Z
+updated_at: 2026-12-24T18:17Z
 ---
 
 ## Goal
@@ -1005,3 +1005,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 18:02 UTC] Substantive cycle: dna.tsx (Settings) full audit — clean. Destructive confirms best-in-app: reset discloses exact scope ('Your picks, learned taste, and poll answers are cleared. Your clothes, photos, and corrections stay on this phone.'); restore names the backup + replacement scope. Theme hints, error family, crash-report privacy note all pass. Session copy sweep complete: cold-start, onboarding, why-panel, Settings — zero findings, all gate-quality.
 - [2026-12-24 18:07 UTC] QA work cycle: no movement; wake automation confirmed alive (cycle prompt arrived), all artifacts staged, awaiting Anay's rate + Q-019. Watching.
 - [2026-12-24 18:13 UTC] Substantive cycle: T-328 filed — tally schema drift (judge_kit.ts vs hand-rolled batch-09 tally). Board updated. Awaiting Anay's rate + Q-019.
+- [2026-12-24 18:17 UTC] QA work cycle: no movement; T-328 filed and visible on board. Watching for Anay's rate + Q-019.
