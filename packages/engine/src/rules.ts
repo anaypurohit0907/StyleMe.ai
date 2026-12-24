@@ -676,6 +676,13 @@ export const weatherRule: Rule = (items, rc) => {
     s -= rainShoes;
     notes.push("open shoes in rain");
   }
+  // T-300: sweater/knit + open sandals is a season mix (least-bad coherence;
+  // ranks boots/sneakers above sandals and names the mismatch honestly).
+  if (sweaterSandalsMix(items)) {
+    s -= 1.2;
+    notes.push("a sweater with sandals mixes seasons");
+  }
+  }
 
   return { score: s, text: reasonSentence(notes, "Dressed for the weather.") };
 };
@@ -883,6 +890,8 @@ const INDOOR_HAT_RE = /(^|\s)(hats?|caps?)$/;
 
 export function accessoryOccasionAllowed(g: Garment, occasion: Occasion): boolean {
   if (g.attrs.slot !== "accessory") return true;
+  // T-300: no accessories (leather bag/hat/scarf) at home — loungewear only.
+  if (occasion === "stay-home" || occasion === "sick-day") return false;
   const family = occasionFamily(occasion);
   if (family !== "office" && family !== "date" && family !== "party") return true;
   const subtype = (g.attrs.subtype ?? "").trim().toLowerCase();
@@ -946,6 +955,39 @@ function sneakerDressyMismatch(items: Garment[], occasion: Occasion): boolean {
   return bodyAvg > 3 || body.some((g) => g.attrs.slot === "dress" && g.attrs.formality >= 3);
 }
 
+/** T-300: evening/fancy fabric classes that read overdressed at home. */
+const DRESSY_FABRICS = new Set(["velvet", "silk", "lace", "chiffon"]);
+
+/** T-300: stay-home × evening/fancy wardrobe — a fancy body/shoes is not a
+ * clean stay-home pick (routes to least-bad with an honest note). */
+function stayHomeOverdressed(items: Garment[]): boolean {
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  if (body.length === 0) return false;
+  const bodyAvg = body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length;
+  if (bodyAvg >= 4) return true;
+  if (body.some((g) => g.attrs.fabric && DRESSY_FABRICS.has(g.attrs.fabric.class))) return true;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const shoeSub = (shoes?.attrs.subtype ?? "").toLowerCase();
+  if (shoes && (shoes.attrs.formality >= 4 || shoeSub === "heels")) return true;
+  return false;
+}
+
+/** T-300: sweater/knit/wool body + open sandals — season-incoherent mix. */
+function sweaterSandalsMix(items: Garment[]): boolean {
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const shoeSub = (shoes?.attrs.subtype ?? "").toLowerCase();
+  if (!shoes || (shoeSub !== "sandals" && shoeSub !== "sandal")) return false;
+  return items.some((g) => {
+    if (g.attrs.slot !== "top" && g.attrs.slot !== "bottom" && g.attrs.slot !== "dress") return false;
+    const sub = (g.attrs.subtype ?? "").toLowerCase();
+    if (sub === "sweater") return true;
+    const f = g.attrs.fabric;
+    return !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && (f.class === "knit" || f.class === "wool" || f.class === "velvet");
+  });
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -964,6 +1006,11 @@ export function tasteCompatible(
     if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) return false;
   }
   if (family === "casual" && body.length > 0 && bodyAvg >= 4) return false;
+  // T-300: stay-home comfort — evening/fancy pieces are not a clean pick.
+  if (occasion === "stay-home" && stayHomeOverdressed(items)) return false;
+  // T-300: conservative formal occasions — skin-tight body pieces route to
+  // least-bad (velvet/silk non-skin-tight stay clean; party/date untouched).
+  if (family === "office" && body.some((g) => g.attrs.fit === "skin-tight")) return false;
   // T-246 F-O6: sneakers under a dressy body at office/errands route to the
   // least-bad pool (honest mismatch line) instead of a clean top-3 pick.
   if (sneakerDressyMismatch(items, occasion)) return false;
@@ -983,6 +1030,9 @@ export function tasteCompatible(
   // design — the T-103 uniqueness headroom cannot absorb a global loud-pair
   // pool rejection. Sparse 3-piece fallback still returns least-bad.
   if (family === "casual" && hasColorPair(items, "pink", "green")) return false;
+  // T-300: travel/errands sparse path — pink+green is a loud complement here
+  // too (row 77 sparse travel probe); sparse fallback stays least-bad.
+  if (family === "errands" && hasColorPair(items, "pink", "green")) return false;
   if (family === "date" && hasColorPair(items, "teal", "red")) return false;
   if (family === "errands" && tempC !== undefined && tempC >= 28) {
     for (const g of items) {
@@ -1050,7 +1100,31 @@ export function occasionTastePenalty(
   const family = occasionFamily(occasion);
   if (dressySneaker) pushNote("sneakers drag a dressy body down");
 
+  if (occasion === "stay-home" || occasion === "sick-day") {
+    // T-300: rank loungewear/casual above fancy pieces in the least-bad pool.
+    for (const g of body) {
+      const fab = g.attrs.fabric;
+      if ((fab && DRESSY_FABRICS.has(fab.class)) || g.attrs.formality >= 4) {
+        penalty += 1.2;
+        pushNote("too dressed up for staying in");
+      }
+    }
+    if (shoes) {
+      const shoeSub = (shoes.attrs.subtype ?? "").toLowerCase();
+      if (shoes.attrs.formality >= 4 || shoeSub === "heels") {
+        penalty += 0.8;
+        pushNote("too dressed up for staying in");
+      }
+    }
+  }
   if (family === "office") {
+    // T-300: skin-tight body pieces read too bold for conservative office/
+    // interview contexts (penalty ranks least-bad; preferred gate above).
+    const skinTight = body.filter((g) => g.attrs.fit === "skin-tight");
+    if (skinTight.length > 0) {
+      penalty += 1.4 * skinTight.length;
+      pushNote("skin-tight pieces read too bold for the office");
+    }
     if (body.length > 0 && bodyAvg < 3) {
       penalty += (3 - bodyAvg) * 1.6;
       pushNote("too casual for the office");

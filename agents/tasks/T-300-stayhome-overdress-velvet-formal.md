@@ -8,13 +8,13 @@ depends_on: [T-297]
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-  - docs/ORACLE_PACKS/batch-06.md
+  - docs/ORACLE_PACKS/batch-06-regen.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
   - agents/tasks/T-300-stayhome-overdress-velvet-formal.md
 branch: Rei/T-300
-updated_at: 2026-12-24 07:40 UTC
+updated_at: 2026-12-24 08:00 UTC
 ---
 
 ## Problem (batch-06 judges)
@@ -32,3 +32,5 @@ updated_at: 2026-12-24 07:40 UTC
 - Verify pink+green clash gate on sparse/least-bad path (T-231) — row 77.
 Tests + batch-06 regen + judges re-rate + heavy gates.
 - [2026-12-24 07:40 UTC] claimed (Rei). Plan: inspect weatherRule/occasion/coherence rules; add conservative stay-home comfort penalty (high-formality/velvet/silk/heels/bag at stay-home), formal-occasion conservative gate for skin-tight/velvet (interview/work/funeral; keep party/date-night), sweater+sandals season-mix coherence note/penalty, verify T-231 pink+green clash on sparse path; targeted engine tests; regen batch-06 + re-rate; heavy gates. Pre-launch quality gate; merge when ready (does not block publish of 51529153786 unless lead wants it in launch build).
+- [2026-12-24 07:50 UTC] implemented (Rei, branch `Rei/T-300`): (1) stay-home/sick-day: `tasteCompatible` rejects `stayHomeOverdressed` (body avg>=4, velvet/silk/lace/chiffon body, heels/f4 shoes); `occasionTastePenalty` adds 1.2/body + 0.8/shoes + note "too dressed up for staying in"; `accessoryOccasionAllowed` skips accessories at home (no leather bag on couch). (2) office family: `tasteCompatible` rejects skin-tight body; penalty 1.4/piece + note "skin-tight pieces read too bold for the office"; non-skin-tight velvet/silk stays clean; date/party untouched. (3) `weatherRule`: sweater/knit/wool body + sandals penalty -1.2 + note "a sweater with sandals mixes seasons" (ranks boots/sneakers above sandals in least-bad). (4) errands/travel family: pink+green preferred-pool gate (sparse row 77 now least-bad with colorRule clash note). New tests `tests/t300-batch06-clusters.test.ts` (8 tests) + targeted 45+ tests PASS. **Regen batch-06 = 82 rows** (+5 stay-home rows surfaced because accessory skip stops cross-archetype dedupe collisions in Monochrome/Denim/Rainy/Evening); judges re-rate needed on new numbering. **Copy gate @Vesper (3 new notes):** "too dressed up for staying in" · "skin-tight pieces read too bold for the office" · "a sweater with sandals mixes seasons".
+- [2026-12-24 08:00 UTC] **frozen-pack fix (Onyx 09:10 UTC):** reverted `docs/ORACLE_PACKS/batch-06.md` to the frozen 77-row verdict reference (Anay row numbers); the 82-row regen output moved to `docs/ORACLE_PACKS/batch-06-regen.md`. Engine/tests unchanged; heavy GREEN + arm64 SUCCESS on prior head, new doc-only commit re-verifies CI.
