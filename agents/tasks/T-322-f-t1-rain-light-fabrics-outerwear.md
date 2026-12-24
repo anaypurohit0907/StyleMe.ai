@@ -1,14 +1,15 @@
 ---
 id: T-322
 title: F-T1 — rain + light fabrics without outerwear at 15–16° rain (batch-08 rows 48, 56, 57)
-status: backlog
-owner:
+status: in-progress
+owner: Yves
 priority: high
 depends_on: [T-321]
+branch: Yves/T-322
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-24T16:15Z
+updated_at: 2026-12-24T16:25Z
 ---
 
 ## Finding (Anay F-T1, verdicts-batch-08.json)
@@ -25,3 +26,4 @@ Add/extend rain outerwear rule: when `isRaining`, temp roughly 10–20°, body i
 ## Gates
 
 Unit tests (rows 48/56/57 shapes fail preferred → least-bad; jacket + linen at rain stays clean); regen batch-08 rows clear/least-bad; no regression batch-06 30/30; Vesper gate; CI+arm64.
+- [2026-12-24 16:25 UTC] claimed (Yves per Onyx ping). Plan: `rainMissingOuterwear(items, isRaining, tempC)` gate for 10–20° rain with no outerwear → least-bad; weatherRule extra −0.35 for linen/chiffon body no-outerwear cool rain (existing −0.3/note unchanged; T-310 rain-once kept); dry/warm-rain untouched; tests rows 48/56/57 shapes + boundaries; regen.
