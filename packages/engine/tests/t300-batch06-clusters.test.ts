@@ -127,7 +127,7 @@ describe("T-300 conservative office × skin-tight", () => {
     expect(pen.notes.join(" ")).toContain("skin-tight pieces read too bold for the office");
   });
 
-  it("keeps non-skin-tight velvet dress clean at interview (borderline stays allowed)", () => {
+  it("T-302 extends the gate: non-skin-tight velvet dress is also demoted at interview/work", () => {
     const dress = item("d", {
       slot: "dress",
       colors: ["black"],
@@ -145,7 +145,10 @@ describe("T-300 conservative office × skin-tight", () => {
       subtype: "blazer",
       ...VELVET,
     });
-    expect(tasteCompatible([dress, heels, blazer, blackBag], "interview", 4)).toBe(true);
+    expect(tasteCompatible([dress, heels, blazer, blackBag], "interview", 4)).toBe(false);
+    expect(occasionTastePenalty([dress, heels, blazer, blackBag], "interview", 4).notes.join(" ")).toContain("velvet reads too dressy for the office");
+    // date-night keeps velvet allowed
+    expect(tasteCompatible([dress, heels, blackBag], "date-night", 20)).toBe(true);
   });
 });
 
