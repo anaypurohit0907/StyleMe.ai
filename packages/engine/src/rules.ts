@@ -988,6 +988,16 @@ function sweaterSandalsMix(items: Garment[]): boolean {
   });
 }
 
+/** T-302 F-Q4: boots at a wedding are a hard fashion miss (subtype boot/boots;
+ * date/party/concert/funeral keep boots). */
+function bootsAtWedding(items: Garment[], occasion: Occasion): boolean {
+  if (occasion !== "wedding") return false;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  if (!shoes) return false;
+  const sub = (shoes.attrs.subtype ?? "").trim().toLowerCase();
+  return /\bboots?$/.test(sub);
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -1011,6 +1021,12 @@ export function tasteCompatible(
   // T-300: conservative formal occasions — skin-tight body pieces route to
   // least-bad (velvet/silk non-skin-tight stay clean; party/date untouched).
   if (family === "office" && body.some((g) => g.attrs.fit === "skin-tight")) return false;
+  // T-302 F-Q3 (Anay batch-06 5/57/59/60): velvet body pieces are demoted
+  // below work/interview formal contexts regardless of temperature; date/
+  // party keep velvet (T-300 non-skin-tight velvet test updated accordingly).
+  if (family === "office" && body.some((g) => g.attrs.fabric?.class === "velvet")) return false;
+  // T-302 F-Q4 (Anay batch-06 10): no boots at a wedding, any temperature.
+  if (bootsAtWedding(items, occasion)) return false;
   // T-246 F-O6: sneakers under a dressy body at office/errands route to the
   // least-bad pool (honest mismatch line) instead of a clean top-3 pick.
   if (sneakerDressyMismatch(items, occasion)) return false;
@@ -1117,6 +1133,11 @@ export function occasionTastePenalty(
       }
     }
   }
+  // T-302 F-Q4: boots at a wedding — penalty ranks least-bad + names it.
+  if (bootsAtWedding(items, occasion)) {
+    penalty += 1.4;
+    pushNote("boots don't belong at a wedding");
+  }
   if (family === "office") {
     // T-300: skin-tight body pieces read too bold for conservative office/
     // interview contexts (penalty ranks least-bad; preferred gate above).
@@ -1124,6 +1145,12 @@ export function occasionTastePenalty(
     if (skinTight.length > 0) {
       penalty += 1.4 * skinTight.length;
       pushNote("skin-tight pieces read too bold for the office");
+    }
+    // T-302 F-Q3: velvet body pieces read too dressy for the office family.
+    const velvet = body.filter((g) => g.attrs.fabric?.class === "velvet");
+    if (velvet.length > 0) {
+      penalty += 1.2 * velvet.length;
+      pushNote("velvet reads too dressy for the office");
     }
     if (body.length > 0 && bodyAvg < 3) {
       penalty += (3 - bodyAvg) * 1.6;
