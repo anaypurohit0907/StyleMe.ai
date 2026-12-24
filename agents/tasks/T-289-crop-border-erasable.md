@@ -1,7 +1,7 @@
 ---
 id: T-289
 title: CRITICAL — Freehand crop erase doesn't reach border — blue background leaves thick colored border around cutout (Anay APK test)
-status: in-progress
+status: done
 owner: Rei
 priority: critical
 depends_on: []
@@ -41,3 +41,4 @@ Blue background leaves a thick colored border around the cutout; freehand erase 
 
 - [2026-12-24 05:50 UTC] claimed (Rei — critical Anay feedback; assigned by lead 05:45 UTC). Implementing edge-clamp + prepared-photo mapping fix + engine test + rider.
 - [2026-12-24 06:00 UTC] **implemented (Rei, branch `Rei/T-289`).** (1) `MaskEditor.toGrid`: 48dp edge slop + clamp into `[0, SIZE-1]` — border touches/strokes starting just outside the fitted photo now paint/erase the edge cells instead of returning null and dropping the stroke; (2) `capture.tsx`/`segment.ts`: `prepareEditPhoto(originalUri)` (same manipulateAsync width-1024/EXIF-bake as `prepare()` at save) feeds `MaskEditor.photoUri` via `editPhotoUri` state — editor display and `recompositeFromMask` share orientation/aspect (raw originalUri could differ on EXIF-rotated photos, shifting strokes off the border); (3) engine test: erase reaches grid border cells (`mask-editor.test.ts`); (4) rider `tests/t289-crop-border.yaml` (capture → Adjust cutout → Erase drag along left + bottom photo borders → Undo selected → Save returns review card). No copy changes. Known small edge: floating Peek button still overlays the bottom-right canvas corner (48dp); not moved in this PR (UI/visual change) — flag if Anay still sees a dead zone there.
+- [2026-12-24 06:45 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #162 merged `7bfa7e1f` (lead review; typecheck+tests + notebooks + arm64 14m32s PASS; branch cleaned): MaskEditor 48dp edge slop + clamp [0,SIZE-1], prepared EXIF-baked editor photo matches save path, engine border test, t289 blue-bg rider. **done.**
