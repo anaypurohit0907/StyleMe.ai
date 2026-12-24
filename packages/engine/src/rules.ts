@@ -357,6 +357,31 @@ export const statementRule: Rule = (items, rc) => {
   return { score: 0, text: "" };
 };
 
+/**
+ * T-298: rain × open footwear — sandals and heels in rain have no
+ * weather protection. Returns a per-shoe penalty (already weighted):
+ * cold-rain (<24°) 0.35 per open shoe, hot-rain (≥24°) 0.15 (sandals
+ * in a warm drizzle are less wrong than heels in a cold downpour).
+ * Boots, sneakers, and other closed shoes are fine.
+ */
+export function rainShoeMismatch(items: Garment[], tempC?: number): number {
+  let n = 0;
+  let hasOpen = false;
+  for (const g of items) {
+    if (g.attrs.slot !== "shoes") continue;
+    const subtype = (g.attrs.subtype ?? "").toLowerCase();
+    const isSandals = subtype === "sandals" || subtype === "sandal";
+    const isHeels = subtype === "heels" || subtype === "heel";
+    if (!isSandals && !isHeels) continue;
+    hasOpen = true;
+    n++;
+  }
+  if (!hasOpen) return 0;
+  // Rain-shoe penalty is context-aware: cold rain reads worse than warm.
+  const per = tempC !== undefined && tempC >= 24 ? 0.15 : 0.35;
+  return Math.min(n * per, 0.7);
+}
+
 // ---------------------------------------------------------------------------
 // 6. Weather fit
 // ---------------------------------------------------------------------------
@@ -640,6 +665,15 @@ export const weatherRule: Rule = (items, rc) => {
   } else if (isRaining && hasOuter) {
     s += 0.2;
     notes.push("covered for the rain");
+  }
+
+  // T-298: rain × open footwear — sandals and heels in rain have no
+  // weather-appropriate shoe. Boots and closed shoes are the rain footwear.
+  // Softer at ≥24° (hot-rain sandals are less wrong than cold-rain heels).
+  const rainShoes = rainShoeMismatch(items, tempC);
+  if (rainShoes > 0) {
+    s -= rainShoes;
+    notes.push("open shoes in rain");
   }
 
   return { score: s, text: reasonSentence(notes, "Dressed for the weather.") };
@@ -938,6 +972,7 @@ export function tasteCompatible(
   // it honestly (F-B2: coherent winter layers = wardrobe gap, not clean pick).
   if (heatFabricMismatch(items, tempC) > 0) return false;
   if (coldFabricMismatch(items, tempC) > 0) return false;
+  if (rainShoeMismatch(items, tempC) > 0.3) return false;
   // T-229 F-P5 (batch-05 #13): navy+black dark core with a third dark neutral
   // (brown belt) and no white/cream contrast is not a clean preferred pick.
   if (navyBlackMismatch(items)) return false;
