@@ -1,7 +1,7 @@
 ---
 id: T-315
 title: Batch-06 regen residual wave — 5 edge-case thumbs-down (funeral gate, rain shorts 18°, stay-home boots, least-bad pink+green)
-status: in-progress
+status: done
 owner: Onyx
 priority: high
 depends_on: []
@@ -26,3 +26,4 @@ Anay rated `docs/ORACLE_PACKS/batch-06-regen.md` (79 rows, post-wave `cc6901f`):
 - Regen on merged main: `oracle_regression.ts` / `oracle_batch06.ts` → 79-row regen must show rows 25/54/65/66/79 clear or least-bad; batch-01/02/06 verdicts hold; no regression in batch-06 cleared 30/30.
 - Vesper copy gate on any new user-facing notes (funeral line, stay-home footwear, least-bad clash line).
 - CI + arm64 green; independent review; merge by Dec 27 (release Dec 31).
+- [2026-12-24 16:15 UTC] **lead close-out (Onyx):** Anay rated `batch-06-regen-v2.md` (81 rows): **1 thumbs-down / 15 borderline = 1.2% fail, ZERO non-least-bad failures** ("massive jump confirmed"). All batch-06 issues cleared — rain footwear, funeral brights, stay-home boots, velvet, rain shorts. Only #81 = pink+green sparse least-bad coherence → F-T4/T-325 weight bump. **done.**

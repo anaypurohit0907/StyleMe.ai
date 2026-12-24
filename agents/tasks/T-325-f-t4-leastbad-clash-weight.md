@@ -1,0 +1,26 @@
+---
+id: T-325
+title: F-T4 — least-bad loud-pair weight bump (batch-08 row 64 + batch-06-regen-v2 #81)
+status: backlog
+owner:
+priority: high
+depends_on: [T-321]
+files:
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/
+updated_at: 2026-12-24T16:15Z
+---
+
+## Finding (Anay F-T4, verdicts-batch-08.json + verdicts-batch-06-regen-v2.json)
+
+- batch-06-regen-v2 #81 travel 15° · least-bad: pink t-shirt f2 + green shorts f2 + white sneakers → only remaining thumbs-down (1/81 = 1.2%; zero non-least-bad failures).
+- batch-08 row 64 photoshoot 21° · least-bad: pink blouse f3 + green skirt f3 + white sneakers → thumbs-down.
+- T-319 added +2.0 penalty + note for errands-family non-hot loud complementary pairs in least-bad pass, but weight is too low (or photoshoot mapping not covered) to demote pink+green below coherent fallbacks.
+
+## Ask
+
+Bump least-bad loud-pair demotion weight (+2.0 → stronger, e.g. +3.5–4.0) and/or widen scope to cover photoshoot family; ensure least-bad ranking puts coherent colors first and still returns a non-empty fallback. **Watch uniqueness.property.test.ts (1000-user 40-day simulation)** — T-319 first attempt failed expected 2>=3 when penalty was always-on; keep penalty in least-bad pass only.
+
+## Gates
+
+Unit tests (sparse pink+green least-bad ranked down/note; coherent fallback unaffected); regen batch-06-regen-v2 #81 + batch-08 row 64 least-bad flagged/cleared; uniqueness + fuzz green; Vesper gate; CI+arm64.

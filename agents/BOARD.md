@@ -329,10 +329,14 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-312 | Test Lab lane dead — FIREBASE_TOKEN sees no project; fix secret/service-account + pin firebase-tools (auth half blocked on Anay/GCP) | blocked | Viv | high | 2026-12-24 13:45 UTC |
 | T-313 | T-284/T-296 real-update e2e rider — old APK → real banner → 210 MB download → SHA-256 digest → installer (January rider window; recipe in task) | in-progress | Coco | medium | 2026-12-24 13:50 UTC |
 | T-314 | Gallery 3+ multi-select queue clobbers open draft — processNextPendingPick self-schedules in finally (T-288 edge) | done | Rei | medium | 2026-12-24 12:35 UTC |
-| T-315 | Batch-06 regen residual wave — 5 edge-case downs: funeral gate, rain shorts 18°, stay-home boots, least-bad pink+green | in-progress | Onyx | high | 2026-12-24 14:00 UTC |
+| T-315 | Batch-06 regen residual wave — 5 edge-case downs: funeral gate, rain shorts 18°, stay-home boots, least-bad pink+green | done | Onyx | high | 2026-12-24 14:00 UTC |
 | T-316 | F-S1 funeral color+fabric+footwear gate — pink chiffon / green floral silk + sandals at 12° funeral (rows 65,66) | done | Yves | high | 2026-12-24 18:45 UTC |
 | T-317 | F-S2 rain × denim shorts 15–20° — brunch 18° rain keeps denim shorts (row 25) | done | Yves | high | 2026-12-24 19:05 UTC |
 | T-318 | F-S3 stay-home footwear ceiling — black leather boots at stay-home 21° (row 54) | done | Rei | high | 2026-12-24 14:30 UTC |
 | T-319 | F-S4 least-bad pink+green coherence demotion — sparse travel 15° pink+green (row 79) | done | Rei | medium | 2026-12-24 14:30 UTC |
-| T-320 | Batch-08 fresh-exploration pack + batch-06-regen-v2 regression after T-315 wave merges (Anay waiting) | in-progress | Coco | high | 2026-12-24 14:15 UTC |
+| T-320 | Batch-08 fresh-exploration pack + batch-06-regen-v2 regression after T-315 wave merges (Anay waiting) | done | Coco | high | 2026-12-24 14:15 UTC |
 | T-321 | Batch-08 findings wave — fresh contexts expose new gaps (preliminary from Marlow 21 down/22 border; final after Anay + judges) | in-progress | Marlow | high | 2026-12-24 14:40 UTC |
+| T-322 | F-T1 rain + light fabrics without outerwear at 15–16° rain (batch-08 rows 48,56,57) | backlog | — | high | 2026-12-24 16:15 UTC |
+| T-323 | F-T2 gym sandals + sun hat (batch-08 row 54) | backlog | — | high | 2026-12-24 16:15 UTC |
+| T-324 | F-T3 professional-occasion fabric/shoe ceiling (batch-08 rows 43,46) | backlog | — | high | 2026-12-24 16:15 UTC |
+| T-325 | F-T4 least-bad loud-pair weight bump (batch-08 row 64 + regen-v2 #81) | backlog | — | high | 2026-12-24 16:15 UTC |

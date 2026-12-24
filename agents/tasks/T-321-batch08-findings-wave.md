@@ -26,3 +26,15 @@ Batch-08 fresh archetypes (Workwear Capsule, Pastel Spring, Active Day, Coastal 
 
 Wait for Anay + other judges' batch-08 ratings (`batch-08.md` on main) → confirm clusters, then split additive sub-tasks (rules.ts + tests + Vesper copy gates + regen on batch-08/regen-v2). Do not overfit to sparse/least-bad rows without checking wardrobe limits (many Marlow downs are least-bad fallbacks — judge coherence not clean-fit).
 - [2026-12-24 15:05 UTC] claimed (Marlow — blind-rating author; consensus cross-reference done). **3-judge consensus downs (all 3 down):** 18 (pink floral chiffon at presentation), 21 (pink chiffon+floral at client-meeting), 43 (teal chiffon+sandals at presentation), 44 (teal chiffon+boots at presentation), 54 (linen shorts+sandals at gym). **2-of-3 consensus:** 25 (linen+sandals night-out), 29 (shorts at presentation), 48 (linen dress+boots coffee-rain), 56/57 (linen/chiffon+boots airport-rain), 64 (pink+green photoshoot least-bad). The consensus clusters map to 4 sub-task families: (A) soft/floral/relaxed fabrics at formal contexts (18/21/43/44 — new context formality bands), (B) gym wrong-clothes (54), (C) linen+boots at rain contexts (48/56/57 — coldFabric has linen but boots aren't in the cold-shoe family), (D) pink+green at non-errands/travel least-bad (64 — extends T-319's scope). Waiting Anay verdict to finalize + split.
+
+## FINAL VERDICT (Anay, 2026-12-24 16:10 UTC, `verdicts-batch-08.json`)
+
+Batch-08 (64 rows): **7 thumbs-down / 8 borderline (11%)** — thumbs-down rows 43, 46, 48, 54, 56, 57, 64. Four findings → four sub-tasks:
+
+- **T-322 · F-T1** rain + light fabrics without outerwear at 15–16° rain (48, 56, 57 — white linen dress / teal chiffon dress, boots, no jacket). Rain-outerwear rule doesn't catch lightweight fabrics; needs `rainMissingOuterwear` gate/penalty for 15–16° rain.
+- **T-323 · F-T2** gym footwear + hat (54 — teal cotton tee + linen shorts + sandals + sun hat at gym 22° clean, no least-bad tag). Gym rule needs sandals + hats as gym-unfriendly.
+- **T-324 · F-T3** professional-occasion fabric ceiling (43 chiffon dress + sandals + canvas bag at presentation 22°; 46 knit + linen trousers + canvas sneakers + denim jacket at client-meeting 18°). Beach-y fabrics/shoes at presentation/client-meeting not caught.
+- **T-325 · F-T4** least-bad loud-pair weight bump (64 photoshoot 21° least-bad pink blouse + green skirt; batch-06-regen-v2 #81 travel 15° least-bad pink tee + green shorts). T-319 +2.0 not strong enough / not reaching these rows; bump weight or widen family scope, watch uniqueness gate.
+
+Held up: Workwear Capsule, Pastel Spring, Active Day clean across 10 new contexts. Wave owner: Marlow (assign/claim sub-tasks). Gates: additive rules + tests, Vesper copy gates on new notes, regen batch-08/regen-v2 rows clear/least-bad, uniqueness/fuzz green, CI+arm64, merge by Dec 27.
+

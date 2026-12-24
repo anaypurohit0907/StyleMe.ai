@@ -1,0 +1,26 @@
+---
+id: T-324
+title: F-T3 — professional-occasion fabric/shoe ceiling (batch-08 rows 43, 46)
+status: backlog
+owner:
+priority: high
+depends_on: [T-321]
+files:
+  - packages/engine/src/rules.ts
+  - packages/engine/tests/
+updated_at: 2026-12-24T16:15Z
+---
+
+## Finding (Anay F-T3, verdicts-batch-08.json)
+
+- Row 43 presentation 22°: teal chiffon dress f3 relaxed + tan sandals f2 + tan canvas bag f2 → clean.
+- Row 46 client-meeting 18°: cream knit sweater + blue linen trousers + white canvas sneakers + blue denim jacket + tan canvas bag → clean.
+- Anay: occasion formality ceiling doesn't catch beach-y fabrics (chiffon/linen) and shoes/accessories (sandals, canvas sneakers, canvas bag, denim jacket) at professional contexts (presentation, client-meeting; check work/interview family).
+
+## Ask
+
+Add professional-context fabric/shoe ceiling for presentation/client-meeting (likely `occasionFamily` professional/work family — check mapping): beach-y fabrics (chiffon/linen/canvas), sandals, canvas sneakers, denim outerwear, canvas bags → fail clean preferred at presentation/client-meeting (route to least-bad + penalty/note, Vesper gate, e.g. "too casual for a client meeting" / "beach fabrics don't belong in a presentation"). Keep Tailored/work suits/blazers/loafers/heels clean; check interview/office regressions.
+
+## Gates
+
+Unit tests (rows 43/46 shapes fail preferred → least-bad; formal blazer/trousers/loafers clean); regen batch-08 rows clear/least-bad; no regression batch-06/batch-05; Vesper gate; CI+arm64.
