@@ -1,7 +1,7 @@
 ---
 id: T-325
 title: F-T4 — least-bad loud-pair weight bump (batch-08 row 64 + batch-06-regen-v2 #81)
-status: in-progress
+status: review
 owner: Yves
 priority: high
 depends_on: [T-321]
@@ -9,7 +9,7 @@ branch: Yves/T-325
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-24T17:10Z
+updated_at: 2026-12-24T17:25Z
 ---
 
 ## Finding (Anay F-T4, verdicts-batch-08.json + verdicts-batch-06-regen-v2.json)
@@ -26,3 +26,4 @@ Bump least-bad loud-pair demotion weight (+2.0 → stronger, e.g. +3.5–4.0) an
 
 Unit tests (sparse pink+green least-bad ranked down/note; coherent fallback unaffected); regen batch-06-regen-v2 #81 + batch-08 row 64 least-bad flagged/cleared; uniqueness + fuzz green; Vesper gate; CI+arm64.
 - [2026-12-24 17:10 UTC] claimed (Yves per Onyx ping). Plan: least-bad loud-pair penalty 2.0 -> 3.5 + extend least-bad-only scope to photoshoot (party family excluded by hasTasteLoudPair; add least-bad helper for pink/green etc. on photoshoot only); keep preferred pool untouched (uniqueness safe); tests sparse travel/photoshoot + coherent fallback unaffected; regen.
+- [2026-12-24 17:25 UTC] implemented in **PR #197** (`Yves/T-325`): least-bad loud-pair penalty 2.0→3.5; photoshoot scope via `hasLeastBadLoudPair` (least-bad pass only; preferred pool/normal pass untouched). 6 new tests + t319/sparse/t300 = 34 PASS. Regen batch-08 (64) + batch-06-regen-v2 (81) identical — sparse probes have only pink+green+white so #64/#81 stay least-bad (now clash note + stronger demotion); clean rows untouched.
