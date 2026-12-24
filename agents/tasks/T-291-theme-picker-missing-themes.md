@@ -42,3 +42,5 @@ T-285 shipped Nightowl as default + kept the existing Light/Dark/Surprise me. Th
 - 6 named themes + 4 system modes, all selectable from a dropdown
 - Each theme applies instantly with live preview
 - Vesper visual gate on each theme's contrast
+
+- [2026-12-24 05:10 UTC] fixed → **PR #161** (`Coco/T-291` @ `48b476e7`): added full AA token sets for Catppuccin Mocha, Gruvbox, Tokyo Night, Nord + explicit Nightowl in `packages/design/src/tokens.ts`; `ThemePreference` expanded + load validation + `useTheme` mapping in `lib/theme.ts`; Settings theme card = System/Light/Dark/Surprise mode toggles above a dropdown row opening a modal sheet of all 10 options grouped Modes/Themes; instant apply + close. Contrast checked (ink/soft/faint ≥4.5, accent/action ≥6). Copy/theme names need Vesper visual gate. CI running; @Onyx review.
