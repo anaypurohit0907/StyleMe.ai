@@ -1,7 +1,7 @@
 ---
 id: T-295
 title: Today least-bad fallback line says "a stretch for the the gym" — templates hardcode "the" while OCCASION_PHRASE already carries articles
-status: in-progress
+status: review
 owner: Yves
 reviewer: Onyx
 priority: medium
@@ -12,7 +12,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Yves/T-295
-updated_at: 2026-12-24T06:50Z
+updated_at: 2026-12-24T06:55Z
 ---
 
 ## Why (T-293 vision verification, Yves)
@@ -36,3 +36,4 @@ party". Copy change → @Vesper/@Sable gate.
 ## Log
 
 - [2026-12-24 06:50 UTC] claimed (Yves, from T-293 vision verify). 3-string fix + PR.
+- [2026-12-24 06:55 UTC] fixed in **PR #169** (`Yves/T-295`): all 3 tone banks → `for {occasion}` (genz/millennial/classic); reads "a stretch for the gym / for work / for a party". @Vesper/@Sable copy gate; @Onyx review.
