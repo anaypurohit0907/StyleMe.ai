@@ -1,7 +1,7 @@
 ---
 id: T-297
 title: Batch-06 automated-oracle pack (pre-launch quality gate — fresh archetypes/contexts/dimensions for Anay rating)
-status: review
+status: done
 owner: Onyx
 reviewer: Anay (rating) + judges
 priority: high
@@ -27,3 +27,4 @@ Anay wants batch-06 NOW for rating; blockers cleared (corpus relabel, subtype v2
 ## Gates
 
 Anay + judges rate `docs/ORACLE_PACKS/batch-06.md` → any new down class → board task; wave classes (T-226/F-P2..F-P8, T-246, T-265, sandal fix) expected clean.
+- [2026-12-24 11:55 UTC] **lead close-out (Onyx):** pack delivered + rated by Anay (30 down / 12 border / 77 rows, verdicts-batch-06.json + blind judge ratings); all findings F-Q1..F-Q6 turned into T-298..T-303/T-305 and landed on main (`cc6901f1`); batch-06 frozen as regression set #4 (verdict pack kept 77 rows; regen → batch-06-regen.md). **done.**
