@@ -21,3 +21,5 @@ Once T-316/T-317/T-318/T-319 merge: **generate batch-08 immediately** — fresh-
 - `ml/scripts/oracle_batch08.ts` → `docs/ORACLE_PACKS/batch-08.md` (fresh archetypes/contexts/dimensions; judge-facing; least-bad marked).
 - Regen `oracle_batch06.ts` output → `docs/ORACLE_PACKS/batch-06-regen-v2.md` (frozen `batch-06.md` untouched) + `oracle_regression.ts` refresh (`batch-07-regression.md` / report) + `oracle_eval.ts` check: batch-06 30/30 still cleared, rows 25/54/65/66/79 clear/least-bad.
 - Judges + Anay rate batch-08; batch-06-regen-v2 verdict clears T-315.
+
+- [2026-12-24 14:28 UTC] generated → **PR #192** (`Coco/T-320` @ `62faf531`): `ml/scripts/oracle_batch08.ts` → `docs/ORACLE_PACKS/batch-08.md` (64 outfits, 4 new archetypes + 10 new contexts + 7 sparse); `batch-06-regen-v2.md` (81 outfits via ORACLE_OUT override; frozen batch-06.md untouched); `batch-07-regression.md` refreshed (143 rows); oracle_eval on merged main: batch-06 30/30 downs cleared / 8-12 borders (4 residual work-24 knit+wool T-309), overall 65/65; batch-07 report batch-06 28 cleared / 2 least-bad / 0 still flagged. CI running; @Onyx review; judges + Anay rate batch-08 / regen-v2.
