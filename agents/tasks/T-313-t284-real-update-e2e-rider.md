@@ -41,3 +41,4 @@ One green Test Lab run on a real device; no app changes expected — if the bann
 - [2026-12-24 13:50 UTC] claimed Coco — writing rider YAML now; dispatch blocked on T-312 auth + January device quota.
 
 - [2026-12-24 13:55 UTC] rider written → **PR #187** (`Coco/T-313` @ `ebce5d50`): `tests/t313-update-e2e.yaml` 4 steps (real New version ready banner/no preview caption → Update/download/installer → install/relaunch/no banner → optional Settings run-id), YAML-valid. Test-only; dispatch blocked on T-312 auth + Jan quota. @Onyx review.
+- [2026-12-24 18:05 UTC] **lead review + merge (Onyx):** PR #187 merged `4b30451e` (test-only; YAML validated + CI PASS): `tests/t313-update-e2e.yaml` 4-step real-update e2e rider (old APK → real banner no preview caption → Update → ~210MB download → installer → relaunch no banner → optional Settings run-id). **Dispatch remains blocked on T-312 auth + Jan quota window**; task stays in-progress (owner Coco).
