@@ -41,6 +41,9 @@ export default function Capture() {
   const cameraRef = useRef<CameraView>(null);
   // T-268: same-frame double-tap guard for the shutter (T-252 covered save()).
   const shootingRef = useRef(false);
+  /** T-288: extra gallery picks queued after the first — processed one by
+   *  one through the same pipeline so multi-selected photos are never dropped. */
+  const pendingPicksRef = useRef<string[]>([]);
   const [permission, requestPermission, getPermission] = useCameraPermissions();
   const [uri, setUri] = useState<string | null>(null);
   const [originalUri, setOriginalUri] = useState<string | null>(null);
@@ -291,6 +294,7 @@ export default function Capture() {
   async function shoot() {
     if (shootingRef.current) return;
     shootingRef.current = true;
+    pendingPicksRef.current = [];
     setBusy(true);
     clearDraftForShot();
     setStage("Capturing…");
@@ -329,20 +333,52 @@ export default function Capture() {
         quality: 1,
       });
       if (result.canceled) return;
-      const asset = result.assets?.[0];
+      const assets = (result.assets ?? []).filter((a) => !!a?.uri);
+      const asset = assets[0];
       if (!asset?.uri) {
         setStage("Capture failed — try again.");
         return;
       }
+      // T-288: some Android photo pickers still return several assets even
+      // when single-select is requested — queue the extras and process every
+      // selected photo through the same pipeline (never silently drop them).
+      pendingPicksRef.current = assets.slice(1).map((a) => a.uri);
       clearDraftForShot();
       setStage("Capturing…");
       await processPhoto(asset.uri, asset.width, asset.height);
     } catch (err) {
+      pendingPicksRef.current = [];
       logError("capture", `gallery pick FAILED: ${errorText(err)}`);
       setStage("Couldn't open the gallery — try again.");
     } finally {
       shootingRef.current = false;
       setBusy(false);
+    }
+  }
+
+  /** T-288: process the next queued gallery pick (same pipeline as camera). */
+  async function processNextPendingPick() {
+    if (shootingRef.current) return;
+    const next = pendingPicksRef.current.shift();
+    if (!next) return;
+    shootingRef.current = true;
+    setBusy(true);
+    setStage("Capturing…");
+    setSaveError(null);
+    try {
+      clearDraftForShot();
+      await processPhoto(next);
+    } catch (err) {
+      logError("capture", `queued gallery pick FAILED: ${errorText(err)}`);
+      setStage("Capture failed — try again.");
+    } finally {
+      shootingRef.current = false;
+      setBusy(false);
+      if (pendingPicksRef.current.length > 0) {
+        setTimeout(() => {
+          void processNextPendingPick();
+        }, 120);
+      }
     }
   }
 
@@ -374,6 +410,13 @@ export default function Capture() {
     setRetagging(false);
     setRetagNote(null);
     setPreviewSrc(null);
+    // T-288: if the user multi-selected gallery photos, the next queued one
+    // starts processing as soon as this draft clears (save/skip/retake).
+    if (pendingPicksRef.current.length > 0) {
+      setTimeout(() => {
+        void processNextPendingPick();
+      }, 120);
+    }
     // T-164 root cause (kept for the record): remounting CameraView via key
     // after each save raced the old instance's OnViewDestroys ->
     // cleanupCamera() -> cameraProvider.unbindAll() against the new
