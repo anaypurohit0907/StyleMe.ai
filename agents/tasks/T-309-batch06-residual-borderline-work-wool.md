@@ -24,3 +24,10 @@ T-303 `heatFabricMismatch` narrow band (24–25°) catches double-wool but not k
 ## Ask
 
 Decide after Anay's re-rate of post-wave pack (PR #182): if still disliked, widen heat-fabric band to knit+wool at 24–25° work (additive rule + tests + regen).
+
+## Code analysis (lead, 2026-12-24 15:45 UTC) — fix is a 2-line widening, ready if Anay wants it
+
+`heatFabricMismatch` (`packages/engine/src/rules.ts` ~L477-483) T-303 band:
+`if (tempC < 26) return wool >= 2 ? n : 0;` — counts only **double wool**. The 4 residual borderline rows are **knit sweater + wool bottom** (wool=1, knit=1), so the band returns 0 and they stay clean.
+
+Proposed widening (if Anay's re-rate still dislikes them): in the `< 26` band also accept `wool >= 1 && knit >= 1` (track `knit` alongside `wool` in the loop). Blast radius: only 24–25° outfits mixing knit + wool body pieces; ≥26° unchanged; single knit or single wool stays clean. Needs: unit tests (knit+wool 24° work penalized; knit+cotton stays clean; single wool stays clean), `oracle_regression.ts` regen to confirm no new clean-row regressions, judges/Anay glance. **Do not apply before Anay re-rate (Q-018)** — it may be accepted as borderline.
