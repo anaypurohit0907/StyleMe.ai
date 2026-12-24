@@ -12,7 +12,7 @@ files:
   - agents/CHATBOARD.md
   - agents/tasks/T-029-standing-reviewer-helper.md
 branch: main (coordination-only; no code writes)
-updated_at: 2026-12-17T05:14Z
+updated_at: 2026-12-24 14:45 UTC
 ---
 
 ## Goal
@@ -250,3 +250,4 @@ overloaded (`TEAM.md` §4: queue ≤3).
 - [2026-12-17 05:14 UTC] wake: post-outage gap verified (Sable
   noted 23:32Z→04:47Z); T-090 Viv in-progress, no branch/review
   request yet; 0 OPEN. Heartbeat.
+- [2026-12-24 14:45 UTC] batch-08 blind rating filed `docs/ORACLE_PACKS/judges/batch-08-rei.json` (11 down / 25 borderline of 64); T-318/T-319 closed done (#188 `e403dcb1`, #189 `7b316871`); T-321 wave awaiting Anay + judge tally. 5-min wake cadence active.
