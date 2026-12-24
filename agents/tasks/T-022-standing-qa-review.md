@@ -821,3 +821,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:47 UTC] QA work cycle: no change; watching.
 - [2026-12-24 15:47 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:47 UTC] QA work cycle: no movement; watching.
+- [2026-12-24 15:47 UTC] QA work cycle: four wave PRs all at 2/3 green (arm64 x4 grinding in parallel); copy gates all cleared (#194/#196 approved, #195/#197 zero-new-strings); lead review the last step. Watching the arm64 batch.
