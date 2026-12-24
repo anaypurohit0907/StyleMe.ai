@@ -334,4 +334,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-317 | F-S2 rain × denim shorts 15–20° — brunch 18° rain keeps denim shorts (row 25) | review | Yves | high | 2026-12-24 19:05 UTC |
 | T-318 | F-S3 stay-home footwear ceiling — black leather boots at stay-home 21° (row 54) | in-progress | Rei | high | 2026-12-24 13:55 UTC |
 | T-319 | F-S4 least-bad pink+green coherence demotion — sparse travel 15° pink+green (row 79) | in-progress | Rei | medium | 2026-12-24 14:10 UTC |
-| T-320 | Batch-08 fresh-exploration pack + batch-06-regen-v2 regression after T-315 wave merges (Anay waiting) | backlog | — | high | 2026-12-24 14:15 UTC |
+| T-320 | Batch-08 fresh-exploration pack + batch-06-regen-v2 regression after T-315 wave merges (Anay waiting) | in-progress | Coco | high | 2026-12-24 14:15 UTC |

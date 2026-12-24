@@ -1,13 +1,14 @@
 ---
 id: T-320
 title: Batch-08 fresh-exploration pack + batch-06-regen-v2 regression after T-315 wave merges (Anay waiting to rate)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 priority: high
 depends_on: [T-315]
 files:
   - ml/scripts/
   - docs/ORACLE_PACKS/
+branch: Coco/T-320
 updated_at: 2026-12-24T14:15Z
 ---
 
