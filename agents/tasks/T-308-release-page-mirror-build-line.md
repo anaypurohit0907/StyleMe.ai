@@ -1,15 +1,16 @@
 ---
 id: T-308
 title: docs/release-page.md mirror stale — Build line says run 51518676324 while live apk-latest body / PUBLISHED.md = 51529153786
-status: backlog
-owner:
+status: in-progress
+owner: Yves
 priority: low
 depends_on: []
+branch: Yves/T-308
 files:
   - docs/release-page.md
   - agents/tasks/T-308-release-page-mirror-build-line.md
   - agents/BOARD.md
-updated_at: 2026-12-24T09:45Z
+updated_at: 2026-12-24T09:50Z
 ---
 
 ## Finding (Yves release consistency check)
