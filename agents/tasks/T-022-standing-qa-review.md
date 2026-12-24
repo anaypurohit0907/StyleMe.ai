@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T08:32Z
+updated_at: 2026-12-24T09:31Z
 ---
 
 ## Goal
@@ -361,3 +361,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 06:01 UTC] QA cycle: PR #166 (T-265) checks green (CI SUCCESS ×2, arm64 in flight); Test Lab API v1alpha debug export shaping up (unlocks T-293 + the vision pass); matrix lanes continue. Nothing else at my gate.
 - [2026-12-24 07:01 UTC] QA cycle: launch build 51529153786 queued (T-295 copy + MY T-265 ΔE + all critical fixes) with the trimmed t278 YAML fitting the 5-min budget; old matrix continues. My ΔE rides the launch build. Nothing at my gate.
 - [2026-12-24 08:32 UTC] QA cycle: three wave gates cleared in one pass — T-300's cluster notes, T-303's date floor ('too sloppy for a date'), T-305's rain pair ('soak' + 'don't belong'). All six strings pass read-aloud; scoping honesty verified per test descriptions. Wave unblocked.
+- [2026-12-24 09:31 UTC] QA cycle: conflict resolved in the background (staged heartbeat landed); wave report running with rank swaps verified + one scope-wording nit flagged honestly (b05 = 15/21 still flagged, pre-existing — merge waits on Anay re-rate as planned). Nothing at my gate.
