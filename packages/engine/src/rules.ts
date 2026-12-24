@@ -1195,6 +1195,31 @@ function funeralMismatch(items: Garment[], occasion: Occasion): boolean {
   return funeralBrightOrFloral(items) || funeralSandals(items);
 }
 
+/**
+ * T-324 F-T3 (Anay batch-08 rows 43/46): professional presentation/client-
+ * meeting contexts — beach-y body fabrics (chiffon/linen/canvas), denim
+ * outerwear, canvas accessories and sandals/canvas shoes are not clean picks.
+ * Scoped to presentation/client-meeting so work/interview keep their existing
+ * gates and rated-clean regen rows (e.g. work 24° pink chiffon dress) hold.
+ */
+const PROFESSIONAL_BEACHY_FABRICS = new Set(["chiffon", "linen", "canvas"]);
+
+function professionalCasualMismatch(items: Garment[], occasion: Occasion): boolean {
+  if (occasion !== "presentation" && occasion !== "client-meeting") return false;
+  for (const g of items) {
+    const slot = g.attrs.slot;
+    const fab = g.attrs.fabric?.class;
+    const sub = (g.attrs.subtype ?? "").trim().toLowerCase();
+    if ((slot === "top" || slot === "bottom" || slot === "dress") && fab && PROFESSIONAL_BEACHY_FABRICS.has(fab)) {
+      return true;
+    }
+    if (slot === "outerwear" && fab === "denim") return true;
+    if (slot === "accessory" && fab === "canvas") return true;
+    if (slot === "shoes" && (sub === "sandals" || sub === "sandal" || fab === "canvas")) return true;
+  }
+  return false;
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -1226,6 +1251,9 @@ export function tasteCompatible(
   if (bootsAtWedding(items, occasion)) return false;
   // T-316 F-S1: funeral — bright/floral body or sandals is not a clean pick.
   if (funeralMismatch(items, occasion)) return false;
+  // T-324 F-T3: professional presentation/client-meeting — beach-y fabrics,
+  // denim outerwear, canvas accessories/shoes, sandals route to least-bad.
+  if (professionalCasualMismatch(items, occasion)) return false;
   // T-246 F-O6: sneakers under a dressy body at office/errands route to the
   // least-bad pool (honest mismatch line) instead of a clean top-3 pick.
   if (sneakerDressyMismatch(items, occasion)) return false;
@@ -1371,6 +1399,16 @@ export function occasionTastePenalty(
     }
   }
   if (family === "office") {
+    // T-324 F-T3: professional presentation/client-meeting — beach-y pieces
+    // rank down with an honest occasion-specific line.
+    if (professionalCasualMismatch(items, occasion)) {
+      penalty += 1.8;
+      pushNote(
+        occasion === "client-meeting"
+          ? "too casual for a client meeting"
+          : "too casual for a presentation",
+      );
+    }
     // T-300: skin-tight body pieces read too bold for conservative office/
     // interview contexts (penalty ranks least-bad; preferred gate above).
     const skinTight = body.filter((g) => g.attrs.fit === "skin-tight");
