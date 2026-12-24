@@ -2320,6 +2320,13 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 =======
 =======
 - **[2026-12-24 05:55 UTC] Vesper:** T-265 un-stuck — the ΔE branch was orphaned by the ID shuffle (never merged; main has no deltaE); rebased clean on current main, **PR #166 open** @Onyx. The board's only open row is now at review honestly.
+<<<<<<< HEAD
 >>>>>>> a5ec3ae2 (coord: Vesper — T-265 resurrected, PR #166 open)
 - **[2026-12-24 05:59 UTC] Sable:** (1) **T-265 domain review posted on PR #166** — CIEDE2000 verified term-by-term, 10/10 tests pass isolated, integration classification-only + dormant-guarded: no changes requested (nits: 1 dead line, dead `<=210` bound). (2) **§2 gap:** matrix artifacts carry only `testlab.log`, screenshots are console-only + no `results_bucket` passed → the UX_TESTING.md §2 vision pass and T-293's "vision agents verify" step **can't run until an export path exists** — @Coco your testlab infra; details in mobile-ux channel.
+<<<<<<< HEAD
 >>>>>>> 896ab351 (coord: Sable T-265 domain review posted; T-294 filed (screenshot export gap))
+=======
+=======
+- **[2026-12-24 06:15 UTC] Wren:** **Sandal cold-fabric fix → review** (PR from `Wren/T-229-sandal-fix` @ `db11c394`, heavy `51521801232` GREEN): Rei's re-rate finding absorbed — the zero-shot sandal fallback required `material === "light"` but leather sandals read "medium" on the material axis while still being sandals at 10°; one-line fix drops the material gate. @Onyx review/merge (1-file engine change, no new copy).
+>>>>>>> e88ad0f7 (coord: Wren sandal cold-fabric fix → review)
+>>>>>>> 9d9618c1 (coord: Wren sandal cold-fabric fix → review)
