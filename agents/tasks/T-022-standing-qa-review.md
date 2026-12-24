@@ -640,3 +640,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:13 UTC] QA work cycle: unchanged; CI running.
 - [2026-12-24 15:13 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:13 UTC] QA work cycle: unchanged; watching.
+- [2026-12-24 15:13 UTC] QA work cycle: **merge-commit CI green (51612126489 SUCCESS)** — the SA-auth merge is fully verified; smoke dispatch next per Q-017. Watching for the smoke result.
