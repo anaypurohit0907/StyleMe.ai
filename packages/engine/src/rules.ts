@@ -465,8 +465,11 @@ export function coldFabricMismatch(items: Garment[], tempC?: number): number {
       g.attrs.slot === "shoes" && (subtype === "sandals" || subtype === "sandal");
     const f = g.attrs.fabric;
     if (!f || f.confidence < FABRIC_WEIGHT_MIN_CONF) {
-      // Zero-shot material can still tell us it's sandals.
-      if (isSandals && g.attrs.material === "light") {
+      // Zero-shot path: sandals at cold are inherently warm-weather footwear —
+      // count regardless of the material axis (Rei re-rate finding: the
+      // material read measures fabric weight, not coverage; a leather sandal
+      // reads "medium" but is still a sandal at 10°).
+      if (isSandals) {
         n++;
       }
       continue;

@@ -62,9 +62,11 @@ describe("coldFabricMismatch", () => {
     expect(coldFabricMismatch([item("t", { ...LINEN })], 14)).toBe(0);
   });
 
-  it("sandals without fabric data but light material still count", () => {
-    const sandalsNoFabric = item("s", { slot: "shoes", subtype: "sandals", material: "light" });
-    expect(coldFabricMismatch([sandalsNoFabric], 8)).toBe(1);
+  it("sandals without fabric data still count (regardless of zero-shot material)", () => {
+    const sandalsLight = item("s", { slot: "shoes", subtype: "sandals", material: "light" });
+    const sandalsMedium = item("s", { slot: "shoes", subtype: "sandals", material: "medium" });
+    expect(coldFabricMismatch([sandalsLight], 8)).toBe(1);
+    expect(coldFabricMismatch([sandalsMedium], 8)).toBe(1);
   });
 
   it("boots below 12° are fine", () => {
