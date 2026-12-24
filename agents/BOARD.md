@@ -339,4 +339,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-322 | F-T1 rain + light fabrics without outerwear at 15–16° rain (batch-08 rows 48,56,57) | review | Yves | high | 2026-12-24 16:40 UTC |
 | T-323 | F-T2 gym sandals + sun hat (batch-08 row 54) | review | Yves | high | 2026-12-24 17:00 UTC |
 | T-324 | F-T3 professional-occasion fabric/shoe ceiling (batch-08 rows 43,46) | in-progress | Rei | high | 2026-12-24 15:40 UTC |
-| T-325 | F-T4 least-bad loud-pair weight bump (batch-08 row 64 + regen-v2 #81) | backlog | — | high | 2026-12-24 16:15 UTC |
+| T-325 | F-T4 least-bad loud-pair weight bump (batch-08 row 64 + regen-v2 #81) | in-progress | Yves | high | 2026-12-24 17:10 UTC |
