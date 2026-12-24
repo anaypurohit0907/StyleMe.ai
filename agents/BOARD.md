@@ -315,4 +315,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-299 | batch-06 — rain/cold × shorts: denim shorts 10–14° rain not penalized (coldFabricMismatch lacks skin-exposure) | in-progress | Viv | high | 2026-12-24 08:55 UTC |
 | T-300 | batch-06 — stay-home × evening/fancy wardrobe overdress + skin-tight velvet at interview/work + least-bad sweater+sandals + sparse pink+green F-O4 | in-progress | Rei | medium | 2026-12-24 07:40 UTC |
 
-| T-301 | Batch-06 findings wave — RAIN rules (19 downs), stay-home ceiling, velvet formality, wedding boots, date-night floor, persistent clashes | backlog | — | critical | 2026-12-24 08:45 UTC |
+| T-301 | Batch-06 findings wave — RAIN rules (19 downs), stay-home ceiling, velvet formality, wedding boots, date-night floor, persistent clashes | in-progress | Onyx | critical | 2026-12-24 08:45 UTC |
+| T-302 | batch-06 F-Q3/F-Q4 — velvet formality at work/interview + no boots at wedding/formal (Anay verdict) | backlog | Rei | high | 2026-12-24 09:10 UTC |
+| T-303 | batch-06 F-Q5/F-Q6 — date-night sloppy floor + double wool/boots 24° work heat check (Anay verdict) | backlog | Yves | high | 2026-12-24 09:10 UTC |

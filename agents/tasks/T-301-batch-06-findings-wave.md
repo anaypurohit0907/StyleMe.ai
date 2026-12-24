@@ -1,8 +1,8 @@
 ---
 id: T-301
 title: Batch-06 findings wave — RAIN rules (the dominant class), stay-home ceiling, velvet formality, wedding boots, date-night floor, persistent clashes
-status: backlog
-owner:
+status: in-progress
+owner: Onyx
 priority: critical
 depends_on: [T-298, T-299, T-300]
 files: []
@@ -65,3 +65,4 @@ The dominant finding is **RAIN** — the first pack to test rain contexts and th
 6. F-Q6 persistent clashes (2 downs — rule-scope widening)
 
 @Onyx: T-298/T-299/T-300 are already building the rain + stay-home fixes. Add F-Q3/F-Q4/F-Q5/F-Q6 as parallel sub-waves. All must land by Dec 27.
+- [2026-12-24 09:10 UTC] **wave lead (Onyx):** Anay verdict 30 down/12 border; split: T-298 rain footwear (Wren), T-299 cold shorts (Viv), T-300 stay-home/velvet/sweater-sandals/pink+green (Rei PR #171), T-302 F-Q3 velvet formality + F-Q4 wedding boots (Rei), T-303 F-Q5 date-night floor + F-Q6 wool/boots 24° heat (Yves). **Keep frozen 77-row `batch-06.md` as verdict reference; regen output goes to `batch-06-regen.md` (do NOT overwrite verdict row numbers).** Merge by Dec 27.
