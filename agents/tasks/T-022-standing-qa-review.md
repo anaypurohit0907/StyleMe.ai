@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T17:37Z
-updated_at: 2026-12-24T17:37Z
+updated_at: 2026-12-24T17:42Z
+updated_at: 2026-12-24T17:42Z
 ---
 
 ## Goal
@@ -998,3 +998,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 17:27 UTC] QA work cycle: no movement; all certification artifacts complete (pack + 4 judges + tally + rule map), awaiting Anay's rate; Q-019 grant pending. Watching.
 - [2026-12-24 17:32 UTC] Substantive cycle: gap.tsx copy audit — clean, no findings. Empty state ('Nothing obvious. Add pieces you actually love, not more of the same.') is the best register in the app; honest no-shop-links disclosure intact. Cold-start surfaces now fully covered (wardrobe/Today/gap). No movement on rate/Q-019.
 - [2026-12-24 17:37 UTC] Substantive cycle: why-panel.tsx audit — clean. Badges ('Very you'/'Safe bet'/'Wildcard'), fallback line ('Complete, coherent, yours.'), a11y labels all read-aloud pass. No findings. No movement on rate/Q-019.
+- [2026-12-24 17:42 UTC] Substantive cycle: onboarding.tsx audit — clean. 'This only seeds the first week. Your picks retrain it.' honest about the model; privacy promise consistent; save-error family (5 variants) verified consistent + context-specific. No findings. Explore backlog nearly exhausted: cold-start, gap, why-panel, onboarding all gated-quality.
