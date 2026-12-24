@@ -1,0 +1,21 @@
+{
+  "batch": "06-regen",
+  "type": "post-fix regression",
+  "ratedAt": "2026-12-24T14:30:00Z",
+  "rater": "Anay",
+  "source": "relay via Coco session",
+  "ratedPack": "docs/ORACLE_PACKS/batch-06-regen.md",
+  "rows": 79,
+  "thumbsDown": [25, 54, 65, 66, 79],
+  "borderline": [4, 5, 6, 16, 17, 18, 19, 34, 42, 43, 44, 55, 56, 62],
+  "improvement": "30 thumbs-down → 5. The batch-06 fix wave cleared 25 of 30 rejections. Only 4 non-least-bad failures remain.",
+  "findings": ["F-S1", "F-S2", "F-S3", "F-S4"],
+  "reasoning": {
+    "F-S1": "NEW — Funeral color/fabric/temp (65, 66): pink chiffon dress and green floral silk dress + tan sandals at 12° funeral. Bright/floral/open-toe must not clear funeral rules even under a black blazer. The engine needs a funeral-specific color + fabric + footwear gate.",
+    "F-S2": "Residual rain denim shorts (25): brunch 18° rain swapped sandals for boots but kept denim shorts. The coldFabricMismatch rule fires below 15° but 18° rain with denim shorts is still wrong — needs a rain-shorts rule above 15°.",
+    "F-S3": "Residual stay-home leather boots (54): black leather boots to stay home at 21°. Boots are outdoor footwear — the stay-home ceiling needs a footwear component (boots/heels dropped or least-bad).",
+    "F-S4": "Persistent pink+green in sparse probe (79): least-bad coherence check still flags pink+green as thumbs-down. The least-bad coherence scorer should demote loud complementary clashes even in fallback rows."
+  },
+  "fixed": "Rain footwear (heels/sandals/canvas all cleared), denim shorts at cold rain (cleared), velvet at interview/work/wedding (cleared), stay-home leather bags (dropped), date-night graphic tee (cleared), double wool at 24° (cleared), all major batch-06 findings landed.",
+  "context": "30→5 is the single biggest quality jump across any batch. The fix wave works. The 5 remaining failures are 2 new finds (funeral), 2 residuals (rain shorts at 18°, leather boots at stay-home), 1 persistent (pink+green in least-bad). These are edge cases, not systemic gaps."
+}
