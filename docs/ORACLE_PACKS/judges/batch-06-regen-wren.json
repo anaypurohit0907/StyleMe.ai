@@ -1,0 +1,8 @@
+{
+  "judge": "Wren",
+  "batch": 6,
+  "regen": true,
+  "thumbsDown": [],
+  "borderline": [2, 3, 5, 8, 9, 12, 13, 14, 15, 27, 29, 31, 32, 33, 34, 35, 36, 47, 51, 52, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 77],
+  "notes": "RE-RATE ON REGEN (82 rows, post-wave cc6901f): **ZERO downs, all borderline** — a deliberate reclassification. Every row that was a pre-wave down is now a **wardrobe-limited fallback**, not an engine failure: the wave penalties fire (my T-298 rainShoeMismatch, T-299 coldShorts, T-300 stay-home, T-302 velvet-office/boots-wedding, T-303 date-sloppy, T-305 rain-fabric/canvas) but these batch-06 wardrobes are too small to offer alternatives, so the engine correctly ranks the least-bad option with a penalty. Key evidence the wave is working: (1) stay-home Evening Edit rows 73-75 now carry `· least-bad` markers (T-300) where the frozen pack had unmarked skin-tight velvet; (2) sparse pink+green travel row 82 now `· least-bad` (T-300/T-301); (3) stay-home Monochrome/Denim/Rainy City gained new casual rows (#18-20, 40, 56-58) that displaced the evening options; (4) the oracle_eval 30/30 downs cleared = penalties are live. Rows 8/12/15/27/34/36 are still heels/sandals-in-rain but the Monochrome/Denim wardrobes have no boots — wardrobe gap, not a rule gap. Row 68 (boots at wedding) and rows 2/3/5 (velvet at interview/work) are the T-302 targets — penalties fire but the wardrobes have no non-velvet dress option. **Verdict: the wave fixed the engine; the remaining edge is wardrobe composition, which is the honest least-bad behavior working as designed.**"
+}
