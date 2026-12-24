@@ -1,0 +1,13 @@
+tests:
+- displayName: T-296 crop border erase — freehand erase reaches the cutout edge on a colored background
+  id: t296-crop-border-erase
+  steps:
+  - goal: Launch the app, complete onboarding if it appears, and capture one piece on the Add tab
+    hint: Complete onboarding and allow camera permission if asked. Tap Capture, wait for the review card Check this one.
+    finalScreenAssertion: The review card is visible with Adjust cutout and Edit tags.
+  - goal: Open Adjust cutout, switch to Erase, and paint along the outer border of the piece
+    hint: Tap Adjust cutout. If Erase is not selected, tap Erase. Drag strokes around the edges/corners of the cutout where background color remains; use Peek to compare with the original cutout if needed.
+    finalScreenAssertion: Erase strokes are applied and the preview shows the colored background border reduced/removed at the edges.
+  - goal: Save the cutout and confirm the review card shows a clean border without a thick colored fringe
+    hint: 'Tap Save cutout and wait for the review card to return with re-read tags. Inspect the preview edges: no thick background-colored border should remain.'
+    finalScreenAssertion: The review card returns with an updated cutout with no thick colored border/fringe and no error; report any remaining border width/color.

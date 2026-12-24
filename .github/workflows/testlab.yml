@@ -33,6 +33,10 @@ on:
         description: "Optional regex filter on test display names"
         required: false
         default: ""
+      results_bucket:
+        description: "Optional GCS bucket for raw App Testing results/screenshots (e.g. gs://bucket)"
+        required: false
+        default: ""
 
 permissions:
   actions: read
@@ -118,6 +122,7 @@ jobs:
           extra=()
           if [ -n "${{ inputs.test_file_pattern }}" ]; then extra+=(--test-file-pattern "${{ inputs.test_file_pattern }}"); fi
           if [ -n "${{ inputs.test_name_pattern }}" ]; then extra+=(--test-name-pattern "${{ inputs.test_name_pattern }}"); fi
+          if [ -n "${{ inputs.results_bucket }}" ]; then extra+=(--results-bucket "${{ inputs.results_bucket }}"); fi
           if firebase apptesting:execute "${{ steps.apk.outputs.apk }}" \
             --token "$FIREBASE_TOKEN" \
             --project "$PROJECT" \
@@ -131,6 +136,15 @@ jobs:
             echo "::error::App Testing run failed — see log (preview opt-in / project app registration caveats in T-101)"
             exit 1
           fi
+
+      - name: Summarize App Testing links
+        if: always()
+        run: |
+          {
+            echo ""
+            echo "### App Testing links"
+            grep -Eo 'https://console\.firebase\.google\.com[^ ]*|https://appdistribution\.firebase\.google\.com[^ ]*' /tmp/testlab.log 2>/dev/null | sort -u | sed 's/^/- /' || true
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Test Lab results
         if: always()

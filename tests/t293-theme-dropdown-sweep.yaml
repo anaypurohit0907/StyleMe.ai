@@ -1,0 +1,16 @@
+tests:
+- displayName: T-293 theme dropdown sweep — Modes + 6 named themes apply instantly and stay readable
+  id: t293-theme-dropdown-sweep
+  steps:
+  - goal: Launch the app, complete onboarding if it appears, and open the Settings tab
+    hint: Complete onboarding if it appears. Open the Settings tab (fourth tab). Scroll to the Theme card at the top; it should show compact System / Light / Dark / Surprise me chips above a dropdown row showing the current theme and Change.
+    finalScreenAssertion: The Theme card shows the four mode chips and a dropdown row with the current theme name and a Change control.
+  - goal: Open the Theme dropdown and verify all modes and named themes are listed
+    hint: Tap the theme dropdown row (Change). A sheet titled Choose theme opens with Modes (System, Light, Dark, Surprise me) and Themes (Nightowl, Catppuccin Mocha, Gruvbox, Tokyo Night, Nord, Rust).
+    finalScreenAssertion: The Choose theme sheet is visible and lists all four modes and all six named themes, with the current theme marked selected.
+  - goal: Select Gruvbox, then Light, then Nightowl from the dropdown and verify each applies instantly
+    hint: Tap Gruvbox; the sheet closes and the Settings screen turns warm dark with a gold accent; the dropdown row reads Gruvbox. Open the dropdown, tap Light; screen turns light and row reads Light. Open the dropdown, tap Nightowl; screen turns warm dark and row reads Nightowl.
+    finalScreenAssertion: Each selection closes the sheet, updates the dropdown label immediately, and the screen text remains readable with no crash or error.
+  - goal: Select Catppuccin Mocha and Nord and verify the labels update and text stays readable
+    hint: Open the dropdown, tap Catppuccin Mocha; the row reads Catppuccin Mocha and the screen uses a soft pastel dark palette with mauve accent. Open the dropdown, tap Nord; the row reads Nord and the screen uses cool blue-gray dark with frost-blue accent. Finish on Nightowl if you like.
+    finalScreenAssertion: Both themes apply instantly with readable labels/text and no overlapping or clipped controls; report any unreadable text or wrong label.

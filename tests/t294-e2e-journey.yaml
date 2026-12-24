@@ -1,0 +1,13 @@
+tests:
+- displayName: T-294 end-to-end journey — onboarding, 3 captures, Today pick, Wardrobe, Settings theme
+  id: t294-e2e-journey
+  steps:
+  - goal: Launch the app, complete onboarding, and capture three wardrobe pieces (top, bottom, shoes)
+    hint: On onboarding pick any vibe, Continue, Start; allow camera permission if asked. On Add, for each of three pieces tap Capture, wait for the review card, tap Edit tags (not Adjust cutout), tap the Slot chip (piece 1 top, piece 2 bottom, piece 3 shoes), then Add to wardrobe. Open the Today tab after the third save.
+    finalScreenAssertion: Today shows Option 1 with a Wear this button (no Need a few more pieces message).
+  - goal: Pick the outfit on Today, then verify the wardrobe lists the three pieces
+    hint: Tap Wear this on Option 1; confirm the card shows a logged/worn confirmation and no error. Then open the Wardrobe tab and check the three pieces are listed without overlapping the filter chips.
+    finalScreenAssertion: Today logged the pick; Wardrobe lists three pieces and no tile overlaps or covers the filter controls.
+  - goal: Open Settings, switch the theme from the dropdown to Gruvbox, and verify the app stays usable
+    hint: Open Settings, tap the Theme dropdown, choose Gruvbox; the Settings screen updates immediately. Return to Today and Wardrobe and confirm text is readable and layouts are intact.
+    finalScreenAssertion: Gruvbox applies to Settings, Today, and Wardrobe with readable text, no overlaps, and no crash.

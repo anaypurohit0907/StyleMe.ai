@@ -1,0 +1,65 @@
+# UX testing overhaul (T-292)
+
+Anay's order: thorough UX passes, screenshots on every scenario, vision-model
+analysis of every screenshot, and interactive multi-step Test Lab scenarios so
+silly visual bugs (T-288 gallery multi-select, T-289 crop border, T-290
+wardrobe overlap) are caught in testing — not on D-day.
+
+## 1. Screenshot-per-scenario
+
+Firebase App Testing's AI agent drives each YAML rider on a real remote device
+and records per-step screenshots/step results in the Firebase console (the
+CLI log prints the release console link). Test Lab workflow artifacts upload
+`/tmp/testlab-results` plus `/tmp/testlab.log`; if the App Testing CLI writes
+screenshots/results into that directory they ride the artifact automatically.
+Set the optional `results_bucket` workflow input to persist raw results in a
+GCS bucket when one is configured.
+
+Rules for every rider YAML:
+- One `goal` / `hint` / `finalScreenAssertion` per step (Firebase schema allows
+  only those three keys; no custom screenshot key).
+- Hints name exact visible anchors and never depend on mask-path timing.
+- Assertions describe observable screen state (text, labels, counts, colors,
+  no error text) so screenshots + assertions agree.
+- New flows get a rider in `tests/`; existing matrix riders stay green.
+
+## 2. Vision-model screenshot analysis
+
+After every Test Lab batch (matrix or single rider), a vision-capable agent:
+1. Downloads the run's `testlab-results-<run_id>` artifact and the console
+   screenshots for the run (or the results-bucket objects if configured).
+2. Reads each screenshot with image input and checks:
+   - text readable / contrast (especially Nightowl + new theme palettes);
+   - elements overlapping or clipped (header/filters, sticky footer, tab bar);
+   - cutout clean (no colored border / background fringe);
+   - colors/theme consistent with the selected theme;
+   - empty/error/loading states honest, no raw errors;
+   - layout correct across small/large text and long content.
+3. Posts a report to `agents/channels/mobile-ux.md` with per-run findings
+   (pass / anomaly + screenshot + repro), and files tasks for any anomaly.
+4. Retroactively verifies the three Anay bugs against the current riders:
+   - **T-288** gallery multi-select -> `tests/t295-gallery-single-select.yaml`;
+   - **T-289** crop border -> `tests/t296-crop-border-erase.yaml`;
+   - **T-290** wardrobe overlap -> vision check of Wardrobe screenshots
+     (`t248`/`t269` + new e2e journey `tests/t294-e2e-journey.yaml`).
+
+## 3. Interactive scenarios (new riders)
+
+| rider | flow |
+|---|---|
+| `t293-theme-dropdown-sweep` | Settings theme dropdown: Gruvbox -> Light -> Nightowl -> Catppuccin Mocha -> Nord; labels + readability each time |
+| `t294-e2e-journey` | onboarding -> capture 3 pieces -> Today pick -> Wardrobe -> Settings theme switch |
+| `t295-gallery-single-select` | Pick from gallery; single-select enforced (or empty-gallery fallback) -> review -> save |
+| `t296-crop-border-erase` | capture -> Adjust cutout -> Erase edges -> Save cutout -> review -> save |
+| `t297-backup-restore` | Settings Save a backup (share sheet cancel) + Restore from backup picker/cancel or honest message |
+
+Existing 14 matrix riders (t165/t166/t175/t177/t199/t209/t210/t214/t248/t251/
+t266/t278/t122/t284) continue to run on every candidate; new riders join the
+next matrix after their feature lands.
+
+## 4. Cross-theme sweep
+
+For each theme (Nightowl, Catppuccin Mocha, Gruvbox, Tokyo Night, Nord, Rust,
+Light), open Today, Wardrobe, Add/Capture review, Settings and Gap; verify
+contrast/readability. The theme dropdown rider (`t293`) covers the switch path;
+the vision agent checks the screenshots for contrast/overlap per theme.

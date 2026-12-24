@@ -1,0 +1,13 @@
+tests:
+- displayName: T-295 gallery single-select — picker yields exactly one piece through review/save
+  id: t295-gallery-single-select
+  steps:
+  - goal: Launch the app, complete onboarding if it appears, and open the Add tab
+    hint: Complete onboarding if needed, allow camera permission if prompted, and look below Capture for Pick from gallery.
+    finalScreenAssertion: Pick from gallery is visible on the capture screen.
+  - goal: Tap Pick from gallery and verify the picker enforces or yields a single photo
+    hint: Tap Pick from gallery. If the system photo picker opens with photos, select one photo. If the picker allows selecting more than one, attempt to select a second photo and note whether selection is restricted; the app must process only one piece. If the device gallery is empty, press Back and report empty-gallery fallback.
+    finalScreenAssertion: Either the review card Check this one. appears for exactly one picked photo (never two pieces / silent drop), or the empty-gallery fallback is reported and the capture screen is usable.
+  - goal: Save the picked piece and confirm exactly one piece is added
+    hint: If the review card is visible tap Add to wardrobe and wait for the camera screen; if empty-gallery fallback, report skipped.
+    finalScreenAssertion: The camera returns with progress advanced by one and no Couldn't save this one error, or the empty-gallery fallback was reported.
