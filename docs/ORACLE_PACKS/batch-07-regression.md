@@ -54,9 +54,9 @@ _Light fabrics for hot days — linen, chiffon, lace, silk; sandal, shorts, dres
 | 31 | errands 20° | 🟨 cream dress·f2 (dress) [linen]; 🟫 tan shoes·f2 (sandals); 🟨 cream accessory·f2 (hat) [cotton] |
 | 32 | errands 20° | 🩷 pink dress·f3 (dress) [silk]; 🟫 tan shoes·f2 (sandals); 🟨 cream accessory·f2 (hat) [cotton] |
 | 33 | party 32° · least-bad | 🟨 cream dress·f2 (dress) [linen]; ⬜ white shoes·f2 (sneakers) |
-| 34 | gym 30° | 🟨 cream top·f2 (t-shirt) [cotton]; 🟨 cream bottom·f2 (shorts) [linen]; ⬜ white shoes·f2 (sneakers); 🟨 cream accessory·f2 (hat) [cotton] |
-| 35 | gym 30° | 🟨 cream top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f2 (shorts) [cotton]; ⬜ white shoes·f2 (sneakers); 🟨 cream accessory·f2 (hat) [cotton] |
-| 36 | gym 30° | 🟨 cream top·f2 (t-shirt) [cotton]; 🟨 cream bottom·f2 (shorts) [linen]; 🟫 tan shoes·f2 (sandals); 🟨 cream accessory·f2 (hat) [cotton] |
+| 34 | gym 30° · least-bad | 🟨 cream top·f2 (t-shirt) [cotton]; 🟨 cream bottom·f2 (shorts) [linen]; ⬜ white shoes·f2 (sneakers); 🟨 cream accessory·f2 (hat) [cotton] |
+| 35 | gym 30° · least-bad | ⬜ white top·f2 (blouse) [linen]; 🟦 blue bottom·f2 (shorts) [cotton]; ⬜ white shoes·f2 (sneakers); 🟨 cream accessory·f2 (hat) [cotton] |
+| 36 | gym 30° · least-bad | 🟩 teal top·f2 (blouse) [chiffon]; 🟦 blue bottom·f2 (shorts) [cotton]; ⬜ white shoes·f2 (sneakers); 🟨 cream accessory·f2 (hat) [cotton] |
 | 37 | beach 16° | 🟨 cream top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f2 (shorts) [cotton]; 🟫 tan shoes·f2 (sandals); 🟨 cream accessory·f2 (hat) [cotton] |
 | 38 | office 2° · least-bad | 🟨 cream top·f2 (t-shirt) [cotton]; ⬜ white bottom·f2 (skirt) [lace]; ⬜ white shoes·f2 (sneakers) |
 
@@ -189,11 +189,13 @@ _Jewel tones, silk/velvet/lace, heels/sandals, dresses and blazers for night-out
 | 129 | funeral 12° · least-bad | ⬛ black dress·f4 (dress) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
 | 130 | funeral 12° · least-bad | ⬛ black top·f4 (blouse) [lace] slim; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black outerwear·f4 (blazer) [wool] tailored; ⬛ black accessory·f3 (bag) [leather] |
 | 131 | rainy-day 10° · rain · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 132 | rainy-day 10° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
-| 133 | date-night 20° | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
-| 134 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather] |
-| 135 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels) |
-| 136 | stay-home 21° · least-bad | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather] |
+| 132 | rainy-day 10° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
+| 133 | rainy-day 10° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
+| 134 | date-night 20° | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
+| 135 | travel 14° · rain · least-bad | 🟩 green dress·f4 (dress) [silk] floral slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 136 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather] |
+| 137 | stay-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels) |
+| 138 | stay-home 21° · least-bad | 🟩 green dress·f4 (dress) [silk] floral slim; 🟫 tan shoes·f3 (sandals) [leather] |
 
 ## batch-06 · Sparse 3-piece probes
 
@@ -201,14 +203,14 @@ _Minimal wardrobes covering the silent-empty regression class — least-bad rank
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 137 | interview 20° · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
-| 138 | rainy-day 8° · rain | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); ⬛ black shoes·f2 (sneakers) |
-| 139 | funeral 16° · least-bad | 🟥 red top·f2 (t-shirt); 🟦 blue bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
-| 140 | wedding 24° · least-bad | ⬜ white top·f2 (t-shirt); 🟦 navy bottom·f2 (trousers); ⬛ black shoes·f2 (sneakers) |
-| 141 | date-night 19° | ⬛ black top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬛ black shoes·f4 (heels) |
-| 142 | festival 10° · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); 🟫 tan shoes·f2 (sandals) |
-| 143 | travel 15° · least-bad | 🩷 pink top·f2 (t-shirt); 🟩 green bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
+| 139 | interview 20° · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
+| 140 | rainy-day 8° · rain | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); ⬛ black shoes·f2 (sneakers) |
+| 141 | funeral 16° · least-bad | 🟥 red top·f2 (t-shirt); 🟦 blue bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
+| 142 | wedding 24° · least-bad | ⬜ white top·f2 (t-shirt); 🟦 navy bottom·f2 (trousers); ⬛ black shoes·f2 (sneakers) |
+| 143 | date-night 19° | ⬛ black top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬛ black shoes·f4 (heels) |
+| 144 | festival 10° · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); 🟫 tan shoes·f2 (sandals) |
+| 145 | travel 15° · least-bad | 🩷 pink top·f2 (t-shirt); 🟩 green bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
 
-**Total outfits:** 143 (batch-05 regression + batch-06 regression, including sparse probes).
+**Total outfits:** 145 (batch-05 regression + batch-06 regression, including sparse probes).
 
 _Generated from `recommend()` on current main — do not hand-edit._
