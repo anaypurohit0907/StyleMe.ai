@@ -13,8 +13,9 @@
  *
  *   npx vite-node ml/scripts/judge_kit.ts tally <pack.md> <judge1.json> [judge2.json ...] [--out file.json]
  *       Majority vote per row across independent blind judge ratings.
- *       DOWN if down votes > N/2; BORDERLINE if down+borderline > N/2;
- *       otherwise UP. Prints the tally + writes JSON when --out is given.
+ *       DOWN if down votes >= floor(N/2)+1; BORDERLINE if borderline votes
+ *       >= floor(N/2)+1; otherwise UP. Prints the tally + writes JSON when
+ *       --out is given (canonical consensus shape, T-328).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -42,25 +43,41 @@ function parseRows(path: string): Map<number, Row> {
   return out;
 }
 
+function parseJudgeBatch(raw: Record<string, unknown>): number | null {
+  if (typeof raw.batch === "number" && Number.isInteger(raw.batch)) return raw.batch;
+  if (typeof raw.batch === "string" && /^\d+$/.test(raw.batch)) return Number(raw.batch);
+  if (typeof raw.task === "string") {
+    const m = raw.task.match(/batch-?0*(\d+)/i);
+    if (m) return Number(m[1]);
+  }
+  return null;
+}
+
 function readJudge(path: string): JudgeFile {
-  const raw = JSON.parse(readFileSync(path, "utf8")) as Partial<JudgeFile>;
+  const raw = JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
   if (typeof raw.judge !== "string" || raw.judge.length === 0) {
     throw new Error(`${path}: missing "judge" name`);
   }
-  if (typeof raw.batch !== "number") throw new Error(`${path}: missing numeric "batch"`);
-  if (!Array.isArray(raw.thumbsDown) || raw.thumbsDown.some((x) => !Number.isInteger(x))) {
+  const batch = parseJudgeBatch(raw);
+  if (batch === null) throw new Error(`${path}: missing numeric "batch"`);
+  // T-328: tolerate legacy judge-file aliases (`down`, string batch, `task`)
+  // so the script can tally batch-09's mixed judge files deterministically.
+  const rawDown = raw.thumbsDown ?? raw.down;
+  if (!Array.isArray(rawDown) || rawDown.some((x) => !Number.isInteger(x))) {
     throw new Error(`${path}: "thumbsDown" must be an array of row numbers`);
   }
   const borderline = Array.isArray(raw.borderline) ? raw.borderline : [];
   if (borderline.some((x) => !Number.isInteger(x))) {
     throw new Error(`${path}: "borderline" must be an array of row numbers`);
   }
+  const reasons =
+    raw.reasons && typeof raw.reasons === "object" ? (raw.reasons as Record<string, string>) : {};
   return {
     judge: raw.judge,
-    batch: raw.batch,
-    thumbsDown: [...new Set(raw.thumbsDown)].sort((a, b) => a - b),
-    borderline: [...new Set(borderline)].sort((a, b) => a - b),
-    reasons: raw.reasons ?? {},
+    batch,
+    thumbsDown: [...new Set(rawDown as number[])].sort((a, b) => a - b),
+    borderline: [...new Set(borderline as number[])].sort((a, b) => a - b),
+    reasons,
   };
 }
 
@@ -139,6 +156,9 @@ function tally(args: string[]): void {
   }
 
   const N = judges.length;
+  // Majority threshold: floor(N/2)+1 (4 judges → 3of4), matching the
+  // canonical consensus tally shape (T-328).
+  const need = Math.floor(N / 2) + 1;
   const perRow: Array<{
     n: number;
     context: string;
@@ -160,10 +180,10 @@ function tally(args: string[]): void {
       else if (j.borderline?.includes(n)) b++;
     }
     let verdict: "DOWN" | "BORDERLINE" | "UP";
-    if (d * 2 > N) {
+    if (d >= need) {
       verdict = "DOWN";
       tallyDown.push(n);
-    } else if ((d + b) * 2 > N) {
+    } else if (b >= need) {
       verdict = "BORDERLINE";
       tallyBorder.push(n);
     } else {
@@ -180,12 +200,22 @@ function tally(args: string[]): void {
   console.log(`Summary: ${tallyDown.length} thumbs-down, ${tallyBorder.length} borderline, ${rows.size - tallyDown.length - tallyBorder.length} up.`);
 
   if (outPath) {
+    // T-328: canonical consensus shape (matches tally-batch-09.json).
+    const counts: Record<string, { down: number; border: number }> = {};
+    const perJudge: Record<string, { down: number[]; border: number[] }> = {};
+    for (const j of judges) {
+      counts[j.judge] = { down: j.thumbsDown.length, border: (j.borderline ?? []).length };
+      perJudge[j.judge] = { down: j.thumbsDown, border: j.borderline ?? [] };
+    }
+    const anyJudgeDown = [...new Set(judges.flatMap((j) => j.thumbsDown))].sort((a, b) => a - b);
     const out = {
       batch,
       judges: judges.map((j) => j.judge),
-      thumbsDown: tallyDown,
-      borderline: tallyBorder,
-      perRow,
+      counts,
+      [`consensusDown_${need}of${N}`]: tallyDown,
+      [`consensusBorder_${need}of${N}`]: tallyBorder,
+      anyJudgeDown,
+      perJudge,
     };
     writeFileSync(outPath, JSON.stringify(out, null, 2) + "\n");
     console.log(`wrote ${outPath}`);
