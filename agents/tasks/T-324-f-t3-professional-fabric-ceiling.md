@@ -1,14 +1,19 @@
 ---
 id: T-324
 title: F-T3 — professional-occasion fabric/shoe ceiling (batch-08 rows 43, 46)
-status: backlog
-owner:
+status: in-progress
+owner: Rei
 priority: high
 depends_on: [T-321]
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-24T16:15Z
+  - agents/tasks/T-324-f-t3-professional-fabric-ceiling.md
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+branch: Rei/T-324
+updated_at: 2026-12-24 15:40 UTC
 ---
 
 ## Finding (Anay F-T3, verdicts-batch-08.json)
@@ -24,3 +29,4 @@ Add professional-context fabric/shoe ceiling for presentation/client-meeting (li
 ## Gates
 
 Unit tests (rows 43/46 shapes fail preferred → least-bad; formal blazer/trousers/loafers clean); regen batch-08 rows clear/least-bad; no regression batch-06/batch-05; Vesper gate; CI+arm64.
+- [2026-12-24 15:40 UTC] claimed (Rei — Onyx suggested lane). Plan: `professionalCasualMismatch` gate scoped to presentation/client-meeting (not work/interview: preserves Anay-rated regen-v2 work 24° row 61 pink chiffon dress clean): beachy body fabrics chiffon/linen/canvas, denim outerwear, canvas accessories, sandals/canvas shoes fail preferred; least-bad penalty + note "too casual for a presentation" / "too casual for a client meeting" (Vesper gate). Tests + regen rows 43/46 check; CI/arm64.
