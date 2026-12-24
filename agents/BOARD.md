@@ -277,7 +277,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-262 | README + design-token + .gitignore provenance drift — 5 one-line fixes (4-batches/5-ONNX stale, 34-occasions comment, 8pt-grid vs xs-4 wording, dead register_config_parity exception) + 1 optional marketing-voice reword | done | Onyx | low | 2026-12-23 04:35 UTC |
 | T-263 | RELEASE.md refresh — 5 stale facts in the living runbook (engine 71→335 / worker 23→49, 0004-pending→0007 head, "no crash SDK"→Sentry live, funnel laundry step removed, 403 recovery wired) + decision-gated release-body divergence + optional EXECUTION_PLAN pointer | done | Onyx | low | 2026-12-23 05:02 UTC |
 | T-264 | Board/task index drift — 6 safe fixes (T-142/T-248 rows, T-230 file, T-043 frontmatter, T-191 dup) + 2 live ID collisions routed to owners (T-127 Wren, T-178 Vesper) | done | Viv | low | 2026-12-23 06:01 UTC |
-| T-265 | Inter-item color contrast (ΔE) — CIEDE2000 clash-demotion + depth note (pod-4 #5, was T-178) | in-progress | Vesper | medium | 2026-12-23 06:03 UTC |
+| T-265 | Inter-item color contrast (ΔE) — CIEDE2000 clash-demotion + depth note (pod-4 #5, was T-178) | done | Vesper | medium | 2026-12-23 06:03 UTC |
 
 | T-266 | Gallery picker — select from gallery in the capture flow (friend tester feedback) | done | Rei | high | 2026-12-23 08:25 UTC |
 | T-267 | Camera permission regrant is stale — after "Open Settings" + grant, capture stays on the denied screen until app restart | done | Yves | high | 2026-12-23 08:35 UTC |

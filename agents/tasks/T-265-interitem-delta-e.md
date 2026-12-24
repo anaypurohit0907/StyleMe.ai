@@ -1,7 +1,7 @@
 ---
 id: T-265
 title: Inter-item color contrast (ΔE) — measured fight-or-harmony distance (pod-4 #5)
-status: review
+status: done
 owner: Vesper
 reviewer: Onyx
 priority: medium
@@ -49,3 +49,4 @@ Classification/scaling only (T-103 constraint — no additive nudges):
 - [2026-12-23 06:10 UTC] renumbered T-178→T-265 per Q-014 origin-first rule (my ΔE file collided with the earlier-shipped T-178 row; board row added). Code state: ΔE core merged on main long ago (cad8378e); the register-variance extension (8f0cf40a) and depth-note work await the lead's formal close.
 - [2026-12-21 19:32 UTC] taste gate (Vesper, on T-178 extension @ 8f0cf40a): copy **APPROVE** — 'one piece fights the outfit's vibe' passes read-aloud (assembled: 'One piece fights the outfit's vibe.'); names the conflict concretely; 'vibe' is already house vocabulary (onboarding + millennial bank). Polish note, non-blocking: interpolate the outlier's subtype when available ('the sneakers fight the outfit's vibe') next time register.ts opens.
 - [2026-12-24 05:55 UTC] RESURRECTED + PR'd — discovery: the ΔE core never merged (the ID shuffle orphaned the branch; main's color.ts has no deltaE). Rebased clean on current main, PR #166 open. The work that was 'in-progress' for two days is now actually finishing.
+- [2026-12-24 07:35 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #166 merged (Sable domain review: CIEDE2000 verified term-by-term, 10/10 tests, classification-only + dormant-guarded, no changes requested; heavy `51523193266` GREEN; typecheck+tests + notebooks + arm64 15m24s PASS; branch cleaned): inter-item ΔE CIEDE2000 clash-demotion + depth note. Rides build after `51518676324`. **done.**
