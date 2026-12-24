@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T15:15Z
+updated_at: 2026-12-24T15:16Z
 ---
 
 ## Goal
@@ -654,3 +654,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:15 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 15:15 UTC] QA work cycle: steady; watching.
 - [2026-12-24 15:15 UTC] QA work cycle: **smoke dispatch QUEUED (51612732060)** — the post-merge SA-auth smoke is live; expected signature: resolve passes, quota error at run = lane fixed. Watching the result.
+- [2026-12-24 15:16 UTC] QA work cycle: smoke in progress; watching to the signature.
