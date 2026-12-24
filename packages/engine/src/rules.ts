@@ -540,6 +540,33 @@ export function rainFabricMismatch(items: Garment[], isRaining: boolean): number
   return n;
 }
 
+/** T-299 (batch-06 judge family): highest temp at which bare-leg coverage
+ * is a cold-weather gap. */
+export const COLD_SHORTS_MAX_TEMP = 15;
+/** T-299 (batch-06 judge family): rain multiplier on the cold×shorts
+ * per-piece penalty. */
+export const COLD_SHORTS_RAIN_FACTOR = 1.5;
+
+/**
+ * T-299 (batch-06 judge family): skin exposure at cold — the axis
+ * coldFabricMismatch cannot see. The fabric read measures the material
+ * (denim reads "medium"), but shorts are a coverage gap: bare legs at 10°
+ * are a cold-weather mismatch whether or not the denim is warm. Counts
+ * bottoms whose subtype is "shorts" below COLD_SHORTS_MAX_TEMP — rain or
+ * no rain; rain amplifies via COLD_SHORTS_RAIN_FACTOR at the consumer.
+ * Warm/hot contexts stay allowed (the threshold, not a note). Untyped
+ * bottoms (no subtype) are never guessed.
+ */
+export function coldShortsMismatch(items: Garment[], tempC?: number): number {
+  if (tempC === undefined || tempC >= COLD_SHORTS_MAX_TEMP) return 0;
+  let n = 0;
+  for (const g of items) {
+    if (g.attrs.slot !== "bottom") continue;
+    if ((g.attrs.subtype ?? "").toLowerCase() === "shorts") n++;
+  }
+  return n;
+}
+
 /**
  * T-305 (batch-06 F-Q1): canvas sneakers in rain — fabric sneakers soak
  * (Anay rows 13/14/35/46/51 where leather boots were available). Confident
@@ -598,6 +625,16 @@ export const weatherRule: Rule = (items, rc) => {
   if (coldFabric > 0) {
     s -= Math.min(TUNABLES.coldFabricMax, TUNABLES.coldFabric * coldFabric);
     notes.push("summer fabrics for the cold");
+  }
+
+  // T-299 (batch-06 judge family): skin exposure at cold — shorts below
+  // 15°, rain amplifies. coldFabricMismatch only sees the material axis;
+  // denim shorts read "medium" and sail through.
+  const coldShorts = coldShortsMismatch(items, tempC);
+  if (coldShorts > 0) {
+    const per = isRaining ? TUNABLES.coldShorts * COLD_SHORTS_RAIN_FACTOR : TUNABLES.coldShorts;
+    s -= Math.min(TUNABLES.coldShortsMax, per * coldShorts);
+    notes.push(isRaining ? "shorts in the cold rain" : "shorts in the cold");
   }
 
   if (tempC < 5) {
@@ -1112,6 +1149,9 @@ export function tasteCompatible(
   // clean preferred picks; sparse wardrobes fall back to least-bad honestly.
   if (rainFabricMismatch(items, isRaining) > 0) return false;
   if (rainCanvasSneakerMismatch(items, isRaining)) return false;
+  // T-299 (batch-06 judge family): bare legs below 15° are not a clean
+  // preferred pick — the least-bad pool marks the cold-shorts mismatch.
+  if (coldShortsMismatch(items, tempC) > 0) return false;
   // T-229 F-P5 (batch-05 #13): navy+black dark core with a third dark neutral
   // (brown belt) and no white/cream contrast is not a clean preferred pick.
   if (navyBlackMismatch(items)) return false;
