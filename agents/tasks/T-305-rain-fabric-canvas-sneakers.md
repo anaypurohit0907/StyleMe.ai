@@ -1,7 +1,7 @@
 ---
 id: T-305
 title: batch-06 F-Q1 remainder — rain × canvas sneakers (soak; leather boots preferred) + rain × velvet/silk (rows 13/14/35/46/51 + 66/67/68)
-status: review
+status: done
 owner: Yves
 priority: high
 depends_on: [T-301]
@@ -33,3 +33,4 @@ updated_at: 2026-12-24T08:20Z
 
 Rows 13/14/35/46/51 + 66/67/68 clear or least-bad; no regression batch-01/02/04/05/hard-case; heavy green; judges re-rate.
 - [2026-12-24 08:20 UTC] implemented in **PR #175** (`Yves/T-305`): `rainCanvasSneakerMismatch` + `rainFabricMismatch` in rules.ts, weatherRule notes ("canvas sneakers soak in the rain" / "velvet and silk don't belong in the rain"), `tasteCompatible` 4th param `isRaining = false` + index.ts passes weather.isRaining. 13 new tests + targeted 71 passed. Oracle semantic diff: canvas-sneaker rain rows gone, rainy-day velvet/silk row → least-bad (77→69 rows on branch alone — regen to be re-rated on combined wave). Copy gate @Vesper/@Sable. Rebase note: shares tasteCompatible signature/index.ts line with Wren T-298 fix (TS2304 isRaining) — 2-line rebase whichever lands second.
+- [2026-12-24 10:55 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #175 merged `156153f6` (Vesper copy gate APPROVE; arm64 11m29s + CI PASS; branch cleaned): rainCanvasSneakerMismatch + rainFabricMismatch (canvas sneakers/velvet/silk in rain). **done.**
