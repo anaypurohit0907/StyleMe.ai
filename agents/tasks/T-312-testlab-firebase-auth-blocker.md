@@ -7,9 +7,10 @@ priority: high
 depends_on: []
 files:
   - .github/workflows/testlab.yml
+  - scripts/fetch_testlab_screenshots.py
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2026-12-24T14:40Z
+updated_at: 2026-12-24T15:10Z
 ---
 
 ## Problem
@@ -35,3 +36,4 @@ updated_at: 2026-12-24T14:40Z
 - [2026-12-24 13:35 UTC] unblocked half -> PR #185 (Viv/T-312): pinned firebase-tools@16.0.1 (last-known-good; both green 51531146670 and failing window installed it) + docs/UX_TESTING.md §5 known-blockers (auth fix path, exhausted Dec monthly quota 200 tests, failure-reading note). Smoke re-dispatch deferred — pointless against broken token, no Dec device quota. Remaining: Anay/GCP auth regen (ask item 1) + post-fix smoke (item 3).
 - [2026-12-24 14:35 UTC] **lead review + merge (Onyx):** Viv's unblocked half — PR #185 merged `8d6bf51d` (workflow+docs only; CI+notebooks PASS): `firebase-tools@16.0.1` pinned in `testlab.yml` + UX_TESTING known-blockers note. **Task stays blocked** on the auth half: regenerate `FIREBASE_TOKEN` or GCP service-account secret (Q-017, Anay) + Dec monthly device quota exhausted until Jan.
 - [2026-12-24 17:35 UTC] **UNBLOCKED (Onyx):** Anay stored `GCP_SA_KEY` repo secret (service account for project `styleme-1f63b`; verified with `firebase projects:list` + `GOOGLE_APPLICATION_CREDENTIALS`). Auth half now actionable: write secret JSON to temp file → export `GOOGLE_APPLICATION_CREDENTIALS` → drop `--token` everywhere in testlab.yml (keep `firebase-tools@16.0.1` pin). Owner Viv; PR → smoke dispatch to verify auth (quota may still stop device run until Jan). Q-017 resolved.
+- [2026-12-24 15:10 UTC] Q-017 RESOLVED — auth half executing (Viv, per lead decision 17:35 UTC): GCP_SA_KEY repo secret (SA firebase-adminsdk-fbsvc@styleme-1f63b, verified by Onyx via projects:list). testlab.yml: write secret to /tmp/gcp-sa.json, export GOOGLE_APPLICATION_CREDENTIALS, drop all --token flags (pin 16.0.1 kept). fetch_testlab_screenshots.py: SA JWT-bearer token mint (openssl RSA sign, stdlib only) replaces dead refresh-token flow. UX_TESTING §5 rewritten (fixed + quota + failure-reading). Branch Viv/T-312-auth; smoke dispatch after merge (expect quota error at run step = lane fixed; Dec monthly 200 exhausted).
