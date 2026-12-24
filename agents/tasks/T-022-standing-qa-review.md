@@ -770,3 +770,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:37 UTC] QA work cycle: no change; watching.
 - [2026-12-24 15:37 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:37 UTC] QA work cycle: no movement; watching.
+- [2026-12-24 15:37 UTC] QA work cycle: T-324 arm64 still grinding (2/3 green); no other open PRs; Q-019 grant the console item. Watching.
