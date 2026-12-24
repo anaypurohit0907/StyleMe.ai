@@ -321,4 +321,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-304 | Regression-batch generator — every 3rd oracle pack reuses earlier archetypes/contexts on current engine (Anay order) | review | Yves | medium | 2026-12-24 08:45 UTC |
 | T-305 | batch-06 F-Q1 remainder — rain × canvas sneakers (rows 13/14/35/46/51, boots available) + rain × velvet/silk (rows 66/67/68) | review | Yves | high | 2026-12-24 08:20 UTC |
 | T-306 | Theme picker sheet hides 4 of 6 named themes below fold with no scroll affordance (showsVerticalScrollIndicator=false) | review | Yves | medium | 2026-12-24 09:10 UTC |
-| T-307 | Theme contrast audit — Nord/Gruvbox danger-button fg <4.5:1 (3.05/4.29) + Rust accent text on dark 3.48:1; WCAG table in task | backlog | — | low | 2026-12-24 09:15 UTC |
+| T-307 | Theme contrast audit — Nord/Gruvbox danger-button fg <4.5:1 (3.05/4.29) + Rust accent text on dark 3.48:1; WCAG table in task | in-progress | Yves | low | 2026-12-24 09:30 UTC |

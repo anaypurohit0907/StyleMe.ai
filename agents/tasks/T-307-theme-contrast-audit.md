@@ -1,16 +1,17 @@
 ---
 id: T-307
 title: Theme contrast audit — Nord/Gruvbox danger-button fg < 4.5:1; Rust accent text on dark < 4.5:1 (WCAG)
-status: backlog
-owner:
-priority: low
+status: in-progress
+owner: Yves
+priority: medium
+branch: Yves/T-307
 depends_on: []
 files:
   - packages/design/src/tokens.ts
   - apps/mobile/src/components/ui.tsx
   - agents/tasks/T-307-theme-contrast-audit.md
   - agents/BOARD.md
-updated_at: 2026-12-24T09:15Z
+updated_at: 2026-12-24T09:30Z
 ---
 
 ## Finding (Yves, T-293 theme-sweep vision pass + WCAG contrast computation on origin/main tokens.ts)
@@ -31,3 +32,4 @@ Design/tokens owner (Coco/Onyx/Vesper): decide palette fix, e.g.:
 - Rust accent text: brighten rust accent in the dark rust theme (e.g. `#CC6A40` on surface 4.64, on bg 5.13) or use a separate `accentText` token for text-on-dark while keeping `#B4552D` for fills.
 
 No copy changes. Verify with a contrast script + clean theme-sweep screenshots when FTL quota resets.
+- [2026-12-24 09:30 UTC] claimed (Yves) + **additional critical finding**: Rust dark theme has `accentSoft: #F3E2D7` (light cream) → selected theme rows / occasion chips render `ink #F2F0EB` on cream = **1.11:1** (unreadable); rust accent text 3.48:1 on surface. Fix plan: add `onBad` token (danger fg; Nord 3.05/Gruvbox 4.29 → ≥4.5) + `ui.tsx` Btn danger uses `onBad`; rust `accent #D2754A` (surface 4.87/bg 5.39/surfaceAlt 4.61) + `accentSoft #382218` (ink 13.08, accent 4.53). No copy changes.
