@@ -1,7 +1,7 @@
 ---
 id: T-303
 title: batch-06 F-Q5/F-Q6 — date-night sloppy floor (oversized graphic tee + baggy jeans) + double wool/boots at 24° work heat check
-status: backlog
+status: in-progress
 owner: Yves
 priority: high
 depends_on: [T-301]
@@ -11,7 +11,8 @@ files:
   - agents/tasks/T-303-datenight-floor-work-wool-heat.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-24T09:10Z
+branch: Yves/T-303
+updated_at: 2026-12-24T09:20Z
 ---
 
 ## Problem (Anay batch-06 verdict F-Q5 + F-Q6)
@@ -29,3 +30,4 @@ updated_at: 2026-12-24T09:10Z
 ## Gates
 
 Rows 33/44/77 clear or least-bad; batch-06 frozen 77-row verdict rows 30 down + 12 border clear at wave end; A/B ≥40%, uniqueness, fuzz, hard-case pack.
+- [2026-12-24 09:20 UTC] claimed (Yves). Plan: (1) F-Q5 date family — tasteCompatible gate + occasionTastePenalty note for graphic tee + baggy/oversized body (plain jeans+t-shirt stays clean); (2) F-Q6a heatFabricMismatch: 24–25° band returns count only when ≥2 confident heavy pieces (wool+wool+boots row 44 gates → least-bad; single wool at 24° stays clean); (3) row 77 pink+green travel covered by Rei T-300 PR #171 (verify once merged). Tests t303 + targeted run; heavy gates via CI.
