@@ -307,4 +307,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-290 | CRITICAL — Wardrobe items overlap the filter options (z-index/layout; Anay APK test) | done | Onyx | critical | 2026-12-24 05:45 UTC |
 | T-291 | Theme picker missing Nord/Gruvbox/Catppuccin/Tokyo Night/Rust + convert to dropdown (Anay APK test) | done | Coco | high | 2026-12-24 05:45 UTC |
 | T-292 | UX testing overhaul — screenshots every step + vision agents analyze every screenshot + interactive multi-step scenarios (Anay order) | done | Coco | high | 2026-12-24 05:45 UTC |
-| T-293 | Refresh apk-latest screenshots — stale Dec-9 set shows old Style DNA tab/dark theme; capture shot has black view + no Capture button | in-progress | Yves | medium | 2026-12-24 06:15 UTC |
+| T-293 | Refresh apk-latest screenshots — stale Dec-9 set shows old Style DNA tab/dark theme; capture shot has black view + no Capture button | in-progress | Indigo | medium | 2026-12-24 06:20 UTC |
