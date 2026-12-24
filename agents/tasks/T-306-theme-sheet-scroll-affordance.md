@@ -1,7 +1,7 @@
 ---
 id: T-306
 title: Theme picker sheet hides 4 of 6 named themes below the fold with no scroll affordance (showsVerticalScrollIndicator=false)
-status: in-progress
+status: review
 owner: Yves
 priority: medium
 depends_on: []
@@ -11,7 +11,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
 branch: Yves/T-306
-updated_at: 2026-12-24T09:05Z
+updated_at: 2026-12-24T09:10Z
 ---
 
 ## Why (T-293 theme-sweep vision pass)
@@ -28,3 +28,4 @@ look absent at a glance.
 Turn the scroll indicator back on and make it persistent on Android
 (`showsVerticalScrollIndicator` + `persistentScrollbar`) so the sheet shows
 there is more content below. No copy/layout changes; no new strings.
+- [2026-12-24 09:10 UTC] fixed in **PR #178** (`Yves/T-306`): ScrollView in `dna.tsx` now `showsVerticalScrollIndicator` + `persistentScrollbar` (RN 0.88 types include it). No copy/layout change. CI pending.
