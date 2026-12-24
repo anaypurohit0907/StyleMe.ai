@@ -324,5 +324,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-307 | Theme contrast audit — Nord/Gruvbox danger-button fg <4.5:1 (3.05/4.29) + Rust accent text on dark 3.48:1; WCAG table in task | done | Yves | low | 2026-12-24 09:40 UTC |
 | T-308 | docs/release-page.md mirror stale — Build line 51518676324 vs live body/PUBLISHED.md 51529153786 | done | Yves | low | 2026-12-24 11:15 UTC |
 | T-309 | batch-06 residual borderline — work 24° knit sweater + wool bottom still clean (4 rows; decide after Anay re-rate) | backlog | — | low | 2026-12-24 09:15 UTC |
-| T-310 | weatherRule rain notes repeat "rain" up to 4× in one reason sentence when stacked (no dedup; copy-only, zero score change) | in-progress | Yves | low | 2026-12-24 13:20 UTC |
+| T-310 | weatherRule rain notes repeat "rain" up to 4× in one reason sentence when stacked (no dedup; copy-only, zero score change) | review | Yves | low | 2026-12-24 13:35 UTC |
 | T-311 | publish.yml does not sync apk-latest release body Build line (manual sync went stale twice) | in-progress | Rei | low | 2026-12-24 10:10 UTC |

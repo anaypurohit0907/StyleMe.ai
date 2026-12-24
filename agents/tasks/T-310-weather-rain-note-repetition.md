@@ -1,7 +1,7 @@
 ---
 id: T-310
 title: weatherRule rain notes repeat "rain" up to 4× in one reason sentence when stacked (no dedup)
-status: in-progress
+status: review
 owner: Yves
 priority: low
 depends_on: []
@@ -9,7 +9,7 @@ branch: Yves/T-310
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-24T13:20Z
+updated_at: 2026-12-24T13:35Z
 ---
 
 ## Finding (Viv post-wave copy audit, 2026-12-24)
@@ -28,3 +28,4 @@ Copy-only, zero score change: express the rain context once. Options: drop the t
 
 Engine tests (sentence shape at 2/3/4-fragment stacks); CI pair; penalties byte-identical (score invariants).
 - [2026-12-24 13:20 UTC] claimed (Yves). Plan: drop trailing rain phrase from the three wave fragments ("open shoes", "velvet and silk don't belong", "canvas sneakers soak") + rain shorts variant → "shorts in the cold" (lead cover note always says "for the rain" when raining) so "rain" appears exactly once; zero score change; update affected test expectations + add t310 worst-case stack tests; @Vesper copy gate on the shortened fragments.
+- [2026-12-24 13:35 UTC] implemented in **PR #184** (`Yves/T-310`): cover note always says "for the rain" when raining; secondary fragments shortened — "open shoes", "velvet and silk don't belong", "canvas sneakers soak", rain shorts → "shorts in the cold". "rain" appears exactly once in every weatherRule sentence; zero score change (oracle_batch06 regen rows identical to post-wave main). Tests: new `t310-rain-note-dedup.test.ts` (5) + updated t305/rain-shoe/cold-shorts = 98 targeted PASS. @Vesper copy gate on shortened fragments.
