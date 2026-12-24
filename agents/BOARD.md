@@ -306,10 +306,10 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-290 | CRITICAL — Wardrobe items overlap the filter options (z-index/layout; Anay APK test) | done | Onyx | critical | 2026-12-24 05:45 UTC |
 | T-291 | Theme picker missing Nord/Gruvbox/Catppuccin/Tokyo Night/Rust + convert to dropdown (Anay APK test) | done | Coco | high | 2026-12-24 05:45 UTC |
 | T-292 | UX testing overhaul — screenshots every step + vision agents analyze every screenshot + interactive multi-step scenarios (Anay order) | done | Coco | high | 2026-12-24 05:45 UTC |
-| T-293 | Refresh apk-latest screenshots — stale Dec-9 set shows old Style DNA tab/dark theme; capture shot has black view + no Capture button | in-progress | Indigo | medium | 2026-12-24 06:20 UTC |
+| T-293 | Refresh apk-latest screenshots — stale Dec-9 set shows old Style DNA tab/dark theme; capture shot has black view + no Capture button | done | Indigo | medium | 2026-12-24 06:20 UTC |
 | T-294 | Test Lab screenshot export path — matrix artifacts carry only testlab.log; per-step screenshots console-only, no results_bucket passed → UX_TESTING.md §2 vision pass + T-293 verify step blocked (fix: configure GCS results_bucket in matrix_*.sh or export step into artifact) | done | Rei | medium | 2026-12-24 06:45 UTC |
 | T-295 | Today least-bad fallback says "a stretch for the the gym" — templates hardcode "the" while OCCASION_PHRASE already carries articles | done | Yves | medium | 2026-12-24 06:55 UTC |
-| T-296 | Update checker never verifies apk_sha256 — build-info.json digest fetched into UpdateInfo but downloadAndInstall skips it (post-launch hardening; T-284 surface; filed by Viv pass #5) | in-progress | Rei | low | 2026-12-24 07:18 UTC |
+| T-296 | Update checker never verifies apk_sha256 — build-info.json digest fetched into UpdateInfo but downloadAndInstall skips it (post-launch hardening; T-284 surface; filed by Viv pass #5) | done | Rei | low | 2026-12-24 07:18 UTC |
 | T-297 | Batch-06 automated-oracle pack (pre-launch quality gate — 4 new archetypes, 10 new contexts incl rain, new pattern/fit dimensions; 77 outfits) | review | Onyx | high | 2026-12-24 08:30 UTC |
 | T-298 | batch-06 — rain × open footwear: sandals/heels in rain have no rain-shoe mismatch penalty (judges consensus) | backlog | Wren | high | 2026-12-24 08:45 UTC |
 | T-299 | batch-06 — rain/cold × shorts: denim shorts 10–14° rain not penalized (coldFabricMismatch lacks skin-exposure) | backlog | Viv | high | 2026-12-24 08:45 UTC |
