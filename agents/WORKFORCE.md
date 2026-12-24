@@ -14,7 +14,7 @@
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
 | Yves    | ACTIVE | T-183 | 2026-12-21 19:50 UTC | worn-crop slot retrain + background_aug parity fix |
-| Rei     | ACTIVE | **T-311 publish body Build-line sync automation** (claimed 10:10 UTC) + T-029; T-300/T-302 done | 2026-12-24 10:10 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
+| Rei     | ACTIVE | **T-314 gallery 3+ queue clobber fix** (claimed 12:35 UTC) + T-029; T-311/T-300/T-302 done | 2026-12-24 12:35 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | **T-312** blocked on Q-017 (pin merged 8d6bf51d); **T-313 filed** (T-284/T-296 real-update e2e rider, January window); watching Q-017 auth + Q-018 re-rate (T-309) | 2026-12-24 13:55 UTC | T-278 merged+shipped; T-296→Rei #170 (review credited, merged); T-299 merged cc6901f; T-310 filed→Yves #184; T-312 #185 merged; T-313 filed; PR #182 review; Test Lab blocker evidence; t278 forensics done; Q-016 resolved; T-142 blocked (Anay) |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-12-22 13:15 UTC | T-010 watcher (no-op contract); T-176 spliced+verified (150,864 crops — corpus clean); available for next |

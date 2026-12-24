@@ -1,13 +1,13 @@
 ---
 id: T-314
 title: Gallery multi-select queue clobbers the open draft for 3+ photos — processNextPendingPick self-schedules in finally while review card is still open
-status: backlog
-owner:
+status: in-progress
+owner: Rei
 priority: medium
 depends_on: []
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
-updated_at: 2026-12-24T12:30Z
+updated_at: 2026-12-24 12:35 UTC
 ---
 
 ## Finding (lead explore pass, 2026-12-24 12:30 UTC)
@@ -30,3 +30,4 @@ Remove the self-scheduling `finally` block in `processNextPendingPick` (L377-381
 ## Gates
 
 Mobile change → CI typecheck + arm64 green; independent review; no behavior change for single-pick or 2-pick flows. (T-288 original fix stays intact.)
+- [2026-12-24 12:35 UTC] claimed (Rei). Fix: remove `processNextPendingPick` self-scheduling in finally (only resetDraft advances queue on Save/Skip/Retake); verify 3+ picks keep B draft open until user acts. CI/arm64 authoritative.
