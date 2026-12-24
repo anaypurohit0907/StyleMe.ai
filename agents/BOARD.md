@@ -319,4 +319,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-302 | batch-06 F-Q3/F-Q4 — velvet formality at work/interview + no boots at wedding/formal (Anay verdict) | in-progress | Rei | high | 2026-12-24 08:05 UTC |
 | T-303 | batch-06 F-Q5/F-Q6 — date-night sloppy floor + double wool/boots 24° work heat check (Anay verdict) | review | Yves | high | 2026-12-24 13:30 UTC |
 | T-304 | Regression-batch generator — every 3rd oracle pack reuses earlier archetypes/contexts on current engine (Anay order) | backlog | — | medium | 2026-12-24 09:40 UTC |
-| T-305 | batch-06 F-Q1 remainder — rain × canvas sneakers (rows 13/14/35/46/51, boots available) + rain × velvet/silk (rows 66/67/68) | in-progress | Yves | high | 2026-12-24 08:10 UTC |
+| T-305 | batch-06 F-Q1 remainder — rain × canvas sneakers (rows 13/14/35/46/51, boots available) + rain × velvet/silk (rows 66/67/68) | review | Yves | high | 2026-12-24 08:20 UTC |
