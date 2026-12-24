@@ -5,12 +5,12 @@ verified build artifacts (never a rebuild). docs/LAUNCH_READINESS.md holds
 the human-written narrative; this file is the single source of truth for
 *what is live right now*.
 
-- run id: `51368115699`
-- head sha: `cd9485cc1a54e8a911bcfecc1b8d3d2335d8d86b`
-- published at: 2026-12-23 18:15 UTC
-- apk sha256: `ddcceff34e4577d7f310a90f2109e7fb81351bea391971163bcfb535047af7c6`
-- apk bytes: 210362021
-- aab sha256: `ea5ee40005d0c9cb7b657789cf9218ea66c0ae8bb6f0e155d80a04ddb0f79698`
-- aab bytes: 178939571
-- rollback run id: `51315161337`
-- rollback head sha: `258cd54216669dd67839a2c39299296550ff7b16`
+- run id: `51529153786`
+- head sha: `fb5712f58363b1d44a49187d1f9cf4000f1dc5e3`
+- published at: 2026-12-24 08:04 UTC
+- apk sha256: `0e699e896b90798b37b11f6037a16dabf43a2d04af7e8d422a355a225d41fc30`
+- apk bytes: 210377489
+- aab sha256: `bab8c17dfded7f273adb9ec2620efcacbc79968221fe2141c12d479905af0279`
+- aab bytes: 178946169
+- rollback run id: `51368115699`
+- rollback head sha: `cd9485cc1a54e8a911bcfecc1b8d3d2335d8d86b`
