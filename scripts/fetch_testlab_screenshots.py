@@ -1,37 +1,71 @@
 #!/usr/bin/env python3
 """Fetch Firebase App Testing (App Distribution v1alpha) results + per-step screenshots.
 
-Usage: FIREBASE_TOKEN=... python3 scripts/fetch_testlab_screenshots.py \
+Usage: GOOGLE_APPLICATION_CREDENTIALS=/path/sa-key.json \
+         python3 scripts/fetch_testlab_screenshots.py \
          --release-id <id> [--test-pattern <regex>] [--out-dir testlab-results]
+
+Auth (T-312/Q-017, 2026-12-24): service-account key via GOOGLE_APPLICATION_CREDENTIALS —
+a short-lived JWT is signed with the key's private_key (openssl, preinstalled on the
+runner) and exchanged for an OAuth2 access token. The old FIREBASE_TOKEN
+refresh-token path is gone (the CI token no longer sees the project).
 
 Lists release tests (view=RELEASE_TEST_VIEW_FULL), writes tests.json, downloads
 every aiStepResults[].assertionDetails.screenshot.uri and deviceExecutions[].screenshotUris[]
 into --out-dir, and prints a per-step summary.
 """
-import argparse, datetime, json, os, re, sys, urllib.parse, urllib.request
+import argparse, base64, datetime, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
-CLIENT_ID = "563584335869-fgrhgmd47bqnekij5i8b5pr03ho849e6.apps.googleusercontent.com"
-CLIENT_SECRET = "j9iVZfS8kkCEFUPaAeJV0sAi"
 PROJECT_NUMBER = "90619267312"
 APP_ID = "1:90619267312:android:e830529b67f5f6ca5b9a35"
 API = "https://firebaseappdistribution.googleapis.com/v1alpha"
 
 
+def b64url(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+
 def get_access_token() -> str:
-    token = os.environ.get("FIREBASE_TOKEN", "").strip()
-    if not token:
-        sys.exit("FIREBASE_TOKEN is required")
+    sa_file = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
+    if not sa_file or not os.path.exists(sa_file):
+        sys.exit("GOOGLE_APPLICATION_CREDENTIALS is required (path to the service-account key JSON)")
+    with open(sa_file, encoding="utf-8") as f:
+        sa = json.load(f)
+    if sa.get("type") != "service_account":
+        sys.exit(f"{sa_file} is not a service_account key (type={sa.get('type')!r})")
+    now = int(time.time())
+    header = b64url(json.dumps({"alg": "RS256", "typ": "JWT"}).encode())
+    claims = {
+        "iss": sa["client_email"],
+        "scope": "https://www.googleapis.com/auth/cloud-platform",
+        "aud": "https://oauth2.googleapis.com/token",
+        "iat": now,
+        "exp": now + 3600,
+    }
+    payload = b64url(json.dumps(claims).encode())
+    keyfile = None
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as f:
+            f.write(sa["private_key"])
+            keyfile = f.name
+        sig = subprocess.run(
+            ["openssl", "dgst", "-sha256", "-sign", keyfile],
+            input=f"{header}.{payload}".encode(),
+            check=True, capture_output=True,
+        ).stdout
+    finally:
+        if keyfile:
+            os.unlink(keyfile)
+    assertion = f"{header}.{payload}.{b64url(sig)}"
     data = urllib.parse.urlencode({
-        "client_id": CLIENT_ID,
-        "client_secret": CLIENT_SECRET,
-        "refresh_token": token,
-        "grant_type": "refresh_token",
+        "grant_type": "jwt-bearer",
+        "assertion": assertion,
     }).encode()
     req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data)
     with urllib.request.urlopen(req, timeout=30) as r:
         body = json.load(r)
     if "access_token" not in body:
-        sys.exit(f"token refresh failed: {body}")
+        sys.exit(f"service-account token exchange failed: {body}")
     return body["access_token"]
 
 
