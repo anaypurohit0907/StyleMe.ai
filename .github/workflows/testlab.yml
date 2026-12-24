@@ -72,7 +72,11 @@ jobs:
           node-version: 24
 
       - name: Install Firebase CLI
-        run: npm install -g firebase-tools
+        # T-312: pinned (was floating latest). Both the 2026-12-24 green run
+        # (51531146670) and the failing wave window installed 16.0.1, so pin the
+        # last-known-good instead of whatever npm serves — a silent tools
+        # upgrade must not change auth behavior under us.
+        run: npm install -g firebase-tools@16.0.1
 
       - name: Resolve Firebase project + Android app id
         id: project
