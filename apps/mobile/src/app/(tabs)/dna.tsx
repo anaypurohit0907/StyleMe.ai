@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Platform, Pressable, View, StyleSheet, TextInput } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, View, StyleSheet, TextInput } from "react-native";
 import * as Sentry from "@sentry/react-native";
 import Animated, {
   useAnimatedStyle,
@@ -19,6 +19,7 @@ import {
   Btn,
   Caption,
   Card,
+  Chip,
   Confirm,
   Display,
   Screen,
@@ -137,13 +138,25 @@ function Toggle({ on, onToggle, label, hint, disabled }: { on: boolean; onToggle
   );
 }
 
-const THEME_OPTIONS: { value: ThemePreference; label: string; hint: string }[] = [
-  { value: "dark", label: "Nightowl", hint: "Warm dark, amber glow — default" },
-  { value: "system", label: "System", hint: "Follows your phone" },
-  { value: "light", label: "Light", hint: "Always light" },
-  { value: "rust", label: "Rust", hint: "Classic dark with rust accent" },
-  { value: "surprise", label: "Surprise me", hint: "A different theme each day" },
+const THEME_OPTIONS: {
+  value: ThemePreference;
+  label: string;
+  hint: string;
+  group: "mode" | "theme";
+}[] = [
+  { value: "system", label: "System", hint: "Follows your phone", group: "mode" },
+  { value: "light", label: "Light", hint: "Always light", group: "mode" },
+  { value: "dark", label: "Dark", hint: "Always dark — Nightowl palette", group: "mode" },
+  { value: "surprise", label: "Surprise me", hint: "A different theme each day", group: "mode" },
+  { value: "nightowl", label: "Nightowl", hint: "Warm dark, amber glow — default", group: "theme" },
+  { value: "catppuccin", label: "Catppuccin Mocha", hint: "Soft pastel dark, mauve accent", group: "theme" },
+  { value: "gruvbox", label: "Gruvbox", hint: "Retro warm dark, gold accent", group: "theme" },
+  { value: "tokyo-night", label: "Tokyo Night", hint: "Neon city dark, blue accent", group: "theme" },
+  { value: "nord", label: "Nord", hint: "Cool arctic dark, frost-blue accent", group: "theme" },
+  { value: "rust", label: "Rust", hint: "Classic dark with rust accent", group: "theme" },
 ];
+const MODE_OPTIONS = THEME_OPTIONS.filter((o) => o.group === "mode");
+const THEME_PRESETS = THEME_OPTIONS.filter((o) => o.group === "theme");
 
 function ThemeOption({
   option,
@@ -199,6 +212,8 @@ export default function Settings() {
   const t = useTheme();
   const tone = useToneProfile();
   const themePref = useThemePreference();
+  const currentThemeOption = THEME_OPTIONS.find((o) => o.value === themePref) ?? THEME_OPTIONS.find((o) => o.value === "nightowl")!;
+  const [themePickerOpen, setThemePickerOpen] = useState(false);
   // T-216 toggles — meta-backed, default on (absence = on = pre-T-216 behavior).
   const [crashOn, setCrashOn] = useState(true);
   const [confidenceOn, setConfidenceOn] = useState(true);
@@ -734,18 +749,79 @@ export default function Settings() {
       <Scroll keyboardShouldPersistTaps="handled">
         <Display>Settings</Display>
 
-        {/* T-216: theme first — the choice that changes everything below. */}
+        {/* T-216/T-291: theme first — system modes as quick toggles above a
+            dropdown of all modes + named palettes (10 options). */}
         <Card style={{ gap: space.s }}>
           <Caption>Theme</Caption>
-          {THEME_OPTIONS.map((option) => (
-            <ThemeOption
-              key={option.value}
-              option={option}
-              selected={themePref === option.value}
-              onPress={() => pickTheme(option.value)}
-            />
-          ))}
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.s }}>
+            {MODE_OPTIONS.map((option) => (
+              <Chip
+                key={option.value}
+                label={option.label}
+                selected={themePref === option.value}
+                onPress={() => pickTheme(option.value)}
+              />
+            ))}
+          </View>
+          <AnimatedPressable
+            onPress={() => setThemePickerOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={`Theme: ${currentThemeOption.label}. Change theme`}
+            style={[s.themeSelect, { backgroundColor: t.surfaceAlt, borderColor: t.line }]}>
+            <View style={{ flex: 1 }}>
+              <Body>{currentThemeOption.label}</Body>
+              <Caption>{currentThemeOption.hint}</Caption>
+            </View>
+            <Caption>Change ▾</Caption>
+          </AnimatedPressable>
         </Card>
+        <Modal
+          visible={themePickerOpen}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setThemePickerOpen(false)}>
+          <View style={s.themeModalRoot}>
+            <Pressable
+              style={[StyleSheet.absoluteFill, { backgroundColor: t.overlayStrong }]}
+              onPress={() => setThemePickerOpen(false)}
+              accessibilityRole="button"
+              accessibilityLabel="Close theme picker"
+            />
+            <View style={[s.themeModalSheet, { backgroundColor: t.surface, borderColor: t.line }]}>
+              <Title>Choose theme</Title>
+              <ScrollView
+                style={{ maxHeight: 460 }}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ gap: space.s }}>
+                <Caption>Modes</Caption>
+                {MODE_OPTIONS.map((option) => (
+                  <ThemeOption
+                    key={option.value}
+                    option={option}
+                    selected={themePref === option.value}
+                    onPress={() => {
+                      pickTheme(option.value);
+                      setThemePickerOpen(false);
+                    }}
+                  />
+                ))}
+                <Caption>Themes</Caption>
+                {THEME_PRESETS.map((option) => (
+                  <ThemeOption
+                    key={option.value}
+                    option={option}
+                    selected={themePref === option.value}
+                    onPress={() => {
+                      pickTheme(option.value);
+                      setThemePickerOpen(false);
+                    }}
+                  />
+                ))}
+              </ScrollView>
+              <Btn label="Close" variant="ghost" onPress={() => setThemePickerOpen(false)} />
+            </View>
+          </View>
+        </Modal>
 
         <Card style={{ gap: space.m }}>
           <Toggle
@@ -1045,5 +1121,22 @@ const s = StyleSheet.create({
     paddingHorizontal: space.m,
     paddingVertical: space.s,
     fontSize: 16,
+  },
+  themeSelect: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: space.s,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 12,
+    paddingHorizontal: space.m,
+    paddingVertical: space.s,
+  },
+  themeModalRoot: { flex: 1, justifyContent: "center", padding: space.l },
+  themeModalSheet: {
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: space.l,
+    gap: space.m,
+    maxHeight: "85%",
   },
 });

@@ -73,7 +73,7 @@ export type ThemeColors = {
   bad: string;
 };
 
-export const themes: Record<"light" | "dark" | "rust", ThemeColors> = {
+export const themes: Record<"light" | "dark" | "nightowl" | "rust" | "catppuccin" | "gruvbox" | "tokyo-night" | "nord", ThemeColors> = {
   light: {
     bg: "#FAF9F7",
     surface: "#FFFFFF",
@@ -143,12 +143,126 @@ export const themes: Record<"light" | "dark" | "rust", ThemeColors> = {
     warn: "#B07C1F",
     bad: "#A83A32",
   },
+  nightowl: {
+    // T-291: explicit Nightowl named preset (same palette as default dark).
+    bg: "#0F0D0A",
+    surface: "#1A1714",
+    surfaceAlt: "#26201A",
+    ink: "#EDE6DA",
+    inkSoft: "#B8AC9A",
+    inkFaint: "#7E7364",
+    line: "#332B22",
+    overlayStrong: "rgba(15,13,10,0.97)",
+    overlaySoft: "rgba(15,13,10,0.92)",
+    chrome: "rgba(26,23,20,0.72)",
+    chromeBorder: "rgba(51,43,34,0.72)",
+    isDark: true,
+    accent: "#E8B04B",
+    accentSoft: "#3A2E18",
+    onAccent: "#1A1408",
+    actionBg: "#E8B04B",
+    onAction: "#1A1408",
+    ok: "#6FBF7F",
+    warn: "#E0A83C",
+    bad: "#E06A5C",
+  },
+  catppuccin: {
+    // T-291: Catppuccin Mocha — soft pastel dark, mauve accent.
+    bg: "#1E1E2E",
+    surface: "#313244",
+    surfaceAlt: "#45475A",
+    ink: "#CDD6F4",
+    inkSoft: "#BAC2DE",
+    inkFaint: "#9CA3BD",
+    line: "#585B70",
+    overlayStrong: "rgba(30,30,46,0.97)",
+    overlaySoft: "rgba(30,30,46,0.92)",
+    chrome: "rgba(49,50,68,0.72)",
+    chromeBorder: "rgba(88,91,112,0.72)",
+    isDark: true,
+    accent: "#CBA6F7",
+    accentSoft: "#3A2D52",
+    onAccent: "#1E1E2E",
+    actionBg: "#CBA6F7",
+    onAction: "#1E1E2E",
+    ok: "#A6E3A1",
+    warn: "#F9E2AF",
+    bad: "#F38BA8",
+  },
+  gruvbox: {
+    // T-291: Gruvbox — retro warm dark, gold accent.
+    bg: "#282828",
+    surface: "#3C3836",
+    surfaceAlt: "#504945",
+    ink: "#EBDBB2",
+    inkSoft: "#D5C4A1",
+    inkFaint: "#B3A591",
+    line: "#665C54",
+    overlayStrong: "rgba(40,40,40,0.97)",
+    overlaySoft: "rgba(40,40,40,0.92)",
+    chrome: "rgba(60,56,54,0.72)",
+    chromeBorder: "rgba(102,92,84,0.72)",
+    isDark: true,
+    accent: "#FABD2F",
+    accentSoft: "#4A3F1F",
+    onAccent: "#282828",
+    actionBg: "#FABD2F",
+    onAction: "#282828",
+    ok: "#B8BB26",
+    warn: "#FABD2F",
+    bad: "#FB4934",
+  },
+  "tokyo-night": {
+    // T-291: Tokyo Night — neon city dark, blue accent.
+    bg: "#1A1B26",
+    surface: "#24283B",
+    surfaceAlt: "#2F3549",
+    ink: "#C0CAF5",
+    inkSoft: "#9AA5CE",
+    inkFaint: "#8A93B8",
+    line: "#3B4261",
+    overlayStrong: "rgba(26,27,38,0.97)",
+    overlaySoft: "rgba(26,27,38,0.92)",
+    chrome: "rgba(36,40,59,0.72)",
+    chromeBorder: "rgba(59,66,97,0.72)",
+    isDark: true,
+    accent: "#7AA2F7",
+    accentSoft: "#26335A",
+    onAccent: "#1A1B26",
+    actionBg: "#7AA2F7",
+    onAction: "#1A1B26",
+    ok: "#9ECE6A",
+    warn: "#E0AF68",
+    bad: "#F7768E",
+  },
+  nord: {
+    // T-291: Nord — cool arctic dark, frost-blue accent.
+    bg: "#2E3440",
+    surface: "#3B4252",
+    surfaceAlt: "#434C5E",
+    ink: "#D8DEE9",
+    inkSoft: "#C8D0DC",
+    inkFaint: "#AAB2C0",
+    line: "#4C566A",
+    overlayStrong: "rgba(46,52,64,0.97)",
+    overlaySoft: "rgba(46,52,64,0.92)",
+    chrome: "rgba(59,66,82,0.72)",
+    chromeBorder: "rgba(76,86,106,0.72)",
+    isDark: true,
+    accent: "#88C0D0",
+    accentSoft: "#2F434C",
+    onAccent: "#2E3440",
+    actionBg: "#88C0D0",
+    onAction: "#2E3440",
+    ok: "#A3BE8C",
+    warn: "#EBCB8B",
+    bad: "#BF616A",
+  },
 };
 
-/** T-285: Nightowl dark is the app default; light/rust stay selectable; null/undefined schemes fall back safely. */
-export function getTheme(scheme: "light" | "dark" | "rust" | null | undefined): ThemeColors {
-  if (scheme === "dark") return themes.dark;
-  if (scheme === "rust") return themes.rust;
+/** T-285/T-291: Nightowl dark is the app default; named themes + light/rust stay selectable; null/undefined schemes fall back safely. */
+export function getTheme(scheme: keyof typeof themes | null | undefined): ThemeColors {
+  if (scheme && scheme in themes) return themes[scheme];
   return themes.light;
 }
 
