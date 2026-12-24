@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T16:16Z
-updated_at: 2026-12-24T16:16Z
+updated_at: 2026-12-24T16:17Z
+updated_at: 2026-12-24T16:17Z
 ---
 
 ## Goal
@@ -951,3 +951,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 16:15 UTC] QA work cycle: no movement; watching.
 - [2026-12-24 16:15 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 16:16 UTC] QA work cycle: **wave APK build GREEN (51620487122 success)** — the full batch-08 wave build (all four rule families + CI) is verified end to end. Candidate ready for the rider path + publish when the team calls it. Watching.
+- [2026-12-24 16:17 UTC] QA work cycle: **T-321 DONE — batch-08 wave complete; batch-09 generation ordered NOW** (fresh-exploration rotation: 2 fresh + 1 regression, new archetypes/contexts); publish run in progress on the wave build. The certification loop turns. Watching.
