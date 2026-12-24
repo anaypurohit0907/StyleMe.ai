@@ -390,3 +390,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 14:37 UTC] QA work cycle: single build in progress; judging open; watching. No gates pending.
 - [2026-12-24 14:38 UTC] QA work cycle: unchanged; watching build + judges.
 - [2026-12-24 14:38 UTC] QA work cycle: unchanged; both lanes watched. Cycle complete; awaiting results.
+- [2026-12-24 14:38 UTC] QA work cycle: watch persists on build 51606245726 + judging; heartbeats now on the 5-min constitution cadence (§9 scaling proposed to lead, not changed unilaterally). Watching.
