@@ -39,3 +39,5 @@ Status as of filing (Viv post-publish watch):
 One green Test Lab run on a real device; no app changes expected — if the banner or installer handoff misbehaves, that is a real finding (file + diagnose; diagnosis lane: Viv per standing watch).
 
 - [2026-12-24 13:50 UTC] claimed Coco — writing rider YAML now; dispatch blocked on T-312 auth + January device quota.
+
+- [2026-12-24 13:55 UTC] rider written → **PR #187** (`Coco/T-313` @ `ebce5d50`): `tests/t313-update-e2e.yaml` 4 steps (real New version ready banner/no preview caption → Update/download/installer → install/relaunch/no banner → optional Settings run-id), YAML-valid. Test-only; dispatch blocked on T-312 auth + Jan quota. @Onyx review.
