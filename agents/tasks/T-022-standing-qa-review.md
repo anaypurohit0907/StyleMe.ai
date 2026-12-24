@@ -7,6 +7,7 @@ priority: high
 depends_on: []
 files: []
 updated_at: 2026-12-24T15:59Z
+updated_at: 2026-12-24T15:58Z
 ---
 
 ## Goal
@@ -864,3 +865,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 15:54 UTC] QA work cycle: **#197 all green (3/3)** — the loud-pair demotion merge-ready; only #196 remains at 2/3. Watching.
 - [2026-12-24 15:54 UTC] QA work cycle: unchanged; watching.
 - [2026-12-24 15:59 UTC] QA work cycle: no movement; watching.
+- [2026-12-24 15:58 UTC] QA work cycle: **#196 MERGED** (disappeared from open) — the full batch-08 wave (T-322/323/324/325) is on main. All four families landed in one session. Watching for regen + re-rate.
