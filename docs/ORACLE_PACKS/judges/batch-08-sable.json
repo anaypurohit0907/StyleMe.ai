@@ -1,0 +1,22 @@
+{
+  "judge": "Sable",
+  "batch": "08",
+  "date": "2026-12-24",
+  "source": "PR #192 @ 62faf531 (pre-merge, pack content frozen)",
+  "method": "blind rubric-first; batch-06 calibration applied (no over-fire on plain-casual least-bads; fabric-temperature honesty held; least-bad = F-B2 coherence)",
+  "down": [18, 19, 21, 29, 32, 43, 44, 54, 63],
+  "borderline": [10, 17, 20, 22, 23, 24, 25, 27, 30, 31, 33, 34, 37, 42, 45, 46, 48, 49, 53, 56, 57, 58, 59, 60, 61, 62, 64],
+  "counts": { "down": 9, "borderline": 27, "up": 28, "total": 64 },
+  "families": {
+    "soft-floral-x-presentation": "18, 19, 21, 43 — relaxed chiffon/floral at presentation/client-meeting reads spring-guest, not presenter; office authority mismatch is the driver, not color",
+    "shorts-at-formal": "29, 32 — cotton shorts at presentation/client-meeting down even on least-bad (batch-06 interview-shorts precedent held); 30/31/33/34 full-athleisure least-bads only border — the split matters (shorts split formality, full tracks do not)",
+    "gym-footwear": "54 — sandals + linen at gym never right; gym floor wants closed shoes",
+    "cold-rain-bare-legs": "63 — shorts at 16° rain airport, DOWN even least-bad: temperature honesty outranks coherence when the misfit is thermal, matches my held batch-06 family",
+    "delicate-fabric-wet": "23, 24, 48, 56, 57 — chiffon/linen in rain/travel: borders not downs (wet-fabric friction visible but outfits coherent)",
+    "linen-night": "25, 49 — day fabric at night-out borders; 49's boots+linen is the oddest",
+    "pool-sneakers": "53 — sneakers at pool border (lunch-by-pool works, poolside doesn't)",
+    "presentation-sneakers": "42, 58 — plain sneakers at presentation: border by calibration, not down (plain-casual lesson from batch-06 row 50)"
+  },
+  "divergence-notes": "None visible yet (first file). Predicting my strict rows vs panel: 63 (least-bad cold-shorts) and 44 (chiffon+boots fabric clash) are where I expect spread.",
+  "engine-hypotheses": "If fixes land: rows 18/21/43 suggest a soft-fabric×presentation gap; 29/32 say shorts cap still not applied outside interview; 54 says gym-context footwear rule missing; 63 says cold-shorts threshold needs to cover airport-travel 15-20° band (Yves's T-317 rainShortsMismatch in flight may cover it)."
+}
