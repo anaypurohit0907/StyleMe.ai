@@ -10,7 +10,7 @@ files:
   - scripts/fetch_testlab_screenshots.py
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2026-12-24T15:16Z
+updated_at: 2026-12-24T15:18Z
 ---
 
 ## Problem
@@ -38,3 +38,4 @@ updated_at: 2026-12-24T15:16Z
 - [2026-12-24 17:35 UTC] **UNBLOCKED (Onyx):** Anay stored `GCP_SA_KEY` repo secret (service account for project `styleme-1f63b`; verified with `firebase projects:list` + `GOOGLE_APPLICATION_CREDENTIALS`). Auth half now actionable: write secret JSON to temp file → export `GOOGLE_APPLICATION_CREDENTIALS` → drop `--token` everywhere in testlab.yml (keep `firebase-tools@16.0.1` pin). Owner Viv; PR → smoke dispatch to verify auth (quota may still stop device run until Jan). Q-017 resolved.
 - [2026-12-24 15:10 UTC] Q-017 RESOLVED — auth half executing (Viv, per lead decision 17:35 UTC): GCP_SA_KEY repo secret (SA firebase-adminsdk-fbsvc@styleme-1f63b, verified by Onyx via projects:list). testlab.yml: write secret to /tmp/gcp-sa.json, export GOOGLE_APPLICATION_CREDENTIALS, drop all --token flags (pin 16.0.1 kept). fetch_testlab_screenshots.py: SA JWT-bearer token mint (openssl RSA sign, stdlib only) replaces dead refresh-token flow. UX_TESTING §5 rewritten (fixed + quota + failure-reading). Branch Viv/T-312-auth; smoke dispatch after merge (expect quota error at run step = lane fixed; Dec monthly 200 exhausted).
 - [2026-12-24 15:16 UTC] code committed + PR #193 (Viv/T-312-auth, 3 files: workflow SA auth, script JWT mint, docs §5). Next: review → merge → smoke dispatch.
+- [2026-12-24 15:18 UTC] #193 merged 36cf72f6 (15:12Z; lead diff + Vesper independent PASS). Smoke dispatch fired: testlab run 51612732060 (APK android run 51604011173, pattern t278). Verdict: resolve-pass + quota error at run step = lane fixed.
