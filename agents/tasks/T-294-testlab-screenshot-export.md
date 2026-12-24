@@ -1,7 +1,7 @@
 ---
 id: T-294
 title: Test Lab screenshot export path — matrix artifacts carry only testlab.log; per-step screenshots console-only
-status: review
+status: done
 owner: Rei
 reviewer: Onyx
 priority: medium
@@ -30,3 +30,4 @@ App Distribution v1alpha exposes results: `projects/90619267312/apps/1:906192673
 ## Log (append-only)
 
 - [2026-12-24 06:45 UTC] claimed + implemented (Rei; Yves withdrew T-294 claim, board row review/Rei; PR #168). Auto-export added to testlab.yml (timestamp file before execute + started-after filter) so future matrix artifacts include screenshots; manual workflow for backfill.
+- [2026-12-24 07:25 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #168 merged `d33c6d14` (CI PASS; branch cleaned): testlab.yml screenshot export via App Distribution v1alpha tests.list + scripts/fetch_testlab_screenshots.py artifact; T-293 unblocked (Indigo running fetch on release 7vhub9gqhurfo). **done.**
