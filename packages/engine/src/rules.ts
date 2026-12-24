@@ -682,7 +682,6 @@ export const weatherRule: Rule = (items, rc) => {
     s -= 1.2;
     notes.push("a sweater with sandals mixes seasons");
   }
-  }
 
   return { score: s, text: reasonSentence(notes, "Dressed for the weather.") };
 };
