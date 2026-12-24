@@ -323,3 +323,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-306 | Theme picker sheet hides 4 of 6 named themes below fold with no scroll affordance (showsVerticalScrollIndicator=false) | done | Yves | medium | 2026-12-24 09:10 UTC |
 | T-307 | Theme contrast audit — Nord/Gruvbox danger-button fg <4.5:1 (3.05/4.29) + Rust accent text on dark 3.48:1; WCAG table in task | done | Yves | low | 2026-12-24 09:40 UTC |
 | T-308 | docs/release-page.md mirror stale — Build line 51518676324 vs live body/PUBLISHED.md 51529153786 | done | Yves | low | 2026-12-24 11:15 UTC |
+| T-309 | batch-06 residual borderline — work 24° knit sweater + wool bottom still clean (4 rows; decide after Anay re-rate) | backlog | — | low | 2026-12-24 09:15 UTC |
