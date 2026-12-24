@@ -1364,6 +1364,19 @@ export function tasteCompatible(
         if (set && !set.has(g.attrs.subtype)) return false;
       }
     }
+    // T-323 F-T2 (batch-08 row 54): sandals and sun hats are not gym gear.
+    const gymShoes = items.find((g) => g.attrs.slot === "shoes");
+    const gymShoeSub = (gymShoes?.attrs.subtype ?? "").trim().toLowerCase();
+    if (gymShoeSub === "sandals" || gymShoeSub === "sandal") return false;
+    if (
+      items.some(
+        (g) =>
+          g.attrs.slot === "accessory" &&
+          INDOOR_HAT_RE.test((g.attrs.subtype ?? "").trim().toLowerCase()),
+      )
+    ) {
+      return false;
+    }
   }
   // T-229 F-P7 (batch-05 #60): at ≤4° an outfit with no outerwear is a
   // wardrobe gap, not a clean pick — fail strict so the least-bad pool
@@ -1540,6 +1553,25 @@ export function occasionTastePenalty(
     if (hasTasteLoudPair(items, occasion)) {
       penalty += 3.5;
       pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
+    }
+  }
+  // T-323 F-T2: gym sandals + sun hat — penalty ranks least-bad + names it.
+  if (family === "gym") {
+    const gymShoes = items.find((g) => g.attrs.slot === "shoes");
+    const gymShoeSub = (gymShoes?.attrs.subtype ?? "").trim().toLowerCase();
+    if (gymShoeSub === "sandals" || gymShoeSub === "sandal") {
+      penalty += 1.4;
+      pushNote("not gym footwear");
+    }
+    if (
+      items.some(
+        (g) =>
+          g.attrs.slot === "accessory" &&
+          INDOOR_HAT_RE.test((g.attrs.subtype ?? "").trim().toLowerCase()),
+      )
+    ) {
+      penalty += 1.0;
+      pushNote("leave the hat at home");
     }
   }
   return { penalty, notes };
