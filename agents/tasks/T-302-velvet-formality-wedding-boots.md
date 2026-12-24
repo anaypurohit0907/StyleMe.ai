@@ -1,7 +1,7 @@
 ---
 id: T-302
 title: batch-06 F-Q3/F-Q4 — velvet formality (velvet demoted at work/interview regardless of temp) + no boots at wedding/formal events
-status: backlog
+status: in-progress
 owner: Rei
 priority: high
 depends_on: [T-301]
@@ -11,7 +11,10 @@ files:
   - agents/tasks/T-302-velvet-formality-wedding-boots.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-24T09:10Z
+  - agents/WORKFORCE.md
+  - agents/tasks/T-302-velvet-formality-wedding-boots.md
+branch: Rei/T-302
+updated_at: 2026-12-24 08:05 UTC
 ---
 
 ## Problem (Anay batch-06 verdict F-Q3 + F-Q4)
@@ -28,3 +31,4 @@ updated_at: 2026-12-24T09:10Z
 ## Gates
 
 Rows 5/10/57/59/60 clear or least-bad; batch-06 frozen 77-row verdict rows 30 down + 12 border clear at wave end; A/B ≥40%, uniqueness, fuzz, hard-case pack.
+- [2026-12-24 08:05 UTC] claimed (Rei). Plan: gate/penalize velvet body pieces across office family (work/interview/office/client-meeting/presentation/funeral; date/party untouched) + boots (subtype boot/boots) at wedding regardless of temp (date/concert/funeral untouched); update T-300 test expectation for non-skin-tight velvet at interview; new test file with verdict rows 5/10/57/59/60 regression shapes; stacked on #171.
