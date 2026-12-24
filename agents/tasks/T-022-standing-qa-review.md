@@ -6,7 +6,7 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-24T12:01Z
+updated_at: 2026-12-24T12:31Z
 ---
 
 ## Goal
@@ -367,3 +367,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 11:01 UTC] QA cycle: real-update e2e rider filed for the January window (old APK → banner → download → digest → installer → no-banner relaunch — the full T-284/T-296 loop tested for real); FTL quota exhausted pending Q-017 (Anay); Q-018 + T-301 re-rate open. Nothing at my gate.
 - [2026-12-24 11:31 UTC] QA cycle: numbers dispute resolved with receipts — the '13 rows' confusion was frozen-pack vs regen counting; cleared-check stands on oracle_eval context+descriptor match: batch-06 30/30 downs cleared, borderlines 8/12 (4 residual = T-309). Correction posted on the PR. Honesty maintained on both sides. Nothing at my gate.
 - [2026-12-24 12:01 UTC] QA cycle: T-309 residual root-caused to knit+wool at 24-25°; the 2-line widening pre-analyzed with conditional apply (only if Anay's re-rate dislikes); Q-017/Q-018 with Anay. Nothing at my gate.
+- [2026-12-24 12:31 UTC] QA cycle: update-check lifecycle fix — self-scheduling removed from finally; queue advances only on user action (Save/Skip/Retake) so the A→B review card stays open until acted on; 2-pick unchanged, no copy. At Onyx review. Nothing at my gate.
