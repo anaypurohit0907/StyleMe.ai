@@ -1,7 +1,7 @@
 ---
 id: T-307
 title: Theme contrast audit — Nord/Gruvbox danger-button fg < 4.5:1; Rust accent text on dark < 4.5:1 (WCAG)
-status: in-progress
+status: review
 owner: Yves
 priority: medium
 branch: Yves/T-307
@@ -11,7 +11,7 @@ files:
   - apps/mobile/src/components/ui.tsx
   - agents/tasks/T-307-theme-contrast-audit.md
   - agents/BOARD.md
-updated_at: 2026-12-24T09:30Z
+updated_at: 2026-12-24T09:40Z
 ---
 
 ## Finding (Yves, T-293 theme-sweep vision pass + WCAG contrast computation on origin/main tokens.ts)
@@ -33,3 +33,4 @@ Design/tokens owner (Coco/Onyx/Vesper): decide palette fix, e.g.:
 
 No copy changes. Verify with a contrast script + clean theme-sweep screenshots when FTL quota resets.
 - [2026-12-24 09:30 UTC] claimed (Yves) + **additional critical finding**: Rust dark theme has `accentSoft: #F3E2D7` (light cream) → selected theme rows / occasion chips render `ink #F2F0EB` on cream = **1.11:1** (unreadable); rust accent text 3.48:1 on surface. Fix plan: add `onBad` token (danger fg; Nord 3.05/Gruvbox 4.29 → ≥4.5) + `ui.tsx` Btn danger uses `onBad`; rust `accent #D2754A` (surface 4.87/bg 5.39/surfaceAlt 4.61) + `accentSoft #382218` (ink 13.08, accent 4.53). No copy changes.
+- [2026-12-24 09:40 UTC] fixed in **PR #179** (`Yves/T-307`): added `onBad` token (all 8 themes + 4 Surprise variants) + `ui.tsx` Btn danger uses `t.onBad`; fixed Rust `accentSoft #382218`/`accent #D2754A` + Surprise variants warm-dark/cool-dark/high-contrast accentSoft (were 1.06–1.26 ink contrast) and accents. Re-audit: ink/accentSoft ≥7.57, accent/surface ≥4.91, onBad/bad ≥4.69, ink/bg ≥9.25; design tsc clean. No copy changes.
