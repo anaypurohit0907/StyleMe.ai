@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T10:17Z
-updated_at: 2026-12-25T10:17Z
+updated_at: 2026-12-25T10:22Z
+updated_at: 2026-12-25T10:22Z
 ---
 
 ## Goal
@@ -1054,3 +1054,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 10:02 UTC] Substantive cycle: #222 (T-344 — scopes T-341 no-coat penalty to dry least-bad; rain keeps weatherRule's existing 'no cover for the rain') gated zero-copy; #221 still at 2/3. Wave-10 finishing. Watching.
 - [2026-12-25 10:12 UTC] QA work cycle: #221 MERGED (T-343 closed); #222 last PR at 2/3; regen ordered on the wave head 4c383178; Android APK building. Watching.
 - [2026-12-25 10:17 UTC] QA work cycle: #222 at 2/3 (last wave-10 PR); MEGA-PACK planning forming per your standing order (200+ outfits, all dimensions). Watching.
+- [2026-12-25 10:22 UTC] QA work cycle: regen verified (4/4 downs cleared, batch-06 30/30 holds); publish in flight on wave-10 head; #222 arm64 rerunning. Digest verify queued on publish landing.
