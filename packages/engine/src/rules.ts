@@ -1406,6 +1406,38 @@ function professionalCasualMismatch(items: Garment[], occasion: Occasion): boole
   return false;
 }
 
+/** T-353 F-W5 (batch-11 row 5): festival office-core mismatch — a tailored
+ * wool coat + smart shoes (loafers/dress shoes/oxfords/heels) + a dressy
+ * bottom (skirt/trousers) reads office-formal at a festival. Festival clean
+ * rows 6-7 (jeans/sneakers anchors) and 47-49/73-75 (leather/cotton jackets,
+ * boots/sneakers) stay clean. Festival-scoped only. */
+const FESTIVAL_SMART_SHOES: ReadonlySet<string> = new Set([
+  "loafers",
+  "loafer",
+  "dress shoes",
+  "oxfords",
+  "heels",
+]);
+const FESTIVAL_DRESSY_BOTTOMS: ReadonlySet<string> = new Set(["skirt", "trousers", "culottes", "slacks"]);
+
+function festivalOfficeMismatch(items: Garment[], occasion: Occasion): boolean {
+  if (occasion !== "festival") return false;
+  const outer = items.find((g) => g.attrs.slot === "outerwear");
+  if (!outer) return false;
+  const sub = (outer.attrs.subtype ?? "").trim().toLowerCase();
+  const fit = (outer.attrs.fit ?? "").trim().toLowerCase();
+  const fab = outer.attrs.fabric;
+  const tailoredWoolCoat =
+    sub === "coat" && fit === "tailored" && !!fab && fab.confidence >= FABRIC_WEIGHT_MIN_CONF && fab.class === "wool";
+  if (!tailoredWoolCoat) return false;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const shoeSub = (shoes?.attrs.subtype ?? "").trim().toLowerCase();
+  if (!shoes || !FESTIVAL_SMART_SHOES.has(shoeSub)) return false;
+  const bottom = items.find((g) => g.attrs.slot === "bottom");
+  const bottomSub = (bottom?.attrs.subtype ?? "").trim().toLowerCase();
+  return !!bottom && FESTIVAL_DRESSY_BOTTOMS.has(bottomSub);
+}
+
 export function tasteCompatible(
   items: Garment[],
   occasion: Occasion,
@@ -1457,6 +1489,9 @@ export function tasteCompatible(
   // T-324 F-T3: professional presentation/client-meeting — beach-y fabrics,
   // denim outerwear, canvas accessories/shoes, sandals route to least-bad.
   if (professionalCasualMismatch(items, occasion)) return false;
+  // T-353 F-W5: festival office-core (tailored wool coat + smart shoes +
+  // dressy bottom) routes to the least-bad pool.
+  if (festivalOfficeMismatch(items, occasion)) return false;
   // T-246 F-O6: sneakers under a dressy body at office/errands route to the
   // least-bad pool (honest mismatch line) instead of a clean top-3 pick.
   if (sneakerDressyMismatch(items, occasion)) return false;
@@ -1674,6 +1709,11 @@ export function occasionTastePenalty(
   if (brideWhiteMismatch(items, occasion)) {
     penalty += 2.0;
     pushNote("white is for the bride");
+  }
+  // T-353 F-W5: festival office-core — rank least-bad down + honest line.
+  if (festivalOfficeMismatch(items, occasion)) {
+    penalty += 2.0;
+    pushNote("too formal for a festival");
   }
   // T-316 F-S1: funeral — bright/floral body and sandals rank down in the
   // least-bad pool with honest notes.
