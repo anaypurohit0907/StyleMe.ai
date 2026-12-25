@@ -10,7 +10,7 @@ files:
   - scripts/fetch_testlab_screenshots.py
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2026-12-25T06:59Z
+updated_at: 2026-12-25T07:10Z
 ---
 
 ## Problem
