@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T09:27Z
-updated_at: 2026-12-25T09:27Z
+updated_at: 2026-12-25T09:32Z
+updated_at: 2026-12-25T09:32Z
 ---
 
 ## Goal
@@ -1046,3 +1046,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 09:17 UTC] Substantive cycle: #219 failure diagnosed — T-229's stale ≤4° boundary test vs Coco's intended 5-9° extension (Anay's rows-73/74 verdict supersedes batch-06 band); fix = update the old test, not re-scope. Note 'no coat for the cold' gated APPROVE. #216/217/218 2/3 green awaiting merges.
 - [2026-12-25 09:22 UTC] QA work cycle: all four wave-10 PRs at 2/3 (arm64s); #219's stale-test fix landed; claim overlaps resolved by team. Watching arm64s to green.
 - [2026-12-25 09:27 UTC] QA work cycle: #217 (season-mix) + #218 (wedding white) MERGED; #216/#219 remain at 2/3. Wave-10 half-landed. Watching.
+- [2026-12-25 09:32 UTC] QA work cycle: no movement on #216/#219 (arm64s); wave CI green; APK building. Watching.
