@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T06:42Z
-updated_at: 2026-12-25T06:42Z
+updated_at: 2026-12-25T06:47Z
+updated_at: 2026-12-25T06:47Z
 ---
 
 ## Goal
@@ -1011,3 +1011,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-24 18:32 UTC] QA work cycle: no movement; all green, certification queue staged. Awaiting Anay's rate + Q-019. Watching.
 - [2026-12-25 06:39 UTC] QA work cycle: overnight gap (18:32Z→06:39Z) — remote quiet except Coco heartbeat confirming paused state; rebased clean. Queue unchanged: batch-09 rate + Q-019 grant both Anay-gated. Watching.
 - [2026-12-25 06:42 UTC] QA work cycle: no movement; queue staged on Anay (batch-09 rate + Q-019). Watching.
+- [2026-12-25 06:47 UTC] QA work cycle: T-328 second verification on record (script re-run JSON-equal; border-rule semantic note matches Sable's convention — consistent with my review). Gates unchanged: Anay's batch-09 rate + Q-019. Watching.
