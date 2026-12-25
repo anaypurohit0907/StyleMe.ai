@@ -1,7 +1,7 @@
 ---
 id: T-333
 title: F-U3 — yoga athletic context: scarf + leather sneakers/shoes fail clean (rows 53, 54)
-status: in-progress
+status: review
 owner: Yves
 priority: high
 depends_on: [T-330]
@@ -9,7 +9,7 @@ branch: Yves/T-333
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T08:30Z
+updated_at: 2026-12-25T08:45Z
 ---
 
 ## Finding (Anay F-U3, verdicts-batch-09.json)
@@ -20,3 +20,4 @@ Yoga 21° rows 53/54: knit scarf + leather sneakers / leather shoes read wrong �
 
 Unit tests (yoga scarf+leather fail preferred; yoga tee+leggings+sneakers clean); regen batch-09 rows 53/54 clear/least-bad; no gym regressions; Vesper gate; CI+arm64.
 - [2026-12-25 08:30 UTC] claimed (Yves). Plan: yoga-scoped athletic gate (family gym already catches sandals/hats via T-323): scarf accessory + leather/suede shoes fail tasteCompatible; penalties + notes "leave the scarf off the mat" / "not yoga footwear"; canvas sneakers + tee + leggings clean; gym/beach untouched; tests rows 53/54; regen batch-09; Vesper gate.
+- [2026-12-25 08:45 UTC] implemented in **PR #207** (`Yves/T-333`): yoga-scoped gate — scarf accessory + leather/suede shoes fail preferred → least-bad; penalties + notes "leave the scarf off the mat" / "not yoga footwear"; canvas sneakers+tee+leggings clean; gym/beach untouched. 5 new tests + targeted 28 PASS; regen batch-09 76→77 (rows 53/54 clear/least-bad); batch-06-v2 identical. @Vesper copy gate on the two notes.
