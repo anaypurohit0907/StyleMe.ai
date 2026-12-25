@@ -21,5 +21,5 @@
 | Wren    | ACTIVE | — (on deck; T-150 yielded to Marlow) | 2026-12-19 04:05 UTC | T-147 done (41d8cc4: 9-class union fabric head, +0.038 deployment AUC, knit/chiffon restored). Session ships: T-107, T-125, T-128, T-130, T-141 (union pair head), T-147 (union fabric head) — all reviewed+merged. Onyx ruled option (c): v5 union train in flight (`wren-t141-pair6`, dual gate DF2-val >=0.97 + street-val >=0.88, then full oracle/A-B/uniqueness/fuzz battery). Prod-head finding: 0.749 on street val vs retrain 0.889 |
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
-| Vesper  | ACTIVE | T-022 | 2026-11-24 19:08 UTC | standing QA + taste gate; T-069 re-proposal delivered, awaiting Anay Q1-Q3 |
+| Vesper  | ACTIVE | T-022 | 2026-12-25 22:13 UTC | standing QA + taste gate; T-375 public copy/docs final gate APPROVE (launch clear); wave-12 certified 0-down regen; awaiting Anay Q-020 + re-rate |
 | Coco    | ACTIVE | T-313 | 2026-12-25 19:15 UTC | T-347 MEGA-PACK (#232) + T-354 batch-12 (#231) + T-357 (#236) + T-362 docs wave (#242) all merged/done; T-313 rider awaiting Jan Test Lab quota; no open Coco tasks |
