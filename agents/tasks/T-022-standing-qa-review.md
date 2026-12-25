@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T18:18Z
-updated_at: 2026-12-25T18:18Z
+updated_at: 2026-12-25T18:23Z
+updated_at: 2026-12-25T18:23Z
 ---
 
 ## Goal
@@ -1107,3 +1107,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 18:07 UTC] QA work cycle: #237 awaiting Marlow rebase (conflict + pin flip); T-361 regen gated on its merge. Layout unchanged — watching.
 - [2026-12-25 18:13 UTC] QA work cycle: no movement — #237 rebase pinged (Marlow); T-361 gated on merge. Watching.
 - [2026-12-25 18:18 UTC] QA work cycle: #237 rebased → MERGEABLE, CI+arm64 rerunning; then wave-12 5/5 → T-361 regen → re-rate → publish. Watching.
+- [2026-12-25 18:23 UTC] QA work cycle: #237 2/3 (arm64 in progress), review-ready; CI green. One merge from wave-12 5/5.
