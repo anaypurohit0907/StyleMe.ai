@@ -359,3 +359,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-342 | F-V3 wedding all-white/cream linen borderline (row 39) | done | Yves | high | 2026-12-25 10:05 UTC |
 | T-343 | regen #83 pink+green sparse least-bad residual (1/83) | done | Rei | high | 2026-12-25 10:10 UTC |
 | T-344 | T-341 no-coat penalty fires in normal pass for rainy 5–9° (gate dry-only) — scope leastBad/!isRaining (Viv note) | review | Yves | low | 2026-12-25 10:40 UTC |
+| T-345 | Post-wave-10 regen — batch-10 + batch-09-regen + batch-07 regression on current main | in-progress | Coco | high | 2026-12-25 10:20 UTC |
