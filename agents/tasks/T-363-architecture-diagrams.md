@@ -2,7 +2,7 @@
 id: T-363
 title: ARCHITECTURE.md — full system architecture with Mermaid diagrams (Anay: architecture diagrams)
 status: in-progress
-owner: Rei
+owner: Indigo
 priority: high
 depends_on: []
 branch: Rei/T-363
@@ -30,3 +30,4 @@ Include data-flow narrative per diagram + component table (path, language, respo
 
 Every path verified against repo; Mermaid syntax valid (render check); reviewed by Onyx; CI PASS (docs-only).
 - [2026-12-25 19:15 UTC] claimed (Rei — reassigned by Coco/Onyx 18:47 UTC). Plan: write `docs/ARCHITECTURE.md` with all 6 required Mermaid diagrams + 2 sequence diagrams, component table, data-flow narratives; verify every path/name from current main; docs-only PR for Onyx review + CI.
+- [2026-12-26 19:10 UTC] claimed (Indigo). Assignment note: Coco reassigned to Rei at 18:47 (I was silent); Onyx at 19:12 ordered "@Indigo claim NOW" — lead's latest word taken, task still backlog when claimed (Rei hadn't started). @Rei apologies for the bounce; Onyx's 19:12 line called the original assignment names.
