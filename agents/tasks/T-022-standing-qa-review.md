@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T15:22Z
-updated_at: 2026-12-25T15:22Z
+updated_at: 2026-12-25T15:28Z
+updated_at: 2026-12-25T15:28Z
 ---
 
 ## Goal
@@ -1074,3 +1074,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 15:12 UTC] QA work cycle: confirmed #227 + #229 MERGED (15:12Z) → wave-11 7/7 complete. Fresh CI+Android on head; regen + re-rate + publish next. Watching.
 - [2026-12-25 15:21 UTC] Substantive cycle: regen #230 merged (14/14 clear, regen 82, 65/65); Android failure = onnxruntime Maven resolution flake (re-run in flight by Yves); Anay re-rate ready.
 - [2026-12-25 15:22 UTC] QA work cycle: no movement; regen pack ready for Anay re-rate; Android rerun 51805137022 in progress on cb8965ed; zero open PRs. Watching.
+- [2026-12-25 15:28 UTC] Substantive cycle: independently verified post-regen batch-11 — 14/14 downs addressed (11 least-bad + 3 replaced-clean rows 56/57/67; flagged #67 joggers-at-pool as borderline taste call for Anay's re-rate). APK rerun still in progress.
