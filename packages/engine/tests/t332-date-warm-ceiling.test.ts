@@ -100,6 +100,16 @@ describe("T-332 F-U2 warm-date (24°) ceiling", () => {
     const row26 = [teeF2, joggers, boots, canvasBag];
     expect(tasteCompatible([teeF2, jeans, loafers], "date-night", 20)).toBe(true);
     expect(tasteCompatible(row26, "casual", 24)).toBe(true);
+    // Scope fix: coffee/brunch share the date family but are daytime-casual —
+    // the warm-date ceiling must not leak there.
+    expect(tasteCompatible([teeF2, joggers, boots, canvasBag], "coffee", 24)).toBe(true);
+    expect(tasteCompatible([teeF2, joggers, boots, canvasBag], "brunch", 24)).toBe(true);
+  });
+
+  it("T-226 boundary preserved: date 25° wool top + f2 bottom stays clean", () => {
+    const woolTop = g("wt", "top", ["white"], 2, { subtype: "sweater", ...KNIT });
+    const bottom = g("wb", "bottom", ["blue"], 2, { subtype: "trousers" });
+    expect(tasteCompatible([woolTop, bottom], "date", 25)).toBe(true);
   });
 
   it("sparse warm-date wardrobe falls back to least-bad with the notes", () => {

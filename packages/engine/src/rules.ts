@@ -1224,11 +1224,23 @@ function dateWarmCasual(items: Garment[]): boolean {
   );
   if (body.length === 0) return false;
   const bodyAvg = body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length;
-  return bodyAvg < 2.5;
+  if (bodyAvg < 2) return true;
+  if (
+    body.some((g) => {
+      const sub = (g.attrs.subtype ?? "").trim().toLowerCase();
+      return sub === "t-shirt" || sub === "joggers";
+    })
+  ) {
+    return true;
+  }
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  return (shoes?.attrs.subtype ?? "").trim().toLowerCase() === "running shoes";
 }
 
 function dateWarmMismatch(items: Garment[], occasion: Occasion, tempC?: number): boolean {
-  if (occasionFamily(occasion) !== "date") return false;
+  // T-332 scope: the named date occasions only (coffee/brunch share the date
+  // family but are daytime-casual contexts — the ceiling must not leak).
+  if (occasion !== "date" && occasion !== "date-night") return false;
   if (tempC === undefined || tempC < DATE_WARM_MIN_TEMP) return false;
   return dateWarmCasual(items) || dateWarmHeavy(items);
 }
@@ -1466,7 +1478,7 @@ export function occasionTastePenalty(
     pushNote("too sloppy for a date");
   }
   // T-332 F-U2: warm-date ceiling — rank too-casual and too-warm picks down.
-  if (family === "date" && tempC !== undefined && tempC >= DATE_WARM_MIN_TEMP) {
+  if ((occasion === "date" || occasion === "date-night") && tempC !== undefined && tempC >= DATE_WARM_MIN_TEMP) {
     if (dateWarmCasual(items)) {
       penalty += 2.4;
       pushNote("too casual for a date");
