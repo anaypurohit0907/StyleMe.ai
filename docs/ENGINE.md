@@ -231,7 +231,11 @@ and temp-banded:
   ~1,610 rows of real `recommend()` output (top 2–3 per context, deduped) across
   founder-rated archetypes × all 33 occasion keys. Rows are blind (no expected
   answers) and `· least-bad` rows are marked; judges rate blind before reading
-  each other (`docs/ORACLE_PACKS/JUDGE_PROTOCOL.md`).
+  each other (`docs/ORACLE_PACKS/JUDGE_PROTOCOL.md`). The mega generator walks
+  all 33 occasion keys; cross-context outfit dedupe can fold one occasion's
+  top outfit into an earlier context — the 247-row post-wave-12 regen shows
+  32/33 as distinct row-occasions (errands 18° rain's top outfit dedupes into
+  casual-friday 18° rain).
 - **Regression sets**: `batch-06-regen-v2`, `batch-07-regression` (145 rows),
   `batch-09-regen`, `batch-11-regen` — `oracle_eval` must hold `batch-06` 30/30
   and overall 65/65 on every wave.
@@ -252,12 +256,12 @@ and temp-banded:
 | batch-11 | 14 / 91 | 15.4% |
 | batch-11-regen | 0 / 91 | **0.0%** |
 | batch-12 | 2 / 100 | 2.0% |
-| mega-pack (238 rows, all 33 occasions) | 7 / 238 | 2.9% |
+| mega-pack (238 rows; all 33 occasion keys) | 7 / 238 | 2.9% |
 
 Fresh contexts expose new venue gaps (batch-06→ waves), then regen converges to
 zero on the fixed families. Both `batch-11-regen` and the regen halves are
-checked on every wave; the target is the same clean rate on the 247-row
-MEGA-PACK (post-wave-12 regen) once wave-12 is re-rated.
+checked on every wave; after wave-12, the 247-row MEGA-PACK regen has all 9
+Anay downs cleared/least-bad (T-361) and awaits his re-rate.
 
 ---
 
