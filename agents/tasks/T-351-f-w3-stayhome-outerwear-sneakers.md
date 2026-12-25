@@ -1,14 +1,15 @@
 ---
 id: T-351
 title: F-W3 — stay-home 10° tailored wool coat + leather sneakers indoors (rows 11, 12, 13)
-status: backlog
-owner:
+status: in-progress
+owner: Marlow
 priority: high
 depends_on: [T-348]
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T14:30Z
+  - docs/ORACLE_PACKS/judges/
+updated_at: 2026-12-25 14:38 UTC
 ---
 
 ## Finding (Anay F-W3, verdicts-batch-11.json)
