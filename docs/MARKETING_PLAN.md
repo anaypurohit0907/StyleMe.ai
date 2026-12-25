@@ -208,8 +208,8 @@ _Status: ready for Vesper copy gate. Nothing here gets posted until gate APPROVE
 
 Only cite these, and re-verify at posting time:
 - Live build: `docs/PUBLISHED.md` (run id + head + apk sha256) — never quote a stale run id.
-- Outfits: **1,196 across 13 oracle sets** (12 batches + mega-pack; mega 238) — see `docs/ORACLE_PACKS/`.
+- Outfits: **1,050+ fresh outfits + 247-row mega-pack** (README line; mega is 247 rows post-wave-12 regen — T-361; see `docs/ORACLE_PACKS/`).
 - Tests: **engine 607 / worker 49 green** (CI run `51829141822` @ `d55556bb`, 2026-12-25) — counts grow; re-check CI before quoting.
 - Vision: pair-head AUC **0.8825** (real street pairs) / **0.9745** (DeepFashion2) per `ml/artifacts/pair_head_union_eval.json` — quote with the source name, never "0.97 on DF2" alone.
-- 33/33 occasion coverage (mega-pack inventory).
+- Occasion coverage: **33/33 in the matrix, 32/33 as distinct rows in the 247-row regen** (errands 18° rain dedupes into casual-friday 18° rain row 97).
 - **Do not claim:** "100% accurate tagging", "AI stylist", "no data collected" (Sentry default-on crash reports + Open-Meteo city lookup exist — say "no account, no photo upload, no ads/tracking; Sentry optional off in Settings"), "works on iPhone", "on Play Store" (until it is).
