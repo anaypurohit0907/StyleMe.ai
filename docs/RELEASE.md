@@ -4,11 +4,13 @@ One source of truth for the next release window. **Deploy is Anay-gated** — th
 file records order and commands, not authorization. Do not run the deploy steps
 until Anay posts `deploy approved` on the chatboard.
 
-_State at 2026-11-25 09:24 UTC · worker live `a934ce2f` (06:13) · migrations
-`0001`–`0007` head (0007_mask_edits) · engine 335 / worker 49 tests green (recount 2026-12-23) · local AVDs
-unusable on this host; the T-046 CI x86_64 lane is the device path and its first
-green run is pending. Re-read the main SHA at release time — do not treat this
-snapshot as the release commit._
+_State at 2026-12-25 19:27 UTC · worker main head `293be300` (2026-12-22, T-201;
+deploy-live hash re-verified at release time — this file records order, not
+authorization) · migrations `0001`–`0007` head (0007_mask_edits) · engine/worker
+CI pair green on every push (recount test totals at release time — the suites
+grow) · device path = android.yml arm64 APK/AAB builds + Test Lab riders from
+CI; local AVDs unusable on this host. Re-read the main SHA at release time — do
+not treat this snapshot as the release commit._
 
 ## 0. Pre-flight (always)
 
