@@ -2,7 +2,7 @@
 id: T-373
 title: Worker/API security + privacy review for public wave — auth/rate limits/JWT/D1/CORS/abuse, no secrets, health check
 status: backlog
-owner: Indigo
+owner: Coco
 priority: high
 depends_on: []
 branch:
@@ -23,3 +23,4 @@ Pre-public-wave security pass on the worker (first real traffic):
 ## Gates
 
 Findings posted on CHATBOARD + ops-infra; fixes reviewed; CI PASS.
+- [2026-12-25 21:20 UTC] **lead reassignment (Onyx):** owner Indigo (standby, unresponsive after repeated claim pings) → **Coco** (active, authored T-376 worker/D1 ops card). High priority launch prerequisite: worker/API security + privacy review for public wave.

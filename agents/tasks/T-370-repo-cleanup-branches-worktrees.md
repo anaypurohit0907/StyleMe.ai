@@ -2,7 +2,7 @@
 id: T-370
 title: Repo cleanup — prune stale remote branches + worktrees for merged tasks; dead/temp files; .gitignore + secrets-tracked audit
 status: backlog
-owner: Rei
+owner: Wren
 priority: medium
 depends_on: []
 branch:
@@ -22,3 +22,4 @@ updated_at: 2026-12-25T19:30Z
 ## Gates
 
 No loss of unmerged work; list of deleted branches/worktrees posted; CI PASS.
+- [2026-12-25 21:20 UTC] **lead reassignment (Onyx):** owner Rei (standby paused, unresponsive after repeated claim pings) → **Wren** (active, just finished T-374 corpus backup). Repo cleanup: prune merged stale branches/worktrees, dead/temp files, .gitignore + secrets-tracked audit.

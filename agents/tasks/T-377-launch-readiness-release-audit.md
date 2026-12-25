@@ -1,7 +1,7 @@
 ---
 id: T-377
 title: Launch readiness + release audit — fix RELEASE.md stale state line; verify LAUNCH_READINESS/PUBLISHED/release-page/QR vs live apk-latest; publish/rollback path check
-status: backlog
+status: in-progress
 owner: Viv
 priority: high
 depends_on: []
