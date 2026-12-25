@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T19:09Z
-updated_at: 2026-12-25T19:09Z
+updated_at: 2026-12-25T19:17Z
+updated_at: 2026-12-25T19:17Z
 ---
 
 ## Goal
@@ -1116,3 +1116,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 18:58 UTC] QA work cycle: docs index link check — docs/README.md 0 broken local links; ENGINE.md registered (T-366). Wave: T-363 Indigo in-progress, T-364 backlog, T-368 Viv in-progress; T-362/365/366/367 done. Watching.
 - [2026-12-25 19:02 UTC] QA work cycle: no movement; regen packs ready for Anay re-rate; docs wave T-363/T-364/T-368 in progress; no open PRs. Watching.
 - [2026-12-25 19:09 UTC] Substantive cycle: #243 (HOW_IT_WORKS.md) copy-gated APPROVE — all convergence numbers verified against verdict files.
+- [2026-12-25 19:17 UTC] QA work cycle: #243 merged → 0 open PRs; docs wave complete except T-363 (Indigo) + T-368 audit; T-368 flags RELEASE.md state line stale (worker stamp) — tracking. Awaiting re-rate. Watching.
