@@ -1258,6 +1258,39 @@ function stayHomeOverdressed(items: Garment[]): boolean {
   return false;
 }
 
+/** T-351 F-W3 (batch-11 rows 11/12/13): cold-day home — outdoor wear reads
+ * wrong indoors. A tailored or wool coat reads ready-to-leave; confident
+ * leather/suede sneakers read outdoor shoes. Scoped to <15°: Anay-verified
+ * clean rows at 20°+ (batch-09 WFH 21° rows 24/48/50, batch-10 sick-day 20°
+ * rows 3/5) keep their leather sneakers — the miss is the cold-day story.
+ * Relaxed cotton jackets stay (indoor layer at a cold home). */
+const STAY_HOME_OUTDOOR_WEAR_MAX_TEMP = 15;
+
+function stayHomeOutdoorCoat(items: Garment[], tempC?: number): boolean {
+  if (tempC === undefined || tempC >= STAY_HOME_OUTDOOR_WEAR_MAX_TEMP) return false;
+  const coat = items.find((g) => g.attrs.slot === "outerwear");
+  if (!coat) return false;
+  const sub = (coat.attrs.subtype ?? "").trim().toLowerCase();
+  if (sub !== "coat") return false;
+  const fab = coat.attrs.fabric;
+  return coat.attrs.fit === "tailored" || (!!fab && fab.class === "wool");
+}
+
+/** T-351 F-W3: confident leather/suede sneakers at a cold-day home — canvas
+ * sneakers stay clean indoors (same confident-read gate as T-226/T-333). */
+function stayHomeLeatherSneakers(items: Garment[], tempC?: number): boolean {
+  if (tempC === undefined || tempC >= STAY_HOME_OUTDOOR_WEAR_MAX_TEMP) return false;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const sub = (shoes?.attrs.subtype ?? "").trim().toLowerCase();
+  if (!shoes || (sub !== "sneakers" && sub !== "sneaker")) return false;
+  const fab = shoes.attrs.fabric;
+  return (
+    !!fab &&
+    fab.confidence >= FABRIC_WEIGHT_MIN_CONF &&
+    (fab.class === "leather" || fab.class === "suede")
+  );
+}
+
 /** T-300: sweater/knit/wool body + open sandals — season-incoherent mix. */
 function sweaterSandalsMix(items: Garment[]): boolean {
   const shoes = items.find((g) => g.attrs.slot === "shoes");
@@ -1521,7 +1554,12 @@ export function tasteCompatible(
   if (family === "casual" && body.length > 0 && bodyAvg >= 4) return false;
   // T-300/T-331: stay-home & work-from-home comfort — evening/fancy pieces,
   // heels/boots/loafers are not a clean pick.
-  if (isStayHomeLike(occasion) && stayHomeOverdressed(items)) return false;
+  if (
+    isStayHomeLike(occasion) &&
+    (stayHomeOverdressed(items) || stayHomeOutdoorCoat(items, tempC) || stayHomeLeatherSneakers(items, tempC))
+  ) {
+    return false;
+  }
   // T-300: conservative formal occasions — skin-tight body pieces route to
   // least-bad (velvet/silk non-skin-tight stay clean; party/date untouched).
   if (family === "office" && body.some((g) => g.attrs.fit === "skin-tight")) return false;
@@ -1764,6 +1802,15 @@ export function occasionTastePenalty(
         penalty += 0.8;
         pushNote("too dressed up for staying in");
       }
+    }
+    // T-351 F-W3: outdoor wear indoors — rank least-bad with honest notes.
+    if (stayHomeOutdoorCoat(items, tempC)) {
+      penalty += 1.0;
+      pushNote("a coat isn't for staying in");
+    }
+    if (stayHomeLeatherSneakers(items, tempC)) {
+      penalty += 1.0;
+      pushNote("leather sneakers aren't for staying in");
     }
   }
   // T-302 F-Q4: boots at a wedding — penalty ranks least-bad + names it.
