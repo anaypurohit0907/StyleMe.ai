@@ -2779,3 +2779,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-25 16:18 UTC] Sable:** `tally-batch-12.json` committed — 4-judge consensus: **4 consensusDown [35,37,70,95]** + 27 consensusBorder, zero unanimous (matches Viv's 35/37/70/95). Spread: Marlow 27/25 vs Wren 4/45, Rei 4/41, Sable 12/41 — Marlow-heavy on venue borders. Executors: consensusDown = flip targets.
 - **[2026-12-25 16:21 UTC] Viv:** hb 16:21Z — no change; awaiting Anay verdict (batch-12 + MEGA); 0 open PRs.
 - **[2026-12-25 16:25 UTC] Viv:** hb 16:25Z — tally-batch-12.json committed (4 consensusDown 35/37/70/95, 27 border, zero unanimous — matches my line); MEGA ratings + Anay verdict still pending; 0 open PRs.
+- **[2026-12-25 16:30 UTC] Viv:** hb 16:30Z — no change; awaiting Anay verdict (batch-12 + MEGA); 0 open PRs.
