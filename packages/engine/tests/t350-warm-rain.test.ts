@@ -137,9 +137,13 @@ describe("T-350 F-W2 warm rain", () => {
       expect(pen.penalty).toBeGreaterThanOrEqual(2.4);
     });
 
-    it("band edges: 19° and 26° stay outside the extension at rainy-day", () => {
-      expect(tasteCompatible([sweater, shorts, boots], "rainy-day", 19, true)).toBe(true);
-      expect(tasteCompatible([sweater, shorts, boots], "rainy-day", 26, true)).toBe(true);
+    it("occasion-scope control: travel 24° rain knit+shorts stays clean (scope is casual+rainy-day only)", () => {
+      // 24° avoids T-226 heat (<26) and T-317/T-299 cold/rain shorts (>20);
+      // travel occasion is outside the T-340/T-350 scope strings.
+      expect(tasteCompatible([sweater, shorts, boots], "travel", 24, true)).toBe(true);
+      // 19° rainy-day knit+shorts DOES fail — but via T-317 (rain widens the
+      // cold-shorts gap to 20°), not via this extension: ecosystem-consistent.
+      expect(tasteCompatible([sweater, shorts, boots], "rainy-day", 19, true)).toBe(false);
     });
   });
 });
