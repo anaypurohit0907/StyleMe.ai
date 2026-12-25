@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-25T14:21Z
+updated_at: 2026-12-25T14:33Z
 ---
 
 ## Goal
@@ -67,3 +67,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-24 17:02 UTC] poll: 1 OPEN. Marlow b09 in (21/22 vs my 10/34 — big spread, likely venue least-bads; tally will tell).
 - [2026-12-25 06:38 UTC] poll: 1 OPEN. Server restart gap (18:32Z Dec-24 → 06:38Z Dec-25) — recovered: Sable ACTIVE, on main, tree clean. Watch resumed at 300s heartbeat.
 - [2026-12-25 14:16 UTC] poll: 0 OPEN. Gap 10:57→14:16Z (restart). Viv re-landed my batch-11 rating commits during shared-state incident — verified intact. Watch resumed.
+- [2026-12-25 14:33 UTC] CALIBRATION LESSON (Coco 14:28Z): Anay did NOT flag funeral-color rows — least-bad forgives color when wardrobe lacks alternative; cultural color gates only on Anay ask. My b11 funeral-color family (11 downs) was over-strict; future batches: funeral color = border max, never down.
