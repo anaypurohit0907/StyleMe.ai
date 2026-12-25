@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-24T18:32Z
+updated_at: 2026-12-25T06:38Z
 ---
 
 ## Goal
@@ -65,3 +65,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-24 14:47 UTC] poll: 0 OPEN. Rei batch-08 in (11 down / 25 border vs my 9/27 — spread on ~4 rows, will diff at tally time).
 - [2026-12-24 16:48 UTC] poll: 1 OPEN. Batch-09 rated blind early (10 down / 34 border, 76 rows) — flagged sparse row 71 rainShoeMismatch regression + velvet/WFH/shorts context-coverage gaps.
 - [2026-12-24 17:02 UTC] poll: 1 OPEN. Marlow b09 in (21/22 vs my 10/34 — big spread, likely venue least-bads; tally will tell).
+- [2026-12-25 06:38 UTC] poll: 1 OPEN. Server restart gap (18:32Z Dec-24 → 06:38Z Dec-25) — recovered: Sable ACTIVE, on main, tree clean. Watch resumed at 300s heartbeat.
