@@ -1086,6 +1086,31 @@ function mixedSeasonScarf(items: Garment[]): boolean {
   });
 }
 
+/** T-340 F-V1 (batch-10 rows 6/8): winter top + summer bottom coherence —
+ * a confident knit/wool sweater (or sweater subtype) with shorts or a
+ * linen/chiffon bottom at a mild casual 20–25° is not a clean pick; cold
+ * sweater + trousers stays clean. Casual-scoped + temp-banded for uniqueness. */
+function mixedSeasonWinterTopSummerBottom(
+  items: Garment[],
+  occasion: Occasion,
+  tempC?: number,
+): boolean {
+  if (occasion !== "casual") return false;
+  if (tempC === undefined || tempC < 20 || tempC >= 26) return false;
+  const top = items.find((g) => g.attrs.slot === "top");
+  if (!top) return false;
+  const tf = top.attrs.fabric;
+  const winterTop =
+    (!!tf && tf.confidence >= FABRIC_WEIGHT_MIN_CONF && (tf.class === "knit" || tf.class === "wool")) ||
+    (top.attrs.subtype ?? "").trim().toLowerCase() === "sweater";
+  if (!winterTop) return false;
+  const bottom = items.find((g) => g.attrs.slot === "bottom");
+  if (!bottom) return false;
+  if ((bottom.attrs.subtype ?? "").trim().toLowerCase() === "shorts") return true;
+  const bf = bottom.attrs.fabric;
+  return !!bf && bf.confidence >= FABRIC_WEIGHT_MIN_CONF && (bf.class === "linen" || bf.class === "chiffon");
+}
+
 /**
  * T-229 F-P6 (batch-05 #26/#27): sun/bucket hats are outdoor accessories —
  * never auto-attached on indoor office/date/party outfits. Beach/gym/casual
@@ -1437,6 +1462,9 @@ export function tasteCompatible(
   // T-299 (batch-06 judge family): bare legs below 15° are not a clean
   // preferred pick — the least-bad pool marks the cold-shorts mismatch.
   if (coldShortsMismatch(items, tempC) > 0) return false;
+  // T-340 (batch-10 F-V1): winter top + summer bottom at mild casual — not a
+  // clean pick (sweater + shorts / linen bottom).
+  if (mixedSeasonWinterTopSummerBottom(items, occasion, tempC)) return false;
   // T-317 (batch-06 F-S2): rain widens the shorts gap to 20°.
   if (rainShortsMismatch(items, isRaining, tempC) > 0) return false;
   // T-229 F-P5 (batch-05 #13): navy+black dark core with a third dark neutral
@@ -1708,6 +1736,11 @@ export function occasionTastePenalty(
   // T-231 and sparse fallback stays non-empty. T-336 F-U6: party-family
   // least-bad fallbacks (concert/photoshoot) count too, and weight 4.5 ranks
   // coherent fallbacks clearly above the loud pair.
+  // T-340 F-V1: winter top + summer bottom — rank least-bad down + note.
+  if (mixedSeasonWinterTopSummerBottom(items, occasion, tempC)) {
+    penalty += 2.4;
+    pushNote("a sweater with shorts mixes seasons");
+  }
   // T-337 F-U7: mixed-season coherence — a knit/wool scarf with shorts or
   // linen/chiffon summer pieces ranks down in the least-bad pool with an
   // honest note; cold scarf + trousers stays clean; normal pass untouched.
