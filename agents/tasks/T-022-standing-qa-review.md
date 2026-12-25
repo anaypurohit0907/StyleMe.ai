@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T08:57Z
-updated_at: 2026-12-25T08:57Z
+updated_at: 2026-12-25T09:02Z
+updated_at: 2026-12-25T09:02Z
 ---
 
 ## Goal
@@ -1040,3 +1040,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 08:47 UTC] Substantive cycle: batch-10 + batch-09-regen packs integrity-verified for Anay's rate — batch-10: 85 rows complete, 4 new wardrobes × 10 new contexts (hiking-rain…night-out-cold-rain), 32 least-bad, blind; batch-09-regen: 83 rows complete, 52 least-bad. Zero dupes/missing/malformed in both. Rotation compliant. Judges + Anay rate.
 - [2026-12-25 08:52 UTC] QA work cycle: batch-10 judge ratings landing (rei + sable in; wren/marlow pending); CI green on the packs. Synthesis when all four land. Watching.
 - [2026-12-25 08:57 UTC] QA work cycle: no movement; 2/4 batch-10 judges in (rei, sable); wren/marlow pending. Watching.
+- [2026-12-25 09:02 UTC] QA work cycle: 3/4 batch-10 judges in; convergence posted — down-rate 39%→11%→25%→4.7% fresh / 1.2% regression; only 3 narrow fixes proposed (F-V1..V3). Engine nearly there. Marlow pending; synthesis next.
