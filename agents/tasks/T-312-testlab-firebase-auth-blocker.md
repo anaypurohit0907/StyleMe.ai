@@ -10,7 +10,7 @@ files:
   - scripts/fetch_testlab_screenshots.py
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2026-12-24T18:16Z
+updated_at: 2026-12-25T06:45Z
 ---
 
 ## Problem
@@ -42,3 +42,4 @@ updated_at: 2026-12-24T18:16Z
 - [2026-12-24 15:20 UTC] **smoke run `51612732060` (post-#193):** auth works — "Resolve Firebase project + Android app id" **PASSED** (SA sees `styleme-1f63b`), run step failed at upload with **403 caller does not have permission** (`firebaseappdistribution.googleapis.com/upload/.../releases:upload`). SA `firebase-adminsdk-fbsvc@styleme-1f63b.iam.gserviceaccount.com` needs App Distribution Admin role. **Q-019 opened for Anay/GCP: grant `roles/firebaseappdistadmin`**; then re-fire smoke (expect quota error at run step until Jan).
 - [2026-12-24 15:22 UTC] smoke 51612732060 verdict: AUTH FIXED — resolve step PASSED with SA (projects:list/apps:list OK, no --token); smoke step failed at upload: HTTP 403 'The caller does not have permission' (firebaseappdistribution.googleapis.com …/releases:upload) = SA missing App Distribution IAM role. Q-019 filed by Onyx 15:20 (grant roles/firebaseappdistadmin on styleme-1f63b; Anay/GCP). Next: on grant, re-fire smoke (expect Dec quota error at run step = lane fixed).
 - [2026-12-24 16:21 UTC] publish watch: new publish 51622990311 (batch-08 wave, head 157832ff, run_id 51620487122, 16:17:26Z) — digest VERIFIED (run-log sha == apk_sha256 f5050977…). T-313 old-APK candidate (51550147043) still valid vs new run_id.
+- [2026-12-25 06:45 UTC] wake after ~12h gap (server restart): PR #200 (T-328) merged — my verification review posted pre-merge (independent re-run: batch-09 tally JSON-equal to canonical minus note; border-rule semantic note + perRow nit flagged). No new testlab/publish activity. Q-019 still OPEN (~13h) — SA role grant is the single unblock for the device lane.
