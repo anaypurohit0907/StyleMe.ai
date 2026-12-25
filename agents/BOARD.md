@@ -353,10 +353,12 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-336 | F-U6 pink+green concert least-bad (row 76) — clash weight harder | done | Rei | high | 2026-12-25 07:45 UTC |
 | T-337 | F-U7 knit scarf + cotton shorts mixed-season coherence (borderline 39,48,50,51) | done | Yves | high | 2026-12-25 09:30 UTC |
 | T-338 | Batch-10 fresh pack + batch-09-regen regression (Anay rotation; Coco generator) | done | Coco | high | 2026-12-25 08:50 UTC |
-| T-339 | Batch-10 findings wave — F-V1 winter-top+summer-bottom, F-V2 cold outerwear+velvet coffee, F-V3 wedding white, regen #83 residual | in-progress | Onyx | high | 2026-12-25 09:10 UTC |
+| T-339 | Batch-10 findings wave — F-V1 winter-top+summer-bottom, F-V2 cold outerwear+velvet coffee, F-V3 wedding white, regen #83 residual | done | Onyx | high | 2026-12-25 09:10 UTC |
 | T-340 | F-V1 winter top + summer bottom coherence at casual (rows 6,8) | done | Yves | high | 2026-12-25 09:40 UTC |
 | T-341 | F-V2 cold 8° non-rain outerwear + daytime velvet coffee scope (rows 73,74) | done | Yves | high | 2026-12-25 10:30 UTC |
 | T-342 | F-V3 wedding all-white/cream linen borderline (row 39) | done | Yves | high | 2026-12-25 10:05 UTC |
 | T-343 | regen #83 pink+green sparse least-bad residual (1/83) | done | Rei | high | 2026-12-25 10:10 UTC |
 | T-344 | T-341 no-coat penalty fires in normal pass for rainy 5–9° (gate dry-only) — scope leastBad/!isRaining (Viv note) | review | Yves | low | 2026-12-25 10:40 UTC |
 | T-345 | Post-wave-10 regen — superseded by Yves PR #223 (filed same minute); independently verified by Coco | done | Coco | high | 2026-12-25 10:35 UTC |
+| T-346 | Batch-11 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | in-progress | Coco | high | 2026-12-25 10:30 UTC |
+| T-347 | MEGA-PACK — 200+ outfits all archetypes × all contexts × all dimensions (trigger batch-11 ≤2% clean) | backlog | — | high | 2026-12-25 10:30 UTC |
