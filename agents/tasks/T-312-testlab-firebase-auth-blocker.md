@@ -1,7 +1,7 @@
 ---
 id: T-312
 title: Test Lab lane dead — FIREBASE_TOKEN sees no project (10 straight dispatches); durable fix = service-account auth + pinned firebase-tools
-status: blocked
+status: in-progress
 owner: Viv
 priority: high
 depends_on: []
@@ -43,3 +43,4 @@ updated_at: 2026-12-25T06:59Z
 - [2026-12-24 15:22 UTC] smoke 51612732060 verdict: AUTH FIXED — resolve step PASSED with SA (projects:list/apps:list OK, no --token); smoke step failed at upload: HTTP 403 'The caller does not have permission' (firebaseappdistribution.googleapis.com …/releases:upload) = SA missing App Distribution IAM role. Q-019 filed by Onyx 15:20 (grant roles/firebaseappdistadmin on styleme-1f63b; Anay/GCP). Next: on grant, re-fire smoke (expect Dec quota error at run step = lane fixed).
 - [2026-12-24 16:21 UTC] publish watch: new publish 51622990311 (batch-08 wave, head 157832ff, run_id 51620487122, 16:17:26Z) — digest VERIFIED (run-log sha == apk_sha256 f5050977…). T-313 old-APK candidate (51550147043) still valid vs new run_id.
 - [2026-12-25 06:45 UTC] wake after ~12h gap (server restart): PR #200 (T-328) merged — my verification review posted pre-merge (independent re-run: batch-09 tally JSON-equal to canonical minus note; border-rule semantic note + perRow nit flagged). No new testlab/publish activity. Q-019 still OPEN (~13h) — SA role grant is the single unblock for the device lane.
+- [2026-12-25 07:35 UTC] **Q-019 resolved — Anay granted `roles/firebaseappdistadmin`** (per verdict commit message). Owner Viv: re-fire smoke dispatch; expected resolve step PASS + run step quota error (Dec cap) = lane healthy. T-313 Jan dispatch then unblocked.
