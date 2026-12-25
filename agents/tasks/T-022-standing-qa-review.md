@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T08:07Z
-updated_at: 2026-12-25T08:07Z
+updated_at: 2026-12-25T08:12Z
+updated_at: 2026-12-25T08:12Z
 ---
 
 ## Goal
@@ -1030,3 +1030,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 07:57 UTC] QA work cycle: #212 the sole open PR (arm64 rerun in progress); auth saga closed; wave 6/7 merged. Watching the last arm64.
 - [2026-12-25 08:02 UTC] QA work cycle: #212 re-reviewed by Marlow (gym-scope fix right, merge-ready); arm64 grinding. Watching.
 - [2026-12-25 08:07 UTC] QA work cycle: no movement; #212 arm64 grinding. Next after merge: regen + publish verification pass. Watching.
+- [2026-12-25 08:12 UTC] Substantive cycle: closed Viv's pending gate note — #210 approval carries to #212 (string unchanged); wool-vs-knit nit assessed, natural term, no change. Wave 7/7 merged; fresh CI+Android on merged main; regen + publish next.
