@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T20:55Z
-updated_at: 2026-12-25T20:55Z
+updated_at: 2026-12-25T20:58Z
+updated_at: 2026-12-25T20:58Z
 ---
 
 ## Goal
@@ -1129,3 +1129,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 20:39 UTC] QA work cycle: launch-step copy check — T-372 install/3-min script steps map to real screens (name optional, city for weather, capture 5 pieces, Today why-panel, mark one in wash, Settings → Tag confidence). Q-020 still open for Anay; T-373 backlog (Coco). No open PRs.
 - [2026-12-25 20:43 UTC] QA work cycle: license/attribution check — README GPL-2.0 matches LICENSE (GPLv2 text); third-party model/dataset notes present. T-373 reassigned Yves; T-377 complete pending lead close; no open PRs. Watching for Anay re-rate.
 - [2026-12-25 20:55 UTC] QA work cycle: #251 (T-373) MERGED (gate had no user-facing strings); T-370 done; launch wave pre-reqs complete except Anay Q-020 + regen re-rate. Watching.
+- [2026-12-25 20:58 UTC] QA work cycle: no open PRs; every launch prereq merged (T-370 cleanup, T-373 hardening, T-375 copy gate, T-377 audit, docs wave). Only Anay's Q-020 + regen re-rate remain. Final scan: no new user-facing strings in latest merges. Watching.
