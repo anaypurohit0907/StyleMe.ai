@@ -1,15 +1,16 @@
 ---
 id: T-351
 title: F-W3 — stay-home 10° tailored wool coat + leather sneakers indoors (rows 11, 12, 13)
-status: in-progress
+status: review
 owner: Marlow
+pull: https://github.com/anaypurohit0907/StyleMe.ai/pull/229
 priority: high
 depends_on: [T-348]
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
   - docs/ORACLE_PACKS/judges/
-updated_at: 2026-12-25 14:38 UTC
+updated_at: 2026-12-25 14:58 UTC
 ---
 
 ## Finding (Anay F-W3, verdicts-batch-11.json)
