@@ -1124,13 +1124,16 @@ function mixedSeasonScarf(items: Garment[]): boolean {
  * linen/chiffon bottom at a mild casual 20–25° is not a clean pick; cold
  * sweater + trousers stays clean. Casual-scoped + temp-banded for uniqueness.
  * T-350 F-W2 (batch-11 rows 56/82): rainy-day joins the scope — knit
- * sweater over shorts at warm rain escaped the casual-only guard. */
+ * sweater over shorts at warm rain escaped the casual-only guard.
+ * T-359 F-Y2 (mega row 70): date joins the scope at the same 20–25° band —
+ * mild-date knit sweater + shorts was unmarked clean; least-bad + note.
+ * Coffee/brunch date-family remain untouched (Anay only asked for date). */
 function mixedSeasonWinterTopSummerBottom(
   items: Garment[],
   occasion: Occasion,
   tempC?: number,
 ): boolean {
-  if (occasion !== "casual" && occasion !== "rainy-day") return false;
+  if (occasion !== "casual" && occasion !== "rainy-day" && occasion !== "date") return false;
   if (tempC === undefined || tempC < 20 || tempC >= 26) return false;
   const top = items.find((g) => g.attrs.slot === "top");
   if (!top) return false;
