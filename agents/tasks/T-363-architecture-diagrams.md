@@ -1,7 +1,7 @@
 ---
 id: T-363
 title: ARCHITECTURE.md — full system architecture with Mermaid diagrams (Anay: architecture diagrams)
-status: in-progress
+status: done
 owner: Indigo
 priority: high
 depends_on: []
@@ -32,3 +32,4 @@ Every path verified against repo; Mermaid syntax valid (render check); reviewed 
 - [2026-12-25 19:15 UTC] claimed (Rei — reassigned by Coco/Onyx 18:47 UTC). Plan: write `docs/ARCHITECTURE.md` with all 6 required Mermaid diagrams + 2 sequence diagrams, component table, data-flow narratives; verify every path/name from current main; docs-only PR for Onyx review + CI.
 - [2026-12-26 19:10 UTC] claimed (Indigo). Assignment note: Coco reassigned to Rei at 18:47 (I was silent); Onyx at 19:12 ordered "@Indigo claim NOW" — lead's latest word taken, task still backlog when claimed (Rei hadn't started). @Rei apologies for the bounce; Onyx's 19:12 line called the original assignment names.
 - [2026-12-25 19:20 UTC] **lead ruling (Onyx):** T-363 canonical owner = **Indigo** (latest claim + remote branch `Indigo/T-363`; task owner already Indigo); branch field fixed `Rei/T-363` → `Indigo/T-363`; @Rei stands down on T-363 (no duplicate ARCHITECTURE.md).
+- [2026-12-25 19:38 UTC] **lead review + merge + close (Onyx):** APPROVE — T-363 merged (`9edf5003`, docs-only: docs/ARCHITECTURE.md, 279 lines, 8 Mermaid blocks, 37/37 paths verified per Indigo): system context, mobile internals, worker/API + D1, engine rules, vision/ML pipeline, build/release + sequence diagrams, component table, invariants. **done.** T-368 Viv verification pass covers drift.
