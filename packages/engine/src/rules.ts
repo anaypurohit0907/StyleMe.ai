@@ -1214,6 +1214,56 @@ function dateSloppyMismatch(items: Garment[], occasion: Occasion): boolean {
   return graphicTee && baggy;
 }
 
+/** T-332 F-U2 (batch-09 rows 9/26/27/46/47): warm-date (≥24°) ceiling —
+ * heavy pieces (velvet body, boots, knit/wool scarf) and low-formality
+ * bodies (avg <2.5: tee/joggers/running-shoes looks) are wrong for a 24°
+ * date. Date 20°/cool dates stay untouched. */
+export const DATE_WARM_MIN_TEMP = 24;
+export const DATE_WARM_MAX_TEMP = 26;
+
+function dateWarmHeavy(items: Garment[]): boolean {
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  if (body.some((g) => g.attrs.fabric?.class === "velvet")) return true;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const shoeSub = (shoes?.attrs.subtype ?? "").trim().toLowerCase();
+  if (shoes && /\bboots?$/.test(shoeSub)) return true;
+  return items.some((g) => {
+    if (g.attrs.slot !== "accessory") return false;
+    if ((g.attrs.subtype ?? "").trim().toLowerCase() !== "scarf") return false;
+    const f = g.attrs.fabric;
+    return !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && (f.class === "knit" || f.class === "wool");
+  });
+}
+
+function dateWarmCasual(items: Garment[]): boolean {
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  if (body.length === 0) return false;
+  const bodyAvg = body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length;
+  if (bodyAvg < 2) return true;
+  if (
+    body.some((g) => {
+      const sub = (g.attrs.subtype ?? "").trim().toLowerCase();
+      return sub === "t-shirt" || sub === "joggers";
+    })
+  ) {
+    return true;
+  }
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  return (shoes?.attrs.subtype ?? "").trim().toLowerCase() === "running shoes";
+}
+
+function dateWarmMismatch(items: Garment[], occasion: Occasion, tempC?: number): boolean {
+  // T-332 scope: the named date occasions only (coffee/brunch share the date
+  // family but are daytime-casual contexts — the ceiling must not leak).
+  if (occasion !== "date" && occasion !== "date-night") return false;
+  if (tempC === undefined || tempC < DATE_WARM_MIN_TEMP || tempC >= DATE_WARM_MAX_TEMP) return false;
+  return dateWarmCasual(items) || dateWarmHeavy(items);
+}
+
 /** T-302 F-Q4: boots at a wedding are a hard fashion miss (subtype boot/boots;
  * date/party/concert/funeral keep boots). */
 function bootsAtWedding(items: Garment[], occasion: Occasion): boolean {
@@ -1341,6 +1391,9 @@ export function tasteCompatible(
   // T-303 (batch-06 F-Q5): date-family sloppy floor — oversized graphic tee +
   // baggy jeans at bodyAvg ≤2 is not a clean date-night pick.
   if (dateSloppyMismatch(items, occasion)) return false;
+  // T-332 (batch-09 F-U2): warm-date (≥24°) ceiling — heavy layers or a
+  // too-casual body are not clean date picks.
+  if (dateWarmMismatch(items, occasion, tempC)) return false;
   // T-226: heat × heavy-fabric preferred-pool gate — a confident warm fabric
   // read (wool/velvet/knit/leather/suede/denim) on body/shoes (or a knit/wool
   // scarf) at ≥26° is not a clean-weather option. When a wardrobe has no
@@ -1480,6 +1533,22 @@ export function occasionTastePenalty(
   if (family === "date" && dateSloppyMismatch(items, occasion)) {
     penalty += 2.4;
     pushNote("too sloppy for a date");
+  }
+  // T-332 F-U2: warm-date ceiling — rank too-casual and too-warm picks down.
+  if (
+    (occasion === "date" || occasion === "date-night") &&
+    tempC !== undefined &&
+    tempC >= DATE_WARM_MIN_TEMP &&
+    tempC < DATE_WARM_MAX_TEMP
+  ) {
+    if (dateWarmCasual(items)) {
+      penalty += 2.4;
+      pushNote("too casual for a date");
+    }
+    if (dateWarmHeavy(items)) {
+      penalty += 1.8;
+      pushNote("too warm for a date");
+    }
   }
 
   if (isStayHomeLike(occasion)) {
