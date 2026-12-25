@@ -1,7 +1,7 @@
 ---
 id: T-331
 title: F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs of batch-09)
-status: released
+status: done
 owner: Vesper
 priority: high
 depends_on: ["T-330"]
@@ -52,3 +52,4 @@ L1433 note is literal user-facing copy. Occasion-aware:
   independently (same alias set, same three sites); his loafers extension
   + zero-new-copy reuse both gate-APPROVED. Status: released to Yves;
   my role returns to review/gate for the wave.
+- [2026-12-25 07:48 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #203 merged `89174413` (Vesper gate APPROVE; arm64 12m5s + CI PASS): isHomeOccasion() alias at 3 sites (accessory filter, overdressed→least-bad, pool ranking); WFH note "too dressed up for working from home". **done.**

@@ -345,10 +345,10 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-328 | Tally schema drift — judge_kit.ts old keys vs hand-rolled tally-batch-09 shape | done | Rei | low | 2026-12-24 18:25 UTC |
 | T-329 | capture.tsx edge strings break error-family register (no-photo + raw cameraError) | done | Rei | low | 2026-12-25 07:30 UTC |
 | T-330 | Batch-09 findings wave — 19 down/14 border (F-U1 WFH stay-home alias dominant; date 24°, yoga, daytime velvet, sparse rain sandals, clash weight, scarf coherence) | in-progress | Onyx | high | 2026-12-25 07:35 UTC |
-| T-331 | F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs) | review | Yves | high | 2026-12-25 07:55 UTC |
+| T-331 | F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs) | done | Yves | high | 2026-12-25 07:55 UTC |
 | T-332 | F-U2 date 24° temperature-coupled formality ceiling (rows 9,26,27,46,47) | review | Yves | high | 2026-12-25 08:20 UTC |
-| T-333 | F-U3 yoga athletic context — scarf + leather shoes fail clean (rows 53,54) | review | Yves | high | 2026-12-25 08:45 UTC |
+| T-333 | F-U3 yoga athletic context — scarf + leather shoes fail clean (rows 53,54) | done | Yves | high | 2026-12-25 08:45 UTC |
 | T-334 | F-U4 daytime velvet demotion at day-out/casual contexts (row 70) | done | Coco | high | 2026-12-25 07:50 UTC |
-| T-335 | F-U5 sparse probe tan sandals in rain + office 26° (row 71) | review | Yves | high | 2026-12-25 09:05 UTC |
+| T-335 | F-U5 sparse probe tan sandals in rain + office 26° (row 71) | done | Yves | high | 2026-12-25 09:05 UTC |
 | T-336 | F-U6 pink+green concert least-bad (row 76) — clash weight harder | in-progress | Rei | high | 2026-12-25 07:30 UTC |
 | T-337 | F-U7 knit scarf + cotton shorts mixed-season coherence (borderline 39,48,50,51) | review | Yves | high | 2026-12-25 09:30 UTC |
