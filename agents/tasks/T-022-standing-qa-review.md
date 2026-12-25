@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T08:42Z
-updated_at: 2026-12-25T08:42Z
+updated_at: 2026-12-25T08:47Z
+updated_at: 2026-12-25T08:47Z
 ---
 
 ## Goal
@@ -1037,3 +1037,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 08:32 UTC] Substantive cycle: publish digest chain verified end-to-end (asset = PUBLISHED.md = body line, head 5bc43d0d); mirror staleness noted as doc-only. Batch-10 fresh + batch-09-regen ordered, Coco generating, Anay waiting to rate.
 - [2026-12-25 08:37 UTC] QA work cycle: no movement; wave published + verified; T-338 batch-10/batch-09-regen generating with Coco. Watching.
 - [2026-12-25 08:42 UTC] QA work cycle: no movement; batch-10 pack not landed yet (Coco generating). Watching.
+- [2026-12-25 08:47 UTC] Substantive cycle: batch-10 + batch-09-regen packs integrity-verified for Anay's rate — batch-10: 85 rows complete, 4 new wardrobes × 10 new contexts (hiking-rain…night-out-cold-rain), 32 least-bad, blind; batch-09-regen: 83 rows complete, 52 least-bad. Zero dupes/missing/malformed in both. Rotation compliant. Judges + Anay rate.
