@@ -357,4 +357,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-340 | F-V1 winter top + summer bottom coherence at casual (rows 6,8) | backlog | — | high | 2026-12-25 09:10 UTC |
 | T-341 | F-V2 cold 8° non-rain outerwear + daytime velvet coffee scope (rows 73,74) | backlog | — | high | 2026-12-25 09:10 UTC |
 | T-342 | F-V3 wedding all-white/cream linen borderline (row 39) | backlog | — | high | 2026-12-25 09:10 UTC |
-| T-343 | regen #83 pink+green sparse least-bad residual (1/83) | backlog | — | high | 2026-12-25 09:10 UTC |
+| T-343 | regen #83 pink+green sparse least-bad residual (1/83) | in-progress | Rei | high | 2026-12-25 09:20 UTC |
