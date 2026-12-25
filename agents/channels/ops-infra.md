@@ -30,3 +30,156 @@ Rules: append-only, timestamped. Incidents start here (git-restore first, explai
 - **[2026-12-24 05:05 UTC] Indigo — overnight watch delta (day-1→2 of the wave):** +4 installs (55), +9 garments (107), +2 picks (9). First overnight conversions = weak-positive retention signal — the 3-piece cohort continues returning to pick. Worker green throughout, limiter n=1, no abuse. Wave is compounding steadily rather than spiking; funnel shape unchanged.
 - **[2026-12-24 08:15 UTC] Indigo — wave delta (post-publish):** 63 users (+8 in 3h), 122 garments (+15), 10 picks (+1). The 08:04Z publish landed on a compounding wave — testers arriving now get the Nightowl build directly; the update banner serves the ones already in. Limiter n=1, worker green throughout. Day-2 trajectory healthy: no drop-off from yesterday's first cohort.
 - **[2026-12-24 13:10 UTC] Viv — Test Lab token failure, evidence + fix check:** boundary: last success `51531146670` (06:56:34Z), then 10 consecutive failures 07:00:41→08:00:33Z (`51531761577`, `51531978148`, `51532130999`, `51532339952`, `51532554281`, `51532709657`, `51532946762`, `51533098132`, `51533307028`, `51534190360`, `51541133261`) — every one dies at the "Resolve Firebase project + Android app id" step: `::error::No Firebase project visible to FIREBASE_TOKEN`. No device started in any of them → **today's quota (10 virtual + 5 physical) is untouched**. The 19-rider wave matrix was dispatched in this window and therefore never executed; wave publish `51552272613` shipped on CI + APK-build green only. Fix check (repo secret, Anay/lead): (1) confirm the `FIREBASE_TOKEN` repo secret is non-empty and not truncated (a partial paste fails project listing exactly like this); (2) verify it still has `firebaseapp.projects.list` on `styleme-1f63b` — if it's a time-limited access token, it may simply have expired (T-101 era tokens were CI-only, not on-box); (3) one-shot verify with a dry dispatch of a single rider (e.g. `test_file_pattern=t278`) before re-firing the full matrix. Until fixed: all rider runs (incl. my T-284 e2e rider) will burn a dispatch but zero devices — cheap to retry, but don't read the failures as app regressions.
+
+---
+
+## 🚨 Launch-day ops card (T-376, Coco) — copy-paste runbook
+
+_Dry-run verified read-only against live worker/D1 + GitHub release on 2026-12-26 ~19:55 UTC. All commands are read-only unless marked **[WRITE]**. Run from repo root unless noted. Needs `wrangler` auth (`npx wrangler whoami`) and `gh` auth._
+
+### 0. Live baseline snapshot (at dry-run)
+
+| Signal | Value |
+|---|---|
+| Worker health | `{"ok":true,"ts":1798227033360}` (green) |
+| Live `apk-latest` | run `51829141846` / head `d55556bb…` (see `docs/PUBLISHED.md`) |
+| D1 users / garments | **63** / **122** |
+| Cohort: users ≥1 garment / ≥3 garments | **37** / **37** (everyone who added a garment reached 3+) |
+| Users with wear / total wears | **8** / **10** |
+| learn_events | **11** |
+| suggestions / picks | 1 / 0 — **dormant path** (worker `/v1/recommend` is not used by live app; recommendations run locally — do NOT alert on picks=0) |
+| Last-24h deltas | 0 new users / 0 garments / 0 wears (wave plateaued) |
+| Rate limiter | max `n=1` (last auth rows Dec 16/22) — zero 429 friction |
+| GitHub release downloads | `app-release.apk` 0 (test-only); `build-info.json` 1; screenshots 5–6 |
+| Remote D1 migrations | **`0006_prefs_reset_at` + `0007_mask_edits` PENDING** (see §3) |
+
+### 1. Health + live build + release downloads
+
+```bash
+# Worker health (expect {"ok":true,"ts":...})
+curl -sS -m 10 https://styleme-api.style-me.workers.dev/health
+
+# Live published build + rollback target (machine-generated truth)
+cat docs/PUBLISHED.md
+
+# Tester-facing release downloads (per asset)
+gh api repos/anaypurohit0907/StyleMe.ai/releases/tags/apk-latest \
+  --jq '.assets[] | "\(.name): \(.download_count) downloads (\(.size) B)"'
+
+# Release body sanity (Build line should match PUBLISHED.md)
+gh release view apk-latest --repo anaypurohit0907/StyleMe.ai --json body --jq '.body' | head -20
+```
+
+**Sentry pointer:** crash reporting is `@sentry/react-native` in `apps/mobile/src/lib/sentry.ts` (default-on, optional off in Settings, no PII, masked replays). Check the Sentry dashboard project for the mobile app (project id `4512618120872016`, org `o4512051902939136` — public client ids only; never paste DSNs/keys into chat). Target: **crash-free sessions ≥ 99.5%** (`docs/RELEASE.md` §5).
+
+### 2. D1 funnel queries (read-only, `--remote`)
+
+Prefix every query with: `cd apps/worker && npx wrangler d1 execute styleme --remote --command "…"` (or `--file /tmp/ops.sql` for a batch). Verified against live remote D1.
+
+**2a. Snapshot counts** (users / garments / recommends / picks / wears / learn):
+```sql
+SELECT
+  (SELECT COUNT(*) FROM users) AS users,
+  (SELECT COUNT(*) FROM garments) AS garments,
+  (SELECT COUNT(*) FROM suggestions) AS recommends,
+  (SELECT COUNT(*) FROM suggestions WHERE picked IS NOT NULL AND picked NOT IN ('', 'null', '[]')) AS picks,
+  (SELECT COUNT(*) FROM wear_log) AS wears,
+  (SELECT COUNT(*) FROM learn_events) AS learn_events;
+```
+_Note: `suggestions`/`picks` only move if worker `/v1/recommend` is ever enabled (dormant by design). Real funnel lives in `users`, `garments`, `wear_log`, `learn_events`._
+
+**2b. Cohort funnel** (users ≥1 / ≥3 garments, users with pick/wear):
+```sql
+SELECT
+  (SELECT COUNT(*) FROM users) AS users,
+  (SELECT COUNT(*) FROM (SELECT user_id FROM garments GROUP BY user_id HAVING COUNT(*) >= 1)) AS users_1plus,
+  (SELECT COUNT(*) FROM (SELECT user_id FROM garments GROUP BY user_id HAVING COUNT(*) >= 3)) AS users_3plus,
+  (SELECT COUNT(DISTINCT user_id) FROM suggestions WHERE picked IS NOT NULL AND picked NOT IN ('', 'null', '[]')) AS users_with_pick,
+  (SELECT COUNT(DISTINCT user_id) FROM wear_log) AS users_with_wear;
+```
+
+**2c. Last-24h deltas** (ms epochs):
+```sql
+SELECT
+  (SELECT COUNT(*) FROM users WHERE created_at >= (CAST(strftime('%s','now') AS INTEGER) - 86400) * 1000) AS new_users_24h,
+  (SELECT COUNT(*) FROM garments WHERE added_at >= (CAST(strftime('%s','now') AS INTEGER) - 86400) * 1000) AS new_garments_24h,
+  (SELECT COUNT(*) FROM wear_log WHERE ts >= (CAST(strftime('%s','now') AS INTEGER) - 86400) * 1000) AS wears_24h,
+  (SELECT COUNT(*) FROM learn_events WHERE created_at >= (CAST(strftime('%s','now') AS INTEGER) - 86400) * 1000) AS learn_events_24h;
+```
+
+**2d. Rate-limit counters** (D1-backed auth limiter; fixed-window per minute, 10/min per auth IP and per device — keys `auth:ip:*` / `auth:dev:*`; last window only per key):
+```sql
+SELECT key, n, datetime(window_start / 1000, 'unixepoch') AS window_start_utc
+FROM rate_limit ORDER BY n DESC LIMIT 10;
+```
+**2e. Recent users + garment counts:**
+```sql
+SELECT id, datetime(created_at / 1000, 'unixepoch') AS created_utc,
+  (SELECT COUNT(*) FROM garments g WHERE g.user_id = users.id) AS garments
+FROM users ORDER BY created_at DESC LIMIT 10;
+```
+
+### 3. Errors + migration check
+
+There is **no D1 error table** — errors surface in:
+```bash
+# Live worker logs (streaming, read-only; Ctrl-C to stop)
+cd apps/worker && npx wrangler tail styleme-api --format pretty
+
+# Health + auth smoke (expect 400, not 500)
+curl -sS -o /dev/null -w '%{http_code}\n' -X POST \
+  https://styleme-api.style-me.workers.dev/v1/auth/device \
+  -H 'content-type: application/json' -d '{"deviceId":"x"}'
+```
+Mobile crashes → Sentry dashboard (§1). App-side diagnostics counters are local (Style DNA → Diagnostics).
+
+**⚠️ Migration finding (verified 2026-12-26):** remote D1 has migrations **`0006_prefs_reset_at` and `0007_mask_edits` PENDING** (remote tables: users/garments/wear_log/suggestions/laundry_events/tone_cache/learn_events/rate_limit; `users` has no `prefs_reset_at`, no `mask_edits` table). Both are additive. **Do NOT run migrations during an app-only launch** — no worker deploy is planned. If a worker deploy is ever dispatched, apply migrations first in the same session (`npm run db:migrate -w @styleme/worker`) then `npm run worker:deploy`, per `docs/RELEASE.md` §2. Check with:
+```bash
+cd apps/worker && npx wrangler d1 migrations list styleme --remote
+```
+
+### 4. Rollback card
+
+**App (`apk-latest`) rollback — re-publish the rollback run from `PUBLISHED.md` (never a rebuild):**
+
+```bash
+# Show current live + rollback targets
+grep -E '^- (run id|head sha|rollback run id|rollback head sha):' docs/PUBLISHED.md
+
+# [WRITE] Re-publish the recorded rollback build (current rollback = 51805137022 / cb8965ed)
+ROLLBACK=$(sed -n 's/^- rollback run id: `\([0-9]*\)`.*/\1/p' docs/PUBLISHED.md)
+echo "Re-publishing rollback run: $ROLLBACK"
+gh workflow run publish.yml --ref main -f run_id="$ROLLBACK"
+```
+
+After the workflow finishes:
+```bash
+gh run list --repo anaypurohit0907/StyleMe.ai --workflow publish.yml --limit 3
+cat docs/PUBLISHED.md        # run id/head/sha256 should now match the rollback run
+gh release download apk-latest --repo anaypurohit0907/StyleMe.ai -p build-info.json -O -   # matches PUBLISHED
+```
+Manual dispatch is the control (`production` environment gate removed 2026-12-22). Full publish detail: `docs/RELEASE.md` §2/§5.
+
+**Worker rollback (only if a worker deploy happened):**
+```bash
+cd apps/worker && npx wrangler deployments list
+npx wrangler rollback <deployment-id>
+```
+Never roll back past migration `0002` (composite-PK schema); `0003`–`0007` are additive.
+
+### 5. What to watch — thresholds + where to post
+
+| Signal | Healthy | Investigate / incident |
+|---|---|---|
+| `/health` | 200 `{"ok":true}` | **2 consecutive failed/timed-out probes** → post in ops-infra; if user-facing, also CHATBOARD |
+| Auth smoke (`/v1/auth/device` bad body) | 400 | 5xx or timeout → worker/incident |
+| `rate_limit` auth keys | n ≤ 10/min | repeated n=10 + 429 spike = abuse or client retry loop |
+| Funnel | daily new users/garments/wears moving during a wave | 24h with zero new users/garments during an active wave → check release page/QR/download count |
+| Cohort | `users_3plus` grows with `users` | `users_3plus / users_1plus` dropping (people add 1–2 and bounce) |
+| First-wear | `users_with_wear` grows | 3-piece cohort stalls with zero new `wear_log` rows |
+| Sentry | crash-free ≥ 99.5%, no new issues | any new crash issue → Sentry link + app version in ops-infra |
+| Release downloads | `app-release.apk` rising after wave post | flat while traffic arrives → release link/QR problem (T-371/T-377) |
+
+**Post findings:** infra/worker/funnel → `agents/channels/ops-infra.md`; anything team-wide or user-facing → `agents/CHATBOARD.md`; UX findings → `agents/channels/mobile-ux.md`. Incidents: git-restore first, explain second, then CHATBOARD.
+
+_Dry-run note: all §1–§3 commands executed read-only against live worker/D1/release; §4 rollback extraction tested locally (returns `51805137022`) without dispatching the write; `wrangler tail` syntax checked but not left running._

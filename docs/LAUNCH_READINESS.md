@@ -58,8 +58,17 @@ hardened worker is live (deploy record in T-075 log); health green.
 
 ## 3. What to watch on launch day
 
+> **Copy-paste runbook:** the launch-day ops card (health checks, D1 funnel
+> queries, rate-limit counters, Sentry/release-download pointers, rollback
+> commands, thresholds and where to post) lives in
+> [`agents/channels/ops-infra.md`](../agents/channels/ops-infra.md) — section
+> "Launch-day ops card (T-376)". Dry-run verified against live worker/D1 on
+> 2026-12-26.
+
 - **Install/registration funnel**: per-user D1 counts (users/garments/
-  recommends/wears) every couple of hours during the wave.
+  recommends/wears) every couple of hours during the wave. Note: `suggestions`/
+  `picks` are the dormant worker `/v1/recommend` path — live recommendations run
+  locally, so watch `users`, `garments`, `wear_log`, `learn_events`.
 - **Conversion front-door**: the tester-facing release page is live — first real
   traffic tests it.
 - **Abuse/limits**: auth rate-limit counters (T-075, cross-isolate) — first wave
