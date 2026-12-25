@@ -8,12 +8,14 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 
 ### 🧑‍💻 New contributor / curious engineer
 1. [`../README.md`](../README.md) — pitch, architecture diagram, quickstart, repo map, metrics snapshot
-2. [`MOBILE.md`](MOBILE.md) — mobile app deep dive (Expo Router, SQLite, capture/confirm flow, themes, vision pipeline)
-3. [`WORKER.md`](WORKER.md) — Cloudflare Worker API deep dive (Hono routes, D1 schema, auth, migrations)
-4. [`ENGINE.md`](ENGINE.md) — recommendation engine deep dive (pipeline, weights, rule families, tests)
-5. [`VISION.md`](VISION.md) — every shipped model: job, I/O contract, size, metrics, training data
-6. [`FLYWHEEL.md`](FLYWHEEL.md) — datasets, labeling, retraining, user-correction loop
-7. [`../ml/README.md`](../ml/README.md) — Colab notebooks 00–04 and how to run the ML pipeline
+2. [`HOW_IT_WORKS.md`](HOW_IT_WORKS.md) — A-to-Z plain-English explainer of the whole app (journey, internals, flywheel, release, FAQ)
+3. [`ARCHITECTURE.md`](ARCHITECTURE.md) — full system architecture with Mermaid diagrams + sequence flows
+4. [`MOBILE.md`](MOBILE.md) — mobile app deep dive (Expo Router, SQLite, capture/confirm flow, themes, vision pipeline)
+5. [`WORKER.md`](WORKER.md) — Cloudflare Worker API deep dive (Hono routes, D1 schema, auth, migrations)
+6. [`ENGINE.md`](ENGINE.md) — recommendation engine deep dive (pipeline, weights, rule families, tests)
+7. [`VISION.md`](VISION.md) — every shipped model: job, I/O contract, size, metrics, training data
+8. [`FLYWHEEL.md`](FLYWHEEL.md) — datasets, labeling, retraining, user-correction loop
+9. [`../ml/README.md`](../ml/README.md) — Colab notebooks 00–04 and how to run the ML pipeline
 
 ### 📱 Tester / release operator
 1. [`TESTING.md`](TESTING.md) — install the APK, device test passes, scan-log legend
@@ -47,11 +49,12 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 ### Core technical references
 | Doc | Audience | What it covers | Status |
 |---|---|---|---|
+| [`HOW_IT_WORKS.md`](HOW_IT_WORKS.md) | Everyone / curious readers | A-to-Z plain-English explainer: philosophy, full journey, internals table, rule families, flywheel + convergence table, release process, FAQ | Current (T-364) |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Contributors | Full system architecture: 8 Mermaid diagrams (system context, mobile internals, worker/API + D1 schema, engine rules, vision/ML pipeline, build/release + add-garment/get-outfit sequences), component table | Current (T-363) |
 | [`MOBILE.md`](MOBILE.md) | Contributors | Expo SDK 58 / RN 0.88 app: route map, SQLite ER, vision pipeline, capture/confirm, themes, build notes | Current (verified against `apps/mobile`, 2026-12-26) |
 | [`WORKER.md`](WORKER.md) | Contributors | Cloudflare Worker: Hono routes, D1 schema + 7 migrations, JWT device auth, R2-disabled-by-design, deploy flow | Current (verified against `apps/worker`, 2026-12-26) |
 | [`ENGINE.md`](ENGINE.md) | Contributors / quality | Recommendation pipeline, default weights, rule families with real thresholds, testing + convergence table, file map | Current (T-366) |
 
-> Companion deep dives `ARCHITECTURE.md` (T-363) and `HOW_IT_WORKS.md` (T-364) are landing in the same docs wave; add rows here once they merge.
 | [`VISION.md`](VISION.md) | Contributors / ML | Every shipped model: job, I/O, size, metrics, training data, on-device runtime | Current — canonical model reference |
 | [`FLYWHEEL.md`](FLYWHEEL.md) | Contributors / ML | Datasets → auto-labeling → audited crops → retraining → shipped models → user corrections | Current |
 | [`DATASET_EVAL.md`](DATASET_EVAL.md) | ML / quality | Tracked slot benchmark numbers on DeepFashion2 / Fashion Product / Fashionpedia | Current — canonical report |
