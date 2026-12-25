@@ -366,5 +366,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-349 | F-W1 pool 18° venue ceiling (rows 1,40,41,42,67) | done | Yves | high | 2026-12-25 15:05 UTC |
 | T-350 | F-W2 warm-rain sandals any temp + knit/jacket over shorts 24° (rows 35,56,57,82,90) | in-progress | Wren | high | 2026-12-25 14:30 UTC |
 | T-351 | F-W3 stay-home 10° tailored wool coat + leather sneakers indoors (rows 11,12,13) | review | Marlow | high | 2026-12-25 14:38 UTC |
-| T-352 | F-W4 least-bad pink+green clash gate 3rd occurrence (row 88) | in-progress | Rei | high | 2026-12-25 14:30 UTC |
+| T-352 | F-W4 least-bad pink+green clash gate 3rd occurrence (row 88) | done | Rei | high | 2026-12-25 14:30 UTC |
 | T-353 | F-W5 festival 16° rain vibe/formality clash borderline (row 5) | review | Yves | high | 2026-12-25 15:20 UTC |
