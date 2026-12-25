@@ -69,7 +69,7 @@ describe("T-325 F-T4 least-bad loud-pair weight bump", () => {
     expect(loud).toBeGreaterThan(ok + 3.0);
   });
 
-  it("sparse photoshoot pink+green still returns a least-bad outfit with the clash named", () => {
+  it("T-351: sparse photoshoot pink+green is hard-banned in least-bad pass (never emitted)", () => {
     const res = recommend({
       userId: "t325-sparse",
       wardrobe: pinkGreen,
@@ -82,9 +82,7 @@ describe("T-325 F-T4 least-bad loud-pair weight bump", () => {
       prefs: emptyPreference(),
       topK: 3,
     });
-    expect(res.outfits.length).toBeGreaterThan(0);
-    expect(res.meta.leastBadFallback).toBe(true);
-    expect(res.outfits[0]!.reasons.some((r) => /loud complementary clash for photoshoot/i.test(r.text))).toBe(true);
+    expect(res.outfits.length).toBe(0);
   });
 
   it("hot errands still uses the existing 3.5 note once (no double penalty)", () => {

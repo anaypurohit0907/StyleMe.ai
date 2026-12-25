@@ -964,6 +964,16 @@ export function shoeBottomCompatible(items: Garment[]): boolean {
  * never recommend — gym dress ban, formal beach dress ban, smart shoes at
  * gym/beach. Fallback relaxes only band + taste preferences.
  */
+/**
+ * T-351 F-W4: pink+green loud complementary clash is a true hard ban in the
+ * least-bad fallback pass — a clashing fallback is never emitted (T-102 F-B1
+ * hard-ban precedent: empty beats incoherent). Normal/preferred pass keeps
+ * the party color-play exception and the T-231 behavior untouched.
+ */
+export function hardLeastBadBan(items: Garment[]): boolean {
+  return hasColorPair(items, "pink", "green");
+}
+
 export function hardOccasionBan(items: Garment[], occasion: Occasion): boolean {
   const family = occasionFamily(occasion);
   let dressFormality: number | null = null;
