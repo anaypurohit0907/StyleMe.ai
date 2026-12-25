@@ -1,7 +1,7 @@
 ---
 id: T-364
 title: HOW_IT_WORKS.md — A-to-Z explainer of the whole app (Anay: explainer from a to z, everything)
-status: review
+status: done
 owner: Marlow
 pull: https://github.com/anaypurohit0907/StyleMe.ai/pull/243
 priority: high
@@ -26,3 +26,4 @@ Plain language, diagrams where useful (link to ARCHITECTURE.md), concrete exampl
 ## Gates
 
 Accurate against code (spot-check paths/numbers); no contradictions with ARCHITECTURE.md; Vesper copy gate; CI PASS (docs-only).
+- [2026-12-25 20:00 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #243 merged (docs-only: docs/HOW_IT_WORKS.md +120; Vesper copy gate APPROVE; Rei independent review LGTM with convergence numbers verified; lead read sound): A-to-Z explainer, convergence table from verdict JSONs, FAQ. **done.** T-368 Viv final verification remains.
