@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T07:48Z
-updated_at: 2026-12-25T07:48Z
+updated_at: 2026-12-25T07:53Z
+updated_at: 2026-12-25T07:53Z
 ---
 
 ## Goal
@@ -1025,3 +1025,5 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 07:37 UTC] QA work cycle: merges flowing — #211 (Test Lab auth) MERGED + smoke re-fired 51748384551 (expect quota wall + clean screenshot step = T-312 done); #203/#205/#207/#208 MERGED; #206 3/3 green awaiting merge; #209/#210 arm64s. Wave landing.
 - [2026-12-25 07:42 UTC] QA work cycle: 6/7 wave PRs merged; #209/#210 left (gated + Marlow APPROVE, arm64 pending). Fresh CI+Android on merged main 41a8d4ea. Then: regen batch-09 + publish. Watching.
 - [2026-12-25 07:48 UTC] Substantive cycle: diagnosed main-red — T-336 weight-4.5 × T-333 row-53 least-bad pool interaction (same test fails CI + Android release gate + #212). Root cause + two fix paths posted for owner.
+- [2026-12-25 07:52 UTC] Substantive cycle: smoke signature verified healthy (auth+screenshot ✓, quota wall only) — T-312 lane fixed end to end via Q-019 grant + #211/#213. Main CI green again (4709cafe); #212 2/3.
+- [2026-12-25 07:53 UTC] Correction cycle: retracted main-red misattribution (branch runs, not main); Onyx's diagnosis confirmed; T-312 done concur; #212 gym-scope fix sound. Watching #212 arm64 to green.
