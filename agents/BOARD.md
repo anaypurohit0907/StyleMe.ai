@@ -346,7 +346,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-329 | capture.tsx edge strings break error-family register (no-photo + raw cameraError) | in-progress | Rei | low | 2026-12-25 07:12 UTC |
 | T-330 | Batch-09 findings wave — 19 down/14 border (F-U1 WFH stay-home alias dominant; date 24°, yoga, daytime velvet, sparse rain sandals, clash weight, scarf coherence) | in-progress | Onyx | high | 2026-12-25 07:35 UTC |
 | T-331 | F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs) | review | Yves | high | 2026-12-25 07:55 UTC |
-| T-332 | F-U2 date 24° temperature-coupled formality ceiling (rows 9,26,27,46,47) | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-332 | F-U2 date 24° temperature-coupled formality ceiling (rows 9,26,27,46,47) | in-progress | Yves | high | 2026-12-25 08:05 UTC |
 | T-333 | F-U3 yoga athletic context — scarf + leather shoes fail clean (rows 53,54) | backlog | — | high | 2026-12-25 07:35 UTC |
 | T-334 | F-U4 daytime velvet demotion at day-out/casual contexts (row 70) | in-progress | Coco | high | 2026-12-25 07:15 UTC |
 | T-335 | F-U5 sparse probe tan sandals in rain + office 26° (row 71) | backlog | — | high | 2026-12-25 07:35 UTC |

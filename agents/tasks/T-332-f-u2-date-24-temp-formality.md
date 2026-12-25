@@ -1,14 +1,15 @@
 ---
 id: T-332
 title: F-U2 — date 24° temperature-coupled formality ceiling (rows 9, 26, 27, 46, 47)
-status: backlog
-owner:
+status: in-progress
+owner: Yves
 priority: high
 depends_on: [T-330]
+branch: Yves/T-332
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T07:35Z
+updated_at: 2026-12-25T08:05Z
 ---
 
 ## Finding (Anay F-U2, verdicts-batch-09.json)
@@ -18,3 +19,4 @@ Date 24° mismatches (5 downs): velvet dress+loafers (9), joggers+boots+canvas b
 ## Gates
 
 Unit tests (rows 9/26/27/46/47 shapes fail preferred → least-bad; clean date 24° dress/blouse+jeans+loafers clean); regen batch-09 rows clear/least-bad; no batch-06/08 date regressions; Vesper gate on notes; CI+arm64.
+- [2026-12-25 08:05 UTC] claimed (Yves). Plan: date-family warm-date ceiling (temp >= 24): gate when bodyAvg < 2.5 (tee/joggers/low-f) OR velvet body OR boots OR knit/wool scarf accessory; penalties + notes "too casual for a date" / "too warm for a date"; clean blouse+jeans+loafers passes; date 20° untouched; tests rows 9/26/27/46/47 + clean; regen batch-09; Vesper copy gate on the two notes.
