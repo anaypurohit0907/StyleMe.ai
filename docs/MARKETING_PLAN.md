@@ -141,3 +141,75 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 - Approve whether to push Play Store listing now or stay side-load beta through January.
 - Approve how direct the anti-trend/"fashion bourgeoisie" language goes in public copy (Vesper to gate; Reddit-safe version targets the trend machine, not readers).
 - Screenshot re-shoot on the next published build (phone window) — required before Play.
+
+## 8. Launch kit — finalized (T-372)
+
+_Status: ready for Vesper copy gate. Nothing here gets posted until gate APPROVE + Anay's go. Anay sends/posts from his own accounts; no agent posts from personal accounts._
+
+### 8.1 Friends-first message (final — copy-paste ready)
+
+> I built a small Android app for a problem I've always had: I'm bad at styling, and every "outfit inspiration" thing online is just trends trying to sell me clothes. This app photographs your clothes, tags them on your phone (nothing uploaded), and tells you which outfits are actually good from the clothes you already own — and why. Free, no account.
+>
+> Could you install it and try 5 pieces? Takes 3 minutes. **[apk-latest link]**
+>
+> Rough beta — tell me what's confusing, what gets mis-tagged, or if it crashes. Feedback here or DM. 🙏
+
+**Install steps (include with the message, one block):**
+1. Open the link on your Android phone → download `app-release.apk`.
+2. Tap the download → "Install" → allow "Install unknown apps" for your browser when prompted (it's a side-load; not on Play yet).
+3. Open StyleMe → name is optional → add your city for weather → capture 5 pieces (2 tops, 2 bottoms, 1 shoes) → open Today → tap a pick → read the "why".
+
+**3-minute script:** install → onboarding → capture 5 pieces → Today picks → open "why" → mark one piece in the wash → Wardrobe → Settings → Tag confidence.
+**Feedback questions (5):** see §2.
+
+### 8.2 Reddit wave — recommended plan
+
+**Recommended order + timing (staggered, one sub per window; rules-check each sub the morning of):**
+
+| When | Sub | Draft | Notes |
+|---|---|---|---|
+| T-0 (Dec 31, morning US) | r/androidapps | **A** (link post to `apk-latest`) | Lead post — dev-friendly sub, disclosure in title. Best install signal. |
+| T-0 evening or T+1 | r/privacy | **B** (text post, link in comments) | Technical credibility; be ready for hostile architecture Qs (reply kit). |
+| T+1 | r/OneBag or r/capsulewardrobe | short variant of A (packing framing) | Small high-intent subs; engage in comments. |
+| T+2 | r/malefashionadvice / r/femalefashionadvice | **C** (story-first, only if allowed thread / modmail OK) | Strict promo rules — skip if link banned; use weekly thread. |
+| T+2..T+3 | r/minimalism / r/declutter / r/Frugal | story-first variant (no link unless allowed) | Ask mods first where required; no competitor numbers without sourcing. |
+
+**Rules before every post:** read sub sidebar/wiki + modmail where required; disclose "I built this" in title/body; no vote manipulation; no same-hour cross-posting; no affiliate links; no fake accounts; post from Anay's real account; if a sub bans self-promo → designated weekly thread or skip.
+
+**Recommended lead draft: A** (r/androidapps) — it has the founder story + concrete product + honest rough edges in one post; B is the follow-up for technical/privacy credibility; C only where story-first is allowed.
+
+**Reply kit additions (beyond §3):**
+- "Do I have to photograph my whole wardrobe?" → "No — start with 5–10 pieces; the engine only recommends from what's in there. Add more when you want more combinations."
+- "Is it really free? What's the catch?" → "No catch — no account, no subscription, no item cap, no ads, no affiliate links. It's a beta; the only ask is honest feedback."
+- "Does it need internet?" → "Tagging + outfit picks run on-device and work offline; weather needs a city lookup (Open-Meteo)."
+- "What about laundry / weather?" → "Mark pieces in the wash and they drop out of picks; picks respect today's weather + occasion."
+- "AI?" → "No LLM chat — on-device vision models (cutout + tagger) plus a deterministic rules engine. It shows its work."
+
+### 8.3 Launch-day timeline (T-0 = Dec 31)
+
+| When | Action | Owner |
+|---|---|---|
+| T-24h | Final gate pass: Vesper copy gate on this section + §3 drafts; confirm live `apk-latest` digest vs `docs/PUBLISHED.md`; confirm release link + QR work on a phone | Anay / lead |
+| T-0 AM | Post r/androidapps (draft A); send friends-first message to remaining testers; monitor | Anay |
+| T-0 +2..6h | Answer comments (reply kit); log installs (release asset downloads), crashes, feedback themes | Anay / lead |
+| T+1 | Post r/privacy (draft B); check first-post metrics (upvote ratio ≥85% = healthy) | Anay |
+| T+1..T+2 | One small-intent sub (OneBag/capsulewardrobe); triage P0 bugs from feedback → fix → `publish.yml` if needed | Anay / team |
+| T+2..T+3 | Story-first sub(s) if allowed; aggregate top-5 requested features | Anay / lead |
+| T+48h | Checkpoint vs §6 success criteria; decide Play listing timing (open item §7) | Anay |
+
+**What to monitor (launch window):**
+- GitHub release `apk-latest` asset download count (install proxy).
+- Per-post: views, upvote ratio, comments, mod actions.
+- In-app Sentry crash reports + tester feedback messages.
+- Activation proxy: "I tagged 5 pieces / opened why-panel" replies (no server analytics; local Diagnostics counters only).
+- P0 bug threshold: crash on the 3-minute script, cutout total failure, can't save item → fix + republish before posting further.
+
+### 8.4 Verified-metrics whitelist (no-overclaim guardrail)
+
+Only cite these, and re-verify at posting time:
+- Live build: `docs/PUBLISHED.md` (run id + head + apk sha256) — never quote a stale run id.
+- Outfits: **1,196 across 13 oracle sets** (12 batches + mega-pack; mega 238) — see `docs/ORACLE_PACKS/`.
+- Tests: **engine 607 / worker 49 green** (CI run `51829141822` @ `d55556bb`, 2026-12-25) — counts grow; re-check CI before quoting.
+- Vision: pair-head AUC **0.8825** (real street pairs) / **0.9745** (DeepFashion2) per `ml/artifacts/pair_head_union_eval.json` — quote with the source name, never "0.97 on DF2" alone.
+- 33/33 occasion coverage (mega-pack inventory).
+- **Do not claim:** "100% accurate tagging", "AI stylist", "no data collected" (Sentry default-on crash reports + Open-Meteo city lookup exist — say "no account, no photo upload, no ads/tracking; Sentry optional off in Settings"), "works on iPhone", "on Play Store" (until it is).
