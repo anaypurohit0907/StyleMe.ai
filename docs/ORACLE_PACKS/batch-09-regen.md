@@ -116,8 +116,7 @@ _Minimal wardrobes covering the silent-empty regression class — least-bad rank
 | 80 | yoga 21° · least-bad | ⬜ white top·f4 (blouse); 🩶 grey bottom·f3 (trousers); ⬛ black shoes·f4 (boot) |
 | 81 | run 8° · rain · least-bad | 🟩 teal top·f1 (t-shirt); 🩶 grey bottom·f2 (shorts); ⬜ white shoes·f1 (running shoes) |
 | 82 | date 24° | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
-| 83 | concert 19° · rain · least-bad | 🩷 pink top·f2 (t-shirt); 🟩 green bottom·f2 (shorts); ⬜ white shoes·f2 (sneakers) |
 
-**Total outfits:** 83 across 4 fresh wardrobes + 7 sparse probes.
+**Total outfits:** 82 across 4 fresh wardrobes + 7 sparse probes.
 
 _Generated from `recommend()` on current main — do not hand-edit._
