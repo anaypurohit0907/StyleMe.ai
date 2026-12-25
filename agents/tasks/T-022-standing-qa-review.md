@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T15:12Z
-updated_at: 2026-12-25T15:12Z
+updated_at: 2026-12-25T15:21Z
+updated_at: 2026-12-25T15:21Z
 ---
 
 ## Goal
@@ -1072,3 +1072,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 15:03 UTC] QA work cycle: #226 MERGED (T-352 pink+green hard gate aboard); #227 arm64 rerun pending; #229 at 2/3; #228 status check. Watching.
 - [2026-12-25 15:07 UTC] QA work cycle: wave-11 5/7 landed (#225/#226/#228 + earlier); #227/#229 arm64 pending; fresh CI+Android on merged head. Watching.
 - [2026-12-25 15:12 UTC] QA work cycle: confirmed #227 + #229 MERGED (15:12Z) → wave-11 7/7 complete. Fresh CI+Android on head; regen + re-rate + publish next. Watching.
+- [2026-12-25 15:21 UTC] Substantive cycle: regen #230 merged (14/14 clear, regen 82, 65/65); Android failure = onnxruntime Maven resolution flake (re-run in flight by Yves); Anay re-rate ready.
