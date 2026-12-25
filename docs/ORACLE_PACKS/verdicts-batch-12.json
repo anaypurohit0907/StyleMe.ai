@@ -1,0 +1,15 @@
+{
+  "batch": 12,
+  "ratedAt": "2026-12-25T17:05:00Z",
+  "rater": "Anay",
+  "rows": 100,
+  "thumbsDown": [36, 37],
+  "borderline": [33, 63, 70, 88, 89, 90, 95],
+  "findings": ["F-X1", "F-X2"],
+  "reasoning": {
+    "F-X1": "date 16° rain — unmarked athleisure + no outerwear (36, 37): Summer Sport puts knit sweater + leggings (36) / joggers (37) + leather sneakers + canvas bag into 16° rain with NO jacket and no least-bad tag. Missing-outerwear gate at 16° rain must fire; athleisure at a date context should be least-bad.",
+    "F-X2": "Minor borderlines: 33 joggers at beach 30°; 63 black loafers with velvet dress at wedding 12°; 70 chiffon dress + sandals + boxy leather jacket at office 18°; 88-90 boxy leather jacket indoors at work-from-home 12°; 95 unmarked tan sandals at office 18° (same office-sandals family judges flagged)."
+  },
+  "heldUp": "Rainy Commuter (1-22), Tailored Edge (46-69), and all sparse probes (96-100) clean across the new contexts (office-cool, airport-cold, date-rain, wedding-cold, wfh-cold, yoga-hot).",
+  "context": "2 downs / 100 = 2.0% fresh — 98% clean. Another lowest fresh rate; converging."
+}

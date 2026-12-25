@@ -1,0 +1,16 @@
+{
+  "batch": "mega-pack",
+  "ratedAt": "2026-12-25T17:05:00Z",
+  "rater": "Anay",
+  "rows": 238,
+  "thumbsDown": [36, 39, 40, 51, 52, 70, 109],
+  "borderline": [3, 4, 31, 38, 72, 80, 84, 85, 92, 93, 99, 119, 120, 124, 141, 143, 153, 169, 170, 192, 196, 197, 198],
+  "findings": ["F-Y1", "F-Y2", "F-Y3"],
+  "reasoning": {
+    "F-Y1": "Mega Pastel — white heels at 8° & bright/light outfit at funeral 12° (36, 39, 40, 51, 52): 36 funeral 12° unmarked blue linen dress + white heels + cream jacket (too light/summery for a cold funeral); 39/40 coffee 8° and 51/52 airport 8° tank top / tee + jeans + white heels in 8° weather. Fix: white heels banned at cold temps (<=10°); funeral 12° light/summery unmarked outfit needs least-bad/fail — funeral cold formality + light-fabric/dress gate.",
+    "F-Y2": "Mega Active — unmarked date 24° (70): grey knit sweater + black shorts + tan sandals + canvas bag should be tagged · least-bad. Least-bad tagging gap: mixed-season sweater+shorts at date 24° should be least-bad.",
+    "F-Y3": "Mega Coastal — rainy-day 10° rain with no outerwear (109): cream knit sweater + pink cotton skirt + brown boot + hat with no jacket at 10° rain. Same milder missing-outerwear pattern in borderlines 92, 99, 119, 120, 141, 153."
+  },
+  "heldUp": "All 8 sparse probes (231-238) properly least-bad and coherent — zero pink+green clashes anywhere in 238 rows. Mega Workwear (1-26), Mega Evening (110-132), Mega Street (133-166), Mega Winter (167-191), Mega Boho (192-230) have 0 thumbs-down.",
+  "context": "7 downs / 238 = 2.9% across ALL 33 occasion keys — 97.1% clean. The certification run is near-clean; all 7 are narrow cold-weather/funeral/least-bad-tag gaps."
+}

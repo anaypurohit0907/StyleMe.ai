@@ -361,13 +361,18 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-344 | T-341 no-coat penalty fires in normal pass for rainy 5–9° (gate dry-only) — scope leastBad/!isRaining (Viv note) | done | Yves | low | 2026-12-25 10:40 UTC |
 | T-345 | Post-wave-10 regen — superseded by Yves PR #223 (filed same minute); independently verified by Coco | done | Coco | high | 2026-12-25 10:35 UTC |
 | T-346 | Batch-11 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | done | Coco | high | 2026-12-25 14:25 UTC |
-| T-347 | MEGA-PACK — 200+ outfits all archetypes × all contexts × all dimensions (trigger MET: regen 0 down) | review | Coco | high | 2026-12-25 16:10 UTC |
+| T-347 | MEGA-PACK — 200+ outfits all archetypes × all contexts × all dimensions (trigger MET: regen 0 down) | done | Coco | high | 2026-12-25 17:05 UTC |
 | T-348 | Batch-11 findings wave — F-W1 pool ceiling, F-W2 warm-rain sandals+knit/shorts, F-W3 stay-home outerwear, F-W4 clash gate 3rd, F-W5 festival vibe | done | Onyx | high | 2026-12-25 14:30 UTC |
 | T-349 | F-W1 pool 18° venue ceiling (rows 1,40,41,42,67) | done | Yves | high | 2026-12-25 15:05 UTC |
 | T-350 | F-W2 warm-rain sandals any temp + knit/jacket over shorts 24° (rows 35,56,57,82,90) | done | Wren | high | 2026-12-25 14:30 UTC |
 | T-351 | F-W3 stay-home 10° tailored wool coat + leather sneakers indoors (rows 11,12,13) | done | Marlow | high | 2026-12-25 14:38 UTC |
 | T-352 | F-W4 least-bad pink+green clash gate 3rd occurrence (row 88) | done | Rei | high | 2026-12-25 14:30 UTC |
 | T-353 | F-W5 festival 16° rain vibe/formality clash borderline (row 5) | done | Yves | high | 2026-12-25 15:20 UTC |
-| T-354 | Batch-12 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | review | Coco | high | 2026-12-25 16:10 UTC |
+| T-354 | Batch-12 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | done | Coco | high | 2026-12-25 17:05 UTC |
 
 | T-355 | README oracle claim stale — "300+ outfits across five batches" → 1,100+ across twelve + mega-pack | done | Vesper | low | 2026-12-25 16:55 UTC |
+| T-356 | F-X1 date 16° rain — unmarked athleisure + no outerwear (batch-12 rows 36,37) | backlog | — | high | 2026-12-25 17:05 UTC |
+| T-357 | F-X2 batch-12 minor borderlines — beach joggers, wedding loafers+velvet, office sandals/chiffon, WFH leather jacket | backlog | — | low | 2026-12-25 17:05 UTC |
+| T-358 | F-Y1 Mega Pastel — white heels at 8° (39,40,51,52) + light/summery outfit at funeral 12° (36) | backlog | — | high | 2026-12-25 17:05 UTC |
+| T-359 | F-Y2 Mega Active — unmarked date 24° sweater+shorts+sandals (row 70) should be least-bad | backlog | — | medium | 2026-12-25 17:05 UTC |
+| T-360 | F-Y3 Mega Coastal — rainy-day 10° rain no outerwear (109) + borderlines 92,99,119,120,141,153 | backlog | — | high | 2026-12-25 17:05 UTC |
