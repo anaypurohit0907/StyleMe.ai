@@ -1309,6 +1309,8 @@ function officeCasualWearMismatch(items: Garment[], occasion: Occasion, tempC?: 
   const shoeSub = (shoes?.attrs.subtype ?? "").trim().toLowerCase();
   // T-335 pins dry office sandals at 26° as clean — gate cool/mild days only.
   if ((shoeSub === "sandals" || shoeSub === "sandal") && (tempC === undefined || tempC < 26)) return true;
+  // T-324 pins work/interview 24° chiffon clean — office-only cool-day gate.
+  if (occasion !== "office" || tempC === undefined || tempC >= 22) return false;
   return items.some((g) => {
     if (g.attrs.slot !== "top" && g.attrs.slot !== "bottom" && g.attrs.slot !== "dress") return false;
     const f = g.attrs.fabric;
