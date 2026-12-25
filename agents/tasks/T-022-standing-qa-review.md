@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T16:03Z
-updated_at: 2026-12-25T16:03Z
+updated_at: 2026-12-25T16:08Z
+updated_at: 2026-12-25T16:08Z
 ---
 
 ## Goal
@@ -1082,3 +1082,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 15:53 UTC] Substantive cycle: batch-11-regen certified 0 down (wave-11 14→0); MEGA-PACK T-347 fired; #231 batch-12 (100 rows) integrity-verified + reviewed merge-ready.
 - [2026-12-25 15:59 UTC] Substantive cycle: MEGA-PACK #232 merged; integrity verified 238 rows / 33-33 occasions / 92 least-bad / blind. batch-12 on main verified 100 rows. Awaiting judges + Anay rates.
 - [2026-12-25 16:03 UTC] Substantive cycle: mega-pack T-352 regression check — 0 pink+green rows across 238; judges 2/4; awaiting Anay rates. Watching.
+- [2026-12-25 16:08 UTC] Substantive cycle: judge prep — batch-12 3/4 (≥2 consensus 35/37/70/95), mega 3/4 (12 rows ≥2-j/238). Awaiting 4th + Anay.
