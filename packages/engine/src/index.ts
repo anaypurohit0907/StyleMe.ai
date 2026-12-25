@@ -31,6 +31,7 @@ import {
   occasionCompatible,
   accessoryOccasionAllowed,
   hardOccasionBan,
+  hardLeastBadBan,
   tasteCompatible,
   type EngineWeights,
   type RuleCtx,
@@ -224,6 +225,9 @@ export function recommend(input: RecommendInput): RecommendResult {
       // T-102 F-B1: true impossibilities stay hard even in the least-bad
       // fallback (gym/beach dress bans, smart shoes at gym/beach).
       if (hardOccasionBan(items, rc.context.occasion)) continue;
+      // T-351 F-W4: pink+green loud complementary clash is hard-banned in the
+      // least-bad pass (never emit a clashing fallback; normal pass untouched).
+      if ((relaxOccasion || relaxTaste) && hardLeastBadBan(items)) continue;
       // T-097 sparse-wardrobe fix: if the occasion-band gate rejected every
       // candidate, retry without it so a sparse wardrobe gets its least-bad
       // option ranked down with honest reasons instead of a silent empty screen.

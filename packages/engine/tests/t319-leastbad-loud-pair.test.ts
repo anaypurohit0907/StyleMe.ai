@@ -55,7 +55,7 @@ describe("T-319 least-bad loud complementary demotion (F-S4)", () => {
     expect(occasionTastePenalty(pinkGreen, "travel", 15).penalty).toBe(0);
   });
 
-  it("sparse 3-piece travel pink+green still returns a least-bad outfit with the clash named", () => {
+  it("T-351: sparse 3-piece travel pink+green is hard-banned in least-bad pass (never emitted)", () => {
     const res = recommend({
       userId: "t319-sparse",
       wardrobe: pinkGreen,
@@ -68,9 +68,7 @@ describe("T-319 least-bad loud complementary demotion (F-S4)", () => {
       prefs: emptyPreference(),
       topK: 3,
     });
-    expect(res.outfits.length).toBeGreaterThan(0);
-    expect(res.meta.leastBadFallback).toBe(true);
-    expect(res.outfits[0]!.reasons.some((r) => /loud complementary clash for travel/i.test(r.text))).toBe(true);
+    expect(res.outfits.length).toBe(0);
   });
 
   it("coherent sparse travel fallback is unaffected (no loud-pair penalty)", () => {
@@ -100,7 +98,7 @@ describe("T-319 least-bad loud complementary demotion (F-S4)", () => {
     expect(party.penalty).toBe(0);
   });
 
-  it("least-bad ranking prefers coherent colors over the loud pair when both fall back", () => {
+  it("least-bad pass drops pink+green pair while keeping coherent alternatives", () => {
     // All-f4 errands wardrobe: preferred pool empty (formality), so both
     // candidates reach least-bad; the loud pair must rank below the coherent.
     const loudF4 = [
@@ -126,11 +124,9 @@ describe("T-319 least-bad loud complementary demotion (F-S4)", () => {
       topK: 5,
     });
     expect(res.meta.leastBadFallback).toBe(true);
-    expect(res.outfits.length).toBeGreaterThan(1);
-    const idxLoud = res.outfits.findIndex((o) => o.garmentIds.includes("lt"));
-    const idxCoherent = res.outfits.findIndex((o) => o.garmentIds.includes("ct"));
-    expect(idxLoud).toBeGreaterThanOrEqual(0);
-    expect(idxCoherent).toBeGreaterThanOrEqual(0);
-    expect(idxCoherent).toBeLessThan(idxLoud);
+    expect(res.outfits.length).toBeGreaterThan(0);
+    // T-351: no emitted outfit may pair the pink top with the green bottom.
+    expect(res.outfits.some((o) => o.garmentIds.includes("lt") && o.garmentIds.includes("lb"))).toBe(false);
+    expect(res.outfits.some((o) => o.garmentIds.includes("ct") && o.garmentIds.includes("cb"))).toBe(true);
   });
 });

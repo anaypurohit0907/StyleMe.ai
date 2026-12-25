@@ -72,7 +72,7 @@ describe("T-336 F-U6 concert least-bad loud-pair demotion", () => {
     expect(loud).toBeGreaterThan(ok + 4.0);
   });
 
-  it("sparse concert pink+green still returns a least-bad outfit with the clash named", () => {
+  it("T-351: sparse concert pink+green is hard-banned in least-bad pass (never emitted)", () => {
     const res = recommend({
       userId: "t336-sparse",
       wardrobe: concertPinkGreen,
@@ -85,9 +85,7 @@ describe("T-336 F-U6 concert least-bad loud-pair demotion", () => {
       prefs: emptyPreference(),
       topK: 3,
     });
-    expect(res.outfits.length).toBeGreaterThan(0);
-    expect(res.meta.leastBadFallback).toBe(true);
-    expect(res.outfits[0]!.reasons.some((r) => /loud complementary clash for concert/i.test(r.text))).toBe(true);
+    expect(res.outfits.length).toBe(0);
   });
 
   it("travel/photoshoot least-bad loud pairs keep their clash note at the stronger weight", () => {

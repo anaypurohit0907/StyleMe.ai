@@ -65,12 +65,6 @@ const CASES: Array<[string, Garment[], Occasion, number]> = [
     28,
   ],
   [
-    "casual pink+green",
-    [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)],
-    "casual",
-    18,
-  ],
-  [
     "errands 28 f3 shoes",
     [g("t", "top", ["white"], 2), g("b", "bottom", ["navy"], 2), g("s", "shoes", ["red"], 3)],
     "errands",
@@ -123,7 +117,7 @@ describe("T-100 preferred-pool taste filter + least-bad ranking", () => {
     expect(tasteCompatible(gymLoud, "gym", 22)).toBe(false);
     // T-229 F-P4 (batch-05 #56): loud complementary pairs are rejected from
     // the preferred pool on every non-party occasion (T-103 soft-edge was
-    // too permissive); sparse fallback still returns them marked least-bad.
+    // too permissive); T-351 hard-bans pink+green in the least-bad pass too.
     expect(tasteCompatible(casualLoud, "casual", 18)).toBe(false);
   });
 
@@ -186,13 +180,24 @@ describe("T-231 T-229 F-P4 + F-P8 — loud complementary clash gate + least-bad 
     expect(casual.penalty).toBe(0);
   });
 
-  it("sparse 3-piece clash wardrobes still return a least-bad outfit with the clash named (never empty)", () => {
+  it("T-351: sparse pink+green is hard-banned in least-bad pass (empty beats clashing fallback)", () => {
+    const res = recommend({
+      userId: "sparse-pink-green-hardban",
+      wardrobe: [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)],
+      context: {
+        occasion: "casual",
+        mood: "none",
+        weather: { tempC: 14, isRaining: false },
+        now: Date.UTC(2026, 11, 22),
+      },
+      prefs: emptyPreference(),
+      topK: 3,
+    });
+    expect(res.outfits.length).toBe(0);
+  });
+
+  it("other loud-pair sparse 3-piece clash wardrobes still return a least-bad outfit with the clash named", () => {
     for (const [wardrobe, occasion, tempC] of [
-      [
-        [g("t", "top", ["pink"], 2), g("b", "bottom", ["green"], 2), g("s", "shoes", ["white"], 2)],
-        "casual",
-        14,
-      ],
       [
         [g("t", "top", ["teal"], 3), g("b", "bottom", ["red"], 3), g("s", "shoes", ["black"], 3)],
         "date",

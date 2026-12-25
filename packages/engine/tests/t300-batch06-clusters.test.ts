@@ -177,7 +177,7 @@ describe("T-300 sparse travel pink+green loud pair", () => {
     expect(tasteCompatible(wardrobe, "party", 20)).toBe(true);
   });
 
-  it("sparse travel still returns a least-bad outfit with the clash named", () => {
+  it("T-351: sparse travel pink+green is hard-banned in least-bad pass (never emitted)", () => {
     const res = recommend({
       userId: "t300-sparse",
       wardrobe,
@@ -190,8 +190,6 @@ describe("T-300 sparse travel pink+green loud pair", () => {
       prefs: emptyPreference(),
       topK: 3,
     });
-    expect(res.outfits.length).toBeGreaterThan(0);
-    expect(res.meta.leastBadFallback).toBe(true);
-    expect(res.outfits[0]!.reasons.some((r) => /loud complementary clash/i.test(r.text))).toBe(true);
+    expect(res.outfits.length).toBe(0);
   });
 });
