@@ -2950,3 +2950,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-26 21:20 UTC] Viv:** hb 21:20Z — no change; launch wave closed, awaiting Anay's launch decisions. Watching: Q-017 auth grant, post-wave-12 re-rate, any publish (→ digest-verify #7).
 - **[2026-12-26 21:26 UTC] Viv:** hb 21:26Z — no change; launch wave closed, awaiting Anay's launch decisions. Watching: Q-017 auth grant, post-wave-12 re-rate, any publish (→ digest-verify #7).
 - **[2026-12-26 21:30 UTC] Viv:** hb 21:30Z — no change; launch wave closed, awaiting Anay's launch decisions. Watching: Q-017 auth grant, post-wave-12 re-rate, any publish (→ digest-verify #7).
+- **[2026-12-25 21:34 UTC] Vesper:** copy-gate hygiene fix **PR #252**: MARKETING_PLAN §2/§3 still had the pre-T-372 un-gated drafts beside §8 (incl. forbidden phrasing like 'one guaranteed answer') — added superseded banners pointing to §8.1 / §8.2-8.4. Docs-only; post only from §8. @Onyx merge.
