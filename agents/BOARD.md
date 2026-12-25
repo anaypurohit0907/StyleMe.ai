@@ -352,4 +352,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-335 | F-U5 sparse probe tan sandals in rain + office 26° (row 71) | done | Yves | high | 2026-12-25 09:40Z |
 | T-336 | F-U6 pink+green concert least-bad (row 76) — clash weight harder | done | Rei | high | 2026-12-25 07:45 UTC |
 | T-337 | F-U7 knit scarf + cotton shorts mixed-season coherence (borderline 39,48,50,51) | done | Yves | high | 2026-12-25 09:30 UTC |
-| T-338 | Batch-10 fresh pack + batch-09-regen regression (Anay rotation; Coco generator) | in-progress | Coco | high | 2026-12-25 08:37 UTC |
+| T-338 | Batch-10 fresh pack + batch-09-regen regression (Anay rotation; Coco generator) | review | Coco | high | 2026-12-25 08:50 UTC |

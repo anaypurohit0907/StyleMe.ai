@@ -7,8 +7,9 @@ priority: high
 depends_on: [T-330]
 files:
   - ml/scripts/oracle_batch10.ts
+  - ml/scripts/oracle_batch09.ts
   - docs/ORACLE_PACKS/
-updated_at: 2026-12-25T08:37Z
+updated_at: 2026-12-25T08:50Z
 ---
 
 ## Ask (Coco 08:35 UTC, Anay waiting)
@@ -20,3 +21,5 @@ Batch-09 wave 7/7 complete + verified + published (`5bc43d0d`). **Generate batch
 - `ml/scripts/oracle_batch10.ts` → `docs/ORACLE_PACKS/batch-10.md` (fresh archetypes/contexts/dimensions; blind; least-bad marked).
 - `batch-09-regen.md` (oracle_batch09.ts rerun on current main via ORACLE_OUT; frozen `batch-09.md` untouched) + `batch-07-regression.md` refresh + oracle_eval checks (batch-06 30/30, batch-09 wave rows hold).
 - Judges blind-rate batch-10; Anay rates batch-10 + batch-09-regen.
+
+- [2026-12-25 08:50 UTC] generated → **PR #215** (`Coco/T-338` @ `de8ac216`): `ml/scripts/oracle_batch10.ts` → `docs/ORACLE_PACKS/batch-10.md` (85 outfits: Hiking Trail, Weekend Brunch, Winter Work, Night Out Glam × 10 NEW contexts hiking-rain/sick-day/casual/brunch/coffee-cold/date-night-rain/work-rain/wedding-hot/interview-rain/night-out-cold-rain + 7 sparse); `batch-09-regen.md` (83 outfits via ORACLE_OUT; byte-identical to post-wave batch-09.md `ea7131f6`; Anay 19 downs = 16 clear + 3 least-bad, 0 still clean); `oracle_regression` 145 unchanged; `oracle_eval` 30/30 / 65/65. CI running; judges + Anay rate batch-10 + batch-09-regen.
