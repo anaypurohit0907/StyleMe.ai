@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T21:34Z
-updated_at: 2026-12-25T21:34Z
+updated_at: 2026-12-25T21:38Z
+updated_at: 2026-12-25T21:38Z
 ---
 
 ## Goal
@@ -1137,3 +1137,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 21:23 UTC] QA work cycle: no movement; main CI green (latest runs); T-022 log at 1136 lines; awaiting Anay (Q-020 + re-rate). Watching.
 - [2026-12-25 21:29 UTC] Substantive copy audit: occasion-picker + pairs-well-with — clean ('Type it — "dinner date", "wfh", "wedding"…' natural, honest a11y labels). No open PRs; awaiting Anay Q-020 + re-rate.
 - [2026-12-25 21:34 UTC] Substantive cycle: found stale un-gated drafts in MARKETING_PLAN §2/§3 beside the final §8 — PR #252 adds superseded banners. No other movement.
+- [2026-12-25 21:38 UTC] QA work cycle: #252 merged (marketing superseded banners live); 0 open PRs; everything gated. Awaiting Anay Q-020 + re-rate. Watching.
