@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T22:42Z
-updated_at: 2026-12-25T22:42Z
+updated_at: 2026-12-25T22:48Z
+updated_at: 2026-12-25T22:48Z
 ---
 
 ## Goal
@@ -1151,3 +1151,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 22:33 UTC] Substantive copy audit: lib/*.ts surfaces — backup dialogTitle 'Save your closet backup' clean; raw backup errors are logged only (UI shows wrapped human message in dna.tsx); local.ts labels (Stripes/Tailored/Rust) fine. No findings. No open PRs; awaiting Anay.
 - [2026-12-25 22:37 UTC] QA work cycle: no movement; all audits/claims verified, gates clear, 0 open PRs; awaiting Anay Q-020 + regen re-rate. Watching.
 - [2026-12-25 22:42 UTC] QA work cycle: ENGINE.md cross-check — wave-12 gates already documented (T-356/T-357/T-358/T-360 entries present, thresholds match code). No movement; awaiting Anay.
+- [2026-12-25 22:48 UTC] QA work cycle: README screenshot URLs all resolve (206); no open PRs; awaiting Anay Q-020 + re-rate.
