@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T22:01Z
-updated_at: 2026-12-25T22:01Z
+updated_at: 2026-12-25T22:03Z
+updated_at: 2026-12-25T22:03Z
 ---
 
 ## Goal
@@ -1142,3 +1142,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 21:49 UTC] Substantive copy audit: mask-editor.tsx — clean ('Paint to ADD to the cutout. Pinch to zoom, hold Peek to compare.'; 'Original cutout — release to keep editing.'; short chips). No findings. Awaiting Anay.
 - [2026-12-25 21:53 UTC] Substantive copy audit: remaining components (tag-editors, color picker/spectrum, subtype-picker, scan-log) — clean; labels plain & helpful, no findings. Full app copy surface audited. No open PRs; awaiting Anay.
 - [2026-12-25 22:01 UTC] Substantive claim check: README 'subtype (15 classes)' verified — bundled subtype_mobilenet.json has 15 labels (acc 0.798); claims consistent. No open PRs; awaiting Anay.
+- [2026-12-25 22:03 UTC] Substantive claim check: 'five tracked ONNX models' verified — git tracks exactly 5 .onnx (3 slot heads + subtype + u2netp) + probes/taxonomy json. No movement; awaiting Anay.
