@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T09:12Z
-updated_at: 2026-12-25T09:12Z
+updated_at: 2026-12-25T09:17Z
+updated_at: 2026-12-25T09:17Z
 ---
 
 ## Goal
@@ -1043,3 +1043,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 09:02 UTC] QA work cycle: 3/4 batch-10 judges in; convergence posted — down-rate 39%→11%→25%→4.7% fresh / 1.2% regression; only 3 narrow fixes proposed (F-V1..V3). Engine nearly there. Marlow pending; synthesis next.
 - [2026-12-25 09:07 UTC] Substantive cycle: batch-10 synthesis posted — Anay's 4 downs = 2 families (casual-23°, coffee-8°), zero unanimous judge downs first-ever, regen zero failures. Wave-10 = two fixes + cultural call.
 - [2026-12-25 09:12 UTC] Substantive cycle: wave-10 PRs gated — #218 'white is for the bride' APPROVE (exactly what a stylish friend says); #217 'a sweater with shorts mixes seasons' APPROVE (family match); #216 zero-copy. All three 2/3 green. Awaiting #341 (Coco) + lead merges.
+- [2026-12-25 09:17 UTC] Substantive cycle: #219 failure diagnosed — T-229's stale ≤4° boundary test vs Coco's intended 5-9° extension (Anay's rows-73/74 verdict supersedes batch-06 band); fix = update the old test, not re-scope. Note 'no coat for the cold' gated APPROVE. #216/217/218 2/3 green awaiting merges.
