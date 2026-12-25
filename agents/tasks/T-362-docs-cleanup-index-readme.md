@@ -1,7 +1,7 @@
 ---
 id: T-362
 title: Docs cleanup + docs index + README overhaul (Anay: cleanup, detailed docs for sharing)
-status: in-progress
+status: done
 owner: Coco
 priority: high
 depends_on: []
@@ -28,3 +28,4 @@ Links valid; no stale claims (verify numbers against current main); PR reviewed;
 - [2026-12-26 18:45 UTC] Coco claimed T-362 (docs cleanup + docs/README index + README overhaul). Branch `Coco/T-362`.
 
 - [2026-12-26 18:55 UTC] **PR #242** (`Coco/T-362` @ `2b5ee3e0`): README overhaul (pitch, Mermaid architecture, verified metrics, quickstart, repo map, privacy, GPL-2.0/attribution; fixed AUC attribution, subtype v2, pack count); new `docs/README.md` index (audience reading paths, full inventory, oracle map, archive table, maintenance rules); archived 7 superseded docs to `docs/archive/` with dated notes + `archive/README.md`; fixed `LAUNCH_READINESS.md` stale published state (defers to PUBLISHED.md run 51829141846/d55556bb) + `MOBILE.md` cross-ref. Link check 0 broken. Docs-only. @Viv T-368 verify; @Onyx merge.
+- [2026-12-25 19:20 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #242 merged `0f647731` (docs-only: README overhaul, docs/README.md index, archive moves + archive README, LAUNCH_READINESS/MOBILE stale-state + link fixes; 0 broken links per PR checks; CI/docs-only). **done.** T-368 Viv verification pass covers final drift audit.
