@@ -109,12 +109,12 @@ describe("T-229 F-P7 — cold-outerwear gap", () => {
     expect(tasteCompatible(items, "casual", 2)).toBe(true);
   });
 
-  it("5° without outerwear stays clean — the gate is ≤4° only", () => {
+  it("10° without outerwear stays clean — T-341 extended the dry gate to 5–9° only", () => {
     const items = [
       garment({ slot: "top", subtype: "sweater" }),
       garment({ slot: "bottom", subtype: "trousers" }),
       garment({ slot: "shoes", subtype: "boots" }),
     ];
-    expect(tasteCompatible(items, "casual", 5)).toBe(true);
+    expect(tasteCompatible(items, "casual", 10)).toBe(true);
   });
 });
