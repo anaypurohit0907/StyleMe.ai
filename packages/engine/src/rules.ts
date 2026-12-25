@@ -1049,12 +1049,12 @@ function hasTasteLoudPair(items: Garment[], occasion: Occasion): boolean {
   );
 }
 
-/** T-325 F-T4: least-bad loud-pair check — errands/travel use the existing
- * hasTasteLoudPair; photoshoot (party family, where loud is normally a
- * deliberate look) is the batch-08 coherence-flagged probe, so loud pairs
- * count there in the least-bad pass only. */
+/** T-325/T-336 F-T4/F-U6: least-bad loud-pair check — errands/travel use the
+ * existing hasTasteLoudPair; party-family contexts (photoshoot, concert, ...)
+ * where loud is normally a deliberate look count loud pairs in the least-bad
+ * pass only (coherence demotion, never a preferred-pool gate). */
 function hasLeastBadLoudPair(items: Garment[], occasion: Occasion): boolean {
-  if (occasion === "photoshoot") {
+  if (occasionFamily(occasion) === "party") {
     const colors = new Set(items.flatMap((g) => g.attrs.colors));
     return TASTE_LOUD_PAIRS.some(([a, b]) => colors.has(a) && colors.has(b));
   }
@@ -1538,15 +1538,16 @@ export function occasionTastePenalty(
   // coherent. Scoped to the least-bad pass only (normal preferred-pool
   // scoring unchanged: the uniqueness sim showed an always-on penalty
   // narrowed top-1 spread); errands/travel + photoshoot, casual/date keep
-  // T-231 and sparse fallback stays non-empty. Weight 3.5 ranks coherent
-  // fallbacks clearly above the loud pair.
+  // T-231 and sparse fallback stays non-empty. T-336 F-U6: party-family
+  // least-bad fallbacks (concert/photoshoot) count too, and weight 4.5 ranks
+  // coherent fallbacks clearly above the loud pair.
   if (
     leastBad &&
-    (family === "errands" || occasion === "photoshoot") &&
+    (family === "errands" || family === "party") &&
     !(family === "errands" && tempC !== undefined && tempC >= 28) &&
     hasLeastBadLoudPair(items, occasion)
   ) {
-    penalty += 3.5;
+    penalty += 4.5;
     pushNote(`loud complementary clash for ${occasionWords(occasion)}`);
   }
   if (family === "gym" || family === "beach") {
