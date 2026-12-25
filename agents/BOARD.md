@@ -363,7 +363,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-346 | Batch-11 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | done | Coco | high | 2026-12-25 14:25 UTC |
 | T-347 | MEGA-PACK — 200+ outfits all archetypes × all contexts × all dimensions (trigger batch-11 ≤2% clean) | backlog | — | high | 2026-12-25 10:30 UTC |
 | T-348 | Batch-11 findings wave — F-W1 pool ceiling, F-W2 warm-rain sandals+knit/shorts, F-W3 stay-home outerwear, F-W4 clash gate 3rd, F-W5 festival vibe | in-progress | Onyx | high | 2026-12-25 14:30 UTC |
-| T-349 | F-W1 pool 18° venue ceiling (rows 1,40,41,42,67) | review | Yves | high | 2026-12-25 15:05 UTC |
+| T-349 | F-W1 pool 18° venue ceiling (rows 1,40,41,42,67) | done | Yves | high | 2026-12-25 15:05 UTC |
 | T-350 | F-W2 warm-rain sandals any temp + knit/jacket over shorts 24° (rows 35,56,57,82,90) | in-progress | Wren | high | 2026-12-25 14:30 UTC |
 | T-351 | F-W3 stay-home 10° tailored wool coat + leather sneakers indoors (rows 11,12,13) | in-progress | Marlow | high | 2026-12-25 14:38 UTC |
 | T-352 | F-W4 least-bad pink+green clash gate 3rd occurrence (row 88) | in-progress | Rei | high | 2026-12-25 14:30 UTC |
