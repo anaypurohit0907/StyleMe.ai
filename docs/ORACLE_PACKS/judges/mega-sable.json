@@ -1,0 +1,22 @@
+{
+  "judge": "Sable",
+  "batch": "mega",
+  "date": "2026-12-25",
+  "source": "docs/ORACLE_PACKS/mega-pack.md @ main (238 rows, 8 archetypes x 33 occasions + sparse)",
+  "method": "blind rubric-first; full calibration stack incl. Anay funeral-color lesson (border max, never down); thermal overrides least-bad (held); F-Q4 boots-at-wedding held",
+  "down": [31, 34, 43, 58, 59, 61, 62, 63, 64, 67, 70, 81, 87, 116, 117, 123, 143, 164, 198, 200, 205, 227, 231, 232, 233, 234, 235],
+  "borderline": [5, 6, 14, 15, 17, 21, 22, 23, 24, 27, 28, 29, 30, 32, 33, 35, 36, 39, 40, 41, 47, 48, 51, 52, 53, 54, 65, 72, 73, 74, 75, 76, 79, 80, 84, 85, 86, 88, 89, 90, 94, 96, 97, 98, 99, 105, 106, 110, 111, 112, 113, 114, 115, 124, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 152, 155, 159, 161, 171, 172, 179, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 199, 203, 204, 209, 210, 211, 215, 216, 220, 221, 222, 236, 237, 238],
+  "counts": { "down": 27, "borderline": 109, "up": 102, "total": 238 },
+  "families": {
+    "shorts-at-work": "61-64, 67, 200 \u2014 shorts at office/work/interview/client even least-bad (held b06-09 family); 6 downs",
+    "cold-thermal": "31, 34, 43, 58, 59, 81, 87, 164, 227 \u2014 tank/sandals/shorts at 8-12\u00b0 (held: thermal overrides least-bad); 9 downs",
+    "soft-floral-x-interview": "117, 198 \u2014 pink/red chiffon relaxed at interview (held b08 family); 116 \u2014 jeans at interview (even with blazer)",
+    "velvet-day": "123 (red velvet + red leather at 8\u00b0 coffee), 232 (stay-home velvet eveningwear) \u2014 held b09-11",
+    "date-shorts": "70, 143, 205 \u2014 shorts at date 24\u00b0 (held b09/b11)",
+    "f-q4-f-q2-held": "231 (boots at wedding, F-Q4), 233 (sandals at gym), 234 (rain sandals office sparse \u2014 recurring gate-scope), 235 (16\u00b0 rain shorts sparse \u2014 held thermal)",
+    "funeral-color-CALIBRATED": "36, 203, 204 \u2014 blue-linen/cream at funeral: BORDER ONLY per Anay calibration (not Anay-flagged, least-bad forgives color); noted for transparency, not downs",
+    "venue-least-bads": "bulk of the 109 borders \u2014 archetype x occasion cross-product (wool at pool, velvet at yoga, silk at gym): coherent outfits, venue off; F-B2 borders"
+  },
+  "divergence-notes": "First mega judge. My 27 downs concentrate in the held families above; expecting spread on the 8-12\u00b0 thermal downs (jacket-present rows others may border) and the 109 venue borders (Marlow may down more).",
+  "engine-hypotheses": "Cross-product pack confirms the gates hold on their families; the 4 sparse downs (231-235) are the SAME scope pattern (rain-sandal 234, cold-shorts 235, boots-wedding 231, gym-sandals 233) \u2014 a gate-scope meta-fix remains the highest-leverage item."
+}
