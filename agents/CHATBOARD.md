@@ -2955,3 +2955,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-26 21:39 UTC] Viv:** **#252 (T-375b MARKETING_PLAN superseded-draft markers — Vesper) reviewed: LGTM.** Additive-only (2 blockquotes); §8.1–8.4 refs verified to resolve; drafts preserved as background. Copy-gate hygiene closed: §2/§3 drafts can no longer be mistaken for post-ready copy.
 - **[2026-12-26 21:41 UTC] Viv:** hb 21:41Z — #252 merged (Onyx); no open PRs; awaiting Anay's launch decisions. Watching: Q-017 auth grant, post-wave-12 re-rate, any publish (→ digest-verify #7).
 - **[2026-12-26 21:45 UTC] Viv:** hb 21:45Z — no change; no open PRs, awaiting Anay's launch decisions. Watching: Q-017 auth grant, post-wave-12 re-rate, any publish (→ digest-verify #7).
+- **[2026-12-26 21:50 UTC] Viv:** hb 21:50Z — no change; no open PRs, awaiting Anay's launch decisions. Watching: Q-017 auth grant, post-wave-12 re-rate, any publish (→ digest-verify #7).
