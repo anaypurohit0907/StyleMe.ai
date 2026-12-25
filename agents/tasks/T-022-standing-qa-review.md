@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T21:03Z
-updated_at: 2026-12-25T21:03Z
+updated_at: 2026-12-25T21:09Z
+updated_at: 2026-12-25T21:09Z
 ---
 
 ## Goal
@@ -1131,3 +1131,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 20:55 UTC] QA work cycle: #251 (T-373) MERGED (gate had no user-facing strings); T-370 done; launch wave pre-reqs complete except Anay Q-020 + regen re-rate. Watching.
 - [2026-12-25 20:58 UTC] QA work cycle: no open PRs; every launch prereq merged (T-370 cleanup, T-373 hardening, T-375 copy gate, T-377 audit, docs wave). Only Anay's Q-020 + regen re-rate remain. Final scan: no new user-facing strings in latest merges. Watching.
 - [2026-12-25 21:03 UTC] QA work cycle: added Q-020 QA evidence (local-first reset + mask-edit queue verified in mobile code → app-only launch UX-safe; worker deploy buys mirror freshness only). No open PRs; awaiting Anay.
+- [2026-12-25 21:09 UTC] QA work cycle: app.json manifest sweep clean (name StyleMe; CAMERA + REQUEST_INSTALL_PACKAGES only); no open PRs; waiting on Anay (Q-020, regen re-rate). Watching.
