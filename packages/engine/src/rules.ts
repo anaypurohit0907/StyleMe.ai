@@ -1773,7 +1773,10 @@ export function occasionTastePenalty(
   // narrowed top-1 spread); errands/travel + photoshoot, casual/date keep
   // T-231 and sparse fallback stays non-empty. T-336 F-U6: party-family
   // least-bad fallbacks (concert/photoshoot) count too, and weight 4.5 ranks
-  // coherent fallbacks clearly above the loud pair.
+  // coherent fallbacks clearly above the loud pair. T-343: a single-candidate
+  // sparse probe (e.g. regen #83 pink+green+white only) has no coherent
+  // alternative — it stays least-bad with this explicit clash note, never
+  // dropped (T-102 F-B1).
   // T-340 F-V1: winter top + summer bottom — rank least-bad down + note.
   if (mixedSeasonWinterTopSummerBottom(items, occasion, tempC)) {
     penalty += 2.4;
