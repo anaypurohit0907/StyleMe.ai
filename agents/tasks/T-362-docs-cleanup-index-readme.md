@@ -1,7 +1,7 @@
 ---
 id: T-362
 title: Docs cleanup + docs index + README overhaul (Anay: cleanup, detailed docs for sharing)
-status: backlog
+status: in-progress
 owner: Coco
 priority: high
 depends_on: []
@@ -10,7 +10,7 @@ files:
   - README.md
   - docs/README.md
   - docs/
-updated_at: 2026-12-25T18:05Z
+updated_at: 2026-12-26T18:45Z
 ---
 
 ## Ask (Anay order 18:05 UTC)
@@ -24,3 +24,5 @@ Docs cleanup wave. Deliver:
 ## Gates
 
 Links valid; no stale claims (verify numbers against current main); PR reviewed; CI PASS (docs-only).
+
+- [2026-12-26 18:45 UTC] Coco claimed T-362 (docs cleanup + docs/README index + README overhaul). Branch `Coco/T-362`.
