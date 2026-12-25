@@ -8,12 +8,21 @@ depends_on: [T-346]
 files:
   - ml/scripts/
   - docs/ORACLE_PACKS/
-updated_at: 2026-12-25T10:30Z
+updated_at: 2026-12-25T15:52Z
 ---
 
 ## Trigger
 
 Anay standing order: "keep going until we stop having any issues, then do a full-scale large all-out batch to guarantee we have the best engine in the world." **Trigger: batch-11 verdict ≤2% thumbs-down with no new systemic findings.**
+
+## Trigger status — MET 2026-12-25 15:52 UTC
+
+Anay re-rated the post-wave-11 regen packs: **batch-11-regen 0 thumbs-down / 1 borderline (91 rows)** and **batch-09-regen-v2 0 thumbs-down / 14 borderline (82 rows)**. Zero-fail condition met → MEGA-PACK fires. (Batch-12 fresh T-354 stays in flight as the final fresh check alongside.)
+
+## Design axes (per Vesper coverage inventory, all 33 occasion keys covered by packs 01–11)
+
+- Depth matrix: each occasion × temp bands (cold/cool/mild/warm/hot) × rain/dry × archetype (all 10+ wardrobes incl. batch-11's City Minimal, Tropical Heat, Festival Boho, Cozy Home+Gym)
+- Dimensions: patterns, fits, fabrics (velvet/leather/knit/chiffon/linen), accessories, sparse-probe least-bad coherence, the 5 standing oracle families
 
 ## Deliverable
 
