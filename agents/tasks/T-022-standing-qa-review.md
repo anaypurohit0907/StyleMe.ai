@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T06:52Z
-updated_at: 2026-12-25T06:52Z
+updated_at: 2026-12-25T06:57Z
+updated_at: 2026-12-25T06:57Z
 ---
 
 ## Goal
@@ -1013,3 +1013,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 06:42 UTC] QA work cycle: no movement; queue staged on Anay (batch-09 rate + Q-019). Watching.
 - [2026-12-25 06:47 UTC] QA work cycle: T-328 second verification on record (script re-run JSON-equal; border-rule semantic note matches Sable's convention — consistent with my review). Gates unchanged: Anay's batch-09 rate + Q-019. Watching.
 - [2026-12-25 06:52 UTC] QA work cycle: board sweep — zero unclaimed rows; T-179 verified done (my old finding shipped); all autonomous work complete. Gates: Anay's rate + Q-019. Next cycle: capture-flow copy pass.
+- [2026-12-25 06:57 UTC] Substantive cycle: capture.tsx copy pass done — 2 micro-nits filed as T-329 (pre-gated replacements in task file); rest of flow gate-quality. Awaiting Anay.
