@@ -1,16 +1,18 @@
 ---
 id: T-329
 title: capture.tsx two edge strings break the error-family register — "Capture failed: no photo" + raw cameraError inline
-status: backlog
-owner:
+status: in-progress
+owner: Rei
 priority: low
 depends_on: []
-branch:
+branch: Rei/T-329
 files:
   - apps/mobile/src/app/(tabs)/capture.tsx
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
   - agents/BOARD.md
   - agents/tasks/T-329-capture-edge-strings.md
-updated_at: 2026-12-25T06:57Z
+updated_at: 2026-12-25 07:10 UTC
 ---
 
 ## Finding (Vesper copy pass, 06:57Z)
@@ -33,3 +35,4 @@ you can fix it later." intact; honest partial-state line at L553).
 
 Two string edits, same file. Copy-gate pre-approval: both replacements pass
 read-aloud and match the established family.
+- [2026-12-25 07:10 UTC] claimed (Rei — Vesper pre-gated both replacements; no idle). Apply the two pre-approved strings in `capture.tsx`; verify local grep; CI (mobile lint/typecheck) authoritative.
