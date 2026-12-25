@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T14:20Z
-updated_at: 2026-12-25T14:20Z
+updated_at: 2026-12-25T14:25Z
+updated_at: 2026-12-25T14:25Z
 ---
 
 ## Goal
@@ -1064,3 +1064,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 14:17 UTC] QA work cycle (post-gap 10:52→14:16): resynced clean; zero open PRs; new scheduled 'Heavy suite' full-verification workflow green (51792036945); Sable's batch-11 rating (17d/44b) re-landed after a rebase race — recovery verified. Awaiting 2 more judges + Anay's batch-11 verdict (T-347 trigger). Watching.
 - [2026-12-25 14:17 UTC] QA work cycle: no movement; batch-11 still 2/4 judges, no verdict file; awaiting wren/marlow + Anay. Watching.
 - [2026-12-25 14:20 UTC] Substantive cycle: batch-11 synthesis posted — unanimous 56/88; consensus 14 (funeral-color 10 incl. cultural call; rainy-day/pool knit+shorts CLEAN = T-340 gate gap on 56/82/41; pool-18° jeans row 1). ≤2%% trigger not met → wave-11 first, MEGA-PACK after.
+- [2026-12-25 14:25 UTC] Substantive cycle: BOARD repair — wave-11 duplicate IDs T-348..T-352 (Coco filing vs Onyx processing) canonicalized to lead mapping; 5 dup rows/files removed, zero loss; chatboard note posted. Anay batch-11 verdict = 15.4%% (new contexts), MEGA-PACK not triggered (T-347 backlog), funeral-color gate rejected by Anay (judges over-flagged).
