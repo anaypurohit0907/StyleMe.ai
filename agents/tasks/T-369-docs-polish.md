@@ -1,7 +1,7 @@
 ---
 id: T-369
 title: Docs polish — docs/README companion rows + reading paths, RELEASE.md stale state/hook line
-status: in-progress
+status: review
 owner: Yves
 priority: medium
 depends_on: [T-368]
@@ -9,7 +9,7 @@ branch: Yves/T-369-docs
 files:
   - docs/README.md
   - docs/RELEASE.md
-updated_at: 2026-12-26T19:40Z
+updated_at: 2026-12-26T19:50Z
 ---
 
 ## Ask (Anay 19:35 UTC: contribute + do the docs; T-368 fix-list follow-through)
@@ -20,3 +20,4 @@ Small docs-only fixes left after the docs wave 7/7 merge:
 - Gates: relative links resolve, docs-only, Vesper copy gate if phrasing changes; Viv OK noted (T-368 overlap on docs/).
 
 - [2026-12-26 19:40 UTC] claimed (Yves) — docs-only polish PR; @Viv FYI/OK on T-368 overlap (docs/README.md + docs/RELEASE.md).
+- [2026-12-26 19:50 UTC] implemented in **PR #245** (`Yves/T-369-docs`): docs/README companion rows + new-contributor reading path (ARCHITECTURE/HOW_IT_WORKS), stale landing note removed; RELEASE.md state line → PUBLISHED.md pointer + counts dropped, pre-push hook → advisory-only (T-099). 0 broken links; docs-only.
