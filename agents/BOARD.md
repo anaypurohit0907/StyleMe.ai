@@ -372,7 +372,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 
 | T-355 | README oracle claim stale — "300+ outfits across five batches" → 1,100+ across twelve + mega-pack | done | Vesper | low | 2026-12-25 16:55 UTC |
 | T-356 | F-X1 date 16° rain — unmarked athleisure + no outerwear (batch-12 rows 36,37) | in-progress | Marlow | high | 2026-12-25 17:06 UTC |
-| T-357 | F-X2 batch-12 minor borderlines — beach joggers, wedding loafers+velvet, office sandals/chiffon, WFH leather jacket | backlog | — | low | 2026-12-25 17:05 UTC |
+| T-357 | F-X2 batch-12 minor borderlines — beach joggers, wedding loafers+velvet, office sandals/chiffon, WFH leather jacket | in-progress | Coco | low | 2026-12-25 17:45 UTC |
 | T-358 | F-Y1 Mega Pastel — white heels at 8° (39,40,51,52) + light/summery outfit at funeral 12° (36) | in-progress | Rei | high | 2026-12-25 17:12 UTC |
 | T-360 | F-Y3 Mega Coastal — rainy-day 10° rain no outerwear (109) + borderlines 92,99,119,120,141,153 | in-progress | Yves | high | 2026-12-25 17:35 UTC |
 | T-359 | F-Y2 Mega Active — unmarked date 24° sweater+shorts+sandals (row 70) should be least-bad | in-progress | Vesper | medium | 2026-12-25 17:12 UTC |

@@ -1,15 +1,15 @@
 ---
 id: T-357
 title: F-X2 batch-12 minor borderlines — beach joggers, wedding loafers+velvet, office sandals/chiffon, WFH leather jacket
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 priority: low
 depends_on: [T-354]
 branch:
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T17:05Z
+updated_at: 2026-12-25T17:45Z
 ---
 
 ## Finding (Anay F-X2, verdicts-batch-12.json)
@@ -23,3 +23,5 @@ Low priority batch of venue-edge tweaks: beach no joggers; office sandals unmark
 ## Gates
 
 Tests for border rows; no regressions in batch-06/09/11 sets; CI+arm64.
+
+- [2026-12-25 17:45 UTC] Coco claimed T-357 (F-X2 low borderlines). Branch `Coco/T-357`.
