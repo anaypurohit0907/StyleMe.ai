@@ -66,9 +66,11 @@ describe("T-335 F-U5 office rain sandals", () => {
     expect((office.text.toLowerCase().match(/\brain\b/g) ?? []).length).toBe(1);
   });
 
-  it("hot-rain softness preserved for casual/beach sandals (T-298)", () => {
-    expect(tasteCompatible([casualTee, casualJeans, sandals], "casual", 26, true)).toBe(true);
-    expect(tasteCompatible([casualTee, casualJeans, sandals], "beach", 28, true)).toBe(true);
+  it("T-350 supersedes the hot-rain softness: casual/beach rain sandals now FAIL preferred at any temp (was: T-298/T-335 kept them clean ≥24°); DRY casual/beach sandals stay clean", () => {
+    expect(tasteCompatible([casualTee, casualJeans, sandals], "casual", 26, true)).toBe(false);
+    expect(tasteCompatible([casualTee, casualJeans, sandals], "beach", 28, true)).toBe(false);
+    expect(tasteCompatible([casualTee, casualJeans, sandals], "casual", 26, false)).toBe(true);
+    expect(tasteCompatible([casualTee, casualJeans, sandals], "beach", 28, false)).toBe(true);
   });
 
   it("dry office sandals unaffected; cool-rain office still gated (cold weight)", () => {

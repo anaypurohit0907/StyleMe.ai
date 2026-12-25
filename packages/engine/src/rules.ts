@@ -391,6 +391,23 @@ export function rainShoeMismatch(items: Garment[], isRaining: boolean, tempC?: n
   return Math.min(n * per, 0.7);
 }
 
+/**
+ * T-350 F-W2 (batch-11 rows 35/57/90): open shoes in rain are never a clean
+ * preferred pick — temperature softens the least-bad WEIGHT (rainShoeMismatch
+ * keeps 0.15 hot-rain), not the gate. Anay verdict: rain footwear fires at
+ * any temp; T-298's ≥24° softness let rainy-day 24° sandals stay clean.
+ */
+export function hasOpenRainShoes(items: Garment[], isRaining: boolean): boolean {
+  if (!isRaining) return false;
+  return items.some((g) => {
+    if (g.attrs.slot !== "shoes") return false;
+    const subtype = (g.attrs.subtype ?? "").toLowerCase();
+    return (
+      subtype === "sandals" || subtype === "sandal" || subtype === "heels" || subtype === "heel"
+    );
+  });
+}
+
 // ---------------------------------------------------------------------------
 // 6. Weather fit
 // ---------------------------------------------------------------------------
@@ -1095,13 +1112,15 @@ function mixedSeasonScarf(items: Garment[]): boolean {
 /** T-340 F-V1 (batch-10 rows 6/8): winter top + summer bottom coherence —
  * a confident knit/wool sweater (or sweater subtype) with shorts or a
  * linen/chiffon bottom at a mild casual 20–25° is not a clean pick; cold
- * sweater + trousers stays clean. Casual-scoped + temp-banded for uniqueness. */
+ * sweater + trousers stays clean. Casual-scoped + temp-banded for uniqueness.
+ * T-350 F-W2 (batch-11 rows 56/82): rainy-day joins the scope — knit
+ * sweater over shorts at warm rain escaped the casual-only guard. */
 function mixedSeasonWinterTopSummerBottom(
   items: Garment[],
   occasion: Occasion,
   tempC?: number,
 ): boolean {
-  if (occasion !== "casual") return false;
+  if (occasion !== "casual" && occasion !== "rainy-day") return false;
   if (tempC === undefined || tempC < 20 || tempC >= 26) return false;
   const top = items.find((g) => g.attrs.slot === "top");
   if (!top) return false;
@@ -1473,11 +1492,11 @@ export function tasteCompatible(
   // it honestly (F-B2: coherent winter layers = wardrobe gap, not clean pick).
   if (heatFabricMismatch(items, tempC) > 0) return false;
   if (coldFabricMismatch(items, tempC) > 0) return false;
-  if (rainShoeMismatch(items, isRaining === true, tempC) > 0.3) return false;
-  // T-335 F-U5 (batch-09 row 71): office-family open shoes in rain fail the
-  // preferred pool even in the ≥24° hot-rain band (T-298 softness stays for
-  // casual/beach; dry office sandals untouched).
-  if (family === "office" && isRaining && rainShoeMismatch(items, true, tempC) > 0) return false;
+  // T-350 F-W2: open shoes in rain fail preferred at ANY temperature —
+  // temp-blind gate (rainShoeMismatch keeps the temp-weighted penalty for
+  // least-bad scoring). Supersedes the T-298 ≥24° gate softness and subsumes
+  // the T-335 office-specific line (office tests still hold via this gate).
+  if (hasOpenRainShoes(items, isRaining === true)) return false;
   // T-305 (batch-06 F-Q1): rain × velvet/silk body + canvas sneakers are not
   // clean preferred picks; sparse wardrobes fall back to least-bad honestly.
   if (rainFabricMismatch(items, isRaining) > 0) return false;
