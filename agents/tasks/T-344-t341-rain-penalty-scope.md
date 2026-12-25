@@ -1,16 +1,18 @@
 ---
 id: T-344
 title: T-341 no-coat penalty block fires in normal pass for rainy 5–9° (tasteCompatible gate is dry-only) — scope leastBad && per Viv review
-status: backlog
-owner:
+status: in-progress
+owner: Yves
 priority: low
 depends_on: [T-341]
+branch: Yves/T-344
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T10:05Z
+updated_at: 2026-12-25T10:25Z
 ---
 
 ## Finding (Viv review note on #220, non-blocking)
 
 T-341 added two cold-dry-no-coat blocks: tasteCompatible gate is dry-only (`!isRaining`), but occasionTastePenalty block is not rain-gated — so a rainy 5–9° no-coat outfit receives the +1.6 "no coat for the cold" penalty in the normal pass too (rain has its own cover rule/note). Suggest `leastBad &&` gate (T-337 pattern) or add `!isRaining` to match the gate; tests for rainy 5–9° (rain cover note only, no double cold note). Low priority; no copy change.
+- [2026-12-25 10:25 UTC] claimed (Yves — my T-341 follow-up). Fix: occasionTastePenalty gains optional 5th param isRaining=false (formalityRule passes rc.context.weather.isRaining); T-341 cold note block becomes `leastBad && !isRaining` so rainy 5–9° gets rain cover note only, normal pass untouched; dry least-bad note preserved; tests.
