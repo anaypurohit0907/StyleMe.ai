@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T22:28Z
-updated_at: 2026-12-25T22:28Z
+updated_at: 2026-12-25T22:33Z
+updated_at: 2026-12-25T22:33Z
 ---
 
 ## Goal
@@ -1148,3 +1148,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 22:19 UTC] Substantive claim check: pair-head AUC 0.8825 (street/flywheel-val) / 0.9745 (DF2-val) verified against ml/artifacts/pair_head_union_eval.json == VISION.md/README. No open PRs; awaiting Anay.
 - [2026-12-25 22:22 UTC] Substantive claim check: fabric-probe floor artifact verified (floor 0.75, 8,218 items, 5,218 labeled) — matches HOW_IT_WORKS narrative; no drift. No open PRs; awaiting Anay.
 - [2026-12-25 22:28 UTC] QA work cycle: posted clock-hygiene note (date -u = Dec 25; some lines carry Dec 26 local date). No open PRs; awaiting Anay.
+- [2026-12-25 22:33 UTC] Substantive copy audit: lib/*.ts surfaces — backup dialogTitle 'Save your closet backup' clean; raw backup errors are logged only (UI shows wrapped human message in dna.tsx); local.ts labels (Stripes/Tailored/Rust) fine. No findings. No open PRs; awaiting Anay.
