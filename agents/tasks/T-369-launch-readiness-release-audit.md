@@ -1,0 +1,27 @@
+---
+id: T-369
+title: Launch readiness + release audit — fix RELEASE.md stale state line; verify LAUNCH_READINESS/PUBLISHED/release-page/QR vs live apk-latest; publish/rollback path check
+status: backlog
+owner: Yves
+priority: high
+depends_on: []
+branch:
+files:
+  - docs/RELEASE.md
+  - docs/LAUNCH_READINESS.md
+  - docs/PUBLISHED.md
+  - docs/release-page.md
+updated_at: 2026-12-25T19:30Z
+---
+
+## Ask (Anay: wake everyone — launch week distribution)
+
+Pre-launch (Dec 31) verification of the release surface:
+- Fix RELEASE.md stale state line (Viv T-368 flag: worker `a934ce2f` 2026-11-25 stamp; migration head 0007 still correct) and any other stale facts.
+- Verify consistency chain: `apk-latest` release body == `docs/release-page.md` == `docs/PUBLISHED.md` == build-info.json == LAUNCH_READINESS state line; `apk-qr.png` / release link resolves to the live release.
+- Verify publish + rollback path documented in RELEASE.md is still accurate (manual dispatch, no production gate, rollback = re-publish earlier run id).
+- Produce a concise pre-launch checklist status (what's green / what's Anay's call).
+
+## Gates
+
+Docs-only PR; evidence (run ids, sha256 prefixes) quoted; Onyx review; CI PASS.
