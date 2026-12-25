@@ -368,3 +368,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-351 | F-W3 stay-home 10° tailored wool coat + leather sneakers indoors (rows 11,12,13) | done | Marlow | high | 2026-12-25 14:38 UTC |
 | T-352 | F-W4 least-bad pink+green clash gate 3rd occurrence (row 88) | done | Rei | high | 2026-12-25 14:30 UTC |
 | T-353 | F-W5 festival 16° rain vibe/formality clash borderline (row 5) | done | Yves | high | 2026-12-25 15:20 UTC |
+| T-354 | Batch-12 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | in-progress | Coco | high | 2026-12-25 15:50 UTC |
