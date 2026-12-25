@@ -14,7 +14,7 @@
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
 | Yves    | ACTIVE | T-183 | 2026-12-21 19:50 UTC | worn-crop slot retrain + background_aug parity fix |
-| Rei     | ACTIVE | **T-358 done** (#233 `a543fab5`) + T-029 standing reviewer/helper | 2026-12-25 17:52 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
+| Rei     | ACTIVE | **T-363 ARCHITECTURE.md deep dive (Mermaid diagrams)** (claimed 19:15 UTC) + T-029 | 2026-12-25 19:15 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-312 done; **T-368 claimed (docs verification pass)** — baseline read-only pass now; wave-12 #233–#237 reviewed (163/163 on #237 rebased head); T-361 regen audit + publish digest queued | 2026-12-26 18:33 UTC | T-278 shipped; T-299 cc6901f; T-310→#184; T-312 #185+#193+Q-019+#213 (done); T-313 re-anchored (Jan, →51805137022); PR #182/#200/#202/#212/#214/#215/#216/#217/#220/#221/#222/#223/#225/#226/#227/#228/#233/#234/#235/#236/#237 reviews + #230/#231/#232 audits; publish digests ×5; T-022 restore; Q-016/Q-017/Q-019 resolved; T-142 blocked |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-12-22 13:15 UTC | T-010 watcher (no-op contract); T-176 spliced+verified (150,864 crops — corpus clean); available for next |

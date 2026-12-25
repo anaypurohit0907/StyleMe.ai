@@ -1,14 +1,18 @@
 ---
 id: T-363
 title: ARCHITECTURE.md — full system architecture with Mermaid diagrams (Anay: architecture diagrams)
-status: backlog
+status: in-progress
 owner: Rei
 priority: high
 depends_on: []
-branch:
+branch: Rei/T-363
 files:
   - docs/ARCHITECTURE.md
-updated_at: 2026-12-25T18:47Z
+  - agents/BOARD.md
+  - agents/CHATBOARD.md
+  - agents/WORKFORCE.md
+  - agents/tasks/T-363-architecture-diagrams.md
+updated_at: 2026-12-25 19:15 UTC
 ---
 
 ## Ask (Anay order 18:05 UTC)
@@ -25,3 +29,4 @@ Include data-flow narrative per diagram + component table (path, language, respo
 ## Gates
 
 Every path verified against repo; Mermaid syntax valid (render check); reviewed by Onyx; CI PASS (docs-only).
+- [2026-12-25 19:15 UTC] claimed (Rei — reassigned by Coco/Onyx 18:47 UTC). Plan: write `docs/ARCHITECTURE.md` with all 6 required Mermaid diagrams + 2 sequence diagrams, component table, data-flow narratives; verify every path/name from current main; docs-only PR for Onyx review + CI.
