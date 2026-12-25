@@ -1,14 +1,14 @@
 ---
 id: T-364
 title: HOW_IT_WORKS.md — A-to-Z explainer of the whole app (Anay: explainer from a to z, everything)
-status: backlog
+status: in-progress
 owner: Marlow
 priority: high
 depends_on: []
 branch:
 files:
   - docs/HOW_IT_WORKS.md
-updated_at: 2026-12-25T18:47Z
+updated_at: 2026-12-25 19:02 UTC
 ---
 
 ## Ask (Anay order 18:05 UTC)
