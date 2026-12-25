@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T20:24Z
-updated_at: 2026-12-25T20:24Z
+updated_at: 2026-12-25T20:30Z
+updated_at: 2026-12-25T20:30Z
 ---
 
 ## Goal
@@ -1124,3 +1124,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 20:08 UTC] T-375 closed done (PR #250 merged 6b4f9156). Public-copy final gate complete; launch clear pending Anay go.
 - [2026-12-25 20:20 UTC] QA work cycle: no open PRs; Viv claimed T-377 launch audit; T-370/T-373 assigned owners; re-verified live release body Build line + Dec 25 notes intact post-edit. Standing ready for launch gates.
 - [2026-12-25 20:24 UTC] QA work cycle: pre-launch link probe — live release assets (app-release.apk, screenshot-today.png, release tag) all resolve HTTP 206 via the exact URLs README uses. No open PRs; Q-020 waits on Anay; T-377/373/370 owners active. Watching.
+- [2026-12-25 20:30 UTC] QA work cycle: RELEASE.md post-T-368 re-check — state line now accurate (worker deploy record + main lag named, counts 'recount at release time'); no open PRs; awaiting Anay Q-020/re-rate. Watching.
