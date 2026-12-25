@@ -1,7 +1,7 @@
 ---
 id: T-374
 title: Data safety — full flywheel corpus backup as flywheel-corpus-2 release asset + verify assets
-status: backlog
+status: in-progress
 owner: Wren
 priority: medium
 depends_on: []
@@ -22,3 +22,4 @@ The 3.5 GB local flywheel dir (206,633 crops / 65,831 pairs) is the only complet
 ## Gates
 
 Asset verified (size/sha); docs updated; report on CHATBOARD.
+- [2026-12-25 19:35 UTC] claimed (Wren). Plan verified against local inventory: 3.5GB = fashionpedia-train 2.0G + polyvore 543M (BOTH already in corpus-1, 734,231,856 B, sha cf5eeeb6) + the uncovered complement: combined/ manifests+audit 256M + fashionpedia phase-1 164M + fpi 384M + fw snapshot tgz 170M. corpus-2 = complement archive (~900M compressed, single asset <2GB GitHub cap); corpus-1 + corpus-2 = complete backup. corpus-1/vision-v2 digests verified via API. Ask-before-large-upload honored: uploading the ~900M complement, not a redundant 3.3G monolith.
