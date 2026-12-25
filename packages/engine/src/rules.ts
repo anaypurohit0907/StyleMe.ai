@@ -1320,6 +1320,22 @@ function bootsAtWedding(items: Garment[], occasion: Occasion): boolean {
   return /\bboots?$/.test(sub);
 }
 
+/** T-342 F-V3 (batch-10 row 39): all-white/cream wedding body — bride's
+ * territory. Narrow: only when EVERY body piece is white/cream; mixed
+ * white-top + navy-bottom, white shoes/accessories, and dark/colour wedding
+ * looks stay clean; non-wedding untouched. */
+const BRIDE_WHITE_COLORS: ReadonlySet<ColorName> = new Set<ColorName>(["white", "cream"]);
+function brideWhiteMismatch(items: Garment[], occasion: Occasion): boolean {
+  if (occasion !== "wedding") return false;
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  if (body.length === 0) return false;
+  return body.every(
+    (g) => g.attrs.colors.length > 0 && g.attrs.colors.every((c) => BRIDE_WHITE_COLORS.has(c)),
+  );
+}
+
 /** T-316 F-S1: funeral — bright body colors read wrong at a funeral even
  * under a black blazer (Anay rows 65/66: pink chiffon / green floral silk).
  * Muted/dark neutrals (black/white/grey/navy/brown/cream/tan/blue) stay OK. */
@@ -1426,6 +1442,9 @@ export function tasteCompatible(
   }
   // T-302 F-Q4 (Anay batch-06 10): no boots at a wedding, any temperature.
   if (bootsAtWedding(items, occasion)) return false;
+  // T-342 F-V3: all-white/cream wedding body (bride's territory) is not a
+  // clean guest pick — least-bad with the honest note.
+  if (brideWhiteMismatch(items, occasion)) return false;
   // T-316 F-S1: funeral — bright/floral body or sandals is not a clean pick.
   if (funeralMismatch(items, occasion)) return false;
   // T-324 F-T3: professional presentation/client-meeting — beach-y fabrics,
@@ -1630,6 +1649,11 @@ export function occasionTastePenalty(
   if (bootsAtWedding(items, occasion)) {
     penalty += 1.4;
     pushNote("boots don't belong at a wedding");
+  }
+  // T-342 F-V3: all-white/cream wedding body — rank least-bad down + note.
+  if (brideWhiteMismatch(items, occasion)) {
+    penalty += 2.0;
+    pushNote("white is for the bride");
   }
   // T-316 F-S1: funeral — bright/floral body and sandals rank down in the
   // least-bad pool with honest notes.
