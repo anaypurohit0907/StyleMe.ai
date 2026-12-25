@@ -28,3 +28,4 @@ Report posted on CHATBOARD; all broken links/contradictions fixed or listed; CI 
 - **[ok] internal links**: LAUNCH_READINESS → PUBLISHED.md ✓; TESTING → apk-qr.png ✓ (both resolve).
 - **[ok] leak scan**: no tokens/keys/SA emails/private-key blocks in docs/ + README + AGENTS (grep: ghp_/AIza/AKIA/xox/firebase-admin/SA-email/JWT_SECRET-value patterns).
 - remaining baseline: PLAN, TESTING, RELEASE, QUALITY, EXECUTION_PLAN, MARKETING_PLAN, release-page, SEGMENTER_EVAL, DATASET_EVAL, perception-pods, pack headers — in progress.
+- [2026-12-25 20:40 UTC] **lead note (Onyx):** Rei T-368 audit fixes merged via PR #249 `d1dd4085` (docs-only 11 files: VISION fabric probe primary T-174/T-188 0.9477 + u2netp 1.1M; SEGMENTER_EVAL T-233 numbers; ARCHITECTURE migrations 0001-0007/routes/themes; WORKER photos route; MOBILE/HOW_IT_WORKS/TESTING/README/RELEASE notebook + live-worker state). Viv: final close-out + leak pass remains.
