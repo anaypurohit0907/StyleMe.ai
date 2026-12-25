@@ -1069,10 +1069,17 @@ function hasLeastBadLoudPair(items: Garment[], occasion: Occasion): boolean {
  */
 const INDOOR_HAT_RE = /(^|\s)(hats?|caps?)$/;
 
+/** T-331 F-U1: work-from-home is a stay-home-like occasion — same comfort
+ * ceiling, no-accessory rule and loungewear ranking as stay-home/sick-day. */
+function isStayHomeLike(occasion: Occasion): boolean {
+  return occasion === "stay-home" || occasion === "sick-day" || occasion === "work-from-home";
+}
+
 export function accessoryOccasionAllowed(g: Garment, occasion: Occasion): boolean {
   if (g.attrs.slot !== "accessory") return true;
-  // T-300: no accessories (leather bag/hat/scarf) at home — loungewear only.
-  if (occasion === "stay-home" || occasion === "sick-day") return false;
+  // T-300/T-331: no accessories (leather bag/hat/scarf/belt) at home or WFH —
+  // loungewear only.
+  if (isStayHomeLike(occasion)) return false;
   const family = occasionFamily(occasion);
   if (family !== "office" && family !== "date" && family !== "party") return true;
   const subtype = (g.attrs.subtype ?? "").trim().toLowerCase();
@@ -1153,7 +1160,14 @@ function stayHomeOverdressed(items: Garment[]): boolean {
   const shoeSub = (shoes?.attrs.subtype ?? "").trim().toLowerCase();
   // T-318 F-S3 (Anay row 54): boots are outdoor footwear too — boots at any
   // formality fail stay-home (leather boots f3 previously passed).
-  if (shoes && (shoes.attrs.formality >= 4 || shoeSub === "heels" || /\bboots?$/.test(shoeSub))) {
+  if (
+    shoes &&
+    (shoes.attrs.formality >= 4 ||
+      shoeSub === "heels" ||
+      shoeSub === "loafers" ||
+      shoeSub === "loafer" ||
+      /\bboots?$/.test(shoeSub))
+  ) {
     return true;
   }
   return false;
@@ -1288,8 +1302,9 @@ export function tasteCompatible(
     if (body.some((g) => g.attrs.slot === "dress") && shoes && shoes.attrs.formality >= 5) return false;
   }
   if (family === "casual" && body.length > 0 && bodyAvg >= 4) return false;
-  // T-300: stay-home comfort — evening/fancy pieces are not a clean pick.
-  if (occasion === "stay-home" && stayHomeOverdressed(items)) return false;
+  // T-300/T-331: stay-home & work-from-home comfort — evening/fancy pieces,
+  // heels/boots/loafers are not a clean pick.
+  if (isStayHomeLike(occasion) && stayHomeOverdressed(items)) return false;
   // T-300: conservative formal occasions — skin-tight body pieces route to
   // least-bad (velvet/silk non-skin-tight stay clean; party/date untouched).
   if (family === "office" && body.some((g) => g.attrs.fit === "skin-tight")) return false;
@@ -1426,8 +1441,8 @@ export function occasionTastePenalty(
     pushNote("too sloppy for a date");
   }
 
-  if (occasion === "stay-home" || occasion === "sick-day") {
-    // T-300: rank loungewear/casual above fancy pieces in the least-bad pool.
+  if (isStayHomeLike(occasion)) {
+    // T-300/T-331: rank loungewear/casual above fancy pieces in the least-bad pool.
     for (const g of body) {
       const fab = g.attrs.fabric;
       if ((fab && DRESSY_FABRICS.has(fab.class)) || g.attrs.formality >= 4) {
@@ -1441,7 +1456,12 @@ export function occasionTastePenalty(
         // T-318 F-S3: boots are outdoor footwear — honest note + penalty.
         penalty += 1.0;
         pushNote("boots aren't for staying in");
-      } else if (shoes.attrs.formality >= 4 || shoeSub === "heels") {
+      } else if (
+        shoes.attrs.formality >= 4 ||
+        shoeSub === "heels" ||
+        shoeSub === "loafers" ||
+        shoeSub === "loafer"
+      ) {
         penalty += 0.8;
         pushNote("too dressed up for staying in");
       }
