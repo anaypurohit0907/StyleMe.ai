@@ -50,8 +50,8 @@ _Hot-day active wardrobe — tank/t-shirt, leggings/shorts/joggers, running shoe
 | 33 | beach 30° | ⬜ white top·f1 (t-shirt) [cotton]; 🩶 grey bottom·f1 (joggers) [cotton] relaxed; 🟫 tan shoes·f2 (sandals) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
 | 34 | coffee 22° | 🩶 grey top·f1 (sweatshirt) [cotton] relaxed; 🟨 cream bottom·f2 (shorts) [linen]; ⬜ white shoes·f1 (running shoes) [canvas]; 🟫 tan accessory·f2 (bag) [canvas] |
 | 35 | coffee 22° | 🟨 cream top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f1 (shorts) [cotton]; ⬜ white shoes·f1 (running shoes) [canvas]; 🟫 tan accessory·f2 (bag) [canvas] |
-| 36 | date 16° · rain | 🟨 cream top·f2 (sweater) [knit] relaxed; ⬛ black bottom·f1 (leggings) [knit] skin-tight; ⬛ black shoes·f1 (sneakers) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
-| 37 | date 16° · rain | 🟨 cream top·f2 (sweater) [knit] relaxed; 🩶 grey bottom·f1 (joggers) [cotton] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
+| 36 | date 16° · rain · least-bad | 🩶 grey top·f1 (sweatshirt) [cotton] relaxed; 🟦 blue bottom·f1 (shorts) [cotton]; ⬛ black shoes·f1 (sneakers) [leather]; 🟦 blue outerwear·f2 (jacket) [cotton] relaxed; 🟫 tan accessory·f2 (bag) [canvas] |
+| 37 | date 16° · rain · least-bad | 🟩 teal top·f1 (tank top) [cotton] slim; 🟦 blue bottom·f1 (shorts) [cotton]; 🟫 tan shoes·f2 (sandals) [leather]; 🟦 blue outerwear·f2 (jacket) [cotton] relaxed; 🟫 tan accessory·f2 (bag) [canvas] |
 | 38 | wedding 12° · least-bad | ⬜ white top·f1 (t-shirt) [cotton]; 🩶 grey bottom·f1 (joggers) [cotton] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; 🟫 tan accessory·f2 (bag) [canvas] |
 | 39 | wedding 12° · least-bad | 🩶 grey top·f1 (sweatshirt) [cotton] relaxed; 🟦 blue bottom·f1 (shorts) [cotton]; ⬜ white shoes·f1 (running shoes) [canvas]; 🟦 blue outerwear·f2 (jacket) [cotton] relaxed; 🟫 tan accessory·f2 (bag) [canvas] |
 | 40 | work-from-home 12° | ⬜ white top·f1 (t-shirt) [cotton]; 🩶 grey bottom·f1 (joggers) [cotton] relaxed; 🟫 tan shoes·f2 (sandals) [leather] |
