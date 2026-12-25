@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { emptyPreference, type Garment, type GarmentAttrs } from "@styleme/schema";
 import { recommend, tasteCompatible } from "../src";
-import { occasionTastePenalty } from "../src/rules";
+import { occasionTastePenalty, weatherRule } from "../src/rules";
 import { makeContext } from "./helpers";
 
 function g(
@@ -55,7 +55,7 @@ describe("T-341 F-V2 cold outerwear + daytime velvet coffee", () => {
   it("row 73 shape: velvet dress + heels + bag, no coat at coffee 8° fails with both notes", () => {
     const outfit = [velvetDress, heels, bag];
     expect(tasteCompatible(outfit, "coffee", 8, false)).toBe(false);
-    const pen = occasionTastePenalty(outfit, "coffee", 8);
+    const pen = occasionTastePenalty(outfit, "coffee", 8, true);
     expect(pen.notes).toContain("velvet reads too dressy for daytime");
     expect(pen.notes).toContain("no coat for the cold");
   });
@@ -73,12 +73,25 @@ describe("T-341 F-V2 cold outerwear + daytime velvet coffee", () => {
   it("non-velvet no-coat at dry 8° fails via cold outerwear gate with the no-coat note", () => {
     const outfit = [woolSweater, woolTrousers, sneakers];
     expect(tasteCompatible(outfit, "casual", 8, false)).toBe(false);
-    expect(occasionTastePenalty(outfit, "casual", 8).notes).toContain("no coat for the cold");
+    expect(occasionTastePenalty(outfit, "casual", 8, true).notes).toContain("no coat for the cold");
   });
 
   it("band: 10° dry no-coat clean; rain 8° not gated by the dry no-coat rule", () => {
     expect(tasteCompatible([woolSweater, woolTrousers, sneakers], "casual", 10, false)).toBe(true);
     expect(tasteCompatible([woolSweater, woolTrousers, sneakers], "casual", 8, true)).toBe(true);
+  });
+
+  it("T-344: rainy 5–9° gets rain-cover note only, no cold note in normal or least-bad pass", () => {
+    const outfit = [woolSweater, woolTrousers, sneakers];
+    expect(occasionTastePenalty(outfit, "casual", 8, false, true).notes).not.toContain("no coat for the cold");
+    expect(occasionTastePenalty(outfit, "casual", 8, true, true).notes).not.toContain("no coat for the cold");
+    // Dry least-bad still gets the cold note; normal pass dry doesn't score it.
+    expect(occasionTastePenalty(outfit, "casual", 8, true, false).notes).toContain("no coat for the cold");
+    expect(occasionTastePenalty(outfit, "casual", 8, false, false).notes).not.toContain("no coat for the cold");
+    // Rain cover note comes from weatherRule (rain-once).
+    const wet = weatherRule(outfit, { context: makeContext({ occasion: "casual", tempC: 8, isRaining: true }) } as never);
+    expect(wet.text.toLowerCase()).toContain("no cover for the rain");
+    expect(wet.text.toLowerCase()).not.toContain("no coat for the cold");
   });
 
   it("sparse row-73 wardrobe falls back to least-bad with the notes", () => {

@@ -216,7 +216,13 @@ export const formalityRule: Rule = (items, rc) => {
   // T-097 sparse-wardrobe fix: occasion formality floors/ceilings are strong
   // penalties, not hard candidate rejections — a sparse wardrobe still gets
   // its least-bad outfit ranked down instead of a silent empty screen.
-  const taste = occasionTastePenalty(items, rc.context.occasion, rc.context.weather.tempC, rc.leastBad);
+  const taste = occasionTastePenalty(
+    items,
+    rc.context.occasion,
+    rc.context.weather.tempC,
+    rc.leastBad,
+    rc.context.weather.isRaining,
+  );
   score -= taste.penalty;
   const tasteNote = taste.notes.length > 0 ? ` ${taste.notes[0]}.` : "";
 
@@ -1595,6 +1601,7 @@ export function occasionTastePenalty(
   occasion: Occasion,
   tempC?: number,
   leastBad = false,
+  isRaining = false,
 ): { penalty: number; notes: string[] } {
   const notes: string[] = [];
   let penalty = 0;
@@ -1779,8 +1786,12 @@ export function occasionTastePenalty(
     penalty += 2.4;
     pushNote("a sweater with shorts mixes seasons");
   }
-  // T-341 F-V2: cold dry no-outerwear — rank least-bad down + honest note.
+  // T-341 F-V2 + T-344: cold dry no-outerwear — rank least-bad down + honest
+  // note; least-bad pass only and never in rain (rain has its own cover note;
+  // T-337 pattern keeps normal-pass scoring untouched).
   if (
+    leastBad &&
+    !isRaining &&
     occasionFamily(occasion) !== "gym" &&
     tempC !== undefined &&
     tempC >= 5 &&
