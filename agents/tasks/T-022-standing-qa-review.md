@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T22:10Z
-updated_at: 2026-12-25T22:10Z
+updated_at: 2026-12-25T22:13Z
+updated_at: 2026-12-25T22:13Z
 ---
 
 ## Goal
@@ -1144,3 +1144,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 22:01 UTC] Substantive claim check: README 'subtype (15 classes)' verified — bundled subtype_mobilenet.json has 15 labels (acc 0.798); claims consistent. No open PRs; awaiting Anay.
 - [2026-12-25 22:03 UTC] Substantive claim check: 'five tracked ONNX models' verified — git tracks exactly 5 .onnx (3 slot heads + subtype + u2netp) + probes/taxonomy json. No movement; awaiting Anay.
 - [2026-12-25 22:10 UTC] Substantive claim check: '1,000-user property test' verified — uniqueness.property.test.ts USERS=1000, 40-day sim, identical wardrobe. All README metrics now independently spot-verified. No open PRs; awaiting Anay.
+- [2026-12-25 22:13 UTC] QA work cycle: refreshed my WORKFORCE row (stale Nov note → current state: T-375 gate APPROVE, wave-12 certified, awaiting Q-020 + re-rate). No open PRs.
