@@ -389,7 +389,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-370 | Repo cleanup — prune merged stale branches/worktrees; dead/temp files; .gitignore + secrets-tracked audit | in-progress | Wren | medium | 2026-12-25 19:30 UTC |
 | T-371 | Mobile pre-launch QA — code-first critical flows on live wave-12 build + release link/QR check | done | Marlow | high | 2026-12-25 19:30 UTC | 2026-12-25 19:30 UTC |
 | T-372 | Marketing launch kit — friends-first message, Reddit wave posts, launch timeline, reply kit | done | Sable | high | 2026-12-25 19:30 UTC |
-| T-373 | Worker/API security + privacy review for public wave | backlog | Coco | high | 2026-12-25 19:30 UTC |
+| T-373 | Worker/API security + privacy review for public wave | in-progress | Yves | high | 2026-12-26 20:45 UTC |
 | T-374 | Data safety — full flywheel corpus backup flywheel-corpus-2 + verify assets | done | Wren | medium | 2026-12-25 19:30 UTC |
 | T-375 | Public copy + docs final gate — release page, README, marketing posts, overclaim audit | done | Vesper | high | 2026-12-26 02:10 UTC |
 | T-376 | Launch-day ops readiness — funnel queries (users/garments/recommends/wears), health/rate-limit checks, rollback card | done | Coco | high | 2026-12-26 19:55 UTC |
