@@ -635,29 +635,19 @@ export function rainCanvasSneakerMismatch(items: Garment[], isRaining: boolean):
   return false;
 }
 
-/** T-322 (batch-08 F-T1): cool-rain outerwear band — a 15–16° rainy day
- * with no jacket (Anay rows 48/56/57: white linen / teal chiffon dress) is
- * not a clean pick; hot rain (≥24°) stays soft per T-298. */
+/** T-322 (batch-08 F-T1): cool-rain outerwear band — a cool rainy day
+ * with no jacket is not a clean pick; hot rain (≥19°) stays soft per T-298.
+ * T-360 F-Y3 (mega row 109 + borderlines 92/99/119/120/141/153): band
+ * widened to include 18° and body fabric no longer narrows the gate — any
+ * cool-rain outfit without an outerwear layer fails preferred. */
 export const RAIN_OUTERWEAR_MIN_TEMP = 10;
-export const RAIN_OUTERWEAR_MAX_TEMP = 18;
+export const RAIN_OUTERWEAR_MAX_TEMP = 19;
 
-/** T-322: light-fabric body (linen/chiffon) — the F-T1 rows; narrow gate
- * so approved no-outerwear denim/cotton rain rows don't flip least-bad. */
-const RAIN_LIGHT_BODY_FABRICS: ReadonlySet<FabricClass> = new Set<FabricClass>([
-  "linen",
-  "chiffon",
-]);
-function rainLightFabricBody(items: Garment[]): boolean {
-  return items.some((g) => {
-    if (g.attrs.slot !== "top" && g.attrs.slot !== "bottom" && g.attrs.slot !== "dress") return false;
-    const f = g.attrs.fabric;
-    return !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && RAIN_LIGHT_BODY_FABRICS.has(f.class);
-  });
-}
-
-/** T-322 (batch-08 F-T1): cool rain (10–20°) with a light-fabric body
- * (linen/chiffon) and no outerwear is not a clean pick — rows 48/56/57.
- * Warm rain (≥20°) stays soft; dry and jacketed looks stay clean. */
+/** T-322/T-360 (batch-08 F-T1, mega F-Y3): cool rain (10–18°) without an
+ * outerwear layer is not a clean pick — linen/chiffon dresses (rows 48/56/
+ * 57), knit+cotton rainy-day 10° (mega 109), cotton/chiffon/lace/tank at
+ * 16–18° (mega borderlines 92/99/119/120/141/153). Warm rain (≥19°) stays
+ * soft; dry and jacketed looks stay clean. */
 export function rainMissingOuterwear(
   items: Garment[],
   isRaining: boolean,
@@ -665,8 +655,7 @@ export function rainMissingOuterwear(
 ): boolean {
   if (!isRaining || tempC === undefined) return false;
   if (tempC < RAIN_OUTERWEAR_MIN_TEMP || tempC >= RAIN_OUTERWEAR_MAX_TEMP) return false;
-  if (items.some((g) => g.attrs.slot === "outerwear")) return false;
-  return rainLightFabricBody(items);
+  return !items.some((g) => g.attrs.slot === "outerwear");
 }
 
 /** Effective thermal weight: confident fabric read wins over the prompt axis. */
@@ -839,11 +828,11 @@ export const weatherRule: Rule = (items, rc) => {
   }
 
   if (isRaining && !hasOuter) {
-    // T-322 (F-T1): cool rain + light-fabric body + no jacket is a stronger
-    // miss; base no-cover penalty + note unchanged (T-310 rain-once).
+    // T-322/T-360 (F-T1/F-Y3): cool rain (10–18°) with no jacket is a
+    // stronger miss; base no-cover penalty + note unchanged (T-310 rain-once).
     const coolRain =
       tempC >= RAIN_OUTERWEAR_MIN_TEMP && tempC < RAIN_OUTERWEAR_MAX_TEMP;
-    s -= 0.3 + (coolRain && rainLightFabricBody(items) ? 0.35 : 0);
+    s -= 0.3 + (coolRain ? 0.35 : 0);
     notes.push("no cover for the rain");
   } else if (isRaining && hasOuter) {
     s += 0.2;
