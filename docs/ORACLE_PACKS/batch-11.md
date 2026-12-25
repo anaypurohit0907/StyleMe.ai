@@ -19,9 +19,9 @@ _Neutral minimal capsule — tees/blouses/knit, tailored trousers/jeans/skirt, s
 | 8 | funeral 26° · least-bad | ⬛ black top·f3 (sweater) [knit] slim; ⬛ black bottom·f3 (skirt) [wool] slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
 | 9 | funeral 26° · least-bad | ⬛ black top·f3 (sweater) [knit] slim; ⬛ black bottom·f3 (skirt) [wool] slim; ⬛ black shoes·f3 (loafers) [leather]; ⬛ black accessory·f3 (bag) [leather] |
 | 10 | funeral 26° · least-bad | ⬜ white top·f4 (blouse) [silk] tailored; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 11 | stay-home 10° | ⬛ black top·f3 (sweater) [knit] slim; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬜ white shoes·f2 (sneakers) [leather]; 🟫 tan outerwear·f3 (coat) [wool] tailored |
-| 12 | stay-home 10° | ⬜ white top·f2 (t-shirt) [cotton]; ⬛ black bottom·f3 (skirt) [wool] slim; ⬜ white shoes·f2 (sneakers) [leather]; 🟫 tan outerwear·f3 (coat) [wool] tailored |
-| 13 | stay-home 10° | ⬜ white top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬜ white shoes·f2 (sneakers) [leather]; 🟫 tan outerwear·f3 (coat) [wool] tailored |
+| 11 | stay-home 10° · least-bad | ⬛ black top·f3 (sweater) [knit] slim; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f3 (loafers) [leather]; 🟫 tan outerwear·f3 (coat) [wool] tailored |
+| 12 | stay-home 10° · least-bad | ⬜ white top·f2 (t-shirt) [cotton]; ⬛ black bottom·f3 (skirt) [wool] slim; ⬜ white shoes·f2 (sneakers) [leather]; 🟫 tan outerwear·f3 (coat) [wool] tailored |
+| 13 | stay-home 10° · least-bad | ⬜ white top·f2 (t-shirt) [cotton]; ⬛ black bottom·f3 (skirt) [wool] slim; ⬛ black shoes·f3 (loafers) [leather]; 🟫 tan outerwear·f3 (coat) [wool] tailored |
 | 14 | travel 26° · least-bad | ⬜ white top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f3 (loafers) [leather]; 🩶 grey accessory·f2 (scarf) [knit] |
 | 15 | club 26° · least-bad | ⬜ white top·f2 (t-shirt) [cotton]; ⬛ black bottom·f3 (skirt) [wool] slim; ⬛ black shoes·f3 (loafers) [leather]; ⬛ black accessory·f3 (bag) [leather] |
 | 16 | club 26° · least-bad | ⬛ black top·f3 (sweater) [knit] slim; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
@@ -105,9 +105,9 @@ _Loungewear + gym wardrobe — sweatshirt/tank/tees, leggings/joggers/shorts, ru
 | 76 | funeral 26° · least-bad | 🟨 cream top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; 🩶 grey accessory·f2 (bag) [canvas] |
 | 77 | funeral 26° · least-bad | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; 🩶 grey accessory·f2 (bag) [canvas] |
 | 78 | funeral 26° · least-bad | 🟨 cream top·f2 (t-shirt) [cotton]; 🩶 grey bottom·f1 (joggers) [cotton] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; 🩶 grey accessory·f2 (bag) [canvas] |
-| 79 | stay-home 10° | 🟨 cream top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; ⬛ black outerwear·f2 (jacket) [cotton] relaxed |
-| 80 | stay-home 10° | ⬜ white top·f1 (t-shirt) [cotton]; 🩶 grey bottom·f1 (joggers) [cotton] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; ⬛ black outerwear·f2 (jacket) [cotton] relaxed |
-| 81 | stay-home 10° | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; ⬛ black outerwear·f2 (jacket) [cotton] relaxed |
+| 79 | stay-home 10° · least-bad | 🟨 cream top·f2 (t-shirt) [cotton]; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬜ white shoes·f1 (running shoes) [canvas]; ⬛ black outerwear·f2 (jacket) [cotton] relaxed |
+| 80 | stay-home 10° · least-bad | ⬜ white top·f1 (t-shirt) [cotton]; 🩶 grey bottom·f1 (joggers) [cotton] relaxed; ⬜ white shoes·f1 (running shoes) [canvas]; ⬛ black outerwear·f2 (jacket) [cotton] relaxed |
+| 81 | stay-home 10° · least-bad | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬜ white shoes·f1 (running shoes) [canvas]; ⬛ black outerwear·f2 (jacket) [cotton] relaxed |
 | 82 | rainy-day 24° · rain | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f1 (shorts) [cotton]; ⬛ black shoes·f1 (sneakers) [leather]; ⬛ black outerwear·f2 (jacket) [cotton] relaxed; 🩶 grey accessory·f2 (bag) [canvas] |
 | 83 | travel 26° | 🩶 grey top·f1 (sweatshirt) [cotton] relaxed; 🟦 blue bottom·f1 (shorts) [cotton]; ⬜ white shoes·f1 (running shoes) [canvas]; 🩶 grey accessory·f2 (bag) [canvas] |
 | 84 | presentation 16° · rain · least-bad | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f2 (jeans) [denim] relaxed; ⬛ black shoes·f1 (sneakers) [leather]; ⬛ black outerwear·f2 (jacket) [cotton] relaxed; 🩶 grey accessory·f2 (bag) [canvas] |
