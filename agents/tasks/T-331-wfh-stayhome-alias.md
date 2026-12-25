@@ -11,7 +11,7 @@ files:
   - packages/engine/tests/occasion.test.ts
   - agents/BOARD.md
   - agents/tasks/T-331-wfh-stayhome-alias.md
-updated_at: 2026-12-25T07:15Z
+updated_at: 2026-12-25T09:40Z
 ---
 
 ## Finding (Anay batch-09 verdict via Onyx T-330)
@@ -53,3 +53,4 @@ L1433 note is literal user-facing copy. Occasion-aware:
   + zero-new-copy reuse both gate-APPROVED. Status: released to Yves;
   my role returns to review/gate for the wave.
 - [2026-12-25 07:48 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #203 merged `89174413` (Vesper gate APPROVE; arm64 12m5s + CI PASS): isHomeOccasion() alias at 3 sites (accessory filter, overdressed→least-bad, pool ranking); WFH note "too dressed up for working from home". **done.**
+- [2026-12-25 09:40 UTC] **MERGED** 89174413 — T-331 done.
