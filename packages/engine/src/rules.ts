@@ -1389,6 +1389,27 @@ export function tasteCompatible(
     ) {
       return false;
     }
+    // T-333 F-U3 (batch-09 rows 53/54): yoga — scarves and leather/suede
+    // shoes are not mat gear (canvas sneakers/tee/leggings stay clean).
+    if (occasion === "yoga") {
+      if (
+        items.some(
+          (g) =>
+            g.attrs.slot === "accessory" &&
+            (g.attrs.subtype ?? "").trim().toLowerCase() === "scarf",
+        )
+      ) {
+        return false;
+      }
+      const shoesFab = gymShoes?.attrs.fabric;
+      if (
+        shoesFab &&
+        shoesFab.confidence >= FABRIC_WEIGHT_MIN_CONF &&
+        (shoesFab.class === "leather" || shoesFab.class === "suede")
+      ) {
+        return false;
+      }
+    }
   }
   // T-229 F-P7 (batch-05 #60): at ≤4° an outfit with no outerwear is a
   // wardrobe gap, not a clean pick — fail strict so the least-bad pool
@@ -1585,6 +1606,28 @@ export function occasionTastePenalty(
     ) {
       penalty += 1.0;
       pushNote("leave the hat at home");
+    }
+    // T-333 F-U3: yoga scarves + leather/suede shoes rank least-bad down.
+    if (occasion === "yoga") {
+      if (
+        items.some(
+          (g) =>
+            g.attrs.slot === "accessory" &&
+            (g.attrs.subtype ?? "").trim().toLowerCase() === "scarf",
+        )
+      ) {
+        penalty += 1.4;
+        pushNote("leave the scarf off the mat");
+      }
+      const shoesFab = gymShoes?.attrs.fabric;
+      if (
+        shoesFab &&
+        shoesFab.confidence >= FABRIC_WEIGHT_MIN_CONF &&
+        (shoesFab.class === "leather" || shoesFab.class === "suede")
+      ) {
+        penalty += 1.4;
+        pushNote("not yoga footwear");
+      }
     }
   }
   return { penalty, notes };
