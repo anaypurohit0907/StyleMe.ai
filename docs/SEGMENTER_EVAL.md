@@ -53,7 +53,7 @@ Colab T4 (torch/transformers for SegFormer; onnxruntime CPU for the ONNX
 models). Stage on `STYLEME_ROOT`: `raw/fashionpedia/val.parquet`,
 `u2netp.onnx`, `isnet-general-use.onnx` (rembg release).
 
-## T-214 — u2netp street-background fine-tune (shipped 2026-12-22)
+## T-214/T-233 — u2netp street-background fine-tune (shipped 2026-12-22)
 
 Fine-tuned the same U2NetP (1.1M params, 320px, ImageNet norm, same ONNX
 contract) from the shipped `u2netp.onnx` weights on Fashionpedia val street
@@ -64,10 +64,18 @@ non-white backgrounds, 3 epochs on T4.
 | model | size | clean IoU (mean / median / ≥0.7 / empty) | raw IoU (mean / median / ≥0.7 / empty) |
 |---|---|---|---|
 | u2netp (previous) | 4.4 MB | 0.9514 / 0.9818 / 97.3% / 0% | 0.4630 / 0.5335 / 28.5% / 0% |
-| **u2netp fine-tuned (T-214)** | **0.65 MB** | **0.9638** / 0.9829 / **99.6%** / 0% | **0.7029** / **0.8121** / **68.1%** / 0% |
+| **u2netp fine-tuned (T-214/T-233, shipped)** | **5.13 MB** | **0.9590** / 0.9804 / **99.6%** / 0% | **0.7074** / **0.8169** / **68.1%** / 0% |
 
-Gate: raw +0.240 mean IoU (target ≥ +0.05), clean +0.012 (no regression),
-torch↔ONNX parity max abs 1.4e-5. ONNX contract unchanged: `input.1`
+Gate: raw +0.244 mean IoU (target ≥ +0.05), clean +0.008 (no regression),
+torch↔ONNX parity max abs 3.5e-5. ONNX contract unchanged: `input.1`
 [1,3,320,320] → `d1` [1,1,320,320] sigmoid. Artifact:
 `ml/artifacts/u2netp_worn_eval.json`; script:
 `ml/experiments/train_u2netp_worn.py`.
+
+T-233 re-export note: the first T-214 export (0.65 MB) referenced an external
+`.onnx.data` sidecar that `.gitignore` excluded, so on-device load failed
+(T-232 revert). T-233 retrained/re-exported the same recipe as a single
+self-contained 5.13 MB ONNX (249 initializers, 0 external; `train_u2netp_worn.py`
+internalizes external data and asserts no sidecar + size >1 MB). The shipped
+asset is `apps/mobile/assets/vision/u2netp.onnx` (5,133,608 B); VISION.md
+documents the same numbers.

@@ -15,7 +15,7 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 6. [`ENGINE.md`](ENGINE.md) — recommendation engine deep dive (pipeline, weights, rule families, tests)
 7. [`VISION.md`](VISION.md) — every shipped model: job, I/O contract, size, metrics, training data
 8. [`FLYWHEEL.md`](FLYWHEEL.md) — datasets, labeling, retraining, user-correction loop
-9. [`../ml/README.md`](../ml/README.md) — Colab notebooks 00–04 and how to run the ML pipeline
+9. [`../ml/README.md`](../ml/README.md) — Colab notebooks 00–05 and how to run the ML pipeline
 
 ### 📱 Tester / release operator
 1. [`TESTING.md`](TESTING.md) — install the APK, device test passes, scan-log legend
@@ -23,7 +23,7 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 3. [`PUBLISHED.md`](PUBLISHED.md) — what is live right now (machine-generated)
 4. [`LAUNCH_READINESS.md`](LAUNCH_READINESS.md) — launch narrative, publish path, watchlist, honest caveats
 5. [`RELEASE.md`](RELEASE.md) — release train, publish/rollback commands, beta readiness
-6. [`release-page.md`](release-page.md) — tester-facing release body (synced by `publish.yml`)
+6. [`release-page.md`](release-page.md) — tester-facing release body (mirrors live `apk-latest`; Build line auto-synced by `publish.yml`)
 
 ### 🎯 Outfit-quality / oracle reader
 1. [`ORACLE_PACKS/JUDGE_PROTOCOL.md`](ORACLE_PACKS/JUDGE_PROTOCOL.md) — how blind judging and consensus work
@@ -71,7 +71,7 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 | [`PUBLISHED.md`](PUBLISHED.md) | Everyone | Live `apk-latest` state (run id, head, sha256, bytes, rollback) | **Current — machine-generated; source of truth** |
 | [`LAUNCH_READINESS.md`](LAUNCH_READINESS.md) | Launch owner | Launch narrative, publish path, watchlist, honest caveats | Current narrative (defers to `PUBLISHED.md`) |
 | [`RELEASE.md`](RELEASE.md) | Release operator | Release train, publish/rollback commands, beta readiness, dataset licenses | Current |
-| [`release-page.md`](release-page.md) | Release operator | Tester-facing release body; synced to `apk-latest` by `publish.yml` | Current |
+| [`release-page.md`](release-page.md) | Release operator | Tester-facing release body mirroring live `apk-latest`; Build line auto-synced by `publish.yml` (T-311) | Current |
 | [`TESTING.md`](TESTING.md) | Tester | APK install, device test passes, scan-log legend | Current |
 | [`UX_TESTING.md`](UX_TESTING.md) | Tester / UX | Screenshot + vision UX process, interactive Test Lab riders, quota blockers | Current |
 | [`apk-qr.png`](apk-qr.png) | Tester | QR code to the release page | Asset |

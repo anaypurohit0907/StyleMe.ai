@@ -34,7 +34,8 @@ graph LR
 | `POST /v1/learn` | JWT | preference-vector learning events (explore/exploit bandit) |
 | `POST /v1/prefs/reset` | JWT | reset taste DNA server-side (mirrors the local reset, T-139) |
 | `GET /v1/tone` | JWT | per-user-per-day tone profile, rate-limited 10/… |
-| `POST /v1/garments/:id/mask-edit` | JWT | flywheel mask-edit export (T-134/T-176) |
+| `POST /v1/garments/:id/mask-edit` | JWT | flywheel mask-edit export (T-168d) |
+| `POST /v1/photos/:id` | JWT | optional R2 photo backup — 503 while R2 is disabled (by design); 2 MB data-URI cap, 10/min |
 
 ## 2. Auth model
 
@@ -57,7 +58,7 @@ Database `styleme` (binding `DB`, id `7d92e3e6-58f1-42e4-91d6-91b5e3b23c71`). Mi
 | `0004_learn_dedupe.sql` | idempotent learn delivery (T-041) |
 | `0005_rate_limit_buckets.sql` | rate-limit storage |
 | `0006_prefs_reset_at.sql` | preference reset timestamps |
-| `0007_mask_edits.sql` | mask-edit export table (T-141) |
+| `0007_mask_edits.sql` | mask-edit export table (T-168d) |
 
 ```mermaid
 erDiagram

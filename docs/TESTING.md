@@ -34,10 +34,11 @@ list (T-158) — start there if you're new.
 
 ## What is real vs mock
 
-- **Tagging:** on-device MobileCLIP-S1 ONNX + linear probes for slot/formality,
+- **Tagging:** on-device MobileCLIP-S1 ONNX + linear probes for slot/formality/color/fabric,
   classical CV for color, a small MobileNetV3 subtype classifier
-  (t-shirt/shirt/shorts/etc., confidence-gated), a GLCM/HSV fabric classifier
-  (denim/silk/leather/knit/…, pure-TS, auto-labeled only ≥0.75), a silhouette
+  (t-shirt/shirt/shorts/etc., confidence-gated), a MobileCLIP fabric probe
+  (9 classes, primary at a 0.75 confidence floor) with a pure-TS GLCM/HSV fallback
+  (denim/silk/leather/knit/…), a silhouette
   profile measured from the cutout mask, and continuous colorimetry
   (chroma/value/warmth/neutrality/vibrancy). No network needed.
   Patterned/multi-color pieces may need a correction — those corrections become
