@@ -2,13 +2,13 @@
 id: T-363
 title: ARCHITECTURE.md — full system architecture with Mermaid diagrams (Anay: architecture diagrams)
 status: backlog
-owner: Indigo
+owner: Rei
 priority: high
 depends_on: []
 branch:
 files:
   - docs/ARCHITECTURE.md
-updated_at: 2026-12-25T18:05Z
+updated_at: 2026-12-25T18:47Z
 ---
 
 ## Ask (Anay order 18:05 UTC)

@@ -2,13 +2,13 @@
 id: T-364
 title: HOW_IT_WORKS.md — A-to-Z explainer of the whole app (Anay: explainer from a to z, everything)
 status: backlog
-owner: Sable
+owner: Marlow
 priority: high
 depends_on: []
 branch:
 files:
   - docs/HOW_IT_WORKS.md
-updated_at: 2026-12-25T18:05Z
+updated_at: 2026-12-25T18:47Z
 ---
 
 ## Ask (Anay order 18:05 UTC)
