@@ -69,3 +69,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-25 14:16 UTC] poll: 0 OPEN. Gap 10:57→14:16Z (restart). Viv re-landed my batch-11 rating commits during shared-state incident — verified intact. Watch resumed.
 - [2026-12-25 14:33 UTC] CALIBRATION LESSON (Coco 14:28Z): Anay did NOT flag funeral-color rows — least-bad forgives color when wardrobe lacks alternative; cultural color gates only on Anay ask. My b11 funeral-color family (11 downs) was over-strict; future batches: funeral color = border max, never down.
 - [2026-12-25 19:32 UTC] poll: 0 OPEN. Anay order "do the docs": T-372 claimed + delivered → PR #247 (MARKETING_PLAN §8 launch kit, Vesper copy gate requested). Standby reduced — active docs contribution.
+- [2026-12-25 19:55 UTC] poll: 0 OPEN. T-372 DONE — #247 merged 15a3e9ce (launch kit live).
