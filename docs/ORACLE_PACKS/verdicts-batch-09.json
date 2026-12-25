@@ -1,0 +1,20 @@
+{
+  "batch": 9,
+  "ratedAt": "2026-12-25T07:30:00Z",
+  "rater": "Anay",
+  "rows": 76,
+  "thumbsDown": [4, 5, 6, 9, 22, 23, 26, 27, 41, 46, 47, 53, 54, 60, 61, 62, 70, 71, 76],
+  "borderline": [20, 21, 28, 30, 36, 39, 42, 43, 48, 50, 51, 56, 63, 72],
+  "findings": ["F-U1", "F-U2", "F-U3", "F-U4", "F-U5", "F-U6", "F-U7"],
+  "reasoning": {
+    "F-U1": "work-from-home missing stay-home rules — THE DOMINANT CLASS (9 downs): WfH 21° allows heels, loafers, boots, leather bags, belts, hats, scarves, evening velvet. The stayHomeOverdressed rule fires for 'stay-home' but not 'work-from-home'. Fix: alias work-from-home to the stay-home occasion family.",
+    "F-U2": "Date 24° mismatches (5 downs): velvet dress + loafers (9), joggers + boots + canvas bag (26), green shorts + knit sweater + boots (27), knit sweater + knit scarf + boots (46), f1 tee + running shoes + knit scarf (47). The date-night formality band needs a temperature-coupled ceiling — heavy layers at 24° are wrong.",
+    "F-U3": "Knit scarf + leather sneakers at yoga 21° (53, 54): yoga is an athletic context — outdoor scarves and leather footwear don't belong. The gym athletic-subtype rule needs to extend to yoga.",
+    "F-U4": "Daytime velvet (70): skin-tight red velvet + velvet trousers + heels at day-out 22°. Velvet at daytime casual contexts needs a demotion (currently only demoted at interview/work).",
+    "F-U5": "Sparse probe: tan sandals in rain + office (71): sandals at office 26° rain — the rain footwear rule and office ceiling both missed. Sparse probe, untagged.",
+    "F-U6": "Sparse probe: pink+green concert least-bad (76): the T-325 weight bump still isn't enough. Least-bad coherence clash demotion needs a stronger penalty or hard gate.",
+    "F-U7": "Knit scarf with cotton shorts coherence (borderline 39, 48, 50, 51): mixed-season accessories (warm scarf + summer garments) read incoherent even in least-bad rows."
+  },
+  "heldUp": "casual-friday 18° rain, concert 19° rain, run 8° rain (7-8, 11-12, 24-25, 44-45, 55) all properly layered with rain-appropriate footwear. Party 30° (64) spot-on.",
+  "context": "19 downs out of 76 = 25%. BUT: 9 of 19 are one bug — work-from-home not aliasing stay-home. Fix that one mapping and the rate drops to 13%. The judges' consensus (8 downs) undercounted because they rated the same pack differently — Anay caught 11 more."
+}
