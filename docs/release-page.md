@@ -30,4 +30,4 @@ Photograph your clothes once. Get the perfect outfit every morning.
 - Backup/restore to a file; Sentry crash reporting; dark mode; motion; haptics
 - Fabric, pattern, fit, season, material — every tag editable, every piece
 
-**Build**: verified run 51620487122 · sha256 (see docs/PUBLISHED.md)
+**Build**: verified run 51753200723 · sha256 (see docs/PUBLISHED.md)
