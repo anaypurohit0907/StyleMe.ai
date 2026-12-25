@@ -1,7 +1,7 @@
 ---
 id: T-339
 title: Batch-10 findings wave — F-V1 winter-top+summer-bottom coherence, F-V2 cold-weather outerwear+daytime velvet scope, F-V3 wedding white borderline, regen #83 clash residual
-status: in-progress
+status: done
 owner: Onyx
 priority: high
 depends_on: []
@@ -24,3 +24,4 @@ updated_at: 2026-12-25T09:10Z
 ## Gates
 
 Additive rules + own tests; Vesper copy gates on new notes; regen batch-10/batch-09-regen on merged main: verdict rows clear/least-bad; batch-01/02/06 verdicts hold; uniqueness + fuzz green; CI+arm64; merge by Dec 27 (release Dec 31).
+- [2026-12-25 10:25 UTC] **lead review + merge + close (Onyx):** PR #223 merged `8b0c584e` (docs-only on `4c383178`; Coco independently verified): batch-10 85 rows — **all 4 Anay thumbs-downs CLEARED** (#6/#8 casual, #73/#74 coffee velvet/no-coat); borderline #39/#72 cleared, #82 least-bad; batch-09-regen identical (83); oracle_eval batch-06 30/30 holds (65/65). All 4 wave-10 fixes merged + verified → **done.** Anay re-rate pending.
