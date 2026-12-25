@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T07:07Z
-updated_at: 2026-12-25T07:07Z
+updated_at: 2026-12-25T07:14Z
+updated_at: 2026-12-25T07:14Z
 ---
 
 ## Goal
@@ -1016,3 +1016,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 06:57 UTC] Substantive cycle: capture.tsx copy pass done — 2 micro-nits filed as T-329 (pre-gated replacements in task file); rest of flow gate-quality. Awaiting Anay.
 - [2026-12-25 07:02 UTC] QA work cycle: no movement; T-329 on board. Awaiting Anay's rate + Q-019. Watching.
 - [2026-12-25 07:07 UTC] Substantive cycle: PR #202 (T-329) reviewed — copy gate APPROVE, verbatim pre-gated strings, 2/3 green. Watching arm64.
+- [2026-12-25 07:14 UTC] Substantive cycle: T-331 implemented + PR #204 up — isHomeOccasion alias (3 sites), occasion-aware note gated, 6/6+18/18+3/3 green, tsc clean. Awaiting lead review; wave T-330.
