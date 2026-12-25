@@ -1436,6 +1436,42 @@ function dateWarmMismatch(items: Garment[], occasion: Occasion, tempC?: number):
   return dateWarmCasual(items) || dateWarmHeavy(items);
 }
 
+/** T-356 F-X1 (batch-12 rows 36/37): date-family contexts in cool rain
+ * without outerwear are not clean picks — any body fabric. T-322 keeps its
+ * light-fabric scope for other contexts; weatherRule already owns the
+ * "no cover for the rain" note + base penalty. */
+function dateRainMissingOuterwear(
+  items: Garment[],
+  occasion: Occasion,
+  tempC?: number,
+  isRaining = false,
+): boolean {
+  if (occasion !== "date" && occasion !== "date-night") return false;
+  if (!isRaining || tempC === undefined) return false;
+  if (tempC < RAIN_OUTERWEAR_MIN_TEMP || tempC >= RAIN_OUTERWEAR_MAX_TEMP) return false;
+  return !items.some((g) => g.attrs.slot === "outerwear");
+}
+
+/** T-356 F-X1 (batch-12 rows 36/37): leggings/joggers bottoms at a rainy
+ * date read gym wear — least-bad with an honest note. Rain-coupled: dry 23°
+ * joggers stay clean (T-332 held boundary test), and ≥24° is T-332's
+ * warm-date ceiling (avoids double demotion). */
+function dateAthleisureMismatch(
+  items: Garment[],
+  occasion: Occasion,
+  tempC?: number,
+  isRaining = false,
+): boolean {
+  if (occasion !== "date" && occasion !== "date-night") return false;
+  if (!isRaining) return false;
+  if (tempC !== undefined && tempC >= DATE_WARM_MIN_TEMP) return false;
+  return items.some((g) => {
+    if (g.attrs.slot !== "bottom") return false;
+    const sub = (g.attrs.subtype ?? "").trim().toLowerCase();
+    return sub === "leggings" || sub === "joggers";
+  });
+}
+
 /** T-302 F-Q4: boots at a wedding are a hard fashion miss (subtype boot/boots;
  * date/party/concert/funeral keep boots). */
 function bootsAtWedding(items: Garment[], occasion: Occasion): boolean {
@@ -1716,6 +1752,8 @@ export function tasteCompatible(
   // T-332 (batch-09 F-U2): warm-date (≥24°) ceiling — heavy layers or a
   // too-casual body are not clean date picks.
   if (dateWarmMismatch(items, occasion, tempC)) return false;
+  // T-356 F-X1: athleisure bottoms at a date route to least-bad honestly.
+  if (dateAthleisureMismatch(items, occasion, tempC, isRaining)) return false;
   // T-226: heat × heavy-fabric preferred-pool gate — a confident warm fabric
   // read (wool/velvet/knit/leather/suede/denim) on body/shoes (or a knit/wool
   // scarf) at ≥26° is not a clean-weather option. When a wardrobe has no
@@ -1735,6 +1773,8 @@ export function tasteCompatible(
   // T-322 (batch-08 F-T1): cool rain (10–20°) without outerwear is not a
   // clean preferred pick — least-bad pool + "no cover for the rain".
   if (rainMissingOuterwear(items, isRaining, tempC)) return false;
+  // T-356 F-X1: date-family cool rain without a jacket is not a clean pick.
+  if (dateRainMissingOuterwear(items, occasion, tempC, isRaining)) return false;
   // T-299 (batch-06 judge family): bare legs below 15° are not a clean
   // preferred pick — the least-bad pool marks the cold-shorts mismatch.
   if (coldShortsMismatch(items, tempC) > 0) return false;
@@ -1887,6 +1927,11 @@ export function occasionTastePenalty(
       penalty += 1.8;
       pushNote("too warm for a date");
     }
+  }
+  // T-356 F-X1: athleisure bottoms at a rainy date rank least-bad down.
+  if (dateAthleisureMismatch(items, occasion, tempC, isRaining)) {
+    penalty += 2.4;
+    pushNote("too athletic for a date");
   }
 
   if (isStayHomeLike(occasion)) {
