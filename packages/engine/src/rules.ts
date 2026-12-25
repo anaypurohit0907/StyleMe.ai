@@ -1201,6 +1201,7 @@ function dateSloppyMismatch(items: Garment[], occasion: Occasion): boolean {
  * bodies (avg <2.5: tee/joggers/running-shoes looks) are wrong for a 24°
  * date. Date 20°/cool dates stay untouched. */
 export const DATE_WARM_MIN_TEMP = 24;
+export const DATE_WARM_MAX_TEMP = 26;
 
 function dateWarmHeavy(items: Garment[]): boolean {
   const body = items.filter(
@@ -1241,7 +1242,7 @@ function dateWarmMismatch(items: Garment[], occasion: Occasion, tempC?: number):
   // T-332 scope: the named date occasions only (coffee/brunch share the date
   // family but are daytime-casual contexts — the ceiling must not leak).
   if (occasion !== "date" && occasion !== "date-night") return false;
-  if (tempC === undefined || tempC < DATE_WARM_MIN_TEMP) return false;
+  if (tempC === undefined || tempC < DATE_WARM_MIN_TEMP || tempC >= DATE_WARM_MAX_TEMP) return false;
   return dateWarmCasual(items) || dateWarmHeavy(items);
 }
 
@@ -1478,7 +1479,12 @@ export function occasionTastePenalty(
     pushNote("too sloppy for a date");
   }
   // T-332 F-U2: warm-date ceiling — rank too-casual and too-warm picks down.
-  if ((occasion === "date" || occasion === "date-night") && tempC !== undefined && tempC >= DATE_WARM_MIN_TEMP) {
+  if (
+    (occasion === "date" || occasion === "date-night") &&
+    tempC !== undefined &&
+    tempC >= DATE_WARM_MIN_TEMP &&
+    tempC < DATE_WARM_MAX_TEMP
+  ) {
     if (dateWarmCasual(items)) {
       penalty += 2.4;
       pushNote("too casual for a date");

@@ -89,11 +89,16 @@ describe("T-332 F-U2 warm-date (24°) ceiling", () => {
     expect(tasteCompatible(dressHeels, "date", 24)).toBe(true);
   });
 
-  it("boundary: 23° unaffected; 24° is the start of the ceiling", () => {
+  it("boundary: 23° unaffected; 24–25° ceiling; ≥26° hands off to T-226 heat rules", () => {
     const row26 = [teeF2, joggers, boots, canvasBag];
+    const lowFormal = [teeF2, joggers, g("s2b", "shoes", ["black"], 3, { subtype: "loafers" })];
     expect(DATE_WARM_MIN_TEMP).toBe(24);
     expect(tasteCompatible(row26, "date", 23)).toBe(true);
     expect(tasteCompatible(row26, "date", 24)).toBe(false);
+    expect(tasteCompatible(lowFormal, "date", 25)).toBe(false);
+    // ≥26° is T-226's heat-fabric axis; the 24–25° warm-date ceiling stops
+    // so the 26°+ heavy rules + uniqueness spread are untouched.
+    expect(tasteCompatible(lowFormal, "date", 26)).toBe(true);
   });
 
   it("date-night 20° unaffected; non-date contexts unaffected (casual tee+joggers 24° clean)", () => {
