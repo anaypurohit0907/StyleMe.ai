@@ -79,7 +79,12 @@ describe("T-340 F-V1 winter top + summer bottom", () => {
     expect(tasteCompatible([knitSweater, cottonShorts], "casual", 20)).toBe(false);
     expect(tasteCompatible([knitSweater, cottonShorts], "casual", 25)).toBe(false);
     expect(tasteCompatible([sweaterSub, cottonShorts], "casual", 26)).toBe(true);
-    expect(tasteCompatible([sweaterSub, cottonShorts], "date", 23)).toBe(true);
+    expect(tasteCompatible([sweaterSub, cottonShorts], "date", 26)).toBe(true);
+    // T-359 F-Y2 (mega row 70): date joins the band at 20–25° (knit sweater +
+    // shorts at date 24° used to stay clean). Coffee/brunch stay untouched.
+    expect(tasteCompatible([sweaterSub, cottonShorts], "date", 23)).toBe(false);
+    expect(tasteCompatible([sweaterSub, cottonShorts], "coffee", 23)).toBe(true);
+    expect(tasteCompatible([sweaterSub, cottonShorts], "brunch", 23)).toBe(true);
     // Scoped to literal casual (batch-09-regen WFH/day-out rows stay untouched).
     expect(tasteCompatible([knitSweater, cottonShorts], "work-from-home", 21)).toBe(true);
     expect(tasteCompatible([knitSweater, cottonShorts], "day-out", 22)).toBe(true);
