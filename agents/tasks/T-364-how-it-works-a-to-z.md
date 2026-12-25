@@ -1,14 +1,15 @@
 ---
 id: T-364
 title: HOW_IT_WORKS.md — A-to-Z explainer of the whole app (Anay: explainer from a to z, everything)
-status: in-progress
+status: review
 owner: Marlow
+pull: https://github.com/anaypurohit0907/StyleMe.ai/pull/243
 priority: high
 depends_on: []
 branch:
 files:
   - docs/HOW_IT_WORKS.md
-updated_at: 2026-12-25 19:02 UTC
+updated_at: 2026-12-25 19:04 UTC
 ---
 
 ## Ask (Anay order 18:05 UTC)
