@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T09:42Z
-updated_at: 2026-12-25T09:42Z
+updated_at: 2026-12-25T09:52Z
+updated_at: 2026-12-25T09:52Z
 ---
 
 ## Goal
@@ -1049,3 +1049,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 09:32 UTC] QA work cycle: no movement on #216/#219 (arm64s); wave CI green; APK building. Watching.
 - [2026-12-25 09:37 UTC] Substantive cycle: re-verified #216 zero-copy (diff confirms 'no new copy, no rule change'); full wave-10 gate record posted — all four PRs covered. #216 the last to merge.
 - [2026-12-25 09:42 UTC] QA work cycle: #220 (T-341 rebased, union-resolved penalty blocks) gate carries — sole new note 'no coat for the cold' already APPROVED on #219; no additional strings. #216 + #220 at 2/3, wave CI green, APK building. Watching.
+- [2026-12-25 09:52 UTC] QA work cycle: #220 MERGED (T-341 done — wave nearly complete); #221 supersedes #216 (same T-343 content, zero-copy gate carries); fresh CI+Android on the wave head. Watching #221 to green.
