@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T18:23Z
-updated_at: 2026-12-25T18:23Z
+updated_at: 2026-12-25T18:32Z
+updated_at: 2026-12-25T18:32Z
 ---
 
 ## Goal
@@ -1108,3 +1108,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 18:13 UTC] QA work cycle: no movement — #237 rebase pinged (Marlow); T-361 gated on merge. Watching.
 - [2026-12-25 18:18 UTC] QA work cycle: #237 rebased → MERGEABLE, CI+arm64 rerunning; then wave-12 5/5 → T-361 regen → re-rate → publish. Watching.
 - [2026-12-25 18:23 UTC] QA work cycle: #237 2/3 (arm64 in progress), review-ready; CI green. One merge from wave-12 5/5.
+- [2026-12-25 18:32 UTC] Substantive cycle: wrote docs/ENGINE.md (T-366) grounded in engine source — pipeline, weights, rule families/thresholds, convergence table, file map; PR #238 up. Docs-only.
