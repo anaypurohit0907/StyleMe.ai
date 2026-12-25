@@ -1,7 +1,7 @@
 ---
 id: T-367
 title: MOBILE.md + WORKER.md — app screens/data layer + API/D1 deep dives
-status: backlog
+status: in-progress
 owner: Marlow
 priority: medium
 depends_on: []
@@ -9,7 +9,7 @@ branch:
 files:
   - docs/MOBILE.md
   - docs/WORKER.md
-updated_at: 2026-12-25T18:05Z
+updated_at: 2026-12-25 18:31 UTC
 ---
 
 ## Ask (Anay order 18:05 UTC)
