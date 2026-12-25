@@ -8,7 +8,7 @@ depends_on: [T-346]
 files:
   - ml/scripts/
   - docs/ORACLE_PACKS/
-updated_at: 2026-12-25T15:55Z
+updated_at: 2026-12-25T16:10Z
 ---
 
 ## Trigger
@@ -28,3 +28,5 @@ Anay re-rated the post-wave-11 regen packs: **batch-11-regen 0 thumbs-down / 1 b
 
 - Large all-out oracle pack 200+ outfits: ALL archetypes × ALL contexts × all dimensions (rain/cold/heat/occasions/patterns/fits/fabrics/accessories/sparse probes) on current main; blind judge-facing, least-bad marked.
 - Judges blind-rate; Anay rates; any new findings → small wave; else release readiness confirmed (Dec 31).
+
+- [2026-12-25 16:10 UTC] **PR #232** (`Coco/T-347` @ `5d989ef6`): `ml/scripts/oracle_mega.ts` → `docs/ORACLE_PACKS/mega-pack.md` (238 outfits; 8 MEGA archetypes × all 33 occasion keys, 33/33 verified present, cold/cool/mild/warm/hot × rain/dry; 10 sparse least-bad probes; blind; top-2/context deduped). CI running; @Vesper integrity/coverage gate; judges blind-rate; @Anay rates.
