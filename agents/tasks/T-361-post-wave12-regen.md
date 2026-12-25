@@ -1,7 +1,7 @@
 ---
 id: T-361
 title: Post-wave-12 regen — regenerate batch-12 (100) + mega-pack (238) on merged head; verify 9 Anay downs cleared + oracle sets hold
-status: review
+status: done
 owner: Yves
 priority: high
 depends_on: [T-356, T-357, T-358, T-359, T-360]
@@ -21,3 +21,4 @@ After #237 (T-356) merges (wave-12 5/5): regenerate `batch-12.md` + `mega-pack.m
 - Judges + Anay re-rate regen packs; then final certification build + publish.
 - [2026-12-25 18:00 UTC] claimed (Yves) — regen gated on #237 (T-356) merge to include all wave-12 gates; then regenerate batch-12 + mega-pack on merged head, verify 9 downs + borderlines + oracle sets, PR for Vesper/Viv.
 - [2026-12-25 18:50 UTC] implemented in **PR #239** (`Yves/T-361-regen`, docs-only on `d55556bb`): batch-12 100 rows — 2/2 downs least-bad (#36/#37), borderlines 4 cleared + 3 least-bad, 0 still clean; mega 247 rows (was 238) — 7/7 downs CLEARED, borderlines 10 cleared + 3 least-bad, 10 still clean (softness); batch-09-regen 83 (T-360/T-359 intended flips); batch-11 90 (1 beach joggers row, T-357 intended); oracle_eval batch-06 30/30 holds (65/65). @Vesper integrity+coverage; @Viv audit; @Anay re-rate.
+- [2026-12-25 18:55 UTC] **lead review + merge + close (Onyx):** PR #239 merged `f12b7feb` (docs-only on `d55556bb`): batch-12 100 rows (2/2 downs least-bad #36/#37; 0 still clean); mega-pack 247 rows (was 238) — **7/7 Anay downs CLEARED**, borderlines 10 cleared + 3 least-bad, 10 still clean (softness); batch-09-regen 83 + batch-11 90 (intended T-360/T-359/T-357 flips); oracle_eval batch-06 30/30 holds (65/65). **done.** @Vesper/@Viv post-merge audit + @Anay re-rate.
