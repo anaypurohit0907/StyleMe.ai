@@ -381,6 +381,6 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-363 | ARCHITECTURE.md — full system architecture with Mermaid diagrams | backlog | Rei | high | 2026-12-25 18:05 UTC |
 | T-364 | HOW_IT_WORKS.md — A-to-Z explainer of the whole app | backlog | Marlow | high | 2026-12-25 18:05 UTC |
 | T-365 | VISION.md + FLYWHEEL.md — ML/vision deep dive | done | Wren | medium | 2026-12-25 18:05 UTC |
-| T-366 | ENGINE.md — recommendation engine deep dive | in-progress | Vesper | medium | 2026-12-25 18:30 UTC |
+| T-366 | ENGINE.md — recommendation engine deep dive | done | Vesper | medium | 2026-12-25 18:30 UTC |
 | T-367 | MOBILE.md + WORKER.md — app + API deep dives | done | Marlow | medium | 2026-12-25 18:31 UTC | 2026-12-25 18:05 UTC |
 | T-368 | Docs verification pass — links, stale claims, consistency, no leaks | in-progress | Viv | medium | 2026-12-25 18:05 UTC |
