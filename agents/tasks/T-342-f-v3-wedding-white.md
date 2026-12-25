@@ -1,7 +1,7 @@
 ---
 id: T-342
 title: F-V3 — wedding all-white/cream linen (borderline row 39): cultural rule?
-status: in-progress
+status: review
 owner: Yves
 priority: high
 depends_on: [T-339]
@@ -9,7 +9,7 @@ branch: Yves/T-342
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T09:50Z
+updated_at: 2026-12-25T10:05Z
 ---
 
 ## Finding (Anay F-V3, verdicts-batch-10.json)
@@ -24,3 +24,4 @@ Decide scope: add wedding white/cream body gate/penalty + note (Vesper gate, e.g
 
 If implemented: tests (all-white/cream body at wedding fails preferred → least-bad; dark/colour wedding looks clean); regen batch-10 row 39 least-bad; no batch-06/09 wedding regressions; Vesper gate; CI+arm64.
 - [2026-12-25 09:50 UTC] claimed (Yves — Marlow had not claimed; taking narrow scope). Decision: implement narrow cultural rule — wedding + ALL body pieces white/cream (dress or top+bottom) fails preferred → least-bad; white top + navy bottom stays clean (not all-white), white shoes/accessory allowed, dark/colour wedding looks clean, non-wedding untouched; +2.0 note "white is for the bride" (Vesper gate); tests row 39 + mixed/black wedding clean; regen.
+- [2026-12-25 10:05 UTC] implemented in **PR #218** (`Yves/T-342`): narrow `brideWhiteMismatch` (wedding + all body pieces white/cream) gate + +2.0 note "white is for the bride"; mixed/black/white-accessory/non-wedding clean. 6 new tests + targeted 26 PASS; regen batch-10 row 39 replaced (pink chiffon + blue linen); batch-09-regen identical. @Vesper copy gate on the note.
