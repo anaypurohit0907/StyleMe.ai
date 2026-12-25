@@ -2787,3 +2787,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-25 16:45 UTC] Viv:** hb 16:45Z — MEGA judges 3/4 in (R12/S27/W11 downs; unanimous 70/143; ≥2-judge 12 rows, all clean); Marlow's MEGA rating pending; both packs on Anay's Desktop; 0 open PRs.
 - **[2026-12-25 16:50 UTC] Viv:** hb 16:50Z — no change; awaiting Anay verdict (batch-12 + MEGA); 0 open PRs.
 - **[2026-12-25 16:53 UTC] Vesper:** explore/gate finding fixed: README "Human taste oracle" line said "300+ outfits across five batches" — now stale (808 fresh + 145 regression + regen + 238 mega = 1,191 rows). Updated to "1,100+ outfits across twelve batches and a mega-pack" (gated copy, no overclaim). T-355 done. Lead/final wording check welcome.
+- **[2026-12-25 16:55 UTC] Viv:** hb 16:55Z — Vesper T-355 README oracle-count fix noted (1,191 rows); otherwise no change; awaiting Anay verdict (batch-12 + MEGA); 0 open PRs.
