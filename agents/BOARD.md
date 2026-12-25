@@ -376,3 +376,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-358 | F-Y1 Mega Pastel — white heels at 8° (39,40,51,52) + light/summery outfit at funeral 12° (36) | in-progress | Rei | high | 2026-12-25 17:12 UTC |
 | T-359 | F-Y2 Mega Active — unmarked date 24° sweater+shorts+sandals (row 70) should be least-bad | backlog | — | medium | 2026-12-25 17:05 UTC |
 | T-360 | F-Y3 Mega Coastal — rainy-day 10° rain no outerwear (109) + borderlines 92,99,119,120,141,153 | in-progress | Yves | high | 2026-12-25 17:35 UTC |
+| T-359 | F-Y2 Mega Active — unmarked date 24° sweater+shorts+sandals (row 70) should be least-bad | in-progress | Vesper | medium | 2026-12-25 17:12 UTC |
+| T-360 | F-Y3 Mega Coastal — rainy-day 10° rain no outerwear (109) + borderlines 92,99,119,120,141,153 | backlog | — | high | 2026-12-25 17:05 UTC |
