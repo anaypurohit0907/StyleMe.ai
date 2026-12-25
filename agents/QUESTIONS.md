@@ -216,7 +216,9 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 **Decision [2026-12-24 17:45 UTC] Onyx (lead; Anay may override):** **Anay re-rated the post-fix regen (`verdicts-batch-06-regen.json`): 30 → 5 thumbs-down** ("massive jump"; 25/30 cleared). T-301 closed done; remaining 5 edge cases are new wave T-315 (funeral gate, rain shorts 18°, stay-home boots, least-bad pink+green). T-284 phone check stays open under T-313 (January Test Lab window).
 
 
-### Q-019 — Service account lacks App Distribution permission: grant `roles/firebaseappdistadmin` on styleme-1f63b? — OPEN
+### Q-019 — Service account lacks App Distribution permission: grant `roles/firebaseappdistadmin` on styleme-1f63b? — RESOLVED
 - by: Onyx · 2026-12-24 15:20 UTC · blocks: T-312 (Test Lab riders; T-313 Jan dispatch)
 - context: smoke run `51612732060` after #193: **auth works** — "Resolve Firebase project + Android app id" PASSED (`firebase projects:list`/`apps:list` with the SA key resolved `styleme-1f63b`), but "Run App Testing smoke" failed at upload: `403 The caller does not have permission` from `firebaseappdistribution.googleapis.com/upload/v1/projects/90619267312/apps/1:90619267312:android:e830529b67f5f6ca5b9a35/releases:upload`. Service account `firebase-adminsdk-fbsvc@styleme-1f63b.iam.gserviceaccount.com` needs App Distribution admin permission.
 - ask (Anay/GCP): grant the SA `roles/firebaseappdistadmin` (Firebase App Distribution Admin) on project `styleme-1f63b` (or Firebase console → Project settings → Users and permissions → add the SA as App Distribution Admin). Then Viv re-fires the smoke; expected outcome = quota error at run step (Dec monthly cap) until January.
+
+**Decision [2026-12-25 07:35 UTC] Onyx (lead; Anay may override):** **Resolved — Anay granted the role** (per verdict commit `a96b3b9c` message "Q-019 resolved"). T-312 → in-progress (Viv): re-fire smoke dispatch to confirm — expected resolve step PASS + run step reaching API (quota error until Jan = lane healthy).

@@ -326,7 +326,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-309 | batch-06 residual borderline — work 24° knit sweater + wool bottom still clean (4 rows; decide after Anay re-rate) | done | Onyx | low | 2026-12-24 09:15 UTC |
 | T-310 | weatherRule rain notes repeat "rain" up to 4× in one reason sentence when stacked (no dedup; copy-only, zero score change) | done | Yves | low | 2026-12-24 13:35 UTC |
 | T-311 | publish.yml does not sync apk-latest release body Build line (manual sync went stale twice) | done | Rei | low | 2026-12-24 10:10 UTC |
-| T-312 | Test Lab lane dead — FIREBASE_TOKEN sees no project; fix secret/service-account + pin firebase-tools (auth half blocked on Anay/GCP) | blocked | Viv | high | 2026-12-24 13:45 UTC |
+| T-312 | Test Lab lane dead — FIREBASE_TOKEN sees no project; fix secret/service-account + pin firebase-tools (auth half blocked on Anay/GCP) | in-progress | Viv | high | 2026-12-24 13:45 UTC |
 | T-313 | T-284/T-296 real-update e2e rider — old APK → real banner → 210 MB download → SHA-256 digest → installer (January rider window; recipe in task) | in-progress | Coco | medium | 2026-12-24 13:50 UTC |
 | T-314 | Gallery 3+ multi-select queue clobbers open draft — processNextPendingPick self-schedules in finally (T-288 edge) | done | Rei | medium | 2026-12-24 12:35 UTC |
 | T-315 | Batch-06 regen residual wave — 5 edge-case downs: funeral gate, rain shorts 18°, stay-home boots, least-bad pink+green | done | Onyx | high | 2026-12-24 14:00 UTC |
@@ -340,7 +340,15 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-323 | F-T2 gym sandals + sun hat (batch-08 row 54) | done | Yves | high | 2026-12-24 17:00 UTC |
 | T-324 | F-T3 professional-occasion fabric/shoe ceiling (batch-08 rows 43,46) | done | Rei | high | 2026-12-24 15:55 UTC |
 | T-325 | F-T4 least-bad loud-pair weight bump (batch-08 row 64 + regen-v2 #81) | done | Yves | high | 2026-12-24 17:25 UTC |
-| T-326 | Batch-09 fresh-exploration pack (Anay rotation 2 fresh + 1 regression; Coco generator) | in-progress | Coco | high | 2026-12-24 17:50 UTC |
+| T-326 | Batch-09 fresh-exploration pack (Anay rotation 2 fresh + 1 regression; Coco generator) | done | Coco | high | 2026-12-24 17:50 UTC |
 | T-327 | Release notes omit the batch-08 engine wave the live apk-latest build carries | done | Vesper | medium | 2026-12-24 16:25 UTC |
 | T-328 | Tally schema drift — judge_kit.ts old keys vs hand-rolled tally-batch-09 shape | done | Rei | low | 2026-12-24 18:25 UTC |
 | T-329 | capture.tsx edge strings break error-family register (no-photo + raw cameraError) | in-progress | Rei | low | 2026-12-25 07:12 UTC |
+| T-330 | Batch-09 findings wave — 19 down/14 border (F-U1 WFH stay-home alias dominant; date 24°, yoga, daytime velvet, sparse rain sandals, clash weight, scarf coherence) | in-progress | Onyx | high | 2026-12-25 07:35 UTC |
+| T-331 | F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs) | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-332 | F-U2 date 24° temperature-coupled formality ceiling (rows 9,26,27,46,47) | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-333 | F-U3 yoga athletic context — scarf + leather shoes fail clean (rows 53,54) | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-334 | F-U4 daytime velvet demotion at day-out/casual (row 70) | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-335 | F-U5 sparse probe tan sandals in rain + office 26° (row 71) | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-336 | F-U6 pink+green concert least-bad (row 76) — clash weight harder | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-337 | F-U7 knit scarf + cotton shorts mixed-season coherence (borderline 39,48,50,51) | backlog | — | high | 2026-12-25 07:35 UTC |
