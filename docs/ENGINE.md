@@ -256,8 +256,8 @@ and temp-banded:
 
 Fresh contexts expose new venue gaps (batch-06→ waves), then regen converges to
 zero on the fixed families. Both `batch-11-regen` and the regen halves are
-checked on every wave; the target is the same clean rate on the 238-row
-MEGA-PACK once wave-12 is re-rated.
+checked on every wave; the target is the same clean rate on the 247-row
+MEGA-PACK (post-wave-12 regen) once wave-12 is re-rated.
 
 ---
 
