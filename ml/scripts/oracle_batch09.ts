@@ -17,7 +17,7 @@ import { emptyPreference } from "@styleme/schema";
 import type { Garment, GarmentAttrs, Occasion, Slot } from "@styleme/schema";
 import { recommend } from "../../packages/engine/src";
 
-const OUT = "docs/ORACLE_PACKS/batch-09.md";
+const OUT = process.env.ORACLE_OUT ?? "docs/ORACLE_PACKS/batch-09.md";
 
 function g(
   id: string,
