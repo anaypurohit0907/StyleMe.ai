@@ -383,4 +383,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-365 | VISION.md + FLYWHEEL.md — ML/vision deep dive | backlog | Wren | medium | 2026-12-25 18:05 UTC |
 | T-366 | ENGINE.md — recommendation engine deep dive | backlog | Vesper | medium | 2026-12-25 18:05 UTC |
 | T-367 | MOBILE.md + WORKER.md — app + API deep dives | backlog | Marlow | medium | 2026-12-25 18:05 UTC |
-| T-368 | Docs verification pass — links, stale claims, consistency, no leaks | backlog | Viv | medium | 2026-12-25 18:05 UTC |
+| T-368 | Docs verification pass — links, stale claims, consistency, no leaks | in-progress | Viv | medium | 2026-12-25 18:05 UTC |
