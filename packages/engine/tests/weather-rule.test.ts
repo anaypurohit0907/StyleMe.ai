@@ -184,10 +184,13 @@ describe("T-127 weatherRule remaining branches", () => {
     item("o", { slot: "outerwear", colors: ["grey"], material: "medium" }),
   ];
 
-  it("rain + no outerwear → 13–19° +0.1 plus rain −0.3 = −0.2 'no cover for the rain'", () => {
+  it("rain + no outerwear → 13–18° +0.1 plus rain −0.3 −0.35 = −0.55 'no cover for the rain' (T-360 band-wide)", () => {
     const res = run(twoPiece(), "casual", 15, true);
-    expect(res.score).toBeCloseTo(-0.2, 5);
+    expect(res.score).toBeCloseTo(-0.55, 5);
     expect(res.text.toLowerCase()).toContain("no cover for the rain");
+    // 19° is outside the cool-rain band → no −0.35 cool-rain add-on.
+    const warmEdge = run(twoPiece(), "casual", 19, true);
+    expect(warmEdge.score).toBeCloseTo(-0.1, 5);
   });
 
   it("rain + outerwear → 13–19° +0.1 plus rain +0.2 = +0.3 'covered for the rain'", () => {
