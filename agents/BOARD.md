@@ -391,5 +391,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-372 | Marketing launch kit — friends-first message, Reddit wave posts, launch timeline, reply kit | done | Sable | high | 2026-12-25 19:30 UTC |
 | T-373 | Worker/API security + privacy review for public wave | backlog | Indigo | high | 2026-12-25 19:30 UTC |
 | T-374 | Data safety — full flywheel corpus backup flywheel-corpus-2 + verify assets | done | Wren | medium | 2026-12-25 19:30 UTC |
-| T-375 | Public copy + docs final gate — release page, README, marketing posts, overclaim audit | backlog | Vesper | high | 2026-12-25 19:30 UTC |
+| T-375 | Public copy + docs final gate — release page, README, marketing posts, overclaim audit | in-progress | Vesper | high | 2026-12-26 01:55 UTC |
 | T-376 | Launch-day ops readiness — funnel queries (users/garments/recommends/wears), health/rate-limit checks, rollback card | done | Coco | high | 2026-12-26 19:55 UTC |
