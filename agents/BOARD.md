@@ -393,3 +393,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-374 | Data safety — full flywheel corpus backup flywheel-corpus-2 + verify assets | backlog | Wren | medium | 2026-12-25 19:30 UTC |
 | T-375 | Public copy + docs final gate — release page, README, marketing posts, overclaim audit | backlog | Vesper | high | 2026-12-25 19:30 UTC |
 | T-376 | Launch-day ops readiness — funnel queries, health/rate-limit checks, rollback card | backlog | Coco | high | 2026-12-25 19:30 UTC |
+| T-378 | RELEASE.md stale state snapshot — 2026-11-25 worker/test counts + emulator-only device lane (T-368 finding) | in-progress | Vesper | low | 2026-12-26 01:35 UTC |

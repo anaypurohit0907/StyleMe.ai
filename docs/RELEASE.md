@@ -4,11 +4,15 @@ One source of truth for the next release window. **Deploy is Anay-gated** — th
 file records order and commands, not authorization. Do not run the deploy steps
 until Anay posts `deploy approved` on the chatboard.
 
-_State at 2026-11-25 09:24 UTC · worker live `a934ce2f` (06:13) · migrations
-`0001`–`0007` head (0007_mask_edits) · engine 335 / worker 49 tests green (recount 2026-12-23) · local AVDs
-unusable on this host; the T-046 CI x86_64 lane is the device path and its first
-green run is pending. Re-read the main SHA at release time — do not treat this
-snapshot as the release commit._
+_State at 2026-12-25 · live APK `apk-latest` = run `51829141846` / `d55556bb`
+(see `docs/PUBLISHED.md` — single source of truth for the live build) ·
+migrations `0001`–`0007` head (0007_mask_edits) · engine 607 (80 files) /
+worker 49 (7 files) tests green (CI `51829141822`) · device lane: Firebase Test
+Lab (`testlab.yml` — December quota exhausted, riders resume in January) ·
+worker live state: run `wrangler deployments list` before any worker change
+(last recorded live `a934ce2f` on 2026-11-25; worker code has moved since).
+Re-read the main SHA at release time — do not treat this snapshot as the
+release commit._
 
 ## 0. Pre-flight (always)
 
@@ -20,7 +24,7 @@ npx turbo run typecheck --filter=@styleme/schema --filter=@styleme/engine \
 cd apps/mobile && npx expo lint
 ```
 
-Expected: engine 335, worker 49, tsc ×4, lint 0 errors (9 pre-existing warnings). Recount at release time — the suites grow.
+Expected (2026-12-25): engine 607 (80 files), worker 49 (7 files), tsc ×4, lint 0 errors (9 pre-existing warnings). Recount at release time — the suites grow.
 Do not release on red. Record the main SHA in the release note.
 
 ## 1. Version + migration inventory
@@ -126,7 +130,17 @@ Local guard: `npm run hooks:install` once per clone enables
 push that touches code; coordination-only pushes skip instantly. Emergency
 bypass is `git push --no-verify`, with the reason in `agents/CHATBOARD.md`.
 
-### Emulator lane — blocked (T-046)
+### Device lane — Firebase Test Lab (T-312)
+
+Physical-device checks run through Firebase Test Lab (`.github/workflows/testlab.yml`
++ `testlab-screenshots.yml`): AI-guided rider suites and a smoke/screenshot pass on
+real Android devices. Auth uses a GCP service account with
+`roles/firebaseappdistadmin` (Q-019); the screenshot-export and app-distribution
+steps are verified. The monthly quota (200 tests) was exhausted in December 2026
+— fresh quota resumes in January; T-313 tracks the real-update e2e rider. The
+emulator lane below (T-046) is historical and superseded by this lane.
+
+### Emulator lane — historical (T-046, superseded by Test Lab)
 
 No working emulator lane as of 2026-11-25. Do not claim a device pass from an
 emulator until this section changes.
@@ -201,6 +215,6 @@ consent-gated recovery calls `resetDeviceIdentity()` (`apps/mobile/src/app/(tabs
 - AAB builds in CI (`bundleRelease`) but Play uploads stay manual — deliberate,
   deploy/upload automation is user-gated.
 - iOS has no CI build/signing lane yet.
-- Emulator x86_64 lane pending (T-046); do not claim device checks before it boots.
+- Emulator x86_64 lane not available (T-046); device checks run on Firebase Test Lab instead.
 - ModaNet/Fashionpedia corpora are non-commercial licensed — eval/research only
   until reviewed for commercial use.
