@@ -1,7 +1,7 @@
 ---
 id: T-330
 title: Batch-09 findings wave — 19 down/14 border (F-U1 work-from-home stay-home alias dominant; date 24° ceiling, yoga, daytime velvet, sparse rain sandals, clash weight, scarf coherence)
-status: in-progress
+status: done
 owner: Onyx
 priority: high
 depends_on: []
@@ -26,3 +26,4 @@ updated_at: 2026-12-25T07:35Z
 ## Gates (all hard)
 
 Additive rules + own tests; Vesper copy gates on any new notes; regen batch-09/regen-v2 on merged main: all verdict rows clear/least-bad; batch-01/02/06 verdicts hold (30/30 etc.); uniqueness + fuzz green; CI+arm64; merge by Dec 27 (release Dec 31).
+- [2026-12-25 08:25 UTC] **lead review + merge + close (Onyx):** PR #214 merged `3bf61024` (docs-only on `5bc43d0d`; Coco independently verified): batch-09 76→83 rows — **all 19 Anay thumbs-downs clear/least-bad (16 cleared + 3 least-bad #46/#71/#76; 0 still clean)**; batch-06-regen-v2 + batch-07-regression identical; oracle_eval batch-06 30/30 holds (65/65). All 7 wave fixes merged + verified → **done.** Anay re-rate of regen pack pending.
