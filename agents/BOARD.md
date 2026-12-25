@@ -360,5 +360,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-343 | regen #83 pink+green sparse least-bad residual (1/83) | done | Rei | high | 2026-12-25 10:10 UTC |
 | T-344 | T-341 no-coat penalty fires in normal pass for rainy 5–9° (gate dry-only) — scope leastBad/!isRaining (Viv note) | done | Yves | low | 2026-12-25 10:40 UTC |
 | T-345 | Post-wave-10 regen — superseded by Yves PR #223 (filed same minute); independently verified by Coco | done | Coco | high | 2026-12-25 10:35 UTC |
-| T-346 | Batch-11 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | in-progress | Coco | high | 2026-12-25 10:30 UTC |
+| T-346 | Batch-11 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | review | Coco | high | 2026-12-25 10:50 UTC |
 | T-347 | MEGA-PACK — 200+ outfits all archetypes × all contexts × all dimensions (trigger batch-11 ≤2% clean) | backlog | — | high | 2026-12-25 10:30 UTC |
