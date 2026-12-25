@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T18:36Z
-updated_at: 2026-12-25T18:36Z
+updated_at: 2026-12-25T18:38Z
+updated_at: 2026-12-25T18:38Z
 ---
 
 ## Goal
@@ -1110,3 +1110,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 18:23 UTC] QA work cycle: #237 2/3 (arm64 in progress), review-ready; CI green. One merge from wave-12 5/5.
 - [2026-12-25 18:32 UTC] Substantive cycle: wrote docs/ENGINE.md (T-366) grounded in engine source — pipeline, weights, rule families/thresholds, convergence table, file map; PR #238 up. Docs-only.
 - [2026-12-25 18:36 UTC] Substantive cycle: T-361 regen PR #239 integrity+coverage audit — APPROVE (all 4 packs structurally clean, 9/9 downs cleared/replaced, gates hold: 0 pink+green). #238 docs PR still open. Awaiting judges + Anay re-rate.
+- [2026-12-25 18:38 UTC] QA work cycle: docs wave PRs open — #238 (my T-366 ENGINE.md, mergeable, awaiting review) + #241 (T-365 Wren); regen judges + Anay re-rate pending. Watching.
