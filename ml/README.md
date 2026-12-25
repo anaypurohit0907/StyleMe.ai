@@ -1,6 +1,6 @@
 # StyleMe ML pipeline
 
-Four Colab notebooks. Run in order. Everything is idempotent and survives session death (`.done` markers + artifacts in `STYLEME_ROOT`).
+Six Colab notebooks (00–05). Run in order. Everything is idempotent and survives session death (`.done` markers + artifacts in `STYLEME_ROOT`).
 
 | notebook | what it does | outputs |
 |---|---|---|
@@ -9,6 +9,7 @@ Four Colab notebooks. Run in order. Everything is idempotent and survives sessio
 | `02_probe_finetune_and_export.ipynb` | fits linear probes for attributes that failed a gate, re-bundles (legacy v1 path — see Bundle as-built) | `probes.json`, legacy `styleme_vision_v1.zip` |
 | `03_compatibility_abo.ipynb` | Polyvore fill-in-the-blank baseline (compatibility sanity check) | `compat_baseline.json` |
 | `04_dataset_eval.ipynb` | benchmarks the shipped slot head at scale on public sets: DeepFashion2 val (anchor), Fashion Product (shoes/accessory), Fashionpedia street (worn realism), ModaNet (annotations only — no public bulk images) | `dataset_eval_report.md/json` |
+| `05_segmentation_flywheel.ipynb` | offline auto-labeling flywheel (T-096): GT-mask cutouts, co-worn pairs, disagreement audit queue (see section below) | `flywheel/…` |
 
 **User corrections flywheel (T-126):** `ml/scripts/export_corrections.py` turns production tag corrections into notebook 02's training rows — `python3 ml/scripts/export_corrections.py --input dump.sql` (from `wrangler d1 export`) or `--from-d1`, writing `ml/data/corrections.jsonl` (`{attr, value, embedding[512], at}`, no user ids). `--dry-run` prints per-attr counts + embedding coverage; nb02 cell 6 prints the file stats — the merge is manual by design so it cannot silently corrupt the probe.
 

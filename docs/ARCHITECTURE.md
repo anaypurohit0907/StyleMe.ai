@@ -22,8 +22,8 @@ graph TB
     end
 
     GH[GitHub Releases<br/>models + APK]
-    TL[Firebase Test Lab<br/>AI-guided riders]
-    SENTRY[Sentry<br/>crash reports opt-in]
+    TL[Firebase App Testing agent<br/>AI-guided riders]
+    SENTRY[Sentry<br/>crash reports (default-on, optional off)]
     METEO[Open-Meteo<br/>geocoding + forecast]
 
     UI --> VISION --> ENGINE --> UI
@@ -33,7 +33,7 @@ graph TB
     WORKER <-->|"city → coords → temp"| METEO
     GH -->|"curl vision bundle"| Phone
     GH -->|"publish.yml"| GH
-    SENTRY -.->|"opt-in crash"| SENTRY
+    SENTRY -.->|"crash report (no PII)"| SENTRY
     TL -->|"e2e riders on APK"| Phone
 ```
 
@@ -42,7 +42,7 @@ graph TB
 | Mobile app | `apps/mobile/` | TypeScript (Expo SDK 58 / RN 0.88) | All user-facing flow; on-device vision + engine |
 | Recommendation engine | `packages/engine/src/` | Pure TypeScript | Rules, scoring, learning, exploration — zero deps |
 | Shared schema | `packages/schema/src/` | TypeScript (zod) | Single source of truth for every type both sides use |
-| Worker API | `apps/worker/src/` | TypeScript (Hono) | Auth, sync, recommend, learn, tone |
+| Worker API | `apps/worker/src/` | TypeScript (Hono) | Auth, sync, recommend, laundry, learn, tone, prefs reset, mask-edit, photos (R2-off) |
 | Design tokens | `packages/design/` | TypeScript | Theme palettes, spacing, type scale |
 | ML pipeline | `ml/` | Python (Colab notebooks) | Training + evaluation; artifacts feed the app |
 
@@ -73,7 +73,7 @@ graph TB
         QUEUE[sync-queue.ts<br/>durable outbox]
         BACKUP[backup.ts<br/>zip export/restore]
         UPDATE[update.ts<br/>in-app update checker]
-        THEME[theme.ts<br/>7 theme palettes]
+        THEME[theme.ts<br/>8 theme palettes]
     end
 
     ONB --> LOCAL
@@ -107,7 +107,7 @@ sequenceDiagram
     C->>V: tag(cutoutUri)
     V->>V: MobileCLIP embed → slot/subtype/fabric heads<br/>+ classical CV color + formality
     V->>C: attrs + confidence
-    C->>D: saveDraft(id, attrs) — auto-save if confident,<br/>review card if not
+    C->>D: saveDraft(id, attrs) → review card<br/>always explicit confirm (T-165)
     C->>Q: enqueueWardrobe snapshot (on Today load)
     Q->>W: POST /v1/wardrobe/sync (best-effort)
     W->>W: tenant-scoped upsert (composite PK)
@@ -124,7 +124,9 @@ graph TB
         LEARN[POST /v1/learn<br/>idempotent by jobId]
         LAUNDRY[POST /v1/laundry]
         TONE[GET /v1/tone]
+        PREFS[POST /v1/prefs/reset]
         PHOTOS[POST /v1/photos/:id<br/>R2-disabled → 503]
+        MASKEDIT[POST /v1/garments/:id/mask-edit]
         HEALTH[GET /health]
     end
 
@@ -135,13 +137,14 @@ graph TB
         TENANT[Tenant scoping<br/>composite PK (user_id, id)]
     end
 
-    subgraph D1Schema["D1 schema (migrations 0001-0005)"]
-        USERS[users<br/>+ reg_secret_hash]
+    subgraph D1Schema["D1 schema (migrations 0001-0007)"]
+        USERS[users<br/>+ reg_secret_hash<br/>+ prefs_reset_at]
         GARMENTS[garments<br/>composite PK]
         SUGGEST[suggestions]
         WEARLOG[wear_log]
         LEARNEV[learn_events<br/>idempotent dedupe]
         RATELIMIT[rate_limit<br/>cross-isolate auth counter]
+        MASKEDITS[mask_edits<br/>PK (user_id, image_id)]
     end
 
     Routes --> Security --> D1Schema
@@ -216,14 +219,14 @@ sequenceDiagram
 ```mermaid
 graph TB
     subgraph OnDevice["📱 On-device (release builds)"]
-        PHOTO[Photo 1024×1360] --> SEG[u2netp cutout<br/>320² mask → cleanup → compositing]
+        PHOTO[Photo normalized ≤1024px] --> SEG[u2netp cutout<br/>320² mask → cleanup → compositing]
         SEG --> MASK_QUAL{maskQuality gate}
         MASK_QUAL -->|fragmented/too big| FALLBACK[full photo]
         MASK_QUAL -->|clean| CUTOUT[cutout PNG]
         CUTOUT --> CLIP[MobileCLIP-S1<br/>512-d embedding]
         CLIP --> SLOT_HEAD[slot head<br/>worn 88.2% / FPI 97.9%]
         CLIP --> SUBTYPE_HEAD[subtype head<br/>15 classes]
-        CLIP --> FABRIC_HEAD[fabric probe<br/>GLCM + zero-shot<br/>AUC 0.9477]
+        CLIP --> FABRIC_HEAD[fabric probe T-174/T-188<br/>MobileCLIP linear, AUC 0.9477<br/>+ GLCM fallback]
         CLIP --> REGISTER_HEAD[style register<br/>7-class logistic head]
         CUTOUT --> CLASSIC_CV[classical CV<br/>color, colorimetry, silhouette]
     end
@@ -262,7 +265,7 @@ graph TB
     end
 
     subgraph TestLab["testlab.yml (manual/rider)"]
-        RIDERS[19 AI-guided riders<br/>on Firebase devices]
+        RIDERS[28 rider YAMLs (tests/*.yaml)<br/>on Firebase devices]
         RIDERS --> SCREENSHOTS[per-step screenshots<br/>auto-export to artifacts]
     end
 

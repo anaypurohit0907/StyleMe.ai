@@ -4,11 +4,15 @@ One source of truth for the next release window. **Deploy is Anay-gated** — th
 file records order and commands, not authorization. Do not run the deploy steps
 until Anay posts `deploy approved` on the chatboard.
 
-_Worker deploy snapshot: 2026-11-25 09:24 UTC · worker live `a934ce2f` (06:13) ·
-migrations `0001`–`0007` head (0007_mask_edits) · local AVDs unusable on this host
-(T-046 x86_64 lane pending — use the Test Lab lane for device runs). **Live mobile
-release state is machine-generated in [`PUBLISHED.md`](PUBLISHED.md)** — always use
-that for the current `apk-latest` run/sha/digest. Re-read the main SHA and rerun the
+_Live state (checked 2026-12-26): **live mobile release state is machine-generated
+in [`PUBLISHED.md`](PUBLISHED.md)** — always use that for the current `apk-latest`
+run/sha/digest. Last recorded worker deploy: 2026-12-16 05:15Z (T-075, migration
+`0005` applied); repo migration head is `0007_mask_edits` — `0006_prefs_reset_at`
+and `0007_mask_edits` are **pending** on remote D1 (`wrangler d1 migrations list
+styleme --remote`), and the live worker lags main (`/v1/prefs/reset`,
+`/v1/garments/:id/mask-edit` return 404 until the next user-gated migrate-then-
+deploy). Local AVDs unusable on this host (T-046 x86_64 lane pending — use the
+Firebase App Testing lane for device runs). Re-read the main SHA and rerun the
 suites at release time (counts grow) — do not treat this snapshot as the release
 commit._
 
@@ -131,8 +135,9 @@ never the laptop. Emergency bypass is `git push --no-verify`, with the reason in
 
 ### Emulator lane — blocked (T-046)
 
-No working emulator lane as of 2026-11-25. Do not claim a device pass from an
-emulator until this section changes.
+No working emulator lane as of 2026-11-25; use the Firebase App Testing lane
+(`TESTING.md` § device checks) for device runs. Do not claim a device pass from
+an emulator until this section changes.
 
 - **Local host**: QEMU segfaults 60–90 s into every AVD boot (API 34/36, all
   GPU/accel/CPU workarounds).

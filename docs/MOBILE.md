@@ -99,11 +99,11 @@ erDiagram
 `apps/mobile/src/lib/onnx-tagger.ts` + `apps/mobile/src/vision/`:
 
 1. **MobileCLIP-S1 image encoder** (`mobileclip_s1_image.onnx`, ~89 MB, NOT tracked in git — comes from the `vision-v2` GitHub release bundle that `android.yml` curls into `apps/mobile/assets/vision/`).
-2. **Probe heads** — three small MobileNet heads tracked in git:
+2. **Small tracked ONNX models** — five files in git:
    - `slot_background_aug` / `slot_product_mobilenet` / `slot_worn_aug` — slot + worn-state classification
    - `subtype_mobilenet` — 15-class subtype v2 head (T-162)
-   - `u2netp.onnx` — portrait segmentation (cutout)
-3. **`probes.json` + `prompt_embeddings.json` + `taxonomy.json`** — zero-shot probe weights and label space.
+   - `u2netp.onnx` — U²-Net-p salient-object segmentation (street-retrained cutout, T-214/T-233)
+3. **`probes.json` + `prompt_embeddings.json` + `taxonomy.json`** — linear probes (`slot`, `formality`, `color`, `fabric`), zero-shot prompt embeddings, and label space.
 
 Output: `GarmentAttrs` — slot, subtype, colors, pattern, fit, fabric class + confidence, formality, season — plus the embedding used by the engine's pair/taste scoring.
 

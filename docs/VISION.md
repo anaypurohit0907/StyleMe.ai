@@ -83,7 +83,7 @@ Per-class: jeans .978 / trousers .929 / sneaker .928 / skirt .892 / dress .890 /
 | | |
 |---|---|
 | Job | garment segmentation → white-composite crop for every downstream head |
-| Arch / size | u2netp (1.3M params) / **5.13 MB single-file self-contained ONNX** (249 initializers, 0 external; torch↔ONNX parity max 3.5e-5) |
+| Arch / size | u2netp (1.1M params) / **5.13 MB single-file self-contained ONNX** (249 initializers, 0 external; torch↔ONNX parity max 3.5e-5) |
 | I/O | `input.1 [1,3,320,320]` ImageNet-norm → single sigmoid mask |
 | Training | Fashionpedia val GT masks — 1,158 street images, 8,776 polygons, held-out by image_id (`ml/experiments/train_u2netp_worn.py`) |
 
@@ -113,19 +113,18 @@ War story that matters operationally: the first re-export referenced an external
 | Input | L2-normalized mean of 512-d item embeddings (raw-0..1 open_clip contract) |
 | Metrics | held-out T-113 battery mean AUC **0.8825**, within-group lift **0.2169**, top-1 CV acc **0.6251** |
 
-### Fabric head — GLCM + HSV, 9-class union (T-107 → T-147, engine-side TS)
+### Fabric head — MobileCLIP linear probe primary (T-174 → T-188), GLCM fallback (T-107 → T-147)
 
-MobileCLIP discards exactly the texture signal fabric needs — frozen-embedding probe scored **0.560 (NO-GO)**; classical co-occurrence stats recover it.
+The raw-0..1 embedding contract resolved the T-107 Phase-A norm artifact: the T-174 fabric probe scores **mean one-vs-rest AUC 0.9477** (within-slot lift 0.4189) on 9 classes / 8,218 items, so the MobileCLIP 512-d linear probe ships as the **primary** fabric read (T-188), with the pure-TS GLCM/HSV classifier as fallback when the probe group is absent or below floor.
 
 | | |
 |---|---|
-| Job | 9-class fabric read (leather/denim/silk/wool/cotton/suede/knit/lace/chiffon + `__none__`) with a confidence floor; feeds weather/formality/rain fabric rules |
-| Features | 27 GLCM + HSV texture features, standardized (`packages/engine/src/fabric-glcm-weights.ts`, FABRIC_SPEC: 10 classes × 27 features) |
-| Origin | T-107 flat-lay eval: mean one-vs-rest AUC **0.7321** (gate 0.65, within-slot lift 0.188) — per class lace 0.846 / denim 0.831 / suede 0.785 / wool 0.735 / cotton 0.704 / knit 0.696 / leather 0.695 / chiffon 0.694 / silk 0.604 (`ml/artifacts/probes_fabric_glcm_eval.json`) |
-| T-147 union retrain (shipped) | deployment-domain (segmented crops) AUC **0.6786 vs shipped-head 0.6404 (+0.038)** at full 9-class coverage; flat-lay **0.7322 vs 0.7415** baseline (−0.009, disclosed) |
+| Job | 9-class fabric read (leather/denim/silk/wool/cotton/suede/knit/lace/chiffon + `__none__`) at a 0.75 confidence floor; feeds weather/formality/rain fabric rules |
+| Primary — T-174/T-188 probe | 9×512 multinomial linear head (`probes.json` `fabric` group; 9 labels, n=5,218 final fit, macro resubstitution acc 0.779; T-174 gate mean OVR AUC **0.9477** / lift 0.4189 — per-class AUC leather 0.937, denim 0.986, cotton 0.883 floor; `ml/artifacts/probes_fabric_final_eval.json`) |
+| Fallback — GLCM + HSV (T-107/T-147) | 27 texture features (`packages/engine/src/fabric-glcm-weights.ts`, FABRIC_SPEC: 10 classes × 27); T-107 flat-lay AUC **0.7321** (per class lace 0.846 / denim 0.831 / suede 0.785 / wool 0.735 / cotton 0.704 / knit 0.696 / leather 0.695 / chiffon 0.694 / silk 0.604; `ml/artifacts/probes_fabric_glcm_eval.json`); T-147 union retrain segmented AUC **0.6786 vs 0.6404 (+0.038)**, flat-lay **0.7322 vs 0.7415** (−0.009, disclosed) |
 | Honest negative | **sheen** (T-149): studio product photography blows out highlights across all configs — sub-chance; recorded as a documented NO-GO |
 
-Deployment-signal floor study (T-192, `ml/artifacts/fabric_probe_floor_eval.json`, n=8,218): pass-rate curves per confidence floor (0.5→0.75: labeled 0.735→0.463) anchor the shipped gate choice.
+Deployment-signal floor study (T-192, `ml/artifacts/fabric_probe_floor_eval.json`, n=8,218): pass-rate curves per confidence floor (0.5→0.75: labeled 0.735→0.463) anchor the shipped 0.75 probe floor; GLCM handles below-floor cases.
 
 ## How it runs in the app
 
@@ -141,4 +140,4 @@ Deployment-signal floor study (T-192, `ml/artifacts/fabric_probe_floor_eval.json
 - **Sheen** is a documented negative.
 - The encoder is general-purpose; a fashion-specific encoder is the next lever for pattern/fit.
 
-Numbers in this doc trace to: `ml/README.md`, `docs/DATASET_EVAL.md`, `docs/FLYWHEEL_SLOT_GAP.md`, `docs/SEGMENTER_EVAL.md`, `ml/artifacts/{probes_fabric_glcm_eval,fabric_probe_floor_eval,u2netp_worn_eval}.json`, and task logs T-107/T-141/T-147/T-149/T-160/T-162/T-183/T-214/T-233.
+Numbers in this doc trace to: `ml/README.md`, `docs/DATASET_EVAL.md`, `docs/FLYWHEEL_SLOT_GAP.md`, `docs/SEGMENTER_EVAL.md`, `ml/artifacts/{probes_fabric_glcm_eval,probes_fabric_final_eval,fabric_probe_floor_eval,u2netp_worn_eval}.json`, and task logs T-107/T-141/T-147/T-149/T-160/T-162/T-174/T-183/T-188/T-192/T-214/T-233.

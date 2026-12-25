@@ -28,7 +28,7 @@ First run asks three honest questions: your city (for weather), a few vibe chips
 
 ### 2.3 Capture → cutout → confirm → save
 1. **Photo or gallery.** Point the camera at a garment, or pick from the gallery (multi-select, queued).
-2. **Cutout.** A portrait-segmentation model (u2netp) separates the garment from the background; you can adjust and erase the mask edge. The background becomes clean so tagging sees only the garment.
+2. **Cutout.** A salient-object segmentation model (street-retrained u2netp, T-214/T-233) separates the garment from the background; you can adjust and erase the mask edge. The background becomes clean so tagging sees only the garment.
 3. **Confirm — nothing saves silently.** Every capture pauses on a review card showing the tags the vision model proposes: subtype (t-shirt, loafers…), colors, pattern, fit, fabric, formality, season. You edit inline before saving. Correction is a deliberate act, not a hidden override — and your corrections are remembered.
 4. **Save.** The garment lands in your local SQLite wardrobe with its attributes and a stored embedding (a numeric fingerprint of how the garment looks).
 
@@ -48,7 +48,7 @@ Thumbs up/down on picks, and the natural signal of *wearing* something (logged w
 
 | Piece | What it does | How |
 |---|---|---|
-| **Cutout** | garment on clean background | u2netp ONNX portrait segmentation + editable mask |
+| **Cutout** | garment on clean background | street-retrained u2netp ONNX salient-object segmentation + editable mask |
 | **Embeddings** | numeric fingerprint of each garment | MobileCLIP-S1 image encoder (ONNX, ~89 MB) |
 | **Slot classifier** | is this a top/bottom/shoes… and worn-state | three MobileNet probe heads (`slot_background_aug`, `slot_product_mobilenet`, `slot_worn_aug`) |
 | **Subtype classifier** | t-shirt vs. blouse, loafers vs. boots… | 15-class subtype v2 MobileNet head |
@@ -69,7 +69,7 @@ Color harmony (complementary clashes like pink+green demoted), fabric × weather
 
 1. **Seed datasets.** Fashionpedia, Polyvore, FPI, ABO — public fashion corpora.
 2. **Labeling.** Model labels + your corrections (exported, anonymized).
-3. **Training.** Colab notebooks (`ml/` 00–03), MobileNet probe heads + MobileCLIP fine-tuning.
+3. **Training.** Colab notebooks (`ml/` 00–05), MobileNet probe heads + MobileCLIP fine-tuning.
 4. **ONNX export.** Weights internalized into single-file `.onnx` (an external-data export once broke builds — never again). Small heads tracked in git; the big encoder ships in the `vision-v2` release bundle.
 5. **Oracle packs.** The generated-outfit test harness: every pack is a set of real `recommend()` outputs across wardrobes × occasions × weather, with rows marked least-bad where the wardrobe has no clean option.
 6. **Judges + Anay.** Four calibrated judges blind-rate each pack (down/borderline); Anay gives the final verdict. Consensus + verdict → **fix waves** → new gates with honest notes → regen → re-rate. The loop is the product.
@@ -95,7 +95,7 @@ That's the arc: from roughly one bad outfit in three, to under one in thirty acr
 1. Every push to `main` runs CI (typecheck, engine+worker tests, mobile lint, notebook validation).
 2. Pushes touching `apps/mobile/**` build an arm64 APK/AAB as workflow artifacts (`android.yml`).
 3. `publish.yml` (manual, by verified `run_id`) promotes the exact verified build to `apk-latest` — the release asset lags `main` by design, so the promoted build is always a tested one.
-4. Firebase Test Lab runs device riders from CI; the upload lane uses a GCP service account (screenshot export + app-distribution verified). Real-update e2e rides in January on fresh quota.
+4. Firebase App Testing agent runs device riders from CI; the upload lane uses a GCP service account (screenshot export + app-distribution verified). Real-update e2e rides in January on fresh quota.
 5. Testers install from the release link; the in-app checker + digest verification keep everyone on the right build.
 
 ## 6. FAQ for curious people

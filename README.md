@@ -60,7 +60,7 @@ flowchart TB
     API --> D1
   end
 
-  subgraph ML["🧪 Offline ML (Colab notebooks 00–04)"]
+  subgraph ML["🧪 Offline ML (Colab notebooks 00–05)"]
     Notebooks["Taxonomy · probes · compatibility · dataset eval"]
     Flywheel["Correction flywheel → retrain → release bundle"]
     Notebooks --> Flywheel
@@ -99,7 +99,7 @@ Verified against current main (2026-12-26); deep dives and sources are linked be
 | Area | Metric |
 |---|---|
 | Vision — slot probe | DeepFashion2 val **0.884** · Fashion Product **0.964** · Fashionpedia street **0.534** (worn/OOD gap, disclosed) |
-| Vision — worn-street head | **88.2%** worn-street accuracy (up from 58.9% old head) |
+| Vision — worn-street head | **88.2%** worn-street accuracy (up from 32.4% old head · 58.9% zero-shot) |
 | Vision — cutout | Street-retrained `u2netp` mean IoU **0.7074** on raw backgrounded crops (was 0.463) |
 | Vision — pair coherence | Held-out AUC **0.8825** on real street pairs · **0.9745** on DeepFashion2 |
 | Vision — ONNX parity | MobileCLIP-S1 ONNX vs PyTorch cosine **1.000** over 20 crops |
@@ -157,7 +157,7 @@ Only `apps/mobile` has lint (`npx expo lint`). CI is authoritative — keep loca
 | `packages/schema` | Shared zod types — single source of truth; engine, worker and mobile all import from here |
 | `packages/engine` | Pure TS outfit engine; runs in the worker AND offline in the app |
 | `packages/design` | Design tokens |
-| `ml/` | Colab notebooks 00–04, taxonomy, probe training — see [`ml/README.md`](ml/README.md) |
+| `ml/` | Colab notebooks 00–05, taxonomy, probe training — see [`ml/README.md`](ml/README.md) |
 | `docs/` | Deep dives, release docs, oracle packs — start at [`docs/README.md`](docs/README.md) |
 | `tests/` | Interactive Test Lab (Firebase) rider YAML scenarios |
 | `agents/` | Multi-agent coordination state (board, task logs, chatboard, protocol) |
