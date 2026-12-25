@@ -183,3 +183,22 @@ Never roll back past migration `0002` (composite-PK schema); `0003`–`0007` are
 **Post findings:** infra/worker/funnel → `agents/channels/ops-infra.md`; anything team-wide or user-facing → `agents/CHATBOARD.md`; UX findings → `agents/channels/mobile-ux.md`. Incidents: git-restore first, explain second, then CHATBOARD.
 
 _Dry-run note: all §1–§3 commands executed read-only against live worker/D1/release; §4 rollback extraction tested locally (returns `51805137022`) without dispatching the write; `wrangler tail` syntax checked but not left running._
+
+
+## [2026-12-26 21:10 UTC] T-373 worker/API security + privacy review (Yves)
+
+**Verdict: GO for app-only public wave** (no code blocker). Worker deploy still Anay-gated (Q-020: live worker = stale 0005 routes; remote D1 0006/0007 pending; when deploy runs: migrate 0006+0007 then deploy same session per T-376 card).
+
+**Review scope:** `apps/worker/src/*` (index/auth/rate-limit/db/weather), migrations 0001–0007, `wrangler.jsonc`, `.dev.vars.example`, tests, repo secrets scan.
+
+**Sound:** HS256 pinned in verifyToken + 1-year TTL; registration-secret SHA-256 proof-of-possession (constant-time-ish compare, one-time legacy NULL-hash upgrade); tenant-scoped composite PK `(user_id, id)` + every UPDATE/DELETE binds user_id; zod validation on all payloads; error handler returns JSON 500 without stack traces; `/health` minimal `{ok, ts}`; no PII/secrets in logs; secrets scan clean (`.dev.vars` gitignored, no key patterns tracked); photos never stored (R2 disabled by design, `photo_ref` local); mask edits are masks only; D1 holds attributes + embeddings only; no CORS middleware (native-only client, browser cross-origin blocked by default — conservative).
+
+**Fixes in PR #251 (`Yves/T-373`):**
+1. Body caps via Hono `bodyLimit` (content-length + streamed/chunked): auth/device 32 KB, recommend 16 KB, laundry 32 KB, learn 128 KB, prefs/reset 8 KB, wardrobe/sync 4 MB, mask-edit 1 MB, photos 3 MB → 413 JSON before parse (previously unbounded JSON parse on all routes; `/v1/auth/device` is unauthenticated).
+2. `/v1/photos/:id`: 503 **before** body parse when R2 disabled (was parsing up to 3 MB first); strict raster `data:image/(jpeg|png|webp);base64,` URI (rejects SVG/HTML behind `image/*` + malformed base64); decoded to bytes before R2 put with matching contentType (was storing base64 text as `image/jpeg`).
+3. `/v1/recommend`: bound client `city` to 80 chars + drop non-finite/out-of-range `lat`/`lon` before Open-Meteo; `weather.ts` checks geocode `ok` + finite temperature.
+4. `/v1/tone`: corrupt `tone_cache` JSON recomputes instead of 500.
+
+**Accepted/low-risk notes (no code change):** authed routes rate-limit memory-only per isolate (cross-isolate bypass accepted for free-tier D1 cost; known users only; auth surface has D1 counter); `rate_limit` table grows per unique key without prune (low; D1 quota); JWT_SECRET strength is a deploy-secret concern (wrangler secret 32+ chars, documented); `ensureUser` writes onboarding.city into legacy `locale` column (data-shape quirk, not security; leave for cleanup task); `/v1/learn` pickedId split is bounded by 512-char cap.
+
+**Tests:** new `apps/worker/tests/t373-security.test.ts` (4 tests) + worker/auth/mask-edit/mobile suites = 53 PASS; worker `tsc --noEmit` clean.
