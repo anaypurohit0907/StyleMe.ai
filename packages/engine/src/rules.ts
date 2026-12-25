@@ -1435,7 +1435,8 @@ export function tasteCompatible(
     ((family === "casual" &&
       occasion !== "work-from-home" &&
       occasion !== "rainy-day") ||
-      family === "errands") &&
+      family === "errands" ||
+      occasion === "coffee") &&
     body.some((g) => g.attrs.fabric?.class === "velvet")
   ) {
     return false;
@@ -1572,6 +1573,18 @@ export function tasteCompatible(
   // discloses the stretch. Wardrobes with no outerwear at all read every
   // cold outfit as least-bad, which is the honest state.
   if (tempC !== undefined && tempC <= 4 && !items.some((g) => g.attrs.slot === "outerwear")) {
+    return false;
+  }
+  // T-341 F-V2 (batch-10 rows 73/74): dry 5–9° without outerwear is a cold
+  // wardrobe gap too — fail preferred so least-bad discloses the missing
+  // coat (rain keeps its own cover rules; 10°+ / T-127 bands untouched).
+  if (
+    tempC !== undefined &&
+    tempC >= 5 &&
+    tempC < 10 &&
+    !isRaining &&
+    !items.some((g) => g.attrs.slot === "outerwear")
+  ) {
     return false;
   }
   return true;
@@ -1717,7 +1730,8 @@ export function occasionTastePenalty(
       occasion !== "sick-day" &&
       occasion !== "work-from-home" &&
       occasion !== "rainy-day") ||
-      family === "errands") &&
+      family === "errands" ||
+      occasion === "coffee") &&
     body.some((g) => g.attrs.fabric?.class === "velvet")
   ) {
     const velvet = body.filter((g) => g.attrs.fabric?.class === "velvet");
@@ -1764,6 +1778,17 @@ export function occasionTastePenalty(
   if (mixedSeasonWinterTopSummerBottom(items, occasion, tempC)) {
     penalty += 2.4;
     pushNote("a sweater with shorts mixes seasons");
+  }
+  // T-341 F-V2: cold dry no-outerwear — rank least-bad down + honest note.
+  if (
+    occasionFamily(occasion) !== "gym" &&
+    tempC !== undefined &&
+    tempC >= 5 &&
+    tempC < 10 &&
+    !items.some((g) => g.attrs.slot === "outerwear")
+  ) {
+    penalty += 1.6;
+    pushNote("no coat for the cold");
   }
   // T-337 F-U7: mixed-season coherence — a knit/wool scarf with shorts or
   // linen/chiffon summer pieces ranks down in the least-bad pool with an
