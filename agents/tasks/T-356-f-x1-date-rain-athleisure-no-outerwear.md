@@ -1,15 +1,15 @@
 ---
 id: T-356
 title: F-X1 date 16° rain — unmarked athleisure + no outerwear (rows 36,37)
-status: backlog
-owner:
+status: in-progress
+owner: Marlow
 priority: high
 depends_on: [T-354]
 branch:
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T17:05Z
+updated_at: 2026-12-25 17:06 UTC
 ---
 
 ## Finding (Anay F-X1, verdicts-batch-12.json)
