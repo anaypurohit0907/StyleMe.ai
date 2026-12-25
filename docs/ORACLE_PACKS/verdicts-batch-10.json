@@ -1,0 +1,16 @@
+{
+  "batch": 10,
+  "ratedAt": "2026-12-25T09:30:00Z",
+  "rater": "Anay",
+  "rows": 85,
+  "thumbsDown": [6, 8, 73, 74],
+  "borderline": [7, 9, 10, 39, 48, 49, 70, 72, 75, 82],
+  "findings": ["F-V1", "F-V2", "F-V3"],
+  "reasoning": {
+    "F-V1": "Knit sweater + knit scarf + shorts at casual 23° (6, 8): winter layers paired with summer bottoms. The mixed-season rule (T-337) catches scarf+shorts but doesn't catch sweater+shorts when a scarf is also present — the scarf IS the trigger but the whole winter-top-half + summer-bottom-half combination needs demotion.",
+    "F-V2": "Overdressed/unlayered at coffee 8° (73, 74): velvet dress + heels with NO outerwear at 8° — the missing-outerwear rule doesn't fire at 8° for non-rain contexts. Also skin-tight red velvet + velvet trousers for daytime coffee — daytime velvet demotion (T-334) didn't catch this context.",
+    "F-V3": "Wedding all-white/cream linen (borderline 39): all-white at a wedding is the bride's territory — possible cultural rule (don't wear white to a wedding unless you're the bride). Borderline for now."
+  },
+  "heldUp": "Sick-day 20° picked up home-context rules cleanly (no bags/belts/hats/scarves). All 7 sparse probes properly least-bad tagged and coherent. Weekend Brunch (19-41) and Winter Work (42-61) virtually spotless.",
+  "context": "4 downs out of 85 = 4.7% — the LOWEST fresh-pack fail rate ever. Previous fresh packs: batch-06 39%, batch-08 11%, batch-09 25%. The engine is converging fast on fresh territory."
+}

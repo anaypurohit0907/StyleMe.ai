@@ -1,0 +1,9 @@
+{
+  "batch": "09-regen",
+  "ratedAt": "2026-12-25T09:30:00Z",
+  "rater": "Anay",
+  "rows": 83,
+  "thumbsDown": [83],
+  "borderline": [23, 28, 30, 31, 32, 34, 41, 42, 55, 57, 58, 59, 61, 68],
+  "note": "19→1 thumbs-down. ZERO non-least-bad failures. All batch-09 fixes confirmed: WFH alias cleared 9, date 24° cleared 5, yoga cleared 2, daytime velvet cleared 1, sparse sandals cleared 1. Only #83 pink+green in least-bad coherence remains (same T-336 weight issue)."
+}
