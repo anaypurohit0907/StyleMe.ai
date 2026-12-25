@@ -42,19 +42,19 @@ _Errands/day-out/concert street layers — denim/leather jackets, tees, jeans/jo
 | 25 | work-from-home 21° | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟩 green bottom·f2 (shorts) [cotton]; ⬛ black shoes·f2 (sneakers) [canvas] |
 | 26 | work-from-home 21° | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬛ black shoes·f2 (sneakers) [canvas] |
 | 27 | casual-friday 18° · rain | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬛ black shoes·f3 (boot) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
-| 28 | casual-friday 18° · rain | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
+| 28 | casual-friday 18° · rain | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
 | 29 | casual-friday 18° · rain | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [leather]; 🟦 blue outerwear·f2 (jacket) [denim] relaxed; ⬛ black accessory·f2 (hat) [cotton] |
-| 30 | date 24° | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟩 green bottom·f2 (shorts) [cotton]; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black accessory·f2 (bag) [canvas] |
-| 31 | date 24° | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟩 green bottom·f2 (shorts) [cotton]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (bag) [canvas] |
-| 32 | date 24° | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black accessory·f2 (bag) [canvas] |
-| 33 | party 30° · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (bag) [canvas] |
-| 34 | party 30° · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; 🟩 green bottom·f2 (shorts) [cotton]; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f2 (bag) [canvas] |
-| 35 | party 30° · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f2 (bag) [canvas] |
-| 36 | concert 19° · rain · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬛ black shoes·f3 (boot) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy; ⬛ black accessory·f2 (bag) [canvas] |
-| 37 | concert 19° · rain · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy; ⬛ black accessory·f2 (bag) [canvas] |
-| 38 | yoga 21° · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
-| 39 | yoga 21° · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟩 green bottom·f2 (shorts) [cotton]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
-| 40 | yoga 21° · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; 🟩 green bottom·f2 (shorts) [cotton]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
+| 30 | date 24° | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black accessory·f2 (bag) [canvas] |
+| 31 | date 24° | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (bag) [canvas] |
+| 32 | party 30° · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (bag) [canvas] |
+| 33 | party 30° · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; 🟩 green bottom·f2 (shorts) [cotton]; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f2 (bag) [canvas] |
+| 34 | party 30° · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f2 (bag) [canvas] |
+| 35 | concert 19° · rain · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬛ black shoes·f3 (boot) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy; ⬛ black accessory·f2 (bag) [canvas] |
+| 36 | concert 19° · rain · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟦 blue bottom·f2 (jeans) [denim] baggy; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black outerwear·f3 (jacket) [leather] boxy; ⬛ black accessory·f2 (bag) [canvas] |
+| 37 | yoga 21° · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
+| 38 | yoga 21° · least-bad | ⬜ white top·f2 (t-shirt) [cotton] graphic oversized; 🟩 green bottom·f2 (shorts) [cotton]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
+| 39 | yoga 21° · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; 🟩 green bottom·f2 (shorts) [cotton]; ⬛ black shoes·f2 (sneakers) [canvas]; ⬛ black accessory·f2 (hat) [cotton] |
+| 40 | run 8° · rain · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
 | 41 | run 8° · rain · least-bad | ⬛ black top·f2 (t-shirt) [cotton] slim; 🟩 green bottom·f2 (shorts) [cotton]; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
 | 42 | day-out 22° | ⬛ black top·f2 (t-shirt) [cotton] slim; ⬛ black bottom·f2 (joggers) [cotton] relaxed; ⬛ black shoes·f3 (boot) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
 | 43 | day-out 22° | 🩶 grey top·f2 (sweater) [knit] relaxed; 🟩 green bottom·f2 (shorts) [cotton]; ⬜ white shoes·f2 (sneakers) [leather]; ⬛ black accessory·f2 (hat) [cotton] |
@@ -94,16 +94,17 @@ _Evening date/party wardrobe — velvet/silk/lace dresses and tops, heels/sandal
 | 65 | work-from-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather] |
 | 66 | work-from-home 21° · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels) |
 | 67 | work-from-home 21° · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; 🟫 tan shoes·f3 (sandals) [leather] |
-| 68 | casual-friday 18° · rain | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 69 | date 24° | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 70 | date 24° | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
-| 71 | date 24° | 🟪 purple top·f4 (blouse) [silk] floral tailored; 🟦 navy bottom·f4 (skirt) [silk] slim; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 72 | yoga 21° · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 73 | yoga 21° · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 74 | yoga 21° · least-bad | 🟪 purple top·f4 (blouse) [silk] floral tailored; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
-| 75 | run 8° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
-| 76 | run 8° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
-| 77 | run 8° · rain · least-bad | ⬛ black top·f4 (blouse) [lace] slim; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 68 | casual-friday 18° · rain · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 69 | casual-friday 18° · rain · least-bad | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 70 | casual-friday 18° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (heels); 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
+| 71 | date 24° | 🩷 pink dress·f3 (dress) [chiffon] relaxed; ⬛ black shoes·f4 (heels); ⬛ black accessory·f3 (bag) [leather] |
+| 72 | date 24° | 🟪 purple top·f4 (blouse) [silk] floral tailored; 🟦 navy bottom·f4 (skirt) [silk] slim; 🟫 tan shoes·f3 (sandals) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 73 | errands 18° · rain · least-bad | 🟪 purple top·f4 (blouse) [silk] floral tailored; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 74 | yoga 21° · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 75 | yoga 21° · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
+| 76 | run 8° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; 🟦 navy bottom·f4 (skirt) [silk] slim; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
+| 77 | run 8° · rain · least-bad | 🟥 red top·f3 (sweater) [velvet] skin-tight; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; 🟥 red outerwear·f3 (jacket) [leather] slim; ⬛ black accessory·f3 (bag) [leather] |
+| 78 | run 8° · rain · least-bad | ⬛ black top·f4 (blouse) [lace] slim; ⬛ black bottom·f4 (trousers) [velvet] tailored; ⬛ black shoes·f4 (boot) [leather]; ⬛ black accessory·f3 (bag) [leather] |
 
 ## Sparse 3-piece probes
 
@@ -111,12 +112,12 @@ _Minimal wardrobes covering the silent-empty regression class — least-bad rank
 
 | # | Context | Pieces (swatch · slot · formality · subtype · fabric · pattern · fit) |
 |---|---|---|
-| 78 | office 26° · rain · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); 🟫 tan shoes·f2 (sandals) |
-| 79 | work-from-home 21° · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); ⬛ black shoes·f4 (boot) |
-| 80 | yoga 21° · least-bad | ⬜ white top·f4 (blouse); 🩶 grey bottom·f3 (trousers); ⬛ black shoes·f4 (boot) |
-| 81 | run 8° · rain · least-bad | 🟩 teal top·f1 (t-shirt); 🩶 grey bottom·f2 (shorts); ⬜ white shoes·f1 (running shoes) |
-| 82 | date 24° | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
+| 79 | office 26° · rain · least-bad | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); 🟫 tan shoes·f2 (sandals) |
+| 80 | work-from-home 21° · least-bad | 🟨 cream top·f3 (sweater); 🟦 blue bottom·f2 (jeans); ⬛ black shoes·f4 (boot) |
+| 81 | yoga 21° · least-bad | ⬜ white top·f4 (blouse); 🩶 grey bottom·f3 (trousers); ⬛ black shoes·f4 (boot) |
+| 82 | run 8° · rain · least-bad | 🟩 teal top·f1 (t-shirt); 🩶 grey bottom·f2 (shorts); ⬜ white shoes·f1 (running shoes) |
+| 83 | date 24° | ⬜ white top·f4 (blouse); ⬛ black bottom·f4 (trousers); ⬜ white shoes·f2 (sneakers) |
 
-**Total outfits:** 82 across 4 fresh wardrobes + 7 sparse probes.
+**Total outfits:** 83 across 4 fresh wardrobes + 7 sparse probes.
 
 _Generated from `recommend()` on current main — do not hand-edit._
