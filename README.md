@@ -73,8 +73,8 @@ flowchart TB
 
   Engine -. imports .-> Schema
   UI -. imports .-> Design
-  Phone -. "optional sync — attrs + embeddings only, never photos" .-> API
-  Flywheel -. "ONNX heads + metadata (tracked) · encoder bundle" .-> Vision
+  Phone -. optional sync: attrs + embeddings only, never photos .-> API
+  Flywheel -. ONNX heads + metadata; encoder bundle .-> Vision
   Checks --> Release
 ```
 
@@ -103,7 +103,7 @@ Verified against current main (2026-12-26); deep dives and sources are linked be
 | Vision — cutout | Street-retrained `u2netp` mean IoU **0.7074** on raw backgrounded crops (was 0.463) |
 | Vision — pair coherence | Held-out AUC **0.8825** on real street pairs · **0.9745** on DeepFashion2 |
 | Vision — ONNX parity | MobileCLIP-S1 ONNX vs PyTorch cosine **1.000** over 20 crops |
-| Outfit quality | **1,050+** outfits across 12 fresh oracle batches + a 247-outfit mega-pack, plus regression/regen packs |
+| Outfit quality | **1,050+** outfits across 11 fresh oracle batches (batch-01–06, 08–12) + a 247-outfit mega-pack, plus regression/regen packs |
 | Outfit quality — verdicts | Batch-01/02/06 thumbs-down **65/65 cleared**; post-wave regen re-rates **0 down** (batch-11, batch-09); fresh packs converged to **2.0%** (batch-12) and **2.9%** (mega-pack) |
 | Tests | 80 engine test files + worker test suite; CI runs typecheck + tests + mobile lint + notebook validation on every push |
 
@@ -111,7 +111,7 @@ Verified against current main (2026-12-26); deep dives and sources are linked be
 
 - **Perception signals** per garment: category, subtype (15 classes), full-spectrum color, fabric/texture, formality, style register, silhouette profile, coverage/length, denim wash, accessory statement mass, pattern, fit, season, and material
 - **Learned pair coherence**: a pure-TS head (1,537 params) trained on 100,000+ labeled garment crops and tens of thousands of co-worn outfit pairs scores "do these two things go together?"
-- **Human taste oracle**: founder-rated outfit packs (1,050+ outfits across twelve fresh batches and a mega-pack) are permanent regression tests that every code change must pass
+- **Human taste oracle**: founder-rated outfit packs (1,050+ outfits across eleven fresh batches and a mega-pack) are permanent regression tests that every code change must pass
 - **On-device everything**: five tracked ONNX models (slot heads, subtype, cutout) + the MobileCLIP encoder + pure-TS scoring heads run on your phone. No server needed for recommendations. Works offline.
 - **Learning loop**: per-user preference weights adjust from picks and "none of these"; a 1,000-user simulation proves no two users converge
 - **Zero crash record so far**: Sentry crash reporting is enabled; no crashes recorded in tester sessions

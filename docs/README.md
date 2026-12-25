@@ -50,6 +50,8 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 | [`MOBILE.md`](MOBILE.md) | Contributors | Expo SDK 58 / RN 0.88 app: route map, SQLite ER, vision pipeline, capture/confirm, themes, build notes | Current (verified against `apps/mobile`, 2026-12-26) |
 | [`WORKER.md`](WORKER.md) | Contributors | Cloudflare Worker: Hono routes, D1 schema + 7 migrations, JWT device auth, R2-disabled-by-design, deploy flow | Current (verified against `apps/worker`, 2026-12-26) |
 | [`ENGINE.md`](ENGINE.md) | Contributors / quality | Recommendation pipeline, default weights, rule families with real thresholds, testing + convergence table, file map | Current (T-366) |
+
+> Companion deep dives `ARCHITECTURE.md` (T-363) and `HOW_IT_WORKS.md` (T-364) are landing in the same docs wave; add rows here once they merge.
 | [`VISION.md`](VISION.md) | Contributors / ML | Every shipped model: job, I/O, size, metrics, training data, on-device runtime | Current — canonical model reference |
 | [`FLYWHEEL.md`](FLYWHEEL.md) | Contributors / ML | Datasets → auto-labeling → audited crops → retraining → shipped models → user corrections | Current |
 | [`DATASET_EVAL.md`](DATASET_EVAL.md) | ML / quality | Tracked slot benchmark numbers on DeepFashion2 / Fashion Product / Fashionpedia | Current — canonical report |
