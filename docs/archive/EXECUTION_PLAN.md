@@ -1,3 +1,5 @@
+> **Archived (T-362, 2026-12-26):** compiled second-meeting execution plan (Nov 2026); its items have shipped or been superseded by later waves. Current release state: [`docs/PUBLISHED.md`](../PUBLISHED.md); current index: [`docs/README.md`](../README.md).
+
 # StyleMe — second meeting: execution plan
 
 > Note (2026-12-23, T-263): the `environment: production` required-reviewer gate described below was removed 2026-12-22 (solo-approver self-review block); see T-241 / `docs/RELEASE.md` §3. This dated plan is otherwise history.

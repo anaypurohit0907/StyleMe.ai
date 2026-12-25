@@ -155,4 +155,4 @@ Primitives in `components/ui.tsx` (T-136) + screen-level gaps closed (T-137): la
 
 ---
 
-Cross-references: `docs/ARCHITECTURE.md` (system view), `docs/ENGINE.md` (rules), `docs/VISION.md` (ML), `docs/WORKER.md` (API), `docs/TESTING.md` (device passes), `docs/PLAN.md` (product).
+Cross-references: `docs/ARCHITECTURE.md` (system view), `docs/ENGINE.md` (rules), `docs/VISION.md` (ML), `docs/WORKER.md` (API), `docs/TESTING.md` (device passes), `docs/archive/PLAN.md` (historical product plan).

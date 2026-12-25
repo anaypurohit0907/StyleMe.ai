@@ -1,3 +1,5 @@
+> **Archived (T-362, 2026-12-26):** historical build plan v1 (Nov 2026), kept for provenance. Current architecture and contributor orientation live in [`docs/README.md`](../README.md) and the technical deep dives (`MOBILE.md`, `WORKER.md`, `VISION.md`, `FLYWHEEL.md`).
+
 # StyleMe.ai — Build Plan v1
 
 ## Status — 11 Nov 2026

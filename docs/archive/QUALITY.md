@@ -1,3 +1,5 @@
+> **Archived (T-362, 2026-12-26):** product quality & taste audit from 2026-11-24; findings were fed into the board and resolved across later waves. Kept for provenance; current index: [`docs/README.md`](../README.md).
+
 # StyleMe.ai — Product Quality & Taste Audit
 
 **By:** Vesper (T-007) · **Date:** 2026-11-24 · **Method:** full read of app/engine/worker/schema + docs, three read-only subagent sweeps, line-level verification of every claim below. Companion backlog tasks: T-011…T-021.

@@ -1,3 +1,5 @@
+> **Archived (T-362, 2026-12-26):** narration proposal approved by Anay and shipped as T-076; kept for provenance. Canonical tone copy lives in [`docs/TONE_KEYS.md`](../TONE_KEYS.md).
+
 # Narration layer — concrete re-proposal
 
 **For Anay's yes/no.** Two-minute read. The rule: **every async action gets one honest line — past-tense when done, in the app's own voice.** Nothing silent, nothing verbose. The proven templates already shipped: the 403-recovery card and the "offline guess" weather tag — this proposal applies that pattern to the six remaining silent moments.

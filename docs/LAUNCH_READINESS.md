@@ -2,106 +2,97 @@
 
 > **Live published state is machine-generated:** see [`docs/PUBLISHED.md`](PUBLISHED.md)
 > (updated by `publish.yml` on every publish — run id, head sha, sha256, bytes,
-> timestamp, rollback). The dated snapshot below is human-written context.
+> timestamp, rollback). That file is the single source of truth for *what is live
+> right now*; this document is the human-written launch context. Where they differ,
+> `PUBLISHED.md` wins.
 
-**State as of 2026-12-22 11:50 UTC:** `apk-latest` now serves the verified build
-from run **`51019504777`** (head `b8caa7bb`; sha256 `267f2744…`, 210,900,934 B;
-published 11:50Z; FULL 7/7 rider matrix PASS on this exact build — t209/t210/
-t165/t166/t175/t177/t199). Carries the **Anay-feedback wave**: T-209 cutout
-touch layer + fallback-editable, T-216 Settings tab + theme picker (system/
-light/dark/surprise me), T-213 why-panel dark contrast, T-210 full-spectrum
-color picker (hue/sat/brightness bottom sheet, 3 colors), T-207 tagger health
-+ retry, T-206 occasion fallback, T-212 restore meta, T-211 401 re-auth, plus
-T-198/T-199/T-204 and everything below. T-162 subtype v2 (15-class head) and
-T-217/T-218 merged after this build — next candidate run `51046621842`
-(head `0b1601e0`, green).
-Release body + 3 screenshots preserved; `publish.yml` uses `docs/release-page.md`
-when creating a release.
+**State at last edit (2026-12-26):** `apk-latest` serves the verified wave-12 build
+from run **`51829141846`** (head `d55556bb…`; apk sha256 `eb9e456a…`, 210,393,185 B;
+published 2026-12-25 18:43 UTC; rollback run `51805137022` / `cb8965ed…`). The
+release body, `build-info.json`, `PUBLISHED.md` and `docs/release-page.md` are kept
+in sync by `publish.yml` (T-311). `publish.yml` uses `docs/release-page.md` when
+creating a release.
 
-## 1. What's sitting in the candidate
+## 1. What's sitting in the live build
 
-The published `apk-latest` is **`51019504777`** (head `b8caa7bb`,
-sha256 `267f2744…`, 210,900,934 B, published 11:50Z), with signed AAB in
-`aab-latest`. Previous published build `50977455669` (`e257253f`, sha256
-`b5dcb38a…`) remains the rollback target. Headline user-visible items:
+Check `docs/PUBLISHED.md` for the exact run/head/sha. The live build carries the
+shipped waves through wave-12 (see `docs/RELEASE.md` for the release train and
+`docs/ORACLE_PACKS/` for the verdict packs that gated each wave). Headline
+user-visible capabilities:
 
-- **Style register** (T-160) — streetwear/office/evening coherence; the
-  biggest rec-quality unlock, live on device
-- **Pairs-well-with strip** (T-169) + on-device embeddings persistence fix
-- **Confirm-before-save + inline tag editors** (T-165) — the tag-fixing
-  flow testers actually need
-- **Compact capture review card** (T-177 + T-185/T-187) — tag summary +
-  Edit tags / Done editing + sticky Save/Retake/Skip footer; preview height
-  capped so summary/Edit tags fit above the footer
-- **Embedding backfill on launch** (T-175 wiring) — existing items re-read
-  to persist embeddings + refresh pre-T-161/T-171 labels
-- **Freehand cropping slice 1** (T-168a) — internal `segment.ts` editor API
-  only (no user-facing freehand crop yet; slices b/c/d pending)
-- **Tester-facing release page** (T-158) — value pitch, screenshots,
-  sideload steps (the conversion front-door for this wave)
-- **Post-`50876013206` additions now also live:** fabric probe
-  **GO 0.9477 AUC** (strongest zero-shot signal in the project, T-174),
-  T-175 retag wiring (re-read/backfill existing items), T-179/T-182/T-185/
-  T-187 (review-card and editor polish), and the merged T-178
-  register-variance consumer once it clears review
-- **Deletion sync** (T-125), **silhouette profile** (T-115), continuous
-  colorimetry (T-112), weather-rule pins, ~25 merged tasks total.
+- **Capture → tag → confirm → save** on-device pipeline: camera or gallery picker
+  (single + multi-select queue), cutout editing with undo, searchable tag editor,
+  confirm-before-save, narration lines for async actions
+- **On-device vision**: five tracked ONNX models (slot heads, subtype v2,
+  u2netp cutout) + MobileCLIP encoder fetched from the `vision-v2` release bundle;
+  works offline for tagging and recommendations
+- **Outfit engine**: pure-TS rules + learned preference/learning loop, weather ×
+  occasion × formality × fabric/season × colour-harmony gates, least-bad fallback
+  with honest copy, pair-coherence head, 1,000-user uniqueness guarantee
+- **App UX**: Today / Wardrobe / DNA tabs, 6 named themes + mode dropdown,
+  why-panel reasoning, update checker with APK SHA-256 verification, backup and
+  restore chooser, settings race guards, Nightowl default theme
+- **Optional worker**: Cloudflare Worker (Hono + D1) for auth, attributes +
+  embeddings sync; photos never leave the phone; R2 photo backup intentionally
+  disabled in `wrangler.jsonc`
+- **Release safety**: manual `publish.yml` dispatch publishes exact verified
+  Android artifacts (no rebuild); rollback = re-publish an earlier verified run
 
 ## 2. Publish path (your two clicks)
 
-Already published: `gh workflow run publish.yml --ref main -f run_id=<latest-green-with-riders>  (last: 51019504777)`
-(run `50893474087` succeeded). For future publishes use the latest verified
-Android run id:
+Use the latest verified Android run id:
 
 ```bash
 gh workflow run publish.yml --ref main -f run_id=<verified-run-id>
 ```
 
 `publish.yml` downloads THAT run's exact verified APK/AAB (no rebuild) and
-overwrites the release assets (the `production` environment gate was
-removed for the solo-approver repo; manual dispatch only). Rollback =
-re-publish run `50876013206` or an earlier verified run; assets are
-versioned per run, so rollback is a re-publish, never a rebuild. Full detail:
+overwrites the release assets. The `production` environment gate was removed
+for the solo-approver repo — manual dispatch itself is the control. Rollback =
+re-publish the `rollback run id` recorded in `docs/PUBLISHED.md` (assets are
+versioned per run, so rollback is a re-publish, never a rebuild). Full detail:
 `docs/RELEASE.md` § publish.
 
-Worker: **nothing to do** — all five migrations applied, hardened worker
-live since 2026-12-16 (deploy record in T-075 log), health green.
+Worker: **nothing to do** for an app publish — migrations are applied and the
+hardened worker is live (deploy record in T-075 log); health green.
 
-## 3. What I'll watch from the server on launch day (Indigo, armed)
+## 3. What to watch on launch day
 
 - **Install/registration funnel**: per-user D1 counts (users/garments/
-  recommends/wears) every couple of hours during the wave — baseline today:
-  4 accounts (2 fixtures + Anay + 1 pass artifact), 17 garments, zero
-  organic installs so far.
-- **Conversion front-door**: the T-158 release page is live — first real
+  recommends/wears) every couple of hours during the wave.
+- **Conversion front-door**: the tester-facing release page is live — first real
   traffic tests it.
-- **Abuse/limits**: auth rate-limit counters (T-075, cross-isolate) —
-  first wave where the D1-backed limiter sees real traffic.
-- **Sync correctness**: garments + deletions flowing (T-125's first real
-  test), any 5xx spike in health.
+- **Abuse/limits**: auth rate-limit counters (T-075, cross-isolate) — first wave
+  where the D1-backed limiter sees real traffic.
+- **Sync correctness**: garments + deletions flowing, any 5xx spike in health.
 - Findings post to `agents/channels/ops-infra.md` + CHATBOARD; anything
   user-facing goes to `mobile-ux`.
 
-## 4. Known honest caveats in the candidate
+## 4. Known honest caveats
 
-- Slot/formality probe drift from T-163 slice 1 (5.8%/5.1%) is within
-  audit-flagged tolerance; GT-accuracy unchanged; T-176 relabel slice 2 is
-  running and T-186 (pattern/fit refresh for the 55,769 already-spliced
-  crops) is queued — not a launch blocker.
-- Funnel counters (T-058) read on the next phone window; launch-day numbers
-  are server-side only.
-- Pattern/fit zero-shot was restored by T-171 (plural prompt-group keys
-  fixed): real-crop weak-label top-1 pattern 0.584 vs 0.149 majority, fit
-  0.363 vs 0.25 (weak but non-degenerate); the "never discriminates" note
-  was the pre-T-171 caller-key bug. Editing flows (T-165/T-177) remain the
-  correction surface.
-- Published build `51019504777` carries the full Anay-feedback wave (T-209/T-210/
-  T-216/T-213/T-207/T-206/T-212/T-211 + T-198/T-199/T-204). Test Lab rider
-  matrix on this exact build (7/7 PASS): t209 `51025079518`, t210 `51041834138`,
-  t165 `51047589807`, t166 `51043133655`, t175, t177, t199.
+- **Device rider coverage**: Firebase Test Lab's monthly AI-guided test quota
+  (200 tests/month on the project) was exhausted in December 2026 and resets in
+  January. Earlier full rider matrices (e.g. 13/13 on build `51515161337`) and
+  targeted wave riders passed; new interactive riders (`t293`–`t297`,
+  `t313-update-e2e`) are merged and the real-update e2e rider is queued for the
+  January window. T-313 tracks that dispatch.
+- **Tagger weak spots**: the slot probe scores 0.884 on DeepFashion2 val and
+  0.964 on Fashion Product flat-lays, but 0.534 on Fashionpedia street (worn/OOD
+  gap); the worn head fixes the on-device path (88.2% worn-street accuracy).
+  Pattern/fit zero-shot has no usable signal — tag editor defaults + user
+  corrections are the path. Full numbers: `docs/VISION.md`, `docs/DATASET_EVAL.md`.
+- **Correction surface**: editing flows (confirm-before-save, tag editor, cutout
+  editor) remain the user's fix path for any mis-tag.
+- **Oracle rate**: fresh-pack thumbs-down rate converged from 39% (early packs) to
+  2.0% on batch-12 and 2.9% on the 238-outfit mega-pack; post-wave regen packs for
+  batch-11 and batch-09 were re-rated 0 thumbs-down. Remaining items are narrow
+  venue-edge borderlines, not systemic failures. See `docs/ORACLE_PACKS/`.
+- **Public datasets**: DeepFashion2 / Fashion Product / Fashionpedia / ModaNet /
+  Polyvore corpora are non-commercial licensed — eval/research only; see
+  `ml/README.md`.
 
 ## 5. The one decision that's yours alone
 
-The second Reddit wave — published-build state now auto-maintained in `docs/PUBLISHED.md` (T-224; publish.yml stamps it — this doc's candidate lines are historical); product +
-packaging ready; distribution is the gap (0 organic installs in 5 days with
-the previous page). The wave timing is your call.
+The second Reddit wave — published-build state is auto-maintained in
+`docs/PUBLISHED.md`; product + packaging ready; distribution is the gap.
+The wave timing is your call.
