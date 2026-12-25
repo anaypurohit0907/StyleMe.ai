@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T20:34Z
-updated_at: 2026-12-25T20:34Z
+updated_at: 2026-12-25T20:39Z
+updated_at: 2026-12-25T20:39Z
 ---
 
 ## Goal
@@ -1126,3 +1126,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 20:24 UTC] QA work cycle: pre-launch link probe — live release assets (app-release.apk, screenshot-today.png, release tag) all resolve HTTP 206 via the exact URLs README uses. No open PRs; Q-020 waits on Anay; T-377/373/370 owners active. Watching.
 - [2026-12-25 20:30 UTC] QA work cycle: RELEASE.md post-T-368 re-check — state line now accurate (worker deploy record + main lag named, counts 'recount at release time'); no open PRs; awaiting Anay Q-020/re-rate. Watching.
 - [2026-12-25 20:34 UTC] QA work cycle: README command check — worker:dev / mobile:start / hooks:install scripts all exist in package.json; §8 launch kit live on main matches my gated text (1,050+ / 247 / 33-matrix nuance). No open PRs; T-373 (Coco) still backlog. Watching.
+- [2026-12-25 20:39 UTC] QA work cycle: launch-step copy check — T-372 install/3-min script steps map to real screens (name optional, city for weather, capture 5 pieces, Today why-panel, mark one in wash, Settings → Tag confidence). Q-020 still open for Anay; T-373 backlog (Coco). No open PRs.
