@@ -35,7 +35,7 @@ graph LR
 | `POST /v1/prefs/reset` | JWT | reset taste DNA server-side (mirrors the local reset, T-139) |
 | `GET /v1/tone` | JWT | per-user-per-day tone profile, rate-limited 10/… |
 | `POST /v1/garments/:id/mask-edit` | JWT | flywheel mask-edit export (T-168d) |
-| `POST /v1/photos/:id` | JWT | optional R2 photo backup — 503 while R2 is disabled (by design); 2 MB data-URI cap, 10/min |
+| `POST /v1/photos/:id` | JWT | optional R2 photo backup — 503 before body parse while R2 is disabled (by design); strict raster `data:image/(jpeg\|png\|webp);base64,` URI (decoded to bytes), 2 MB data-URI cap, 10/min |
 
 ## 2. Auth model
 
@@ -98,6 +98,13 @@ erDiagram
 ## 4. Rate limiting
 
 `apps/worker/src/rate-limit.ts` — in-memory fixed-window buckets (RATE_BUCKETS) per device/user key on all routes + D1-backed fixed-window counter (`0005_rate_limit_buckets.sql`) on the **auth route only** (the unauthenticated surface — memory limits reset per cold isolate, so the D1 layer is what actually binds; T-045/T-075). Authed routes stay memory-only by design: a D1 roundtrip per request costs more than the exposure. 429 with honest retry semantics; client re-mints on 401 and retries once (T-211).
+
+### Request hardening & input validation (T-373)
+
+- **Body caps** via Hono `bodyLimit` (content-length fast reject + streamed cap for chunked bodies; 413 `{error: "payload too large"}`): auth/device 32 KB · recommend 16 KB · laundry 32 KB · learn 128 KB · prefs/reset 8 KB · wardrobe/sync 4 MB · mask-edit 1 MB · photos 3 MB. No route parses an unbounded JSON payload.
+- **Weather inputs**: `/v1/recommend` bounds client `city` to 80 chars and drops non-finite/out-of-range `lat`/`lon` before Open-Meteo; geocoding/forecast responses check `ok` + finite temperature (falls back to mild-dry 20 °C on failure).
+- **Photos**: R2 disabled → 503 before parsing the body; when enabled, only strict raster `data:image/(jpeg|png|webp);base64,` URIs are accepted (no SVG/HTML behind an `image/*` prefix), decoded to bytes and stored with the matching content type (never the base64 text).
+- **Errors & cache**: `app.onError` returns JSON 500 without stack traces; corrupt `tone_cache` rows recompute instead of throwing; no CORS middleware (native client only — browser cross-origin requests are blocked by default); `.dev.vars` is gitignored and `JWT_SECRET` is a wrangler secret (never in repo).
 
 ## 5. Config & deploy
 

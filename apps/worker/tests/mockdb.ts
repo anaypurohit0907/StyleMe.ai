@@ -294,7 +294,7 @@ export class MockD1 {
 
 export interface MockEnv {
   DB: MockD1;
-  PHOTOS: { put: (key: string, val: string, meta?: unknown) => Promise<void> };
+  PHOTOS: { put: (key: string, val: string | Uint8Array, meta?: unknown) => Promise<void> };
   JWT_SECRET: string;
 }
 

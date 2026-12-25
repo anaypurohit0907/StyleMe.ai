@@ -9,6 +9,7 @@
  */
 import { Hono } from "hono";
 import { bearerAuth } from "hono/bearer-auth";
+import { bodyLimit } from "hono/body-limit";
 import { HTTPException } from "hono/http-exception";
 import {
   emptyPreference,
@@ -90,6 +91,16 @@ function clientIp(c: { req: { header(name: string): string | undefined } }): str
   return c.req.header("cf-connecting-ip") ?? "unknown";
 }
 
+/** T-373: request body caps (content-length fast reject + streamed cap for
+ * chunked bodies) so no route parses an unbounded JSON payload. Route caps
+ * match the zod payload bounds; photos/mask-edit keep their pre-parse guards. */
+function jsonBodyLimit(maxSize: number) {
+  return bodyLimit({
+    maxSize,
+    onError: (c) => c.json({ error: "payload too large" }, 413),
+  });
+}
+
 // Never leak stack traces; tests assert on status + shape, not prose.
 // Hono's own HTTPExceptions (401 from bearerAuth, 404s) keep their response.
 app.onError((err, c) => {
@@ -108,7 +119,7 @@ app.get("/health", (c) => c.json({ ok: true, ts: Date.now() }));
 // Auth
 // ---------------------------------------------------------------------------
 
-app.post("/v1/auth/device", async (c) => {
+app.post("/v1/auth/device", jsonBodyLimit(32 * 1024), async (c) => {
   const body = await c.req.json().catch(() => null);
   const deviceId = typeof body?.deviceId === "string" ? body.deviceId.trim() : "";
   if (!deviceId || deviceId.length < 8 || deviceId.length > 128) {
@@ -199,7 +210,7 @@ const auth = bearerAuth({
 // Wardrobe sync
 // ---------------------------------------------------------------------------
 
-app.post("/v1/wardrobe/sync", auth, async (c) => {
+app.post("/v1/wardrobe/sync", auth, jsonBodyLimit(4 * 1024 * 1024), async (c) => {
   const userId = c.get("userId");
   if (!rateLimit(`sync:${userId}`, 30)) return c.json({ error: "rate limited" }, 429);
   const body = await c.req.json().catch(() => null);
@@ -215,7 +226,7 @@ app.post("/v1/wardrobe/sync", auth, async (c) => {
 // Recommend — the daily "Today" payload
 // ---------------------------------------------------------------------------
 
-app.post("/v1/recommend", auth, async (c) => {
+app.post("/v1/recommend", auth, jsonBodyLimit(16 * 1024), async (c) => {
   const userId = c.get("userId");
   if (!rateLimit(`rec:${userId}`, 10)) return c.json({ error: "rate limited" }, 429);
   const body = await c.req.json().catch(() => ({}));
@@ -237,7 +248,18 @@ app.post("/v1/recommend", auth, async (c) => {
     weather = { tempC: body.weather.tempC, isRaining: !!body.weather.isRaining };
   } else {
     try {
-      weather = await fetchWeather(weatherCache, body.city, body.lat, body.lon);
+      // T-373: sanitize client-supplied geolocation inputs before any fetch —
+      // bounded city name + finite in-range coordinates only.
+      const city = typeof body.city === "string" ? body.city.trim().slice(0, 80) : undefined;
+      const lat =
+        typeof body.lat === "number" && Number.isFinite(body.lat) && Math.abs(body.lat) <= 90
+          ? body.lat
+          : undefined;
+      const lon =
+        typeof body.lon === "number" && Number.isFinite(body.lon) && Math.abs(body.lon) <= 180
+          ? body.lon
+          : undefined;
+      weather = await fetchWeather(weatherCache, city, lat, lon);
     } catch {
       // no location known: default to mild-dry so we still recommend
       weather = { tempC: 20, isRaining: false };
@@ -273,7 +295,7 @@ app.post("/v1/recommend", auth, async (c) => {
 // Laundry
 // ---------------------------------------------------------------------------
 
-app.post("/v1/laundry", auth, async (c) => {
+app.post("/v1/laundry", auth, jsonBodyLimit(32 * 1024), async (c) => {
   const userId = c.get("userId");
   if (!rateLimit(`laundry:${userId}`, 30)) return c.json({ error: "rate limited" }, 429);
   const ev = LaundryEventSchema.safeParse(await c.req.json().catch(() => null));
@@ -307,7 +329,7 @@ app.post("/v1/laundry", auth, async (c) => {
 // Learn — pick event drives the preference vector + rotation + explore state
 // ---------------------------------------------------------------------------
 
-app.post("/v1/learn", auth, async (c) => {
+app.post("/v1/learn", auth, jsonBodyLimit(128 * 1024), async (c) => {
   const userId = c.get("userId");
   if (!rateLimit(`learn:${userId}`, 30)) return c.json({ error: "rate limited" }, 429);
   const ev = LearnEventSchema.safeParse(await c.req.json().catch(() => null));
@@ -443,7 +465,7 @@ app.post("/v1/learn", auth, async (c) => {
 // contradict the user's explicit reset. Idempotent and tenant-scoped: the
 // UPDATE/DELETE bind userId, and a repeat call just re-clears + advances
 // prefs_reset_at (the watermark /v1/learn checks above).
-app.post("/v1/prefs/reset", auth, async (c) => {
+app.post("/v1/prefs/reset", auth, jsonBodyLimit(8 * 1024), async (c) => {
   const userId = c.get("userId");
   if (!rateLimit(`prefs-reset:${userId}`, 5)) return c.json({ error: "rate limited" }, 429);
   const now = Date.now();
@@ -466,7 +488,11 @@ app.get("/v1/tone", auth, async (c) => {
     .bind(userId, day)
     .first();
   if (cached?.copy) {
-    return c.json({ day, copy: JSON.parse(cached.copy as string), profile });
+    try {
+      return c.json({ day, copy: JSON.parse(cached.copy as string), profile });
+    } catch {
+      // Corrupt cache row — fall through and recompute.
+    }
   }
 
   const copy: Record<string, string> = {};
@@ -493,7 +519,7 @@ app.get("/v1/tone", auth, async (c) => {
 // Idempotency is the upsert itself: PK (user_id, image_id), so a retried
 // pair is a no-op and a re-edit lands as the row's new latest correction.
 // No dedupe table (unlike learn_events, where apply-order matters).
-app.post("/v1/garments/:id/mask-edit", auth, async (c) => {
+app.post("/v1/garments/:id/mask-edit", auth, jsonBodyLimit(1024 * 1024), async (c) => {
   const userId = c.get("userId");
   if (!rateLimit(`mask-edit:${userId}`, 10)) return c.json({ error: "rate limited" }, 429);
   const id = c.req.param("id");
@@ -533,36 +559,47 @@ app.post("/v1/garments/:id/mask-edit", auth, async (c) => {
 // Photo backup (optional; photos live on-device by default)
 // ---------------------------------------------------------------------------
 
-app.post("/v1/photos/:id", auth, async (c) => {
+app.post("/v1/photos/:id", auth, jsonBodyLimit(3 * 1024 * 1024), async (c) => {
   const userId = c.get("userId");
   if (!rateLimit(`photos:${userId}`, 10)) return c.json({ error: "rate limited" }, 429);
   const id = c.req.param("id");
   if (!/^[a-zA-Z0-9_-]{1,64}$/.test(id)) return c.json({ error: "bad id" }, 400);
-  // Pre-parse guard: reject an oversized declared body before JSON.parse
-  // reads it. Content-Length is advisory (a chunked client can omit it), so
-  // the post-parse 2 MB data-URI cap below stays as the fallback.
-  const MAX_PHOTO_BODY = 3 * 1024 * 1024;
-  const declaredLength = Number(c.req.header("content-length") ?? "0");
-  if (Number.isFinite(declaredLength) && declaredLength > MAX_PHOTO_BODY) {
-    return c.json({ error: "photo payload too large (max 2 MB data URI)" }, 413);
+  // R2 is disabled by design (photos stay on-device) — short-circuit before
+  // parsing the body so the dormant route cannot burn CPU on large payloads.
+  if (!c.env.PHOTOS) {
+    return c.json({ error: "photo storage is not configured (R2 disabled)" }, 503);
   }
+  const MAX_PHOTO_URI = 2 * 1024 * 1024;
+  const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
   const body = await c.req.json().catch(() => null);
   if (typeof body?.data !== "string" || !body.data.startsWith("data:image/")) {
     return c.json({ error: "expected data URI in body.data" }, 400);
   }
-  // Hard body cap: photos are ~2 MB at most; anything bigger is CPU-burn,
-  // not a photo (route parses the full string before the 503 short-circuit).
-  const MAX_PHOTO_URI = 2 * 1024 * 1024;
   if (body.data.length > MAX_PHOTO_URI) {
     return c.json({ error: "photo payload too large (max 2 MB data URI)" }, 413);
   }
-  const base64 = body.data.split(",")[1];
-  if (!base64) return c.json({ error: "bad data URI" }, 400);
-  if (!c.env.PHOTOS) {
-    return c.json({ error: "photo storage is not configured (R2 disabled)" }, 503);
+  // T-373: strict raster data URI only (jpeg/png/webp base64 — no SVG/HTML
+  // behind an image/* prefix) and decode to bytes before R2 (previously the
+  // base64 text itself was stored under an image/jpeg content type).
+  const m = /^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(body.data);
+  const b64 = m?.[2] ?? "";
+  if (!m || b64.length % 4 !== 0) return c.json({ error: "bad data URI" }, 400);
+  const mime = m[1] === "jpg" ? "jpeg" : m[1]!;
+  let bytes: Uint8Array;
+  try {
+    const bin = atob(b64);
+    bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  } catch {
+    return c.json({ error: "bad data URI" }, 400);
   }
-  const key = `${userId}/${id}.jpg`;
-  await c.env.PHOTOS.put(key, base64, { httpMetadata: { contentType: "image/jpeg" } });
+  if (bytes.length === 0) return c.json({ error: "bad data URI" }, 400);
+  if (bytes.length > MAX_PHOTO_BYTES) {
+    return c.json({ error: "photo payload too large (max 2 MB data URI)" }, 413);
+  }
+  const ext = mime === "jpeg" ? "jpg" : mime;
+  const key = `${userId}/${id}.${ext}`;
+  await c.env.PHOTOS.put(key, bytes, { httpMetadata: { contentType: `image/${mime}` } });
   return c.json({ ok: true, key });
 });
 
