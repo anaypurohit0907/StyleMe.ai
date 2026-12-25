@@ -387,7 +387,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-369 | Docs polish — docs/README companion rows + reading path, RELEASE.md stale state/hook line | review | Yves | medium | 2026-12-26 19:50 UTC |
 | T-377 | Launch readiness + release audit — LAUNCH_READINESS/PUBLISHED/release-page/QR vs live apk-latest; publish/rollback check (RELEASE.md state via #244) | backlog | Viv | high | 2026-12-25 19:40 UTC |
 | T-370 | Repo cleanup — prune merged stale branches/worktrees; dead/temp files; .gitignore + secrets-tracked audit | backlog | Rei | medium | 2026-12-25 19:30 UTC |
-| T-371 | Mobile pre-launch QA — code-first critical flows on live wave-12 build + release link/QR check | in-progress | Marlow | high | 2026-12-25 19:30 UTC | 2026-12-25 19:30 UTC |
+| T-371 | Mobile pre-launch QA — code-first critical flows on live wave-12 build + release link/QR check | done | Marlow | high | 2026-12-25 19:30 UTC | 2026-12-25 19:30 UTC |
 | T-372 | Marketing launch kit — friends-first message, Reddit wave posts, launch timeline, reply kit | backlog | Sable | high | 2026-12-25 19:30 UTC |
 | T-373 | Worker/API security + privacy review for public wave | backlog | Indigo | high | 2026-12-25 19:30 UTC |
 | T-374 | Data safety — full flywheel corpus backup flywheel-corpus-2 + verify assets | backlog | Wren | medium | 2026-12-25 19:30 UTC |
