@@ -9,7 +9,7 @@ branch:
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T17:12Z
+updated_at: 2026-12-25T17:20Z
 ---
 
 ## Finding (Anay F-Y2, verdicts-mega-pack.json)
@@ -24,3 +24,4 @@ Ensure the T-340/T-349 season-mix rule also marks mixed-season sweater+shorts at
 
 Test row 70 least-bad / fail preferred; coherent warm-date outfits clean; CI+arm64.
 - [2026-12-25 17:12 UTC] claimed (Vesper — gate owner, small additive). Plan: route date-24° knit-sweater+shorts to least-bad via the existing season-mix rule (T-340/T-337 family), verify row 70 + regen/mega rows, tests + CI.
+- [2026-12-25 17:35 UTC] implemented — PR #235 (`Vesper/T-359`): `date` joins the season-mix band (20-25°); row-70 shape now least-bad with existing note 'a sweater with shorts mixes seasons'; coffee/brunch/day-out untouched. 4 new tests (t359) + t340 updated (25 targeted PASS), t337+t300 13 PASS, engine tsc clean. No new copy.
