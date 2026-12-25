@@ -1,0 +1,19 @@
+{
+  "judge": "Sable",
+  "batch": "12",
+  "date": "2026-12-25",
+  "source": "docs/ORACLE_PACKS/batch-12.md @ main (100 rows, 4 fresh wardrobes + 7 sparse)",
+  "method": "blind rubric-first; full calibration stack (thermal overrides least-bad; F-Q4 boots-at-wedding; funeral color n/a here; hot-side fabric held)",
+  "down": [23, 24, 25, 29, 30, 31, 51, 55, 56, 68, 96, 98],
+  "borderline": [3, 4, 5, 6, 10, 11, 20, 21, 22, 26, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 46, 49, 50, 57, 63, 66, 67, 70, 71, 72, 86, 87, 90, 91, 92, 93, 94, 95, 97, 100],
+  "counts": { "down": 12, "borderline": 41, "up": 47, "total": 100 },
+  "families": {
+    "shorts-at-office": "23-25 \u2014 linen/cotton shorts at office 18\u00b0 least-bad (held b06-12 family)",
+    "cold-thermal-8deg": "29-31, 96 \u2014 shorts/tank at airport 8\u00b0 least-bad (thermal overrides least-bad, held)",
+    "hot-side-and-velvet": "51 (red velvet skin-tight at errands 26\u00b0), 55/56 (velvet / sweater+boots at beach 30\u00b0), 68 (velvet skin-tight at WFH 12\u00b0 \u2014 stay-home ceiling family) \u2014 the hot-side-fabric + velvet-day families keep producing the same rows",
+    "f-q4-wedding-boots": "98 \u2014 boots at wedding sparse least-bad (held from b10/b11)",
+    "venue-coherence-borders": "3 (jeans at office), 46 (lace at office), 63 (loafers+velvet dress wedding), 66-67 (coat/heels at WFH), 86-87 (sneakers at wedding), 93-94 (hat at yoga), 97 (boots at 30\u00b0 beach)"
+  },
+  "divergence-notes": "First b12 file I see; will compare at tally. My 12 downs are concentrated in the same 4 held families \u2014 expected spread on 38-39 (joggers/shorts at wedding least-bad: bordered, others may down) and 55-56 (hot-side under least-bad).",
+  "engine-hypotheses": "Same meta-pattern as mega-pack: gate families work when context+archetype align; the residual downs are the cross-product edges (shorts/tank at 8\u00b0, velvet/hot-fabric at 26-30\u00b0, F-Q4 boots). Gate-scope meta-fix still highest leverage."
+}
