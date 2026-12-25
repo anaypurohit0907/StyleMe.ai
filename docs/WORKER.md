@@ -96,7 +96,7 @@ erDiagram
 
 ## 4. Rate limiting
 
-`apps/worker/src/rate-limit.ts` — in-memory sliding window (RATE_BUCKETS) per device/user key + persisted buckets (`0005_rate_limit_buckets.sql`) for tone and heavier routes (T-045/T-075). 429 with honest retry semantics; client re-mints on 401 and retries once (T-211).
+`apps/worker/src/rate-limit.ts` — in-memory fixed-window buckets (RATE_BUCKETS) per device/user key on all routes + D1-backed fixed-window counter (`0005_rate_limit_buckets.sql`) on the **auth route only** (the unauthenticated surface — memory limits reset per cold isolate, so the D1 layer is what actually binds; T-045/T-075). Authed routes stay memory-only by design: a D1 roundtrip per request costs more than the exposure. 429 with honest retry semantics; client re-mints on 401 and retries once (T-211).
 
 ## 5. Config & deploy
 
