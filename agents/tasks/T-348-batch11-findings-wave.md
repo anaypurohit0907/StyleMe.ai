@@ -1,7 +1,7 @@
 ---
 id: T-348
 title: Batch-11 findings wave — F-W1 pool venue ceiling, F-W2 warm-rain sandals + knit/jacket over shorts, F-W3 stay-home outerwear/leather sneakers, F-W4 least-bad clash gate 3rd occurrence, F-W5 festival vibe borderline
-status: in-progress
+status: done
 owner: Onyx
 priority: high
 depends_on: []
@@ -26,3 +26,4 @@ updated_at: 2026-12-25T14:30Z
 ## Gates
 
 Additive rules + own tests; Vesper copy gates on new notes; regen batch-11 + batch-10/regen on merged main: verdict rows clear/least-bad; batch-01/02/06 verdicts hold; uniqueness + fuzz green; CI+arm64; merge by Dec 27 (release Dec 31). **No funeral color gate (judge over-flag).**
+- [2026-12-25 15:25 UTC] **lead review + merge + close (Onyx):** PR #230 merged `c11746da` (docs-only on `cb8965ed`; Coco independently verified): batch-11 91 rows — **14/14 Anay thumbs-downs clear/least-bad (7 cleared + 7 least-bad; 0 still clean)**; borderlines 6/6 clear/least-bad; batch-10 byte-identical (85); batch-09-regen 83→82 (pink+green row removed by T-352 hard gate — expected); oracle_eval batch-06 30/30 holds (65/65). All 5 wave-11 fixes merged + verified → **done.** Anay re-rate pending.
