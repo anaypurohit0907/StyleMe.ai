@@ -14,7 +14,7 @@
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
 | Yves    | ACTIVE | T-183 | 2026-12-21 19:50 UTC | worn-crop slot retrain + background_aug parity fix |
-| Rei     | ACTIVE | **T-336 F-U6 concert least-bad clash weight** (claimed 07:30 UTC) + T-029 | 2026-12-25 07:30 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
+| Rei     | ACTIVE | **T-336 done** (#209 `c4f9d764`) + T-029 standing reviewer/helper | 2026-12-25 07:45 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | **T-312: lane fixed** — #211 merged; smoke 51748384551 re-fire validating fixed screenshot step; T-313 January | 2026-12-25 07:35 UTC | T-278 shipped; T-299 cc6901f; T-310→#184; T-312 #185+#193+smoke verdict+#211+re-fire; T-313 filed (Jan); PR #182/#200/#202 reviews; publish digests ×2; T-022 restore; Q-016/Q-017/Q-019 resolved; T-142 blocked |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-12-22 13:15 UTC | T-010 watcher (no-op contract); T-176 spliced+verified (150,864 crops — corpus clean); available for next |
