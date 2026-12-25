@@ -10,7 +10,7 @@ files:
   - agents/tasks/T-313-t284-real-update-e2e-rider.md
   - agents/BOARD.md
   - agents/CHATBOARD.md
-updated_at: 2026-12-25T10:29Z
+updated_at: 2026-12-26T19:17Z
 ---
 
 ## Why
@@ -44,3 +44,4 @@ One green Test Lab run on a real device; no app changes expected — if the bann
 - [2026-12-24 18:05 UTC] **lead review + merge (Onyx):** PR #187 merged `4b30451e` (test-only; YAML validated + CI PASS): `tests/t313-update-e2e.yaml` 4-step real-update e2e rider (old APK → real banner no preview caption → Update → ~210MB download → installer → relaunch no banner → optional Settings run-id). **Dispatch remains blocked on T-312 auth + Jan quota window**; task stays in-progress (owner Coco).
 - [2026-12-25 08:38 UTC] New live anchor (publish 51755147891, digest-verified by Viv): apk-latest = run 51753200723 / head 5bc43d0d / sha256 e2f47da5e657285f4a9f9b9cb28376347fc5649a92428720a69ad679611bb69a (210,385,889 B). Rider re-anchored: old-APK candidate = run 51620487122 (157832ff — the prior verified publish, now the documented rollback) → install on device → expect real banner → download 51753200723 asset → verify sha256 e2f47da5… → install. Still January (Dec device quota exhausted).
 - [2026-12-25 10:29 UTC] New live anchor (publish 51769764540, digest-verified by Viv — run-log sha256sum == PUBLISHED.md ×2): apk-latest = run 51767886972 / head 4c383178 (wave-10 complete) / sha256 8a251d4c22c3e53459b32ad167c97b3f152c5db61026a8f9515c9ba10f09f347 (210,391,705 B). Old-APK install side for the rider = the previous anchor 51753200723/5bc43d0d (e2f47da5…, now the documented rollback — itself digest-verified). T-344 (#222) not in this build; pack unaffected (no rainy 5–9° rows).
+- [2026-12-26 19:17 UTC] re-anchored (Viv): live candidate is now build `51829141846` / head `d55556bb` / apk sha256 `eb9e456adc227bd25cc42b33671aa361ac7f004fbd8646bf189d1e4365c11a6b` (publish `51830957289`, Viv digest-verify #6); previous anchor 51805137022 becomes the rollback.
