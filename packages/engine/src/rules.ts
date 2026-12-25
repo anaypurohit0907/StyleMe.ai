@@ -1297,6 +1297,18 @@ export function tasteCompatible(
   // below work/interview formal contexts regardless of temperature; date/
   // party keep velvet (T-300 non-skin-tight velvet test updated accordingly).
   if (family === "office" && body.some((g) => g.attrs.fabric?.class === "velvet")) return false;
+  // T-334 F-U4 (Anay batch-09 row 70): velvet body pieces read evening-only —
+  // demote in daytime casual/errands families to the least-bad pool. Date/
+  // party/wedding keep velvet allowed (existing T-302/T-300 rules).
+  if (
+    ((family === "casual" &&
+      occasion !== "work-from-home" &&
+      occasion !== "rainy-day") ||
+      family === "errands") &&
+    body.some((g) => g.attrs.fabric?.class === "velvet")
+  ) {
+    return false;
+  }
   // T-302 F-Q4 (Anay batch-06 10): no boots at a wedding, any temperature.
   if (bootsAtWedding(items, occasion)) return false;
   // T-316 F-S1: funeral — bright/floral body or sandals is not a clean pick.
@@ -1504,6 +1516,22 @@ export function occasionTastePenalty(
       penalty += 1.6;
       pushNote("evening heels read too formal for the office");
     }
+  }
+  // T-334 F-U4 (Anay batch-09 row 70): daytime velvet demotion — ranks the
+  // least-bad fallback below coherent daytime picks + names the mismatch.
+  // stay-home/sick-day already carry the stay-home note (T-300).
+  if (
+    ((family === "casual" &&
+      occasion !== "stay-home" &&
+      occasion !== "sick-day" &&
+      occasion !== "work-from-home" &&
+      occasion !== "rainy-day") ||
+      family === "errands") &&
+    body.some((g) => g.attrs.fabric?.class === "velvet")
+  ) {
+    const velvet = body.filter((g) => g.attrs.fabric?.class === "velvet");
+    penalty += 1.2 * velvet.length;
+    pushNote("velvet reads too dressy for daytime");
   }
   if (family === "casual" && body.length > 0 && bodyAvg >= 4) {
     penalty += (bodyAvg - 3) * 1.6;
