@@ -25,3 +25,4 @@ Pre-launch (Dec 31) verification of the release surface:
 ## Gates
 
 Docs-only PR; evidence (run ids, sha256 prefixes) quoted; Onyx review; CI PASS.
+- [2026-12-26 20:11 UTC] claimed (Viv — explicit assignment; T-368 closed by Onyx, natural follow-on). Plan: RELEASE.md state verification (post-#249 reframe) + consistency chain (release body ↔ release-page ↔ PUBLISHED ↔ build-info ↔ LAUNCH_READINESS + QR/link) + publish/rollback path vs workflow files → pre-launch checklist (green / Anay's-call). Gate: docs-only PR, evidence quoted, Onyx review, CI PASS.
