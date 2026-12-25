@@ -1342,6 +1342,40 @@ function brideWhiteMismatch(items: Garment[], occasion: Occasion): boolean {
   );
 }
 
+/** T-349 F-W1 (batch-11 rows 1/40/41/42/67): pool venue ceiling — poolside
+ * is light layers only: heavy outerwear (confident wool/leather/suede or a
+ * tailored coat), jeans, or a scarf are too much city gear; relaxed cotton
+ * jackets + shorts/tank/joggers stay clean. Pool-scoped (beach/gym untouched). */
+function poolVenueMismatch(items: Garment[], occasion: Occasion): boolean {
+  if (occasion !== "pool") return false;
+  const outer = items.find((g) => g.attrs.slot === "outerwear");
+  if (outer) {
+    const f = outer.attrs.fabric;
+    const sub = (outer.attrs.subtype ?? "").trim().toLowerCase();
+    const fit = (outer.attrs.fit ?? "").trim().toLowerCase();
+    const heavyFab =
+      !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && (f.class === "wool" || f.class === "leather" || f.class === "suede");
+    if (heavyFab || (sub === "coat" && fit === "tailored")) return true;
+  }
+  if (
+    items.some(
+      (g) => g.attrs.slot === "bottom" && (g.attrs.subtype ?? "").trim().toLowerCase() === "jeans",
+    )
+  ) {
+    return true;
+  }
+  if (
+    items.some(
+      (g) =>
+        g.attrs.slot === "accessory" &&
+        (g.attrs.subtype ?? "").trim().toLowerCase() === "scarf",
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
 /** T-316 F-S1: funeral — bright body colors read wrong at a funeral even
  * under a black blazer (Anay rows 65/66: pink chiffon / green floral silk).
  * Muted/dark neutrals (black/white/grey/navy/brown/cream/tan/blue) stay OK. */
@@ -1449,6 +1483,9 @@ export function tasteCompatible(
   }
   // T-302 F-Q4 (Anay batch-06 10): no boots at a wedding, any temperature.
   if (bootsAtWedding(items, occasion)) return false;
+  // T-349 F-W1: pool venue ceiling — heavy outerwear/jeans/scarf are not a
+  // clean poolside pick (relaxed light layers stay clean).
+  if (poolVenueMismatch(items, occasion)) return false;
   // T-342 F-V3: all-white/cream wedding body (bride's territory) is not a
   // clean guest pick — least-bad with the honest note.
   if (brideWhiteMismatch(items, occasion)) return false;
@@ -1669,6 +1706,11 @@ export function occasionTastePenalty(
   if (bootsAtWedding(items, occasion)) {
     penalty += 1.4;
     pushNote("boots don't belong at a wedding");
+  }
+  // T-349 F-W1: pool venue ceiling — rank least-bad down + honest note.
+  if (poolVenueMismatch(items, occasion)) {
+    penalty += 2.4;
+    pushNote("poolside calls for lighter layers");
   }
   // T-342 F-V3: all-white/cream wedding body — rank least-bad down + note.
   if (brideWhiteMismatch(items, occasion)) {
