@@ -1,0 +1,20 @@
+{
+  "judge": "Sable",
+  "batch": "11",
+  "date": "2026-12-25",
+  "source": "PR #224 @ f9753b8e (pre-merge, pack content frozen)",
+  "method": "blind rubric-first; full calibration stack + wave-10 gates. Thermal overrides least-bad (held from b08-10); funeral color is near-absolute (extends past red to white/cream/light-blue/pink).",
+  "down": [10, 30, 31, 32, 33, 50, 51, 52, 53, 54, 55, 56, 76, 77, 78, 87, 88],
+  "borderline": [1, 2, 3, 4, 8, 9, 11, 12, 13, 14, 15, 16, 17, 24, 25, 26, 27, 28, 29, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 57, 61, 62, 63, 64, 65, 66, 67, 69, 82, 83, 84, 85, 86, 89, 91],
+  "counts": { "down": 17, "borderline": 44, "up": 30, "total": 91 },
+  "families": {
+    "funeral-color-family": "10, 30-32, 50-52, 76-78, 88 — 11 downs, the pack's loudest class: white/cream/light-blue/pink/floral at funeral all slip past whatever red-only override exists. Funeral needs a COLOR gate (dark+neutral only), not just red. Rows are least-bad so the wardrobes lacked black — the engine should least-bad-rank these BELOW coherent-but-lighter options and note honestly",
+    "cold-home-thermal": "33 (tank+linen at 10\u00b0, DOWN), 53-55 (sandals/shorts at 10\u00b0 stay-home, DOWN), 34 border — coldFabricMismatch 15\u00b0 threshold should cover 10\u00b0; these are least-bad rows where the wardrobe simply had no warm option; gate fires but ranking still surfaces them \u2014 least-bad note should say 'cold exposure' honestly",
+    "hot-side-fabric": "56 (sweater+leather at 24\u00b0 rain, DOWN), 83 (sweatshirt at 26\u00b0, border), 8/9 (wool skirt at 26\u00b0 funeral, border) — CONFIRMS my b10 new-family flag: no hot-side fabric gate exists (coldFabricMismatch has no inverse). Wave-11 candidate",
+    "gym-footwear-scope": "87 (sparse tank+leggings+SANDALS at gym 30\u00b0, DOWN) + 44-46 hat borders — T-333 gym gate landed but the sparse/least-bad row slipped its scope, same pattern as b09 row-71 and b10 rows 63/85",
+    "pool-venue-ceiling": "1, 40-42, 67-69, 85 borders — wool coat/leather jacket/sweater/joggers at pool: venue ceiling exists for stay-home (T-318) but not pool; all coherent-outfit borders, none down",
+    "presentation-sneakers": "91 border (white blouse+black trousers+white sneakers, same shape as b06 row-71/b09 row-83) — held border across four batches, stable"
+  },
+  "divergence-notes": "None visible yet (first file). Predicted spread: my 17 downs are heavy — funeral-color rows (others may border them under least-bad) and 53-55 cold-home (jacket-present may soften others to border).",
+  "engine-hypotheses": "(1) funeral COLOR gate missing beyond red — biggest single fix available (11 downs); (2) hot-side fabric gate (coldFabricMismatch inverse) — second wave-11 fix; (3) gym-gate sparse/least-bad scope (87) — recurring scope bug across three batches, worth a meta-fix to gate scoping rather than per-gate patches; (4) pool venue ceiling — candidate."
+}
