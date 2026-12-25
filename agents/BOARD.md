@@ -354,7 +354,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-337 | F-U7 knit scarf + cotton shorts mixed-season coherence (borderline 39,48,50,51) | done | Yves | high | 2026-12-25 09:30 UTC |
 | T-338 | Batch-10 fresh pack + batch-09-regen regression (Anay rotation; Coco generator) | done | Coco | high | 2026-12-25 08:50 UTC |
 | T-339 | Batch-10 findings wave — F-V1 winter-top+summer-bottom, F-V2 cold outerwear+velvet coffee, F-V3 wedding white, regen #83 residual | in-progress | Onyx | high | 2026-12-25 09:10 UTC |
-| T-340 | F-V1 winter top + summer bottom coherence at casual (rows 6,8) | in-progress | Yves | high | 2026-12-25 09:25 UTC |
+| T-340 | F-V1 winter top + summer bottom coherence at casual (rows 6,8) | review | Yves | high | 2026-12-25 09:40 UTC |
 | T-341 | F-V2 cold 8° non-rain outerwear + daytime velvet coffee scope (rows 73,74) | backlog | — | high | 2026-12-25 09:10 UTC |
 | T-342 | F-V3 wedding all-white/cream linen borderline (row 39) | backlog | — | high | 2026-12-25 09:10 UTC |
 | T-343 | regen #83 pink+green sparse least-bad residual (1/83) | in-progress | Rei | high | 2026-12-25 09:20 UTC |
