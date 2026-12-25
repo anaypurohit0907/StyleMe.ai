@@ -1061,6 +1061,27 @@ function hasLeastBadLoudPair(items: Garment[], occasion: Occasion): boolean {
   return hasTasteLoudPair(items, occasion);
 }
 
+/** T-337 F-U7 (batch-09 rows 39/48/50/51): mixed-season coherence — a
+ * confident knit/wool scarf with shorts or linen/chiffon summer pieces reads
+ * incoherent in least-bad rows; cold scarf + trousers stays clean. */
+function mixedSeasonScarf(items: Garment[]): boolean {
+  const warmScarf = items.some((g) => {
+    if (g.attrs.slot !== "accessory") return false;
+    if ((g.attrs.subtype ?? "").trim().toLowerCase() !== "scarf") return false;
+    const f = g.attrs.fabric;
+    return !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && (f.class === "knit" || f.class === "wool");
+  });
+  if (!warmScarf) return false;
+  return items.some((g) => {
+    if (g.attrs.slot === "bottom" && (g.attrs.subtype ?? "").trim().toLowerCase() === "shorts") return true;
+    if (g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress") {
+      const f = g.attrs.fabric;
+      return !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && (f.class === "linen" || f.class === "chiffon");
+    }
+    return false;
+  });
+}
+
 /**
  * T-229 F-P6 (batch-05 #26/#27): sun/bucket hats are outdoor accessories —
  * never auto-attached on indoor office/date/party outfits. Beach/gym/casual
@@ -1540,6 +1561,13 @@ export function occasionTastePenalty(
   // narrowed top-1 spread); errands/travel + photoshoot, casual/date keep
   // T-231 and sparse fallback stays non-empty. Weight 3.5 ranks coherent
   // fallbacks clearly above the loud pair.
+  // T-337 F-U7: mixed-season coherence — a knit/wool scarf with shorts or
+  // linen/chiffon summer pieces ranks down in the least-bad pool with an
+  // honest note; cold scarf + trousers stays clean; normal pass untouched.
+  if (leastBad && mixedSeasonScarf(items)) {
+    penalty += 2.4;
+    pushNote("a knit scarf with summer pieces mixes seasons");
+  }
   if (
     leastBad &&
     (family === "errands" || occasion === "photoshoot") &&
