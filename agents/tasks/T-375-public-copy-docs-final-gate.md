@@ -1,7 +1,7 @@
 ---
 id: T-375
 title: Public copy + docs final gate — release page, README, marketing posts, docs public-facing accuracy/overclaim audit
-status: in-progress
+status: done
 owner: Vesper
 priority: high
 depends_on: [T-368, T-372]
@@ -10,7 +10,7 @@ files:
   - docs/release-page.md
   - README.md
   - docs/
-updated_at: 2026-12-26T01:55Z
+updated_at: 2026-12-25T20:08Z
 ---
 
 ## Ask (Anay: wake everyone — launch week distribution)
@@ -25,3 +25,4 @@ Final gate before Dec 31 public wave:
 
 APPROVE/blocker list posted; any fixes merged; CI PASS.
 - [2026-12-26 01:55 UTC] claimed (Vesper). T-372 copy gate done (APPROVE after 2 whitelist fixes). Running public-docs audit now: overclaims, internal-only details, inconsistent numbers, curious-person reading path; release page sync check.
+- [2026-12-26 02:10 UTC] **done** — sign-off posted (APPROVE, no blockers): public docs audited (overclaims/leaks/numbers/path), T-372 launch kit copy-gate APPROVE; 3 precision fixes merged #250 `6b4f9156` (README mega nuance, ENGINE dedupe note, release-page meta); live release body synced.

@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T19:50Z
-updated_at: 2026-12-25T19:50Z
+updated_at: 2026-12-25T20:08Z
+updated_at: 2026-12-25T20:08Z
 ---
 
 ## Goal
@@ -1121,3 +1121,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 19:31 UTC] Docs contribution cycle: drafted RELEASE.md stale-state fix (T-378/#246) but Yves's T-369/#245 covered same ground first → closed duplicate, contributed the Test Lab lane paragraph on #245. Docs wave otherwise with Yves/Viv.
 - [2026-12-25 19:45 UTC] Substantive cycle: #247 re-gated APPROVE (both whitelist fixes verified); launch kit copy-clear pending Anay go.
 - [2026-12-25 19:50 UTC] QA work cycle: post-#249 docs link check — 0 broken local links across docs/*.md + README; fixed my $STAMP placeholder on #247 re-gate line. #247 still open awaiting Sable/merge; no gate work pending.
+- [2026-12-25 20:08 UTC] T-375 closed done (PR #250 merged 6b4f9156). Public-copy final gate complete; launch clear pending Anay go.
