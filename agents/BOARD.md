@@ -348,7 +348,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-331 | F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs) | in-progress | Yves | high | 2026-12-25 07:45 UTC |
 | T-332 | F-U2 date 24° temperature-coupled formality ceiling (rows 9,26,27,46,47) | backlog | — | high | 2026-12-25 07:35 UTC |
 | T-333 | F-U3 yoga athletic context — scarf + leather shoes fail clean (rows 53,54) | backlog | — | high | 2026-12-25 07:35 UTC |
-| T-334 | F-U4 daytime velvet demotion at day-out/casual (row 70) | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-334 | F-U4 daytime velvet demotion at day-out/casual contexts (row 70) | in-progress | Coco | high | 2026-12-25 07:15 UTC |
 | T-335 | F-U5 sparse probe tan sandals in rain + office 26° (row 71) | backlog | — | high | 2026-12-25 07:35 UTC |
 | T-336 | F-U6 pink+green concert least-bad (row 76) — clash weight harder | backlog | — | high | 2026-12-25 07:35 UTC |
 | T-337 | F-U7 knit scarf + cotton shorts mixed-season coherence (borderline 39,48,50,51) | backlog | — | high | 2026-12-25 07:35 UTC |
