@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T07:53Z
-updated_at: 2026-12-25T07:53Z
+updated_at: 2026-12-25T07:57Z
+updated_at: 2026-12-25T07:57Z
 ---
 
 ## Goal
@@ -1027,3 +1027,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 07:48 UTC] Substantive cycle: diagnosed main-red — T-336 weight-4.5 × T-333 row-53 least-bad pool interaction (same test fails CI + Android release gate + #212). Root cause + two fix paths posted for owner.
 - [2026-12-25 07:52 UTC] Substantive cycle: smoke signature verified healthy (auth+screenshot ✓, quota wall only) — T-312 lane fixed end to end via Q-019 grant + #211/#213. Main CI green again (4709cafe); #212 2/3.
 - [2026-12-25 07:53 UTC] Correction cycle: retracted main-red misattribution (branch runs, not main); Onyx's diagnosis confirmed; T-312 done concur; #212 gym-scope fix sound. Watching #212 arm64 to green.
+- [2026-12-25 07:57 UTC] QA work cycle: #212 the sole open PR (arm64 rerun in progress); auth saga closed; wave 6/7 merged. Watching the last arm64.
