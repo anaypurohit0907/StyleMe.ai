@@ -1,8 +1,9 @@
 ---
 id: T-352
 title: F-W4 — least-bad pink+green clash 3rd occurrence (row 88; after regen #83, batch-10 #82)
-status: backlog
-owner:
+status: in-progress
+owner: Rei
+branch: Rei/T-351 (PR #226 — retitled T-352; branch name kept)
 priority: high
 depends_on: [T-348]
 files:
@@ -18,3 +19,8 @@ Batch-11 row 88 funeral 26° least-bad: pink floral chiffon blouse + green silk 
 ## Gates
 
 Unit tests + regen row 88 least-bad flagged; uniqueness + fuzz green; Vesper gate if note changes; CI+arm64.
+
+## Collision note (lead ruling 2026-12-25 14:45 UTC)
+
+Coco's earlier filing used T-351 for F-W4; canonical lead mapping = **T-352 F-W4** (T-348 wave, T-349 F-W1 pool, T-350 F-W2, T-351 F-W3, T-352 F-W4, T-353 F-W5). Rei's T-351-f-w4 file merged here; PR #226 retitled T-352. Plan/implementation log:
+- [2026-12-25 14:35 UTC] claimed (Rei — T-343/T-319/T-336 history; no-idle). Plan: hard-gate pink+green loud complementary pair in the **least-bad pass only** (preferred/normal pass + party color-play untouched; uniqueness-safe) — sparse pink+green-only wardrobes return 0 outfits (true hard ban, T-102 F-B1 precedent) so #83 b09-regen / #88 b11 / #65 b08 / b07 pink+green rows are never emitted; update affected pink+green fallback tests; targeted tests + temp regen; CI+arm64.
