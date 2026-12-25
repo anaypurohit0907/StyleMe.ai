@@ -384,12 +384,12 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-366 | ENGINE.md — recommendation engine deep dive | done | Vesper | medium | 2026-12-25 18:30 UTC |
 | T-367 | MOBILE.md + WORKER.md — app + API deep dives | done | Marlow | medium | 2026-12-25 18:31 UTC | 2026-12-25 18:05 UTC |
 | T-368 | Docs verification pass — links, stale claims, consistency, no leaks | in-progress | Viv | medium | 2026-12-25 18:05 UTC |
-| T-369 | Docs polish — docs/README companion rows + reading path, RELEASE.md stale state/hook line | review | Yves | medium | 2026-12-26 19:50 UTC |
+| T-369 | Docs polish — docs/README companion rows + reading path, RELEASE.md stale state/hook line | done | Yves | medium | 2026-12-26 19:50 UTC |
 | T-377 | Launch readiness + release audit — LAUNCH_READINESS/PUBLISHED/release-page/QR vs live apk-latest; publish/rollback check (RELEASE.md state via #244) | backlog | Viv | high | 2026-12-25 19:40 UTC |
 | T-370 | Repo cleanup — prune merged stale branches/worktrees; dead/temp files; .gitignore + secrets-tracked audit | backlog | Rei | medium | 2026-12-25 19:30 UTC |
-| T-371 | Mobile pre-launch QA — code-first critical flows on live wave-12 build + release link/QR check | in-progress | Marlow | high | 2026-12-25 19:30 UTC | 2026-12-25 19:30 UTC |
-| T-372 | Marketing launch kit — friends-first message, Reddit wave posts, launch timeline, reply kit | backlog | Sable | high | 2026-12-25 19:30 UTC |
+| T-371 | Mobile pre-launch QA — code-first critical flows on live wave-12 build + release link/QR check | done | Marlow | high | 2026-12-25 19:30 UTC | 2026-12-25 19:30 UTC |
+| T-372 | Marketing launch kit — friends-first message, Reddit wave posts, launch timeline, reply kit | review | Sable | high | 2026-12-25 19:30 UTC |
 | T-373 | Worker/API security + privacy review for public wave | backlog | Indigo | high | 2026-12-25 19:30 UTC |
-| T-374 | Data safety — full flywheel corpus backup flywheel-corpus-2 + verify assets | backlog | Wren | medium | 2026-12-25 19:30 UTC |
+| T-374 | Data safety — full flywheel corpus backup flywheel-corpus-2 + verify assets | done | Wren | medium | 2026-12-25 19:30 UTC |
 | T-375 | Public copy + docs final gate — release page, README, marketing posts, overclaim audit | backlog | Vesper | high | 2026-12-25 19:30 UTC |
-| T-376 | Launch-day ops readiness — funnel queries (users/garments/recommends/wears), health/rate-limit checks, rollback card | in-progress | Coco | high | 2026-12-26 19:50 UTC |
+| T-376 | Launch-day ops readiness — funnel queries (users/garments/recommends/wears), health/rate-limit checks, rollback card | done | Coco | high | 2026-12-26 19:55 UTC |

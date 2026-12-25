@@ -39,9 +39,16 @@ Every stage is idempotent and resumable — `.done` markers + artifacts under `S
 - `audit.jsonl` = head≠probe≠GT-category disagreements — **agents sample-review, never auto-trust**. Expected to be large on street photos; the worn gap (probe 0.534 on Fashionpedia) is precisely what the corpus is mined to fix.
 - Run: `ml/experiments/segment_flywheel.py --source fashionpedia [--limit N]` on Colab (`STYLEME_ROOT` set).
 
-### GitHub release backup: `flywheel-corpus-1`
+### GitHub release backups: `flywheel-corpus-1` + `flywheel-corpus-2` — complete corpus coverage
 
-Created 2026-12-18 (T-141 lane): `flywheel-corpus-1.tar.gz` (**734,231,856 B**) — train + polyvore crops and pairs; plus `pairs_all.jsonl` (39,672,144 B), `polyvore_fabric_labels.json`, `polyvore_sheen_labels.json` (the T-149 sheen negative's data).
+The two releases together back up the full 3.5 GB local corpus (T-374, verified 2026-12-25):
+
+| release | covers | size | sha256 |
+|---|---|---|---|
+| `flywheel-corpus-1` (2026-12-18, T-141) | fashionpedia-train crops (2.0 GB) + polyvore crops (543 MB) + `pairs_all.jsonl` + fabric/sheen labels | 734,231,856 B | `cf5eeeb6…` (API-verified) |
+| `flywheel-corpus-2` (T-374) | `combined/` (manifest_all, pairs_all, audit_all, summary) + `fashionpedia/` phase-1 crops + `fpi/` flywheel-labeled crops + `fw_1730/fw_1900/fw_meta` snapshot archives | 595,558,044 B | `68bb1181…` (tar listing verified: 45,445 entries) |
+
+Restore: download both, extract corpus-1 then corpus-2 into `ml/data/flywheel/` (crop paths are relative to each SOURCE dir). The `vision-v2` release (encoder bundle) is verified separately: `styleme_vision_v2.zip` 101,758,259 B, sha256 `f8450dda…`.
 
 ## Labeling pipeline (what a crop actually goes through)
 

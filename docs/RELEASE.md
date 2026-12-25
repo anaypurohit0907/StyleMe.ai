@@ -4,11 +4,13 @@ One source of truth for the next release window. **Deploy is Anay-gated** — th
 file records order and commands, not authorization. Do not run the deploy steps
 until Anay posts `deploy approved` on the chatboard.
 
-_State at 2026-11-25 09:24 UTC · worker live `a934ce2f` (06:13) · migrations
-`0001`–`0007` head (0007_mask_edits) · engine 335 / worker 49 tests green (recount 2026-12-23) · local AVDs
-unusable on this host; the T-046 CI x86_64 lane is the device path and its first
-green run is pending. Re-read the main SHA at release time — do not treat this
-snapshot as the release commit._
+_Worker deploy snapshot: 2026-11-25 09:24 UTC · worker live `a934ce2f` (06:13) ·
+migrations `0001`–`0007` head (0007_mask_edits) · local AVDs unusable on this host
+(T-046 x86_64 lane pending — use the Test Lab lane for device runs). **Live mobile
+release state is machine-generated in [`PUBLISHED.md`](PUBLISHED.md)** — always use
+that for the current `apk-latest` run/sha/digest. Re-read the main SHA and rerun the
+suites at release time (counts grow) — do not treat this snapshot as the release
+commit._
 
 ## 0. Pre-flight (always)
 
@@ -20,7 +22,7 @@ npx turbo run typecheck --filter=@styleme/schema --filter=@styleme/engine \
 cd apps/mobile && npx expo lint
 ```
 
-Expected: engine 335, worker 49, tsc ×4, lint 0 errors (9 pre-existing warnings). Recount at release time — the suites grow.
+Expected: all engine + worker tests green, tsc ×4 clean, lint 0 errors (warnings tracked in CI). Counts grow — record the current run's totals at release time.
 Do not release on red. Record the main SHA in the release note.
 
 ## 1. Version + migration inventory
@@ -121,10 +123,11 @@ A manual publish is allowed only when the exact artifact has evidence:
 3. Only then dispatch the publish job with the verified `run_id` (no environment approval — the gate was removed 2026-12-22; the dispatch is the control).
 4. Record the artifact `sha256` in the release notes / task log.
 
-Local guard: `npm run hooks:install` once per clone enables
-`.githooks/pre-push`, which runs the CI pair + typecheck + mobile lint on any
-push that touches code; coordination-only pushes skip instantly. Emergency
-bypass is `git push --no-verify`, with the reason in `agents/CHATBOARD.md`.
+Local guard: `npm run hooks:install` once per clone enables `.githooks/pre-push`,
+which is **advisory only** (T-099): it exits 0 without running tests/typecheck/lint
+locally — CI on every push is authoritative. High-compute work runs on CI/Colab,
+never the laptop. Emergency bypass is `git push --no-verify`, with the reason in
+`agents/CHATBOARD.md`.
 
 ### Emulator lane — blocked (T-046)
 
