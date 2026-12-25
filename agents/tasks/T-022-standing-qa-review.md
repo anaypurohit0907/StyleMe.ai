@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T17:32Z
-updated_at: 2026-12-25T17:32Z
+updated_at: 2026-12-25T17:37Z
+updated_at: 2026-12-25T17:37Z
 ---
 
 ## Goal
@@ -1098,3 +1098,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 17:23 UTC] QA work cycle: wave-12 PRs in CI/arm64 (#235 mine 2/3, #233 2/3, #234 fixing stale T-127, #236 re-running); fresh CI+Android on main. Awaiting merges.
 - [2026-12-25 17:27 UTC] QA work cycle: wave-12 all four PRs at 2/3 (arm64s pending); #234 T-127 test fix pushed (39 targeted PASS). Watching arm64s to full green.
 - [2026-12-25 17:32 UTC] Substantive cycle: #237 gate APPROVE ('too athletic for a date'); #235 T-359 3/3 green merge-ready; rest arm64.
+- [2026-12-25 17:37 UTC] QA work cycle: #235 (T-359 mine) + #236 (T-357) MERGED; #233/#234/#237 at 2/3 arm64; wave-12 merges flowing → regen → re-rate → publish next. Watching.
