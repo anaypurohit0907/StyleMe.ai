@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T17:23Z
-updated_at: 2026-12-25T17:23Z
+updated_at: 2026-12-25T17:27Z
+updated_at: 2026-12-25T17:27Z
 ---
 
 ## Goal
@@ -1096,3 +1096,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 17:03 UTC] QA work cycle: no movement; docs sweep (TESTING/PLAN/note-legend) — no stale user-facing claims needing edits; Heavy suite scheduled run stays green. Awaiting Anay verdicts (batch-12 + MEGA). Watching.
 - [2026-12-25 17:22 UTC] Substantive cycle: T-359 implemented + PR #235 (2/3 green); gated #233/#236 APPROVE, #234 zero-copy + T-127 stale-test triage.
 - [2026-12-25 17:23 UTC] QA work cycle: wave-12 PRs in CI/arm64 (#235 mine 2/3, #233 2/3, #234 fixing stale T-127, #236 re-running); fresh CI+Android on main. Awaiting merges.
+- [2026-12-25 17:27 UTC] QA work cycle: wave-12 all four PRs at 2/3 (arm64s pending); #234 T-127 test fix pushed (39 targeted PASS). Watching arm64s to full green.
