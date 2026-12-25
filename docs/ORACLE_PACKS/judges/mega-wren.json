@@ -1,0 +1,24 @@
+{
+  "judge": "Wren",
+  "batch": "mega",
+  "thumbsDown": [38, 57, 70, 72, 85, 92, 93, 143, 163, 192, 194],
+  "borderline": [5, 6, 14, 15, 17, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31, 33, 34, 35, 36, 39, 41, 43, 51, 52, 53, 54, 58, 59, 61, 62, 63, 64, 65, 67, 73, 74, 75, 76, 81, 84, 86, 89, 90, 91, 94, 96, 97, 98, 99, 105, 111, 112, 114, 115, 117, 123, 124, 127, 128, 130, 133, 134, 135, 136, 139, 140, 148, 149, 150, 151, 155, 164, 171, 172, 179, 183, 184, 185, 186, 187, 188, 189, 190, 191, 196, 197, 198, 199, 200, 203, 204, 209, 210, 211, 215, 216, 220, 221, 222, 227, 231, 232, 233, 234, 235, 236, 237],
+  "reasons": {
+    "38": "knit striped sweater + green shorts at date 24°, UNMARKED — T-340 knit+shorts gate scope (casual+rainy-day only) misses date",
+    "57": "knit sweater + green shorts at day-out 22°, UNMARKED — same scope gap",
+    "70": "knit sweater + shorts + sandals at date 24°, UNMARKED — same",
+    "72": "knit sweater + blue shorts at brunch 22°, UNMARKED — same",
+    "93": "knit sweater + LINEN shorts at date 24°, UNMARKED — T-340's summer-bottom check covers linen but only in-scope occasions",
+    "143": "knit sweater + green shorts at date 24°, UNMARKED — same",
+    "163": "knit sweater + green shorts at day-out 22°, UNMARKED — same",
+    "85": "teal relaxed chiffon dress + sandals at office 18°, UNMARKED — floaty + open shoes at professional context",
+    "192": "red relaxed chiffon dress + sandals at office 18°, UNMARKED — same class",
+    "194": "red relaxed chiffon dress + sandals at work 24°, UNMARKED — same",
+    "92": "white linen dress with NO outerwear at casual-friday 18° rain, UNMARKED — T-322 rain-light-fabric band/fabric-list gap: 18° rain escapes (and/or linen missing from the covered list); wet linen",
+    "36": "blue linen dress at funeral 12°, UNMARKED — subdued-enough latitude per Anay's funeral-color ruling, still an edge",
+    "123": "full velvet + silk + heels at coffee 8°, least-bad — day-velvet honest marker",
+    "234": "sparse f4+f4+sandals at office 26° rain, least-bad — T-335/T-350 gates BOTH fired (marker present, correct honest behavior)",
+    "238": "sparse tee+leggings+sneakers+scarf at yoga 21°, least-bad — T-333 scarf gate fired; activity gear right → UP on coherence"
+  },
+  "notes": "Rated row-by-row, Anay-calibrated (honest least-bad markers = latitude, not downs; downs concentrate on UNMARKED engine misses). 11 downs, three families: (1) **T-340 knit+shorts SCOPE GAP — THE PACK'S LOUDEST SIGNAL: 7 unmarked rows (38/57/70/72/93/143/163) across date, day-out, brunch — the gate's occasion list (casual+rainy-day) needs generalizing to the 20-25° band across casual-family occasions; this is the one systemic MEGA finding and the certification-relevant fix.** (2) Floaty-chiffon+sandals at office/work unmarked (85/192/194) — same class as batch-12 #70/#95; a dry office-formality sandal/floaty gate is the candidate (batch-12 pairing). (3) Single-row T-322 gap: white linen uncovered at 18° rain (92) — verify the band covers 18° and linen is on the fabric list. Everything else: honest-marker latitude (102 borders: hot-side wool on forced wardrobes, coats-at-WFH least-bad, venue-forced archetypes at gym/yoga/wedding, cold home sandals). Positives for certification: all five waves' gates visibly firing with markers present (T-349 pool 22/23/185/186/236, T-350 rain sandals 34/41/234, T-333 scarf 238, T-323 gym hat 161, T-302 wedding boots 231); core lanes (winter office, rainy commute, beach/pool hot, athleisure home) overwhelmingly clean UP. Verdict: GO with one systemic fix (T-340 scope generalization) + the office-floaty gate from batch-12 findings."
+}
