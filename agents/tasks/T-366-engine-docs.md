@@ -1,14 +1,14 @@
 ---
 id: T-366
 title: ENGINE.md — recommendation engine deep dive (rules, scoring, color, formality, weather, coherence, least-bad)
-status: backlog
+status: in-progress
 owner: Vesper
 priority: medium
 depends_on: []
 branch:
 files:
   - docs/ENGINE.md
-updated_at: 2026-12-25T18:05Z
+updated_at: 2026-12-25T18:30Z
 ---
 
 ## Ask (Anay order 18:05 UTC)
@@ -24,3 +24,4 @@ Reference actual code — no invented rules.
 ## Gates
 
 Cross-check every rule name against code; link valid; reviewed; CI PASS (docs-only).
+- [2026-12-25 18:30 UTC] claimed (Vesper — assigned by Anay docs wave). Writing docs/ENGINE.md grounded in packages/engine/src/*; will cross-check rule names against code.
