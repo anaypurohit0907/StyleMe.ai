@@ -27,7 +27,7 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 
 ### 🎯 Outfit-quality / oracle reader
 1. [`ORACLE_PACKS/JUDGE_PROTOCOL.md`](ORACLE_PACKS/JUDGE_PROTOCOL.md) — how blind judging and consensus work
-2. [`ORACLE_PACKS/mega-pack.md`](ORACLE_PACKS/mega-pack.md) — 247-outfit certification pack across all 33 occasions
+2. [`ORACLE_PACKS/mega-pack.md`](ORACLE_PACKS/mega-pack.md) — 247-outfit certification pack across a 33-occasion matrix (32/33 appear as distinct rows after cross-context dedupe)
 3. [`ORACLE_PACKS/batch-12.md`](ORACLE_PACKS/batch-12.md) — latest fresh-exploration pack (100 outfits)
 4. [`ORACLE_PACKS/batch-07-regression-report.md`](ORACLE_PACKS/batch-07-regression-report.md) — regression report across archetypes/contexts
 5. `ORACLE_PACKS/verdicts-*.json`, `ORACLE_PACKS/judges/`, `ORACLE_PACKS/hard-cases/` — raw verdicts and judge ratings
