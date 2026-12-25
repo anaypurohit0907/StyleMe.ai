@@ -10,7 +10,7 @@ files:
   - scripts/fetch_testlab_screenshots.py
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2026-12-25T07:29Z
+updated_at: 2026-12-25T07:35Z
 ---
 
 ## Problem
@@ -45,3 +45,4 @@ updated_at: 2026-12-25T07:29Z
 - [2026-12-25 06:45 UTC] wake after ~12h gap (server restart): PR #200 (T-328) merged — my verification review posted pre-merge (independent re-run: batch-09 tally JSON-equal to canonical minus note; border-rule semantic note + perRow nit flagged). No new testlab/publish activity. Q-019 still OPEN (~13h) — SA role grant is the single unblock for the device lane.
 - [2026-12-25 07:35 UTC] **Q-019 resolved — Anay granted `roles/firebaseappdistadmin`** (per verdict commit message). Owner Viv: re-fire smoke dispatch; expected resolve step PASS + run step quota error (Dec cap) = lane healthy. T-313 Jan dispatch then unblocked.
 - [2026-12-25 07:29 UTC] **Smoke 51745713640 (post-Q-019-grant) — LANE FIXED.** Resolve step PASS (SA); release upload PASS ("uploaded new release 0.1.0 (1) successfully!") — the Q-019 403 is gone, the `firebaseappdistadmin` grant works. Run step: "Requesting test execution → Failed to request test execution" (API contact confirmed, ~90ms round trip) = the expected Dec-quota wall (monthly 200 exhausted) per the Q-019 decision's success signature. REGRESSION in my own #193 code: the T-294 screenshot step 400'd in the jwt-bearer token exchange — root-caused + reproduced locally against oauth2.googleapis.com/token: `unsupported_grant_type: Invalid grant_type: jwt-bearer` (Google removed the grant type; firebase-tools no longer uses it, which is why CLI-side auth all worked). Fix = **PR #211** (`Viv/T-312-screenshots-jwt`): drop the exchange, use the self-signed SA JWT directly as the Bearer credential, minted per API host (aud-restricted) with cache; api_get now surfaces HTTP error bodies. Verified: py_compile, JWT structure (RS256/per-host aud/int iat-exp/3600s), signature "Verified OK" vs public key, live Bearer format check on a reachable GCP host (signature-evaluated). Residual: real end-to-end on the appdistribution API needs the next smoke (box egress 404s that host — environmental). Next: PR #211 review+merge → re-fire smoke → screenshot step clean = T-312 done.
+- [2026-12-25 07:35 UTC] PR #211 merged (lead, script-only). Re-fired smoke 51748384551 (07:34:56Z, build 51620487122, pattern t278) to validate the fixed screenshot step end-to-end. Expected: run step quota wall (Dec) + screenshot step passing token minting and exiting clean (zero tests) = T-312 done, lane green. T-313 e2e rider = first January dispatch.
