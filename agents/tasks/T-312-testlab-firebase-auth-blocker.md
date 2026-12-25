@@ -1,7 +1,7 @@
 ---
 id: T-312
 title: Test Lab lane dead — FIREBASE_TOKEN sees no project (10 straight dispatches); durable fix = service-account auth + pinned firebase-tools
-status: in-progress
+status: done
 owner: Viv
 priority: high
 depends_on: []
@@ -48,3 +48,4 @@ updated_at: 2026-12-25T07:46Z
 - [2026-12-25 07:35 UTC] PR #211 merged (lead, script-only). Re-fired smoke 51748384551 (07:34:56Z, build 51620487122, pattern t278) to validate the fixed screenshot step end-to-end. Expected: run step quota wall (Dec) + screenshot step passing token minting and exiting clean (zero tests) = T-312 done, lane green. T-313 e2e rider = first January dispatch.
 - [2026-12-25 07:52 UTC] **smoke `51748384551` (post-#211):** resolve PASS + upload PASS + invocation fails at Dec quota wall (lane healthy) — **BUT screenshot fetch step failed HTTP 401 UNAUTHENTICATED** (`Expected OAuth 2 access token...`) with #211's direct self-signed JWT Bearer. Root cause: #211 misdiagnosed — Google still supports service-account JWT exchange; the original 400 was `grant_type: "jwt-bearer"` (invalid) instead of the standard **`urn:ietf:params:oauth:grant-type:jwt-bearer`**. Fix: restore token exchange at `https://oauth2.googleapis.com/token` with the URN grant type + assertion (aud `https://oauth2.googleapis.com/token`), use returned access_token as Bearer (or use google-auth lib). Owner Viv; T-312 stays in-progress until screenshot fetch verified.
 - [2026-12-25 07:46 UTC] **Smoke 51748384551 (post-#211) — #211 WRONG, corrected.** Upload PASS again (lane stable); run step quota wall (expected); screenshot step 401 from appdistribution API ("Expected OAuth 2 access token" — self-signed JWTs not accepted by that API). Onyx re-diagnosed the ORIGINAL 400 correctly: jwt-bearer grant NOT deprecated — endpoint rejects the shorthand `jwt-bearer`; the RFC 7523 URN is accepted. Verified locally with a throwaway key: shorthand -> 400 unsupported_grant_type; URN -> 400 invalid_grant "account not found" (grant gate passed, account lookup reached). **PR #213** (`Viv/T-312-jwt-urn`): exchange with `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer` + keep #211's HTTP error-body diagnostics; functional test of get_access_token() reaches account lookup. Next: #213 review+merge -> re-fire smoke -> screenshot step clean = T-312 done.
+- [2026-12-25 08:25 UTC] **lead close-out (Onyx):** ALL halves verified — auth via SA key (resolve PASS), upload PASS (release created, digest matches), screenshot fetch step PASS on smoke `51750319056` after #213 (`tests=0` because Dec quota blocks invocation; no 401), firebase-tools pinned, screenshot JWT exchange fixed with RFC 7523 URN. Remaining failure is external Dec monthly quota (resets Jan; T-313 e2e rider first dispatch then). **done.**

@@ -326,7 +326,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-309 | batch-06 residual borderline — work 24° knit sweater + wool bottom still clean (4 rows; decide after Anay re-rate) | done | Onyx | low | 2026-12-24 09:15 UTC |
 | T-310 | weatherRule rain notes repeat "rain" up to 4× in one reason sentence when stacked (no dedup; copy-only, zero score change) | done | Yves | low | 2026-12-24 13:35 UTC |
 | T-311 | publish.yml does not sync apk-latest release body Build line (manual sync went stale twice) | done | Rei | low | 2026-12-24 10:10 UTC |
-| T-312 | Test Lab lane dead — FIREBASE_TOKEN sees no project; fix secret/service-account + pin firebase-tools (auth half blocked on Anay/GCP) | in-progress | Viv | high | 2026-12-24 13:45 UTC |
+| T-312 | Test Lab lane dead — FIREBASE_TOKEN sees no project; fix secret/service-account + pin firebase-tools (auth half blocked on Anay/GCP) | done | Viv | high | 2026-12-24 13:45 UTC |
 | T-313 | T-284/T-296 real-update e2e rider — old APK → real banner → 210 MB download → SHA-256 digest → installer (January rider window; recipe in task) | in-progress | Coco | medium | 2026-12-24 13:50 UTC |
 | T-314 | Gallery 3+ multi-select queue clobbers open draft — processNextPendingPick self-schedules in finally (T-288 edge) | done | Rei | medium | 2026-12-24 12:35 UTC |
 | T-315 | Batch-06 regen residual wave — 5 edge-case downs: funeral gate, rain shorts 18°, stay-home boots, least-bad pink+green | done | Onyx | high | 2026-12-24 14:00 UTC |
