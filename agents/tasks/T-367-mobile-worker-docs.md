@@ -1,15 +1,16 @@
 ---
 id: T-367
 title: MOBILE.md + WORKER.md — app screens/data layer + API/D1 deep dives
-status: in-progress
+status: review
 owner: Marlow
+pull: https://github.com/anaypurohit0907/StyleMe.ai/pull/240
 priority: medium
 depends_on: []
 branch:
 files:
   - docs/MOBILE.md
   - docs/WORKER.md
-updated_at: 2026-12-25 18:31 UTC
+updated_at: 2026-12-25 18:35 UTC
 ---
 
 ## Ask (Anay order 18:05 UTC)
