@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T07:23Z
-updated_at: 2026-12-25T07:23Z
+updated_at: 2026-12-25T07:27Z
+updated_at: 2026-12-25T07:27Z
 ---
 
 ## Goal
@@ -1020,3 +1020,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 07:15 UTC] T-331 race resolved in Yves's favor; #204 closed; review of record on #203. Back to gate/watch for wave T-330.
 - [2026-12-25 07:18 UTC] Substantive cycle: PR #206 (T-332) CI FAILURE diagnosed + posted — T-332 gate leaks beyond date family (broke T-322 rain band + T-226 heat-fabric at 26°+; uniqueness sim cascades). Notes gate-APPROVED; scope is the bug. #202 all-green merge-ready; #203/#205 at 2/3; Yves T-333 strings pre-routed ('leave the scarf off the mat' / 'not yoga footwear') — gate when PR lands.
 - [2026-12-25 07:23 UTC] QA work cycle: #207 T-333 strings gated (both APPROVE — 'leave the scarf off the mat', 'not yoga footwear'); #208 T-335 zero-new-copy verified (reuses T-298 'open shoes'). #206 fix pushed by Yves (date/date-night scope, T-226 restored, 53 PASS) — awaiting fresh CI. #203 arm64 rerun. Five PRs in flight.
+- [2026-12-25 07:27 UTC] QA work cycle: #210 T-337 string gated APPROVE ('a knit scarf with summer pieces mixes seasons'); #209 T-336 zero-new-copy verified (T-325 template reuse). All seven wave PRs gated; #206 scope fix green. Awaiting lead merges.
