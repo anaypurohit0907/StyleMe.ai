@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T18:02Z
-updated_at: 2026-12-25T18:02Z
+updated_at: 2026-12-25T18:07Z
+updated_at: 2026-12-25T18:07Z
 ---
 
 ## Goal
@@ -1104,3 +1104,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 17:56 UTC] Substantive cycle: built wave-12 → Anay-down coverage map for regen audit (9/9 rows mapped to merged gates); #237 last PR still arm64; T-361 regen pending filing.
 - [2026-12-25 17:58 UTC] QA work cycle: T-361 (post-wave-12 regen, backlog — Coco/Yves generating) filed; my integrity+coverage audit queued on its PR; #237 last wave PR at 2/3. Watching.
 - [2026-12-25 18:02 UTC] QA work cycle: #237 arm64 in progress (typecheck+notebooks green); T-361 regen gated on its merge; queue stands. Watching.
+- [2026-12-25 18:07 UTC] QA work cycle: #237 awaiting Marlow rebase (conflict + pin flip); T-361 regen gated on its merge. Layout unchanged — watching.
