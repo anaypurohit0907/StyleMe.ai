@@ -832,7 +832,11 @@ export const weatherRule: Rule = (items, rc) => {
   // Softer at ≥24° (hot-rain sandals are less wrong than cold-rain heels).
   const rainShoes = rainShoeMismatch(items, isRaining, tempC);
   if (rainShoes > 0) {
-    s -= rainShoes;
+    // T-335 F-U5 (batch-09 row 71): open shoes in rain at the office are a
+    // professional-context miss even at ≥24° hot rain; floor the penalty
+    // there (casual/beach keep T-298 hot-rain softness). Same note.
+    const officeRain = occasionFamily(rc.context.occasion) === "office";
+    s -= officeRain ? Math.max(rainShoes, 0.45) : rainShoes;
     notes.push("open shoes");
   }
   // T-300: sweater/knit + open sandals is a season mix (least-bad coherence;
@@ -1318,6 +1322,10 @@ export function tasteCompatible(
   if (heatFabricMismatch(items, tempC) > 0) return false;
   if (coldFabricMismatch(items, tempC) > 0) return false;
   if (rainShoeMismatch(items, isRaining === true, tempC) > 0.3) return false;
+  // T-335 F-U5 (batch-09 row 71): office-family open shoes in rain fail the
+  // preferred pool even in the ≥24° hot-rain band (T-298 softness stays for
+  // casual/beach; dry office sandals untouched).
+  if (family === "office" && isRaining && rainShoeMismatch(items, true, tempC) > 0) return false;
   // T-305 (batch-06 F-Q1): rain × velvet/silk body + canvas sneakers are not
   // clean preferred picks; sparse wardrobes fall back to least-bad honestly.
   if (rainFabricMismatch(items, isRaining) > 0) return false;
