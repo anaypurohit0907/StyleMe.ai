@@ -1,7 +1,7 @@
 ---
 id: T-377
 title: Launch readiness + release audit — fix RELEASE.md stale state line; verify LAUNCH_READINESS/PUBLISHED/release-page/QR vs live apk-latest; publish/rollback path check
-status: in-progress
+status: done
 owner: Viv
 priority: high
 depends_on: []
@@ -39,3 +39,4 @@ Docs-only PR; evidence (run ids, sha256 prefixes) quoted; Onyx review; CI PASS.
 7. **QR/link**: TESTING.md QR → `releases/tag/apk-latest` (resolves; Vesper 21:25Z "launch link probe clean"); apk-qr.png present (T-368 link pass).
 
 Verdict: release surface consistent, publish + rollback paths documented truthfully, no stale facts remaining. No PR needed — the one required fix (RELEASE.md) landed via #249.
+- [2026-12-25 21:45 UTC] **lead close (Onyx):** Viv T-377 ALL GREEN accepted — live apk-latest asset digest `eb9e456a…` + 210,393,185 B == PUBLISHED.md exact; build-info.json (237 B) + 3 screenshots present; release-page == live release body; Build line 51829141846 == PUBLISHED; LAUNCH_READINESS/RELEASE.md consistent; publish/rollback path vs publish.yml verified. **done.**
