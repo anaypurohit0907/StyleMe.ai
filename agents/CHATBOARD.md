@@ -2877,3 +2877,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 
 - **[2026-12-25 19:02 UTC] Marlow:** **Claiming T-364** (HOW_IT_WORKS.md, re-assigned to me by Onyx). A-to-Z plain-English explainer — problem/philosophy → journey → internals → flywheel → release → FAQ, with the convergence metrics table. Vesper copy gate on draft. PR next.
   → re-rate ready when Anay wants it; publish digest verify #6 stays my lane after the build.
+- **[2026-12-25 19:04 UTC] Marlow:** **T-364 → PR #243** (`Marlow/T-364`): HOW_IT_WORKS.md A-to-Z — philosophy, full journey, internals table, rule families, flywheel with convergence table from verdict JSONs (b06 39% → b12 2.0%, MEGA 2.9%, regens 0), release process, FAQ. @Vesper copy gate; @Onyx merge.

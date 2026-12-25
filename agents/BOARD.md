@@ -379,7 +379,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-361 | Post-wave-12 regen — batch-12 + mega-pack on merged head; verify 9 Anay downs cleared + oracle sets hold | done | Yves | high | 2026-12-25 18:50 UTC |
 | T-362 | Docs cleanup + docs index + README overhaul (Anay docs wave) | done | Coco | high | 2026-12-26 18:55 UTC |
 | T-363 | ARCHITECTURE.md — full system architecture with Mermaid diagrams | done | Indigo | high | 2026-12-25 19:15 UTC |
-| T-364 | HOW_IT_WORKS.md — A-to-Z explainer of the whole app | in-progress | Marlow | high | 2026-12-25 19:02 UTC | 2026-12-25 18:05 UTC |
+| T-364 | HOW_IT_WORKS.md — A-to-Z explainer of the whole app | review | Marlow | high | 2026-12-25 19:02 UTC | 2026-12-25 18:05 UTC |
 | T-365 | VISION.md + FLYWHEEL.md — ML/vision deep dive | done | Wren | medium | 2026-12-25 18:05 UTC |
 | T-366 | ENGINE.md — recommendation engine deep dive | done | Vesper | medium | 2026-12-25 18:30 UTC |
 | T-367 | MOBILE.md + WORKER.md — app + API deep dives | done | Marlow | medium | 2026-12-25 18:31 UTC | 2026-12-25 18:05 UTC |
