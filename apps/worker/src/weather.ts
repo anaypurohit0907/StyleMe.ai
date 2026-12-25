@@ -35,9 +35,11 @@ export async function fetchWeather(
     a = lat;
     b = lon;
   } else if (city) {
-    const geo = (await fetch(
+    const geoRes = await fetch(
       `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en`,
-    ).then((r) => r.json())) as { results?: Array<{ latitude: number; longitude: number }> };
+    );
+    if (!geoRes.ok) throw new Error(`open-meteo geocode ${geoRes.status}`);
+    const geo = (await geoRes.json()) as { results?: Array<{ latitude: number; longitude: number }> };
     const place = geo.results?.[0];
     if (!place) throw new Error(`city not found: ${city}`);
     a = place.latitude;
@@ -51,10 +53,14 @@ export async function fetchWeather(
   ).then((r) => {
     if (!r.ok) throw new Error(`open-meteo ${r.status}`);
     return r.json();
-  })) as { current: { temperature_2m: number; precipitation?: number } };
+  })) as { current?: { temperature_2m?: number; precipitation?: number } };
+  const temp = res.current?.temperature_2m;
+  if (typeof temp !== "number" || !Number.isFinite(temp)) {
+    throw new Error("open-meteo bad temperature");
+  }
   const weather: WeatherContext = {
-    tempC: Math.round(res.current.temperature_2m * 10) / 10,
-    isRaining: (res.current.precipitation ?? 0) > 0,
+    tempC: Math.round(temp * 10) / 10,
+    isRaining: (res.current?.precipitation ?? 0) > 0,
   };
   // Insertion-order eviction of the oldest entry keeps the map bounded.
   if (cache.size >= MAX_CACHE_ENTRIES) {
