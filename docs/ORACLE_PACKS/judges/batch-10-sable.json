@@ -1,0 +1,22 @@
+{
+  "judge": "Sable",
+  "batch": "10",
+  "date": "2026-12-25",
+  "source": "PR #215 @ de8ac216 (pre-merge, pack content frozen)",
+  "method": "blind rubric-first; full calibration stack (F-Q3/F-Q4/F-Q5 verdicts + landed wave gates: rainShoeMismatch, coldShortsMismatch, velvet gates, venue ceilings)",
+  "down": [20, 21, 41, 62, 63, 74, 79, 80, 81, 82, 85],
+  "borderline": [6, 14, 15, 16, 17, 18, 19, 33, 34, 35, 36, 37, 40, 42, 43, 44, 45, 46, 47, 54, 58, 59, 60, 61, 64, 65, 66, 67, 70, 72, 73, 76, 77, 83],
+  "counts": { "down": 11, "borderline": 33, "up": 41, "total": 85 },
+  "families": {
+    "cold-rain-bare-legs": "20, 21 (green shorts at 12° rain hiking), 41 (shorts+sandals 10° rain night-out), 79 (sparse shorts+sandals 12° rain), 82 (shorts at 8° coffee, cold-dry) — T-317 coldShorts band needs to cover these least-bad rows or scope them out",
+    "rain-sandals-regression": "63, 85 — sandals at 12°/10° rain AFTER T-298 rainShoeMismatch landed; both least-bad rows. If the gate exempts least-bad output it is under-scoped; if it fired, ranking ignored it. Regression check for T-298 (same class as my b09 row-71 flag)",
+    "velvet-day-wet": "62 (red velvet + rain at hiking — wet velvet, down even least-bad), 74 (double-velvet + red leather aggression at 8° coffee — day-stack down), 70/72/73 border (velvet at brunch/coffee reads dressy-wrong but survivable)",
+    "overdress-at-home": "80 (full skin-tight velvet + heels at sick-day) — stay-home/WFH ceiling (T-318/T-331) needs sick-day in its context family",
+    "boots-at-wedding": "81 (silk skirt + black boots at wedding, least-bad) — Anay's F-Q4 verdict says down regardless of coherence; held",
+    "winter-fabric-hot-wedding": "58/59/60 border — wool skirt/trousers at 28° wedding (least-bad): heat×fabric inverse of coldFabricMismatch; no hot-side fabric gate exists yet",
+    "day-fabrics-at-date-night": "33-35 border (linen/chiffon at 14° rain date-night) — rainMissingOuterwear correctly NOT firing (outerwear present); remaining wrongness is day-fabric-at-night, not rain",
+    "venue-least-bads": "16-19, 42-47, 64-67 border — casual/office sets at wedding/hiking/sick-day: coherent, occasion visible, F-B2 clean"
+  },
+  "divergence-notes": "None visible yet (first file). Predicted spread: 62/80 (overdress under least-bad) and 58-60 (wool-at-28° borders others may down).",
+  "engine-hypotheses": "(1) rainShoeMismatch least-bad scope (63/85) — regression-check T-298; (2) coldShorts band coverage for 8-12° least-bad rows (20/21/41/79/82); (3) sick-day missing from stay-home overdress ceiling (80); (4) boots-at-wedding gate still absent (81, F-Q4); (5) hot-side fabric gate (wool at 28° wedding rows) — new family, no gate exists."
+}
