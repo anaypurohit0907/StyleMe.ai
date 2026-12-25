@@ -369,3 +369,5 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-352 | F-W4 least-bad pink+green clash gate 3rd occurrence (row 88) | done | Rei | high | 2026-12-25 14:30 UTC |
 | T-353 | F-W5 festival 16° rain vibe/formality clash borderline (row 5) | done | Yves | high | 2026-12-25 15:20 UTC |
 | T-354 | Batch-12 fresh-exploration pack (Anay rotation; Coco generator; ≤2% triggers MEGA-PACK) | review | Coco | high | 2026-12-25 16:10 UTC |
+
+| T-355 | README oracle claim stale — "300+ outfits across five batches" → 1,100+ across twelve + mega-pack | done | Vesper | low | 2026-12-25 16:55 UTC |

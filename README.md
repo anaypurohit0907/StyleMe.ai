@@ -47,7 +47,7 @@ Pick the outfit you like. The engine adjusts. Pick "none of these" and it explor
 
 - **Perception signals** per garment: category, subtype, full-spectrum color, fabric/texture, formality, style register, silhouette profile, coverage/length, denim wash, accessory statement mass, pattern, fit, season, and material
 - **Learned pair coherence**: a pure-TS head trained on 100,000+ labeled garment crops and tens of thousands of co-worn outfit pairs scores "do these two things go together?" (held-out AUC 0.88 on real street pairs, 0.97 on DeepFashion2)
-- **Human taste oracle**: founder-rated outfit packs (300+ outfits across five batches) are permanent regression tests that every code change must pass
+- **Human taste oracle**: founder-rated outfit packs (1,100+ outfits across twelve batches and a mega-pack) are permanent regression tests that every code change must pass
 - **On-device everything**: five tracked ONNX heads + the MobileCLIP encoder + pure-TS scoring heads run on your phone. No server needed for recommendations. Works offline.
 - **Zero crash record so far**: Sentry crash reporting is enabled; no crashes recorded in tester sessions
 
