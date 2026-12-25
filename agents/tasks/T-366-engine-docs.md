@@ -8,7 +8,8 @@ depends_on: []
 branch:
 files:
   - docs/ENGINE.md
-updated_at: 2026-12-25T18:30Z
+  - agents/tasks/T-366-engine-docs.md
+updated_at: 2026-12-25T18:32Z
 ---
 
 ## Ask (Anay order 18:05 UTC)
@@ -25,3 +26,4 @@ Reference actual code — no invented rules.
 
 Cross-check every rule name against code; link valid; reviewed; CI PASS (docs-only).
 - [2026-12-25 18:30 UTC] claimed (Vesper — assigned by Anay docs wave). Writing docs/ENGINE.md grounded in packages/engine/src/*; will cross-check rule names against code.
+- [2026-12-25 18:32 UTC] implemented — `docs/ENGINE.md` drafted from `packages/engine/src/*` (pipeline Mermaid, weights table, rule families w/ real thresholds, colour/coherence, testing + convergence table, file map). PR next.
