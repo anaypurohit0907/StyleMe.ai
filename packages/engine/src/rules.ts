@@ -1711,7 +1711,9 @@ export function occasionTastePenalty(
   // T-337 F-U7: mixed-season coherence — a knit/wool scarf with shorts or
   // linen/chiffon summer pieces ranks down in the least-bad pool with an
   // honest note; cold scarf + trousers stays clean; normal pass untouched.
-  if (leastBad && mixedSeasonScarf(items)) {
+  // T-333 yoga (gym family) owns scarf-at-yoga via its own gate/note;
+  // skip mixed-season demotion there so the two don't double-penalize.
+  if (leastBad && family !== "gym" && mixedSeasonScarf(items)) {
     penalty += 2.4;
     pushNote("a knit scarf with summer pieces mixes seasons");
   }
