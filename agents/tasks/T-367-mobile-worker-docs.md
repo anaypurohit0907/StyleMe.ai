@@ -1,7 +1,7 @@
 ---
 id: T-367
 title: MOBILE.md + WORKER.md — app screens/data layer + API/D1 deep dives
-status: review
+status: done
 owner: Marlow
 pull: https://github.com/anaypurohit0907/StyleMe.ai/pull/240
 priority: medium
@@ -22,3 +22,4 @@ updated_at: 2026-12-25 18:35 UTC
 ## Gates
 
 Verified against apps/mobile and apps/worker code; reviewed; CI PASS (docs-only).
+- [2026-12-25 19:00 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #240 merged `706737bc` (docs-only; files verified: docs added only): **done.** T-368 verification pass covers link/drift audit.
