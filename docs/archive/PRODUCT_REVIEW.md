@@ -1,3 +1,5 @@
+> **Archived (T-362, 2026-12-26):** overnight proposals from Nov 2026, never a current specification; kept for provenance. Current docs index: [`docs/README.md`](../README.md).
+
 # StyleMe — product review & pivot proposals
 
 **Status:** overnight proposals for Anay, 2026-11-26. **Nothing here is

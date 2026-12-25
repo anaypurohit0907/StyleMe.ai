@@ -1,3 +1,5 @@
+> **Archived (T-362, 2026-12-26):** Dec 22 planning snapshot of the remaining 20%; superseded by subsequent shipped waves and the launch-readiness docs. Current index: [`docs/README.md`](../README.md).
+
 # The remaining 20% — mapped (home-stretch order, Anay 2026-12-22)
 
 The 80% is shipped: capture→tag→wear loop, register/fabric/slot heads, editing

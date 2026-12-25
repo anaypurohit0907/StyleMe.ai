@@ -1,3 +1,5 @@
+> **Archived (T-362, 2026-12-26):** T-168 design plan; slices a–d all merged (T-168 done). Kept for provenance; current index: [`docs/README.md`](../README.md).
+
 # T-168 Freehand cropping — design plan
 
 **Status: PLAN ONLY.** Build phase starts after T-163 ships (task gate) — T-164 (camera
