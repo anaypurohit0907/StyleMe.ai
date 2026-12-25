@@ -41,7 +41,7 @@ npm workspaces + Turborepo. TypeScript strict + `noUncheckedIndexedAccess` every
 | `packages/engine` | Pure TS outfit engine; runs in the worker AND offline in the app. |
 | `packages/design` | Design tokens. |
 | `ml/` | Colab notebooks 00–03 (run in order), taxonomy, probe training — see `ml/README.md`. |
-| `docs/` | `PLAN.md` (product/architecture), `TESTING.md` (device test guide + scan-log legend). |
+| `docs/` | Start at `docs/README.md` (index): `ARCHITECTURE.md`, `HOW_IT_WORKS.md`, `ENGINE.md`, `VISION.md`, `MOBILE.md`, `WORKER.md`, `FLYWHEEL.md`, `TESTING.md`; historical plans in `docs/archive/`. |
 
 Packages export raw TS source (`main: ./src/index.ts`) — no build step anywhere; `turbo run build` is a no-op.
 
