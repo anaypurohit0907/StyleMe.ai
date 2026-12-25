@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T17:47Z
-updated_at: 2026-12-25T17:47Z
+updated_at: 2026-12-25T17:56Z
+updated_at: 2026-12-25T17:56Z
 ---
 
 ## Goal
@@ -1101,3 +1101,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 17:37 UTC] QA work cycle: #235 (T-359 mine) + #236 (T-357) MERGED; #233/#234/#237 at 2/3 arm64; wave-12 merges flowing → regen → re-rate → publish next. Watching.
 - [2026-12-25 17:42 UTC] QA work cycle: #234 MERGED, #233 3/3 green, #237 at 2/3; fresh CI+Android on merged head. Watching.
 - [2026-12-25 17:47 UTC] QA work cycle: #233 MERGED; #237 the sole open PR (2/3 arm64); fresh CI+Android on head. Awaiting last merge → regen.
+- [2026-12-25 17:56 UTC] Substantive cycle: built wave-12 → Anay-down coverage map for regen audit (9/9 rows mapped to merged gates); #237 last PR still arm64; T-361 regen pending filing.
