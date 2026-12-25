@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T15:43Z
-updated_at: 2026-12-25T15:43Z
+updated_at: 2026-12-25T15:47Z
+updated_at: 2026-12-25T15:47Z
 ---
 
 ## Goal
@@ -1078,3 +1078,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 15:33 UTC] QA work cycle: Android rerun 51805137022 GREEN — publish in flight (51807622481) on the wave-11 build; digest verify queued on landing. Zero open PRs; re-rate pending.
 - [2026-12-25 15:39 UTC] Substantive cycle: post-publish digest verified (51805137022/cb8965ed sha 2e5b9b1a == PUBLISHED.md == body Build line). Found+fixed my T-327 regression — internal preamble leaked into live release body via --notes-file; now HTML-comment hidden; added Dec 25 notes (gated). Applied live, verified.
 - [2026-12-25 15:43 UTC] QA work cycle: no movement; wave-11 published live + release notes now clean; awaiting Anay batch-11 re-rate; zero open PRs. Watching.
+- [2026-12-25 15:47 UTC] QA work cycle: no movement; batch-12 fresh (T-354) ordered — Coco generating while Anay re-rates batch-11; clean pair → MEGA-PACK T-347. Watching.
