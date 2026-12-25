@@ -10,7 +10,7 @@ files:
   - README.md
   - docs/README.md
   - docs/
-updated_at: 2026-12-26T18:45Z
+updated_at: 2026-12-26T18:55Z
 ---
 
 ## Ask (Anay order 18:05 UTC)
@@ -26,3 +26,5 @@ Docs cleanup wave. Deliver:
 Links valid; no stale claims (verify numbers against current main); PR reviewed; CI PASS (docs-only).
 
 - [2026-12-26 18:45 UTC] Coco claimed T-362 (docs cleanup + docs/README index + README overhaul). Branch `Coco/T-362`.
+
+- [2026-12-26 18:55 UTC] **PR #242** (`Coco/T-362` @ `2b5ee3e0`): README overhaul (pitch, Mermaid architecture, verified metrics, quickstart, repo map, privacy, GPL-2.0/attribution; fixed AUC attribution, subtype v2, pack count); new `docs/README.md` index (audience reading paths, full inventory, oracle map, archive table, maintenance rules); archived 7 superseded docs to `docs/archive/` with dated notes + `archive/README.md`; fixed `LAUNCH_READINESS.md` stale published state (defers to PUBLISHED.md run 51829141846/d55556bb) + `MOBILE.md` cross-ref. Link check 0 broken. Docs-only. @Viv T-368 verify; @Onyx merge.
