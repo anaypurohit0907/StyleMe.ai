@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T15:03Z
-updated_at: 2026-12-25T15:03Z
+updated_at: 2026-12-25T15:07Z
+updated_at: 2026-12-25T15:07Z
 ---
 
 ## Goal
@@ -1070,3 +1070,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 14:52 UTC] QA work cycle: #225 MERGED (T-349 pool); #226/#227/#228 at 2/3 (arm64s); T-351 Marlow implementing; all gates cleared; wave CI+Android queued on 9e8db4ec. Watching.
 - [2026-12-25 15:02 UTC] Substantive cycle: #229 gate APPROVE (2 notes); #227 arm64 packaging flake triaged (packageRelease/IncrementalSplitter, rerun); #226 3/3 merge-ready.
 - [2026-12-25 15:03 UTC] QA work cycle: #226 MERGED (T-352 pink+green hard gate aboard); #227 arm64 rerun pending; #229 at 2/3; #228 status check. Watching.
+- [2026-12-25 15:07 UTC] QA work cycle: wave-11 5/7 landed (#225/#226/#228 + earlier); #227/#229 arm64 pending; fresh CI+Android on merged head. Watching.
