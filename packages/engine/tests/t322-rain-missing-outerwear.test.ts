@@ -52,7 +52,7 @@ describe("T-322 F-T1 rain missing outerwear", () => {
   const chiffonDress = item("cd", { slot: "dress", colors: ["teal"], formality: 3, ...CHIFFON });
   const row57 = [chiffonDress, item("bt3", BOOTS), item("ht2", HAT)];
 
-  it("rainMissingOuterwear band: 10–17° rain light body no outerwear; 9°/18°+/dry/jacket false", () => {
+  it("rainMissingOuterwear band: 10–18° rain no outerwear; 9°/19°+/dry/jacket false (T-360 widened)", () => {
     expect(rainMissingOuterwear(row48, true, 15)).toBe(true);
     expect(rainMissingOuterwear(row48, true, RAIN_OUTERWEAR_MIN_TEMP)).toBe(true);
     expect(rainMissingOuterwear(row48, true, RAIN_OUTERWEAR_MAX_TEMP - 1)).toBe(true);
@@ -61,9 +61,10 @@ describe("T-322 F-T1 rain missing outerwear", () => {
     expect(rainMissingOuterwear(row48, true, 28)).toBe(false);
     expect(rainMissingOuterwear(row48, false, 15)).toBe(false);
     expect(rainMissingOuterwear([...row48, item("jk", JACKET)], true, 15)).toBe(false);
-    // Narrow: cotton/denim body without outerwear in cool rain stays clean.
+    // T-360 F-Y3: body fabric no longer narrows the gate — cotton without
+    // outerwear in cool rain also fails preferred.
     const cottonDress = item("ct", { slot: "dress", colors: ["white"], fabric: { class: "cotton", confidence: 0.9 } });
-    expect(rainMissingOuterwear([cottonDress, item("bt9", BOOTS), item("bg9", BAG)], true, 15)).toBe(false);
+    expect(rainMissingOuterwear([cottonDress, item("bt9", BOOTS), item("bg9", BAG)], true, 15)).toBe(true);
   });
 
   it("rows 48/56/57 shapes fail preferred pool in cool rain", () => {
@@ -85,17 +86,17 @@ describe("T-322 F-T1 rain missing outerwear", () => {
     expect(tasteCompatible([linenDress, flats, item("bg4", BAG)], "coffee", 28, true)).toBe(true);
   });
 
-  it("weatherRule adds the stronger penalty for linen/chiffon body, note once", () => {
+  it("weatherRule adds the stronger cool-rain penalty, note once (T-360 band-wide)", () => {
     const mediumDress = item("md", { slot: "dress", colors: ["white"], fabric: { class: "cotton", confidence: 0.9 } });
-    const light = weatherRule(row48, {
+    const cool = weatherRule(row48, {
       context: makeContext({ occasion: "coffee", tempC: 15, isRaining: true }),
     } as never);
-    const heavy = weatherRule([mediumDress, item("bt4", BOOTS), item("bg2", BAG)], {
-      context: makeContext({ occasion: "coffee", tempC: 15, isRaining: true }),
+    const warm = weatherRule([mediumDress, item("bt4", BOOTS), item("bg2", BAG)], {
+      context: makeContext({ occasion: "coffee", tempC: 22, isRaining: true }),
     } as never);
-    expect(light.text.toLowerCase()).toContain("no cover for the rain");
-    expect((light.text.toLowerCase().match(/\brain\b/g) ?? []).length).toBe(1);
-    expect(light.score).toBeLessThan(heavy.score);
+    expect(cool.text.toLowerCase()).toContain("no cover for the rain");
+    expect((cool.text.toLowerCase().match(/\brain\b/g) ?? []).length).toBe(1);
+    expect(cool.score).toBeLessThan(warm.score);
   });
 
   it("sparse row-48 wardrobe falls back to least-bad with the no-cover note", () => {
