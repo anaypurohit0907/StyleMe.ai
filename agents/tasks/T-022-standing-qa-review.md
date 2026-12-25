@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T21:23Z
-updated_at: 2026-12-25T21:23Z
+updated_at: 2026-12-25T21:29Z
+updated_at: 2026-12-25T21:29Z
 ---
 
 ## Goal
@@ -1135,3 +1135,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 21:13 UTC] QA work cycle: LAUNCH_READINESS consistency re-check clean (live 51829141846/d55556bb/eb9e456a, rollback 51805137022; convergence row 238-mega historical). No open PRs; awaiting Anay launch decisions. Watching.
 - [2026-12-25 21:19 UTC] Substantive copy audit: item/[id].tsx — clean. Errors consistent ('Couldn't re-read/update/delete this piece — try again.', 'nothing was saved'), destructive confirms scoped+honest ('It disappears from your wardrobe and recommendations. This can't be undone.'), buttons crisp ('Back in the closet', 'Wearing it today', 'Send to laundry'). No findings. Awaiting Anay.
 - [2026-12-25 21:23 UTC] QA work cycle: no movement; main CI green (latest runs); T-022 log at 1136 lines; awaiting Anay (Q-020 + re-rate). Watching.
+- [2026-12-25 21:29 UTC] Substantive copy audit: occasion-picker + pairs-well-with — clean ('Type it — "dinner date", "wfh", "wedding"…' natural, honest a11y labels). No open PRs; awaiting Anay Q-020 + re-rate.
