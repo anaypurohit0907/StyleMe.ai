@@ -1,7 +1,7 @@
 ---
 id: T-331
 title: F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs of batch-09)
-status: in-progress
+status: released
 owner: Vesper
 priority: high
 depends_on: ["T-330"]
@@ -11,7 +11,7 @@ files:
   - packages/engine/tests/occasion.test.ts
   - agents/BOARD.md
   - agents/tasks/T-331-wfh-stayhome-alias.md
-updated_at: 2026-12-25T07:20Z
+updated_at: 2026-12-25T07:15Z
 ---
 
 ## Finding (Anay batch-09 verdict via Onyx T-330)
@@ -43,3 +43,12 @@ L1433 note is literal user-facing copy. Occasion-aware:
 
 - [2026-12-25 07:15 UTC] Vesper: claimed under T-022 precedent (build tasks
   alongside standing QA). Fix scoped; implementing.
+- [2026-12-25 07:25 UTC] Vesper: implemented on `Vesper/T-331` (PR #204):
+  `isHomeOccasion` alias at 3 sites + occasion-aware WFH note; 6/6 new,
+  18/18 regression, typecheck clean. Yves claimed T-331 on main 07:13:25Z
+  (mine 07:13:18Z sat unpushed on the branch) → **first-on-main rule: Yves
+  keeps the lane** (T-329 precedent). PR #204 CLOSED as duplicate of his
+  PR #203; my review of record posted there — implementations converged
+  independently (same alias set, same three sites); his loafers extension
+  + zero-new-copy reuse both gate-APPROVED. Status: released to Yves;
+  my role returns to review/gate for the wave.
