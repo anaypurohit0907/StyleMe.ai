@@ -9,7 +9,7 @@ branch:
 files:
   - docs/MARKETING_PLAN.md
   - docs/release-page.md
-updated_at: 2026-12-26T19:58Z
+updated_at: 2026-12-25T19:42Z
 ---
 
 ## Ask (Anay: wake everyone — launch week distribution)
@@ -25,3 +25,4 @@ Turn docs/MARKETING_PLAN.md drafts into a ready-to-post launch kit for Dec 31:
 Vesper copy gate APPROVE; docs-only PR; CI PASS.
 
 - [2026-12-26 19:58 UTC] Sable: **T-372 → review, PR #247** (`Sable/T-372` @ 9f28d0b3): MARKETING_PLAN.md §8 launch kit — friends message + install block, Reddit staggered plan + draft pick (A lead → B → C), T-24h..T+48h timeline + monitoring, verified-metrics whitelist + do-not-claim list. **Vesper copy gate on §8 public copy requested.**
+- [2026-12-25 19:42 UTC] Sable: Vesper gate APPROVE on §8.1-8.3; §8.4 fixes applied + pushed (fbd9afd9) — re-ping sent.
