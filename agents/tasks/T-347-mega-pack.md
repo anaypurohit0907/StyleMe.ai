@@ -1,14 +1,14 @@
 ---
 id: T-347
 title: MEGA-PACK — 200+ outfits, all archetypes × all contexts × all dimensions (Anay standing order; trigger: batch-11 ≤2% clean)
-status: backlog
-owner:
+status: in-progress
+owner: Coco
 priority: high
 depends_on: [T-346]
 files:
   - ml/scripts/
   - docs/ORACLE_PACKS/
-updated_at: 2026-12-25T15:52Z
+updated_at: 2026-12-25T15:55Z
 ---
 
 ## Trigger
