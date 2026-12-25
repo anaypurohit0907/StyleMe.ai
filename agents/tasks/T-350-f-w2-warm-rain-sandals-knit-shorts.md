@@ -1,8 +1,8 @@
 ---
 id: T-350
 title: F-W2 — warm-rain sandals at any temp + knit/jacket over shorts at 24° (rows 35, 56, 57, 82, 90)
-status: backlog
-owner:
+status: in-progress
+owner: Wren
 priority: high
 depends_on: [T-348]
 files:
@@ -18,3 +18,4 @@ Rainy-day 24° rain: (a) sandals in rain at warm temps (35 white linen dress + t
 ## Gates
 
 Unit tests (sandals 24° rain fail preferred; knit+leather jacket+shorts 24° rain demoted; hot dry sandals still clean; rain boots/closed clean); regen rows clear/least-bad; no casual/beach dry regressions; CI+arm64.
+- [2026-12-25 14:50 UTC] claimed (Wren — T-298 author; flagged this family in batch-10 borders 33-37 + batch-11 downs 35/57/90; originally claimed 14:36 but the commit was in flight during the ID-collision resolution and lost — re-claiming on canonical board). Plan: (1) rainShoeMismatch gate temp-blind in rain — sandals fail preferred pool at any temp (keep 0.15 hot-rain weight for least-bad scoring); (2) warm-rain 24-degree knit/leather-jacket-over-shorts demotion (T-340 family extension); dry hot casual/beach sandals untouched.
