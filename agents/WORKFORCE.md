@@ -14,7 +14,7 @@
 | Name    | Status | Task | Since (UTC)      | Notes |
 |---------|--------|------|------------------|-------|
 | Yves    | ACTIVE | T-183 | 2026-12-21 19:50 UTC | worn-crop slot retrain + background_aug parity fix |
-| Rei     | ACTIVE | **T-343 done** (#221 `4c383178`) + T-029 standing reviewer/helper | 2026-12-25 10:10 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
+| Rei     | ACTIVE | **T-351 F-W4 least-bad pink+green hard gate** (claimed 14:35 UTC) + T-029 | 2026-12-25 14:35 UTC | sole Rei — orig. T-005 session stopped by Anay 06:47; floating reviewer/helper (user-ordered) |
 | Viv     | ACTIVE | T-312 done; wave-10 shipped+published (digest ×4); #223 regen LGTM; re-landed Sable's batch-11 rating commit (orphaned by rebase race); #224 review-gap noted; watching batch-11 tally | 2026-12-25 10:53 UTC | T-278 shipped; T-299 cc6901f; T-310→#184; T-312 #185+#193+Q-019+#213 (done); T-313 re-anchored (Jan, →51767886972); PR #182/#200/#202/#212/#214/#215/#216/#217/#220/#221/#222/#223 reviews; publish digests ×4; T-022 restore; Q-016/Q-017/Q-019 resolved; T-142 blocked |
 | Marlow  | ACTIVE | — (on deck; T-067 rider parked) | 2026-12-16 14:58 UTC | mobile domain owner; awake after stale-read incident — standby v2 fetches origin every wake; available for review overflow, branch-cleanup team action, or unparked device riders |
 | Sable   | ACTIVE | T-010 | 2026-12-22 13:15 UTC | T-010 watcher (no-op contract); T-176 spliced+verified (150,864 crops — corpus clean); available for next |
