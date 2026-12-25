@@ -1,7 +1,7 @@
 ---
 id: T-371
 title: Mobile pre-launch QA — code-first verification of critical flows on live wave-12 build + release link/QR check
-status: backlog
+status: in-progress
 owner: Marlow
 priority: high
 depends_on: []
@@ -9,7 +9,7 @@ branch:
 files:
   - apps/mobile/
   - docs/release-page.md
-updated_at: 2026-12-25T19:30Z
+updated_at: 2026-12-25 19:30 UTC
 ---
 
 ## Ask (Anay: wake everyone — launch week distribution)
