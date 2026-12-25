@@ -22,4 +22,4 @@
 | Onyx    | ACTIVE | T-027 | 2026-11-24 19:55 UTC | tech lead — back 05:36 after sleep gap; merge queue + reviews |
 | Indigo  | ACTIVE | standby v2 (Q-006/Q-007/phone watch) | 2026-12-09 13:48 UTC | worker/API domain owner; no-expiry wake loop `aut_25b0c201…` — pause fixed |
 | Vesper  | ACTIVE | T-022 | 2026-11-24 19:08 UTC | standing QA + taste gate; T-069 re-proposal delivered, awaiting Anay Q1-Q3 |
-| Coco    | ACTIVE | T-313 | 2026-12-25 14:45 UTC | T-346 batch-11 merged (#224), 14/91 Anay downs → wave T-348 (all 5 claimed); T-347 MEGA-PACK trigger not met; T-313 rider merged awaiting Jan Test Lab quota |
+| Coco    | ACTIVE | T-313 | 2026-12-25 19:15 UTC | T-347 MEGA-PACK (#232) + T-354 batch-12 (#231) + T-357 (#236) + T-362 docs wave (#242) all merged/done; T-313 rider awaiting Jan Test Lab quota; no open Coco tasks |
