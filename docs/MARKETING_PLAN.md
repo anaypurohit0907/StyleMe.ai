@@ -40,6 +40,8 @@ Hence first-principles styling. He wants people to be **themselves — weirdly, 
 
 ## 2. Friends-first APK test (Dec 23–30, before public wave)
 
+> **Superseded for posting by §8.1** (final copy-gated message). The draft below is background only — use §8.1 for anything sent to testers.
+
 Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay sends** (no agent posts from personal accounts).
 
 **Message to friends (draft):**
@@ -57,6 +59,8 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 **Exit criteria for Dec 31:** no crash on the 3-minute script; ≥1 friend says "I'd use this"; all P0 bugs (crash, cutout total failure, can't save item) fixed + published via `publish.yml run_id=<verified>`.
 
 ## 3. Dec 31 Reddit wave (wait until Dec 31 per Anay decision)
+
+> **Superseded for posting by §8.2–8.4** (final copy-gated plan, lead drafts, verified-metrics whitelist). The earlier drafts below are background only — post from §8.
 
 **Rules first:** Reddit self-promotion rules vary and are enforced. Before posting: read each sub's sidebar/wiki, use modmail where required, disclose "I built this" in the post title/body, no vote manipulation, no duplicate spam across subs in the same hour, no affiliate links, no fake accounts. Post from Anay's real account with history; if a sub bans self-promo, use its designated weekly "show off" thread or skip it. Do **not** post all subs at once — stagger 2–3 per day and reply honestly. **Tone in comments: anti-trend-machine, never anti-people.**
 
