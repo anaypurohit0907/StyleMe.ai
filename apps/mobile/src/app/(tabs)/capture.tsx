@@ -304,7 +304,7 @@ export default function Capture() {
       const photo = await cameraRef.current?.takePictureAsync({ quality: 0.85, skipProcessing: true });
       if (!photo?.uri) {
         log("capture", "camera returned no photo uri");
-        setStage("Capture failed: no photo");
+        setStage("No photo captured — try again.");
         return;
       }
       await processPhoto(photo.uri, photo.width, photo.height);
@@ -868,7 +868,7 @@ export default function Capture() {
       {!cameraReady && (
         <View style={[s.cameraLoading, { backgroundColor: t.overlayStrong }]}>
           <ActivityIndicator color={t.accent} size="large" />
-          <Caption>{cameraError ? `Camera didn't start: ${cameraError}` : "Starting camera…"}</Caption>
+          <Caption>{cameraError ? "Camera didn't start — try again. Details are in the scan log." : "Starting camera…"}</Caption>
           {cameraError && (
             <Btn label="Retry camera" variant="ghost" onPress={retryCamera} />
           )}

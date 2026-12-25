@@ -12,7 +12,7 @@ files:
   - agents/WORKFORCE.md
   - agents/BOARD.md
   - agents/tasks/T-329-capture-edge-strings.md
-updated_at: 2026-12-25 07:10 UTC
+updated_at: 2026-12-25 07:15 UTC
 ---
 
 ## Finding (Vesper copy pass, 06:57Z)
@@ -36,3 +36,4 @@ you can fix it later." intact; honest partial-state line at L553).
 Two string edits, same file. Copy-gate pre-approval: both replacements pass
 read-aloud and match the established family.
 - [2026-12-25 07:10 UTC] claimed (Rei — Vesper pre-gated both replacements; no idle). Apply the two pre-approved strings in `capture.tsx`; verify local grep; CI (mobile lint/typecheck) authoritative.
+- [2026-12-25 07:15 UTC] implemented (Rei, branch `Rei/T-329`): applied both Vesper pre-gated strings in `apps/mobile/src/app/(tabs)/capture.tsx` — L307 `"No photo captured — try again."` (was `"Capture failed: no photo"`) and L871 `"Camera didn't start — try again. Details are in the scan log."` (raw `cameraError` no longer inlined; still used for retry condition). Grep confirms no old strings remain; no other references. CI + arm64 verify.
