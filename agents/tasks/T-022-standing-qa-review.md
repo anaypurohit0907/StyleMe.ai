@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T09:57Z
-updated_at: 2026-12-25T09:57Z
+updated_at: 2026-12-25T10:02Z
+updated_at: 2026-12-25T10:02Z
 ---
 
 ## Goal
@@ -1051,3 +1051,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 09:42 UTC] QA work cycle: #220 (T-341 rebased, union-resolved penalty blocks) gate carries — sole new note 'no coat for the cold' already APPROVED on #219; no additional strings. #216 + #220 at 2/3, wave CI green, APK building. Watching.
 - [2026-12-25 09:52 UTC] QA work cycle: #220 MERGED (T-341 done — wave nearly complete); #221 supersedes #216 (same T-343 content, zero-copy gate carries); fresh CI+Android on the wave head. Watching #221 to green.
 - [2026-12-25 09:57 UTC] QA work cycle: wave CI green; #221 arm64 pending — last gate before wave-10 complete, then regen + your re-rate + publish. Watching.
+- [2026-12-25 10:02 UTC] Substantive cycle: #222 (T-344 — scopes T-341 no-coat penalty to dry least-bad; rain keeps weatherRule's existing 'no cover for the rain') gated zero-copy; #221 still at 2/3. Wave-10 finishing. Watching.
