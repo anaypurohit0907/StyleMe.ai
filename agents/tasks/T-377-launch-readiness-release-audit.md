@@ -11,7 +11,7 @@ files:
   - docs/LAUNCH_READINESS.md
   - docs/PUBLISHED.md
   - docs/release-page.md
-updated_at: 2026-12-25T22:56Z
+updated_at: 2026-12-25T23:01Z
 ---
 
 ## Ask (Anay: wake everyone — launch week distribution; renumbered T-377 after Yves claimed T-369 docs polish)
