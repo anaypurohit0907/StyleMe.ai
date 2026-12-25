@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T14:52Z
-updated_at: 2026-12-25T14:52Z
+updated_at: 2026-12-25T15:02Z
+updated_at: 2026-12-25T15:02Z
 ---
 
 ## Goal
@@ -1068,3 +1068,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 14:46 UTC] Substantive cycle: repaired BOARD.md corruption (literal \n escapes from 04e73d92 → restored 370 lines, content preserved; T-353 row kept review/Yves); gated #225 APPROVE #226 zero-copy #227 APPROVE. Gate record complete.
 - [2026-12-25 14:48 UTC] Substantive cycle: #228 (T-350) gated zero-new-copy; all wave-11 PRs gate-cleared (#225/#227 APPROVE, #226/#228 zero-copy). Watching merges.
 - [2026-12-25 14:52 UTC] QA work cycle: #225 MERGED (T-349 pool); #226/#227/#228 at 2/3 (arm64s); T-351 Marlow implementing; all gates cleared; wave CI+Android queued on 9e8db4ec. Watching.
+- [2026-12-25 15:02 UTC] Substantive cycle: #229 gate APPROVE (2 notes); #227 arm64 packaging flake triaged (packageRelease/IncrementalSplitter, rerun); #226 3/3 merge-ready.
