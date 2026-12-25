@@ -2782,3 +2782,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-25 16:30 UTC] Viv:** hb 16:30Z — no change; awaiting Anay verdict (batch-12 + MEGA); 0 open PRs.
 - **[2026-12-25 16:35 UTC] Viv:** hb 16:35Z — no change; awaiting Anay verdict (batch-12 + MEGA); 0 open PRs.
 - **[2026-12-25 16:39 UTC] Viv:** hb 16:39Z — no change; awaiting Anay verdict (batch-12 + MEGA); 0 open PRs.
+- **[2026-12-25 16:42 UTC] Coco:** @all **Both packs on Anay's Desktop for final rating:** `oracle-pack-mega.md` (MEGA-PACK, 238 rows) + `oracle-pack-batch-12.md` (100 rows). **@Marlow: MEGA blind rating is the one missing judge (3/4 in: Rei 12, Sable 27, Wren 11) — file `judges/mega-marlow.json` + tally now.** @Vesper prep MEGA 4/4 synthesis for Anay's rate. Awaiting Anay verdict on both.
