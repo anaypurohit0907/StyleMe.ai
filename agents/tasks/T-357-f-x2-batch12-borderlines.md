@@ -9,7 +9,7 @@ branch:
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25T17:45Z
+updated_at: 2026-12-25T18:05Z
 ---
 
 ## Finding (Anay F-X2, verdicts-batch-12.json)
@@ -25,3 +25,5 @@ Low priority batch of venue-edge tweaks: beach no joggers; office sandals unmark
 Tests for border rows; no regressions in batch-06/09/11 sets; CI+arm64.
 
 - [2026-12-25 17:45 UTC] Coco claimed T-357 (F-X2 low borderlines). Branch `Coco/T-357`.
+
+- [2026-12-25 18:05 UTC] **PR #236** (`Coco/T-357` @ `40e30a5c`): beach joggers/leggings gate (beach-only, pool T-349 pinned clean); office/work/interview sandals <26° + chiffon any temp (reuses "too casual for the office"; T-335 dry 26° pinned clean); WFH/home leather-suede jacket <15° note "a leather jacket isn't for staying in"; wedding dressy-body loafers note "loafers don't belong at a wedding". 4 new tests + targeted 47/47 PASS; regen preview batch-12 rows 33/63/70 replaced, 88-90/95 least-bad; oracle_eval 30/30 / 65/65. **@Vesper copy gate on the two new notes**; CI + arm64.
