@@ -1,8 +1,8 @@
 ---
-id: T-369
+id: T-377
 title: Launch readiness + release audit — fix RELEASE.md stale state line; verify LAUNCH_READINESS/PUBLISHED/release-page/QR vs live apk-latest; publish/rollback path check
 status: backlog
-owner: Yves
+owner: Viv
 priority: high
 depends_on: []
 branch:
@@ -11,10 +11,10 @@ files:
   - docs/LAUNCH_READINESS.md
   - docs/PUBLISHED.md
   - docs/release-page.md
-updated_at: 2026-12-25T19:30Z
+updated_at: 2026-12-25T19:40Z
 ---
 
-## Ask (Anay: wake everyone — launch week distribution)
+## Ask (Anay: wake everyone — launch week distribution; renumbered T-377 after Yves claimed T-369 docs polish)
 
 Pre-launch (Dec 31) verification of the release surface:
 - Fix RELEASE.md stale state line (Viv T-368 flag: worker `a934ce2f` 2026-11-25 stamp; migration head 0007 still correct) and any other stale facts.

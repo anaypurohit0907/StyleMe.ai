@@ -1,7 +1,7 @@
 ---
 id: T-368
 title: Docs verification pass — link check, stale-claim audit, consistency across new docs
-status: backlog
+status: in-progress
 owner: Viv
 priority: medium
 depends_on: [T-362, T-363, T-364, T-365, T-366, T-367]
