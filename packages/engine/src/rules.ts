@@ -1276,6 +1276,65 @@ function stayHomeOutdoorCoat(items: Garment[], tempC?: number): boolean {
   return coat.attrs.fit === "tailored" || (!!fab && fab.class === "wool");
 }
 
+/** T-357 F-X2 (batch-12 rows 88-90): boxy leather/suede jacket indoors at a
+ * cold home reads outdoor wear — relaxed cotton jackets stay (T-351). */
+function stayHomeLeatherJacket(items: Garment[], tempC?: number): boolean {
+  if (tempC === undefined || tempC >= STAY_HOME_OUTDOOR_WEAR_MAX_TEMP) return false;
+  const jacket = items.find((g) => g.attrs.slot === "outerwear");
+  if (!jacket) return false;
+  const sub = (jacket.attrs.subtype ?? "").trim().toLowerCase();
+  if (sub !== "jacket" && sub !== "blazer") return false;
+  const fab = jacket.attrs.fabric;
+  return (
+    !!fab &&
+    fab.confidence >= FABRIC_WEIGHT_MIN_CONF &&
+    (fab.class === "leather" || fab.class === "suede")
+  );
+}
+
+/** T-357 F-X2 (batch-12 row 33): beach joggers/leggings are not beachwear. */
+function beachJoggersMismatch(items: Garment[], occasion: Occasion): boolean {
+  // Beach-only: pool relaxed light layers (batch-11 rows 68/69) stay clean.
+  if (occasion !== "beach") return false;
+  const bottom = items.find((g) => g.attrs.slot === "bottom");
+  const sub = (bottom?.attrs.subtype ?? "").trim().toLowerCase();
+  return sub === "joggers" || sub === "jogger" || sub === "leggings";
+}
+
+/** T-357 F-X2 (batch-12 rows 70/95): sandals or a chiffon body at the
+ * conservative office occasions read too casual (reuses office note). */
+function officeCasualWearMismatch(items: Garment[], occasion: Occasion, tempC?: number): boolean {
+  if (occasion !== "office" && occasion !== "work" && occasion !== "interview") return false;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const shoeSub = (shoes?.attrs.subtype ?? "").trim().toLowerCase();
+  // T-335 pins dry office sandals at 26° as clean — gate cool/mild days only.
+  if ((shoeSub === "sandals" || shoeSub === "sandal") && (tempC === undefined || tempC < 26)) return true;
+  return items.some((g) => {
+    if (g.attrs.slot !== "top" && g.attrs.slot !== "bottom" && g.attrs.slot !== "dress") return false;
+    const f = g.attrs.fabric;
+    return !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && f.class === "chiffon";
+  });
+}
+
+/** T-357 F-X2 (batch-12 row 63): black loafers with a velvet dress at a
+ * wedding read too casual for the dressy body. */
+function weddingLoafersMismatch(items: Garment[], occasion: Occasion): boolean {
+  if (occasion !== "wedding") return false;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  const shoeSub = (shoes?.attrs.subtype ?? "").trim().toLowerCase();
+  if (shoeSub !== "loafers" && shoeSub !== "loafer") return false;
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  if (body.length === 0) return false;
+  const bodyAvg = body.reduce((sum, g) => sum + g.attrs.formality, 0) / body.length;
+  if (bodyAvg >= 4) return true;
+  return body.some((g) => {
+    const f = g.attrs.fabric;
+    return !!f && f.confidence >= FABRIC_WEIGHT_MIN_CONF && (f.class === "velvet" || f.class === "silk" || f.class === "lace");
+  });
+}
+
 /** T-351 F-W3: confident leather/suede sneakers at a cold-day home — canvas
  * sneakers stay clean indoors (same confident-read gate as T-226/T-333). */
 function stayHomeLeatherSneakers(items: Garment[], tempC?: number): boolean {
@@ -1556,10 +1615,19 @@ export function tasteCompatible(
   // heels/boots/loafers are not a clean pick.
   if (
     isStayHomeLike(occasion) &&
-    (stayHomeOverdressed(items) || stayHomeOutdoorCoat(items, tempC) || stayHomeLeatherSneakers(items, tempC))
+    (stayHomeOverdressed(items) ||
+      stayHomeOutdoorCoat(items, tempC) ||
+      stayHomeLeatherJacket(items, tempC) ||
+      stayHomeLeatherSneakers(items, tempC))
   ) {
     return false;
   }
+  // T-357 F-X2: beach joggers/leggings are not beachwear.
+  if (beachJoggersMismatch(items, occasion)) return false;
+  // T-357 F-X2: sandals/chiffon at conservative office occasions.
+  if (officeCasualWearMismatch(items, occasion, tempC)) return false;
+  // T-357 F-X2: loafers with a dressy wedding body.
+  if (weddingLoafersMismatch(items, occasion)) return false;
   // T-300: conservative formal occasions — skin-tight body pieces route to
   // least-bad (velvet/silk non-skin-tight stay clean; party/date untouched).
   if (family === "office" && body.some((g) => g.attrs.fit === "skin-tight")) return false;
@@ -1808,6 +1876,10 @@ export function occasionTastePenalty(
       penalty += 1.0;
       pushNote("a coat isn't for staying in");
     }
+    if (stayHomeLeatherJacket(items, tempC)) {
+      penalty += 1.0;
+      pushNote("a leather jacket isn't for staying in");
+    }
     if (stayHomeLeatherSneakers(items, tempC)) {
       penalty += 1.0;
       pushNote("leather sneakers aren't for staying in");
@@ -1817,6 +1889,20 @@ export function occasionTastePenalty(
   if (bootsAtWedding(items, occasion)) {
     penalty += 1.4;
     pushNote("boots don't belong at a wedding");
+  }
+  // T-357 F-X2: beach joggers/leggings rank least-bad (no new copy).
+  if (beachJoggersMismatch(items, occasion)) {
+    penalty += 1.0;
+  }
+  // T-357 F-X2: sandals/chiffon at conservative office — reuses office note.
+  if (officeCasualWearMismatch(items, occasion, tempC)) {
+    penalty += 1.2;
+    pushNote("too casual for the office");
+  }
+  // T-357 F-X2: loafers with a dressy wedding body — honest note.
+  if (weddingLoafersMismatch(items, occasion)) {
+    penalty += 1.2;
+    pushNote("loafers don't belong at a wedding");
   }
   // T-349 F-W1: pool venue ceiling — rank least-bad down + honest note.
   if (poolVenueMismatch(items, occasion)) {
