@@ -1,15 +1,16 @@
 ---
 id: T-356
 title: F-X1 date 16° rain — unmarked athleisure + no outerwear (rows 36,37)
-status: in-progress
+status: review
 owner: Marlow
+pull: https://github.com/anaypurohit0907/StyleMe.ai/pull/237
 priority: high
 depends_on: [T-354]
 branch:
 files:
   - packages/engine/src/rules.ts
   - packages/engine/tests/
-updated_at: 2026-12-25 17:06 UTC
+updated_at: 2026-12-25 17:28 UTC
 ---
 
 ## Finding (Anay F-X1, verdicts-batch-12.json)
