@@ -1,0 +1,19 @@
+{
+  "batch": 11,
+  "ratedAt": "2026-12-25T14:25:00Z",
+  "rater": "Anay",
+  "rows": 91,
+  "thumbsDown": [1, 11, 12, 13, 35, 40, 41, 42, 56, 57, 67, 82, 88, 90],
+  "borderline": [5, 68, 69, 79, 80, 81],
+  "findings": ["F-W1", "F-W2", "F-W3", "F-W4", "F-W5"],
+  "reasoning": {
+    "F-W1": "pool 18° allows heavy city outerwear & jeans (1, 40, 41, 42, 67): pool at 18° not gated against cool-weather layers — tailored wool coat + knit scarf + jeans poolside (1), boxy leather jacket (40-42), jeans (67). Borderline 68,69 (shorts/joggers + cotton jacket). Fix: pool venue ceiling — no tailored coats/wool/scarf, no jeans, no leather outerwear; pool = swim-adjacent / light layers only.",
+    "F-W2": "rainy-day 24° rain — sandals & over-layering (35, 56, 57, 82, 90): warm rain breaks two rules at once. (a) sandals in rain: 35 white linen dress + tan sandals, 57 red chiffon dress + tan sandals + leather jacket, 90 sparse probe tee+shorts+sandals. (b) knit sweater + leather jacket over cotton shorts at 24° (56 + leather boots, 82). Fix: rain footwear rule must fire at warm temps too (sandals banned in rain at any temp); knit+jacket over shorts at 24° warm-rain demotion.",
+    "F-W3": "stay-home 10° allows tailored wool coats & outdoor leather sneakers (11, 12, 13): stay-home dropped scarves/bags but keeps tailored tan wool coat + white leather sneakers indoors across all 3 City Minimal rows. Borderline 79-81 (relaxed cotton jacket + jeans/joggers + sneakers). Fix: stay-home/home-family outerwear gate — no tailored wool coat, no leather sneakers; only relaxed indoor layers.",
+    "F-W4": "funeral 26° least-bad sparse probe (88): pink floral chiffon blouse + green silk skirt — same loud pink+green clash on coherence (F-B2). Third occurrence after batch-09 #83 / batch-10 #82; the T-343 weight still not enough for least-bad clash gate.",
+    "F-W5": "festival 16° rain borderline (5): tailored wool coat + knit scarf + loafers with cotton tee + slim wool skirt — vibe/formality clash (tailored office outerwear at a festival). Borderline."
+  },
+  "judgeCalibration": "Judges' loudest class was funeral COLOR (white/cream/red/floral — Sable 11, Marlow 10, Wren flagged) but Anay did NOT thumbs-down funeral color rows (only 88 for coherence). Do NOT build a funeral color gate; record as judge over-flag / latitude. Also pool context gap was flagged by Rei, warm-rain sandals by multiple judges — those matched Anay.",
+  "heldUp": "presentation 16° rain (18-20), festival 16° rain (6-7, 47-49, 73-75), gym 30° (70-72), travel 26° (36, 58-60, 83) clean and cohesive across every wardrobe with matching pieces.",
+  "context": "14 downs / 91 = 15.4% fresh (previous fresh: b06 39%, b08 11%, b09 25%, b10 4.7%). Batch-11 added 10 brand-new contexts (pool, beach rain, gym, festival, funeral, stay-home 10°, rainy-day, travel, club, presentation) — fail rate rose on untested venues, as expected. 3 venue-context gaps (pool, warm rain, stay-home) + 1 coherence residual + 1 borderline."
+}
