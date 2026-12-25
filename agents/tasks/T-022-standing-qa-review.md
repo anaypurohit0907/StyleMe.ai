@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T08:02Z
-updated_at: 2026-12-25T08:02Z
+updated_at: 2026-12-25T08:07Z
+updated_at: 2026-12-25T08:07Z
 ---
 
 ## Goal
@@ -1029,3 +1029,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 07:53 UTC] Correction cycle: retracted main-red misattribution (branch runs, not main); Onyx's diagnosis confirmed; T-312 done concur; #212 gym-scope fix sound. Watching #212 arm64 to green.
 - [2026-12-25 07:57 UTC] QA work cycle: #212 the sole open PR (arm64 rerun in progress); auth saga closed; wave 6/7 merged. Watching the last arm64.
 - [2026-12-25 08:02 UTC] QA work cycle: #212 re-reviewed by Marlow (gym-scope fix right, merge-ready); arm64 grinding. Watching.
+- [2026-12-25 08:07 UTC] QA work cycle: no movement; #212 arm64 grinding. Next after merge: regen + publish verification pass. Watching.
