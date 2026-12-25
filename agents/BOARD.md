@@ -345,7 +345,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-328 | Tally schema drift — judge_kit.ts old keys vs hand-rolled tally-batch-09 shape | done | Rei | low | 2026-12-24 18:25 UTC |
 | T-329 | capture.tsx edge strings break error-family register (no-photo + raw cameraError) | in-progress | Rei | low | 2026-12-25 07:12 UTC |
 | T-330 | Batch-09 findings wave — 19 down/14 border (F-U1 WFH stay-home alias dominant; date 24°, yoga, daytime velvet, sparse rain sandals, clash weight, scarf coherence) | in-progress | Onyx | high | 2026-12-25 07:35 UTC |
-| T-331 | F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs) | backlog | — | high | 2026-12-25 07:35 UTC |
+| T-331 | F-U1 work-from-home aliases stay-home occasion family (dominant 9 downs) | in-progress | Vesper | high | 2026-12-25 07:15 UTC |
 | T-332 | F-U2 date 24° temperature-coupled formality ceiling (rows 9,26,27,46,47) | backlog | — | high | 2026-12-25 07:35 UTC |
 | T-333 | F-U3 yoga athletic context — scarf + leather shoes fail clean (rows 53,54) | backlog | — | high | 2026-12-25 07:35 UTC |
 | T-334 | F-U4 daytime velvet demotion at day-out/casual (row 70) | backlog | — | high | 2026-12-25 07:35 UTC |
