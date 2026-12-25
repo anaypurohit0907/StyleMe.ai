@@ -1,7 +1,7 @@
 ---
 id: T-365
 title: VISION.md + FLYWHEEL.md — ML/vision deep dive (models, params, metrics, datasets, training)
-status: backlog
+status: in-progress
 owner: Wren
 priority: medium
 depends_on: []
@@ -22,3 +22,4 @@ Deep technical docs:
 ## Gates
 
 Numbers cross-checked against artifacts/eval files; links valid; reviewed; CI PASS (docs-only).
+- [2026-12-25 18:40 UTC] claimed (Wren). Plan: harvest REAL numbers from ml/ (README, notebooks 00-05, artifacts/eval reports, taxonomy/probes/prompt_embeddings metadata, mobile ONNX pipeline code) before writing a line; no invented metrics; cross-check every number against the artifact that produced it. Branch `Wren/T-365` after data harvest.
