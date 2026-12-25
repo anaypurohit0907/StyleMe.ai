@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T22:13Z
-updated_at: 2026-12-25T22:13Z
+updated_at: 2026-12-25T22:19Z
+updated_at: 2026-12-25T22:19Z
 ---
 
 ## Goal
@@ -1145,3 +1145,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 22:03 UTC] Substantive claim check: 'five tracked ONNX models' verified — git tracks exactly 5 .onnx (3 slot heads + subtype + u2netp) + probes/taxonomy json. No movement; awaiting Anay.
 - [2026-12-25 22:10 UTC] Substantive claim check: '1,000-user property test' verified — uniqueness.property.test.ts USERS=1000, 40-day sim, identical wardrobe. All README metrics now independently spot-verified. No open PRs; awaiting Anay.
 - [2026-12-25 22:13 UTC] QA work cycle: refreshed my WORKFORCE row (stale Nov note → current state: T-375 gate APPROVE, wave-12 certified, awaiting Q-020 + re-rate). No open PRs.
+- [2026-12-25 22:19 UTC] Substantive claim check: pair-head AUC 0.8825 (street/flywheel-val) / 0.9745 (DF2-val) verified against ml/artifacts/pair_head_union_eval.json == VISION.md/README. No open PRs; awaiting Anay.
