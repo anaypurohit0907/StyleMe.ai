@@ -709,6 +709,11 @@ export const weatherRule: Rule = (items, rc) => {
     s -= Math.min(TUNABLES.coldFabricMax, TUNABLES.coldFabric * coldFabric);
     notes.push("summer fabrics for the cold");
   }
+  // T-358 F-Y1: white/cream heels are a summer shoe family at cold temps.
+  if (coldWhiteHeelsMismatch(items, tempC)) {
+    s -= 1.2;
+    notes.push("white heels are for warmer weather");
+  }
 
   // T-299 (batch-06 judge family): skin exposure at cold — shorts below
   // 15°, rain amplifies. coldFabricMismatch only sees the material axis;
@@ -1478,6 +1483,47 @@ function funeralMismatch(items: Garment[], occasion: Occasion): boolean {
 }
 
 /**
+ * T-358 F-Y1: cold-temp (<=10°) white/cream heels are a summer shoe family —
+ * not a clean cold-weather pick (Mega Pastel rows 39/40/51/52 at 8°).
+ * Black/dark heels stay allowed (interview 4° rows clean).
+ */
+const COLD_WHITE_HEELS_MAX_TEMP = 10;
+export function coldWhiteHeelsMismatch(items: Garment[], tempC?: number): boolean {
+  if (tempC === undefined || tempC > COLD_WHITE_HEELS_MAX_TEMP) return false;
+  const shoes = items.find((g) => g.attrs.slot === "shoes");
+  if (!shoes) return false;
+  const sub = (shoes.attrs.subtype ?? "").trim().toLowerCase();
+  if (sub !== "heels" && sub !== "heel") return false;
+  return shoes.attrs.colors.some((c) => c === "white" || c === "cream");
+}
+
+/**
+ * T-358 F-Y1: cold funeral (<=15°) — light/summery body (linen/chiffon or
+ * white/cream palette) fails preferred (Mega Pastel row 36). Narrow scope:
+ * funeral 26° rows stay as Anay rated them; not a general funeral color gate.
+ */
+const COLD_FUNERAL_MAX_TEMP = 15;
+const COLD_FUNERAL_LIGHT_FABRICS = new Set(["linen", "chiffon"]);
+const COLD_FUNERAL_LIGHT_COLORS = new Set(["white", "cream"]);
+export function coldFuneralLightMismatch(
+  items: Garment[],
+  occasion: Occasion,
+  tempC?: number,
+): boolean {
+  if (occasion !== "funeral" || tempC === undefined || tempC > COLD_FUNERAL_MAX_TEMP) return false;
+  const body = items.filter(
+    (g) => g.attrs.slot === "top" || g.attrs.slot === "bottom" || g.attrs.slot === "dress",
+  );
+  return body.some((g) => {
+    const fab = g.attrs.fabric?.class;
+    return (
+      (!!fab && COLD_FUNERAL_LIGHT_FABRICS.has(fab)) ||
+      g.attrs.colors.some((c) => COLD_FUNERAL_LIGHT_COLORS.has(c))
+    );
+  });
+}
+
+/**
  * T-324 F-T3 (Anay batch-08 rows 43/46): professional presentation/client-
  * meeting contexts — beach-y body fabrics (chiffon/linen/canvas), denim
  * outerwear, canvas accessories and sandals/canvas shoes are not clean picks.
@@ -1590,6 +1636,9 @@ export function tasteCompatible(
   if (brideWhiteMismatch(items, occasion)) return false;
   // T-316 F-S1: funeral — bright/floral body or sandals is not a clean pick.
   if (funeralMismatch(items, occasion)) return false;
+  // T-358 F-Y1: cold funeral light/summery body + cold-temp white heels.
+  if (coldFuneralLightMismatch(items, occasion, tempC)) return false;
+  if (coldWhiteHeelsMismatch(items, tempC)) return false;
   // T-324 F-T3: professional presentation/client-meeting — beach-y fabrics,
   // denim outerwear, canvas accessories/shoes, sandals route to least-bad.
   if (professionalCasualMismatch(items, occasion)) return false;
@@ -1843,6 +1892,11 @@ export function occasionTastePenalty(
     if (funeralSandals(items)) {
       penalty += 1.4;
       pushNote("sandals don't belong at a funeral");
+    }
+    // T-358 F-Y1: cold funeral light/summery outfit ranks down with note.
+    if (coldFuneralLightMismatch(items, occasion, tempC)) {
+      penalty += 2.0;
+      pushNote("too light for a cold funeral");
     }
   }
   if (family === "office") {
