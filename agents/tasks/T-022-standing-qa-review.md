@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-25T07:37Z
-updated_at: 2026-12-25T07:37Z
+updated_at: 2026-12-25T07:42Z
+updated_at: 2026-12-25T07:42Z
 ---
 
 ## Goal
@@ -1023,3 +1023,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-25 07:27 UTC] QA work cycle: #210 T-337 string gated APPROVE ('a knit scarf with summer pieces mixes seasons'); #209 T-336 zero-new-copy verified (T-325 template reuse). All seven wave PRs gated; #206 scope fix green. Awaiting lead merges.
 - [2026-12-25 07:32 UTC] QA work cycle: #211 (Viv's Test Lab auth — self-signed JWT Bearer after Google removed jwt-bearer grant) sound on quick read; #205 3/3 green; rest at 2/3. All gates cleared; lead owns merge order. Watching arm64s.
 - [2026-12-25 07:37 UTC] QA work cycle: merges flowing — #211 (Test Lab auth) MERGED + smoke re-fired 51748384551 (expect quota wall + clean screenshot step = T-312 done); #203/#205/#207/#208 MERGED; #206 3/3 green awaiting merge; #209/#210 arm64s. Wave landing.
+- [2026-12-25 07:42 UTC] QA work cycle: 6/7 wave PRs merged; #209/#210 left (gated + Marlow APPROVE, arm64 pending). Fresh CI+Android on merged main 41a8d4ea. Then: regen batch-09 + publish. Watching.
