@@ -24,6 +24,7 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 4. [`LAUNCH_READINESS.md`](LAUNCH_READINESS.md) — launch narrative, publish path, watchlist, honest caveats
 5. [`RELEASE.md`](RELEASE.md) — release train, publish/rollback commands, beta readiness
 6. [`release-page.md`](release-page.md) — tester-facing release body (mirrors live `apk-latest`; Build line auto-synced by `publish.yml`)
+7. [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md) — what data the app touches, where it lives, and your choices (public copy at `privacy.html`, linked from the Play listing)
 
 ### 🎯 Outfit-quality / oracle reader
 1. [`ORACLE_PACKS/JUDGE_PROTOCOL.md`](ORACLE_PACKS/JUDGE_PROTOCOL.md) — how blind judging and consensus work
@@ -73,6 +74,7 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 | [`PLAY_STORE.md`](PLAY_STORE.md) | Launch owner / Play submitter | Google Play technical + policy readiness: Play build flag, target API, AAB signing, data-safety answers, account/tester rules, GO/NO-GO | Current (T-384) |
 | [`RELEASE.md`](RELEASE.md) | Release operator | Release train, publish/rollback commands, beta readiness, dataset licenses | Current |
 | [`release-page.md`](release-page.md) | Release operator | Tester-facing release body mirroring live `apk-latest`; Build line auto-synced by `publish.yml` (T-311) | Current |
+| [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md) | Everyone / Play submission | Privacy policy: what data the app touches, where it lives, choices — matches shipped sync/Sentry/Open-Meteo behaviour; public mirror `privacy.html` (GitHub Pages) | Current |
 | [`TESTING.md`](TESTING.md) | Tester | APK install, device test passes, scan-log legend | Current |
 | [`UX_TESTING.md`](UX_TESTING.md) | Tester / UX | Screenshot + vision UX process, interactive Test Lab riders, quota blockers | Current |
 | [`apk-qr.png`](apk-qr.png) | Tester | QR code to the release page | Asset |
