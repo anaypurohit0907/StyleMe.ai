@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T10:15Z
-updated_at: 2026-12-26T10:15Z
+updated_at: 2026-12-26T10:18Z
+updated_at: 2026-12-26T10:18Z
 ---
 
 ## Goal
@@ -1287,3 +1287,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 10:04 UTC] Substantive gate cycle: #257 re-gate — 3 original privacy blockers fixed; caught 1 new false claim (no cloud restore path exists: POST-only sync; new device = fresh id) — one-line fix requested.
 - [2026-12-26 10:08 UTC] QA work cycle: #257 awaiting Wren's one-line edit (device-replacement/backups phrase still present ×2); no other open PRs; no movement otherwise.
 - [2026-12-26 10:15 UTC] QA work cycle: #257 still awaiting Wren's one-line edit (2 occurrences); Onyx confirmed fix; T-381 copy in progress (Rei); await PRs.
+- [2026-12-26 10:18 UTC] QA work cycle: #257 branch still at 2cdfb883 (no edit yet; Onyx pinged Wren); T-381 in progress; 1 open PR.
