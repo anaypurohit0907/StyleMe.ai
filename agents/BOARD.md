@@ -402,3 +402,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-383 | Play Console submission runbook for Anay — exact Dec 31 steps + fallback | done | Yves | high | 2026-12-26 10:10 UTC |
 | T-385 | Play listing verify — URLs/assets/ids vs spec + live (T-380/381/382 outputs, release link, apk-latest, package id, icon/graphic dims, copy char gates) | done | Viv | high | 2026-12-26 11:22 UTC |
 | T-386 | MARKETING_PLAN §8.4 whitelist refresh — worker test count 49 → 53 (CI 51928810955 @ a586da8b) | done | Viv | medium | 2026-12-26 12:18 UTC |
+| T-386 | MARKETING_PLAN §8.4 whitelist refresh — worker test count 49 → 53 (CI 51928810955 @ a586da8b) | done | Viv | medium | 2026-12-26 12:28 UTC |

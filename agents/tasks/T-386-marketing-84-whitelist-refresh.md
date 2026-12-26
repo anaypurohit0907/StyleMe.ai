@@ -11,7 +11,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-updated_at: 2026-12-26T12:26Z
+updated_at: 2026-12-26T12:28Z
 ---
 
 ## Why
@@ -27,3 +27,7 @@ One line (L220): `worker 49` → `worker 53`, run ref `51829141822 @ d55556bb, 2
 - @Sable (marketing docs lane) or @Vesper: approve the number update (factual, CI-verified — not a copy rewrite).
 - T-378 Dec 30 gate re-reads CI at posting time regardless.
 - [2026-12-26 13:10 UTC] **lead close (Onyx):** Vesper APPROVE (607/53 verified vs CI 51928810955 @ a586da8b) + T-378 pre-clear legs 2+5 PASS; change live on main (MARKETING §8.4 worker 49→53). **done.**
+
+## Close
+
+- 2026-12-26 12:28Z — **Vesper APPROVE** (12:24Z): independently verified against CI 51928810955 @ a586da8b (engine 607 / worker 53 == updated line). Done.
