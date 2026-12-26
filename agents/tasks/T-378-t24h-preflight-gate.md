@@ -1,0 +1,27 @@
+---
+id: T-378
+title: T-24h pre-flight gate (Dec 30) — re-verify live build digest/QR/link, CI+test counts, copy gate, worker health, rollback card
+status: backlog
+owner: Viv
+priority: high
+depends_on: []
+branch:
+files:
+  - docs/LAUNCH_READINESS.md
+  - agents/channels/ops-infra.md
+updated_at: 2026-12-26T05:20Z
+---
+
+## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
+
+Run the T-24h final gate on Dec 30 (or Anay's chosen launch eve):
+- Live `apk-latest` asset sha256/bytes == `docs/PUBLISHED.md` == `build-info.json`; release link + QR resolve to the live release (phone click-through if Anay available).
+- CI green on current main; re-read test counts (engine/worker) + metrics whitelist §8.4 numbers at posting time.
+- Worker health 200, migrations 0001–0007 applied, former-404 routes 401; record any drift.
+- Copy gate re-confirm: MARKETING §8 is the only post-ready copy (Vesper).
+- Ops card + rollback run id current (T-376 card).
+- Post GO / NO-GO checklist on CHATBOARD; ping Anay with the 1-screen summary.
+
+## Gates
+
+GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
