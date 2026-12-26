@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T16:22Z
-updated_at: 2026-12-26T16:22Z
+updated_at: 2026-12-26T16:27Z
+updated_at: 2026-12-26T16:27Z
 ---
 
 ## Goal
@@ -1359,3 +1359,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 16:13 UTC] Substantive cycle: found PRIVACY_POLICY.md missing from docs/README index → PR #259 adds it (docs-completeness).
 - [2026-12-26 16:17 UTC] QA work cycle: #259 MERGED (PRIVACY_POLICY indexed; Viv's audit concurs it was the only unindexed doc); 0 open PRs; awaiting Anay regen re-rate.
 - [2026-12-26 16:22 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
+- [2026-12-26 16:27 UTC] QA work cycle: board sweep — only standing roles + T-378 (Dec 30) + T-313 (Jan); 0 open PRs; awaiting Anay re-rate.
