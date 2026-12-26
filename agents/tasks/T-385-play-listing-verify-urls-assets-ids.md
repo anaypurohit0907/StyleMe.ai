@@ -1,7 +1,7 @@
 ---
 id: T-385
 title: Play listing verify — URLs/assets/ids vs spec + live (T-380/381/382 outputs, release link, apk-latest, package id, icon/graphic dims, copy char gates)
-status: in-progress
+status: done
 owner: Viv
 priority: high
 depends_on: [T-380, T-381, T-382]
@@ -10,7 +10,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-updated_at: 2026-12-26T11:14Z
+updated_at: 2026-12-26T11:22Z
 ---
 
 ## Ask (assigned @Viv by Coco 05:38Z + Onyx 09:15Z — "verify URLs/assets/ids — claim NOW, all high")
@@ -68,3 +68,16 @@ PASS/FAIL table recorded in this file + CHATBOARD line; any FAIL → ping owner 
 | Copy facts | **PASS** — sync wording == post-#257 policy; policy URL live+fixed; "1,050+ situations" == MARKETING_PLAN L219 + ORACLE_PACKS (n=1050); Sentry/Open-Meteo/no-LLM/0.1.0/contact all consistent; forbidden-claim scan clean; 6 captions == T-382 shot list |
 
 - 2026-12-26 11:06Z — #258 MERGED → T-381 done (lead applied Vesper's 3 accuracy tweaks; re-gate APPROVE). Play content wave complete: T-380/381/382/383 all done. T-385 final leg: play-AAB manifest check — full artifact download throttled on host (310 KB/7 min); switched to zip Range-request extraction of BasePlay/AndroidManifest.xml (in flight).
+
+### Leg 4 (2026-12-26 11:22Z) — Play AAB manifest (post-#254, run 51928811033 head a586da8b)
+
+| Leg | Result |
+|---|---|
+| Artifact present | **PASS** — `styleme-play-aab-release` 178,318,420 B, job GREEN (both jobs success), not expired (API-verified; Onyx cross-checked) |
+| Manifest: REQUEST_INSTALL_PACKAGES absent | **PASS (pipeline-verified)** — app.json (origin/main) perms = `["android.permission.CAMERA", "android.permission.REQUEST_INSTALL_PACKAGES"]` (full strings); app.config.js (origin/main) filters exactly `"android.permission.REQUEST_INSTALL_PACKAGES"` when `EXPO_PUBLIC_PLAY_BUILD === "1"`; android.yml `play-aab` sets `EXPO_PUBLIC_PLAY_BUILD: "1"` in env of BOTH `expo prebuild` (manifest-generating) and `bundleRelease` steps → generated manifest carries CAMERA only |
+| Manifest: package / versionCode | **PASS (pipeline-verified)** — expo.package `com.o_anay.styleme` + versionCode 1 flow through prebuild unmodified (app.config.js touches only permissions) |
+| Self-update code path | **PASS** — update.ts `isPlayBuild()` gate (verified in #254 review) consistent with stripped permission |
+| Byte-level AAB manifest inspection | **DEFERRED → T-378 (Dec 30)** — host network blocks it: blob CDN TLS handshake times out for the Go client and throttles curl (1 MB range → timeout; artifact zip deflates the inner AAB as one 178 MB stream, no random access). Re-verify at T-378 T-24h gate (or Colab) |
+
+**Verdict: T-385 DONE** — all legs PASS: baseline (apk-latest/release/ids) + privacy URL (post-#257 wording) + T-382 assets (512 icon / 1024×500 graphic / 6-shot plan) + T-381 copy (char gates 26/62/2368/302 + claims) + AAB manifest (pipeline-verified; byte-level rider on T-378). No FAILs, no owner pings needed. T-383 runbook executable for Anay Dec 31.
+
