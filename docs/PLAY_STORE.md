@@ -360,3 +360,75 @@ not ready):
 - Do **not** paste unverified privacy policy wording/URL — T-380 fix + T-385
   verify first.
 - Do **not** bump `versionCode` without rebuilding the AAB that matches it.
+
+## 9. Play Store listing copy pack (T-381)
+
+_Ready for Vesper copy gate; public copy — nothing here gets posted until gate APPROVE + Anay submits the Play listing. Char limits verified below._
+
+### 9.1 App title (limit 30; 26 chars)
+
+```
+StyleMe — Wardrobe Outfits
+```
+
+### 9.2 Short description (limit 80; 62 chars)
+
+```
+Outfits from your own clothes. On-device, private, no account.
+```
+
+### 9.3 Full description (limit 4000; 2432 chars)
+
+```
+Most styling apps sell you a trend, or ask you to shop. StyleMe starts with what you already own.
+
+I'm bad at styling. Every "outfit inspiration" thing online is just trends trying to sell me clothes. So I built a small Android app that photographs your clothes, tags them on your phone, and picks outfits from your own wardrobe.
+
+WHAT IT DOES
+• Add your clothes with the camera or from your gallery. The app cuts out each garment and tags it on your device — category, color, formality, fabric.
+• Pick an occasion and the app reads the weather for your city.
+• Today shows up to three outfit picks from your wardrobe (a small wardrobe may get one). Tap one to see why: color harmony, formality match, fabric weight for the weather, and what works together.
+• Mark pieces in the wash and they drop out of picks until they're back.
+• Every pick is honest. If your wardrobe has no great answer for a rainy funeral, StyleMe shows the least-bad option and says so.
+
+YOUR PHOTOS STAY ON YOUR PHONE
+• No photo upload. Photos and cutouts live in the app's private storage on your device.
+• No account, no email, no password.
+• No ads. No trackers. No third-party analytics. We don't sell or share your data.
+• The vision tagging and outfit engine run on your phone, offline.
+• Anonymous sync: the app syncs an anonymous device ID plus garment attributes and embeddings, and wear/learning events, to our server automatically (on by default); photos are never part of it. Crash reports (Sentry) are on by default to help fix bugs and can be turned off in Settings. Weather lookup sends your typed city to Open-Meteo. Full policy: https://anaypurohit0907.github.io/StyleMe.ai/privacy.html
+
+WHY IT'S DIFFERENT
+• Your clothes, your rules — no trend feed, no shopping links, no affiliate deals.
+• It shows its work. Every recommendation explains itself in plain language.
+• Built from first principles, not a black box. The engine is explicit rules about color, formality, fabric, weather and coherence — tested against 1,050+ outfit situations.
+• Free beta. No subscription, no item cap.
+
+WHAT IT IS NOT
+• Not an "AI stylist" chat. There is no LLM and no chat.
+• Not a social network. No public profiles, no uploading outfits for likes.
+• Not perfect. It is a rough beta — some tags will be wrong, and the app lets you fix them. Honest feedback is welcome: ap1851@srmist.edu.in
+
+StyleMe is a wardrobe tool for Android. Your clothes, your rules.
+```
+
+### 9.4 Screenshot captions (6 — pair with T-382 shot list §7)
+
+| # | Screen | Caption |
+|---|---|---|
+| 1 | Today picks | Today's picks — outfit ideas from your own wardrobe. |
+| 2 | Why panel | See the why — color, formality, fabric and weather, explained. |
+| 3 | Capture / review card | Snap a garment — tagged on your phone, never uploaded. |
+| 4 | Adjust cutout | Fix the cutout — adjust the mask when the first cut isn't right. |
+| 5 | Wardrobe grid | Your wardrobe — everything you own, finally in one place. |
+| 6 | Style DNA | Style DNA — the taste the app has learned from you. |
+
+### 9.5 What's new / first Play release notes (limit 500; 302 chars)
+
+```
+First Play release of StyleMe (0.1.0).
+• Outfit picks from your own clothes, tagged and matched on your phone.
+• Weather and occasion aware — every pick shows its reasoning.
+• Photos stay on your device; no account, no ads, no tracking.
+• Fix tags, adjust cutouts, mark laundry, and see your Style DNA.
+```
