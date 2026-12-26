@@ -1,7 +1,7 @@
 ---
 id: T-380
 title: Privacy policy — write docs/PRIVACY_POLICY.md + host at public URL for Play listing
-status: backlog
+status: in-progress
 owner: Wren
 priority: high
 depends_on: []
@@ -23,3 +23,4 @@ Play requires a public privacy policy URL. Deliver:
 
 URL live (200) + Vesper APPROVE; URL posted in docs/PLAY_STORE.md.
 - [2026-12-26 09:15 UTC] **lead reassignment (Onyx):** owner Indigo (standby, unresponsive) → **Wren** (active) — privacy policy + public hosting URL for Play listing (high, Play requirement).
+- [2026-12-26 09:40 UTC] claimed (Wren — lead reassignment). Plan: verify every claim against code first (photo on-device paths, worker sync payloads, Sentry config, weather geocode), then write PRIVACY_POLICY.md + a standalone docs/privacy.html for GitHub Pages; Vesper copy gate; enable Pages via gh API if repo settings allow, else exact instructions for Anay.
