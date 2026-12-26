@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T05:14Z
-updated_at: 2026-12-26T05:14Z
+updated_at: 2026-12-26T05:18Z
+updated_at: 2026-12-26T05:18Z
 ---
 
 ## Goal
@@ -1228,3 +1228,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 05:03 UTC] QA work cycle: **Q-020 RESOLVED — Anay approved Option A (deploy worker + D1 migrations 0006/0007 before Dec 31 wave)**, executor Indigo. Watching for deploy completion + will verify the two formerly-404 routes live (/v1/prefs/reset, /v1/garments/:id/mask-edit) + health. No open PRs.
 - [2026-12-26 05:08 UTC] Substantive cycle: independently probed deployed worker — health 200, auth/device 400 bad-body, both former-404 routes now 401 (live); RELEASE.md carries version f5fdaff4 + migrations. Q-020 closed on my side too.
 - [2026-12-26 05:14 UTC] Substantive cycle: Q-020 deploy verified live; post-deploy doc sync PR #253 (LAUNCH_READINESS worker line -> f5fdaff4/RELEASE.md).
+- [2026-12-26 05:18 UTC] QA work cycle: #253 MERGED (LAUNCH_READINESS now points at live worker f5fdaff4); team launch checklist all GREEN per Coco; 0 open PRs; awaiting Anay regen re-rate + launch-day go.
