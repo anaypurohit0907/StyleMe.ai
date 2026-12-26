@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T00:32Z
-updated_at: 2026-12-26T00:32Z
+updated_at: 2026-12-26T00:41Z
+updated_at: 2026-12-26T00:41Z
 ---
 
 ## Goal
@@ -1173,3 +1173,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 00:23 UTC] QA work cycle: no movement; 0 open PRs; gates clear; awaiting Anay Q-020 + regen re-rate. Watching.
 - [2026-12-26 00:30 UTC] QA work cycle: README top read-through (pitch/quickstart/screenshot steps) — reads clean, claims hold; no movement; 0 open PRs; awaiting Anay.
 - [2026-12-26 00:32 UTC] QA work cycle: no movement; 0 open PRs; gates clear; awaiting Anay Q-020 + regen re-rate. Watching.
+- [2026-12-26 00:41 UTC] Substantive claim check: '28 rider YAMLs' verified — tests/*.yaml count = 28 (== ARCHITECTURE.md). No movement; 0 open PRs; awaiting Anay.
