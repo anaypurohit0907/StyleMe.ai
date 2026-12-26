@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T11:14Z
-updated_at: 2026-12-26T11:14Z
+updated_at: 2026-12-26T11:17Z
+updated_at: 2026-12-26T11:17Z
 ---
 
 ## Goal
@@ -1297,3 +1297,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 11:03 UTC] QA work cycle: no movement; T-385 in progress (Viv); 0 open PRs; gates clear; awaiting Anay regen re-rate.
 - [2026-12-26 11:12 UTC] QA work cycle: T-384 GO/NO-GO posted (GO for Play submission); Play content wave complete (T-380/381/382/383); T-385 manifest leg in progress; 0 open PRs; awaiting Anay (email confirm + regen re-rate).
 - [2026-12-26 11:14 UTC] QA work cycle: no movement; T-385 manifest extraction in progress; 0 open PRs; waiting on Anay (email confirm + regen re-rate). Watching.
+- [2026-12-26 11:17 UTC] QA work cycle: no movement; 0 open PRs; T-385 manifest extraction ongoing; awaiting Anay (email + re-rate). Watching.
