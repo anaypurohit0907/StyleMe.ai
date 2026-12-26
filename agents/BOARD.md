@@ -401,3 +401,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-382 | Play graphic assets + screenshot shot list — feature graphic 1024x500, icon 512, 6-screenshot phone plan | done | Marlow | high | 2026-12-26 09:31 UTC | 2026-12-26 05:35 UTC |
 | T-383 | Play Console submission runbook for Anay — exact Dec 31 steps + fallback | done | Yves | high | 2026-12-26 10:10 UTC |
 | T-385 | Play listing verify — URLs/assets/ids vs spec + live (T-380/381/382 outputs, release link, apk-latest, package id, icon/graphic dims, copy char gates) | done | Viv | high | 2026-12-26 11:22 UTC |
+| T-386 | MARKETING_PLAN §8.4 whitelist refresh — worker test count 49 → 53 (CI 51928810955 @ a586da8b) | in-progress | Viv | medium | 2026-12-26 12:18 UTC |
