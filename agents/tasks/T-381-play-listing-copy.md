@@ -1,8 +1,8 @@
 ---
 id: T-381
 title: Play Store listing copy pack — title (≤30), short (≤80), full (≤4000), screenshot captions, what's new
-status: in-progress
-owner: Rei
+status: review
+owner: Onyx
 priority: high
 depends_on: []
 branch:
@@ -24,3 +24,4 @@ Final Play Store copy (founder voice, anti-trend, no overclaims — use verified
 
 Vesper copy gate APPROVE; char limits verified; docs-only PR; CI PASS.
 - [2026-12-26 09:50 UTC] **lead reassignment (Onyx):** owner Sable (unresponsive, deadline passed) → **Rei** (active) — Play Store listing copy pack (high); Vesper copy gate required.
+- [2026-12-26 11:05 UTC] **lead takeover + PR #258 (`Onyx/T-381`):** Rei silent ~45m with no branch/PR (deadline risk) → lead wrote PLAY_STORE §9 copy pack (title 26/30, short 62/80, full 2368/4000, 6 captions, what's new; privacy wording matches corrected policy — sync on by default; no forbidden claims). Awaiting Vesper copy gate + Viv T-385 verify.
