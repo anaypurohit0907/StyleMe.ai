@@ -4,17 +4,18 @@ One source of truth for the next release window. **Deploy is Anay-gated** — th
 file records order and commands, not authorization. Do not run the deploy steps
 until Anay posts `deploy approved` on the chatboard.
 
-_Live state (checked 2026-12-26): **live mobile release state is machine-generated
-in [`PUBLISHED.md`](PUBLISHED.md)** — always use that for the current `apk-latest`
-run/sha/digest. Last recorded worker deploy: 2026-12-16 05:15Z (T-075, migration
-`0005` applied); repo migration head is `0007_mask_edits` — `0006_prefs_reset_at`
-and `0007_mask_edits` are **pending** on remote D1 (`wrangler d1 migrations list
-styleme --remote`), and the live worker lags main (`/v1/prefs/reset`,
-`/v1/garments/:id/mask-edit` return 404 until the next user-gated migrate-then-
-deploy). Local AVDs unusable on this host (T-046 x86_64 lane pending — use the
-Firebase App Testing lane for device runs). Re-read the main SHA and rerun the
-suites at release time (counts grow) — do not treat this snapshot as the release
-commit._
+_Live state (checked 2026-12-26 05:05Z): **live mobile release state is
+machine-generated in [`PUBLISHED.md`](PUBLISHED.md)** — always use that for the
+current `apk-latest` run/sha/digest. **Worker deploy 2026-12-26 05:05Z (Q-020
+Option A, Anay `deploy approved`):** version
+`f5fdaff4-ad8e-41bc-a219-485ee51374a1` on worker code from main `b4ff37c7` (includes
+T-373 hardening); remote D1 migrations `0001`–`0007` all applied
+(`0006_prefs_reset_at` + `0007_mask_edits` live). Verified: `/health` 200,
+`/v1/auth/device` bad body 400, `/v1/prefs/reset` + `/v1/garments/:id/mask-edit`
+return 401 unauthenticated (no longer 404), no pending migrations. Local AVDs
+unusable on this host (T-046 x86_64 lane pending — use the Firebase App Testing
+lane for device runs). Re-read the main SHA and rerun the suites at release time
+(counts grow) — do not treat this snapshot as the release commit._
 
 ## 0. Pre-flight (always)
 
