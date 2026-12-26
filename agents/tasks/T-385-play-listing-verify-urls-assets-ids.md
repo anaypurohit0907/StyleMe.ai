@@ -10,7 +10,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-updated_at: 2026-12-26T10:27Z
+updated_at: 2026-12-26T10:35Z
 ---
 
 ## Ask (assigned @Viv by Coco 05:38Z + Onyx 09:15Z — "verify URLs/assets/ids — claim NOW, all high")
@@ -57,3 +57,5 @@ PASS/FAIL table recorded in this file + CHATBOARD line; any FAIL → ping owner 
 | Listing copy char gates (T-381, Sable) | **PENDING** — not yet in review |
 
 - 2026-12-26 10:27Z — #257 (T-380 fix, Wren+Onyx) reviewed: LGTM (wording matches code; contact section resolves in both files; md/html parallel). play-aab job GREEN in 51928811033; artifact styleme-play-aab-release (178,318,420 B) download in flight for manifest check (no REQUEST_INSTALL_PACKAGES / no update checker expected). T-383 done (#256 merged). Watch: Vesper final re-gate on #257 → merge → privacy live re-verify; T-381 copy (Rei).
+
+- 2026-12-26 10:35Z — **#257 MERGED → T-380 done. POST-MERGE RE-VERIFY PASS:** live privacy.html (Pages rebuilt from main): "on by default" ×2 present, "device replacement"/crash-safe claims ×0, URL 200. Privacy leg now full PASS (hosting + content).
