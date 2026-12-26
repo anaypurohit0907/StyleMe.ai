@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T00:53Z
-updated_at: 2026-12-26T00:53Z
+updated_at: 2026-12-26T01:02Z
+updated_at: 2026-12-26T01:02Z
 ---
 
 ## Goal
@@ -1177,3 +1177,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 00:43 UTC] Substantive claim check: migrations 0001-0007 (7 files, head 0007_mask_edits) verified == WORKER.md/RELEASE.md. No movement; awaiting Anay.
 - [2026-12-26 00:48 UTC] QA work cycle: no movement; 0 open PRs; gates clear; awaiting Anay Q-020 + regen re-rate. Watching.
 - [2026-12-26 00:53 UTC] QA work cycle: no movement; 0 open PRs; gates clear; awaiting Anay Q-020 + regen re-rate. Watching.
+- [2026-12-26 01:02 UTC] Substantive check: pink+green scan across current packs — batch-10/11/12 + mega = 0 rows (T-352 holds); only frozen historical batch-08/09 (pre-gate) retain 1 each. No movement; awaiting Anay.
