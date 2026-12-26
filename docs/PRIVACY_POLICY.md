@@ -22,7 +22,7 @@ Photos you take in StyleMe, and the cutout images generated from them, are proce
 
 ## Cloud sync
 
-StyleMe's outfit engine runs on your device, and the app syncs to our server automatically (on by default) so your wardrobe follows a device replacement and so crash-safe backups exist. What syncs:
+StyleMe's outfit engine runs on your device, and the app syncs to our server automatically (on by default) — attributes and embeddings only; photos are never part of the sync payload. What syncs:
 
 - an anonymous **device ID** (a random identifier — not your name, email, or phone number; we never ask for those);
 - your garment **attributes**: slot/category, colors, pattern, fit, formality, fabric, subtype;
