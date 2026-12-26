@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T09:58Z
-updated_at: 2026-12-26T09:58Z
+updated_at: 2026-12-26T10:04Z
+updated_at: 2026-12-26T10:04Z
 ---
 
 ## Goal
@@ -1284,3 +1284,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 09:47 UTC] Substantive gate cycle: T-380 PRIVACY POLICY copy gate BLOCK — 3 factual errors vs shipped code (sync is on-by-default not optional/off; no reset-sync control; prefs/reset clears learning only not garment attrs). Live privacy.html is 200 → must fix before Play submission. Detailed replacement wording posted; contact email pending Anay confirm.
 - [2026-12-26 09:54 UTC] QA work cycle: teammate rebase left CHATBOARD mid-conflict — finished it union-style (my T-380 BLOCK line deduped + stamped 09:50 UTC), rebased clean; privacy policy still unfixed (3 errors stand, Onyx also flagged).
 - [2026-12-26 09:58 UTC] QA work cycle: T-380 privacy fix not yet in (off-by-default still present); 0 open PRs; Onyx block concurs; awaiting Wren correction then re-gate.
+- [2026-12-26 10:04 UTC] Substantive gate cycle: #257 re-gate — 3 original privacy blockers fixed; caught 1 new false claim (no cloud restore path exists: POST-only sync; new device = fresh id) — one-line fix requested.
