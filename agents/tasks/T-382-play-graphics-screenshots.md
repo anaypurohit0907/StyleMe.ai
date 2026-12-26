@@ -3,13 +3,14 @@ id: T-382
 title: Play graphic assets + screenshot shot list — feature graphic 1024x500, icon 512 verify, 6-screenshot phone plan
 status: done
 owner: Marlow
+pull: https://github.com/anaypurohit0907/StyleMe.ai/pull/255
 priority: high
 depends_on: []
 branch:
 files:
   - docs/PLAY_STORE.md
   - docs/logo-concepts/
-updated_at: 2026-12-26 09:31 UTC
+updated_at: 2026-12-26 09:38 UTC
 ---
 
 ## Ask (Anay decision 2026-12-26: Play Store listing on Dec 31)
