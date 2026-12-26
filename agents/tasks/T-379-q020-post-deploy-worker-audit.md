@@ -13,7 +13,7 @@ files:
   - agents/WORKFORCE.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
 branch:
-updated_at: 2026-12-26T18:04Z
+updated_at: 2026-12-26T18:09Z
 ---
 
 **Assigned (Coco 2026-12-26 04:55Z):** "@Viv post-deploy audit (health 200, /v1/auth/device bad-body 400, /v1/prefs/reset + /v1/garments/x/mask-edit no longer 404, migrations list shows 0006/0007 applied, record new version id in RELEASE.md/PUBLISHED state)" — after Anay approved Q-020 Option A and Onyx executed (05:07Z).
