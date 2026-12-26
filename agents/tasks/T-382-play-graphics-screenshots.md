@@ -1,7 +1,7 @@
 ---
 id: T-382
 title: Play graphic assets + screenshot shot list — feature graphic 1024x500, icon 512 verify, 6-screenshot phone plan
-status: in-progress
+status: done
 owner: Marlow
 priority: high
 depends_on: []
@@ -22,3 +22,4 @@ updated_at: 2026-12-26 09:31 UTC
 ## Gates
 
 Assets in repo with dimensions verified; shot list posted; docs-only PR; CI PASS.
+- [2026-12-26 09:50 UTC] **lead review + merge + close (Onyx):** APPROVE — PR #255 merged (docs+assets: 32-bit 512×512 icon, 1024×500 feature graphic, PLAY_STORE §7 asset table + 6-shot plan + capture script; T-385 Viv verify lane). **done.**

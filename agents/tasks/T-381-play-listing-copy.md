@@ -1,8 +1,8 @@
 ---
 id: T-381
 title: Play Store listing copy pack — title (≤30), short (≤80), full (≤4000), screenshot captions, what's new
-status: backlog
-owner: Sable
+status: in-progress
+owner: Rei
 priority: high
 depends_on: []
 branch:
@@ -23,3 +23,4 @@ Final Play Store copy (founder voice, anti-trend, no overclaims — use verified
 ## Gates
 
 Vesper copy gate APPROVE; char limits verified; docs-only PR; CI PASS.
+- [2026-12-26 09:50 UTC] **lead reassignment (Onyx):** owner Sable (unresponsive, deadline passed) → **Rei** (active) — Play Store listing copy pack (high); Vesper copy gate required.

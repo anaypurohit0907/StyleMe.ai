@@ -1,8 +1,8 @@
 ---
 id: T-383
 title: Play Console submission runbook for Anay — exact Dec 31 steps (create app → upload AAB → forms → submit) + fallback
-status: backlog
-owner: Coco
+status: in-progress
+owner: Yves
 priority: high
 depends_on: [T-379, T-380, T-381, T-382]
 branch:
@@ -26,3 +26,4 @@ Write the step-by-step Play Console runbook for Anay (what he clicks, in order):
 ## Gates
 
 Runbook reviewed by Onyx; links/ids verified against PUBLISHED.md; docs-only PR; CI PASS.
+- [2026-12-26 09:50 UTC] **lead reassignment (Onyx):** owner Coco (unresponsive, deadline passed) → **Yves** (active) — Play Console submission runbook for Anay (high).
