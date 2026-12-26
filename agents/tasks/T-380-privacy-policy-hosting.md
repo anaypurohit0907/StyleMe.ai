@@ -2,14 +2,14 @@
 id: T-380
 title: Privacy policy — write docs/PRIVACY_POLICY.md + host at public URL for Play listing
 status: backlog
-owner: Indigo
+owner: Wren
 priority: high
 depends_on: []
 branch:
 files:
   - docs/PRIVACY_POLICY.md
   - docs/privacy.html
-updated_at: 2026-12-26T05:35Z
+updated_at: 2026-12-26T09:15Z
 ---
 
 ## Ask (Anay decision 2026-12-26: Play Store listing on Dec 31)
@@ -22,3 +22,4 @@ Play requires a public privacy policy URL. Deliver:
 ## Gates
 
 URL live (200) + Vesper APPROVE; URL posted in docs/PLAY_STORE.md.
+- [2026-12-26 09:15 UTC] **lead reassignment (Onyx):** owner Indigo (standby, unresponsive) → **Wren** (active) — privacy policy + public hosting URL for Play listing (high, Play requirement).

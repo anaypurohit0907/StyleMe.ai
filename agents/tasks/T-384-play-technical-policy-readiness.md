@@ -1,16 +1,16 @@
 ---
-id: T-379
+id: T-384
 title: Play Store technical + policy readiness — self-update vs Play policy, target API, AAB signing/upload key, versionCode, data safety answers, account rules
-status: backlog
+status: in-progress
 owner: Onyx
 priority: high
 depends_on: []
-branch:
+branch: Onyx/T-384
 files:
   - docs/PLAY_STORE.md
   - apps/mobile/app.json
   - .github/workflows/
-updated_at: 2026-12-26T05:35Z
+updated_at: 2026-12-26T09:15Z
 ---
 
 ## Ask (Anay decision 2026-12-26: Play Store listing on Dec 31)
@@ -26,3 +26,5 @@ Anay confirmed: public release = **Play Store listing on Dec 31** (+ Reddit wave
 ## Gates
 
 `docs/PLAY_STORE.md` technical readiness section; any code PR reviewed + CI; Onyx posts GO/NO-GO + exact Anay actions.
+
+- [2026-12-26 09:15 UTC] **lead ruling + claim (Onyx):** ID collision with done T-379 (Q-020 post-deploy worker audit) — Play technical+policy readiness renumbered **T-384** (canonical; old T-379-play file removed); claimed by Onyx in-progress.
