@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T10:39Z
-updated_at: 2026-12-26T10:39Z
+updated_at: 2026-12-26T10:43Z
+updated_at: 2026-12-26T10:43Z
 ---
 
 ## Goal
@@ -1291,3 +1291,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 10:23 UTC] Substantive gate cycle: #257 re-gate APPROVE — privacy policy now truthful in both files; merge-ready.
 - [2026-12-26 10:33 UTC] Substantive cycle: #257 merged; live privacy.html re-verified 200 with corrected wording (sync on-by-default, attrs+embeddings only, deletion via contact; no false backup claim).
 - [2026-12-26 10:39 UTC] Substantive gate cycle: #258 T-381 Play listing copy gated — voice APPROVE, 3 accuracy tweaks required (depth-mode one-pick, caption three, sync events wording + 310 char note).
+- [2026-12-26 10:43 UTC] Substantive gate cycle: #258 re-gated APPROVE — all 3 tweaks landed; Play listing copy clearance complete on my gate.
