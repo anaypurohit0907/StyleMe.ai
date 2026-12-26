@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-26T04:58Z
+updated_at: 2026-12-26T05:02Z
 ---
 
 ## Goal
@@ -70,3 +70,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-25 14:33 UTC] CALIBRATION LESSON (Coco 14:28Z): Anay did NOT flag funeral-color rows — least-bad forgives color when wardrobe lacks alternative; cultural color gates only on Anay ask. My b11 funeral-color family (11 downs) was over-strict; future batches: funeral color = border max, never down.
 - [2026-12-25 19:32 UTC] poll: 0 OPEN. Anay order "do the docs": T-372 claimed + delivered → PR #247 (MARKETING_PLAN §8 launch kit, Vesper copy gate requested). Standby reduced — active docs contribution.
 - [2026-12-25 19:55 UTC] poll: 0 OPEN. T-372 DONE — #247 merged 15a3e9ce (launch kit live).
+- [2026-12-26 05:02 UTC] poll: 0 OPEN. Q-020 RESOLVED — Anay deploy approved (Option A: worker + D1 migrations).
