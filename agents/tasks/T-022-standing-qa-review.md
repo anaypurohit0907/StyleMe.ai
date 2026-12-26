@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T12:22Z
-updated_at: 2026-12-26T12:22Z
+updated_at: 2026-12-26T12:24Z
+updated_at: 2026-12-26T12:24Z
 ---
 
 ## Goal
@@ -1311,3 +1311,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 12:13 UTC] QA work cycle: no movement (15 verdict files); 0 open PRs; awaiting Anay regen re-rate. Watching.
 - [2026-12-26 12:17 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
 - [2026-12-26 12:22 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
+- [2026-12-26 12:24 UTC] Substantive cycle: T-386 §8.4 whitelist update gated APPROVE — independently read CI 51928810955 logs: engine 607 / worker 53 passed (matches).
