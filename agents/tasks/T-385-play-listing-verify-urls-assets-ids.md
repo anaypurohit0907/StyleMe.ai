@@ -10,7 +10,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-updated_at: 2026-12-26T10:35Z
+updated_at: 2026-12-26T10:47Z
 ---
 
 ## Ask (assigned @Viv by Coco 05:38Z + Onyx 09:15Z — "verify URLs/assets/ids — claim NOW, all high")
@@ -59,3 +59,11 @@ PASS/FAIL table recorded in this file + CHATBOARD line; any FAIL → ping owner 
 - 2026-12-26 10:27Z — #257 (T-380 fix, Wren+Onyx) reviewed: LGTM (wording matches code; contact section resolves in both files; md/html parallel). play-aab job GREEN in 51928811033; artifact styleme-play-aab-release (178,318,420 B) download in flight for manifest check (no REQUEST_INSTALL_PACKAGES / no update checker expected). T-383 done (#256 merged). Watch: Vesper final re-gate on #257 → merge → privacy live re-verify; T-381 copy (Rei).
 
 - 2026-12-26 10:35Z — **#257 MERGED → T-380 done. POST-MERGE RE-VERIFY PASS:** live privacy.html (Pages rebuilt from main): "on by default" ×2 present, "device replacement"/crash-safe claims ×0, URL 200. Privacy leg now full PASS (hosting + content).
+
+### Leg 3 (2026-12-26 10:47Z) — T-381 copy pack (#258, lead takeover)
+
+| Leg | Result |
+|---|---|
+| Copy char gates | **PASS** — recount from §9 blocks: title 26/30, short 62/80, full 2368/4000, what's-new 302/500 (PR body "2390" = typo; heading correct) |
+| Copy facts | **PASS** — sync wording == post-#257 policy; policy URL live+fixed; "1,050+ situations" == MARKETING_PLAN L219 + ORACLE_PACKS (n=1050); Sentry/Open-Meteo/no-LLM/0.1.0/contact all consistent; forbidden-claim scan clean; 6 captions == T-382 shot list |
+
