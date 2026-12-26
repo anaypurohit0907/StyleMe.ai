@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T11:44Z
-updated_at: 2026-12-26T11:44Z
+updated_at: 2026-12-26T11:48Z
+updated_at: 2026-12-26T11:48Z
 ---
 
 ## Goal
@@ -1303,3 +1303,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 11:32 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
 - [2026-12-26 11:38 UTC] QA work cycle: no movement (15 verdict files); Viv's T-378 prep started (APK digest download); 0 open PRs; awaiting Anay regen re-rate.
 - [2026-12-26 11:44 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
+- [2026-12-26 11:48 UTC] Substantive check: PRIVACY_POLICY.md ↔ privacy.html in sync on all 4 key claims (on by default, wear/learning events, delete via contact, reset-what-I've-learned); no movement; 0 open PRs; awaiting Anay.
