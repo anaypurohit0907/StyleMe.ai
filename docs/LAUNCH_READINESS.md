@@ -107,3 +107,25 @@ green, former-404 routes answer 401 unauthenticated.
 The second Reddit wave — published-build state is auto-maintained in
 `docs/PUBLISHED.md`; product + packaging ready; distribution is the gap.
 The wave timing is your call.
+
+## 6. Play Console submission checklist (Dec 31) — single screen (T-383)
+
+Full click-by-click runbook: [`PLAY_STORE.md`](PLAY_STORE.md) §8. Deploy/publish
+remains Anay-gated.
+
+- [ ] **Account check first (§4):** Play Console → personal vs organization + creation date. Personal created after 2023-11-13 → closed testing (12 testers × 14 continuous days) before production; Dec 31 then runs on `apk-latest` + Reddit only.
+- [ ] **Identity + device verification** done in Play Console.
+- [ ] **Play AAB:** artifact `styleme-play-aab-release` from main Android run `51928811033` (head `a586da8b`; confirm `play-aab` job green) — `gh run download 51928811033 -n styleme-play-aab-release`; record `shasum -a 256` + bytes; **never upload the `apk-latest` sideload AAB/APK**.
+- [ ] **Privacy policy URL live + T-380 fix merged + T-385 verified:** `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html`.
+- [ ] **Listing copy (T-381, Vesper-gated)** ready: title ≤30, short ≤80, full ≤4000, 6 captions, "What's new" (in `PLAY_STORE.md`).
+- [ ] **Graphics (T-382):** icon `docs/logo-concepts/pocket-hanger-512.png` (512×512 RGBA); feature graphic `docs/logo-concepts/play-feature-graphic-1024x500.png` (1024×500).
+- [ ] **6 screenshots** captured per `PLAY_STORE.md` §7 script (1080×2400 portrait, no bezels).
+- [ ] **Create app:** `StyleMe`, English (US), App, Free, package `com.o_anay.styleme`, Play App Signing default (CI key = upload key).
+- [ ] **Store listing:** name/short/full/captions from T-381; icon + feature graphic; 6 screenshots; Category Lifestyle; contact `ap1851@srmist.edu.in`; privacy URL.
+- [ ] **Upload Play AAB:** Production (exempt) or Closed testing (covered by rule) → release `0.1.0 (1)` (versionName 0.1.0, versionCode 1); release notes T-381 "What's new".
+- [ ] **App content forms:** Privacy policy URL; Ads = No; App access = all functionality without login; Content rating (No to all content categories); Target audience 18+ / not children; Data safety per `PLAY_STORE.md` §3 (photos/location/personal info not collected; device ID + app activity + crash logs collected; encrypted in transit; deletion path via contact); News/Financial/Health/Government = No; Advertising ID = No.
+- [ ] **Pricing & distribution:** free; select countries/regions.
+- [ ] **Submit for review**; record UTC time, track, release `0.1.0 (1)`, AAB sha256 + bytes; monitor email/Console (new-app review 1–3+ days; submission ≠ live on Dec 31).
+- [ ] **Closed-testing path (if covered):** add 12 tester emails; keep opted in 14 continuous days (internal testing does not count); then apply for production access.
+- [ ] **Dec 31 fallback regardless of Play:** post Reddit lead r/androidapps from Anay's account (`MARKETING_PLAN.md` §8.2) linking `https://github.com/anaypurohit0907/StyleMe.ai/releases/tag/apk-latest` (`apk-latest` = run `51829141846` / head `d55556bb` / sha256 `eb9e456a…` / 210,393,185 B per `PUBLISHED.md`); Play goes live when approved; announce only after live.
+- [ ] **Rollback ready:** sideload re-publish `51805137022` per `PUBLISHED.md`; Play halt rollout / new version.

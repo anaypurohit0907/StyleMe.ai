@@ -200,3 +200,163 @@ Captions for the console (from T-381 copy pack, gated): one line per shot descri
 4. Wardrobe tab → scroll to a full grid → screenshot 5.
 5. DNA tab → screenshot 6.
 6. Transfer the 6 files; crop to 1080×2400 if the phone captures larger (no UI chrome outside the app in frame).
+
+## 8. Play Console submission runbook (T-383) — exact Dec 31 clicks
+
+Audience: Anay. Do the steps in order (~20–30 min once the inputs are ready).
+Publishing is Anay-gated; this runbook is the click path, not authorization to
+skip review.
+
+### 8.0 Before opening Play Console — 5-minute gate
+
+1. **Account check (do this first, §4):** Play Console → account type + creation
+   date. **Personal account created after 2023-11-13** → production is blocked
+   until a closed test with **12 testers opted in continuously for 14 days**
+   + production-access review. If covered: follow the **closed-testing path**
+   (§8.3B) now and run the Dec 31 launch on `apk-latest` + Reddit (§8.7); do
+   not promise Play availability on Dec 31. **Organization account or personal
+   account created ≤ 2023-11-13** → production path (§8.3A).
+2. **Identity + device verification** complete in Play Console (mobile app).
+3. **Inputs ready:**
+   - **Play AAB (the only valid upload):** artifact **`styleme-play-aab-release`**
+     from the main `Android APK` workflow run **`51928811033`** (head `a586da8b`,
+     T-384 Play build flag merge; confirm run + `play-aab` job green; if a newer
+     main run exists, use the latest green main Android run with `play-aab`
+     green). Fetch + verify:
+     ```bash
+     gh run download 51928811033 -n styleme-play-aab-release -D /tmp/styleme-play-aab
+     ls -l /tmp/styleme-play-aab/            # app-release.aab
+     shasum -a 256 /tmp/styleme-play-aab/app-release.aab
+     wc -c < /tmp/styleme-play-aab/app-release.aab
+     ```
+     Record the AAB sha256 + bytes in the release note; T-385/Viv verify lane
+     records the verified digest + manifest check (no
+     `REQUEST_INSTALL_PACKAGES`). **Never upload the sideload AAB from
+     `PUBLISHED.md`** (run `51829141846`, aab sha256 `383e47b7…`,
+     178,955,422 B) or the `apk-latest` APK — sideload builds carry
+     `REQUEST_INSTALL_PACKAGES` + the GitHub updater.
+   - **Privacy policy URL (T-380):**
+     `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html` (live 200).
+     Paste only after the T-380 wording fix is merged and T-385 verifies it;
+     the URL must return 200 at submission time.
+   - **Listing copy (T-381):** title / short description / full description /
+     6 screenshot captions / "What's new" — the gated listing-copy section in
+     this file (Vesper copy gate).
+   - **Graphics (T-382 §7):** icon
+     `docs/logo-concepts/pocket-hanger-512.png` (512×512 32-bit RGBA);
+     feature graphic
+     `docs/logo-concepts/play-feature-graphic-1024x500.png` (1024×500).
+   - **6 phone screenshots:** capture per the §7 3-minute script on the live
+     build (1080×2400 portrait, no device bezels), captions from T-381.
+   - **Contact email:** `ap1851@srmist.edu.in`.
+   - **Upload key:** CI release keystore in GitHub secrets
+     (`ANDROID_KEYSTORE_*`); first upload enrolls **Play App Signing** (the CI
+     key becomes the upload key). Keep the keystore + passwords safe — a lost
+     upload key needs a Play upload-key reset.
+
+### 8.1 Create the app
+
+1. Play Console → **All apps → Create app**.
+2. App name **`StyleMe`**; default language **English (United States)**;
+   App or game: **App**; Free or paid: **Free**; accept Developer Program
+   Policies + US export laws.
+3. Confirm package **`com.o_anay.styleme`** (permanent; matches `app.json`) and
+   **Play App Signing** (Google-managed default; CI key = upload key).
+
+### 8.2 Store listing (Grow → Store presence → Main store listing)
+
+- **App name** ≤30 chars — `StyleMe` (or T-381 title).
+- **Short description** ≤80 chars, **full description** ≤4000 chars — T-381 copy.
+- **App icon** 512×512 — `docs/logo-concepts/pocket-hanger-512.png`.
+- **Feature graphic** 1024×500 —
+  `docs/logo-concepts/play-feature-graphic-1024x500.png`.
+- **Phone screenshots** — the 6 shots from §7 in order, with T-381 captions.
+- **Category:** Lifestyle (app). **Tags:** optional. **Contact email:**
+  `ap1851@srmist.edu.in`.
+- **Privacy policy URL:** from §8.0 (once T-380 fix + T-385 verify).
+- Store settings: **not designed for children**; do not enroll in Families.
+
+### 8.3 Release: upload the Play AAB
+
+**A. Production path (account exempt from the closed-testing rule):**
+1. Release → **Production → Create new release**.
+2. Upload `/tmp/styleme-play-aab/app-release.aab` (from §8.0; never the
+   sideload AAB).
+3. Release name **`0.1.0 (1)`** — versionName `0.1.0`, versionCode `1` from
+   `app.json` (Play reads them from the AAB; if Play reports the versionCode is
+   already used, bump `app.json` + rebuild — first upload is expected to be 1).
+4. Release notes: T-381 "What's new" (≤500 chars, plain, no overclaims).
+5. Review release → confirm **Play App Signing** enrolled, no errors → Save →
+   **Roll out to production** (100% full rollout; app is free, no server
+   migration risk).
+6. Complete §8.4 forms, then **Submit for review** (§8.5).
+
+**B. Closed-testing path (personal account created after 2023-11-13):**
+1. Testing → **Closed testing → Create track → Create new release**; upload the
+   same Play AAB; release name `0.1.0 (1)`; same release notes.
+2. Save + roll out to closed testing; add **12 tester emails** (testers must
+   opt in and stay opted in for **14 continuous days**; opt-out resets the
+   count; **internal testing does not count**).
+3. Complete §8.4 forms. After 14 continuous days → apply for production access
+   → wait for Google review → then Production release.
+4. Dec 31 launch proceeds on `apk-latest` + Reddit (§8.7) regardless.
+
+### 8.4 App content forms (Policy → App content) — exact answers
+
+| Form | Answer |
+|---|---|
+| Privacy policy | URL from §8.0 (required; live 200) |
+| Ads | **No ads** |
+| App access | **All functionality available without login** (no credentials; reviewer note: "No account — open app, take a photo or pick from gallery, see outfit picks.") |
+| Content rating (IARC) | Category: Utility/other; **No** to violence, sexual content, profanity, drugs, gambling, public UGC/social sharing (photos stay private on-device) → expect Everyone / PEGI 3 or Teen |
+| Target audience | **18+** (or 13+ minimum) — not designed for children; do not enroll Families |
+| Data safety | §3 answers: photos/videos **not collected**; location **not collected**; personal info **not collected**; device/other IDs **collected** (app functionality); app activity/other user content **collected** (app functionality + personalization); crash logs **collected** (diagnostics; user can turn off in Settings); encrypted in transit **Yes**; data deletion: no account — reset learning / clear app data + contact email for requests; no data sold; no ads/tracking |
+| News / Financial / Health / Government apps | **No** to all |
+| Advertising ID | **No** (no GAID/IDFA) |
+| Content declarations | No ads, no in-app purchases; free app |
+
+### 8.5 Submit
+
+1. Review the Play Console dashboard: store listing, app content, release,
+   **Pricing & distribution** → select countries/regions (Anay's call; e.g.
+   all countries or India + US + testers' regions), free.
+2. **Send for review** (Production) or save the closed-testing release (§8.3B).
+3. Record: submission UTC time, track, release name `0.1.0 (1)`, AAB sha256 +
+   bytes from §8.0, account path (exempt vs closed testing).
+4. **Timing:** new-app review commonly takes 1–3+ days (sometimes longer) —
+   submitting on Dec 31 may not be live on Dec 31. Do not delay the Dec 31
+   wave waiting for review; monitor email + Play Console.
+
+### 8.6 Post-approval
+
+- When live: announce the Play link (public copy gate if a new string), update
+  docs that still say "not on Play yet" only **after** it is actually live
+  (T-385/Vesper note). Sideload `apk-latest` stays available.
+- Same package `com.o_anay.styleme`: testers moving from sideload to Play
+  should uninstall the sideload APK first.
+- Rollback: Play Console → halt rollout (staged) or submit a new version;
+  sideload rollback = re-publish `51805137022` per `docs/PUBLISHED.md`.
+
+### 8.7 Fallback — Dec 31 launch never waits on Play
+
+If Play is blocked (account rule, review delay, policy rejection, privacy URL
+not ready):
+1. Dec 31 morning US: post the lead Reddit draft (r/androidapps) from Anay's
+   10k+ karma account — `docs/MARKETING_PLAN.md` §8.2; friends-first message
+   already sent — linking
+   `https://github.com/anaypurohit0907/StyleMe.ai/releases/tag/apk-latest`.
+2. `apk-latest` = wave-12 run `51829141846` / head `d55556bb` / apk sha256
+   `eb9e456a…` / 210,393,185 B (`docs/PUBLISHED.md` truth); release body +
+   QR (`docs/apk-qr.png`) live.
+3. Finish Play submission afterward; announce Play when approved. No app code
+   changes are needed for the fallback.
+
+### 8.8 Do-not list
+
+- Do **not** upload the `apk-latest` APK/AAB (sideload carries
+  `REQUEST_INSTALL_PACKAGES` + the GitHub updater → policy rejection risk).
+- Do **not** promise Play availability on Dec 31 before review approval (and
+  before the closed-testing rule is cleared if it applies).
+- Do **not** paste unverified privacy policy wording/URL — T-380 fix + T-385
+  verify first.
+- Do **not** bump `versionCode` without rebuilding the AAB that matches it.
