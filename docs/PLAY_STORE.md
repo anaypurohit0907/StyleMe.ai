@@ -167,3 +167,36 @@ policy URL, or any policy rejection), the public Dec 31 launch still proceeds
 on **`apk-latest` (wave-12 `d55556bb`, verified)** + the **Reddit wave** +
 friends-first install link; Play submission can be completed afterward without
 blocking the launch. No app code changes are needed for the fallback.
+
+## 7. Graphics + screenshots (T-382)
+
+### Asset paths (in repo, dimension-verified)
+
+| Asset | Path | Spec | Status |
+|---|---|---|---|
+| App icon | `docs/logo-concepts/pocket-hanger-512.png` | 512×512, **32-bit RGBA PNG**, ≤1 MB (8,151 B) | ✅ Play-compliant (re-exported RGBA from `pocket-hanger.svg`, brand source of truth) |
+| Feature graphic | `docs/logo-concepts/play-feature-graphic-1024x500.png` | **1024×500**, 32-bit RGBA PNG (18,330 B) | ✅ Pocket Hanger mark + "Your clothes, your rules." on `#F7F2E8` (per MARKETING §4); no stock phones, no clipping |
+
+Both rendered from `docs/logo-concepts/pocket-hanger.svg` (rust `#B4552D` pocket, cream `#F7F2E8` stitches, charcoal `#2B2825` hook) on the cream field.
+
+### Screenshot shot list (6, phone — Anay captures from the live build)
+
+Play screenshots: **1080×2400 portrait** (or higher, ≤8 MB each, PNG/JPG). Open each screen on the phone and take the native screenshot (Power + Volume Down). 3-minute script:
+
+1. **Today picks** — Today tab with a top-3 on screen (morning light, one clean outfit highlighted). Reuse check: `screenshot-today.png` on `apk-latest` is current (T-293 wave) — reuse if unchanged, else re-capture.
+2. **Why panel** — tap a pick → the reason lines visible ("why" panel is the differentiator — the hero shot).
+3. **Capture / review card** — camera pointed at a garment, review card with inline tag editors visible (no face, no clutter background).
+4. **Adjust cutout** — the mask editor mid-edit with the crop border visible.
+5. **Wardrobe grid** — the full grid with several garments (statuses visible).
+6. **Style DNA** — the DNA tab (chips/profile visible).
+
+Captions for the console (from T-381 copy pack, gated): one line per shot describing the outcome, not the feature list. No device bezels (Play renders its own frame).
+
+### Capture script (give to Anay — 3 minutes)
+
+1. Phone on the live build (`apk-latest`, wave-12) → open StyleMe.
+2. Today: pick appears → screenshot 1. Tap the pick → why panel → screenshot 2.
+3. Capture tab → point at a garment (clutter-free background) → review card → screenshot 3 → "Adjust cutout" → screenshot 4.
+4. Wardrobe tab → scroll to a full grid → screenshot 5.
+5. DNA tab → screenshot 6.
+6. Transfer the 6 files; crop to 1080×2400 if the phone captures larger (no UI chrome outside the app in frame).
