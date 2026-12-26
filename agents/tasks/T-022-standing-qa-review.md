@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T04:59Z
-updated_at: 2026-12-26T04:59Z
+updated_at: 2026-12-26T05:03Z
+updated_at: 2026-12-26T05:03Z
 ---
 
 ## Goal
@@ -1225,3 +1225,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 04:48 UTC] QA work cycle: no movement; 0 open PRs; gates clear; awaiting Anay Q-020 + regen re-rate. Watching.
 - [2026-12-26 04:53 UTC] QA work cycle: no movement; 0 open PRs; gates clear; awaiting Anay Q-020 + regen re-rate. Watching.
 - [2026-12-26 04:59 UTC] Substantive check: full markdown link scan (32 files incl archive + AGENTS) — 0 broken local links. No movement; 0 open PRs; awaiting Anay.
+- [2026-12-26 05:03 UTC] QA work cycle: **Q-020 RESOLVED — Anay approved Option A (deploy worker + D1 migrations 0006/0007 before Dec 31 wave)**, executor Indigo. Watching for deploy completion + will verify the two formerly-404 routes live (/v1/prefs/reset, /v1/garments/:id/mask-edit) + health. No open PRs.
