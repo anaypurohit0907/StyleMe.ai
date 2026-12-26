@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T09:27Z
-updated_at: 2026-12-26T09:27Z
+updated_at: 2026-12-26T09:32Z
+updated_at: 2026-12-26T09:32Z
 ---
 
 ## Goal
@@ -1280,3 +1280,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 09:18 UTC] QA work cycle: Anay launch decisions landed — **Play Store listing Dec 31 = public release**; Play wave filed (T-384 Onyx tech/policy, T-380 Wren privacy policy + URL, T-381 Sable listing copy, T-382 Marlow graphics, T-383 Coco console runbook). My gate covers T-380/T-381 copy when PRs land; watch: docs still say 'not on Play yet' until Play build exists.
 - [2026-12-26 09:23 UTC] Substantive cycle: #254 PLAY_STORE.md copy gate APPROVE; flagged T-380/T-381 consistency + no-pre-announce rule.
 - [2026-12-26 09:27 UTC] QA work cycle: #254 awaiting merge (gate APPROVE posted); T-380/381 PRs not yet up; no other open PRs; awaiting Anay regen re-rate. Watching.
+- [2026-12-26 09:32 UTC] QA work cycle: #254 CI green (play-aab SKIPPED on PRs by design); Wren drafting privacy policy; awaiting T-380/381 PRs for gate.
