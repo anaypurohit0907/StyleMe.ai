@@ -98,6 +98,15 @@ export function useUpdateState(): UpdateState {
 }
 
 /** The verified android.yml run id baked into this APK (null in dev/Expo Go). */
+/**
+ * T-384: Play Store builds (EXPO_PUBLIC_PLAY_BUILD=1) must not self-update
+ * outside Play — no GitHub release check, no APK download, no installer
+ * intent. The sideload/GitHub build keeps the T-284 checker unchanged.
+ */
+export function isPlayBuild(): boolean {
+  return process.env.EXPO_PUBLIC_PLAY_BUILD === "1";
+}
+
 export function currentBuildRunId(): number | null {
   const raw = process.env.EXPO_PUBLIC_BUILD_RUN_ID;
   if (!raw) return null;
@@ -152,7 +161,7 @@ function releaseAssets(release: GhRelease): GhAsset[] {
 }
 
 async function checkForUpdate(): Promise<UpdateInfo | null> {
-  if (Platform.OS !== "android") return null;
+  if (Platform.OS !== "android" || isPlayBuild()) return null;
   const ownRun = currentBuildRunId();
   if (ownRun === null) return null;
   const release = await fetchJson<GhRelease>(RELEASE_URL);
@@ -179,7 +188,7 @@ async function checkForUpdate(): Promise<UpdateInfo | null> {
  * Any failure (offline, timeout, old release without build-info) stays silent.
  */
 export function initUpdateCheck(): void {
-  if (checkStarted) return;
+  if (checkStarted || isPlayBuild()) return;
   checkStarted = true;
   void (async () => {
     try {
@@ -211,6 +220,7 @@ export async function dismissUpdate(): Promise<void> {
 
 /** Hidden rider seam: show the banner immediately without touching server state. */
 export async function previewUpdate(): Promise<void> {
+  if (isPlayBuild()) return;
   await cancelDownload();
   const base: UpdateInfo = {
     runId: (currentBuildRunId() ?? 0) + 1,
@@ -278,7 +288,7 @@ export async function openInstallSettings(): Promise<void> {
  * installer asks for confirmation; nothing installs silently.
  */
 export async function downloadAndInstall(info: UpdateInfo): Promise<void> {
-  if (Platform.OS !== "android") return;
+  if (Platform.OS !== "android" || isPlayBuild()) return;
   const startKind = currentState().kind;
   if (startKind === "downloading" || startKind === "installing") return;
   setState({ kind: "downloading", info, progress: 0 });

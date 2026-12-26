@@ -191,3 +191,112 @@ jobs:
           path: apps/mobile/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 30
+
+  play-aab:
+    name: Play AAB (no self-update)
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/gradle-wrapper.properties', '**/*.gradle*', 'package-lock.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Install JS deps
+        run: npm ci
+
+      - name: Fetch vision bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apps/mobile/assets/vision
+          gh release download vision-v2 --repo "$GITHUB_REPOSITORY" \
+            -p styleme_vision_v2.zip -D /tmp --clobber
+          unzip -n /tmp/styleme_vision_v2.zip -d apps/mobile/assets/vision
+          ls -lh apps/mobile/assets/vision
+
+      - name: Assert vision bundle completeness
+        run: |
+          for f in mobileclip_s1_image.onnx slot_worn_aug.onnx subtype_mobilenet.onnx u2netp.onnx; do
+            test -s "apps/mobile/assets/vision/$f" || { echo "missing vision asset: $f"; exit 1; }
+          done
+          for f in apps/mobile/assets/vision/*.onnx; do
+            if grep -aq "\.onnx\.data" "$f"; then
+              echo "vision asset references missing external data: $f"; exit 1
+            fi
+          done
+          python3 - <<'PY2'
+          import json, sys
+          p = json.load(open("apps/mobile/assets/vision/probes.json"))
+          if "fabric" not in p:
+              sys.exit("vision bundle overwrote tracked probes.json — fabric probe missing")
+          print("probes.json groups:", list(p.keys()))
+          PY2
+
+      # T-384: Play build — EXPO_PUBLIC_PLAY_BUILD=1 strips
+      # REQUEST_INSTALL_PACKAGES (app.config.js) and disables the GitHub APK
+      # update checker/downloader (update.ts). Sideload APK stays unchanged.
+      - name: Generate native project (Play)
+        working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_API_BASE: https://styleme-api.style-me.workers.dev
+          EXPO_PUBLIC_VISION: onnx
+          EXPO_PUBLIC_BUILD_RUN_ID: ${{ github.run_id }}
+          EXPO_PUBLIC_BUILD_SHA: ${{ github.sha }}
+          EXPO_PUBLIC_PLAY_BUILD: "1"
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - name: Configure release signing
+        working-directory: apps/mobile
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STYLEME_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          STYLEME_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          STYLEME_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/styleme-release.keystore
+          python3 scripts/configure-signing.py
+
+      - name: Build Play release AAB
+        working-directory: apps/mobile/android
+        env:
+          EXPO_PUBLIC_API_BASE: https://styleme-api.style-me.workers.dev
+          EXPO_PUBLIC_VISION: onnx
+          EXPO_PUBLIC_BUILD_RUN_ID: ${{ github.run_id }}
+          EXPO_PUBLIC_BUILD_SHA: ${{ github.sha }}
+          EXPO_PUBLIC_PLAY_BUILD: "1"
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          STYLEME_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          STYLEME_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          STYLEME_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon --max-workers=4 \
+            -PreactNativeArchitectures=arm64-v8a \
+            -Pandroid.enableMinifyInReleaseBuilds=false \
+            -Pandroid.enablePngCrunchInReleaseBuilds=false
+
+      - name: Upload Play AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: styleme-play-aab-release
+          path: apps/mobile/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 30
