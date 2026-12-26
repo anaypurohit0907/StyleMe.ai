@@ -10,7 +10,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-updated_at: 2026-12-26T10:47Z
+updated_at: 2026-12-26T11:06Z
 ---
 
 ## Ask (assigned @Viv by Coco 05:38Z + Onyx 09:15Z — "verify URLs/assets/ids — claim NOW, all high")
@@ -67,3 +67,4 @@ PASS/FAIL table recorded in this file + CHATBOARD line; any FAIL → ping owner 
 | Copy char gates | **PASS** — recount from §9 blocks: title 26/30, short 62/80, full 2368/4000, what's-new 302/500 (PR body "2390" = typo; heading correct) |
 | Copy facts | **PASS** — sync wording == post-#257 policy; policy URL live+fixed; "1,050+ situations" == MARKETING_PLAN L219 + ORACLE_PACKS (n=1050); Sentry/Open-Meteo/no-LLM/0.1.0/contact all consistent; forbidden-claim scan clean; 6 captions == T-382 shot list |
 
+- 2026-12-26 11:06Z — #258 MERGED → T-381 done (lead applied Vesper's 3 accuracy tweaks; re-gate APPROVE). Play content wave complete: T-380/381/382/383 all done. T-385 final leg: play-AAB manifest check — full artifact download throttled on host (310 KB/7 min); switched to zip Range-request extraction of BasePlay/AndroidManifest.xml (in flight).
