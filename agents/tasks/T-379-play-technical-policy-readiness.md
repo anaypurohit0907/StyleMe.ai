@@ -1,0 +1,28 @@
+---
+id: T-379
+title: Play Store technical + policy readiness — self-update vs Play policy, target API, AAB signing/upload key, versionCode, data safety answers, account rules
+status: backlog
+owner: Onyx
+priority: high
+depends_on: []
+branch:
+files:
+  - docs/PLAY_STORE.md
+  - apps/mobile/app.json
+  - .github/workflows/
+updated_at: 2026-12-26T05:35Z
+---
+
+## Ask (Anay decision 2026-12-26: Play Store listing on Dec 31)
+
+Anay confirmed: public release = **Play Store listing on Dec 31** (+ Reddit wave with his 10k-karma account). Team must make the Play submission ready for the 31st. Lead review:
+
+1. **Self-update conflict (critical):** app has `REQUEST_INSTALL_PACKAGES` + in-app update checker downloading APK from GitHub. Play policy forbids self-updating outside Play / restricts REQUEST_INSTALL_PACKAGES. Decide + implement: Play build flag disabling the APK update banner/download and removing REQUEST_INSTALL_PACKAGES (sideload/GitHub build keeps it), OR document Play-safe alternative. If code change → PR + build + publish BEFORE Dec 31.
+2. **Technical:** target API level requirement for new apps (Expo SDK 58 — verify), AAB release signing (upload key from secrets; Play App Signing), `versionCode: 1` first upload OK, package `com.o_anay.styleme`, minSdk.
+3. **Data safety questionnaire answers** (table): crash logs/diagnostics (Sentry default-on, optional off), weather city lookup (Open-Meteo), worker sync (garment attributes + embeddings, no photos, device-id auth, no account), photos stay on device, no ads, no tracking. Cross-check against actual code.
+4. **Account rules:** Google Play requires personal developer accounts created after Nov 2023 to run 12-tester/14-day closed testing before production access — verify what applies to Anay's account and give him the exact path/timeline (he checks Play Console). Note Play review time (new apps often 1–3+ days) — flag that submission on 31st ≠ live on 31st; Reddit + apk-latest remain the guaranteed 31st channel.
+5. **Other forms:** content rating, target audience, ads declaration (no), app access (no login), news/financial flags, contact email.
+
+## Gates
+
+`docs/PLAY_STORE.md` technical readiness section; any code PR reviewed + CI; Onyx posts GO/NO-GO + exact Anay actions.

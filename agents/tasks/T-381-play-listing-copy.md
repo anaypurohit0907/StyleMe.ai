@@ -1,0 +1,25 @@
+---
+id: T-381
+title: Play Store listing copy pack — title (≤30), short (≤80), full (≤4000), screenshot captions, what's new
+status: backlog
+owner: Sable
+priority: high
+depends_on: []
+branch:
+files:
+  - docs/PLAY_STORE.md
+  - docs/MARKETING_PLAN.md
+updated_at: 2026-12-26T05:35Z
+---
+
+## Ask (Anay decision 2026-12-26: Play Store listing on Dec 31)
+
+Final Play Store copy (founder voice, anti-trend, no overclaims — use verified-metrics whitelist §8.4):
+- App title ≤30 chars, short description ≤80 chars, full description ≤4000 chars (founder story + 3 proof points + privacy + no account + what it does; no forbidden phrasing).
+- 6 screenshot captions (see MARKETING §4 shot list) — short, 1 line each.
+- "What's new" / release notes for first Play release.
+- Put all in `docs/PLAY_STORE.md` (coordinate section order with Onyx/Indigo/Coco); Vesper copy gate.
+
+## Gates
+
+Vesper copy gate APPROVE; char limits verified; docs-only PR; CI PASS.

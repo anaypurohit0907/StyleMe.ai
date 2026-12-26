@@ -139,7 +139,11 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 **Activation definition:** installed → first 5 pieces saved → Today pick viewed → why-panel opened.
 **North star for January:** weekly returning users who log a wear (not installs).
 
-## 7. Open items for Anay
+## 7. Open items for Anay — RESOLVED 2026-12-26
+
+**Anay decisions (2026-12-26):** (1) friends-first message sent — 2–3 installs so far; (2) Reddit: Anay's own account has 10k+ karma — that is the best shot (lead: r/androidapps); (3) **Play Store listing on Dec 31** — public release = Play listing + Reddit wave + apk-latest; (4) launch copy approved as-is (§8); (5) everything public happens Dec 31, the rest can wait — ship a usable, useful app on the 31st; later improvements become updates.
+
+_Original open items below (kept for record):_
 
 - Approve Reddit account + which subs to post first (r/androidapps vs r/malefashionadvice/r/privacy), and whether to disclose solo-dev framing.
 - Approve whether to push Play Store listing now or stay side-load beta through January.
