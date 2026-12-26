@@ -53,8 +53,10 @@ re-publish the `rollback run id` recorded in `docs/PUBLISHED.md` (assets are
 versioned per run, so rollback is a re-publish, never a rebuild). Full detail:
 `docs/RELEASE.md` § publish.
 
-Worker: **nothing to do** for an app publish — migrations are applied and the
-hardened worker is live (deploy record in T-075 log); health green.
+Worker: **nothing to do** for an app publish — migrations 0001–0007 are applied
+and the hardened worker is live (2026-12-26 deploy, version
+`f5fdaff4-ad8e-41bc-a219-485ee51374a1`, record in `docs/RELEASE.md`); health
+green, former-404 routes answer 401 unauthenticated.
 
 ## 3. What to watch on launch day
 
