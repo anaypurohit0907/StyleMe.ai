@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2026-12-26T12:08Z
+updated_at: 2026-12-26T12:26Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -31,3 +31,8 @@ GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
 - 2026-12-26 11:50Z — **LEG 1 PRE-CLEARED (early): live apk digest PASS.** Full download (tag URL `apk-latest/app-release.apk`, 210,393,185 B) sha256 `eb9e456adc227bd25cc42b33671aa361ac7f004fbd8646bf189d1e4365c11a6b` == build-info.json (`apk_sha256`, run 51829141846, head d55556bb, published 2026-12-25T18:42:36Z) == docs/PUBLISHED.md. Note: `releases/latest/download` 404s (apk-latest is not the default latest release) — use the tag URL. Re-verify fresh on Dec 30; any new publish supersedes (digest-verify that one instead).
 
 - 2026-12-26 12:08Z — **LEG 3 PRE-CLEARED (early): worker live-probe PASS.** styleme-api.style-me.workers.dev: POST /v1/prefs/reset → 401 Unauthorized, POST /v1/garments/:id/mask-edit → 401 (route name verified in apps/worker/src/index.ts L522 — first probe 404 was my wrong path /mask). Both former-404 routes live behind JWT ⇒ 2026-12-26T05:03Z deploy f5fdaff4 (migrations 0006/0007) intact. `/` → 404 (no root route defined — by design, not a health endpoint). Gate day: re-probe + `wrangler d1 migrations list --remote` (expect 0001–0007) + deploy-drift check.
+
+- 2026-12-26 12:26Z — **LEG 2 PRE-CLEARED (early): CI + test counts.** Latest ci.yml on main: `51928810955` success @ a586da8b (2026-12-26T09:33Z) — typecheck+tests + validate-notebooks both green; counts from run log: engine 607 (80 files) / worker 53 (8 files) — matches MARKETING §8.4 after T-386 refresh (was 49; run-log-verified, not inferred).
+- 2026-12-26 12:26Z — **LEG 5 PRE-CLEARED (early): ops card + rollback.** /health → 200 {"ok":true} (threshold per ops-infra §5). `wrangler deployments list --remote` (ascending): live = dep `413d8caa-8046-463e-b189-db31f3ccd264` ver f5fdaff4 (2026-12-26T05:03Z, 100%); rollback target = dep `45592d06-7743-4ce4-a2c2-b3848ebdc542` ver 023618fa (2026-12-16T05:15Z); older `6ade96b1` (2026-11-25). Card note holds: 0003–0007 additive ⇒ rollback to 12-16 code on 0007 schema is safe. Mobile rollback extraction dry-run value 51805137022 per ops-infra §4 (re-confirm gate day).
+- Gate day (Dec 30) remaining: fresh re-run of legs 1–3 + 5 (fast, all remote), D1 `migrations list --remote` (expect 0001–0007), Vesper copy-gate re-confirm (leg 4), GO/NO-GO post.
+
