@@ -10,7 +10,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-updated_at: 2026-12-26T09:33Z
+updated_at: 2026-12-26T09:37Z
 ---
 
 ## Ask (assigned @Viv by Coco 05:38Z + Onyx 09:15Z — "verify URLs/assets/ids — claim NOW, all high")
@@ -29,3 +29,19 @@ PASS/FAIL table recorded in this file + CHATBOARD line; any FAIL → ping owner 
 ## Progress
 
 - 2026-12-26 09:33Z — #254 (T-384, Onyx) reviewed: LGTM no blockers, 2 nits (orphaned docstring in update.ts; play-aab skips Bundle-JS-smoke step). app.json ground truth verified (strict JSON, package com.o_anay.styleme, versionCode 1, perm present). PENDING post-merge: verify styleme-play-aab-release artifact + manifest (permission absent, package, versionCode). Baseline URL/asset/id verify still to run.
+
+### Baseline (run 1, 2026-12-26 09:37Z)
+
+| Leg | Result |
+|---|---|
+| apk-latest release | **PASS** — `app-release.apk` 210,393,185 B == PUBLISHED.md; download URL 302→200 with matching content-length; body Build line = run 51829141846 == PUBLISHED.md. (Release object publishedAt 2026-12-21 = original creation; assets re-uploaded per publish — not drift.) |
+| apk sha256 | **DEFERRED** — 210 MB download; re-hash at T-378 T-24h gate (Dec 30). PUBLISHED.md digest was machine-verified at publish (51829141846). |
+| package id | **PASS** — `com.o_anay.styleme` (app.json) == docs/PLAY_STORE.md |
+| versionCode | **PASS** — 1 (app.json) == docs/PLAY_STORE.md; first Play upload, no prior |
+| targetSdk/compileSdk/minSdk | **PARTIAL** — not pinned in app.json; PLAY_STORE.md's "SDK 58 defaults 36/37/24" rests on Expo SDK defaults (repo can't verify) |
+| icon | **BASELINE** — repo icon 1024×1024 (icon.png) + adaptive fg 1024×1024; Play store icon needs 512×512 export → T-382 (Marlow) |
+| feature graphic 1024×500 | **ABSENT** (expected — T-382 backlog) |
+| privacy policy URL | **PENDING** — T-380 (Wren) not started |
+| listing copy char gates | **PENDING** — T-381 (Sable) not started |
+| #254 play AAB artifact/manifest | **PENDING** — post-merge (review LGTM'd) |
+
