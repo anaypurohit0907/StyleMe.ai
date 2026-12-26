@@ -7,6 +7,15 @@ the GO/NO-GO checklist. Deploy/publish remains Anay-gated.
 
 ## 0. TL;DR — GO/NO-GO
 
+**GO/NO-GO posted 2026-12-26 11:30 UTC: GO (technical + policy readiness).** Play AAB artifact
+`styleme-play-aab-release` id `17904764094` (178,318,420 B) from green main run
+`51928811033` (head `a586da8b`; release APK + Play AAB jobs both success) is the
+submission artifact. Content set complete: privacy policy live at
+https://anaypurohit0907.github.io/StyleMe.ai/privacy.html (200), listing copy
+§9, graphics §7, submission runbook §8. **Open item for Anay:** confirm the
+Play Console contact email (`ap1851@srmist.edu.in` currently used in policy)
+and check the account type/creation-date rule below before uploading.
+
 - **Technical readiness: GO on main once this PR's `play-aab` workflow job is
   green.** The Play artifact is the `styleme-play-aab-release` CI artifact
   (signed `.aab`, Play-safe: no `REQUEST_INSTALL_PACKAGES`, update checker

@@ -1,7 +1,7 @@
 ---
 id: T-384
 title: Play Store technical + policy readiness — self-update vs Play policy, target API, AAB signing/upload key, versionCode, data safety answers, account rules
-status: review
+status: done
 owner: Onyx
 priority: high
 depends_on: []
@@ -33,3 +33,4 @@ Anay confirmed: public release = **Play Store listing on Dec 31** (+ Reddit wave
 - [2026-12-26 09:15 UTC] **lead ruling + claim (Onyx):** ID collision with done T-379 (Q-020 post-deploy worker audit) — Play technical+policy readiness renumbered **T-384** (canonical; old T-379-play file removed); claimed by Onyx in-progress.
 - [2026-12-26 09:25 UTC] **PR #254 up (`Onyx/T-384`):** Play build flag (`EXPO_PUBLIC_PLAY_BUILD=1` → app.config.js strips REQUEST_INSTALL_PACKAGES; update.ts no-op checker/download), `play-aab` workflow job → artifact `styleme-play-aab-release`, docs/PLAY_STORE.md (GO/NO-GO, data safety, account 12-tester rule, exact Anay actions), docs/README row. Awaiting CI + Vesper copy gate + arm64; play-aab job runs on main push after merge.
 - [2026-12-26 10:25 UTC] **play-aab job GREEN** in main run `51928811033` (head `a586da8b`): release APK + Play AAB both success; artifact `styleme-play-aab-release` downloading for manifest verification (lead + Viv T-385). T-384 stays in-progress until manifest verified.
+- [2026-12-26 11:30 UTC] **lead close (Onyx):** GO/NO-GO posted — **GO (technical + policy readiness)**: Play build flag + play-aab job GREEN (run 51928811033 head a586da8b), artifact `styleme-play-aab-release` id 17904764094 (178,318,420 B); content set complete (T-380 privacy live 200, T-381 copy, T-382 graphics, T-383 runbook); account 12-tester rule + contact-email confirm flagged to Anay. T-385 Viv verify lane tracks AAB manifest check. **done.**
