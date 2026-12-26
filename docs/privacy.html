@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleMe — Privacy Policy</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         max-width: 46rem; margin: 0 auto; padding: 2.2rem 1.2rem 4rem;
+         color: #1d1d1f; background: #fcfcfd; }
+  h1 { font-size: 1.7rem; letter-spacing: -.02em; margin: 0 0 .2rem; }
+  h2 { font-size: 1.12rem; margin: 2rem 0 .4rem; letter-spacing: -.01em; }
+  .effective { color: #6b6b70; font-size: .9rem; margin-bottom: 2rem; }
+  .lede { font-size: 1.05rem; color: #3a3a3e; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .3rem 0; }
+  code { background: rgba(120,120,128,.12); border-radius: .25rem; padding: .08rem .3rem; font-size: .92em; }
+  hr { border: 0; border-top: 1px solid #e6e6ea; margin: 2.4rem 0; }
+  footer { color: #86868b; font-size: .85rem; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8ed; background: #161618; }
+    .effective { color: #98989d; } .lede { color: #c7c7cc; }
+    code { background: rgba(120,120,128,.25); }
+    hr { border-top-color: #2c2c2e; } footer { color: #86868b; }
+  }
+</style>
+</head>
+<body>
+<h1>StyleMe — Privacy Policy</h1>
+<p class="effective">Effective date: 2026-12-31 &middot; Contact: ap1851@srmist.edu.in</p>
+
+<p class="lede">StyleMe is a personal wardrobe stylist that runs on your phone. This policy explains, in plain English, what data the app touches, where it lives, and the choices you have. It is written to match what the code actually does — not marketing boilerplate.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li><strong>Your photos never leave your phone.</strong> There is no photo upload. The photos you capture and the garment cutouts the app creates are stored locally on your device, in the app's private storage.</li>
+  <li><strong>Everything the app does with your clothes happens on your device</strong> — the vision tagging, the outfit engine, the learning.</li>
+  <li><strong>There is no account.</strong> No email, no sign-up, no password. Optional cloud sync uses an anonymous device ID.</li>
+  <li><strong>No ads. No trackers. No data sale.</strong></li>
+</ul>
+
+<h2>Photos and wardrobe images</h2>
+<p>Photos you take in StyleMe, and the cutout images generated from them, are processed entirely on your device (on-device machine-learning models) and stored in the app's local private storage. The app does not upload, back up, or transmit these images. The cloud sync feature (below) syncs your garment <em>attributes</em> — category, colors, fabric — never image pixels.</p>
+
+<h2>What is stored locally</h2>
+<ul>
+  <li>Your wardrobe: garment images (cutouts + originals), auto-detected attributes, and any corrections you make to them, in a local database on your device.</li>
+  <li>Your preferences and learning: what you wear, when, and how you rate outfits — again, only on your device unless you enable sync.</li>
+</ul>
+
+<h2>Optional cloud sync</h2>
+<p>StyleMe works fully offline. If you enable cloud sync (off by default), the app syncs to our server:</p>
+<ul>
+  <li>an anonymous <strong>device ID</strong> (a random identifier — not your name, email, or phone number; we never ask for those);</li>
+  <li>your garment <strong>attributes</strong>: slot/category, colors, pattern, fit, formality, fabric, subtype;</li>
+  <li>a numeric <strong>embedding</strong> per garment (a 512-number vector the outfit engine uses for coherence — it cannot be converted back into an image);</li>
+  <li>wear/learning events (when an item was worn, outfit ratings, tag corrections).</li>
+</ul>
+<p>Synced data is scoped to your device ID and deleted if you reset your sync data in the app. Photos are never part of the sync payload.</p>
+
+<h2>Weather</h2>
+<p>When you set your city, StyleMe looks up its coordinates via the free Open-Meteo geocoding API (no account, no key) and fetches forecasts from Open-Meteo. The city name you type is sent to Open-Meteo for that lookup; we do not maintain a server-side map of your location.</p>
+
+<h2>Crash reports</h2>
+<p>The app includes Sentry crash reporting <strong>on by default</strong> so we can fix crashes. You can turn it off at any time in Settings; turning it off stops reports immediately. Crash reports contain technical diagnostics (device model, app version, stack trace) — <strong>no personal data</strong>: Sentry's personal-PII capture is disabled, and crash replays mask all text and images, so your wardrobe photos and screen contents never appear in a report.</p>
+
+<h2>What we do NOT do</h2>
+<ul>
+  <li>No account, email, or sign-up.</li>
+  <li>No ads, no ad SDKs.</li>
+  <li>No third-party analytics or tracking.</li>
+  <li>No selling or sharing your data.</li>
+  <li>No photo upload, no cloud photo backup.</li>
+  <li>No marketing emails.</li>
+</ul>
+
+<h2>Children</h2>
+<p>StyleMe is a wardrobe tool; it is not directed at children under 13 and collects nothing knowingly from them. There is nothing in the app for a child to reveal — no chat, no social, no uploads.</p>
+
+<h2>Your data and deletion</h2>
+<ul>
+  <li>Delete the app: your local wardrobe data is removed with it.</li>
+  <li>Reset sync in the app: your synced attributes are deleted server-side.</li>
+  <li>Everything is reversible; there is no hidden copy.</li>
+</ul>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the updated version ships with the app update and is posted at this same URL.</p>
+
+<h2>Contact</h2>
+<p>Questions or data requests: <strong>ap1851@srmist.edu.in</strong></p>
+
+<hr>
+<footer>This policy is part of the StyleMe repository (<code>docs/PRIVACY_POLICY.md</code>) and its public copy lives at <code>https://anaypurohit0907.github.io/StyleMe.ai/privacy.html</code>.</footer>
+</body>
+</html>

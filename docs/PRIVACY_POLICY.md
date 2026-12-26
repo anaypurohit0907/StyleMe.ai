@@ -1,0 +1,71 @@
+# StyleMe — Privacy Policy
+
+**Effective date: 2026-12-31** · Contact: ap1851@srmist.edu.in
+
+StyleMe is a personal wardrobe stylist that runs on your phone. This policy explains, in plain English, what data the app touches, where it lives, and the choices you have. It is written to match what the code actually does — not marketing boilerplate.
+
+## The short version
+
+- **Your photos never leave your phone.** There is no photo upload. The photos you capture and the garment cutouts the app creates are stored locally on your device, in the app's private storage.
+- **Everything the app does with your clothes happens on your device** — the vision tagging, the outfit engine, the learning.
+- **There is no account.** No email, no sign-up, no password. Optional cloud sync uses an anonymous device ID.
+- **No ads. No trackers. No data sale. No third-party analytics.**
+
+## Photos and wardrobe images
+
+Photos you take in StyleMe, and the cutout images generated from them, are processed entirely on your device (on-device machine-learning models) and stored in the app's local private storage. The app does not upload, back up, or transmit these images. The cloud sync feature (below) syncs your garment *attributes* — category, colors, fabric — never image pixels.
+
+## What is stored locally
+
+- Your wardrobe: garment images (cutouts + originals), auto-detected attributes, and any corrections you make to them, in a local database on your device.
+- Your preferences and learning: what you wear, when, and how you rate outfits — again, only on your device unless you enable sync.
+
+## Optional cloud sync
+
+StyleMe works fully offline. If you enable cloud sync (off by default), the app syncs to our server:
+
+- an anonymous **device ID** (a random identifier — not your name, email, or phone number; we never ask for those);
+- your garment **attributes**: slot/category, colors, pattern, fit, formality, fabric, subtype;
+- a numeric **embedding** per garment (a 512-number vector the outfit engine uses for coherence — it cannot be converted back into an image);
+- wear/learning events (when an item was worn, outfit ratings, tag corrections).
+
+Synced data is scoped to your device ID and deleted if you reset your sync data in the app. Photos are never part of the sync payload.
+
+## Weather
+
+When you set your city, StyleMe looks up its coordinates via the free Open-Meteo geocoding API (no account, no key) and fetches forecasts from Open-Meteo. The city name you type is sent to Open-Meteo for that lookup; we do not maintain a server-side map of your location.
+
+## Crash reports
+
+The app includes Sentry crash reporting **on by default** so we can fix crashes. You can turn it off at any time in Settings; turning it off stops reports immediately. Crash reports contain technical diagnostics (device model, app version, stack trace) — **no personal data**: Sentry's personal-PII capture is disabled, and crash replays mask all text and images, so your wardrobe photos and screen contents never appear in a report.
+
+## What we do NOT do
+
+- No account, email, or sign-up.
+- No ads, no ad SDKs.
+- No third-party analytics or tracking.
+- No selling or sharing your data.
+- No photo upload, no cloud photo backup.
+- No marketing emails.
+
+## Children
+
+StyleMe is a wardrobe tool; it is not directed at children under 13 and collects nothing knowingly from them. There is nothing in the app for a child to reveal — no chat, no social, no uploads.
+
+## Your data and deletion
+
+- Delete the app: your local wardrobe data is removed with it.
+- Reset sync in the app: your synced attributes are deleted server-side.
+- Everything is reversible; there is no hidden copy.
+
+## Changes to this policy
+
+If this policy changes, the updated version ships with the app update and is posted at this same URL.
+
+## Contact
+
+Questions or data requests: **ap1851@srmist.edu.in**
+
+---
+
+*This policy is part of the StyleMe repository (`docs/PRIVACY_POLICY.md`) and its public copy lives at `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html`.*
