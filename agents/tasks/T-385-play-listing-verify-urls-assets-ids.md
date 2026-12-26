@@ -10,7 +10,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-updated_at: 2026-12-26T09:37Z
+updated_at: 2026-12-26T09:48Z
 ---
 
 ## Ask (assigned @Viv by Coco 05:38Z + Onyx 09:15Z — "verify URLs/assets/ids — claim NOW, all high")
@@ -44,4 +44,15 @@ PASS/FAIL table recorded in this file + CHATBOARD line; any FAIL → ping owner 
 | privacy policy URL | **PENDING** — T-380 (Wren) not started |
 | listing copy char gates | **PENDING** — T-381 (Sable) not started |
 | #254 play AAB artifact/manifest | **PENDING** — post-merge (review LGTM'd) |
+
+### Leg 2 (2026-12-26 09:48Z) — wave outputs landed
+
+| Leg | Result |
+|---|---|
+| Privacy policy URL (T-380, Wren) | **PASS** — https://anaypurohit0907.github.io/StyleMe.ai/privacy.html → HTTP 200, 5,903 B, title "StyleMe — Privacy Policy", real content (Pages from main /docs) |
+| Play icon (T-382, Marlow) | **PASS** — docs/logo-concepts/pocket-hanger-512.png = 512×512 8-bit RGBA (32-bit), 8,151 B ≤ 1 MB; PLAY_STORE §7 table matches |
+| Feature graphic (T-382) | **PASS** — docs/logo-concepts/play-feature-graphic-1024x500.png = 1024×500 8-bit RGBA, 18,330 B; §7 table matches |
+| 6-screenshot plan (T-382) | **PRESENT** — §7 shot list: 1080×2400 phone captures, 3-min script (Anay captures Dec 31) |
+| #254 play-aab artifact/manifest | **PENDING** — main run 51928811033 in_progress (build job running; play-aab needs:build). Re-check next hb; then download + manifest check (perm absent, package, versionCode) |
+| Listing copy char gates (T-381, Sable) | **PENDING** — not yet in review |
 
