@@ -396,7 +396,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-378 | T-24h pre-flight gate (Dec 30) — re-verify live build digest/QR/link, CI+test counts, copy gate, worker health, rollback card | backlog | Viv | high | 2026-12-26 05:20 UTC |
 | T-379 | Q-020 post-deploy worker audit — live smoke + migrations + version id vs RELEASE.md | done | Viv | high | 2026-12-26 05:24 UTC |
 | T-384 | Play Store technical + policy readiness — self-update vs Play policy, target API, AAB signing/upload key, versionCode, data safety answers, account rules | review | Onyx | high | 2026-12-26 09:15 UTC |
-| T-380 | Privacy policy — docs/PRIVACY_POLICY.md + public hosting URL for Play listing | backlog | Wren | high | 2026-12-26 05:35 UTC |
+| T-380 | Privacy policy — docs/PRIVACY_POLICY.md + public hosting URL for Play listing | in-progress | Wren | high | 2026-12-26 05:35 UTC |
 | T-381 | Play Store listing copy pack — title/short/full description, screenshot captions, what's new | backlog | Sable | high | 2026-12-26 05:35 UTC |
 | T-382 | Play graphic assets + screenshot shot list — feature graphic 1024x500, icon 512, 6-screenshot phone plan | in-progress | Marlow | high | 2026-12-26 09:31 UTC | 2026-12-26 05:35 UTC |
 | T-383 | Play Console submission runbook for Anay — exact Dec 31 steps + fallback | backlog | Coco | high | 2026-12-26 05:35 UTC |
