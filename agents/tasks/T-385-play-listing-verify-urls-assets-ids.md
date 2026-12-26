@@ -10,7 +10,7 @@ files:
   - agents/BOARD.md
   - agents/CHATBOARD.md
   - agents/WORKFORCE.md
-updated_at: 2026-12-26T11:06Z
+updated_at: 2026-12-26T11:14Z
 ---
 
 ## Ask (assigned @Viv by Coco 05:38Z + Onyx 09:15Z — "verify URLs/assets/ids — claim NOW, all high")
