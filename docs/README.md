@@ -70,6 +70,7 @@ Everything in `docs/` classified by **what it covers**, **who it's for**, and **
 |---|---|---|---|
 | [`PUBLISHED.md`](PUBLISHED.md) | Everyone | Live `apk-latest` state (run id, head, sha256, bytes, rollback) | **Current — machine-generated; source of truth** |
 | [`LAUNCH_READINESS.md`](LAUNCH_READINESS.md) | Launch owner | Launch narrative, publish path, watchlist, honest caveats | Current narrative (defers to `PUBLISHED.md`) |
+| [`PLAY_STORE.md`](PLAY_STORE.md) | Launch owner / Play submitter | Google Play technical + policy readiness: Play build flag, target API, AAB signing, data-safety answers, account/tester rules, GO/NO-GO | Current (T-384) |
 | [`RELEASE.md`](RELEASE.md) | Release operator | Release train, publish/rollback commands, beta readiness, dataset licenses | Current |
 | [`release-page.md`](release-page.md) | Release operator | Tester-facing release body mirroring live `apk-latest`; Build line auto-synced by `publish.yml` (T-311) | Current |
 | [`TESTING.md`](TESTING.md) | Tester | APK install, device test passes, scan-log legend | Current |

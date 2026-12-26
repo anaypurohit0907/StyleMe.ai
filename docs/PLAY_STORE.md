@@ -1,0 +1,169 @@
+# Google Play Store readiness — technical + policy (T-384)
+
+Anay decision 2026-12-26: **public release = Play Store listing on Dec 31**
+(plus the Reddit wave from his 10k-karma account and the existing `apk-latest`
+sideload channel). This file is the technical + policy readiness record and
+the GO/NO-GO checklist. Deploy/publish remains Anay-gated.
+
+## 0. TL;DR — GO/NO-GO
+
+- **Technical readiness: GO on main once this PR's `play-aab` workflow job is
+  green.** The Play artifact is the `styleme-play-aab-release` CI artifact
+  (signed `.aab`, Play-safe: no `REQUEST_INSTALL_PACKAGES`, update checker
+  disabled). **Do NOT upload the sideload AAB/APK from `apk-latest`.**
+- **Policy/technical blockers: none in the app.** The one schedule risk is
+  **Google's account rule** (below): a personal Play Console account created
+  after 2023-11-13 must run a closed test with 12 testers opted in for 14
+  continuous days before it can apply for production. **Anay must check his
+  Play Console account type/creation date** — if it applies, production on
+  Dec 31 is not possible; the Dec 31 launch then runs on `apk-latest` +
+  Reddit and the Play listing follows after the closed test.
+- **Submission ≠ live.** New-app review commonly takes 1–3+ days (sometimes
+  longer). Submitting on Dec 31 may not be live on Dec 31; the guaranteed
+  Dec 31 channel remains `apk-latest` + Reddit.
+- Required before submission: **privacy policy public URL** (T-380), listing
+  copy (T-381), graphics/screenshots (T-382), and the submission runbook
+  (T-383).
+
+## 1. Self-update conflict with Play policy — RESOLVED in code
+
+**Problem:** the sideload build has `android.permission.REQUEST_INSTALL_PACKAGES`
+and an in-app updater (`apps/mobile/src/lib/update.ts`) that downloads the next
+APK from GitHub `apk-latest` and hands it to Android's package installer. Play
+policy forbids apps from updating themselves outside Play and restricts
+`REQUEST_INSTALL_PACKAGES`; an AAB carrying this would be a policy rejection
+risk.
+
+**Solution (this PR): one build flag, two build variants.**
+
+| Variant | Trigger | Permission | Update checker |
+|---|---|---|---|
+| Sideload / GitHub `apk-latest` (unchanged) | default build | `CAMERA` + `REQUEST_INSTALL_PACKAGES` | T-284 GitHub APK checker ON |
+| **Play AAB** | `EXPO_PUBLIC_PLAY_BUILD=1` | `CAMERA` only | disabled (no check, no preview, no download/install) |
+
+- `apps/mobile/app.config.js` loads `app.json` and, when
+  `EXPO_PUBLIC_PLAY_BUILD=1`, strips `android.permission.REQUEST_INSTALL_PACKAGES`
+  from `expo.android.permissions` at prebuild time.
+- `apps/mobile/src/lib/update.ts` exports `isPlayBuild()`; `checkForUpdate`,
+  `initUpdateCheck`, `previewUpdate`, and `downloadAndInstall` are no-ops in a
+  Play build. The GitHub release API is never called; no installer intent is
+  ever fired.
+- `.github/workflows/android.yml` adds job **`play-aab`** (`needs: build`,
+  skipped on PRs): runs `expo prebuild` + `bundleRelease` with
+  `EXPO_PUBLIC_PLAY_BUILD=1` and uploads artifact **`styleme-play-aab-release`**.
+  The existing `build` job still produces the sideload APK/AAB for
+  `apk-latest` and is unchanged.
+
+**Verification after merge:** `play-aab` job green on the main push run; download
+the `styleme-play-aab-release` artifact; confirm the Play AAB manifest has no
+`REQUEST_INSTALL_PACKAGES` (e.g. `bundletool dump manifest --aab ...` or
+`aapt2 dump permissions` on generated APKs) and that the bundled JS contains no
+GitHub release fetch path for update. Sideload `apk-latest` behavior unchanged.
+
+## 2. Technical readiness
+
+| Item | Value / status | Notes |
+|---|---|---|
+| Package name | `com.o_anay.styleme` | permanent; matches `app.json` |
+| Version name | `0.1.0` | `app.json` |
+| Version code | `1` | valid for first upload; **increment for every later Play upload** |
+| targetSdk | **36 (Android 16)** | Expo SDK 58 default (`expo-modules-autolinking` defaults: compileSdk 37, targetSdk 36, minSdk 24). **Google Play requires API 36 for new apps since 2026-08-31** — satisfied |
+| compileSdk | 37 | Expo SDK 58 default |
+| minSdk | 24 (Android 7.0) | Expo SDK 58 default |
+| ABI | arm64-v8a | `-PreactNativeArchitectures=arm64-v8a`; Play accepts arm64 (64-bit required) |
+| Format | Android App Bundle (`.aab`) | `styleme-play-aab-release` artifact; signed |
+| Signing | CI release keystore from GitHub secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) via `apps/mobile/scripts/configure-signing.py` | Enroll in **Play App Signing** at first upload (default); the CI key becomes the upload key — keep the keystore + passwords safe; losing it requires a Play upload-key reset |
+| Permissions | `CAMERA` in `app.json`; Play build strips `REQUEST_INSTALL_PACKAGES` | microphone explicitly off (`recordAudioAndroid: false`); no location/storage permission declared; verify the final merged manifest after prebuild (library plugins may merge their own permissions) |
+| Package/version mismatch | None | Sideload APK and Play AAB share package `com.o_anay.styleme`; installs from Play cannot coexist as a separate app with sideload builds (same package — testers moving from sideload to Play should uninstall the sideload APK first) |
+| Native/JS build identity | `EXPO_PUBLIC_BUILD_RUN_ID` / `EXPO_PUBLIC_BUILD_SHA` set in CI | Play build carries the same build stamps; update banner stays off |
+
+## 3. Data safety questionnaire — answers grounded in code
+
+Cross-checked against `apps/mobile/src` (local DB, sync queue, Sentry, weather
+lookup) and the worker (`apps/worker/src`). **Photos never leave the phone**
+(R2 disabled by design; worker stores attributes/embeddings/masks, never photo
+pixels).
+
+| Play Data safety item | Answer | Evidence / notes |
+|---|---|---|
+| **Photos or videos** | **Not collected / not shared** | Camera/gallery images are processed on-device (u2netp cutout + ONNX probes); cutouts/photos live in app-private storage; `/v1/photos` is R2-disabled 503; `photo_ref` is local |
+| **Health & fitness** | Not collected | none |
+| **Financial info / Purchases** | Not collected | app is free; no purchases/ads/affiliate |
+| **Location (approximate/precise)** | **Not collected** | User types a city (or coordinates) for weather; sent to Open-Meteo geocoding/forecast API for the lookup, not stored by StyleMe. No device GPS permission |
+| **Personal info (name/email/phone/address)** | Not collected | No account/login; device-scoped random id only |
+| **Device or other IDs** | **Collected** — app functionality (auth/tenant isolation) | Random per-install id generated locally (`newDeviceId` → `meta.deviceId`), doubles as worker user id; no advertising id, no cross-app tracking; encrypted in transit (HTTPS); not shared with third parties; not used for ads |
+| **App activity / Other user content** | **Collected** — app functionality + personalization | Wardrobe attributes (category/colors/formality/fabric/embeddings), preferences, onboarding vibe/wardrobe-size, learn events (suggested/picked outfit ids + context), laundry/wear events, mask-correction data (binary masks only, no photo pixels). Synced best-effort to the StyleMe worker D1 (HTTPS, tenant-scoped); never sold/shared; app works offline without sync |
+| **Crash logs / Diagnostics** | **Collected** — app functionality / diagnostics; **user can turn off in Settings** | Sentry (`@sentry/react-native`), default ON, explicit toggle in Settings (`crashReports` meta `"off"` → `Sentry.close()`); `sendDefaultPii: false`, replay masks all text+images, 10% traces sample. No analytics SDK |
+| **Data shared with third parties** | **No data sold/shared for advertising**; service providers: Sentry (crash diagnostics, EU region DSN), Open-Meteo (weather city lookup), Cloudflare (worker/D1 hosting) | Disclose Sentry + Open-Meteo in the privacy policy (T-380). No ads, no trackers, no data brokers |
+| **Data encrypted in transit** | Yes | HTTPS for worker, GitHub, Open-Meteo, Sentry |
+| **Data deletion request** | No account; user can reset learned taste (prefs reset) / clear app data; privacy policy must give a deletion/contact path | Server rows are keyed by pseudonymous device id; provide contact email in privacy policy for deletion requests |
+| **Ads / tracking** | **No ads, no tracking** | No ad SDK, no analytics SDK, no IDFA/GAID |
+| **Children / target audience** | **Not designed for children** — target 18+ (or 13+ at minimum; confirm in Play Console) | no child-directed features |
+| **App access** | **All functionality available without login** | no account wall; no credentials needed for review |
+| **News / financial / health apps** | No | none of the special declarations apply |
+| **Content rating** | Questionnaire: no violence, sexual content, profanity, drugs, gambling, UGC sharing/social | photos are private on-device; no public content sharing → likely Everyone / PEGI 3 or Teen; complete IARC questionnaire in Console |
+| **Contact email** | Anay's Play Console developer email | shown on listing |
+
+**Privacy policy URL:** required by Play; owned by T-380 (public hosted
+`docs/PRIVACY_POLICY.md`). Paste the final URL in Play Console → App content →
+Privacy policy.
+
+## 4. Account rules + timeline (CRITICAL — Anay must verify)
+
+Google Play **App testing requirements for new personal developer accounts**
+(Play Console Help 14151465, checked 2026-12-26):
+
+- **Personal** developer accounts **created after 2023-11-13** must run a
+  **closed test** with **at least 12 testers opted in continuously for at least
+  14 days** before they can **apply for production access** (Production and
+  Pre-registration stay locked until then). Testers must be opted in at the
+  moment of applying; anyone who opts out and back in restarts their 14-day
+  count. After applying, Google reviews the production-access application
+  (usually **7 days or less**, occasionally longer).
+- **Organization** accounts and **personal accounts created on/before
+  2023-11-13** are **not** subject to the 12-tester/14-day rule.
+- New personal accounts also need identity verification and device verification
+  via the Play Console mobile app before publishing.
+
+**Exact path / timeline:**
+
+1. **Anay checks Play Console → account type + creation date** (and whether the
+   account is personal vs organization).
+2. **If exempt** (org or personal created ≤ 2023-11-13): upload the Play AAB to
+   a production release on Dec 31 → complete App content forms → submit for
+   review. Review commonly 1–3+ days; may go live after Dec 31. Dec 31 launch
+   proceeds on `apk-latest` + Reddit regardless.
+3. **If covered by the rule** (personal created after 2023-11-13): production
+   access cannot be granted by Dec 31. Path: upload the Play AAB to a **closed
+   testing** track now (testers install via opt-in link; internal testing does
+   **not** count) → recruit **12 testers** and keep them opted in for **14
+   continuous days** → apply for production access → wait for Google review →
+   production listing live after that. **Dec 31 launch runs on `apk-latest` +
+   Reddit**, with Play listing announced when production opens. Do not promise
+   Play availability on Dec 31 if this applies.
+
+## 5. Exact Anay actions (Play Console)
+
+1. Confirm account type/creation date + identity/device verification (§4).
+2. Create the app in Play Console: name `StyleMe`, default language English,
+   app = free, package `com.o_anay.styleme`.
+3. Upload **`styleme-play-aab-release`** artifact from the latest green
+   `Android APK` workflow run (`play-aab` job) to the appropriate track
+   (production if exempt; closed testing if covered by the 12-tester rule).
+   Confirm Play App Signing enrollment with the CI upload key.
+4. App content forms: Privacy policy URL (T-380), Ads = No, App access = all
+   functionality without login, Content rating questionnaire (no to all
+   content categories), Target audience (18+ / not children), Data safety
+   answers from §3, News/Financial/Health = No.
+5. Store listing: copy from T-381, graphics/screenshots from T-382, runbook
+   from T-383.
+6. Submit for review; record submission date + track; monitor email/Play
+   Console for review result. Keep `apk-latest` + Reddit as the Dec 31 channel.
+
+## 6. Fallback
+
+If the Play listing is blocked (account rule, review delay, missing privacy
+policy URL, or any policy rejection), the public Dec 31 launch still proceeds
+on **`apk-latest` (wave-12 `d55556bb`, verified)** + the **Reddit wave** +
+friends-first install link; Play submission can be completed afterward without
+blocking the launch. No app code changes are needed for the fallback.
