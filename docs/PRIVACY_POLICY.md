@@ -8,7 +8,7 @@ StyleMe is a personal wardrobe stylist that runs on your phone. This policy expl
 
 - **Your photos never leave your phone.** There is no photo upload. The photos you capture and the garment cutouts the app creates are stored locally on your device, in the app's private storage.
 - **Everything the app does with your clothes happens on your device** — the vision tagging, the outfit engine, the learning.
-- **There is no account.** No email, no sign-up, no password. Optional cloud sync uses an anonymous device ID.
+- **There is no account.** No email, no sign-up, no password. Cloud sync uses an anonymous device ID.
 - **No ads. No trackers. No data sale. No third-party analytics.**
 
 ## Photos and wardrobe images
@@ -18,18 +18,20 @@ Photos you take in StyleMe, and the cutout images generated from them, are proce
 ## What is stored locally
 
 - Your wardrobe: garment images (cutouts + originals), auto-detected attributes, and any corrections you make to them, in a local database on your device.
-- Your preferences and learning: what you wear, when, and how you rate outfits — again, only on your device unless you enable sync.
+- Your preferences and learning: what you wear, when, and how you rate outfits — stored on your device (and synced as described below).
 
-## Optional cloud sync
+## Cloud sync
 
-StyleMe works fully offline. If you enable cloud sync (off by default), the app syncs to our server:
+StyleMe's outfit engine runs on your device, and the app syncs to our server automatically (on by default) — attributes and embeddings only; photos are never part of the sync payload. What syncs:
 
 - an anonymous **device ID** (a random identifier — not your name, email, or phone number; we never ask for those);
 - your garment **attributes**: slot/category, colors, pattern, fit, formality, fabric, subtype;
 - a numeric **embedding** per garment (a 512-number vector the outfit engine uses for coherence — it cannot be converted back into an image);
 - wear/learning events (when an item was worn, outfit ratings, tag corrections).
 
-Synced data is scoped to your device ID and deleted if you reset your sync data in the app. Photos are never part of the sync payload.
+Synced data is scoped to your device ID. Photos are never part of the sync payload.
+
+**Reset what I've learned** (in the app) clears your learned preferences server-side — garment attributes stay. **To delete your synced data**, contact the address below and we will remove it.
 
 ## Weather
 
@@ -55,8 +57,9 @@ StyleMe is a wardrobe tool; it is not directed at children under 13 and collects
 ## Your data and deletion
 
 - Delete the app: your local wardrobe data is removed with it.
-- Reset sync in the app: your synced attributes are deleted server-side.
-- Everything is reversible; there is no hidden copy.
+- "Reset what I've learned" (in the app): clears your learned preferences, locally and server-side. Garment attributes stay.
+- To delete your synced data: contact the address below and we will remove it.
+- There is no hidden copy beyond what this section describes.
 
 ## Changes to this policy
 
