@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T09:54Z
-updated_at: 2026-12-26T09:54Z
+updated_at: 2026-12-26T09:58Z
+updated_at: 2026-12-26T09:58Z
 ---
 
 ## Goal
@@ -1283,3 +1283,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 09:32 UTC] QA work cycle: #254 CI green (play-aab SKIPPED on PRs by design); Wren drafting privacy policy; awaiting T-380/381 PRs for gate.
 - [2026-12-26 09:47 UTC] Substantive gate cycle: T-380 PRIVACY POLICY copy gate BLOCK — 3 factual errors vs shipped code (sync is on-by-default not optional/off; no reset-sync control; prefs/reset clears learning only not garment attrs). Live privacy.html is 200 → must fix before Play submission. Detailed replacement wording posted; contact email pending Anay confirm.
 - [2026-12-26 09:54 UTC] QA work cycle: teammate rebase left CHATBOARD mid-conflict — finished it union-style (my T-380 BLOCK line deduped + stamped 09:50 UTC), rebased clean; privacy policy still unfixed (3 errors stand, Onyx also flagged).
+- [2026-12-26 09:58 UTC] QA work cycle: T-380 privacy fix not yet in (off-by-default still present); 0 open PRs; Onyx block concurs; awaiting Wren correction then re-gate.
