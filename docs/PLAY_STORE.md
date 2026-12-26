@@ -377,7 +377,7 @@ StyleMe — Wardrobe Outfits
 Outfits from your own clothes. On-device, private, no account.
 ```
 
-### 9.3 Full description (limit 4000; 2368 chars)
+### 9.3 Full description (limit 4000; 2432 chars)
 
 ```
 Most styling apps sell you a trend, or ask you to shop. StyleMe starts with what you already own.
@@ -387,7 +387,7 @@ I'm bad at styling. Every "outfit inspiration" thing online is just trends tryin
 WHAT IT DOES
 • Add your clothes with the camera or from your gallery. The app cuts out each garment and tags it on your device — category, color, formality, fabric.
 • Pick an occasion and the app reads the weather for your city.
-• Today shows three outfit picks from your wardrobe. Tap one to see why: color harmony, formality match, fabric weight for the weather, and what works together.
+• Today shows up to three outfit picks from your wardrobe (a small wardrobe may get one). Tap one to see why: color harmony, formality match, fabric weight for the weather, and what works together.
 • Mark pieces in the wash and they drop out of picks until they're back.
 • Every pick is honest. If your wardrobe has no great answer for a rainy funeral, StyleMe shows the least-bad option and says so.
 
@@ -396,7 +396,7 @@ YOUR PHOTOS STAY ON YOUR PHONE
 • No account, no email, no password.
 • No ads. No trackers. No third-party analytics. We don't sell or share your data.
 • The vision tagging and outfit engine run on your phone, offline.
-• Anonymous sync: the app syncs an anonymous device ID plus garment attributes and embeddings to our server automatically (on by default); photos are never part of it. Crash reports (Sentry) are on by default to help fix bugs and can be turned off in Settings. Weather lookup sends your typed city to Open-Meteo. Full policy: https://anaypurohit0907.github.io/StyleMe.ai/privacy.html
+• Anonymous sync: the app syncs an anonymous device ID plus garment attributes and embeddings, and wear/learning events, to our server automatically (on by default); photos are never part of it. Crash reports (Sentry) are on by default to help fix bugs and can be turned off in Settings. Weather lookup sends your typed city to Open-Meteo. Full policy: https://anaypurohit0907.github.io/StyleMe.ai/privacy.html
 
 WHY IT'S DIFFERENT
 • Your clothes, your rules — no trend feed, no shopping links, no affiliate deals.
@@ -416,7 +416,7 @@ StyleMe is a wardrobe tool for Android. Your clothes, your rules.
 
 | # | Screen | Caption |
 |---|---|---|
-| 1 | Today picks | Today's picks — three outfits from your own wardrobe. |
+| 1 | Today picks | Today's picks — outfit ideas from your own wardrobe. |
 | 2 | Why panel | See the why — color, formality, fabric and weather, explained. |
 | 3 | Capture / review card | Snap a garment — tagged on your phone, never uploaded. |
 | 4 | Adjust cutout | Fix the cutout — adjust the mask when the first cut isn't right. |
