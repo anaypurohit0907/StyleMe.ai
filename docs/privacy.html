@@ -37,28 +37,29 @@
 <ul>
   <li><strong>Your photos never leave your phone.</strong> There is no photo upload. The photos you capture and the garment cutouts the app creates are stored locally on your device, in the app's private storage.</li>
   <li><strong>Everything the app does with your clothes happens on your device</strong> — the vision tagging, the outfit engine, the learning.</li>
-  <li><strong>There is no account.</strong> No email, no sign-up, no password. Optional cloud sync uses an anonymous device ID.</li>
+  <li><strong>There is no account.</strong> No email, no sign-up, no password. Cloud sync uses an anonymous device ID.</li>
   <li><strong>No ads. No trackers. No data sale.</strong></li>
 </ul>
 
 <h2>Photos and wardrobe images</h2>
-<p>Photos you take in StyleMe, and the cutout images generated from them, are processed entirely on your device (on-device machine-learning models) and stored in the app's local private storage. The app does not upload, back up, or transmit these images. The cloud sync feature (below) syncs your garment <em>attributes</em> — category, colors, fabric — never image pixels.</p>
+<p>Photos you take in StyleMe, and the cutout images generated from them, are processed entirely on your device (on-device machine-learning models) and stored in the app's local private storage. The app does not upload, back up, or transmit these images. Cloud sync (below) syncs your garment <em>attributes</em> — category, colors, fabric — never image pixels.</p>
 
 <h2>What is stored locally</h2>
 <ul>
   <li>Your wardrobe: garment images (cutouts + originals), auto-detected attributes, and any corrections you make to them, in a local database on your device.</li>
-  <li>Your preferences and learning: what you wear, when, and how you rate outfits — again, only on your device unless you enable sync.</li>
+  <li>Your preferences and learning: what you wear, when, and how you rate outfits — stored on your device (and synced as described below).</li>
 </ul>
 
-<h2>Optional cloud sync</h2>
-<p>StyleMe works fully offline. If you enable cloud sync (off by default), the app syncs to our server:</p>
+<h2>Cloud sync</h2>
+<p>StyleMe's outfit engine runs on your device, and the app syncs to our server automatically (on by default) so your wardrobe follows a device replacement and so crash-safe backups exist. What syncs:</p>
 <ul>
   <li>an anonymous <strong>device ID</strong> (a random identifier — not your name, email, or phone number; we never ask for those);</li>
   <li>your garment <strong>attributes</strong>: slot/category, colors, pattern, fit, formality, fabric, subtype;</li>
   <li>a numeric <strong>embedding</strong> per garment (a 512-number vector the outfit engine uses for coherence — it cannot be converted back into an image);</li>
   <li>wear/learning events (when an item was worn, outfit ratings, tag corrections).</li>
 </ul>
-<p>Synced data is scoped to your device ID and deleted if you reset your sync data in the app. Photos are never part of the sync payload.</p>
+<p>Synced data is scoped to your device ID. Photos are never part of the sync payload.</p>
+<p><strong>Reset what I've learned</strong> (in the app) clears your learned preferences server-side — garment attributes stay. <strong>To delete your synced data</strong>, contact the address below and we will remove it.</p>
 
 <h2>Weather</h2>
 <p>When you set your city, StyleMe looks up its coordinates via the free Open-Meteo geocoding API (no account, no key) and fetches forecasts from Open-Meteo. The city name you type is sent to Open-Meteo for that lookup; we do not maintain a server-side map of your location.</p>
@@ -82,8 +83,9 @@
 <h2>Your data and deletion</h2>
 <ul>
   <li>Delete the app: your local wardrobe data is removed with it.</li>
-  <li>Reset sync in the app: your synced attributes are deleted server-side.</li>
-  <li>Everything is reversible; there is no hidden copy.</li>
+  <li>"Reset what I've learned" (in the app): clears your learned preferences, locally and server-side. Garment attributes stay.</li>
+  <li>To delete your synced data: contact the address below and we will remove it.</li>
+  <li>There is no hidden copy beyond what this section describes.</li>
 </ul>
 
 <h2>Changes to this policy</h2>
