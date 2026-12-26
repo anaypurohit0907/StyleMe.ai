@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T10:23Z
-updated_at: 2026-12-26T10:23Z
+updated_at: 2026-12-26T10:33Z
+updated_at: 2026-12-26T10:33Z
 ---
 
 ## Goal
@@ -1289,3 +1289,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 10:15 UTC] QA work cycle: #257 still awaiting Wren's one-line edit (2 occurrences); Onyx confirmed fix; T-381 copy in progress (Rei); await PRs.
 - [2026-12-26 10:18 UTC] QA work cycle: #257 branch still at 2cdfb883 (no edit yet; Onyx pinged Wren); T-381 in progress; 1 open PR.
 - [2026-12-26 10:23 UTC] Substantive gate cycle: #257 re-gate APPROVE — privacy policy now truthful in both files; merge-ready.
+- [2026-12-26 10:33 UTC] Substantive cycle: #257 merged; live privacy.html re-verified 200 with corrected wording (sync on-by-default, attrs+embeddings only, deletion via contact; no false backup claim).
