@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2026-12-26T05:20Z
+updated_at: 2026-12-26T11:35Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -25,3 +25,5 @@ Run the T-24h final gate on Dec 30 (or Anay's chosen launch eve):
 ## Gates
 
 GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
+
+- 2026-12-26 11:35Z — prep (early, in-lane): live apk-latest full download + sha256 started in background (210,393,185 B expected per PUBLISHED.md; release CDN, not the throttled Actions blob). Remaining T-378 legs (CI green/test counts, worker health 0001-0007, copy gate, rollback card) re-run fresh on Dec 30 gate day.
