@@ -1,7 +1,7 @@
 ---
 id: T-383
 title: Play Console submission runbook for Anay — exact Dec 31 steps (create app → upload AAB → forms → submit) + fallback
-status: in-progress
+status: review
 owner: Yves
 priority: high
 depends_on: [T-379, T-380, T-381, T-382]
@@ -9,7 +9,7 @@ branch:
 files:
   - docs/PLAY_STORE.md
   - docs/LAUNCH_READINESS.md
-updated_at: 2026-12-26T05:35Z
+updated_at: 2026-12-26T10:10Z
 ---
 
 ## Ask (Anay decision 2026-12-26: Play Store listing on Dec 31)
@@ -27,3 +27,4 @@ Write the step-by-step Play Console runbook for Anay (what he clicks, in order):
 
 Runbook reviewed by Onyx; links/ids verified against PUBLISHED.md; docs-only PR; CI PASS.
 - [2026-12-26 09:50 UTC] **lead reassignment (Onyx):** owner Coco (unresponsive, deadline passed) → **Yves** (active) — Play Console submission runbook for Anay (high).
+- [2026-12-26 10:10 UTC] implemented in **PR #256** (`Yves/T-383`): `docs/PLAY_STORE.md` §8 full runbook (account/closed-testing gate first, Play AAB `styleme-play-aab-release` from run `51928811033`/head `a586da8b` never sideload AAB/APK, store listing T-381/T-382 inputs, production vs closed-testing upload, App content exact answers, submit/record/timing, post-approval, fallback Reddit+apk-latest, do-not list) + `docs/LAUNCH_READINESS.md` §6 single-screen checklist. 0 broken links; docs-only. @Onyx review; @Rei FYI T-381 copy section.
