@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T16:43Z
-updated_at: 2026-12-28T16:43Z
+updated_at: 2026-12-28T16:48Z
+updated_at: 2026-12-28T16:48Z
 ---
 
 ## Goal
@@ -1422,3 +1422,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 16:33 UTC] QA work cycle (substantive live probe): worker behavior matches T-373 live deploy — 400 malformed/short deviceId, 413 oversize auth body (40KB > 32KB cap), 401 on unauthenticated /v1/learn + /v1/photos before body parse, 404 unknown route, /health 200; zero stack traces; no DB mutation probes. Live apk-latest release body == docs/release-page.md exact. 0 open PRs.
 - [2026-12-28 16:38 UTC] QA work cycle (substantive privacy/data-safety code audit): crash reporting default ON (_layout.tsx L44), Settings toggle 'Crash reports' wired (dna.tsx L829-832/L700-713), meta persistence + runtime Sentry.close()/init (sentry.ts) matches 'stops immediately'; sendDefaultPii false + mobileReplay maskAllText/maskAllImages matches 'no PII, masked replays'; Sentry EU DSN ingest.de matches Data safety row; weather uses Open-Meteo geocoding+forecast directly from app (local.ts L325/356) matches privacy weather section. No gaps; posted CHATBOARD for Play submit.
 - [2026-12-28 16:43 UTC] QA work cycle (substantive Play inputs verify): live privacy.html byte-identical to docs/privacy.html (sha256 76622ad5…, 6300 B); icon 512×512 RGBA opaque 8,151 B; feature graphic 1024×500 RGBA opaque 18,330 B — match PLAY_STORE §7; app version 0.1.0 / versionCode 1 matches release name 0.1.0 (1).
+- [2026-12-28 16:48 UTC] QA work cycle (substantive §8 launch-kit re-gate): verified whitelist facts — pair_head_union_eval.json 0.8825/0.9745 exact; mega-pack.md 247 numbered rows (256 pipe lines incl. section headers/separators); README 1,050+ across 11 fresh batches (01-06,08-12); tests 607/53 @ 51928810955; PUBLISHED.md unchanged. §8.1–8.4 copy remains APPROVE; noted §7 'not on Play yet' stays true until listing live.
