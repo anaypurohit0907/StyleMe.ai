@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T19:18Z
-updated_at: 2026-12-28T19:18Z
+updated_at: 2026-12-28T19:20Z
+updated_at: 2026-12-28T19:20Z
 ---
 
 ## Goal
@@ -1447,3 +1447,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 19:08 UTC] QA work cycle (substantive T-378 leg 3/5 fresh re-verify via wrangler): d1 migrations list --remote = no migrations to apply (0001-0007 applied); deployments status = live 413d8caa/f5fdaff4 @ 12-26T05:03Z 100%, rollback 45592d06/023618fa @ 12-16T05:15Z; matches docs.
 - [2026-12-28 19:13 UTC] QA work cycle (substantive T-397): fixed stale §9 gate status line; extended §8.8 do-not list with sideload aab + aab-latest release asset.
 - [2026-12-28 19:18 UTC] QA work cycle (substantive T-398): fixed PLAY_STORE §0 stale conditional GO wording + aab-latest do-not-upload; open items for Anay unchanged (email confirm, account rule).
+- [2026-12-28 19:20 UTC] QA work cycle (substantive T-398): fixed PLAY_STORE §0 stale conditional GO + aab-latest do-not mention; commit moved from accidentally-checked-out Viv branch to main (6faa27d7), her branch pointer restored to 675de80d.
