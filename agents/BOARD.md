@@ -418,3 +418,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-400 | Privacy sync payload exhaustive audit — disclose garment status/timestamps/local ref + laundry events (follow-up T-399/Wren note) | done | Vesper | high | 2026-12-28 19:34 UTC |
 | T-401 | Docs precision — sync scope wording ("attributes + embeddings only") misses events + mask-edit grids in README/ARCHITECTURE/MOBILE/WORKER/LAUNCH_READINESS | done | Vesper | medium | 2026-12-28 19:43 UTC |
 | T-402 | Data-safety precision — onboarding vibe/wardrobe-size is local-only (never transmitted); learn-event context scope | done | Vesper | medium | 2026-12-28 19:59 UTC |
+| T-403 | MARKETING_PLAN reply kit — "Does it upload anything?" / "iOS?" answers stale vs anonymous-sync disclosure (no cloud) | done | Vesper | medium | 2026-12-28 20:03 UTC |

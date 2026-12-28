@@ -104,8 +104,8 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 - "How is this different from Whering/Acloset/Cladwell?" → "Those are cloud/social/capsule coaches with subscriptions or item caps; this is offline, on-device, free, and explains its reasoning from first principles — see `docs/COMPETITOR_ANALYSIS.md`. No account, photos stay on phone."
 - "Isn't this just another AI stylist?" → "No LLM, no chat stylist, no trend feed — on-device vision models (u2netp cutout, MobileNetV3 tagger) + a deterministic rules engine. It shows its work."
 - "Why no trends?" → "Trends are a brand's sponsored opinion amplified by influencers. Your wardrobe is yours — the app judges outfits on color/formality/weather/occasion, not on what's in this month."
-- "Does it upload anything?" → "No account and no photo upload; tagging + outfit engine are on-device. Weather is fetched by city (Open-Meteo); crash reports are Sentry default-on, optional off in Settings, no PII, masked replays. R2 photo backup is disabled."
-- "iOS?" → "Android first; no cloud means no web version. iOS interest noted."
+- "Does it upload anything?" → "No account and no photo upload; tagging + outfit engine are on-device. Anonymous sync is on by default (garment attributes, embeddings, wear/learning events, and small mask grids if you adjust a cutout — never photos). Weather is fetched by city (Open-Meteo); crash reports are Sentry default-on, optional off in Settings, no PII, masked replays. Photo backup is disabled."
+- "iOS?" → "Android first; the engine runs on-device, so there is no web version. iOS interest noted."
 - "I can't afford new clothes — is this for me?" → "That's literally why it exists — built for the clothes you already own."
 
 ## 4. Play Store listing (when/if published — side-load beta first)
