@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T18:09Z
-updated_at: 2026-12-28T18:09Z
+updated_at: 2026-12-28T18:13Z
+updated_at: 2026-12-28T18:13Z
 ---
 
 ## Goal
@@ -1436,3 +1436,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 17:50 UTC] QA work cycle (T-389 evidence): cached onnxruntime-android AAR arm64 .so LOAD align 0x4000 (16KB-compatible) + RN flexible page flag verified; noted cache version differs from pinned 1.23.2 so final check stays at Play Console/gate.
 - [2026-12-28 18:04 UTC] QA work cycle (substantive T-390): scanned all 38 node_modules manifests — no location/mic perms; legacy storage perms maxSdkVersion=32 from expo-file-system/expo-image, RN debug-only perms excluded release; rewrote PLAY_STORE §2 Permissions row; no code change so Play AAB 51928811033 stays valid.
 - [2026-12-28 18:09 UTC] QA work cycle (substantive signing audit): verified configure-signing.py wiring (release buildType only, fail-fast exits) and Play job env mapping (4 secrets → STYLEME_*), runs before bundleRelease; CI success confirms. No issues found.
+- [2026-12-28 18:13 UTC] QA work cycle (substantive claim check): update checker digest verification code-confirmed (SHA-256 compare against build-info, mismatch aborts before installer); contact email consistent everywhere, no placeholders; noted privacy.html plain-text email optional polish.
