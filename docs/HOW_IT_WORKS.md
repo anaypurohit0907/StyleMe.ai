@@ -21,7 +21,7 @@ Most styling apps do one of two things: they sell you a trend, or they guess fro
 ## 2. The journey, step by step
 
 ### 2.1 Install & update
-The app ships as an Android APK/AAB (arm64). Releases roll through `apk-latest` (the tester build). The in-app **update checker** polls the release feed, shows a real banner, downloads the update, and **verifies the SHA-256 digest** before installing — no silent or corrupt installs.
+The app ships as an Android APK/AAB (arm64). On the GitHub release channel, builds roll through `apk-latest` (the tester build): the in-app **update checker** polls the release feed, shows a real banner, downloads the update, and **verifies the SHA-256 digest** before installing — no silent or corrupt installs. The Play Store build updates through Play instead, with the self-updater switched off.
 
 ### 2.2 Onboarding
 First run asks three honest questions: your city (for weather), a few vibe chips (your starting taste profile), and wardrobe size. Limits are enforced; nothing is invented from your answers.

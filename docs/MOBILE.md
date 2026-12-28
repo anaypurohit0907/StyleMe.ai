@@ -140,7 +140,7 @@ The app imports `@styleme/engine` directly — raw TS source, no build step. The
 
 - **`lib/api.ts`** — thin client for the worker endpoints (`/v1/auth/device`, `/v1/wardrobe/sync`, `/v1/laundry`, `/v1/learn`, `/v1/prefs/reset`, `/v1/garments/:id/mask-edit`, dormant `/v1/recommend`, `/v1/tone`). 401 → re-mint token → retry once (T-211).
 - **Backup/restore** (`lib/backup.ts`) — JSON export/import with atomicity + meta whitelist (T-123/T-124/T-212), gap-picker gaps included (T-282).
-- **Update checker** (`components/update-banner.tsx`, T-284) — real banner from the release feed; download + **SHA-256 digest verification** before install (T-296).
+- **Update checker** (`components/update-banner.tsx`, T-284) — real banner from the release feed; download + **SHA-256 digest verification** before install (T-296). Disabled in Play builds (`EXPO_PUBLIC_PLAY_BUILD=1`, T-384): no release-feed call, no download/install intent.
 - **Release train** — `apk-latest` updates only via the manual `publish.yml` (downloads the exact verified run by `run_id`); `android.yml` builds arm64 APK/AAB as workflow artifacts on every `main` push touching `apps/mobile/**`.
 
 ## 9. Accessibility

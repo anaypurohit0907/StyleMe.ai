@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T16:20Z
-updated_at: 2026-12-28T16:20Z
+updated_at: 2026-12-28T16:25Z
+updated_at: 2026-12-28T16:25Z
 ---
 
 ## Goal
@@ -1417,3 +1417,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 16:07 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
 - [2026-12-28 16:12 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
 - [2026-12-28 16:20 UTC] QA work cycle (substantive T-378 pre-clear): Play AAB id 17904764094 API metadata matches PLAY_STORE.md (178,318,420 B, run 51928811033, head a586da8b, both jobs success, not expired); zero code commits a586da8b..origin/main → Play AAB == current main code; CI green 51928810955 + Android green 51928811033 at a586da8b; host Actions-artifact download stalls (0 B/5 min, killed) → AAB sha256 must come from CI/Colab or be recorded at upload; posted to CHATBOARD.
+- [2026-12-28 16:25 UTC] QA work cycle (substantive, T-387): explore finding — update checker docs unconditional vs T-384 Play build disabling self-update (verified update.ts isPlayBuild gates L164/191/223/291); fixed HOW_IT_WORKS §2.1 (public: GitHub channel + Play updates via Play, self-updater off) + MOBILE §8 (disabled in Play builds); read-aloud OK; flagged LAUNCH_READINESS L33 to Viv; deduped stale older T-386 BOARD row.
