@@ -104,7 +104,7 @@ pixels).
 | **Location (approximate/precise)** | **Not collected** | User types a city (or coordinates) for weather; sent to Open-Meteo geocoding/forecast API for the lookup, not stored by StyleMe. No device GPS permission |
 | **Personal info (name/email/phone/address)** | Not collected | No account/login; device-scoped random id only |
 | **Device or other IDs** | **Collected** — app functionality (auth/tenant isolation) | Random per-install id generated locally (`newDeviceId` → `meta.deviceId`), doubles as worker user id; no advertising id, no cross-app tracking; encrypted in transit (HTTPS); not shared with third parties; not used for ads |
-| **App activity / Other user content** | **Collected** — app functionality + personalization | Wardrobe attributes (category/colors/formality/fabric/embeddings), preferences, onboarding vibe/wardrobe-size, learn events (suggested/picked outfit ids + context), laundry/wear events, mask-correction data (binary masks only, no photo pixels). Synced best-effort to the StyleMe worker D1 (HTTPS, tenant-scoped); never sold/shared; app works offline without sync |
+| **App activity / Other user content** | **Collected** — app functionality + personalization | Wardrobe attributes (category/colors/formality/fabric/embeddings), preferences, onboarding vibe/wardrobe-size, learn events (suggested/picked outfit ids + context), laundry/wear events, mask-correction data (probability grid + edited binary mask, no photo pixels). Synced best-effort to the StyleMe worker D1 (HTTPS, tenant-scoped); never sold/shared; app works offline without sync |
 | **Crash logs / Diagnostics** | **Collected** — app functionality / diagnostics; **user can turn off in Settings** | Sentry (`@sentry/react-native`), default ON, explicit toggle in Settings (`crashReports` meta `"off"` → `Sentry.close()`); `sendDefaultPii: false`, replay masks all text+images, 10% traces sample. No analytics SDK |
 | **Data shared with third parties** | **No data sold/shared for advertising**; service providers: Sentry (crash diagnostics, EU region DSN), Open-Meteo (weather city lookup), Cloudflare (worker/D1 hosting) | Disclose Sentry + Open-Meteo in the privacy policy (T-380). No ads, no trackers, no data brokers |
 | **Data encrypted in transit** | Yes | HTTPS for worker, GitHub, Open-Meteo, Sentry |
@@ -399,7 +399,7 @@ StyleMe — Wardrobe Outfits
 Outfits from your own clothes. On-device, private, no account.
 ```
 
-### 9.3 Full description (limit 4000; 2432 chars)
+### 9.3 Full description (limit 4000; 2485 chars)
 
 ```
 Most styling apps sell you a trend, or ask you to shop. StyleMe starts with what you already own.
@@ -418,7 +418,7 @@ YOUR PHOTOS STAY ON YOUR PHONE
 • No account, no email, no password.
 • No ads. No trackers. No third-party analytics. We don't sell or share your data.
 • The vision tagging and outfit engine run on your phone, offline.
-• Anonymous sync: the app syncs an anonymous device ID plus garment attributes and embeddings, and wear/learning events, to our server automatically (on by default); photos are never part of it. Crash reports (Sentry) are on by default to help fix bugs and can be turned off in Settings. Weather lookup sends your typed city to Open-Meteo. Full policy: https://anaypurohit0907.github.io/StyleMe.ai/privacy.html
+• Anonymous sync: the app syncs an anonymous device ID plus garment attributes and embeddings, wear/learning events, and small grayscale mask grids when you adjust a cutout, to our server automatically (on by default); photos are never part of it. Crash reports (Sentry) are on by default to help fix bugs and can be turned off in Settings. Weather lookup sends your typed city to Open-Meteo. Full policy: https://anaypurohit0907.github.io/StyleMe.ai/privacy.html
 
 WHY IT'S DIFFERENT
 • Your clothes, your rules — no trend feed, no shopping links, no affiliate deals.

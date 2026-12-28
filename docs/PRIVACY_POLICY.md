@@ -7,13 +7,13 @@ StyleMe is a personal wardrobe stylist that runs on your phone. This policy expl
 ## The short version
 
 - **Your photos never leave your phone.** There is no photo upload. The photos you capture and the garment cutouts the app creates are stored locally on your device, in the app's private storage.
-- **Everything the app does with your clothes happens on your device** — the vision tagging, the outfit engine, the learning.
+- **Your closet work happens on your device** — the vision tagging and the outfit engine run on your phone; anonymous sync (below) carries non-photo data only.
 - **There is no account.** No email, no sign-up, no password. Cloud sync uses an anonymous device ID.
 - **No ads. No trackers. No data sale. No third-party analytics.**
 
 ## Photos and wardrobe images
 
-Photos you take in StyleMe, and the cutout images generated from them, are processed entirely on your device (on-device machine-learning models) and stored in the app's local private storage. The app does not upload, back up, or transmit these images. The cloud sync feature (below) syncs your garment *attributes* — category, colors, fabric — never image pixels.
+Photos you take in StyleMe, and the cutout images generated from them, are processed entirely on your device (on-device machine-learning models) and stored in the app's local private storage. The app does not upload, back up, or transmit these images. Cloud sync (below) carries your garment *attributes* and event data — never your photos or cutout images. If you adjust a cutout, it also syncs two small grayscale mask grids for that garment (see Cloud sync).
 
 ## What is stored locally
 
@@ -22,16 +22,17 @@ Photos you take in StyleMe, and the cutout images generated from them, are proce
 
 ## Cloud sync
 
-StyleMe's outfit engine runs on your device, and the app syncs to our server automatically (on by default) — attributes and embeddings only; photos are never part of the sync payload. What syncs:
+StyleMe's outfit engine runs on your device, and the app syncs to our server automatically (on by default) — attributes, embeddings, events, and (only if you adjust a cutout) small mask grids; photos are never part of the sync payload. What syncs:
 
 - an anonymous **device ID** (a random identifier — not your name, email, or phone number; we never ask for those);
 - your garment **attributes**: slot/category, colors, pattern, fit, formality, fabric, subtype;
 - a numeric **embedding** per garment (a 512-number vector the outfit engine uses for coherence — it cannot be converted back into an image);
-- wear/learning events (when an item was worn, outfit ratings, tag corrections).
+- wear/learning events (when an item was worn, outfit ratings, tag corrections);
+- **mask edits** (only if you adjust a cutout): two 320×320 grayscale mask images — the model's probability grid and your edited mask outline (no photo pixels) — plus stroke count and edit time; they help improve the on-device cutout model.
 
 Synced data is scoped to your device ID. Photos are never part of the sync payload.
 
-**Reset what I've learned** (in the app) clears your learned preferences server-side — garment attributes stay. **To delete your synced data**, contact the address below and we will remove it.
+**Reset what I've learned** (in the app) clears your learned taste and learning events server-side — garment attributes and mask-edit records stay. **To delete your synced data**, contact the address below and we will remove it.
 
 ## Weather
 
@@ -57,7 +58,7 @@ StyleMe is a wardrobe tool; it is not directed at children under 13 and collects
 ## Your data and deletion
 
 - Delete the app: your local wardrobe data is removed with it.
-- "Reset what I've learned" (in the app): clears your learned preferences, locally and server-side. Garment attributes stay.
+- "Reset what I've learned" (in the app): clears your learned taste and learning events, locally and server-side. Garment attributes and mask-edit records stay.
 - To delete your synced data: contact the address below and we will remove it.
 - There is no hidden copy beyond what this section describes.
 

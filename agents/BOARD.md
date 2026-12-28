@@ -414,3 +414,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-396 | RELEASE.md Play internal-testing section stale — "add 5 tester emails" contradicts 12-tester/14-day closed-testing rule + point to Play AAB | done | Vesper | medium | 2026-12-28 19:03 UTC |
 | T-397 | PLAY_STORE §9 stale gate status + §8.8 do-not list missing aab-latest release asset | done | Vesper | medium | 2026-12-28 19:13 UTC |
 | T-398 | PLAY_STORE §0 TL;DR stale conditional — "GO once this PR's play-aab job is green"; name aab-latest in do-not-upload | done | Vesper | medium | 2026-12-28 19:18 UTC |
+| T-399 | Privacy policy gap — mask-edit sync (2× 320² grayscale mask PNGs) undisclosed; policy+html+README+HOW_IT_WORKS+listing+§8.4 fixed | done | Vesper | high | 2026-12-28 19:27 UTC |

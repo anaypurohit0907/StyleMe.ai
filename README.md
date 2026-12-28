@@ -119,10 +119,10 @@ Verified against current main (2026-12-26); deep dives and sources are linked be
 ## Privacy
 
 - Photos stay on your phone. Always.
-- No account required. No email, no sign-up, no cloud.
-- Crash reports carry stack traces only — no photos, no personal data, no analytics.
-- Optional sync (when enabled) stores garment attributes + embeddings, never photos.
-- You can export and delete your entire wardrobe at any time.
+- No account required. No email, no sign-up.
+- Anonymous sync is on by default: garment attributes, embeddings, wear/learning events, and small grayscale mask grids when you adjust a cutout — never photos. Reset learned taste in Settings; delete synced data via the contact email.
+- Crash reports (Sentry) are on by default and carry technical diagnostics only — no photos, no personal data, no analytics; turn off in Settings.
+- Export a backup any time; delete pieces individually (clear app data or uninstall to wipe the phone).
 
 ## Quickstart (contributors)
 
@@ -178,7 +178,7 @@ Only `apps/mobile` has lint (`npx expo lint`). CI is authoritative — keep loca
 
 **[Download the APK](https://github.com/anaypurohit0907/StyleMe.ai/releases/tag/apk-latest)** → allow "install unknown apps" → install → photograph 3 pieces → get your first outfit.
 
-Works entirely offline. No account. No cloud. No strings.
+Works offline. No account. No ads. No strings.
 
 ## License & attribution
 

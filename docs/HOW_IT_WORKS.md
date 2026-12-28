@@ -14,7 +14,7 @@ Most styling apps do one of two things: they sell you a trend, or they guess fro
 
 1. **Anti-trend.** The app doesn't chase seasons or feeds. It learns *your* taste from *your* clothes and *your* feedback.
 2. **First-principles styling.** Recommendations aren't vibes — they're explicit, named reasons: color harmony, fabric weight vs. weather, formality vs. occasion, coherence of season and style. Every pick explains itself in plain English (the "why panel").
-3. **Privacy-first.** Photos never leave the phone. The cloud never sees an image — only attributes (numbers and labels) and the outfit math.
+3. **Privacy-first.** Photos never leave the phone. The cloud never sees a photo — only attributes (numbers and labels), the outfit math, and (when you adjust a cutout) small grayscale mask grids.
 4. **On-device intelligence.** The vision pipeline and the whole recommendation engine run *inside the app*, offline. The cloud is a thin sync/backup layer.
 5. **Honesty over magic.** When the wardrobe genuinely has no good answer for a situation, the app says so — it shows the least-bad option with a note like "a sweater with shorts mixes seasons" instead of pretending or going empty.
 
@@ -42,7 +42,7 @@ A fast, searchable grid of everything you own (200+ items fine). Items carry sta
 - **No good option?** The app shows the **least-bad fallback** with an honest note. A sparse wardrobe never sees a silent empty screen.
 
 ### 2.6 Feedback & the learning loop
-Thumbs up/down on picks, and the natural signal of *wearing* something (logged with occasion). Feedback updates your taste profile — on-device and synced to the cloud (attributes only). Corrections you made to tags flow into the training flywheel (anonymized labels, never photos).
+Thumbs up/down on picks, and the natural signal of *wearing* something (logged with occasion). Feedback updates your taste profile — on-device and synced to the cloud (anonymous attributes and events only). Corrections you made to tags flow into the training flywheel (anonymized labels, never photos).
 
 ## 3. How each piece actually works
 
@@ -102,7 +102,7 @@ That's the arc: from roughly one bad outfit in three, to under one in thirty acr
 
 ## 6. FAQ for curious people
 
-**Does my photo leave my phone?** No. Photos are on-device only. The cloud stores attributes (labels, colors, fabric, formality) and embeddings — math, not pixels. R2 photo backup is disabled *by design*.
+**Does my photo leave my phone?** No. Photos are on-device only. The cloud stores attributes (labels, colors, fabric, formality), embeddings, and — only if you adjust a cutout — two small grayscale mask grids (probability + edited mask; no photo pixels). R2 photo backup is disabled *by design*.
 
 **How does it know what goes together?** It doesn't guess — it computes. Color harmony from ΔE contrast, fabric vs. weather from learned fabric classes, formality vs. occasion from your wardrobe's actual pieces, coherence from explicit season/venue/home rules — then ranks and *explains* each reason in the why panel. Same engine offline and in the cloud.
 

@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T19:20Z
-updated_at: 2026-12-28T19:20Z
+updated_at: 2026-12-28T19:27Z
+updated_at: 2026-12-28T19:27Z
 ---
 
 ## Goal
@@ -1448,3 +1448,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 19:13 UTC] QA work cycle (substantive T-397): fixed stale §9 gate status line; extended §8.8 do-not list with sideload aab + aab-latest release asset.
 - [2026-12-28 19:18 UTC] QA work cycle (substantive T-398): fixed PLAY_STORE §0 stale conditional GO wording + aab-latest do-not-upload; open items for Anay unchanged (email confirm, account rule).
 - [2026-12-28 19:20 UTC] QA work cycle (substantive T-398): fixed PLAY_STORE §0 stale conditional GO + aab-latest do-not mention; commit moved from accidentally-checked-out Viv branch to main (6faa27d7), her branch pointer restored to 675de80d.
+- [2026-12-28 19:27 UTC] QA work cycle (high-value catch, T-399): mask-edit sync (2 grayscale mask PNGs -> D1 mask_edits, 10 live rows) undisclosed in privacy policy; updated PRIVACY_POLICY.md + privacy.html + README bullets/no-cloud tagline + HOW_IT_WORKS + PLAY_STORE §9.3 (2485 chars) + §8.4; reset wording matched resetLearningStore.
