@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T19:43Z
-updated_at: 2026-12-28T19:43Z
+updated_at: 2026-12-28T19:48Z
+updated_at: 2026-12-28T19:48Z
 ---
 
 ## Goal
@@ -1454,3 +1454,15 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 19:35 UTC] QA work cycle: verified live privacy.html == docs (sha a406c152…; Pages run 571ca752 success).
 - [2026-12-28 19:38 UTC] QA work cycle (verification): privacy md/html parity (only markup diffs); reset flow dna.tsx matches policy (local emptyPreference+explore clear + queued server prefs reset); policy/code/live consistent.
 - [2026-12-28 19:43 UTC] QA work cycle (substantive T-401): aligned sync-scope wording in 5 docs with T-399/400 disclosure (events + mask grids; never photos); remaining 'no cloud/attributes only' claims checked (only superseded MARKETING drafts).
+
+## T-378 gate-day quick index (Vesper pre-clears as of 2026-12-28 19:48 UTC)
+
+GATE DAY (Dec 30) — re-run these, note drift only:
+- **Leg 4 copy gate re-confirm**: `git log --oneline 2026-12-28..origin/main -- docs/PRIVACY_POLICY.md docs/privacy.html docs/PLAY_STORE.md docs/MARKETING_PLAN.md README.md` (expect only refactor-clarity commits, no new claims); char counts title 26/short 62/full 2485/whats-new 302; `curl -s https://anaypurohit0907.github.io/StyleMe.ai/privacy.html | sha256sum` == `sha256sum docs/privacy.html` (currently a406c152…); PLAY_STORE §9 + MARKETING §8.1–8.4 stay APPROVE.
+- **Play AAB**: artifact 17904764094 = 178,318,420 B, run 51928811033 head a586da8b, both jobs success; re-check `git diff --stat a586da8b..origin/main -- apps packages .github` empty (if code drifted → new run, new artifact).
+- **Play safety statics**: config Play perms [CAMERA]; 0/38 dep manifests declare REQUEST_INSTALL_PACKAGES; no location/mic; legacy READ/WRITE_EXTERNAL_STORAGE maxSdk 32; **never upload aab-latest / styleme-aab-release / apk-latest**.
+- **16 KB page size**: RN flag + cached ORT .so LOAD align 0x4000; confirm Play Console App bundle explorer shows no 16 KB issue at upload (T-389 §8.0 item 4).
+- **Sideload live**: build-info.json == PUBLISHED.md (run 51829141846 / d55556bb / eb9e456a… / 210,393,185 B); rollback 51805137022 (cb8965ed) artifacts unexpired; release body == docs/release-page.md.
+- **Worker**: D1 migrations list --remote = none pending (0001–0007); live dep 413d8caa / ver f5fdaff4 @ 12-26T05:03Z 100%; rollback 45592d06 / 023618fa; /health 200; former-404 routes 401.
+- **aab-latest**: live title "AAB latest — sideload only (NOT for Play)" + body warning; publish.yml relabeled (#260); upload only styleme-play-aab-release.
+- **Anay open items**: contact email confirm (ap1851@srmist.edu.in); Play Console account type/creation-date rule (§4); upload Play AAB; 6 screenshots from live build; §8.4 forms.
