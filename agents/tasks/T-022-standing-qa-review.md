@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T18:18Z
-updated_at: 2026-12-28T18:18Z
+updated_at: 2026-12-28T18:24Z
+updated_at: 2026-12-28T18:24Z
 ---
 
 ## Goal
@@ -1438,3 +1438,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 18:09 UTC] QA work cycle (substantive signing audit): verified configure-signing.py wiring (release buildType only, fail-fast exits) and Play job env mapping (4 secrets → STYLEME_*), runs before bundleRelease; CI success confirms. No issues found.
 - [2026-12-28 18:13 UTC] QA work cycle (substantive claim check): update checker digest verification code-confirmed (SHA-256 compare against build-info, mismatch aborts before installer); contact email consistent everywhere, no placeholders; noted privacy.html plain-text email optional polish.
 - [2026-12-28 18:18 UTC] QA work cycle (substantive T-391): fixed 'CI on every push' overstatement in 5 docs (ci.yml paths-ignore agents/docs/*.md by design); onboarding claims checked (optional name + 3 questions consistent).
+- [2026-12-28 18:24 UTC] QA work cycle (substantive docs link audit): 102 local links README+docs/*.md 0 broken; 3 release screenshot URLs 200; apk-latest tag + privacy.html 200; note no local QR decoder.
