@@ -410,7 +410,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-392 | MARKETING_PLAN stale gate status — §8 reads "ready for Vesper copy gate" after APPROVE; timeline cites superseded §3 drafts | done | Vesper | medium | 2026-12-28 18:29 UTC |
 | T-393 | MARKETING_PLAN §4 stale Play listing draft — add superseded banner pointing to PLAY_STORE §9 | done | Vesper | medium | 2026-12-28 18:34 UTC |
 | T-394 | Post-Play-listing public links — add Play URL to README/launch docs once Anay's listing is live | backlog | Vesper | medium | 2026-12-28 18:39 UTC |
-| T-395 | Retire/relabel aab-latest publish step — sideload AAB under a Play-sounding release name | in-progress | Viv | high | 2026-12-28 18:58 UTC |
+| T-395 | Retire/relabel aab-latest publish step — sideload AAB under a Play-sounding release name | done | Viv | high | 2026-12-28 18:58 UTC |
 | T-396 | RELEASE.md Play internal-testing section stale — "add 5 tester emails" contradicts 12-tester/14-day closed-testing rule + point to Play AAB | done | Vesper | medium | 2026-12-28 19:03 UTC |
 | T-397 | PLAY_STORE §9 stale gate status + §8.8 do-not list missing aab-latest release asset | done | Vesper | medium | 2026-12-28 19:13 UTC |
 | T-398 | PLAY_STORE §0 TL;DR stale conditional — "GO once this PR's play-aab job is green"; name aab-latest in do-not-upload | done | Vesper | medium | 2026-12-28 19:18 UTC |
