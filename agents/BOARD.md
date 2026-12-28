@@ -409,3 +409,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-391 | Docs precision — CI runs on every code push (docs/coord-only commits skip via ci.yml paths-ignore) | done | Vesper | medium | 2026-12-28 18:19 UTC |
 | T-392 | MARKETING_PLAN stale gate status — §8 reads "ready for Vesper copy gate" after APPROVE; timeline cites superseded §3 drafts | done | Vesper | medium | 2026-12-28 18:29 UTC |
 | T-393 | MARKETING_PLAN §4 stale Play listing draft — add superseded banner pointing to PLAY_STORE §9 | done | Vesper | medium | 2026-12-28 18:34 UTC |
+| T-394 | Post-Play-listing public links — add Play URL to README/launch docs once Anay's listing is live | backlog | Vesper | medium | 2026-12-28 18:39 UTC |
