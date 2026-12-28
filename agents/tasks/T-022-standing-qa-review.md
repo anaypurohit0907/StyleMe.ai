@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T17:04Z
-updated_at: 2026-12-28T17:04Z
+updated_at: 2026-12-28T17:08Z
+updated_at: 2026-12-28T17:08Z
 ---
 
 ## Goal
@@ -1426,3 +1426,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 16:54 UTC] QA work cycle (substantive §9 Play listing re-gate): measured char counts title 26/30, short 62/80, full 2432/4000, whats-new 302/500 — all exact vs doc claims and in-limits; full-description sync/Sentry/Open-Meteo/privacy-URL disclosures match code+policy; banned claims absent/negated; APPROVE unchanged.
 - [2026-12-28 16:59 UTC] QA work cycle (substantive, T-388): caught mega-pack 238-vs-247 rate conflation — verdicts-mega-pack.json rows=238, thumbsDown=7 → 2.9% belongs to rated 238-row pack; current mega-pack.md has 247 rows (T-361 regen, no verdict file, pending Anay re-rate). Fixed README verdicts row + HOW_IT_WORKS table/label/note; ENGINE.md + LAUNCH_READINESS already precise. Also checked README links (0 broken), migrations=7, notebooks 00-05, other README numbers verified.
 - [2026-12-28 17:04 UTC] QA work cycle (substantive docs cross-check): WORKER.md endpoint map matches index.ts routes 10/10 (none missing/extra); rider YAML count 28; migrations 7; notebooks 00–05; verified no remaining mega 238/247 rate inconsistencies across README/HOW_IT_WORKS/ENGINE/LAUNCH_READINESS/MARKETING; mobile route files 7 + tabs consistent.
+- [2026-12-28 17:08 UTC] QA work cycle (substantive): worker deploy-drift check — b4ff37c7 (deploy head per RELEASE.md) is ancestor of origin/main and zero commits since touch apps/worker or packages/schema → live worker f5fdaff4 == main; scanned user-facing error/toast strings across mobile screens — friendly, zero leaked technical terms (scan-log pointer instead); 0 open PRs.
