@@ -27,7 +27,8 @@ StyleMe's outfit engine runs on your device, and the app syncs to our server aut
 - an anonymous **device ID** (a random identifier — not your name, email, or phone number; we never ask for those);
 - your garment **attributes**: slot/category, colors, pattern, fit, formality, fabric, subtype;
 - a numeric **embedding** per garment (a 512-number vector the outfit engine uses for coherence — it cannot be converted back into an image);
-- wear/learning events (when an item was worn, outfit ratings, tag corrections);
+- garment **status and timestamps** (available / in the wash, when it was added and last worn) and the local photo file reference — a path string on your phone, not the photo itself;
+- wear/learning events (when an item was worn, laundry events, outfit ratings, tag corrections);
 - **mask edits** (only if you adjust a cutout): two 320×320 grayscale mask images — the model's probability grid and your edited mask outline (no photo pixels) — plus stroke count and edit time; they help improve the on-device cutout model.
 
 Synced data is scoped to your device ID. Photos are never part of the sync payload.

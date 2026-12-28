@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T19:30Z
-updated_at: 2026-12-28T19:30Z
+updated_at: 2026-12-28T19:34Z
+updated_at: 2026-12-28T19:34Z
 ---
 
 ## Goal
@@ -1450,3 +1450,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 19:20 UTC] QA work cycle (substantive T-398): fixed PLAY_STORE §0 stale conditional GO + aab-latest do-not mention; commit moved from accidentally-checked-out Viv branch to main (6faa27d7), her branch pointer restored to 675de80d.
 - [2026-12-28 19:27 UTC] QA work cycle (high-value catch, T-399): mask-edit sync (2 grayscale mask PNGs -> D1 mask_edits, 10 live rows) undisclosed in privacy policy; updated PRIVACY_POLICY.md + privacy.html + README bullets/no-cloud tagline + HOW_IT_WORKS + PLAY_STORE §9.3 (2485 chars) + §8.4; reset wording matched resetLearningStore.
 - [2026-12-28 19:30 UTC] QA work cycle: verified live privacy.html == docs (sha f3ffedc5…, mask-edit disclosure present); reviewed merged #260 T-395 publish.yml relabel (one-line create-title/notes change, warning persisted).
+- [2026-12-28 19:34 UTC] QA work cycle (substantive T-400 privacy payload audit): D1 counts users 63/onboarding 0/tone 0, garments 143, wear 10, learn 11, laundry 2, mask_edits 10, suggestions 1; sync stores photoRef path string only; policy sync list completed with status/timestamps/local-ref + laundry; hosting re-verify pending.

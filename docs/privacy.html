@@ -56,7 +56,8 @@
   <li>an anonymous <strong>device ID</strong> (a random identifier — not your name, email, or phone number; we never ask for those);</li>
   <li>your garment <strong>attributes</strong>: slot/category, colors, pattern, fit, formality, fabric, subtype;</li>
   <li>a numeric <strong>embedding</strong> per garment (a 512-number vector the outfit engine uses for coherence — it cannot be converted back into an image);</li>
-  <li>wear/learning events (when an item was worn, outfit ratings, tag corrections);</li>
+  <li>garment <strong>status and timestamps</strong> (available / in the wash, when it was added and last worn) and the local photo file reference — a path string on your phone, not the photo itself;</li>
+  <li>wear/learning events (when an item was worn, laundry events, outfit ratings, tag corrections);</li>
   <li><strong>mask edits</strong> (only if you adjust a cutout): two 320×320 grayscale mask images — the model's probability grid and your edited mask outline (no photo pixels) — plus stroke count and edit time; they help improve the on-device cutout model.</li>
 </ul>
 <p>Synced data is scoped to your device ID. Photos are never part of the sync payload.</p>
