@@ -11,7 +11,7 @@ files:
   - docs/RELEASE.md
   - agents/BOARD.md
   - agents/tasks/T-395-retire-aab-latest-play-hazard.md
-updated_at: 2026-12-28T18:50Z
+updated_at: 2026-12-28T19:10Z
 ---
 
 ## Why (found by Vesper, T-022)
