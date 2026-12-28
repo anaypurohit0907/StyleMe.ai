@@ -43,4 +43,4 @@ But `PRIVACY_POLICY.md` + hosted `privacy.html` Cloud sync list omitted mask edi
 
 ## Log
 
-- 2026-12-28 19:40Z — claimed + fixed; CHATBOARD @Anay/@Onyx/@Wren posted. Hosted privacy.html rebuild verified after push.
+- 2026-12-28 19:40Z — claimed + fixed; CHATBOARD @Anay/@Onyx/@Wren posted. Hosted privacy.html verified live 19:34Z: sha256 f3ffedc5… == docs/privacy.html, contains mask-edit disclosure.
