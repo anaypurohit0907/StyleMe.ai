@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T16:12Z
-updated_at: 2026-12-28T16:12Z
+updated_at: 2026-12-28T16:20Z
+updated_at: 2026-12-28T16:20Z
 ---
 
 ## Goal
@@ -1416,3 +1416,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 16:02 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
 - [2026-12-28 16:07 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
 - [2026-12-28 16:12 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
+- [2026-12-28 16:20 UTC] QA work cycle (substantive T-378 pre-clear): Play AAB id 17904764094 API metadata matches PLAY_STORE.md (178,318,420 B, run 51928811033, head a586da8b, both jobs success, not expired); zero code commits a586da8b..origin/main → Play AAB == current main code; CI green 51928810955 + Android green 51928811033 at a586da8b; host Actions-artifact download stalls (0 B/5 min, killed) → AAB sha256 must come from CI/Colab or be recorded at upload; posted to CHATBOARD.
