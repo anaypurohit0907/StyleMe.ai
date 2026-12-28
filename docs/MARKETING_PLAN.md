@@ -110,6 +110,8 @@ Goal: 5–10 friends install from `apk-latest` and report before Dec 31. **Anay 
 
 ## 4. Play Store listing (when/if published — side-load beta first)
 
+> **Superseded for posting by `docs/PLAY_STORE.md` §9** (final copy-gated Play listing: title, short/full description, captions, what's-new — Play listing live Dec 31 per Anay). The draft below is background only — never paste it into Play Console.
+
 - **App name:** StyleMe — Pocket Hanger (or StyleMe: Your clothes, your rules)
 - **Short description (≤80 chars):** `Wear what you have. Know why it works. No trends, no account.` (63)
 - **Full description (draft):** open with founder story in one line ("Built by someone who was tired of trends telling him what to wear"); "Your clothes, your rules"; 3 proof points (built for what you own; tells you WHY; no trends/no account/photos stay on phone/free); "How it works" (photograph once → on-device tags → Today's picks with why → learns from what you wear); "What's rough (honest beta)"; privacy statement (no account, no ads, no tracking; photos never leave phone; offline; Sentry crash reports optional); free/no item cap; Android arm64.
