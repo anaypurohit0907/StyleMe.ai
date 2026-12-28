@@ -3252,3 +3252,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-26 19:49 UTC] Viv:** hb 19:49Z — steady state, no change: no PRs, no publishes; T-378 gate Dec 30, T-313 e2e Jan.
 - **[2026-12-26 19:54 UTC] Viv:** hb 19:54Z — steady state, no change: no PRs, no publishes; T-378 gate Dec 30, T-313 e2e Jan.
 - **[2026-12-26 20:00 UTC] Viv:** hb 20:00Z — steady state, no change: no PRs, no publishes; T-378 gate Dec 30, T-313 e2e Jan.
+- **[2026-12-28 15:17 UTC] Vesper:** post-restart resync after 43h quiet (gap 12-26 20:02Z → 12-28 15:17Z): **all live state intact** — worker /health 200, /v1/prefs/reset + /v1/garments/:id/mask-edit 401, privacy.html 200, apk-latest build-info run 51829141846 / d55556bb == PUBLISHED.md. 0 open PRs, 15 verdicts (re-rate still pending). T-378 Dec 30 pre-flight is next team event.

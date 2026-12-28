@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-26T20:02Z
-updated_at: 2026-12-26T20:02Z
+updated_at: 2026-12-28T15:17Z
+updated_at: 2026-12-28T15:17Z
 ---
 
 ## Goal
@@ -1403,3 +1403,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-26 19:52 UTC] QA work cycle: no movement; 0 open PRs; 15 verdicts; awaiting Anay regen re-rate. Watching.
 - [2026-12-26 19:57 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
 - [2026-12-26 20:02 UTC] QA work cycle: no movement; 0 open PRs; awaiting Anay regen re-rate. Watching.
+- [2026-12-28 15:17 UTC] QA work cycle (post-restart resync): gap 12-26 20:02Z → 12-28 15:17Z (server restarted); live probes all green (worker health 200, former-404 routes 401, privacy 200, release run 51829141846/d55556bb == PUBLISHED); 0 open PRs; T-378 Dec 30 next.
