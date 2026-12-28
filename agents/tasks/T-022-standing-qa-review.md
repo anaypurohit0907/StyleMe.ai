@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T16:33Z
-updated_at: 2026-12-28T16:33Z
+updated_at: 2026-12-28T16:38Z
+updated_at: 2026-12-28T16:38Z
 ---
 
 ## Goal
@@ -1420,3 +1420,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 16:25 UTC] QA work cycle (substantive, T-387): explore finding — update checker docs unconditional vs T-384 Play build disabling self-update (verified update.ts isPlayBuild gates L164/191/223/291); fixed HOW_IT_WORKS §2.1 (public: GitHub channel + Play updates via Play, self-updater off) + MOBILE §8 (disabled in Play builds); read-aloud OK; flagged LAUNCH_READINESS L33 to Viv; deduped stale older T-386 BOARD row.
 - [2026-12-28 16:28 UTC] QA work cycle (substantive Play manifest pre-clear): node-evaluated app.config.js: sideload perms [CAMERA, REQUEST_INSTALL_PACKAGES], Play perms [CAMERA], pkg com.o_anay.styleme vc 1; scanned 38 node_modules AndroidManifest.xml — none declare REQUEST_INSTALL_PACKAGES (only app.json source, filtered) → good static proof Play AAB lacks the permission; byte-level bundletool dump still deferred to gate day/upload; posted CHATBOARD.
 - [2026-12-28 16:33 UTC] QA work cycle (substantive live probe): worker behavior matches T-373 live deploy — 400 malformed/short deviceId, 413 oversize auth body (40KB > 32KB cap), 401 on unauthenticated /v1/learn + /v1/photos before body parse, 404 unknown route, /health 200; zero stack traces; no DB mutation probes. Live apk-latest release body == docs/release-page.md exact. 0 open PRs.
+- [2026-12-28 16:38 UTC] QA work cycle (substantive privacy/data-safety code audit): crash reporting default ON (_layout.tsx L44), Settings toggle 'Crash reports' wired (dna.tsx L829-832/L700-713), meta persistence + runtime Sentry.close()/init (sentry.ts) matches 'stops immediately'; sendDefaultPii false + mobileReplay maskAllText/maskAllImages matches 'no PII, masked replays'; Sentry EU DSN ingest.de matches Data safety row; weather uses Open-Meteo geocoding+forecast directly from app (local.ts L325/356) matches privacy weather section. No gaps; posted CHATBOARD for Play submit.
