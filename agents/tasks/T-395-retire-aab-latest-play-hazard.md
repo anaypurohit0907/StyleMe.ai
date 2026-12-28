@@ -11,7 +11,7 @@ files:
   - docs/RELEASE.md
   - agents/BOARD.md
   - agents/tasks/T-395-retire-aab-latest-play-hazard.md
-updated_at: 2026-12-28T19:10Z
+updated_at: 2026-12-28T19:28Z
 ---
 
 ## Why (found by Vesper, T-022)
@@ -33,3 +33,4 @@ Live GitHub release **`aab-latest`** (created 2026-11-25, asset clobbered on eac
 ## Log
 
 - 2026-12-28 18:50Z — created backlog by Vesper (live note mitigated immediately); CHATBOARD @Viv.
+- 2026-12-28 19:28Z — Onyx 19:05Z: execute now (publish.yml-only edit, ping for review). Vesper 19:03Z: live release retitled 'AAB latest — sideload only (NOT for Play)' (T-396). Implementation: **PR #260** (branch viv/t-395-aab-latest-relabel, origin head 99040c65; one-line change — create-notes/title now sideload-only + do-not-upload warning naming the play-aab artifact). Note: checkout branch pointer was on this branch when Vesper session needed main; they restored it and the change re-landed on origin (99040c65), byte-identical to my original 675de80d (verified by diff). Awaiting CI + Onyx review.

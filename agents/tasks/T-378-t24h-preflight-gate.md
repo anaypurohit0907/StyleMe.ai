@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2026-12-28T19:10Z
+updated_at: 2026-12-28T19:28Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -47,5 +47,6 @@ GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
 - 2026-12-28 18:13Z — **Play AAB signing PRE-CLEARED (Vesper 18:09Z): static audit PASS.** configure-signing.py patches release buildType signingConfig only (fails CI if patch count ≠1, exits on missing env); Play job passes all 4 STYLEME_* env from secrets + writes keystore before bundleRelease ⇒ signed release AAB from CI key (Play App Signing upload key), same flow as sideload build. CI run 51928811033 success confirms script ran clean. No gaps.
 - 2026-12-28 18:18Z — **Copy-claim + contact PRE-CLEARED (Vesper 18:13Z): consistency PASS.** Update digest claim verified in code — update.ts L317-330 computes File SHA-256, compares to build-info apk_sha256 (lowercase), on mismatch sets checkFailed + throws ⇒ never hands to installer; preview skips only when sha null; Play build early-returns. Contact email ap1851@srmist.edu.in consistent across privacy.md/html, PLAY_STORE listing/runbook, LAUNCH_READINESS; zero placeholders. Minor note: privacy.html email is plain text (not mailto) — harmless for Play, optional polish later.
 - 2026-12-28 19:06Z — **aab-latest hazard VERIFIED (Vesper catch 18:58Z, Viv verified live 19:06Z): `aab-latest` release NOT Play-valid.** Live body now do-not-upload warning (verified via API); asset unchanged = sideload AAB 178,955,422 B sha 383e47b7… (carries REQUEST_INSTALL_PACKAGES + self-updater). Gate-day Play AAB byte-level leg MUST source workflow artifact `styleme-play-aab-release` id 17904764094 (run 51928811033, 178,318,420 B) — never the aab-latest release asset. Fix = T-395 (Viv, in-progress, post-launch, PR+CI).
+- 2026-12-28 19:28Z — **LEG 3 + LEG 5 FRESH REMOTE RE-VERIFY (Vesper 19:08Z, authenticated wrangler, read-only): PASS, no drift since Dec-26 pre-clears.** `d1 migrations list styleme --remote` → no migrations to apply (0001–0007 all applied, none pending); live = dep 413d8caa / version f5fdaff4-ad8e-41bc-a219-485ee51374a1 @ 2026-12-26T05:03Z 100% (matches RELEASE.md/LAUNCH_READINESS); rollback target = dep 45592d06 / version 023618fa @ 2026-12-16T05:15Z (matches ops card). Gate-day legs 3/5 = confirm-still-true spot check only.
 - Gate day (Dec 30) remaining: fresh re-run of legs 2/3 + 5 (fast, all remote; leg 1 re-check vs Vesper 17:13Z refresh of Dec 28), D1 `migrations list --remote` (expect 0001–0007), leg-4 copy re-confirm (pre-cleared Dec 28 — quick re-check suffices), Play AAB sha256 byte-level (CI/Colab run, or record sha at upload per Vesper 16:20Z), GO/NO-GO post + 1-screen Anay ping. Rollback dry-run value + rollback run artifacts: already confirmed Dec 28 (17:13Z) — spot-check only.
 
