@@ -96,7 +96,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view aab-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create aab-latest --repo "$GITHUB_REPOSITORY" --title "AAB latest" --notes "Manually published signed release AAB for Play internal testing."
+            || gh release create aab-latest --repo "$GITHUB_REPOSITORY" --title "AAB latest — sideload only (NOT for Play)" --notes "⚠️ Do not upload this to Google Play — it is the sideload build. It mirrors the sideload APK build's AAB (same run as docs/PUBLISHED.md) and carries REQUEST_INSTALL_PACKAGES + the GitHub self-updater; the Play build strips both. For Google Play, upload only the styleme-play-aab-release artifact from the play-aab job of .github/workflows/android.yml — see docs/PLAY_STORE.md §8.0."
           gh release upload aab-latest dist/aab/*.aab --repo "$GITHUB_REPOSITORY" --clobber
       - name: Stamp published state (docs/PUBLISHED.md)
         env:
