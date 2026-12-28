@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T17:23Z
-updated_at: 2026-12-28T17:23Z
+updated_at: 2026-12-28T17:28Z
+updated_at: 2026-12-28T17:28Z
 ---
 
 ## Goal
@@ -1430,3 +1430,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 17:13 UTC] QA work cycle (substantive T-378 pre-clear refresh): live build-info.json matches PUBLISHED.md exactly (run/head/sha/bytes/published_at); rollback run 51805137022 verified success @ cb8965ed with arm64 + aab artifacts present/unexpired (14-day old, retention OK).
 - [2026-12-28 17:18 UTC] QA work cycle (substantive external policy verification): PLAY_STORE §4 12-tester/14-day rule confirmed current via Google Play Console Help 14151465 + Dec-2026 sources (20→12 Dec 2024; closed testing only; accounts >2023-11-13; org/older exempt; review ~7d); docs/README index complete; engine test files 80 & worker 8 match README.
 - [2026-12-28 17:23 UTC] QA work cycle (substantive pending-pack structural QA): mega-pack.md regen — 247 rows IDs contiguous, 0 dup piece-sets, 6 two-piece rows all dress+shoes valid, 38 base contexts = 32 occasions + weather variants, errands dedupe per docs; well-formed for Anay re-rate; batch-12 100 rows checked earlier.
+- [2026-12-28 17:28 UTC] QA work cycle (oracle-pack hygiene): batch-12 (100) & batch-11 (90) contiguous + 0 dup piece-sets; zero pink+green in mega regen + batch-12; TONE_KEYS 41; confirmed verdict rows-vs-pack diffs are expected regen-overwrite history (batch-11 91→90, mega 238→247).
