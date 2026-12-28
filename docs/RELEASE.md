@@ -130,7 +130,7 @@ A manual publish is allowed only when the exact artifact has evidence:
 
 Local guard: `npm run hooks:install` once per clone enables `.githooks/pre-push`,
 which is **advisory only** (T-099): it exits 0 without running tests/typecheck/lint
-locally — CI on every push is authoritative. High-compute work runs on CI/Colab,
+locally — CI on every code push is authoritative. High-compute work runs on CI/Colab,
 never the laptop. Emergency bypass is `git push --no-verify`, with the reason in
 `agents/CHATBOARD.md`.
 

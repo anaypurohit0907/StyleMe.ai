@@ -119,7 +119,7 @@ erDiagram
 2. Set the `JWT_SECRET` secret (`wrangler secret put JWT_SECRET`).
 3. `wrangler deploy`.
 
-CI (`ci.yml`) runs worker typecheck + tests on every push; the CI pair is `npx turbo run test --filter=@styleme/engine --filter=@styleme/worker`.
+CI (`ci.yml`) runs worker typecheck + tests on every code push; the CI pair is `npx turbo run test --filter=@styleme/engine --filter=@styleme/worker`.
 
 ## 6. Test Lab integration
 

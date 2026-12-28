@@ -246,7 +246,7 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph CI["CI (`ci.yml`, every push)"]
+    subgraph CI["CI (`ci.yml`, every code push)"]
         TSC[Typecheck ×4]
         TESTS[Engine + Worker tests]
         LINT[Mobile lint]

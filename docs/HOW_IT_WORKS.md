@@ -94,7 +94,7 @@ That's the arc: from roughly one bad outfit in three, to under one in thirty acr
 
 ## 5. Release process
 
-1. Every push to `main` runs CI (typecheck, engine+worker tests, mobile lint, notebook validation).
+1. Every code push to `main` runs CI (typecheck, engine+worker tests, mobile lint, notebook validation); documentation- and coordination-only commits skip it by design.
 2. Pushes touching `apps/mobile/**` build an arm64 APK/AAB as workflow artifacts (`android.yml`).
 3. `publish.yml` (manual, by verified `run_id`) promotes the exact verified build to `apk-latest` — the release asset lags `main` by design, so the promoted build is always a tested one.
 4. Firebase App Testing agent runs device riders from CI; the upload lane uses a GCP service account (screenshot export + app-distribution verified). Real-update e2e rides in January on fresh quota.

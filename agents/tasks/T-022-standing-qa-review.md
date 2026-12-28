@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T18:13Z
-updated_at: 2026-12-28T18:13Z
+updated_at: 2026-12-28T18:18Z
+updated_at: 2026-12-28T18:18Z
 ---
 
 ## Goal
@@ -1437,3 +1437,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 18:04 UTC] QA work cycle (substantive T-390): scanned all 38 node_modules manifests — no location/mic perms; legacy storage perms maxSdkVersion=32 from expo-file-system/expo-image, RN debug-only perms excluded release; rewrote PLAY_STORE §2 Permissions row; no code change so Play AAB 51928811033 stays valid.
 - [2026-12-28 18:09 UTC] QA work cycle (substantive signing audit): verified configure-signing.py wiring (release buildType only, fail-fast exits) and Play job env mapping (4 secrets → STYLEME_*), runs before bundleRelease; CI success confirms. No issues found.
 - [2026-12-28 18:13 UTC] QA work cycle (substantive claim check): update checker digest verification code-confirmed (SHA-256 compare against build-info, mismatch aborts before installer); contact email consistent everywhere, no placeholders; noted privacy.html plain-text email optional polish.
+- [2026-12-28 18:18 UTC] QA work cycle (substantive T-391): fixed 'CI on every push' overstatement in 5 docs (ci.yml paths-ignore agents/docs/*.md by design); onboarding claims checked (optional name + 3 questions consistent).
