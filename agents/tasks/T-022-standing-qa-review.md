@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T17:33Z
-updated_at: 2026-12-28T17:33Z
+updated_at: 2026-12-28T17:46Z
+updated_at: 2026-12-28T17:46Z
 ---
 
 ## Goal
@@ -1432,3 +1432,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 17:23 UTC] QA work cycle (substantive pending-pack structural QA): mega-pack.md regen — 247 rows IDs contiguous, 0 dup piece-sets, 6 two-piece rows all dress+shoes valid, 38 base contexts = 32 occasions + weather variants, errands dedupe per docs; well-formed for Anay re-rate; batch-12 100 rows checked earlier.
 - [2026-12-28 17:28 UTC] QA work cycle (oracle-pack hygiene): batch-12 (100) & batch-11 (90) contiguous + 0 dup piece-sets; zero pink+green in mega regen + batch-12; TONE_KEYS 41; confirmed verdict rows-vs-pack diffs are expected regen-overwrite history (batch-11 91→90, mega 238→247).
 - [2026-12-28 17:33 UTC] QA work cycle (substantive rider-suite QA): 28/28 rider YAMLs parse clean (28 test entries, fields uniform), 95 steps all with goal+finalScreenAssertion; T-313 rider exists and aligns with current banner copy; no malformed riders.
+- [2026-12-28 17:46 UTC] QA work cycle (substantive T-389): external policy check found 16 KB page-size requirement absent from PLAY_STORE; verified targetSdk/compileSdk/minSdk == Expo autolinking defaults (36/37/24) and API 36 requirement current; added §2 row + §8.0 item 4 + §8.3A check with RN flexible-page-size flag evidence; flagged Viv for T-378.

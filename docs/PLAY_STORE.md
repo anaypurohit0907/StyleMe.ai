@@ -85,6 +85,7 @@ GitHub release fetch path for update. Sideload `apk-latest` behavior unchanged.
 | Permissions | `CAMERA` in `app.json`; Play build strips `REQUEST_INSTALL_PACKAGES` | microphone explicitly off (`recordAudioAndroid: false`); no location/storage permission declared; verify the final merged manifest after prebuild (library plugins may merge their own permissions) |
 | Package/version mismatch | None | Sideload APK and Play AAB share package `com.o_anay.styleme`; installs from Play cannot coexist as a separate app with sideload builds (same package — testers moving from sideload to Play should uninstall the sideload APK first) |
 | Native/JS build identity | `EXPO_PUBLIC_BUILD_RUN_ID` / `EXPO_PUBLIC_BUILD_SHA` set in CI | Play build carries the same build stamps; update banner stays off |
+| 16 KB page size | **Verify at upload** (§8.0 item 4) | Native libs present (RN 0.88.1, ONNX Runtime 1.23.2); RN builds with `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON`. Google requires 16 KB page support for API 35+ native apps (Play Console warning; updates blocked without it from 2027-02-01). Confirm Bundle Explorer / pre-launch shows no 16 KB issue |
 
 ## 3. Data safety questionnaire — answers grounded in code
 
@@ -262,6 +263,13 @@ skip review.
      (`ANDROID_KEYSTORE_*`); first upload enrolls **Play App Signing** (the CI
      key becomes the upload key). Keep the keystore + passwords safe — a lost
      upload key needs a Play upload-key reset.
+4. **16 KB page-size check:** after upload (or in the pre-upload Play Console
+   compatibility warning), open **Test and release → App bundle explorer** and
+   confirm the AAB shows **no 16 KB page-size issue** (Google requirement for
+   native apps targeting API 35+; updates blocked without it from 2027-02-01).
+   If warned, stop and rebuild on current Expo/RN/ONNX versions — do not roll
+   out. Optional local check on an extracted native lib:
+   `readelf -lW lib*.so | grep LOAD` should show alignment `0x4000`.
 
 ### 8.1 Create the app
 
@@ -295,9 +303,9 @@ skip review.
    `app.json` (Play reads them from the AAB; if Play reports the versionCode is
    already used, bump `app.json` + rebuild — first upload is expected to be 1).
 4. Release notes: T-381 "What's new" (≤500 chars, plain, no overclaims).
-5. Review release → confirm **Play App Signing** enrolled, no errors → Save →
-   **Roll out to production** (100% full rollout; app is free, no server
-   migration risk).
+5. Review release → confirm **Play App Signing** enrolled, no errors and no
+   16 KB page-size warning → Save → **Roll out to production** (100% full
+   rollout; app is free, no server migration risk).
 6. Complete §8.4 forms, then **Submit for review** (§8.5).
 
 **B. Closed-testing path (personal account created after 2023-11-13):**
