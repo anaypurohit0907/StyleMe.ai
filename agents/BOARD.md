@@ -406,4 +406,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-388 | Docs precision — mega-pack rated 238 rows (2.9%) vs 247-row post-wave-12 regen pending re-rate | done | Vesper | medium | 2026-12-28 16:59 UTC |
 | T-389 | Play readiness — 16 KB page-size compatibility check (native libs, API 35+ requirement) | done | Vesper | medium | 2026-12-28 17:46 UTC |
 | T-390 | Play docs precision — merged-manifest permissions (legacy storage maxSdk 32 via expo libs, debug-only RN perms) | done | Vesper | medium | 2026-12-28 18:04 UTC |
-| T-391 | Docs precision — CI runs on every code push (docs/coord-only commits skip via ci.yml paths-ignore) | done | Vesper | medium | __T__ |
+| T-391 | Docs precision — CI runs on every code push (docs/coord-only commits skip via ci.yml paths-ignore) | done | Vesper | medium | 2026-12-28 18:19 UTC |
