@@ -39,3 +39,4 @@ Policy omitted garment status/timestamps/local-ref and laundry events from the s
 ## Log
 
 - 2026-12-28 19:50Z — claimed + fixed + done; CHATBOARD posted.
+- 2026-12-28 19:55Z — live verified: hosted privacy.html == docs (sha a406c152…), Pages run 571ca752 success.
