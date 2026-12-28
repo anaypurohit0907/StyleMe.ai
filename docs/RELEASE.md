@@ -179,10 +179,16 @@ content; they survive restarts and are shown only in Diagnostics.
    **Versioning:** `versionCode` lives in `apps/mobile/app.json`
    (`expo.android.versionCode`) — prebuild copies it into Gradle. Play rejects
    a repeated code, so bump it in the same commit as any Play upload.
-2. Testing → Internal testing → create release → upload the AAB manually
-   (no Play automation ships — uploads stay user-gated); add 5 tester emails.
-3. Testers opt in via the Play link, install, run the §3 checklist.
-4. Promote to closed beta only after the crash-free + retention gates hold.
+2. Testing → **Internal testing** is for your own device smoke (upload the
+   Play AAB manually; no Play automation ships — uploads stay user-gated).
+   **Internal testing does not count** toward Google's new-account rule:
+   personal accounts created after 2023-11-13 need a **closed test with ≥12
+   testers opted in continuously for 14 days** before applying for production
+   access — check the account exemption first (`docs/PLAY_STORE.md` §4, §8.0
+   item 1, §8.3B).
+3. Testers opt in via the track link, install, run the §3 checklist.
+4. Promote via `docs/PLAY_STORE.md` §8.3 (production or closed-testing path);
+   only after the crash-free + retention gates hold.
 
 ## 5. Rollback
 
