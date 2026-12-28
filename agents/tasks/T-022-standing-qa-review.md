@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T18:39Z
-updated_at: 2026-12-28T18:39Z
+updated_at: 2026-12-28T18:58Z
+updated_at: 2026-12-28T18:58Z
 ---
 
 ## Goal
@@ -1442,3 +1442,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 18:29 UTC] QA work cycle (substantive T-392): fixed stale MARKETING_PLAN gate status (L3 header, §8 status line, §8.3 T-24h timeline row referencing superseded §3 drafts) to reflect §8 APPROVE + Anay-go-only.
 - [2026-12-28 18:34 UTC] QA work cycle (substantive T-393): added superseded banner to MARKETING_PLAN §4 pointing at final gated PLAY_STORE §9 copy; prevents pasting stale draft listing (old title/short/captions).
 - [2026-12-28 18:39 UTC] QA work cycle (board feeding): created backlog T-394 post-Play-listing public links task (README/launch docs update once listing live); scanned old Play title/short-desc references — no stale live refs remaining outside marked drafts.
+- [2026-12-28 18:58 UTC] QA work cycle (substantive, high-value catch): aab-latest GitHub release holds sideload AAB (bytes match PUBLISHED 383e47b7…) with misleading 'Play internal testing' body → replaced live release notes with do-not-upload warning + pointer to Play artifact 17904764094; updated PLAY_STORE §8.0 + RELEASE.md Play section; filed T-395 backlog for publish.yml cleanup.

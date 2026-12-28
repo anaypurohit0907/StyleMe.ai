@@ -168,11 +168,14 @@ content; they survive restarts and are shown only in Diagnostics.
 
 ### Play internal testing
 
-1. Create the app in Play Console (package `com.o_anay.styleme`); upload an AAB.
-   CI builds a signed `app-release.aab` on every main push touching mobile
-   (`android.yml`: `bundleRelease` with the same vision-v2 fetch + signing
-   setup as the APK). Download it from the run's `styleme-aab-release`
-   artifact, or grab `aab-latest` from the repo releases.
+1. Create the app in Play Console (package `com.o_anay.styleme`); upload the
+   **Play AAB** — the `play-aab` job artifact **`styleme-play-aab-release`**
+   from the latest green main `Android APK` run (`EXPO_PUBLIC_PLAY_BUILD=1`:
+   strips `REQUEST_INSTALL_PACKAGES`, disables the updater; see
+   `docs/PLAY_STORE.md` §8.0). **Never upload** the sideload
+   `styleme-aab-release` artifact, the `aab-latest` release asset, or the
+   `apk-latest` APK — they carry `REQUEST_INSTALL_PACKAGES` + the GitHub
+   updater.
    **Versioning:** `versionCode` lives in `apps/mobile/app.json`
    (`expo.android.versionCode`) — prebuild copies it into Gradle. Play rejects
    a repeated code, so bump it in the same commit as any Play upload.

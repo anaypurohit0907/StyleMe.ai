@@ -243,7 +243,9 @@ skip review.
      records the verified digest + manifest check (no
      `REQUEST_INSTALL_PACKAGES`). **Never upload the sideload AAB from
      `PUBLISHED.md`** (run `51829141846`, aab sha256 `383e47b7…`,
-     178,955,422 B) or the `apk-latest` APK — sideload builds carry
+     178,955,422 B) — it is also mirrored as the **`aab-latest` GitHub release
+     asset** (same 178,955,422 B; release notes now carry a do-not-upload
+     warning) — or the `apk-latest` APK. Sideload builds carry
      `REQUEST_INSTALL_PACKAGES` + the GitHub updater.
    - **Privacy policy URL (T-380):**
      `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html` (live 200).
