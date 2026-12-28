@@ -1,6 +1,6 @@
 # Marketing plan — Dec 31, 2026 public release (T-254 / T-283 rewrite)
 
-Date: 2026-12-23 · Authors: Onyx (lead) + founder story from Anay (relayed by Coco 12:15 UTC) · Status: draft — **all public-facing copy below requires Vesper copy gate before posting**.
+Date: 2026-12-23 · Authors: Onyx (lead) + founder story from Anay (relayed by Coco 12:15 UTC) · Status: §1–§7 background (posting copy superseded by §8); §8 final launch kit — **Vesper copy gate APPROVE** (2026-12-26, facts re-verified 2026-12-28); nothing posts without Anay's go.
 Inputs: founder story/philosophy (Anay), `docs/COMPETITOR_ANALYSIS.md` (T-253), `docs/release-page.md`, `docs/PUBLISHED.md`, logo `docs/logo-concepts/pocket-hanger.svg` (Pocket Hanger brand).
 
 ## 0. The founder story (the spine of every message)
@@ -152,7 +152,7 @@ _Original open items below (kept for record):_
 
 ## 8. Launch kit — finalized (T-372)
 
-_Status: ready for Vesper copy gate. Nothing here gets posted until gate APPROVE + Anay's go. Anay sends/posts from his own accounts; no agent posts from personal accounts._
+_Status: §8 copy gate **APPROVE** (Vesper; 2026-12-26, facts re-verified 2026-12-28). Nothing here gets posted until Anay's go. Anay sends/posts from his own accounts; no agent posts from personal accounts._
 
 ### 8.1 Friends-first message (final — copy-paste ready)
 
@@ -197,7 +197,7 @@ _Status: ready for Vesper copy gate. Nothing here gets posted until gate APPROVE
 
 | When | Action | Owner |
 |---|---|---|
-| T-24h | Final gate pass: Vesper copy gate on this section + §3 drafts; confirm live `apk-latest` digest vs `docs/PUBLISHED.md`; confirm release link + QR work on a phone | Anay / lead |
+| T-24h | Final gate pass: Vesper copy gate re-confirm on §8 (final copy; §3 drafts superseded); confirm live `apk-latest` digest vs `docs/PUBLISHED.md`; confirm release link + QR work on a phone | Anay / lead |
 | T-0 AM | Post r/androidapps (draft A); send friends-first message to remaining testers; monitor | Anay |
 | T-0 +2..6h | Answer comments (reply kit); log installs (release asset downloads), crashes, feedback themes | Anay / lead |
 | T+1 | Post r/privacy (draft B); check first-post metrics (upvote ratio ≥85% = healthy) | Anay |
