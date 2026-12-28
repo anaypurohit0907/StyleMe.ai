@@ -372,7 +372,8 @@ not ready):
 
 ### 8.8 Do-not list
 
-- Do **not** upload the `apk-latest` APK/AAB (sideload carries
+- Do **not** upload the `apk-latest` APK/AAB, the sideload `styleme-aab-release`
+  artifact, or the `aab-latest` release asset (sideload carries
   `REQUEST_INSTALL_PACKAGES` + the GitHub updater → policy rejection risk).
 - Do **not** promise Play availability on Dec 31 before review approval (and
   before the closed-testing rule is cleared if it applies).
@@ -382,7 +383,7 @@ not ready):
 
 ## 9. Play Store listing copy pack (T-381)
 
-_Ready for Vesper copy gate; public copy — nothing here gets posted until gate APPROVE + Anay submits the Play listing. Char limits verified below._
+_§9 copy gate **APPROVE** (Vesper; 2026-12-26, char limits re-verified 2026-12-28). Nothing here gets posted until Anay submits the Play listing._
 
 ### 9.1 App title (limit 30; 26 chars)
 
