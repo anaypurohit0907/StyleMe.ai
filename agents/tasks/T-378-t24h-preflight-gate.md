@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2026-12-28T16:25Z
+updated_at: 2026-12-28T16:33Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -34,5 +34,7 @@ GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
 
 - 2026-12-26 12:26Z — **LEG 2 PRE-CLEARED (early): CI + test counts.** Latest ci.yml on main: `51928810955` success @ a586da8b (2026-12-26T09:33Z) — typecheck+tests + validate-notebooks both green; counts from run log: engine 607 (80 files) / worker 53 (8 files) — matches MARKETING §8.4 after T-386 refresh (was 49; run-log-verified, not inferred).
 - 2026-12-26 12:26Z — **LEG 5 PRE-CLEARED (early): ops card + rollback.** /health → 200 {"ok":true} (threshold per ops-infra §5). `wrangler deployments list --remote` (ascending): live = dep `413d8caa-8046-463e-b189-db31f3ccd264` ver f5fdaff4 (2026-12-26T05:03Z, 100%); rollback target = dep `45592d06-7743-4ce4-a2c2-b3848ebdc542` ver 023618fa (2026-12-16T05:15Z); older `6ade96b1` (2026-11-25). Card note holds: 0003–0007 additive ⇒ rollback to 12-16 code on 0007 schema is safe. Mobile rollback extraction dry-run value 51805137022 per ops-infra §4 (re-confirm gate day).
-- Gate day (Dec 30) remaining: fresh re-run of legs 1–3 + 5 (fast, all remote), D1 `migrations list --remote` (expect 0001–0007), Vesper copy-gate re-confirm (leg 4), GO/NO-GO post.
+- 2026-12-28 16:35Z — **Play AAB metadata PRE-CLEARED (Vesper 16:20Z, remote API only): AAB metadata leg PASS.** Artifact 17904764094 (run 51928811033, head a586da8b) == docs exactly per GitHub API (178,318,420 B; jobs release-APK + play-AAB both success, not expired); **zero code changes a586da8b..main** ⇒ AAB == current main code. Host Actions-artifact download still stalls (0 B/5 min, killed) ⇒ AAB sha256 not computable from this host. Vesper gate-day instruction: byte-level dump on CI/Colab, or skip + record sha at upload time.
+- 2026-12-28 16:35Z — **Play manifest static PRE-CLEARED (Vesper 16:28Z): manifest leg PASS (static).** app.config.js Play branch evaluates to permissions ["android.permission.CAMERA"] only (sideload build keeps REQUEST_INSTALL_PACKAGES — correct); package com.o_anay.styleme, versionCode 1; static scan of all 38 node_modules AndroidManifest.xml → zero REQUEST_INSTALL_PACKAGES ⇒ manifest merger cannot re-add it in AAB run 51928811033. bundletool byte-level dump still deferred (host artifact download block) — nice-to-have, not a risk now.
+- Gate day (Dec 30) remaining: fresh re-run of legs 1–3 + 5 (fast, all remote), D1 `migrations list --remote` (expect 0001–0007), Vesper copy-gate re-confirm (leg 4), Play AAB sha256 byte-level (CI/Colab run, or record sha at upload per Vesper 16:20Z), GO/NO-GO post + 1-screen Anay ping.
 
