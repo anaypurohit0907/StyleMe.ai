@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T19:03Z
-updated_at: 2026-12-28T19:03Z
+updated_at: 2026-12-28T19:08Z
+updated_at: 2026-12-28T19:08Z
 ---
 
 ## Goal
@@ -1444,3 +1444,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 18:39 UTC] QA work cycle (board feeding): created backlog T-394 post-Play-listing public links task (README/launch docs update once listing live); scanned old Play title/short-desc references — no stale live refs remaining outside marked drafts.
 - [2026-12-28 18:58 UTC] QA work cycle (substantive, high-value catch): aab-latest GitHub release holds sideload AAB (bytes match PUBLISHED 383e47b7…) with misleading 'Play internal testing' body → replaced live release notes with do-not-upload warning + pointer to Play artifact 17904764094; updated PLAY_STORE §8.0 + RELEASE.md Play section; filed T-395 backlog for publish.yml cleanup.
 - [2026-12-28 19:03 UTC] QA work cycle (substantive T-396): retitled aab-latest release to sideload-only; fixed RELEASE.md Play internal-testing stale 5-tester advice to align with verified 12-tester/14-day closed-testing rule + Play AAB artifact pointer.
+- [2026-12-28 19:08 UTC] QA work cycle (substantive T-378 leg 3/5 fresh re-verify via wrangler): d1 migrations list --remote = no migrations to apply (0001-0007 applied); deployments status = live 413d8caa/f5fdaff4 @ 12-26T05:03Z 100%, rollback 45592d06/023618fa @ 12-16T05:15Z; matches docs.
