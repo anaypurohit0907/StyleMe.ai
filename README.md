@@ -104,7 +104,7 @@ Verified against current main (2026-12-26); deep dives and sources are linked be
 | Vision — pair coherence | Held-out AUC **0.8825** on real street pairs · **0.9745** on DeepFashion2 |
 | Vision — ONNX parity | MobileCLIP-S1 ONNX vs PyTorch cosine **1.000** over 20 crops |
 | Outfit quality | **1,050+** outfits across 11 fresh oracle batches (batch-01–06, 08–12) + a 247-outfit mega-pack, plus regression/regen packs |
-| Outfit quality — verdicts | Batch-01/02/06 thumbs-down **65/65 cleared**; post-wave regen re-rates **0 down** (batch-11, batch-09); fresh packs converged to **2.0%** (batch-12) and **2.9%** (mega-pack) |
+| Outfit quality — verdicts | Batch-01/02/06 thumbs-down **65/65 cleared**; post-wave regen re-rates **0 down** (batch-11, batch-09); fresh packs converged to **2.0%** (batch-12) and **2.9%** (238-row mega-pack; 247-row post-wave-12 regen pending re-rate) |
 | Tests | 80 engine test files + worker test suite; CI runs typecheck + tests + mobile lint + notebook validation on every push |
 
 ## The technology
