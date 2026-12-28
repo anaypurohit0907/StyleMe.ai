@@ -16,10 +16,12 @@ https://anaypurohit0907.github.io/StyleMe.ai/privacy.html (200), listing copy
 Play Console contact email (`ap1851@srmist.edu.in` currently used in policy)
 and check the account type/creation-date rule below before uploading.
 
-- **Technical readiness: GO on main once this PR's `play-aab` workflow job is
-  green.** The Play artifact is the `styleme-play-aab-release` CI artifact
-  (signed `.aab`, Play-safe: no `REQUEST_INSTALL_PACKAGES`, update checker
-  disabled). **Do NOT upload the sideload AAB/APK from `apk-latest`.**
+- **Technical readiness: GO** — `play-aab` job green on main run
+  `51928811033` (head `a586da8b`, both jobs success; zero code changes
+  `a586da8b..main`). The Play artifact is the `styleme-play-aab-release` CI
+  artifact (signed `.aab`, Play-safe: no `REQUEST_INSTALL_PACKAGES`, update
+  checker disabled). **Do NOT upload the sideload AAB/APK from `apk-latest`,
+  `aab-latest`, or the sideload `styleme-aab-release` artifact.**
 - **Policy/technical blockers: none in the app.** The one schedule risk is
   **Google's account rule** (below): a personal Play Console account created
   after 2023-11-13 must run a closed test with 12 testers opted in for 14
