@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T19:35Z
-updated_at: 2026-12-28T19:35Z
+updated_at: 2026-12-28T19:38Z
+updated_at: 2026-12-28T19:38Z
 ---
 
 ## Goal
@@ -1452,3 +1452,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 19:30 UTC] QA work cycle: verified live privacy.html == docs (sha f3ffedc5…, mask-edit disclosure present); reviewed merged #260 T-395 publish.yml relabel (one-line create-title/notes change, warning persisted).
 - [2026-12-28 19:34 UTC] QA work cycle (substantive T-400 privacy payload audit): D1 counts users 63/onboarding 0/tone 0, garments 143, wear 10, learn 11, laundry 2, mask_edits 10, suggestions 1; sync stores photoRef path string only; policy sync list completed with status/timestamps/local-ref + laundry; hosting re-verify pending.
 - [2026-12-28 19:35 UTC] QA work cycle: verified live privacy.html == docs (sha a406c152…; Pages run 571ca752 success).
+- [2026-12-28 19:38 UTC] QA work cycle (verification): privacy md/html parity (only markup diffs); reset flow dna.tsx matches policy (local emptyPreference+explore clear + queued server prefs reset); policy/code/live consistent.
