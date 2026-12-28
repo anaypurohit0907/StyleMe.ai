@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T17:50Z
-updated_at: 2026-12-28T17:50Z
+updated_at: 2026-12-28T18:04Z
+updated_at: 2026-12-28T18:04Z
 ---
 
 ## Goal
@@ -1434,3 +1434,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 17:33 UTC] QA work cycle (substantive rider-suite QA): 28/28 rider YAMLs parse clean (28 test entries, fields uniform), 95 steps all with goal+finalScreenAssertion; T-313 rider exists and aligns with current banner copy; no malformed riders.
 - [2026-12-28 17:46 UTC] QA work cycle (substantive T-389): external policy check found 16 KB page-size requirement absent from PLAY_STORE; verified targetSdk/compileSdk/minSdk == Expo autolinking defaults (36/37/24) and API 36 requirement current; added §2 row + §8.0 item 4 + §8.3A check with RN flexible-page-size flag evidence; flagged Viv for T-378.
 - [2026-12-28 17:50 UTC] QA work cycle (T-389 evidence): cached onnxruntime-android AAR arm64 .so LOAD align 0x4000 (16KB-compatible) + RN flexible page flag verified; noted cache version differs from pinned 1.23.2 so final check stays at Play Console/gate.
+- [2026-12-28 18:04 UTC] QA work cycle (substantive T-390): scanned all 38 node_modules manifests — no location/mic perms; legacy storage perms maxSdkVersion=32 from expo-file-system/expo-image, RN debug-only perms excluded release; rewrote PLAY_STORE §2 Permissions row; no code change so Play AAB 51928811033 stays valid.
