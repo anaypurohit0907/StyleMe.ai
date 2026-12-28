@@ -55,7 +55,7 @@ flowchart TB
   end
 
   subgraph Cloud["☁️ Optional worker — Cloudflare Worker"]
-    API["Hono API /v1<br/>auth · attributes + embeddings sync · tone"]
+    API["Hono API /v1<br/>auth · non-photo sync (attrs, embeddings, events, masks) · tone"]
     D1[("D1 database<br/>7 migrations")]
     API --> D1
   end
@@ -73,13 +73,13 @@ flowchart TB
 
   Engine -. imports .-> Schema
   UI -. imports .-> Design
-  Phone -. optional sync: attrs + embeddings only, never photos .-> API
+  Phone -. anonymous sync: attrs, embeddings, events, mask grids — never photos .-> API
   Flywheel -. ONNX heads + metadata; encoder bundle .-> Vision
   Checks --> Release
 ```
 
 - **Everything that matters runs on the phone.** Capture, tagging, recommendations, learning, tone and explanations work offline; the worker is optional for sync.
-- **Photos never leave the device.** The worker stores attributes and embeddings only; R2 photo backup is intentionally disabled in `wrangler.jsonc`.
+- **Photos never leave the device.** The worker stores attributes, embeddings, wear/learning events, and mask-edit grids — never photos; R2 photo backup is intentionally disabled in `wrangler.jsonc`.
 
 ## What makes it different
 

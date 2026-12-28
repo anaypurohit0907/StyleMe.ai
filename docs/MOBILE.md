@@ -10,7 +10,7 @@ This is the **Expo SDK 58 / React Native 0.88** app that ships to Android (arm64
 
 StyleMe photographs your clothes, tags them with an **on-device vision pipeline** (MobileCLIP-S1 + probe heads, ONNX), builds a local wardrobe, and recommends outfits via the **pure-TS engine** (`packages/engine`) that runs **offline inside the app** — same code path as the Cloudflare Worker, same rules, same notes. The Worker is a sync/backup/tone layer only; recommendations never require a network round-trip.
 
-Photos stay on the phone by design. The worker stores attributes + embeddings, never photos (R2 photo backup intentionally disabled).
+Photos stay on the phone by design. The worker stores attributes, embeddings, wear/learning events, and mask-edit grids, never photos (R2 photo backup intentionally disabled).
 
 ---
 

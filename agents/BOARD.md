@@ -416,3 +416,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-398 | PLAY_STORE §0 TL;DR stale conditional — "GO once this PR's play-aab job is green"; name aab-latest in do-not-upload | done | Vesper | medium | 2026-12-28 19:18 UTC |
 | T-399 | Privacy policy gap — mask-edit sync (2× 320² grayscale mask PNGs) undisclosed; policy+html+README+HOW_IT_WORKS+listing+§8.4 fixed | done | Vesper | high | 2026-12-28 19:27 UTC |
 | T-400 | Privacy sync payload exhaustive audit — disclose garment status/timestamps/local ref + laundry events (follow-up T-399/Wren note) | done | Vesper | high | 2026-12-28 19:34 UTC |
+| T-401 | Docs precision — sync scope wording ("attributes + embeddings only") misses events + mask-edit grids in README/ARCHITECTURE/MOBILE/WORKER/LAUNCH_READINESS | done | Vesper | medium | 2026-12-28 19:43 UTC |

@@ -32,9 +32,10 @@ user-visible capabilities:
 - **App UX**: Today / Wardrobe / DNA tabs, 6 named themes + mode dropdown,
   why-panel reasoning, update checker with APK SHA-256 verification, backup and
   restore chooser, settings race guards, Nightowl default theme
-- **Optional worker**: Cloudflare Worker (Hono + D1) for auth, attributes +
-  embeddings sync; photos never leave the phone; R2 photo backup intentionally
-  disabled in `wrangler.jsonc`
+- **Optional worker**: Cloudflare Worker (Hono + D1) for auth and anonymous
+  sync (attributes, embeddings, wear/learning events, mask-edit grids); photos
+  never leave the phone; R2 photo backup intentionally disabled in
+  `wrangler.jsonc`
 - **Release safety**: manual `publish.yml` dispatch publishes exact verified
   Android artifacts (no rebuild); rollback = re-publish an earlier verified run
 

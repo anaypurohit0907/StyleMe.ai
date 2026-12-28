@@ -93,7 +93,7 @@ erDiagram
   }
 ```
 
-**Photos are never stored.** `photo_ref` is a client-side local path; R2 is intentionally disabled (commented out of `wrangler.jsonc`). The worker stores attributes + embeddings only.
+**Photos are never stored.** `photo_ref` is a client-side local path; R2 is intentionally disabled (commented out of `wrangler.jsonc`). The worker stores attributes, embeddings, wear/learning events, and mask-edit grids (probability + edited mask PNGs), never photos.
 
 ## 4. Rate limiting
 

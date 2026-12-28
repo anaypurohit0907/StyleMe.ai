@@ -47,7 +47,7 @@ graph TB
 | ML pipeline | `ml/` | Python (Colab notebooks) | Training + evaluation; artifacts feed the app |
 
 **Key invariants:**
-- **Photos never leave the phone.** R2 is present in `wrangler.jsonc` but commented out — the worker stores attributes + embeddings, never images.
+- **Photos never leave the phone.** R2 is present in `wrangler.jsonc` but commented out — the worker stores attributes, embeddings, wear/learning events, and mask-edit grids, never photos.
 - **No account required.** Device ID doubles as user ID; JWT minted at first registration; one-time registration secret stored in SecureStore.
 - **Offline-first.** The worker being unreachable changes nothing the user sees.
 
