@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T19:53Z
-updated_at: 2026-12-28T19:53Z
+updated_at: 2026-12-28T19:59Z
+updated_at: 2026-12-28T19:59Z
 ---
 
 ## Goal
@@ -1467,3 +1467,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - **aab-latest**: live title "AAB latest — sideload only (NOT for Play)" + body warning; publish.yml relabeled (#260); upload only styleme-play-aab-release.
 - **Anay open items**: contact email confirm (ap1851@srmist.edu.in); Play Console account type/creation-date rule (§4); upload Play AAB; 6 screenshots from live build; §8.4 forms.
 - [2026-12-28 19:53 UTC] QA work cycle (substantive hygiene audit): dormant photos route 503-guarded before parse; no tracked secrets/keystores; secret-pattern scan 0 hits; GPL v2 LICENSE matches README.
+- [2026-12-28 19:59 UTC] QA work cycle (substantive T-402): corrected Play §3 row (onboarding local-only; learn-event context occasion/mood/weather, no city) after code+D1 audit.
