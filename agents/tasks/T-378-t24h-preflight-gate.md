@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2026-12-28T16:59Z
+updated_at: 2026-12-28T17:01Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -39,5 +39,6 @@ GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
 - 2026-12-28 16:44Z — **Privacy/data-safety pre-cleared (Vesper 16:38Z): code audit PASS.** All Play-submitted claims match shipped code: crash reports default ON (_layout L44) with Settings "Crash reports" toggle (dna.tsx L829-832) persisting meta + immediate Sentry.close()/init; sendDefaultPii:false + replay maskAllText/maskAllImages ⇒ "no PII, masked replays" claim true; weather is direct app→Open-Meteo geocoding/forecast (local.ts L325/356), no server-side location map. No discrepancies ⇒ §3 data-safety answers + privacy text stand as-is.
 - 2026-12-28 16:47Z — **Play inputs PRE-CLEARED (Vesper 16:43Z): byte/exact verification PASS.** Hosted privacy.html sha256 == docs/privacy.html (6,300 B, identical); icon 512×512 8-bit RGBA fully opaque (alpha min 255, 8,151 B ≤ 1 MB); feature graphic 1024×500 RGBA opaque (18,330 B) — all match PLAY_STORE §7 exactly; app 0.1.0 / versionCode 1 matches runbook release name "0.1.0 (1)".
 - 2026-12-28 16:52Z — **LEG 4 PRE-CLEARED (Vesper 16:48Z): copy-gate re-gate PASS.** §8 launch-kit copy re-verified vs repo facts: pair_head_union_eval.json head_auc 0.8825 (flywheel) / 0.9745 (DF2) exact match; mega-pack.md numbered rows = 247 (256 pipe lines − headers/separators); README 1,050+ / 11 batches (01–06, 08–12) matches whitelist; tests 607/53 @ 51928810955, live build PUBLISHED.md unchanged. §8.1–8.4 copy APPROVE, no edits needed. Constraint: §7 line "not on Play yet" must stay true until listing live (Anay action).
+- 2026-12-28 16:59Z — **Play listing copy PRE-CLEARED (Vesper 16:54Z): §9 independent re-gate PASS.** Char counts exact vs claims (script-measured): title 26/30, short 62/80, full 2432/4000, what's-new 302/500. Disclosures in full description accurate — anonymous sync on-by-default + scope, Sentry on-by-default + Settings off, Open-Meteo city, live privacy URL 200. No banned claims ("100% accurate"/"AI stylist"/"no data collected" all absent or negated). §9 remains APPROVE, no edits.
 - Gate day (Dec 30) remaining: fresh re-run of legs 1–3 + 5 (fast, all remote), D1 `migrations list --remote` (expect 0001–0007), leg-4 copy re-confirm (pre-cleared Dec 28 — quick re-check suffices), Play AAB sha256 byte-level (CI/Colab run, or record sha at upload per Vesper 16:20Z), GO/NO-GO post + 1-screen Anay ping.
 
