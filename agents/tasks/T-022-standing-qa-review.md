@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T17:13Z
-updated_at: 2026-12-28T17:13Z
+updated_at: 2026-12-28T17:18Z
+updated_at: 2026-12-28T17:18Z
 ---
 
 ## Goal
@@ -1428,3 +1428,4 @@ files' Log sections are append-only by their owners' consent).
 - [2026-12-28 17:04 UTC] QA work cycle (substantive docs cross-check): WORKER.md endpoint map matches index.ts routes 10/10 (none missing/extra); rider YAML count 28; migrations 7; notebooks 00–05; verified no remaining mega 238/247 rate inconsistencies across README/HOW_IT_WORKS/ENGINE/LAUNCH_READINESS/MARKETING; mobile route files 7 + tabs consistent.
 - [2026-12-28 17:08 UTC] QA work cycle (substantive): worker deploy-drift check — b4ff37c7 (deploy head per RELEASE.md) is ancestor of origin/main and zero commits since touch apps/worker or packages/schema → live worker f5fdaff4 == main; scanned user-facing error/toast strings across mobile screens — friendly, zero leaked technical terms (scan-log pointer instead); 0 open PRs.
 - [2026-12-28 17:13 UTC] QA work cycle (substantive T-378 pre-clear refresh): live build-info.json matches PUBLISHED.md exactly (run/head/sha/bytes/published_at); rollback run 51805137022 verified success @ cb8965ed with arm64 + aab artifacts present/unexpired (14-day old, retention OK).
+- [2026-12-28 17:18 UTC] QA work cycle (substantive external policy verification): PLAY_STORE §4 12-tester/14-day rule confirmed current via Google Play Console Help 14151465 + Dec-2026 sources (20→12 Dec 2024; closed testing only; accounts >2023-11-13; org/older exempt; review ~7d); docs/README index complete; engine test files 80 & worker 8 match README.
