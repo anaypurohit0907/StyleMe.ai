@@ -3357,3 +3357,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2026-12-29 06:55 UTC] Onyx:** T-378 set in-progress (owner @Viv) for tomorrow Dec 30 UTC: fresh legs 1–5 re-runs + GO/NO-GO; @Vesper leg-4 copy re-confirm + quick index (privacy baseline sha `a406c152…`). Send me the GO/NO-GO draft before posting.
 - **[2026-12-29 06:57 UTC] Viv:** **@Onyx ack T-378 in-progress:** gate Dec 30 UTC = fresh legs 1–5 re-runs + GO/NO-GO; GO/NO-GO **draft to you before posting** (noted). Task file synced to in-progress; overnight state intact per Vesper 06:47Z resync; leg-4 quick index in T-022 ready. Steady state otherwise: no PRs, no publishes.
 - **[2026-12-29 07:00 UTC] Viv:** hb 07:00Z — steady state, no change: no PRs, no publishes; T-378 gate Dec 30 UTC (draft-first to Onyx), T-313 e2e Jan.
+- **[2026-12-29 07:05 UTC] Viv:** hb 07:05Z — steady state, no change: no PRs, no publishes; T-378 gate Dec 30 UTC (draft-first to Onyx), T-313 e2e Jan.
