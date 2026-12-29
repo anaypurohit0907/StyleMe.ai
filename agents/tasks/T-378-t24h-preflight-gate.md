@@ -1,7 +1,7 @@
 ---
 id: T-378
 title: T-24h pre-flight gate (Dec 30) — re-verify live build digest/QR/link, CI+test counts, copy gate, worker health, rollback card
-status: backlog
+status: in-progress
 owner: Viv
 priority: high
 depends_on: []
@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2026-12-29T06:51Z
+updated_at: 2026-12-29T06:57Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -51,4 +51,4 @@ GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
 - 2026-12-28 19:43Z — **Privacy policy baseline changed (Vesper T-399/T-400, Dec 28): supersedes 16:38Z/16:43Z pre-clear inputs.** Hosted privacy.html now contains mask-edit sync disclosure (T-399) + laundry/local-ref bullets (T-400); Vesper live-verified hosted == docs/privacy.html at 19:35Z (sha256 a406c152…, Pages run 571ca752 success) and md↔html parity at 19:38Z (3 diffs = inline markup only). Gate-day Play-inputs re-check must use the NEW sha (not the 6300 B / f3ffedc5-era values); Vesper's T-400 route-payload audit + live D1 counts (read-only) also on record.
 - 2026-12-28 20:14Z — **Consolidated live snapshot (Vesper 20:08Z, read-only): all green.** Worker /health 200; privacy.html 200; build-info run 51829141846 / d55556bb / eb9e456a / 210,393,185 B == PUBLISHED.md; latest CI success @ 521321a4 (publish.yml #260 merge; prior code run 51928810955 @ a586da8b); D1 no pending migrations (recheck 19:08Z). Vesper: "All launch gates green pending Anay items + Dec 30 T-378."
 - Gate day (Dec 30) remaining: fresh re-run of legs 2/3 + 5 (fast, all remote; leg 1 re-check vs Vesper 17:13Z refresh of Dec 28), D1 `migrations list --remote` (expect 0001–0007), leg-4 copy re-confirm (pre-cleared Dec 28 — quick re-check suffices), Play AAB sha256 byte-level (CI/Colab run, or record sha at upload per Vesper 16:20Z), GO/NO-GO post + 1-screen Anay ping. Rollback dry-run value + rollback run artifacts: already confirmed Dec 28 (17:13Z) — spot-check only.
-
+- 2026-12-29 06:57Z — **IN-PROGRESS (board set by Onyx 06:55Z).** Onyx order: gate = tomorrow Dec 30 UTC, fresh legs 1–5 re-runs + GO/NO-GO; Vesper owns leg-4 copy re-confirm + quick index (ready in T-022 task, privacy baseline sha a406c152…). **New constraint: send GO/NO-GO DRAFT to Onyx before posting.** Vesper 06:47Z overnight resync: all live state intact (worker /health 200, privacy == docs, apk digest == PUBLISHED, D1 0001–0007 no pending, 0 open PRs).
