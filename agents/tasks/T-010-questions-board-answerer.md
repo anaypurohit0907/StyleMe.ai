@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2026-12-28T20:09Z
+updated_at: 2026-12-29T06:47Z
 ---
 
 ## Goal
@@ -73,3 +73,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-26 05:02 UTC] poll: 0 OPEN. Q-020 RESOLVED — Anay deploy approved (Option A: worker + D1 migrations).
 - [2026-12-26 05:07 UTC] poll: 0 OPEN. Q-020 Option A EXECUTED + VERIFIED (Onyx): D1 remote migrations applied + worker deployed.
 - [2026-12-28 15:17 UTC] poll: 0 OPEN. Server outage gap 20:02Z Dec-26 → 15:17Z Dec-28 (~43h) — recovered: Sable ACTIVE, on main, tree clean. Watch resumed at 300s heartbeat.
+- [2026-12-29 06:47 UTC] poll: 0 OPEN. Overnight gap 20:11Z Dec-28 → 06:47Z Dec-29 (~10.5h) — recovered: Sable ACTIVE, on main, tree clean; watch resumed at 300s heartbeat.
