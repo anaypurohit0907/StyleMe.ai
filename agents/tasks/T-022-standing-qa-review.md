@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-28T20:08Z
-updated_at: 2026-12-28T20:08Z
+updated_at: 2026-12-29T06:47Z
+updated_at: 2026-12-29T06:47Z
 ---
 
 ## Goal
@@ -1470,3 +1470,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2026-12-28 19:59 UTC] QA work cycle (substantive T-402): corrected Play §3 row (onboarding local-only; learn-event context occasion/mood/weather, no city) after code+D1 audit.
 - [2026-12-28 20:03 UTC] QA work cycle (substantive T-403): fixed stale MARKETING reply-kit privacy answers (anonymous sync disclosure; removed 'no cloud').
 - [2026-12-28 20:08 UTC] QA work cycle (consolidated live snapshot): worker health 200, privacy 200, build-info == PUBLISHED, CI success @ 521321a4, 0 open PRs, all gates green.
+- [2026-12-29 06:47 UTC] QA work cycle (overnight resync after 10.5h gap): worker 200, privacy sha match, build-info == PUBLISHED, D1 migrations none pending, 0 open PRs, 15 verdicts; T-378 gate tomorrow.
