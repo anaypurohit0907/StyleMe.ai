@@ -5,6 +5,11 @@ Anay decision 2026-12-26: **public release = Play Store listing on Dec 31**
 sideload channel). This file is the technical + policy readiness record and
 the GO/NO-GO checklist. Deploy/publish remains Anay-gated.
 
+_Status 2027-01-02: the planned Dec 31 window passed during a Dec 29–Jan 2
+automation gap. T-378 was re-run on the unchanged live state and **GO was
+reaffirmed** (fresh legs 1–5 PASS). Execution — Play upload/submission and the
+Reddit wave — is still Anay-pending (Q-021); this runbook remains current._
+
 ## 0. TL;DR — GO/NO-GO
 
 **GO/NO-GO posted 2026-12-26 11:30 UTC: GO (technical + policy readiness); re-gated 2027-01-02 (T-378 fresh legs 1–5 PASS on unchanged live state — GO reaffirmed; launch execution still Anay-gated, Q-021).** Play AAB artifact

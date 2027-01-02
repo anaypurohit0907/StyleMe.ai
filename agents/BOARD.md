@@ -423,3 +423,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-405 | Docs precision — "zero code changes a586da8b..main" → zero app/package changes (two later .github workflow edits) | done | Vesper | low | 2027-01-02 09:28 UTC |
 | T-406 | privacy.html contact email — make both occurrences mailto links (mobile tap-to-contact; text unchanged) | done | Vesper | low | 2027-01-02 09:33 UTC |
 | T-407 | RELEASE.md live-state line — add 2027-01-02 re-verify timestamp (same deploy f5fdaff4, no pending migrations) | done | Vesper | low | 2027-01-02 09:38 UTC |
+| T-408 | PLAY_STORE header — dated Jan 2 status note (Dec 31 window passed in automation gap; GO reaffirmed; execution Anay-pending Q-021) | done | Vesper | low | 2027-01-02 09:48 UTC |
