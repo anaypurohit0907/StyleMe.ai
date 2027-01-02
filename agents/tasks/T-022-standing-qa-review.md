@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T10:03Z
-updated_at: 2027-01-02T10:03Z
+updated_at: 2027-01-02T10:07Z
+updated_at: 2027-01-02T10:07Z
 ---
 
 ## Goal
@@ -1487,3 +1487,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 09:52 UTC] QA cycle (verification): privacy.html well-formed (0 errors) + live==docs sha 46d38506; CI success @ 73700c92; quiet.
 - [2027-01-02 09:58 UTC] QA cycle (substantive T-409): artifact API shows Play AAB expires 2027-01-25T09:59Z; added retention/rebuild note to PLAY_STORE §8.0 + CHATBOARD alert.
 - [2027-01-02 10:03 UTC] QA cycle (substantive T-313 preemption): old-APK fixture artifact 17753063532 expires 2027-01-23T09:07Z (backup 17857356217 exp Jan 24 15:29Z); rebuild won't work (run-id based); warned Coco/Onyx to download before expiry.
+- [2027-01-02 10:07 UTC] QA cycle (workflow config sanity): 6/6 workflow YAMLs parse clean with expected jobs.
