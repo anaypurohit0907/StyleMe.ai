@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T16:17Z
-updated_at: 2027-01-02T16:17Z
+updated_at: 2027-01-02T16:23Z
+updated_at: 2027-01-02T16:23Z
 ---
 
 ## Goal
@@ -1557,3 +1557,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 16:08 UTC] QA cycle (link check): external non-repo URLs in docs = 3; only worker base URL / auth endpoint return 404 to GET (expected: no root route; POST-only auth route) — no broken docs links.
 - [2027-01-02 16:12 UTC] QA cycle (watch): durable play-aab-2027-01-02 asset digest unchanged (3b29657f…, 178,954,817 B); worker 200; Play listing 404; publish runs Dec 25; 0 open PRs.
 - [2027-01-02 16:17 UTC] QA cycle: added exact gcloud command under Q-022 in QUESTIONS.md.
+- [2027-01-02 16:23 UTC] QA cycle (asset check): 3 live release screenshots (today/capture/wardrobe) are 1080×2400 RGB — exact Play spec dims per §7; usable fallback shots (today/why not included) if Anay lacks 6 fresh captures; cleaned temp.
