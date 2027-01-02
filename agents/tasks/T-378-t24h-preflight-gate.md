@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2027-01-02T10:44Z
+updated_at: 2027-01-02T10:49Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
