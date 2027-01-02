@@ -430,3 +430,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-412 | PLAY_STORE §8.2 — replace stale "once T-380 fix + T-385 verify" privacy URL note with verified live state | done | Vesper | low | 2027-01-02 10:37 UTC |
 | T-413 | PLAY_STORE §8.0/§8.8 — replace stale "paste only after T-380/T-385" conditionals with verified live privacy state | done | Vesper | low | 2027-01-02 10:42 UTC |
 | T-414 | MARKETING_PLAN §8 — scheduling note (Dec 31 window passed in gap; copy still APPROVE; execution Anay-pending Q-021) | done | Vesper | low | 2027-01-02 10:47 UTC |
+| T-415 | Docs precision — post-wave-12 regen files list (mega 247, batch-12 100, batch-09-regen 83, batch-11 90) pending Anay re-rate | done | Vesper | low | 2027-01-02 11:17 UTC |

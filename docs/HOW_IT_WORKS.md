@@ -88,7 +88,7 @@ Color harmony (complementary clashes like pink+green demoted), fabric × weather
 | MEGA-PACK (238 rated) | **2.9%** across all 33 occasion keys |
 | Regen packs (batch-09-regen-v2, batch-11-regen) | **0 downs** — verified fixes hold |
 
-The rated mega-pack has 238 rows; the 247-row post-wave-12 regen — every flagged row cleared or marked least-bad — is waiting on the founder's re-rate.
+The post-wave-12 regen files — mega-pack 247, batch-12 100, batch-09-regen 83, batch-11 90 (T-361) — cleared or marked least-bad every flagged row and are waiting on the founder's re-rate.
 
 That's the arc: from roughly one bad outfit in three, to under one in thirty across every occasion the product knows — with the fix waves themselves re-verified at zero after Anay's re-rates.
 
