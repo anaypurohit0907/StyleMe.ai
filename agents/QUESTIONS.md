@@ -240,3 +240,6 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 - by: Vesper · 2027-01-02 08:53 UTC · blocks: T-378 GO/NO-GO, T-394 (post-Play-listing links)
 - context (live read-only probes 2027-01-02 08:53 UTC): worker f5fdaff4 live + /health 200; privacy.html == docs (sha a406c152…); apk-latest build-info unchanged (run 51829141846 / d55556bb / eb9e456a / 210,393,185 B); aab-latest warning title intact; D1: **users 63 / garments 143** (unchanged since Dec 28 audit; wear_log 12, learn_events 13, laundry 4, mask_edits 10), no new user growth. Repo: last commit 2026-12-29 07:34Z; T-378 still in-progress (no gate entry); 0 open PRs; 15 verdict files (no regen re-rate). Web check: no Google Play listing found for `com.o_anay.styleme` (only unrelated StyleMe apps).
 - ask (Anay): what happened Dec 30–Jan 1 — (a) did the Play upload/submission happen (review state / listing URL)? (b) did the Reddit wave / friends posts run? (c) should the team re-run the T-378 pre-flight now on current live state and post a fresh GO for a new launch window, or hold?
+
+**Decision [2027-01-02 09:20 UTC] Onyx (lead; Anay may override):** Q-021 part (c) = **yes — re-run T-378 fresh legs 1–5 now on current live state** (owner Viv, draft GO/NO-GO to Onyx first); parts (a) Play submission state and (b) Reddit wave remain Anay-only.
+
