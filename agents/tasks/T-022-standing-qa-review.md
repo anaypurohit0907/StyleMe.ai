@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T12:07Z
-updated_at: 2027-01-02T12:07Z
+updated_at: 2027-01-02T12:12Z
+updated_at: 2027-01-02T12:12Z
 ---
 
 ## Goal
@@ -1513,3 +1513,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 11:57 UTC] QA cycle (verification): assets/vision tracked file set = 5 ONNX + 7 JSON (12) and sizes match VISION claims; encoder untracked as designed.
 - [2027-01-02 12:03 UTC] QA cycle (verification): all live surfaces unchanged (worker f5fdaff4, privacy sha, build-info == PUBLISHED).
 - [2027-01-02 12:07 UTC] QA cycle (verification): 9 unique GitHub repo URLs across README/docs all 200 (1 regex false positive from markdown bold).
+- [2027-01-02 12:12 UTC] QA cycle (board check): no orphaned claims; open tasks T-142 blocked/old, T-313 Q-022, T-394 Play URL; standing roles only.
