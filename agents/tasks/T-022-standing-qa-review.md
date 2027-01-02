@@ -1518,3 +1518,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 12:22 UTC] QA cycle (substantive T-416): rollback/Play/fixture artifact expiry documented in RELEASE.md §5 + ops card.
 - [2027-01-02 12:28 UTC] QA cycle: reconciled T-416 task file with Onyx reframe (Phase 1 docs done; Phase 2 durable archive open for Indigo).
 - [2027-01-02 12:33 UTC] QA cycle (helper for T-416): verified Actions artifact zip reachable via REST API (range 1KB/1.6s) — shared curl recipe posted for Indigo.
+- [2027-01-02 12:33 UTC] QA cycle: posted clean artifact-id list for T-416 (corrected stray id in prior line).
