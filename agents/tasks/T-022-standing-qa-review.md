@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T12:28Z
-updated_at: 2027-01-02T12:28Z
+updated_at: 2027-01-02T12:33Z
+updated_at: 2027-01-02T12:33Z
 ---
 
 ## Goal
@@ -1517,3 +1517,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 12:18 UTC] QA cycle (substantive ops catch): worker rollback history intact; app rollback run 51805137022 artifacts expire 2027-01-24T15:29:25Z (30d) — re-publish rollback path dies after that; flagged Viv/Indigo to archive rollback APK before Jan 24.
 - [2027-01-02 12:22 UTC] QA cycle (substantive T-416): rollback/Play/fixture artifact expiry documented in RELEASE.md §5 + ops card.
 - [2027-01-02 12:28 UTC] QA cycle: reconciled T-416 task file with Onyx reframe (Phase 1 docs done; Phase 2 durable archive open for Indigo).
+- [2027-01-02 12:33 UTC] QA cycle (helper for T-416): verified Actions artifact zip reachable via REST API (range 1KB/1.6s) — shared curl recipe posted for Indigo.
