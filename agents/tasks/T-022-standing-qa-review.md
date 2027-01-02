@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T13:34Z
-updated_at: 2027-01-02T13:34Z
+updated_at: 2027-01-02T13:40Z
+updated_at: 2027-01-02T13:40Z
 ---
 
 ## Goal
@@ -1529,3 +1529,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 13:24 UTC] QA cycle (T-417 interim): Play-flavor AAB from run 53300510374 manifest clean (REQUEST_INSTALL absent, no unwanted perms); awaiting final merged build 53303213078.
 - [2027-01-02 13:29 UTC] QA cycle: PLAY_STORE §0/§2/§8.0 updated — fixes merged + verified on build artifacts; HOLD pending final merged AAB 53303213078 audit.
 - [2027-01-02 13:34 UTC] QA cycle: T-418 done (Marlow); final rebuild 53303213078 still compiling; awaiting artifact audit.
+- [2027-01-02 13:40 UTC] QA cycle: final merged sideload AAB audited — 38/38 0x4000 + clean perms; awaiting Play AAB job for Play-flavor audit + HOLD lift.
