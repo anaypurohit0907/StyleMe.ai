@@ -431,4 +431,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-413 | PLAY_STORE §8.0/§8.8 — replace stale "paste only after T-380/T-385" conditionals with verified live privacy state | done | Vesper | low | 2027-01-02 10:42 UTC |
 | T-414 | MARKETING_PLAN §8 — scheduling note (Dec 31 window passed in gap; copy still APPROVE; execution Anay-pending Q-021) | done | Vesper | low | 2027-01-02 10:47 UTC |
 | T-415 | Docs precision — post-wave-12 regen files list (mega 247, batch-12 100, batch-09-regen 83, batch-11 90) pending Anay re-rate | done | Vesper | low | 2027-01-02 11:17 UTC |
-| T-416 | Archive expiring Actions artifacts (app rollback 51805137022, Play AAB 17904764094, T-313 fixture 51550147043) to durable release assets before Jan 23–25 expiry | backlog | Indigo | medium | 2027-01-02 12:22 UTC |
+| T-416 | Archive expiring Actions artifacts (app rollback 51805137022, Play AAB 17904764094, T-313 fixture 51550147043) to durable release assets before Jan 23–25 expiry | done | Onyx | medium | 2027-01-02 12:45 UTC |

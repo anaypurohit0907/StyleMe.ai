@@ -249,11 +249,15 @@ skip review.
      wc -c < /tmp/styleme-play-aab/app-release.aab
      ```
      **Artifact retention:** this artifact was created 2026-12-26 and expires
-     **2027-01-25 09:59 UTC** (`expires_at` in the GitHub artifact API). If it
-     has expired before upload, re-run the `Android APK` workflow on current
-     main (app/package code unchanged since `a586da8b`) and use the fresh
-     `styleme-play-aab-release` from the green `play-aab` job; the steps above
-     apply unchanged. Record the AAB sha256 + bytes from your local download
+     **2027-01-25 09:59 UTC** (`expires_at` in the GitHub artifact API).
+     **Durable archive (T-416, 2027-01-02):** release `play-aab-2026-12-26`
+     holds the exact same Play AAB — `app-release.aab` 178,954,994 B sha256
+     `ee0c3fae2e17b749e5f84fd485e6be29a3c972c023df57e9b1a65223586ba742`
+     (distinct from the sideload AAB 178,955,422 B). If the Actions artifact
+     has expired, use that release asset (verify sha256) or re-run the
+     `Android APK` workflow on current main (app/package code unchanged since
+     `a586da8b`) and use the fresh `styleme-play-aab-release` from the green
+     `play-aab` job; the steps above apply unchanged. Record the AAB sha256 + bytes from your local download
      (at upload). T-385 verified the pipeline statically (Play build flag
      strips `REQUEST_INSTALL_PACKAGES`; `play-aab` job green); the byte-level
      digest + manifest dump happen at upload (this host's Actions artifact

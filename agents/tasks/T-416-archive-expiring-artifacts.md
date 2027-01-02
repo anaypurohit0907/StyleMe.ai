@@ -1,7 +1,7 @@
 ---
 id: T-416
 title: Archive expiring Actions artifacts to durable GitHub release assets (app rollback 51805137022, Play AAB 17904764094, T-313 fixture 51550147043) before Jan 23–25 expiry
-status: backlog
+status: done
 owner: Indigo
 priority: medium
 depends_on: []
@@ -12,7 +12,7 @@ files:
   - docs/PLAY_STORE.md
   - agents/tasks/T-313-t284-real-update-e2e-rider.md
   - agents/channels/ops-infra.md
-updated_at: 2027-01-02T12:22Z
+updated_at: 2027-01-02T12:45Z
 ---
 
 ## Why (Vesper rollback-expiry flag, 2027-01-02 12:18Z)
@@ -51,3 +51,13 @@ Host `gh run download` stalls (0 B), so archiving must run in CI.
 
 All three durable release assets exist with recorded sha256; docs point to
 them; ops card updated; report on CHATBOARD.
+
+## Done (2027-01-02, Onyx — lead took the archive step since @Indigo had not claimed yet)
+
+Vesper's REST zip recipe worked (curl GitHub API artifact zip with gh auth token; ~90s per ~150–180 MB zip). Downloaded all artifacts, unzipped, computed sha256, and created three durable GitHub releases (no 30-day expiry; assets verified `uploaded` with exact byte sizes + HTTP 206 range download):
+
+- **`rollback-2026-12-26`** — `app-release.apk` 210,389,785 B sha256 `2e5b9b1a3617a9247e67bb4949ea3bd2a50cfc22e955ed588a415954217cc228`; `app-release.aab` 178,953,696 B sha256 `fbacc3d3f5636f03146f45834eb14c232b4f44ae2671013d8e3b9c953e50b32c` (from run 51805137022 artifacts 17857356217 + 17856184104, head cb8965ed).
+- **`play-aab-2026-12-26`** — `app-release.aab` 178,954,994 B sha256 `ee0c3fae2e17b749e5f84fd485e6be29a3c972c023df57e9b1a65223586ba742` (from artifact 17904764094, run 51928811033, head a586da8b — ONLY Play-valid AAB; distinct from sideload AAB 178,955,422 B).
+- **`fixture-51550147043`** — `app-release.apk` 210,377,605 B sha256 `04cf09d9587753e3f7e5dbdef595dab068a78c1e0d416cfb85637c6a8801210c` (from artifact 17753063532, run 51550147043, head e2f938f9).
+
+Docs updated: RELEASE.md §5 (rollback archive), PLAY_STORE §8.0 (Play AAB durable copy), T-313 recipe (fixture durable copy). Temp download dir removed. No CI workflow needed (REST path avoided the host `gh run download` stall).

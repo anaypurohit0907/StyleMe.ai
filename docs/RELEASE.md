@@ -210,10 +210,14 @@ curl -sS https://styleme-api.style-me.workers.dev/health
 the workflow artifact (30-day retention) or rebuild from the previous main SHA;
 there is no published APK history beyond GitHub release/artifact retention.
 **Expiry watch:** current rollback run `51805137022` artifacts expire
-**2027-01-24 15:29Z** (30-day retention) — archive the rollback APK to disk
-before then; after expiry `publish.yml` rollback cannot download that run's
-artifacts. The Play AAB artifact (`51928811033`) expires 2027-01-25 09:59Z
-(§ PLAY_STORE §8.0 note).
+**2027-01-24 15:29Z** (30-day retention); the Play AAB artifact (`51928811033`)
+expires 2027-01-25 09:59Z. **Durable archive (T-416, 2027-01-02):** release
+`rollback-2026-12-26` holds `app-release.apk` (210,389,785 B, sha256
+`2e5b9b1a3617a9247e67bb4949ea3bd2a50cfc22e955ed588a415954217cc228`) and
+`app-release.aab` (178,953,696 B, sha256
+`fbacc3d3f5636f03146f45834eb14c232b4f44ae2671013d8e3b9c953e50b32c`) — use
+these (verify sha256) or rebuild from `cb8965ed` if the Actions artifacts have
+expired.
 
 **Lost registration secret (403)** — recovery is a fresh device id. In-app,
 consent-gated recovery calls `resetDeviceIdentity()` (`apps/mobile/src/app/(tabs)/index.tsx:131`); the app-data-clear (Android) / fresh-install fallback still works and registers a new worker user. Local wardrobe/photos are unaffected only if the data was not cleared — say so honestly to testers.
