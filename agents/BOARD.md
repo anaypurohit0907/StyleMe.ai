@@ -438,3 +438,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-420 | MOBILE.md §10 — document permission + 16KB build hygiene (blockedPermissions, image-picker mic false, Play flag, patch-ort-16kb) | done | Vesper | low | 2027-01-02 14:33 UTC |
 | T-421 | Housekeeping — remove duplicate superseded T-416 task file (canonical = T-416-archive-expiring-artifacts.md done) | done | Vesper | low | 2027-01-02 15:08 UTC |
 | T-422 | MARKETING §8.4 whitelist — refresh CI run ref to 53303213120 @7a2caa2f (607/53 unchanged post T-417/418) | done | Vesper | low | 2027-01-02 15:23 UTC |
+| T-423 | Privacy policy — disclose sideload update checker (GitHub release API + APK download; Play build disables it) | done | Vesper | medium | 2027-01-02 16:28 UTC |

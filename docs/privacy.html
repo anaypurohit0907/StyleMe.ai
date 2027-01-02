@@ -66,6 +66,9 @@
 <h2>Weather</h2>
 <p>When you set your city, StyleMe looks up its coordinates via the free Open-Meteo geocoding API (no account, no key) and fetches forecasts from Open-Meteo. The city name you type is sent to Open-Meteo for that lookup; we do not maintain a server-side map of your location.</p>
 
+<h2>App updates</h2>
+<p>The GitHub release build checks GitHub's public release API for a newer sideload build so the in-app update banner can tell you about it; the request carries no account or personal data (GitHub sees a standard web request, like any download). If you tap Update, the APK downloads from the GitHub release and the app verifies its SHA-256 digest before handing it to Android's installer. The Play Store build does not use this checker — Play handles updates.</p>
+
 <h2>Crash reports</h2>
 <p>The app includes Sentry crash reporting <strong>on by default</strong> so we can fix crashes. You can turn it off at any time in Settings; turning it off stops reports immediately. Crash reports contain technical diagnostics (device model, app version, stack trace) — <strong>no personal data</strong>: Sentry's personal-PII capture is disabled, and crash replays mask all text and images, so your wardrobe photos and screen contents never appear in a report.</p>
 

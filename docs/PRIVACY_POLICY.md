@@ -39,6 +39,10 @@ Synced data is scoped to your device ID. Photos are never part of the sync paylo
 
 When you set your city, StyleMe looks up its coordinates via the free Open-Meteo geocoding API (no account, no key) and fetches forecasts from Open-Meteo. The city name you type is sent to Open-Meteo for that lookup; we do not maintain a server-side map of your location.
 
+## App updates
+
+The GitHub release build checks GitHub's public release API for a newer sideload build so the in-app update banner can tell you about it; the request carries no account or personal data (GitHub sees a standard web request, like any download). If you tap Update, the APK downloads from the GitHub release and the app verifies its SHA-256 digest before handing it to Android's installer. The Play Store build does not use this checker — Play handles updates.
+
 ## Crash reports
 
 The app includes Sentry crash reporting **on by default** so we can fix crashes. You can turn it off at any time in Settings; turning it off stops reports immediately. Crash reports contain technical diagnostics (device model, app version, stack trace) — **no personal data**: Sentry's personal-PII capture is disabled, and crash replays mask all text and images, so your wardrobe photos and screen contents never appear in a report.
