@@ -17,8 +17,10 @@ Play Console contact email (`ap1851@srmist.edu.in` currently used in policy)
 and check the account type/creation-date rule below before uploading.
 
 - **Technical readiness: GO** — `play-aab` job green on main run
-  `51928811033` (head `a586da8b`, both jobs success; zero code changes
-  `a586da8b..main`). The Play artifact is the `styleme-play-aab-release` CI
+  `51928811033` (head `a586da8b`, both jobs success; **zero app/package
+  changes since `a586da8b`** — only later `.github` edits: `publish.yml`
+  aab-latest relabel, `testlab.yml` debug capture, neither touches the Play
+  AAB). The Play artifact is the `styleme-play-aab-release` CI
   artifact (signed `.aab`, Play-safe: no `REQUEST_INSTALL_PACKAGES`, update
   checker disabled). **Do NOT upload the sideload AAB/APK from `apk-latest`,
   `aab-latest`, or the sideload `styleme-aab-release` artifact.**

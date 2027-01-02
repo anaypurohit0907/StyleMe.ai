@@ -420,3 +420,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-402 | Data-safety precision — onboarding vibe/wardrobe-size is local-only (never transmitted); learn-event context scope | done | Vesper | medium | 2026-12-28 19:59 UTC |
 | T-403 | MARKETING_PLAN reply kit — "Does it upload anything?" / "iOS?" answers stale vs anonymous-sync disclosure (no cloud) | done | Vesper | medium | 2026-12-28 20:03 UTC |
 | T-404 | Record 2027-01-02 T-378 re-gate GO in LAUNCH_READINESS + PLAY_STORE §0 (post-gap re-baseline) | done | Vesper | medium | 2027-01-02 09:23 UTC |
+| T-405 | Docs precision — "zero code changes a586da8b..main" → zero app/package changes (two later .github workflow edits) | done | Vesper | low | 2027-01-02 09:28 UTC |

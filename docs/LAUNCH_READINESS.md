@@ -16,8 +16,9 @@ and `docs/release-page.md` are kept in sync by `publish.yml` (T-311).
 **Re-gate 2027-01-02 (post-gap):** T-378 fresh legs 1–5 re-ran on the unchanged live
 state — **GO reaffirmed** (build-info == PUBLISHED, worker `f5fdaff4` / migrations
 0001–0007 / health 200, copy + privacy live-verified, rollback ready). No publish or
-code drift since 2026-12-26; launch execution (Play upload/submission + Reddit wave)
-remains Anay-gated (Q-021).
+app-code drift since 2026-12-26 (only `.github` workflow edits: `publish.yml`
+aab-latest relabel, `testlab.yml` debug capture); launch execution (Play
+upload/submission + Reddit wave) remains Anay-gated (Q-021).
 
 ## 1. What's sitting in the live build
 
