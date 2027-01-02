@@ -309,7 +309,7 @@ skip review.
 - **Phone screenshots** — the 6 shots from §7 in order, with T-381 captions.
 - **Category:** Lifestyle (app). **Tags:** optional. **Contact email:**
   `ap1851@srmist.edu.in`.
-- **Privacy policy URL:** from §8.0 (once T-380 fix + T-385 verify).
+- **Privacy policy URL:** `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html` from §8.0 (live 200; verified — hosted page sha256 `46d38506…` == `docs/privacy.html`, includes mask-edit sync disclosure).
 - Store settings: **not designed for children**; do not enroll in Families.
 
 ### 8.3 Release: upload the Play AAB

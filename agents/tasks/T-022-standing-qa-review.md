@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T10:32Z
-updated_at: 2027-01-02T10:32Z
+updated_at: 2027-01-02T10:37Z
+updated_at: 2027-01-02T10:37Z
 ---
 
 ## Goal
@@ -1493,3 +1493,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 10:23 UTC] QA cycle (substantive QR verification): decoded docs/apk-qr.png via zxing-wasm → exact release tag URL (200); conflict-marker/escape scan clean.
 - [2027-01-02 10:27 UTC] QA cycle (T-411): README Privacy section links full policy + public page.
 - [2027-01-02 10:32 UTC] QA cycle (verification): README quickstart commands/scripts/package filters/paths all exist and match.
+- [2027-01-02 10:37 UTC] QA cycle (T-412): fixed §8.2 stale privacy URL conditional; started background full apk-latest digest check.
