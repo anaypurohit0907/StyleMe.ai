@@ -14,14 +14,18 @@ Reddit wave — is still Anay-pending (Q-021); this runbook remains current._
 
 **GO/NO-GO posted 2026-12-26 11:30 UTC: GO (technical + policy readiness); re-gated 2027-01-02 (T-378 fresh legs 1–5 PASS on unchanged live state — GO reaffirmed; launch execution still Anay-gated, Q-021).** Play AAB artifact
 `styleme-play-aab-release` id `17904764094` (178,318,420 B) from green main run
-`51928811033` (head `a586da8b`; release APK + Play AAB jobs both success) is the
-submission artifact. Content set complete: privacy policy live at
+`51928811033` (head `a586da8b`; release APK + Play AAB jobs both success) was the
+submission candidate — **UPLOAD HOLD per T-417**: byte-level audit of this artifact
+found unexpected merged permissions (`RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW`,
+`USE_BIOMETRIC`, `USE_FINGERPRINT`) and one 4 KB-aligned native lib
+(`libonnxruntimejsihelper.so`); fix + rebuild before upload.
+`REQUEST_INSTALL_PACKAGES` confirmed absent. Content set complete: privacy policy live at
 https://anaypurohit0907.github.io/StyleMe.ai/privacy.html (200), listing copy
 §9, graphics §7, submission runbook §8. **Open item for Anay:** confirm the
 Play Console contact email (`ap1851@srmist.edu.in` currently used in policy)
 and check the account type/creation-date rule below before uploading.
 
-- **Technical readiness: GO** — `play-aab` job green on main run
+- **Technical readiness: GO on code; current artifact on HOLD (T-417)** — `play-aab` job green on main run
   `51928811033` (head `a586da8b`, both jobs success; **zero app/package
   changes since `a586da8b`** — only later `.github` edits: `publish.yml`
   aab-latest relabel, `testlab.yml` debug capture, neither touches the Play
@@ -91,10 +95,10 @@ GitHub release fetch path for update. Sideload `apk-latest` behavior unchanged.
 | ABI | arm64-v8a | `-PreactNativeArchitectures=arm64-v8a`; Play accepts arm64 (64-bit required) |
 | Format | Android App Bundle (`.aab`) | `styleme-play-aab-release` artifact; signed |
 | Signing | CI release keystore from GitHub secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) via `apps/mobile/scripts/configure-signing.py` | Enroll in **Play App Signing** at first upload (default); the CI key becomes the upload key — keep the keystore + passwords safe; losing it requires a Play upload-key reset |
-| Permissions | `CAMERA` in `app.json`; Play build strips `REQUEST_INSTALL_PACKAGES` | **No location permission anywhere** (app.json + all 38 node_modules manifests scanned). Library manifests declare: `INTERNET` + `ACCESS_NETWORK_STATE` (expo-image/Glide), `VIBRATE` (expo-haptics), `CAMERA` (expo-camera), and legacy `READ`/`WRITE_EXTERNAL_STORAGE` **capped `maxSdkVersion=32`** (expo-file-system, expo-image) — no runtime storage prompt on Android 13+; RN `SYSTEM_ALERT_WINDOW`/`ACCESS_LOCAL_NETWORK` are debug-only (not in release). Microphone off (`recordAudioAndroid: false`). Confirm final merged manifest with `aapt2 dump permissions` / Play Console at §8.0 |
+| Permissions | **HOLD: current AAB blocked (T-417)** — byte-level manifest of artifact `17904764094` (aapt2 xmltree) has 11 `uses-permission` entries: `CAMERA`, `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE`, legacy `READ`/`WRITE_EXTERNAL_STORAGE` (maxSdkVersion 32), **plus unexpected `RECORD_AUDIO` (expo-image-picker plugin default), `SYSTEM_ALERT_WINDOW` (Expo base manifest template), `USE_BIOMETRIC` + `USE_FINGERPRINT` (androidx.biometric via expo-secure-store)**. No location permission; `REQUEST_INSTALL_PACKAGES` **absent — confirmed 0 hits**. Fix in T-417: `blockedPermissions` + image-picker `microphonePermission:false` → rebuild + re-verify |
 | Package/version mismatch | None | Sideload APK and Play AAB share package `com.o_anay.styleme`; installs from Play cannot coexist as a separate app with sideload builds (same package — testers moving from sideload to Play should uninstall the sideload APK first) |
 | Native/JS build identity | `EXPO_PUBLIC_BUILD_RUN_ID` / `EXPO_PUBLIC_BUILD_SHA` set in CI | Play build carries the same build stamps; update banner stays off |
-| 16 KB page size | **Verify at upload** (§8.0 item 4) | Native libs present (RN 0.88.1, ONNX Runtime 1.23.2); RN builds with `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON`. Google requires 16 KB page support for API 35+ native apps (Play Console warning; updates blocked without it from 2027-02-01). Confirm Bundle Explorer / pre-launch shows no 16 KB issue |
+| 16 KB page size | **HOLD: current AAB blocked (T-417)** — byte-level check: 37/38 arm64 native libs LOAD-align `0x4000`, but **`libonnxruntimejsihelper.so` (onnxruntime-react-native 1.23.2) aligns `0x1000` (4 KB)** → not 16 KB compatible. Fix + rebuild; after rebuild verify every lib `0x4000` (readelf on extracted AAB) before upload |
 
 ## 3. Data safety questionnaire — answers grounded in code
 
@@ -237,8 +241,9 @@ skip review.
    personal account created ≤ 2023-11-13** → production path (§8.3A).
 2. **Identity + device verification** complete in Play Console (mobile app).
 3. **Inputs ready:**
-   - **Play AAB (the only valid upload):** artifact **`styleme-play-aab-release`**
-     from the main `Android APK` workflow run **`51928811033`** (head `a586da8b`,
+   - **Play AAB (the only valid upload) — HOLD until T-417 rebuilt:** artifact
+     **`styleme-play-aab-release`** from the main `Android APK` workflow run
+     **`51928811033`** (head `a586da8b`,
      T-384 Play build flag merge; confirm run + `play-aab` job green; if a newer
      main run exists, use the latest green main Android run with `play-aab`
      green). Fetch + verify:

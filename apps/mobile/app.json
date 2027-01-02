@@ -22,7 +22,13 @@
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
       "package": "com.o_anay.styleme",
-      "versionCode": 1
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ]
     },
     "web": {
       "output": "server",
@@ -49,7 +55,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "StyleMe reads a clothing photo you pick from your gallery. Photos stay on your phone."
+          "photosPermission": "StyleMe reads a clothing photo you pick from your gallery. Photos stay on your phone.",
+          "microphonePermission": false
         }
       ],
       "expo-sqlite",
