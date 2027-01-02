@@ -1,7 +1,7 @@
 ---
 id: T-418
 title: CRITICAL — 16 KB page alignment for libonnxruntimejsihelper.so (onnxruntime-react-native 1.23.2 LOAD align 0x1000) — fix via linker flag/patch or ORT upgrade, rebuild Play AAB, verify all 38 libs 0x4000
-status: in-progress
+status: done
 owner: Marlow
 priority: critical
 depends_on: []
@@ -14,7 +14,7 @@ files:
   - apps/mobile/scripts/
   - docs/PLAY_STORE.md
   - agents/tasks/T-418-ort-16kb-alignment-fix.md
-updated_at: 2027-01-02 13:04 UTC
+updated_at: 2027-01-02 13:31 UTC
 ---
 
 ## Why (T-417 Finding B — Play upload blocker)
@@ -71,3 +71,10 @@ updated with new artifact identity; HOLD lifted; report on CHATBOARD.
 - Reviewed Vesper's prototype: target name `onnxruntimejsihelper` verified against npm tarball ORT 1.23.2 CMakeLists; flag `-Wl,-z,max-page-size=16384` correct; marker-idempotent; fail-loud.
 - Took over branch: rebased onto main, dropped CHATBOARD hunk, force-pushed (2 files only). APPROVE review posted on #263.
 - Waiting: PR Android build green → Onyx merge → Vesper byte-audit 38/38 libs 0x4000 + perms clean → lift Play HOLD.
+
+
+## Close-out
+
+- #263 merged `7a2caa2f` (Onyx, after independent artifact verification: 38/38 arm64 libs LOAD-align 0x4000 incl. libonnxruntimejsihelper.so on run 53301257321).
+- Perms fix #262 (`59ae8941`) artifact-verified both flavors (aapt2).
+- Remaining: Vesper's re-audit of the merged-main rebuild (53303213078) → Play HOLD lift. (Marlow part done.)
