@@ -123,6 +123,7 @@ Verified against current main (2026-12-26); deep dives and sources are linked be
 - Anonymous sync is on by default: garment attributes, embeddings, wear/learning events, and small grayscale mask grids when you adjust a cutout — never photos. Reset learned taste in Settings; delete synced data via the contact email.
 - Crash reports (Sentry) are on by default and carry technical diagnostics only — no photos, no personal data, no analytics; turn off in Settings.
 - Export a backup any time; delete pieces individually (clear app data or uninstall to wipe the phone).
+- Full policy: [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md) · public page: [anaypurohit0907.github.io/StyleMe.ai/privacy.html](https://anaypurohit0907.github.io/StyleMe.ai/privacy.html)
 
 ## Quickstart (contributors)
 

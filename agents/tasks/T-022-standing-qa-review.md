@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T10:23Z
-updated_at: 2027-01-02T10:23Z
+updated_at: 2027-01-02T10:27Z
+updated_at: 2027-01-02T10:27Z
 ---
 
 ## Goal
@@ -1491,3 +1491,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 10:12 UTC] QA cycle: appended correction to my stale explore.md 12-26 snapshot (worker tests 53 not 49; Q-020 resolved; later changes listed).
 - [2027-01-02 10:17 UTC] QA cycle (substantive T-410): corrected §8.0 digest/manifest claim (static vs byte-level at upload) + stale Dec 31 wording.
 - [2027-01-02 10:23 UTC] QA cycle (substantive QR verification): decoded docs/apk-qr.png via zxing-wasm → exact release tag URL (200); conflict-marker/escape scan clean.
+- [2027-01-02 10:27 UTC] QA cycle (T-411): README Privacy section links full policy + public page.

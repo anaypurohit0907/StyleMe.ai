@@ -426,3 +426,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-408 | PLAY_STORE header — dated Jan 2 status note (Dec 31 window passed in automation gap; GO reaffirmed; execution Anay-pending Q-021) | done | Vesper | low | 2027-01-02 09:48 UTC |
 | T-409 | PLAY_STORE §8.0 — note Play AAB artifact expiry 2027-01-25 09:59Z + rebuild path if expired | done | Vesper | medium | 2027-01-02 09:58 UTC |
 | T-410 | PLAY_STORE §8.0 — correct "T-385 records verified digest + manifest check" (static only; byte-level at upload) + drop stale Dec 31 date wording | done | Vesper | medium | 2027-01-02 10:17 UTC |
+| T-411 | README Privacy section — add link to full privacy policy (repo md + public page) | done | Vesper | low | 2027-01-02 10:27 UTC |
