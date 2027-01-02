@@ -232,9 +232,9 @@ skip review.
    date. **Personal account created after 2023-11-13** → production is blocked
    until a closed test with **12 testers opted in continuously for 14 days**
    + production-access review. If covered: follow the **closed-testing path**
-   (§8.3B) now and run the Dec 31 launch on `apk-latest` + Reddit (§8.7); do
-   not promise Play availability on Dec 31. **Organization account or personal
-   account created ≤ 2023-11-13** → production path (§8.3A).
+   (§8.3B) now and run the public launch on `apk-latest` + Reddit (§8.7); do
+   not promise Play availability on the launch date. **Organization account or
+   personal account created ≤ 2023-11-13** → production path (§8.3A).
 2. **Identity + device verification** complete in Play Console (mobile app).
 3. **Inputs ready:**
    - **Play AAB (the only valid upload):** artifact **`styleme-play-aab-release`**
@@ -253,9 +253,12 @@ skip review.
      has expired before upload, re-run the `Android APK` workflow on current
      main (app/package code unchanged since `a586da8b`) and use the fresh
      `styleme-play-aab-release` from the green `play-aab` job; the steps above
-     apply unchanged. Record the AAB sha256 + bytes in the release note;
-     T-385/Viv verify lane records the verified digest + manifest check (no
-     `REQUEST_INSTALL_PACKAGES`). **Never upload the sideload AAB from
+     apply unchanged. Record the AAB sha256 + bytes from your local download
+     (at upload). T-385 verified the pipeline statically (Play build flag
+     strips `REQUEST_INSTALL_PACKAGES`; `play-aab` job green); the byte-level
+     digest + manifest dump happen at upload (this host's Actions artifact
+     download blocks) — confirm no `REQUEST_INSTALL_PACKAGES` in Play Console /
+     `bundletool`. **Never upload the sideload AAB from
      `PUBLISHED.md`** (run `51829141846`, aab sha256 `383e47b7…`,
      178,955,422 B) — it is also mirrored as the **`aab-latest` GitHub release
      asset** (same 178,955,422 B; release notes now carry a do-not-upload
