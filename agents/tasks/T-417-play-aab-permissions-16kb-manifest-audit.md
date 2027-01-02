@@ -1,7 +1,7 @@
 ---
 id: T-417
 title: CRITICAL — Play AAB manifest + 16 KB audit: unexpected RECORD_AUDIO/SYSTEM_ALERT_WINDOW/USE_BIOMETRIC/USE_FINGERPRINT merged; libonnxruntimejsihelper.so 4 KB-aligned → block upload, fix config, rebuild, re-verify
-status: in-progress
+status: done
 owner: Vesper
 priority: critical
 depends_on: []
@@ -80,3 +80,5 @@ readelf -lW libs/base/lib/arm64-v8a/*.so | grep LOAD
 ## Log
 
 - 2027-01-02 12:57Z — audit found both issues; app.json + docs fix on branch `Vesper/t-417-play-manifest-16kb`; PR opened; **UPLOAD HOLD** posted.
+
+- 2027-01-02 13:47Z — **FINAL AUDIT PASS + HOLD LIFTED.** Final merged build `53303213078` (@7a2caa2f) Play AAB artifact `18467699664` (zip 178,318,008 B → `app-release.aab` 178,954,817 B, sha256 `3b29657f0c5a4b10d06eff5de0155e4cff16707d2b933602a9a7dab9aef7b815`): manifest = CAMERA, INTERNET, READ/WRITE_EXTERNAL_STORAGE (maxSdk 32), VIBRATE, ACCESS_NETWORK_STATE, DYNAMIC_RECEIVER only — no REQUEST_INSTALL_PACKAGES, no RECORD_AUDIO/SYSTEM_ALERT_WINDOW/USE_BIOMETRIC/USE_FINGERPRINT, no location; 38/38 arm64 libs `0x4000` (jsihelper 0x4000×3); versionName 0.1.0 / versionCode 1 / targetSdk 36. Onyx independent audit same numbers; durable archive release `play-aab-2027-01-02`; old artifact 17904764094 blocked/never upload (archive deleted). PLAY_STORE/LAUNCH_READINESS/RELEASE/ops card updated.

@@ -123,7 +123,7 @@ remains Anay-gated.
 
 - [ ] **Account check first (§4):** Play Console → personal vs organization + creation date. Personal created after 2023-11-13 → closed testing (12 testers × 14 continuous days) before production; Dec 31 then runs on `apk-latest` + Reddit only.
 - [ ] **Identity + device verification** done in Play Console.
-- [ ] **Play AAB:** artifact `styleme-play-aab-release` from main Android run `51928811033` (head `a586da8b`; confirm `play-aab` job green) — `gh run download 51928811033 -n styleme-play-aab-release`; record `shasum -a 256` + bytes; **never upload the `apk-latest` sideload AAB/APK**.
+- [ ] **Play AAB:** artifact `styleme-play-aab-release` id `18467699664` from main Android run `53303213078` (head `7a2caa2f`; both jobs green; verified T-417: manifest clean + 38/38 libs `0x4000`) — `gh run download 53303213078 -n styleme-play-aab-release`; `shasum -a 256` = `3b29657f…`, bytes `178,954,817`; durable archive release `play-aab-2027-01-02`; **never upload the old `17904764094` or the `apk-latest` sideload AAB/APK**.
 - [ ] **Privacy policy URL live + T-380 fix merged + T-385 verified:** `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html`.
 - [ ] **Listing copy (T-381, Vesper-gated)** ready: title ≤30, short ≤80, full ≤4000, 6 captions, "What's new" (in `PLAY_STORE.md`).
 - [ ] **Graphics (T-382):** icon `docs/logo-concepts/pocket-hanger-512.png` (512×512 RGBA); feature graphic `docs/logo-concepts/play-feature-graphic-1024x500.png` (1024×500).

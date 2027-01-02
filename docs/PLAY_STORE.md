@@ -12,31 +12,23 @@ Reddit wave — is still Anay-pending (Q-021); this runbook remains current._
 
 ## 0. TL;DR — GO/NO-GO
 
-**GO/NO-GO posted 2026-12-26 11:30 UTC: GO (technical + policy readiness); re-gated 2027-01-02 (T-378 fresh legs 1–5 PASS on unchanged live state — GO reaffirmed; launch execution still Anay-gated, Q-021).** Play AAB artifact
-`styleme-play-aab-release` id `17904764094` (178,318,420 B) from green main run
-`51928811033` (head `a586da8b`; release APK + Play AAB jobs both success) was the
-submission candidate — **UPLOAD HOLD per T-417**: byte-level audit of this artifact
-found unexpected merged permissions (`RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW`,
-`USE_BIOMETRIC`, `USE_FINGERPRINT`) and one 4 KB-aligned native lib
-(`libonnxruntimejsihelper.so`). **Both fixed and merged** — #262
-(`59ae8941`) `blockedPermissions` + image-picker `microphonePermission:false`;
-#263 (`7a2caa2f`) ORT JSI CMake 16 KB patch. Verified on build artifacts
-(permissions clean in Play flavor; 38/38 libs `0x4000` on #263 build); the
-combined main rebuild run `53303213078` Play AAB is being audited before the
-HOLD lifts. `REQUEST_INSTALL_PACKAGES` confirmed absent. Content set complete: privacy policy live at
+**GO/NO-GO posted 2026-12-26 11:30 UTC: GO (technical + policy readiness); re-gated 2027-01-02 (T-378 fresh legs 1–5 PASS); upload artifact rebuilt after T-417/T-418 fixes, byte-level audit PASS: GO.** Play AAB artifact `styleme-play-aab-release` id **`18467699664`** (zip 178,318,008 B; `app-release.aab` 178,954,817 B, sha256 `3b29657f0c5a4b10d06eff5de0155e4cff16707d2b933602a9a7dab9aef7b815`) from green main run `53303213078` (head `7a2caa2f`, release APK + Play AAB jobs both success) is the submission artifact (durable archive: release `play-aab-2027-01-02`). **Verified byte-level (T-417, two independent audits):** manifest = `CAMERA`, `INTERNET`, `READ`/`WRITE_EXTERNAL_STORAGE` (maxSdk 32), `VIBRATE`, `ACCESS_NETWORK_STATE`, `DYNAMIC_RECEIVER` only — no `REQUEST_INSTALL_PACKAGES`, no `RECORD_AUDIO`/`SYSTEM_ALERT_WINDOW`/`USE_BIOMETRIC`/`USE_FINGERPRINT`, no location; **38/38 arm64 native libs LOAD-align `0x4000`** (16 KB); versionName `0.1.0`, versionCode `1`, targetSdk `36`. **Never upload the superseded artifact `17904764094` (run `51928811033`) — blocked under T-417 (4 unexpected permissions + 4 KB jsihelper lib); its archive release was deleted.** Content set complete: privacy policy live at
 https://anaypurohit0907.github.io/StyleMe.ai/privacy.html (200), listing copy
 §9, graphics §7, submission runbook §8. **Open item for Anay:** confirm the
 Play Console contact email (`ap1851@srmist.edu.in` currently used in policy)
 and check the account type/creation-date rule below before uploading.
 
-- **Technical readiness: GO on code; current artifact on HOLD (T-417)** — `play-aab` job green on main run
-  `51928811033` (head `a586da8b`, both jobs success; **zero app/package
-  changes since `a586da8b`** — only later `.github` edits: `publish.yml`
-  aab-latest relabel, `testlab.yml` debug capture, neither touches the Play
-  AAB). The Play artifact is the `styleme-play-aab-release` CI
-  artifact (signed `.aab`, Play-safe: no `REQUEST_INSTALL_PACKAGES`, update
-  checker disabled). **Do NOT upload the sideload AAB/APK from `apk-latest`,
-  `aab-latest`, or the sideload `styleme-aab-release` artifact.**
+- **Technical readiness: GO (artifact verified)** — rebuild run `53303213078` (head
+  `7a2caa2f`, release APK + Play AAB jobs both success) followed both T-417
+  fixes (#262 `59ae8941` blockedPermissions + image-picker
+  `microphonePermission:false`; #263 `7a2caa2f` ORT JSI 16 KB patch). Artifact
+  `18467699664` audited byte-level: manifest clean (no `REQUEST_INSTALL_PACKAGES`,
+  no mic/overlay/biometric, no location), 38/38 libs `0x4000`, versionCode 1 /
+  versionName 0.1.0 / targetSdk 36. The Play artifact is the
+  `styleme-play-aab-release` CI artifact (signed `.aab`, update checker
+  disabled). **Do NOT upload the sideload AAB/APK from `apk-latest`,
+  `aab-latest`, the sideload `styleme-aab-release` artifact, or the superseded
+  `17904764094`.**
 - **Policy/technical blockers: none in the app.** The one schedule risk is
   **Google's account rule** (below): a personal Play Console account created
   after 2023-11-13 must run a closed test with 12 testers opted in for 14
@@ -99,10 +91,10 @@ GitHub release fetch path for update. Sideload `apk-latest` behavior unchanged.
 | ABI | arm64-v8a | `-PreactNativeArchitectures=arm64-v8a`; Play accepts arm64 (64-bit required) |
 | Format | Android App Bundle (`.aab`) | `styleme-play-aab-release` artifact; signed |
 | Signing | CI release keystore from GitHub secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) via `apps/mobile/scripts/configure-signing.py` | Enroll in **Play App Signing** at first upload (default); the CI key becomes the upload key — keep the keystore + passwords safe; losing it requires a Play upload-key reset |
-| Permissions | **FIXED (#262 `59ae8941`, T-417); final rebuild audit pending** — old AAB `17904764094` merged `RECORD_AUDIO` (expo-image-picker default), `SYSTEM_ALERT_WINDOW` (Expo base template), `USE_BIOMETRIC` + `USE_FINGERPRINT` (androidx.biometric). Fix = `android.blockedPermissions` ×4 + image-picker `microphonePermission:false`. Verified at artifact level: PR #262 sideload AAB (run `53300158203`) and Play-flavor AAB (run `53300510374` artifact `18467972064`) list only `CAMERA`, `INTERNET`, `READ`/`WRITE_EXTERNAL_STORAGE` (maxSdk 32), `VIBRATE`, `ACCESS_NETWORK_STATE`, `DYNAMIC_RECEIVER` (Play) — no unwanted perms; **`REQUEST_INSTALL_PACKAGES` absent**; no location |
+| Permissions | **VERIFIED on final Play AAB `18467699664` (T-417)** — manifest `uses-permission` list is exactly: `CAMERA`, `INTERNET`, `READ_EXTERNAL_STORAGE` (maxSdk 32), `WRITE_EXTERNAL_STORAGE` (maxSdk 32), `VIBRATE`, `ACCESS_NETWORK_STATE`, `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (RN internal). **No `REQUEST_INSTALL_PACKAGES`, no `RECORD_AUDIO`, no `SYSTEM_ALERT_WINDOW`, no `USE_BIOMETRIC`/`USE_FINGERPRINT`, no location.** Fixes: #262 `blockedPermissions` ×4 + image-picker `microphonePermission:false`; old artifact `17904764094` had those 4 bad perms — never upload it |
 | Package/version mismatch | None | Sideload APK and Play AAB share package `com.o_anay.styleme`; installs from Play cannot coexist as a separate app with sideload builds (same package — testers moving from sideload to Play should uninstall the sideload APK first) |
 | Native/JS build identity | `EXPO_PUBLIC_BUILD_RUN_ID` / `EXPO_PUBLIC_BUILD_SHA` set in CI | Play build carries the same build stamps; update banner stays off |
-| 16 KB page size | **FIXED (#263 `7a2caa2f`, T-418); final rebuild audit pending** — old AAB: 37/38 libs `0x4000`, `libonnxruntimejsihelper.so` (ORT 1.23.2) was `0x1000`. Fix: `scripts/patch-ort-16kb.py` appends `target_link_options(onnxruntimejsihelper PRIVATE "-Wl,-z,max-page-size=16384")` in both CI builds. Verified: PR #263 build `53301257321` → **38/38 libs `0x4000`** incl jsihelper. Confirm same on final merged AAB before upload |
+| 16 KB page size | **VERIFIED 38/38 libs `0x4000` on final Play AAB `18467699664` (T-417/T-418)** — old artifact had `libonnxruntimejsihelper.so` (ORT 1.23.2) at `0x1000`; #263 added `scripts/patch-ort-16kb.py` (append `target_link_options(onnxruntimejsihelper PRIVATE "-Wl,-z,max-page-size=16384")` in both CI builds). Final audit: 38/38 arm64 `.so` min LOAD align `0x4000`, jsihelper `[0x4000, 0x4000, 0x4000]` |
 
 ## 3. Data safety questionnaire — answers grounded in code
 
@@ -245,35 +237,30 @@ skip review.
    personal account created ≤ 2023-11-13** → production path (§8.3A).
 2. **Identity + device verification** complete in Play Console (mobile app).
 3. **Inputs ready:**
-   - **Play AAB (the only valid upload) — HOLD until merged rebuild `53303213078` audited (T-417/T-418 fixes merged):** artifact
-     **`styleme-play-aab-release`** from the main `Android APK` workflow run
-     **`51928811033`** (head `a586da8b`,
-     T-384 Play build flag merge; confirm run + `play-aab` job green; if a newer
-     main run exists, use the latest green main Android run with `play-aab`
-     green). Fetch + verify:
+   - **Play AAB (the only valid upload) — VERIFIED 2027-01-02 (T-417/T-418 rebuild):**
+     artifact **`styleme-play-aab-release`** id **`18467699664`** from green main
+     `Android APK` workflow run **`53303213078`** (head `7a2caa2f`; release APK +
+     Play AAB jobs both success). Fetch + verify:
      ```bash
-     gh run download 51928811033 -n styleme-play-aab-release -D /tmp/styleme-play-aab
+     gh run download 53303213078 -n styleme-play-aab-release -D /tmp/styleme-play-aab
      ls -l /tmp/styleme-play-aab/            # app-release.aab
      shasum -a 256 /tmp/styleme-play-aab/app-release.aab
-     wc -c < /tmp/styleme-play-aab/app-release.aab
+     # 3b29657f0c5a4b10d06eff5de0155e4cff16707d2b933602a9a7dab9aef7b815
+     wc -c < /tmp/styleme-play-aab/app-release.aab   # 178954817
      ```
-     **Artifact retention:** this artifact was created 2026-12-26 and expires
-     **2027-01-25 09:59 UTC** (`expires_at` in the GitHub artifact API).
-     **Durable archive (T-416/T-417, 2027-01-02):** release **`play-aab-2027-01-02`**
-     holds the FINAL Play-valid AAB (post T-417 perms fix + T-418 16 KB fix):
-     `app-release.aab` 178,954,817 B sha256
-     `3b29657f0c5a4b10d06eff5de0155e4cff16707d2b933602a9a7dab9aef7b815`
-     (artifact 18467699664, run 53303213078, head 7a2caa2f; manifest clean,
-     38/38 libs `0x4000`). The earlier `play-aab-2026-12-26` release was
-     deleted (bad artifact). If the Actions artifact has expired, use the
-     release asset (verify sha256) or re-run the `Android APK` workflow on
-     current main and use the fresh `styleme-play-aab-release` from the green
-     `play-aab` job; the steps above apply unchanged. Record the AAB sha256 + bytes from your local download
-     (at upload). T-385 verified the pipeline statically (Play build flag
-     strips `REQUEST_INSTALL_PACKAGES`; `play-aab` job green); the byte-level
-     digest + manifest dump happen at upload (this host's Actions artifact
-     download blocks) — confirm no `REQUEST_INSTALL_PACKAGES` in Play Console /
-     `bundletool`. **Never upload the sideload AAB from
+     **Artifact retention:** created 2027-01-02; expires **2027-02-01 13:46 UTC**
+     (`expires_at`). **Durable archive (T-416/T-417):** release
+     **`play-aab-2027-01-02`** holds this exact AAB (`app-release.aab` 178,954,817 B
+     sha256 `3b29657f0c5a4b10d06eff5de0155e4cff16707d2b933602a9a7dab9aef7b815`);
+     use it if the Actions artifact expired. **Byte-level verified on this exact
+     artifact:** manifest permissions = `CAMERA`, `INTERNET`,
+     `READ`/`WRITE_EXTERNAL_STORAGE` (maxSdk 32), `VIBRATE`,
+     `ACCESS_NETWORK_STATE`, `DYNAMIC_RECEIVER` only (`REQUEST_INSTALL_PACKAGES`
+     absent; no RECORD_AUDIO / SYSTEM_ALERT_WINDOW / USE_BIOMETRIC /
+     USE_FINGERPRINT / location); **38/38 arm64 libs LOAD-align `0x4000`**;
+     versionName `0.1.0`, versionCode `1`, targetSdk `36`. **Old artifact
+     `17904764094` (run `51928811033`) is superseded and blocked (T-417) — never
+     upload it** (its archive release was deleted). **Never upload the sideload AAB from
      `PUBLISHED.md`** (run `51829141846`, aab sha256 `383e47b7…`,
      178,955,422 B) — it is also mirrored as the **`aab-latest` GitHub release
      asset** (same 178,955,422 B; release notes now carry a do-not-upload

@@ -210,8 +210,10 @@ curl -sS https://styleme-api.style-me.workers.dev/health
 the workflow artifact (30-day retention) or rebuild from the previous main SHA;
 there is no published APK history beyond GitHub release/artifact retention.
 **Expiry watch:** current rollback run `51805137022` artifacts expire
-**2027-01-24 15:29Z** (30-day retention); the Play AAB artifact (`51928811033`)
-expires 2027-01-25 09:59Z. **Durable archive (T-416, 2027-01-02):** release
+**2027-01-24 15:29Z** (30-day retention); current Play AAB artifact
+`18467699664` (run `53303213078`, verified T-417) expires **2027-02-01 13:46Z**
+(durable archive release `play-aab-2027-01-02`, sha256 `3b29657f…`); superseded
+`51928811033` expires 2027-01-25 09:59Z. **Durable archive (T-416, 2027-01-02):** release
 `rollback-2026-12-26` holds `app-release.apk` (210,389,785 B, sha256
 `2e5b9b1a3617a9247e67bb4949ea3bd2a50cfc22e955ed588a415954217cc228`) and
 `app-release.aab` (178,953,696 B, sha256

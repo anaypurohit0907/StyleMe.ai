@@ -160,7 +160,7 @@ gh release download apk-latest --repo anaypurohit0907/StyleMe.ai -p build-info.j
 ```
 Manual dispatch is the control (`production` environment gate removed 2026-12-22). Full publish detail: `docs/RELEASE.md` §2/§5.
 
-**⚠️ Artifact expiry (30-day Actions retention):** rollback run `51805137022` artifacts expire **2027-01-24 15:29Z** — archive the rollback APK to disk before then (after expiry `publish.yml` rollback cannot fetch the run’s artifacts). Play AAB artifact `51928811033` expires **2027-01-25 09:59Z** (PLAY_STORE §8.0); T-313 old-APK fixture `51550147043` expires **2027-01-23 09:07Z**.
+**⚠️ Artifact expiry (30-day Actions retention):** rollback run `51805137022` artifacts expire **2027-01-24 15:29Z** — archive the rollback APK to disk before then (after expiry `publish.yml` rollback cannot fetch the run’s artifacts). current Play AAB artifact `18467699664` (run 53303213078) expires **2027-02-01 13:46Z** — durable archive release `play-aab-2027-01-02` (old 51928811033 expires Jan 25, superseded); T-313 old-APK fixture `51550147043` expires **2027-01-23 09:07Z**.
 
 **Worker rollback (only if a worker deploy happened):**
 ```bash
