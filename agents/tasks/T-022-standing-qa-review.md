@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T15:18Z
-updated_at: 2027-01-02T15:18Z
+updated_at: 2027-01-02T15:23Z
+updated_at: 2027-01-02T15:23Z
 ---
 
 ## Goal
@@ -1546,3 +1546,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 15:08 UTC] QA cycle (T-421 housekeeping): removed duplicate stale T-416 task file; canonical done file remains.
 - [2027-01-02 15:13 UTC] QA cycle (data integrity): aligned 6 stale task-file statuses to BOARD done (T-114/163/175/207/354/395); reported 5 historical duplicate-ID file pairs.
 - [2027-01-02 15:18 UTC] QA cycle (verification): Q-022 SA email checked; CI+Android green @7a2caa2f; worker 200.
+- [2027-01-02 15:23 UTC] QA cycle (T-422): verified 607/53 on latest CI 53303213120 @7a2caa2f; refreshed §8.4 whitelist CI ref.

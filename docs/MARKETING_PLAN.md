@@ -221,7 +221,7 @@ _Scheduling note (2027-01-02): the dates below (T-0 = Dec 31) are the original p
 Only cite these, and re-verify at posting time:
 - Live build: `docs/PUBLISHED.md` (run id + head + apk sha256) — never quote a stale run id.
 - Outfits: **1,050+ fresh outfits + 247-row mega-pack** (README line; mega is 247 rows post-wave-12 regen — T-361; see `docs/ORACLE_PACKS/`).
-- Tests: **engine 607 / worker 53 green** (CI run `51928810955` @ `a586da8b`, 2026-12-26) — counts grow; re-check CI before quoting.
+- Tests: **engine 607 / worker 53 green** (CI run `53303213120` @ `7a2caa2f`, 2027-01-02; same counts as 2026-12-26) — counts grow; re-check CI before quoting.
 - Vision: pair-head AUC **0.8825** (real street pairs) / **0.9745** (DeepFashion2) per `ml/artifacts/pair_head_union_eval.json` — quote with the source name, never "0.97 on DF2" alone.
 - Occasion coverage: **33/33 in the matrix, 32/33 as distinct rows in the 247-row regen** (errands 18° rain dedupes into casual-friday 18° rain row 97).
 - **Do not claim:** "100% accurate tagging", "AI stylist", "no data collected", "no cloud" (Sentry default-on crash reports, Open-Meteo city lookup, and anonymous sync on by default — incl. mask-edit grids when you adjust a cutout — exist; say "no account, no photo upload, no ads/tracking; Sentry optional off in Settings"), "works on iPhone", "on Play Store" (until it is).
