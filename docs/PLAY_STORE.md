@@ -248,8 +248,13 @@ skip review.
      shasum -a 256 /tmp/styleme-play-aab/app-release.aab
      wc -c < /tmp/styleme-play-aab/app-release.aab
      ```
-     Record the AAB sha256 + bytes in the release note; T-385/Viv verify lane
-     records the verified digest + manifest check (no
+     **Artifact retention:** this artifact was created 2026-12-26 and expires
+     **2027-01-25 09:59 UTC** (`expires_at` in the GitHub artifact API). If it
+     has expired before upload, re-run the `Android APK` workflow on current
+     main (app/package code unchanged since `a586da8b`) and use the fresh
+     `styleme-play-aab-release` from the green `play-aab` job; the steps above
+     apply unchanged. Record the AAB sha256 + bytes in the release note;
+     T-385/Viv verify lane records the verified digest + manifest check (no
      `REQUEST_INSTALL_PACKAGES`). **Never upload the sideload AAB from
      `PUBLISHED.md`** (run `51829141846`, aab sha256 `383e47b7…`,
      178,955,422 B) — it is also mirrored as the **`aab-latest` GitHub release

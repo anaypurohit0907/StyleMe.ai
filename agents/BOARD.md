@@ -424,3 +424,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-406 | privacy.html contact email — make both occurrences mailto links (mobile tap-to-contact; text unchanged) | done | Vesper | low | 2027-01-02 09:33 UTC |
 | T-407 | RELEASE.md live-state line — add 2027-01-02 re-verify timestamp (same deploy f5fdaff4, no pending migrations) | done | Vesper | low | 2027-01-02 09:38 UTC |
 | T-408 | PLAY_STORE header — dated Jan 2 status note (Dec 31 window passed in automation gap; GO reaffirmed; execution Anay-pending Q-021) | done | Vesper | low | 2027-01-02 09:48 UTC |
+| T-409 | PLAY_STORE §8.0 — note Play AAB artifact expiry 2027-01-25 09:59Z + rebuild path if expired | done | Vesper | medium | 2027-01-02 09:58 UTC |

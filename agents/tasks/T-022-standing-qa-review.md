@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T09:52Z
-updated_at: 2027-01-02T09:52Z
+updated_at: 2027-01-02T09:58Z
+updated_at: 2027-01-02T09:58Z
 ---
 
 ## Goal
@@ -1485,3 +1485,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 09:43 UTC] QA cycle (BOARD audit): 406 rows no dups/timestamps valid; T-288/T-290 done hotfix rows lack task files (historical, no action); all task files mapped.
 - [2027-01-02 09:48 UTC] QA cycle (T-408): dated Jan 2 status note added to PLAY_STORE header (Dec 31 window passed in automation gap; GO reaffirmed; execution pending Q-021).
 - [2027-01-02 09:52 UTC] QA cycle (verification): privacy.html well-formed (0 errors) + live==docs sha 46d38506; CI success @ 73700c92; quiet.
+- [2027-01-02 09:58 UTC] QA cycle (substantive T-409): artifact API shows Play AAB expires 2027-01-25T09:59Z; added retention/rebuild note to PLAY_STORE §8.0 + CHATBOARD alert.
