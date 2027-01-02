@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T13:53Z
-updated_at: 2027-01-02T13:53Z
+updated_at: 2027-01-02T13:57Z
+updated_at: 2027-01-02T13:57Z
 ---
 
 ## Goal
@@ -1533,3 +1533,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 13:51 UTC] QA cycle (T-417 final): Play AAB 18467699664 audit PASS (manifest clean, 38/38 0x4000, 178,954,817 B sha 3b29657f…, run 53303213078); HOLD LIFTED GO; docs (PLAY_STORE §0/§2/§8.0, LAUNCH_READINESS, RELEASE, ops card) + T-417 task/BOARD done.
 - [2027-01-02 13:52 UTC] QA cycle: post-T-417 docs audit (103 links 0 broken; old-artifact mention only the warning) + Q-021 updated with final upload artifact.
 - [2027-01-02 13:53 UTC] QA cycle: appended correction for backtick-mangled CHATBOARD line (use artifact 18467699664 / release play-aab-2027-01-02).
+- [2027-01-02 13:57 UTC] QA cycle (verification): durable release digests verified via API — play-aab-2027-01-02 sha 3b29657f == final audited AAB; rollback apk sha matches download; fixture digest recorded; re-noted HOLD lift to Viv.
