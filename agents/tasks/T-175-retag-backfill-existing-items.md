@@ -1,7 +1,7 @@
 ---
 id: T-175
 title: Re-read / backfill existing items — pre-fix wardrobe rows have NULL embeddings + stale slot/formality/pattern/fit
-status: in-progress
+status: done
 owner: Wren
 reviewer: Onyx
 priority: high

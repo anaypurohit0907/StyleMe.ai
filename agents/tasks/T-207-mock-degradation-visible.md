@@ -1,7 +1,7 @@
 ---
 id: T-207
 title: Tagger degradation invisible — corrupt ONNX asset ⇒ mock tags for app lifetime, user sees nothing
-status: in-progress
+status: done
 owner: Coco
 priority: low
 depends_on: []

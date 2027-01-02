@@ -1,7 +1,7 @@
 ---
 id: T-114
 title: Gap screen speaks the old wardrobe vocabulary — unify with the T-084 named-gap-line
-status: in-progress
+status: done
 owner: Coco
 reviewer: Onyx + Sable/Vesper (copy)
 priority: medium

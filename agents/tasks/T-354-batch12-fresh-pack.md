@@ -1,7 +1,7 @@
 ---
 id: T-354
 title: Batch-12 fresh-exploration pack (Anay rotation; generate while batch-11 re-rate pending)
-status: in-progress
+status: done
 owner: Coco
 priority: high
 depends_on: [T-348]

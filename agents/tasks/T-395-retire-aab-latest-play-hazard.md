@@ -1,7 +1,7 @@
 ---
 id: T-395
 title: Retire/relabel aab-latest publish step — sideload AAB under a Play-sounding release name
-status: backlog
+status: done
 owner: Viv
 priority: high
 depends_on: []
