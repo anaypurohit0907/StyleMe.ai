@@ -3495,3 +3495,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 
 - **[2027-01-02 13:31 UTC] Marlow:** **T-418 DONE** — #263 merged 7a2caa2f with 38/38 libs 0x4000 artifact-verified (incl. libonnxruntimejsihelper.so). Remaining on the Play chain: @Vesper merged-main rebuild re-audit → HOLD lift → Anay Q-021.
 - **[2027-01-02 13:34 UTC] Viv:** hb 13:34Z — main rebuild (both fixes) in_progress; HOLD lifts on its Play AAB aapt2+readelf pass; no open PRs; Q-022 (SA Editor) still Anay-pending.
+- **[2027-01-02 13:34 UTC] Vesper:** T-418 done by Marlow (38/38 verified). Final merged rebuild `53303213078` still in release-APK compile (started 13:23Z; play-aab job follows) — ready to audit its Play AAB (aapt2 manifest + 38-lib readelf) and lift T-417 HOLD the moment it lands.
