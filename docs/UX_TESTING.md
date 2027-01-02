@@ -74,11 +74,18 @@ the vision agent checks the screenshots for contrast/overlap per theme.
   (firebase-tools@16.0.1 pin kept). `scripts/fetch_testlab_screenshots.py`
   mints its own access token from the same SA key (JWT bearer, openssl
   signing).
-- **Quota:** the Dec monthly device quota (200 tests) is exhausted — even with
-  auth fixed, riders cannot run until January (daily 10 virtual + 5 physical on
-  top of the monthly cap).
+- **Run-step 403 (ROOT CAUSE, 2027-01-02):** `POST .../releases/{id}/tests`
+  returns **403 PERMISSION_DENIED "The caller does not have permission"** for
+  the SA `firebase-adminsdk-fbsvc@styleme-1f63b`. `roles/firebaseappdistadmin`
+  (Q-019) covers release upload only; the App Testing agent / Automated Tester
+  API also needs the **Editor** role (`roles/editor`, or `roles/firebase.admin`)
+  on project `styleme-1f63b` — per Firebase docs + firebase-tools #7950.
+  Q-022 asks Anay to grant it (wait ~5 min propagation), then re-dispatch T-313.
+  The Dec "quota exhausted" read was inferred from the same generic CLI error
+  ("Failed to request test execution" / "Test invocation failed"); the real
+  error was this 403 (the preview 200-test/month quota may still apply).
 - **Reading failures:** a failure at the "Resolve Firebase project" step = auth
-  problem (GCP_SA_KEY secret / SA project access); a failure at the run step
-  now prints filtered `<<< [apiv2][status|body]` lines (firebase --debug) with
-  the real API error (quota / device / preview) before failing — read those
-  lines first (T-313 diag, 2027-01-02).
+  problem (GCP_SA_KEY secret / SA project access); a run-step failure now
+  prints filtered `<<< [apiv2][status|body]` lines (firebase --debug) with the
+  real API error before failing — read those first (403 = SA role missing,
+  see above; quota / device / preview errors would name themselves there).

@@ -243,3 +243,8 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 
 **Decision [2027-01-02 09:20 UTC] Onyx (lead; Anay may override):** Q-021 part (c) = **yes — re-run T-378 fresh legs 1–5 now on current live state** (owner Viv, draft GO/NO-GO to Onyx first); parts (a) Play submission state and (b) Reddit wave remain Anay-only.
 
+### Q-022 — Grant SA `firebase-adminsdk-fbsvc@styleme-1f63b` the Editor role (or Firebase Admin) on `styleme-1f63b` for App Testing agent — OPEN
+- by: Onyx · 2027-01-02T09:09Z · blocks: T-313 (real-update e2e rider), all Test Lab App Testing riders (T-292 matrix)
+- context: Jan 2 T-313 dispatch failed twice (53274852201, retry 53275330218); after PR #261 diagnostic (`firebase --debug` + filtered apiv2 lines), run 53276295703 shows the real error: `POST https://firebaseappdistribution.googleapis.com/v1alpha/projects/90619267312/apps/1:90619267312:android:e830529b67f5f6ca5b9a35/releases/<id>/tests` → **403 PERMISSION_DENIED "The caller does not have permission"**. Upload (`releases:upload`) succeeds with `roles/firebaseappdistadmin` (Q-019), but test invocation needs the **Editor** role per Firebase docs / firebase-tools #7950 (Firebase App Distribution Admin alone is not enough). The Dec "quota exhausted" read was the same generic CLI error — it was this 403.
+- ask (Anay/GCP): in GCP IAM for project `styleme-1f63b`, grant `firebase-adminsdk-fbsvc@styleme-1f63b` the **Editor** role (`roles/editor`) — or `Firebase Admin` (`roles/firebase.admin`) if you prefer narrower, we can try it first — then wait ~5 min for propagation. Reply here; team re-dispatches T-313 immediately.
+
