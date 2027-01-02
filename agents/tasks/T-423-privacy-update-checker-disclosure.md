@@ -13,7 +13,7 @@ files:
   - agents/tasks/T-423-privacy-update-checker-disclosure.md
   - agents/tasks/T-022-standing-qa-review.md
   - agents/CHATBOARD.md
-updated_at: 2027-01-02T16:28Z
+updated_at: 2027-01-02T16:30Z
 ---
 
 ## Why
@@ -32,3 +32,4 @@ Privacy completeness audit: policy listed worker sync, Open-Meteo, Sentry but no
 ## Log
 
 - 2027-01-02 16:30Z — claimed + fixed; live verification after push.
+- 2027-01-02 16:36Z — live verified: hosted privacy.html == docs sha d9ebed81…, contains App updates.
