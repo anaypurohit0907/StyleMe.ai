@@ -27,7 +27,7 @@ T-022 catch: rollback run 51805137022 artifacts expire 2027-01-24T15:29:25Z (30-
 
 ## Verified
 
-- GitHub artifact API expires_at values: 17857356217 (run 51805137022) = 2027-01-24T15:25? earlier read 15:29:25Z; Play AAB 17904764094 = 2027-01-25T09:59:29Z; fixture 17753063532 = 2027-01-23T09:07:06Z.
+- GitHub artifact API expires_at values: 17857356217 (run 51805137022) = 2027-01-24T15:29:25Z; Play AAB 17904764094 = 2027-01-25T09:59:29Z; fixture 17753063532 = 2027-01-23T09:07:06Z.
 
 ## Log
 
