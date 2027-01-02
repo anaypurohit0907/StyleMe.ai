@@ -268,8 +268,8 @@ skip review.
      `REQUEST_INSTALL_PACKAGES` + the GitHub updater.
    - **Privacy policy URL (T-380):**
      `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html` — **verified**
-     live 200, hosted sha256 `46d38506…` == `docs/privacy.html` (includes the
-     mask-edit sync disclosure, T-399/T-400). Re-check 200 at submission time.
+     live 200, hosted sha256 `d9ebed81…` == `docs/privacy.html` (includes the
+     mask-edit sync + App updates disclosures, T-399/T-400/T-423). Re-check 200 at submission time.
    - **Listing copy (T-381):** title / short description / full description /
      6 screenshot captions / "What's new" — the gated listing-copy section in
      this file (Vesper copy gate).
@@ -311,7 +311,7 @@ skip review.
 - **Phone screenshots** — the 6 shots from §7 in order, with T-381 captions.
 - **Category:** Lifestyle (app). **Tags:** optional. **Contact email:**
   `ap1851@srmist.edu.in`.
-- **Privacy policy URL:** `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html` from §8.0 (live 200; verified — hosted page sha256 `46d38506…` == `docs/privacy.html`, includes mask-edit sync disclosure).
+- **Privacy policy URL:** `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html` from §8.0 (live 200; verified — hosted page sha256 `d9ebed81…` == `docs/privacy.html`, includes mask-edit sync + App updates disclosures).
 - Store settings: **not designed for children**; do not enroll in Families.
 
 ### 8.3 Release: upload the Play AAB
@@ -397,7 +397,7 @@ not ready):
 - Do **not** promise Play availability on Dec 31 before review approval (and
   before the closed-testing rule is cleared if it applies).
 - Do **not** paste unverified privacy policy wording/URL — the verified live
-  page is sha256 `46d38506…` (T-380/T-385 + T-399/T-400; re-check 200 at submit).
+  page is sha256 `d9ebed81…` (T-380/T-385 + T-399/T-400/T-423; re-check 200 at submit).
 - Do **not** bump `versionCode` without rebuilding the AAB that matches it.
 
 ## 9. Play Store listing copy pack (T-381)

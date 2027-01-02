@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T16:30Z
-updated_at: 2027-01-02T16:30Z
+updated_at: 2027-01-02T16:32Z
+updated_at: 2027-01-02T16:32Z
 ---
 
 ## Goal
@@ -1560,3 +1560,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 16:23 UTC] QA cycle (asset check): 3 live release screenshots (today/capture/wardrobe) are 1080×2400 RGB — exact Play spec dims per §7; usable fallback shots (today/why not included) if Anay lacks 6 fresh captures; cleaned temp.
 - [2027-01-02 16:28 UTC] QA cycle (substantive T-423): privacy policy now discloses sideload GitHub update checker + Play build disabled; md/html mirrored.
 - [2027-01-02 16:30 UTC] QA cycle: T-423 live verified (privacy sha d9ebed81…, App updates section present).
+- [2027-01-02 16:32 UTC] QA cycle: refreshed PLAY_STORE privacy sha refs to d9ebed81 (T-423).
