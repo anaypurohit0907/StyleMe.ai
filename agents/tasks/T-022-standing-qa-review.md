@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T13:04Z
-updated_at: 2027-01-02T13:04Z
+updated_at: 2027-01-02T13:11Z
+updated_at: 2027-01-02T13:11Z
 ---
 
 ## Goal
@@ -1524,3 +1524,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 12:54 UTC] QA cycle (CRITICAL catch T-417, PR #262): byte-level Play AAB audit — unexpected RECORD_AUDIO/SYSTEM_ALERT_WINDOW/USE_BIOMETRIC/USE_FINGERPRINT in manifest (sources: expo-image-picker default, Expo base template, androidx.biometric); libonnxruntimejsihelper.so 4KB-aligned of 38 libs; REQUEST_INSTALL absent; config fix + docs HOLD; PR #262.
 - [2027-01-02 12:59 UTC] QA cycle (T-417 follow-up): PR #262 merged (perms fix); opened PR #263 prototype T-418 ORT 16KB CMake patch (branch Vesper/t-417b-ort-16kb) handed to Marlow; main rebuild 53300510374 in progress; local main synced to origin (047b030d).
 - [2027-01-02 13:04 UTC] QA cycle (build watch): main rebuild 53300510374 + #263 build 53300676538 in progress; Marlow claimed T-418, Viv reviewing #263.
+- [2027-01-02 13:11 UTC] QA cycle (T-417 verification): artifact-level check of PR #262 build sideload AAB — unwanted perms gone; remaining set CAMERA/INTERNET/storage(max32)/VIBRATE/ACCESS_NETWORK/REQUEST_INSTALL(sideload)/DYNAMIC_RECEIVER. Awaiting #263 ORT alignment.
