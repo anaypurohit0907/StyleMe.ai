@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T10:57Z
-updated_at: 2027-01-02T10:57Z
+updated_at: 2027-01-02T11:03Z
+updated_at: 2027-01-02T11:03Z
 ---
 
 ## Goal
@@ -1499,3 +1499,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 10:47 UTC] QA cycle (T-414): MARKETING_PLAN §8 scheduling note (window passed in gap; copy APPROVE; execution pending Q-021).
 - [2027-01-02 10:52 UTC] QA cycle (verification): live apk-latest body == docs/release-page.md (preamble + trailing newline only diff); aab-latest warning title intact.
 - [2027-01-02 10:57 UTC] QA cycle (hygiene): 0 TODO/FIXME in app/worker/engine sources; route files/test-file count consistent; no numeric claim drift in core docs.
+- [2027-01-02 11:03 UTC] QA cycle (substantive pre-rate audit): verified 247-row mega regen against flagged families — 0 white heels ≤10°, funeral 12° clean + least-bads marked, date 24° fix present, rainy-day 10° handled; pack ready for re-rate.
