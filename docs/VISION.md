@@ -100,7 +100,7 @@ War story that matters operationally: the first re-export referenced an external
 |---|---|
 | Job | outfit-level pair coherence logit for the engine's union head consumer |
 | Params | **1,537** (1536 W + 1 bias) in `packages/engine/src/pair-head-weights.ts` |
-| Input | `[e1, e2, |e1−e2|]` (1536) → logit |
+| Input | `[e1, e2, \|e1−e2\|]` (1536) → logit |
 | Training | T-104 flywheel + DF2, v5 union (`ml/experiments/train_pair_coherence_flywheel.py`) |
 | Metrics | street-val AUC **0.8825** (production head was 0.7489); DF2-val AUC **0.9745** (was 0.9849) |
 
