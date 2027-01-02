@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T11:17Z
-updated_at: 2027-01-02T11:17Z
+updated_at: 2027-01-02T11:22Z
+updated_at: 2027-01-02T11:22Z
 ---
 
 ## Goal
@@ -1503,3 +1503,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 11:07 UTC] QA cycle (substantive pre-rate audit): batch-12 regen 100 rows — F-X1 rows 36/37 least-bad, rest date-rain rows have outerwear; ready for re-rate.
 - [2027-01-02 11:12 UTC] QA cycle (substantive pre-rate lint): 520 rows across 4 regen packs pass known gate-family scans (0 issues; 8 false positives).
 - [2027-01-02 11:17 UTC] QA cycle (T-415): regen pending-rerate wording generalized in HOW_IT_WORKS/README (4 files, matches T-361).
+- [2027-01-02 11:22 UTC] QA cycle (verification): regen pack row counts match T-415 wording (247/100/83/90 contiguous); worker 200.
