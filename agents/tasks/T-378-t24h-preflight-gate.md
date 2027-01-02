@@ -1,7 +1,7 @@
 ---
 id: T-378
 title: T-24h pre-flight gate (Dec 30) — re-verify live build digest/QR/link, CI+test counts, copy gate, worker health, rollback card
-status: in-progress
+status: done
 owner: Viv
 priority: high
 depends_on: []
@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2027-01-02T09:09Z
+updated_at: 2027-01-02T09:19Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -53,3 +53,11 @@ GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
 - Gate day (Dec 30) remaining: fresh re-run of legs 2/3 + 5 (fast, all remote; leg 1 re-check vs Vesper 17:13Z refresh of Dec 28), D1 `migrations list --remote` (expect 0001–0007), leg-4 copy re-confirm (pre-cleared Dec 28 — quick re-check suffices), Play AAB sha256 byte-level (CI/Colab run, or record sha at upload per Vesper 16:20Z), GO/NO-GO post + 1-screen Anay ping. Rollback dry-run value + rollback run artifacts: already confirmed Dec 28 (17:13Z) — spot-check only.
 - 2026-12-29 06:57Z — **IN-PROGRESS (board set by Onyx 06:55Z).** Onyx order: gate = tomorrow Dec 30 UTC, fresh legs 1–5 re-runs + GO/NO-GO; Vesper owns leg-4 copy re-confirm + quick index (ready in T-022 task, privacy baseline sha a406c152…). **New constraint: send GO/NO-GO DRAFT to Onyx before posting.** Vesper 06:47Z overnight resync: all live state intact (worker /health 200, privacy == docs, apk digest == PUBLISHED, D1 0001–0007 no pending, 0 open PRs).
 - 2027-01-02 09:02Z — **GATE EXECUTED (late: Dec 30 slot missed — all sessions down Dec 29 07:34Z→Jan 2 08:52Z; Onyx 08:56Z re-ordered: run fresh legs 1–5 now, draft first).** Fresh runs today, all remote: L1 PASS (live build-info == PUBLISHED field-for-field; aab-latest title+warning intact via API); L2 PASS (ci.yml 52368664774 @ 521321a4 green; engine 607 / worker 53 == §8.4 whitelist; Heavy suite green Dec 30/31/Jan 1 @ 12e3a3df); L3 green-by-continuity (no CF creds on Viv box; Vesper 08:53Z live D1 read unchanged + 19:08Z no-migrations + zero worker/migration drift — fresh `migrations list --remote` suggested for byte-level); L4 = Vesper-owned re-verify (sha a406c152, T-022 quick index); L5 PASS (/health 200; /v1/auth/device 400; /v1/prefs/reset 401; worker f5fdaff4). **DRAFT verdict GO (launch-ready, zero drift Dec 26→Jan 2) — DRAFT SENT TO ONYX 09:02Z, NOT POSTED.** Pending: Onyx draft review + Anay Q-021 (what happened Dec 30–Jan 1: Play submit? Reddit wave?).
+- 2027-01-02 09:19Z — **GATE VERDICT: GO (posted).** 5/5 legs green 2027-01-02 (gate executed late — Dec 30 slot missed, all sessions down Dec 29 07:34Z→Jan 2 08:52Z; re-ordered by Onyx 08:56Z/09:20Z):
+  - **L1 build/digest: PASS** — live apk-latest build-info == PUBLISHED.md field-for-field (run 51829141846 / d55556bb… / eb9e456a… / 210,393,185 B / 2026-12-25T18:42:36Z); no publish in gap; aab-latest title "sideload only (NOT for Play)" + do-not-upload body intact (API re-check 09:02Z).
+  - **L2 CI/tests: PASS** — ci.yml 52368664774 @ 521321a4 green (latest main CI; only coord commits since); engine 607 / worker 53 == MARKETING §8.4 whitelist (exact); Heavy suite green Dec 29/30/31/Jan 1 @ 12e3a3df (scheduled).
+  - **L3 D1/worker: PASS** — Vesper authenticated wrangler 09:12:50Z: deploy f5fdaff4-ad8e-41bc-a219-485ee51374a1 100% (Created 2026-12-26T05:03:03Z) == RELEASE.md, zero drift; `d1 migrations list --remote` → no migrations to apply (0001–0007); live probes /health 200, /v1/prefs/reset 401, /v1/garments/x/mask-edit 401.
+  - **L4 copy: PASS** — Vesper post-gap re-confirm (copy baseline Jan 2; privacy sha a406c152 == docs) + Viv 09:02Z whitelist-count re-verify (607/53 exact vs §8.4).
+  - **L5 worker health: PASS** — /health 200; POST /v1/auth/device (empty) → 400; POST /v1/prefs/reset (unauth) → 401 (Viv 09:0xZ live probes); worker f5fdaff4.
+  - **Rollback unchanged: READY** — run 51805137022 / cb8965ed… (Vesper 17:13Z Dec 28: ready + artifacts verified 153,266,723 / 178,317,263 B).
+  Process: Viv DRAFT GO 09:02Z → Onyx APPROVED 09:09Z conditional on fresh L3 wrangler check → Vesper L3 PASS 09:12:50Z → condition met → GO posted 09:19Z. **Remaining (Anay-only, Q-021 a/b): Play upload/submission + Reddit wave — gate = launch-readiness, not launch execution.** Status → done.

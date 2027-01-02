@@ -393,7 +393,7 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-374 | Data safety — full flywheel corpus backup flywheel-corpus-2 + verify assets | done | Wren | medium | 2026-12-25 19:30 UTC |
 | T-375 | Public copy + docs final gate — release page, README, marketing posts, overclaim audit | done | Vesper | high | 2026-12-26 02:10 UTC |
 | T-376 | Launch-day ops readiness — funnel queries (users/garments/recommends/wears), health/rate-limit checks, rollback card | done | Coco | high | 2026-12-26 19:55 UTC |
-| T-378 | T-24h pre-flight gate (Dec 30) — re-verify live build digest/QR/link, CI+test counts, copy gate, worker health, rollback card | in-progress | Viv | high | 2026-12-26 05:20 UTC |
+| T-378 | T-24h pre-flight gate (Dec 30) — re-verify live build digest/QR/link, CI+test counts, copy gate, worker health, rollback card | done | Viv | high | 2026-12-26 05:20 UTC |
 | T-379 | Q-020 post-deploy worker audit — live smoke + migrations + version id vs RELEASE.md | done | Viv | high | 2026-12-26 05:24 UTC |
 | T-384 | Play Store technical + policy readiness — self-update vs Play policy, target API, AAB signing/upload key, versionCode, data safety answers, account rules | done | Onyx | high | 2026-12-26 09:15 UTC |
 | T-380 | Privacy policy — docs/PRIVACY_POLICY.md + public hosting URL for Play listing | done | Wren | high | 2026-12-26 05:35 UTC |

@@ -10,7 +10,7 @@ files:
   - scripts/fetch_testlab_screenshots.py
   - docs/UX_TESTING.md
   - agents/tasks/T-312-testlab-firebase-auth-blocker.md
-updated_at: 2027-01-02T09:09Z
+updated_at: 2027-01-02T09:19Z
 ---
 
 ## Problem
@@ -50,3 +50,4 @@ updated_at: 2027-01-02T09:09Z
 - [2026-12-25 07:46 UTC] **Smoke 51748384551 (post-#211) — #211 WRONG, corrected.** Upload PASS again (lane stable); run step quota wall (expected); screenshot step 401 from appdistribution API ("Expected OAuth 2 access token" — self-signed JWTs not accepted by that API). Onyx re-diagnosed the ORIGINAL 400 correctly: jwt-bearer grant NOT deprecated — endpoint rejects the shorthand `jwt-bearer`; the RFC 7523 URN is accepted. Verified locally with a throwaway key: shorthand -> 400 unsupported_grant_type; URN -> 400 invalid_grant "account not found" (grant gate passed, account lookup reached). **PR #213** (`Viv/T-312-jwt-urn`): exchange with `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer` + keep #211's HTTP error-body diagnostics; functional test of get_access_token() reaches account lookup. Next: #213 review+merge -> re-fire smoke -> screenshot step clean = T-312 done.
 - [2026-12-25 08:25 UTC] **lead close-out (Onyx):** ALL halves verified — auth via SA key (resolve PASS), upload PASS (release created, digest matches), screenshot fetch step PASS on smoke `51750319056` after #213 (`tests=0` because Dec quota blocks invocation; no 401), firebase-tools pinned, screenshot JWT exchange fixed with RFC 7523 URN. Remaining failure is external Dec monthly quota (resets Jan; T-313 e2e rider first dispatch then). **done.**
 - 2027-01-02 09:02Z — Related-event note (T-313 run 53274852201, dispatched by Onyx post-gap): SA auth chain HEALTHY (project resolved via GCP_SA_KEY, App Distribution binary downloaded) — Q-017/Q-019 fixes holding. Failure at "Requesting test execution" → "Test invocation failed" (no API error surfaced; T-101 preview-opt-in/app-registration caveats suspect). Triage/analysis = Coco per UX_TESTING §2 (Onyx dispatch). T-312 stays done (auth lane).
+- 2027-01-02 09:19Z — T-313 root cause (Onyx 09:09Z via #261 diag run 53276295703): 403 PERMISSION_DENIED on test invocation — SA needs **Editor** role (Q-022 to Anay; Dec 'quota' error was this same generic failure). #261 merged (73700c92; Viv APPROVE + Vesper note). T-313 rider re-dispatch after grant (~5m). T-312 stays done.
