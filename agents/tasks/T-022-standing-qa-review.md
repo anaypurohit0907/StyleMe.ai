@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T16:37Z
-updated_at: 2027-01-02T16:37Z
+updated_at: 2027-01-02T16:43Z
+updated_at: 2027-01-02T16:43Z
 ---
 
 ## Goal
@@ -1562,3 +1562,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 16:30 UTC] QA cycle: T-423 live verified (privacy sha d9ebed81…, App updates section present).
 - [2027-01-02 16:32 UTC] QA cycle: refreshed PLAY_STORE privacy sha refs to d9ebed81 (T-423).
 - [2027-01-02 16:37 UTC] QA cycle: T-416 task file list cleaned (removed nonexistent archive workflow path).
+- [2027-01-02 16:43 UTC] QA cycle (T-424): PLAY_STORE §3 GitHub contact point added (consistent with T-423 privacy).
