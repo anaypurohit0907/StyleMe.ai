@@ -11,7 +11,7 @@ files:
   - docs/RELEASE.md
   - docs/PLAY_STORE.md
   - agents/tasks/T-313-t284-real-update-e2e-rider.md
-  - agents/CHANNELS/ops-infra.md
+  - agents/channels/ops-infra.md
 updated_at: 2027-01-02T12:22Z
 ---
 
