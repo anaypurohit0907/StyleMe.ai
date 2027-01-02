@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T12:37Z
-updated_at: 2027-01-02T12:37Z
+updated_at: 2027-01-02T12:44Z
+updated_at: 2027-01-02T12:44Z
 ---
 
 ## Goal
@@ -1520,3 +1520,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 12:33 UTC] QA cycle (helper for T-416): verified Actions artifact zip reachable via REST API (range 1KB/1.6s) — shared curl recipe posted for Indigo.
 - [2027-01-02 12:33 UTC] QA cycle: posted clean artifact-id list for T-416 (corrected stray id in prior line).
 - [2027-01-02 12:37 UTC] QA cycle: posted T-416 durable-release implementation sketch for Indigo (REST download → archived-builds release → update docs).
+- [2027-01-02 12:44 UTC] QA cycle (T-416 support): REST artifact download end-to-end verified — rollback zip 153,266,723 B → app-release.apk 210,389,785 B sha256 2e5b9b1a…; temp removed.
