@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T10:37Z
-updated_at: 2027-01-02T10:37Z
+updated_at: 2027-01-02T10:39Z
+updated_at: 2027-01-02T10:39Z
 ---
 
 ## Goal
@@ -1494,3 +1494,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 10:27 UTC] QA cycle (T-411): README Privacy section links full policy + public page.
 - [2027-01-02 10:32 UTC] QA cycle (verification): README quickstart commands/scripts/package filters/paths all exist and match.
 - [2027-01-02 10:37 UTC] QA cycle (T-412): fixed §8.2 stale privacy URL conditional; started background full apk-latest digest check.
+- [2027-01-02 10:39 UTC] QA cycle (substantive): fresh full apk-latest download 210,393,185 B sha256 eb9e456a… == PUBLISHED/build-info (independent bit-level leg-1 re-verify post-gap); T-412 §8.2 privacy URL verified wording; temp file removed.
