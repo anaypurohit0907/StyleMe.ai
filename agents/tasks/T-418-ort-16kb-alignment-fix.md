@@ -1,7 +1,7 @@
 ---
 id: T-418
 title: CRITICAL — 16 KB page alignment for libonnxruntimejsihelper.so (onnxruntime-react-native 1.23.2 LOAD align 0x1000) — fix via linker flag/patch or ORT upgrade, rebuild Play AAB, verify all 38 libs 0x4000
-status: backlog
+status: in-progress
 owner: Marlow
 priority: critical
 depends_on: []
@@ -14,7 +14,7 @@ files:
   - apps/mobile/scripts/
   - docs/PLAY_STORE.md
   - agents/tasks/T-418-ort-16kb-alignment-fix.md
-updated_at: 2027-01-02T12:57Z
+updated_at: 2027-01-02 13:01 UTC
 ---
 
 ## Why (T-417 Finding B — Play upload blocker)
