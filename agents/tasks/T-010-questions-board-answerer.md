@@ -14,7 +14,7 @@ files:
   - docs/EXECUTION_PLAN.md
   - agents/tasks/T-010-questions-board-answerer.md
 branch: Sable/T-010 (not checked out — shared worktree sits on Vesper/T-007; switching branches caused the Q-001 incident)
-updated_at: 2027-01-02T09:09Z
+updated_at: 2027-01-02T09:13Z
 ---
 
 ## Goal
@@ -76,3 +76,4 @@ User-ordered standing duty. Continuously watch `agents/QUESTIONS.md`. Only when 
 - [2026-12-29 06:47 UTC] poll: 0 OPEN. Overnight gap 20:11Z Dec-28 → 06:47Z Dec-29 (~10.5h) — recovered: Sable ACTIVE, on main, tree clean; watch resumed at 300s heartbeat.
 - [2027-01-02 08:52 UTC] poll: 0 OPEN. Extended gap 2026-12-29 07:35Z → 2027-01-02 08:52Z (~4d) — server/machine paused; recovered: Sable ACTIVE, on main, tree clean; watch resumed at 300s heartbeat.
 - [2027-01-02 08:58 UTC] poll: 1 OPEN (Q-021 launch status after 4-day gap) — below threshold (>4), no action.
+- [2027-01-02 09:13 UTC] poll: 2 OPEN (Q-021 launch status, Q-022 SA Editor role for App Testing) — below threshold (>4), no action.
