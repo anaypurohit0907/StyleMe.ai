@@ -421,3 +421,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-403 | MARKETING_PLAN reply kit — "Does it upload anything?" / "iOS?" answers stale vs anonymous-sync disclosure (no cloud) | done | Vesper | medium | 2026-12-28 20:03 UTC |
 | T-404 | Record 2027-01-02 T-378 re-gate GO in LAUNCH_READINESS + PLAY_STORE §0 (post-gap re-baseline) | done | Vesper | medium | 2027-01-02 09:23 UTC |
 | T-405 | Docs precision — "zero code changes a586da8b..main" → zero app/package changes (two later .github workflow edits) | done | Vesper | low | 2027-01-02 09:28 UTC |
+| T-406 | privacy.html contact email — make both occurrences mailto links (mobile tap-to-contact; text unchanged) | done | Vesper | low | 2027-01-02 09:33 UTC |
