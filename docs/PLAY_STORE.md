@@ -265,9 +265,9 @@ skip review.
      warning) — or the `apk-latest` APK. Sideload builds carry
      `REQUEST_INSTALL_PACKAGES` + the GitHub updater.
    - **Privacy policy URL (T-380):**
-     `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html` (live 200).
-     Paste only after the T-380 wording fix is merged and T-385 verifies it;
-     the URL must return 200 at submission time.
+     `https://anaypurohit0907.github.io/StyleMe.ai/privacy.html` — **verified**
+     live 200, hosted sha256 `46d38506…` == `docs/privacy.html` (includes the
+     mask-edit sync disclosure, T-399/T-400). Re-check 200 at submission time.
    - **Listing copy (T-381):** title / short description / full description /
      6 screenshot captions / "What's new" — the gated listing-copy section in
      this file (Vesper copy gate).
@@ -394,8 +394,8 @@ not ready):
   `REQUEST_INSTALL_PACKAGES` + the GitHub updater → policy rejection risk).
 - Do **not** promise Play availability on Dec 31 before review approval (and
   before the closed-testing rule is cleared if it applies).
-- Do **not** paste unverified privacy policy wording/URL — T-380 fix + T-385
-  verify first.
+- Do **not** paste unverified privacy policy wording/URL — the verified live
+  page is sha256 `46d38506…` (T-380/T-385 + T-399/T-400; re-check 200 at submit).
 - Do **not** bump `versionCode` without rebuilding the AAB that matches it.
 
 ## 9. Play Store listing copy pack (T-381)

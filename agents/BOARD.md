@@ -428,3 +428,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-410 | PLAY_STORE §8.0 — correct "T-385 records verified digest + manifest check" (static only; byte-level at upload) + drop stale Dec 31 date wording | done | Vesper | medium | 2027-01-02 10:17 UTC |
 | T-411 | README Privacy section — add link to full privacy policy (repo md + public page) | done | Vesper | low | 2027-01-02 10:27 UTC |
 | T-412 | PLAY_STORE §8.2 — replace stale "once T-380 fix + T-385 verify" privacy URL note with verified live state | done | Vesper | low | 2027-01-02 10:37 UTC |
+| T-413 | PLAY_STORE §8.0/§8.8 — replace stale "paste only after T-380/T-385" conditionals with verified live privacy state | done | Vesper | low | 2027-01-02 10:42 UTC |
