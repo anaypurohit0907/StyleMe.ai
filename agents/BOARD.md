@@ -434,3 +434,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-416 | Archive expiring Actions artifacts (app rollback 51805137022, Play AAB 17904764094, T-313 fixture 51550147043) to durable release assets before Jan 23–25 expiry | done | Onyx | medium | 2027-01-02 12:45 UTC |
 | T-417 | Play AAB manifest + 16 KB audit — fixed (#262 perms, #263 ORT 16KB) + final Play AAB 18467699664 byte-verified (manifest clean, 38/38 0x4000) → HOLD lifted, GO | done | Vesper | 2027-01-02 13:51 UTC | 2027-01-02 12:54 UTC |
 | T-418 | CRITICAL — 16 KB alignment fix for libonnxruntimejsihelper.so (ORT 1.23.2 4 KB LOAD) — linker flag/patch or ORT upgrade, rebuild Play AAB, verify 38/38 libs 0x4000 | done | Marlow | critical | 2027-01-02 13:01 UTC | 2027-01-02 12:57 UTC |
+| T-419 | LAUNCH_READINESS — sideload republish recommendation note (run 53303213078 APK audited clean; expected PUBLISHED sha a34724df…) | done | Vesper | medium | 2027-01-02 14:23 UTC |

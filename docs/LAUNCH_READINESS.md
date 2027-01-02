@@ -20,6 +20,17 @@ app-code drift since 2026-12-26 (only `.github` workflow edits: `publish.yml`
 aab-latest relabel, `testlab.yml` debug capture); launch execution (Play
 upload/submission + Reddit wave) remains Anay-gated (Q-021).
 
+**Sideload republish recommended (2027-01-02):** live `apk-latest` (`d55556bb`)
+predates the T-417 permission cleanup (manifest carries `RECORD_AUDIO`,
+`SYSTEM_ALERT_WINDOW`, `USE_BIOMETRIC`, `USE_FINGERPRINT`) and the T-418 16 KB
+fix (4 KB ORT lib). Run `53303213078`'s sideload APK is audited clean —
+`app-release.apk` 210,393,501 B, sha256 `a34724df…`, clean perms (no
+mic/overlay/biometric), 38/38 libs `0x4000`. Anay dispatch:
+`gh workflow run publish.yml --ref main -f run_id=53303213078`; the new
+`PUBLISHED.md` apk sha256 should read
+`a34724dfed2f8997a27b8f0cbd293c4501bbae3cd93c88cbe81b0fc80800c916` (then re-run
+T-378 leg 1). Play upload stays artifact `18467699664`.
+
 ## 1. What's sitting in the live build
 
 Check `docs/PUBLISHED.md` for the exact run/head/sha. The live build carries the
