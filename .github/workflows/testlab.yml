@@ -143,7 +143,7 @@ jobs:
             --app "$APP_ID" \
             --test-dir ./tests \
             --test-devices "${{ inputs.device }}" \
-            "${extra[@]}" 2>&1 | tee /tmp/testlab.log; then
+            "${extra[@]}" > /tmp/testlab.log 2>&1; then
             echo "## App Testing smoke: PASS" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "## App Testing smoke: FAILED" >> "$GITHUB_STEP_SUMMARY"
