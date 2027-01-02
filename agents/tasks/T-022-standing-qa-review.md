@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T15:43Z
-updated_at: 2027-01-02T15:43Z
+updated_at: 2027-01-02T15:47Z
+updated_at: 2027-01-02T15:47Z
 ---
 
 ## Goal
@@ -1551,3 +1551,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 15:33 UTC] QA cycle (markdown lint): fixed 2-col rows in PLAY_STORE §2 Permissions/16KB back to 3 columns.
 - [2027-01-02 15:38 UTC] QA cycle (markdown lint): fixed VISION.md L103 unescaped pipes in table cell; all docs tables clean.
 - [2027-01-02 15:43 UTC] QA cycle: verified T-313 task carries durable fixture release pointer; no other open lanes; awaiting Anay.
+- [2027-01-02 15:47 UTC] QA cycle (verification): Play listing char counts unchanged 26/62/2485/302; live privacy sha 46d38506 == docs; 0 open PRs; unchanged wait state.
