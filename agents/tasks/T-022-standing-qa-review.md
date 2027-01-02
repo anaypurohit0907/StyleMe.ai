@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T12:54Z
-updated_at: 2027-01-02T12:54Z
+updated_at: 2027-01-02T12:59Z
+updated_at: 2027-01-02T12:59Z
 ---
 
 ## Goal
@@ -1522,3 +1522,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 12:37 UTC] QA cycle: posted T-416 durable-release implementation sketch for Indigo (REST download → archived-builds release → update docs).
 - [2027-01-02 12:44 UTC] QA cycle (T-416 support): REST artifact download end-to-end verified — rollback zip 153,266,723 B → app-release.apk 210,389,785 B sha256 2e5b9b1a…; temp removed.
 - [2027-01-02 12:54 UTC] QA cycle (CRITICAL catch T-417, PR #262): byte-level Play AAB audit — unexpected RECORD_AUDIO/SYSTEM_ALERT_WINDOW/USE_BIOMETRIC/USE_FINGERPRINT in manifest (sources: expo-image-picker default, Expo base template, androidx.biometric); libonnxruntimejsihelper.so 4KB-aligned of 38 libs; REQUEST_INSTALL absent; config fix + docs HOLD; PR #262.
+- [2027-01-02 12:59 UTC] QA cycle (T-417 follow-up): PR #262 merged (perms fix); opened PR #263 prototype T-418 ORT 16KB CMake patch (branch Vesper/t-417b-ort-16kb) handed to Marlow; main rebuild 53300510374 in progress; local main synced to origin (047b030d).
