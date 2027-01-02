@@ -130,6 +130,10 @@ jobs:
           EXPO_PUBLIC_BUILD_SHA: ${{ github.sha }}
         run: npx expo prebuild --platform android --clean --no-install
 
+      - name: Patch ORT JSI lib for 16 KB alignment (T-417)
+        working-directory: apps/mobile
+        run: python3 scripts/patch-ort-16kb.py
+
       - name: Configure release signing
         working-directory: apps/mobile
         env:
@@ -262,6 +266,10 @@ jobs:
           EXPO_PUBLIC_BUILD_SHA: ${{ github.sha }}
           EXPO_PUBLIC_PLAY_BUILD: "1"
         run: npx expo prebuild --platform android --clean --no-install
+
+      - name: Patch ORT JSI lib for 16 KB alignment (T-417)
+        working-directory: apps/mobile
+        run: python3 scripts/patch-ort-16kb.py
 
       - name: Configure release signing
         working-directory: apps/mobile
