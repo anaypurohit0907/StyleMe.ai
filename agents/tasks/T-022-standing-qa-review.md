@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T16:03Z
-updated_at: 2027-01-02T16:03Z
+updated_at: 2027-01-02T16:08Z
+updated_at: 2027-01-02T16:08Z
 ---
 
 ## Goal
@@ -1554,3 +1554,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 15:47 UTC] QA cycle (verification): Play listing char counts unchanged 26/62/2485/302; live privacy sha 46d38506 == docs; 0 open PRs; unchanged wait state.
 - [2027-01-02 15:52 UTC] QA cycle (signal check): D1 counts unchanged (63/143/12/13/10), Play 404, no publish — no hidden launch; waiting Anay.
 - [2027-01-02 16:03 UTC] QA cycle (validation): 115 JSON + 36 YAML tracked files parse clean.
+- [2027-01-02 16:08 UTC] QA cycle (link check): external non-repo URLs in docs = 3; only worker base URL / auth endpoint return 404 to GET (expected: no root route; POST-only auth route) — no broken docs links.
