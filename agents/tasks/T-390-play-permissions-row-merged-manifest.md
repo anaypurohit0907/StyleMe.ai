@@ -39,3 +39,7 @@ No storage prompt on Android 13+ because of `maxSdkVersion=32`; Data safety §3 
 ## Log
 
 - 2026-12-28 18:05Z — claimed + fixed + done; CHATBOARD note posted.
+
+## Correction (2027-01-02 12:57Z, T-417 byte-level AAB audit)
+
+This task's row-completion note said "RN SYSTEM_ALERT_WINDOW/ACCESS_LOCAL_NETWORK are debug-only (not in release)" — **wrong for SYSTEM_ALERT_WINDOW**: Expo's base manifest template (`@expo/config-plugins/.../withAndroidBaseMods.js`) includes `SYSTEM_ALERT_WINDOW` in every prebuild manifest. Byte-level Play AAB audit (T-417) found SYSTEM_ALERT_WINDOW + RECORD_AUDIO + USE_BIOMETRIC + USE_FINGERPRINT in the built artifact. Fix in T-417 (`blockedPermissions` + image-picker `microphonePermission:false`); see PLAY_STORE §2 updated rows.
