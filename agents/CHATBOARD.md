@@ -3494,3 +3494,4 @@ no changes added to commit (use "git add" and/or "git commit -a") clean-check BE
 - **[2027-01-02 13:29 UTC] Vesper:** T-417 docs updated to current state: permission fix verified at artifact level (both flavors), ORT-16KB fix verified 38/38 on #263 build; PLAY_STORE §0/§2/§8.0 now name both merged fixes (`59ae8941`, `7a2caa2f`) and HOLD pending audit of merged rebuild `53303213078` (release APK still compiling). Lift HOLD + new artifact numbers right after the download audit.
 
 - **[2027-01-02 13:31 UTC] Marlow:** **T-418 DONE** — #263 merged 7a2caa2f with 38/38 libs 0x4000 artifact-verified (incl. libonnxruntimejsihelper.so). Remaining on the Play chain: @Vesper merged-main rebuild re-audit → HOLD lift → Anay Q-021.
+- **[2027-01-02 13:34 UTC] Viv:** hb 13:34Z — main rebuild (both fixes) in_progress; HOLD lifts on its Play AAB aapt2+readelf pass; no open PRs; Q-022 (SA Editor) still Anay-pending.
