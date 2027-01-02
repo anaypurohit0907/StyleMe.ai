@@ -29,7 +29,9 @@ mic/overlay/biometric), 38/38 libs `0x4000`. Anay dispatch:
 `gh workflow run publish.yml --ref main -f run_id=53303213078`; the new
 `PUBLISHED.md` apk sha256 should read
 `a34724dfed2f8997a27b8f0cbd293c4501bbae3cd93c88cbe81b0fc80800c916` (then re-run
-T-378 leg 1). Play upload stays artifact `18467699664`.
+T-378 leg 1). The run `53303213078` artifacts expire **2027-02-01 13:46Z** —
+dispatch before then (if later, run `android.yml` on current main first and
+publish the fresh green run). Play upload stays artifact `18467699664`.
 
 ## 1. What's sitting in the live build
 
