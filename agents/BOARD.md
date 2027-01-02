@@ -419,3 +419,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-401 | Docs precision — sync scope wording ("attributes + embeddings only") misses events + mask-edit grids in README/ARCHITECTURE/MOBILE/WORKER/LAUNCH_READINESS | done | Vesper | medium | 2026-12-28 19:43 UTC |
 | T-402 | Data-safety precision — onboarding vibe/wardrobe-size is local-only (never transmitted); learn-event context scope | done | Vesper | medium | 2026-12-28 19:59 UTC |
 | T-403 | MARKETING_PLAN reply kit — "Does it upload anything?" / "iOS?" answers stale vs anonymous-sync disclosure (no cloud) | done | Vesper | medium | 2026-12-28 20:03 UTC |
+| T-404 | Record 2027-01-02 T-378 re-gate GO in LAUNCH_READINESS + PLAY_STORE §0 (post-gap re-baseline) | done | Vesper | medium | 2027-01-02 09:23 UTC |

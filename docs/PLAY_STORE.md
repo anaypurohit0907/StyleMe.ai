@@ -7,7 +7,7 @@ the GO/NO-GO checklist. Deploy/publish remains Anay-gated.
 
 ## 0. TL;DR — GO/NO-GO
 
-**GO/NO-GO posted 2026-12-26 11:30 UTC: GO (technical + policy readiness).** Play AAB artifact
+**GO/NO-GO posted 2026-12-26 11:30 UTC: GO (technical + policy readiness); re-gated 2027-01-02 (T-378 fresh legs 1–5 PASS on unchanged live state — GO reaffirmed; launch execution still Anay-gated, Q-021).** Play AAB artifact
 `styleme-play-aab-release` id `17904764094` (178,318,420 B) from green main run
 `51928811033` (head `a586da8b`; release APK + Play AAB jobs both success) is the
 submission artifact. Content set complete: privacy policy live at

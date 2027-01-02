@@ -6,12 +6,18 @@
 > right now*; this document is the human-written launch context. Where they differ,
 > `PUBLISHED.md` wins.
 
-**State at last edit (2026-12-26):** `apk-latest` serves the verified wave-12 build
-from run **`51829141846`** (head `d55556bb…`; apk sha256 `eb9e456a…`, 210,393,185 B;
-published 2026-12-25 18:43 UTC; rollback run `51805137022` / `cb8965ed…`). The
-release body, `build-info.json`, `PUBLISHED.md` and `docs/release-page.md` are kept
-in sync by `publish.yml` (T-311). `publish.yml` uses `docs/release-page.md` when
-creating a release.
+**State at last edit (2026-12-26; re-baselined 2027-01-02):** `apk-latest` serves the
+verified wave-12 build from run **`51829141846`** (head `d55556bb…`; apk sha256
+`eb9e456a…`, 210,393,185 B; published 2026-12-25 18:43 UTC; rollback run
+`51805137022` / `cb8965ed…`). The release body, `build-info.json`, `PUBLISHED.md`
+and `docs/release-page.md` are kept in sync by `publish.yml` (T-311).
+`publish.yml` uses `docs/release-page.md` when creating a release.
+
+**Re-gate 2027-01-02 (post-gap):** T-378 fresh legs 1–5 re-ran on the unchanged live
+state — **GO reaffirmed** (build-info == PUBLISHED, worker `f5fdaff4` / migrations
+0001–0007 / health 200, copy + privacy live-verified, rollback ready). No publish or
+code drift since 2026-12-26; launch execution (Play upload/submission + Reddit wave)
+remains Anay-gated (Q-021).
 
 ## 1. What's sitting in the live build
 
