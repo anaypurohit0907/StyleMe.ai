@@ -30,3 +30,4 @@ Both occurrences (header effective line + Contact section) wrapped in `<a href="
 ## Log
 
 - 2027-01-02 09:40Z — claimed + fixed + done; live sha verified after Pages rebuild.
+- 2027-01-02 09:42Z — live verified sha 46d38506… == docs (2 mailto links; Pages 1c37ed59 success).
