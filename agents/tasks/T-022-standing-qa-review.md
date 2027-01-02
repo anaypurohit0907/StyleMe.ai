@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T17:22Z
-updated_at: 2027-01-02T17:22Z
+updated_at: 2027-01-02T17:28Z
+updated_at: 2027-01-02T17:28Z
 ---
 
 ## Goal
@@ -1571,3 +1571,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 17:12 UTC] QA cycle: post-edit link audit 103 local links 0 broken; no state change; awaiting Anay.
 - [2027-01-02 17:17 UTC] QA cycle: privacy.html well-formed after T-423 (parser 0 errors); no state change; Play 404; 0 PRs.
 - [2027-01-02 17:22 UTC] QA cycle: cleaned /tmp/opencode scratch files; no repo/state change; 0 open PRs awaiting Anay.
+- [2027-01-02 17:28 UTC] QA cycle (substantive T-313 fixture pre-verify): durable fixture APK sha matches; baked run id 51550147043 < live 51829141846 → banner will trigger.
