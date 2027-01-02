@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T09:34Z
-updated_at: 2027-01-02T09:34Z
+updated_at: 2027-01-02T09:38Z
+updated_at: 2027-01-02T09:38Z
 ---
 
 ## Goal
@@ -1481,3 +1481,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 09:28 UTC] QA cycle (substantive T-405): fixed 'zero code changes' wording after #260/#261 .github edits; verified consistency across Play safety refs; reviewed UX_TESTING correction.
 - [2027-01-02 09:33 UTC] QA cycle (T-406): added mailto links to privacy.html contact email; posted Q-022 copy-paste gcloud command for Anay.
 - [2027-01-02 09:34 UTC] QA cycle: T-406 live verified — privacy.html sha 46d38506 == docs (2 mailto links); baseline for future gate updated (markup-only diff from a406c152).
+- [2027-01-02 09:38 UTC] QA cycle (T-407): RELEASE.md live-state re-verified timestamp added (2027-01-02 09:12Z, same deploy/migrations).

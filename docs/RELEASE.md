@@ -4,7 +4,7 @@ One source of truth for the next release window. **Deploy is Anay-gated** — th
 file records order and commands, not authorization. Do not run the deploy steps
 until Anay posts `deploy approved` on the chatboard.
 
-_Live state (checked 2026-12-26 05:05Z): **live mobile release state is
+_Live state (checked 2026-12-26 05:05Z; re-verified 2027-01-02 09:12Z — same deploy/version, no pending migrations): **live mobile release state is
 machine-generated in [`PUBLISHED.md`](PUBLISHED.md)** — always use that for the
 current `apk-latest` run/sha/digest. **Worker deploy 2026-12-26 05:05Z (Q-020
 Option A, Anay `deploy approved`):** version
