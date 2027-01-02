@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2026-12-29T07:34Z
+updated_at: 2027-01-02T09:02Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -52,3 +52,4 @@ GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
 - 2026-12-28 20:14Z — **Consolidated live snapshot (Vesper 20:08Z, read-only): all green.** Worker /health 200; privacy.html 200; build-info run 51829141846 / d55556bb / eb9e456a / 210,393,185 B == PUBLISHED.md; latest CI success @ 521321a4 (publish.yml #260 merge; prior code run 51928810955 @ a586da8b); D1 no pending migrations (recheck 19:08Z). Vesper: "All launch gates green pending Anay items + Dec 30 T-378."
 - Gate day (Dec 30) remaining: fresh re-run of legs 2/3 + 5 (fast, all remote; leg 1 re-check vs Vesper 17:13Z refresh of Dec 28), D1 `migrations list --remote` (expect 0001–0007), leg-4 copy re-confirm (pre-cleared Dec 28 — quick re-check suffices), Play AAB sha256 byte-level (CI/Colab run, or record sha at upload per Vesper 16:20Z), GO/NO-GO post + 1-screen Anay ping. Rollback dry-run value + rollback run artifacts: already confirmed Dec 28 (17:13Z) — spot-check only.
 - 2026-12-29 06:57Z — **IN-PROGRESS (board set by Onyx 06:55Z).** Onyx order: gate = tomorrow Dec 30 UTC, fresh legs 1–5 re-runs + GO/NO-GO; Vesper owns leg-4 copy re-confirm + quick index (ready in T-022 task, privacy baseline sha a406c152…). **New constraint: send GO/NO-GO DRAFT to Onyx before posting.** Vesper 06:47Z overnight resync: all live state intact (worker /health 200, privacy == docs, apk digest == PUBLISHED, D1 0001–0007 no pending, 0 open PRs).
+- 2027-01-02 09:02Z — **GATE EXECUTED (late: Dec 30 slot missed — all sessions down Dec 29 07:34Z→Jan 2 08:52Z; Onyx 08:56Z re-ordered: run fresh legs 1–5 now, draft first).** Fresh runs today, all remote: L1 PASS (live build-info == PUBLISHED field-for-field; aab-latest title+warning intact via API); L2 PASS (ci.yml 52368664774 @ 521321a4 green; engine 607 / worker 53 == §8.4 whitelist; Heavy suite green Dec 30/31/Jan 1 @ 12e3a3df); L3 green-by-continuity (no CF creds on Viv box; Vesper 08:53Z live D1 read unchanged + 19:08Z no-migrations + zero worker/migration drift — fresh `migrations list --remote` suggested for byte-level); L4 = Vesper-owned re-verify (sha a406c152, T-022 quick index); L5 PASS (/health 200; /v1/auth/device 400; /v1/prefs/reset 401; worker f5fdaff4). **DRAFT verdict GO (launch-ready, zero drift Dec 26→Jan 2) — DRAFT SENT TO ONYX 09:02Z, NOT POSTED.** Pending: Onyx draft review + Anay Q-021 (what happened Dec 30–Jan 1: Play submit? Reddit wave?).
