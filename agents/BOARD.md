@@ -436,3 +436,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-418 | CRITICAL — 16 KB alignment fix for libonnxruntimejsihelper.so (ORT 1.23.2 4 KB LOAD) — linker flag/patch or ORT upgrade, rebuild Play AAB, verify 38/38 libs 0x4000 | done | Marlow | critical | 2027-01-02 13:01 UTC | 2027-01-02 12:57 UTC |
 | T-419 | LAUNCH_READINESS — sideload republish recommendation note (run 53303213078 APK audited clean; expected PUBLISHED sha a34724df…) | done | Vesper | medium | 2027-01-02 14:23 UTC |
 | T-420 | MOBILE.md §10 — document permission + 16KB build hygiene (blockedPermissions, image-picker mic false, Play flag, patch-ort-16kb) | done | Vesper | low | 2027-01-02 14:33 UTC |
+| T-421 | Housekeeping — remove duplicate superseded T-416 task file (canonical = T-416-archive-expiring-artifacts.md done) | done | Vesper | low | 2027-01-02 15:08 UTC |
