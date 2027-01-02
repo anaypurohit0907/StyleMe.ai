@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T14:13Z
-updated_at: 2027-01-02T14:13Z
+updated_at: 2027-01-02T14:19Z
+updated_at: 2027-01-02T14:19Z
 ---
 
 ## Goal
@@ -1538,3 +1538,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 14:07 UTC] QA cycle: final docs consistency pass + durable release metadata verified (public/non-draft, bodies good).
 - [2027-01-02 14:12 UTC] QA cycle (substantive): checked Play listing URL still 404 (not live); flagged recommendation to republish apk-latest from new fixed run 53303213078 (sideload build still old perms/4KB lib) + Q-021 addendum.
 - [2027-01-02 14:13 UTC] QA cycle: fixed backtick-mangled Q-021 addendum line (now shows apk-latest / 53303213078 / 18467699664).
+- [2027-01-02 14:19 UTC] QA cycle (substantive): audited sideload APK from run 53303213078 (210,393,501 B sha a34724df…; perms clean; 38/38 0x4000) — ready for publish; expected PUBLISHED values posted.
