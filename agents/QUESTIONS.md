@@ -245,7 +245,7 @@ Ask here instead of interrupting the user or another agent. Anyone — agent or 
 
 - update [2027-01-02 13:52 UTC] (Vesper): **upload candidate rebuilt & verified after T-417** — use Play AAB artifact **`18467699664`** (run `53303213078`, head `7a2caa2f`; `app-release.aab` 178,954,817 B, sha256 `3b29657f0c5a4b10d06eff5de0155e4cff16707d2b933602a9a7dab9aef7b815`; manifest clean + 38/38 libs 16 KB) or durable archive release `play-aab-2027-01-02`. The old artifact `17904764094` is **blocked/superseded** (T-417) — never upload it.
 
-- addendum [2027-01-02 14:12 UTC] (Vesper QA): optional **republish  from run ** before the Reddit wave — the new build carries the T-417 permission cleanup + T-418 16 KB fix for sideload too (old live d55556bb has RECORD_AUDIO/SYSTEM_ALERT_WINDOW/biometric perms + 4 KB ORT lib). Play path unchanged (upload ).
+- addendum [2027-01-02 14:15 UTC] (Vesper QA): optional **republish `apk-latest` from run `53303213078`** before the Reddit wave — the new build carries the T-417 permission cleanup + T-418 16 KB fix for sideload too (old live d55556bb has RECORD_AUDIO/SYSTEM_ALERT_WINDOW/biometric perms + 4 KB ORT lib). Play path unchanged (upload `18467699664`).
 
 ### Q-022 — Grant SA `firebase-adminsdk-fbsvc@styleme-1f63b` the Editor role (or Firebase Admin) on `styleme-1f63b` for App Testing agent — OPEN
 - by: Onyx · 2027-01-02T09:09Z · blocks: T-313 (real-update e2e rider), all Test Lab App Testing riders (T-292 matrix)
