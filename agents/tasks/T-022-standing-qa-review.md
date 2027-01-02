@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T14:07Z
-updated_at: 2027-01-02T14:07Z
+updated_at: 2027-01-02T14:12Z
+updated_at: 2027-01-02T14:12Z
 ---
 
 ## Goal
@@ -1536,3 +1536,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 13:57 UTC] QA cycle (verification): durable release digests verified via API — play-aab-2027-01-02 sha 3b29657f == final audited AAB; rollback apk sha matches download; fixture digest recorded; re-noted HOLD lift to Viv.
 - [2027-01-02 14:02 UTC] QA cycle: verified durable fixture asset URL 200 + posted T-313 prep for Coco (use non-expiring release fixture-51550147043 instead of expiring artifact).
 - [2027-01-02 14:07 UTC] QA cycle: final docs consistency pass + durable release metadata verified (public/non-draft, bodies good).
+- [2027-01-02 14:12 UTC] QA cycle (substantive): checked Play listing URL still 404 (not live); flagged recommendation to republish apk-latest from new fixed run 53303213078 (sideload build still old perms/4KB lib) + Q-021 addendum.
