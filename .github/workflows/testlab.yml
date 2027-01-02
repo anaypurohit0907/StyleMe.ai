@@ -138,7 +138,7 @@ jobs:
           if [ -n "${{ inputs.test_file_pattern }}" ]; then extra+=(--test-file-pattern "${{ inputs.test_file_pattern }}"); fi
           if [ -n "${{ inputs.test_name_pattern }}" ]; then extra+=(--test-name-pattern "${{ inputs.test_name_pattern }}"); fi
           if [ -n "${{ inputs.results_bucket }}" ]; then extra+=(--results-bucket "${{ inputs.results_bucket }}"); fi
-          if firebase apptesting:execute "${{ steps.apk.outputs.apk }}" \
+          if firebase --debug apptesting:execute "${{ steps.apk.outputs.apk }}" \
             --project "$PROJECT" \
             --app "$APP_ID" \
             --test-dir ./tests \
@@ -147,6 +147,8 @@ jobs:
             echo "## App Testing smoke: PASS" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "## App Testing smoke: FAILED" >> "$GITHUB_STEP_SUMMARY"
+            echo "--- App Testing API error detail (filtered apiv2 status/body) ---"
+            grep -E '<<< \[apiv2\]\[(status|body)\]' /tmp/testlab.log | tail -10 | cut -c1-1200 || true
             echo "::error::App Testing run failed — see log (preview opt-in / project app registration caveats in T-101)"
             exit 1
           fi

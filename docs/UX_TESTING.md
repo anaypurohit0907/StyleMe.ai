@@ -78,6 +78,7 @@ the vision agent checks the screenshots for contrast/overlap per theme.
   auth fixed, riders cannot run until January (daily 10 virtual + 5 physical on
   top of the monthly cap).
 - **Reading failures:** a failure at the "Resolve Firebase project" step = auth
-  problem (GCP_SA_KEY secret / SA project access); a quota error at the run
-  step = auth is fixed but the Dec monthly cap is exhausted — the lane is
-  healthy, riders resume in January.
+  problem (GCP_SA_KEY secret / SA project access); a failure at the run step
+  now prints filtered `<<< [apiv2][status|body]` lines (firebase --debug) with
+  the real API error (quota / device / preview) before failing — read those
+  lines first (T-313 diag, 2027-01-02).
