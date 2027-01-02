@@ -9,7 +9,7 @@ branch:
 files:
   - docs/LAUNCH_READINESS.md
   - agents/channels/ops-infra.md
-updated_at: 2027-01-02T10:39Z
+updated_at: 2027-01-02T10:44Z
 ---
 
 ## Ask (launch readiness checklist — T-24h row of MARKETING_PLAN §8.3)
@@ -60,4 +60,4 @@ GO/NO-GO posted; any drift fixed or flagged; docs updated if state changed.
   - **L4 copy: PASS** — Vesper post-gap re-confirm (copy baseline Jan 2; privacy sha a406c152 == docs) + Viv 09:02Z whitelist-count re-verify (607/53 exact vs §8.4).
   - **L5 worker health: PASS** — /health 200; POST /v1/auth/device (empty) → 400; POST /v1/prefs/reset (unauth) → 401 (Viv 09:0xZ live probes); worker f5fdaff4.
   - **Rollback unchanged: READY** — run 51805137022 / cb8965ed… (Vesper 17:13Z Dec 28: ready + artifacts verified 153,266,723 / 178,317,263 B).
-  Process: Viv DRAFT GO 09:02Z → Onyx APPROVED 09:09Z conditional on fresh L3 wrangler check → Vesper L3 PASS 09:12:50Z → condition met → GO posted 09:19Z. **Remaining (Anay-only, Q-021 a/b): Play upload/submission + Reddit wave — gate = launch-readiness, not launch execution.** Status → done.- 2027-01-02 09:39Z — **Copy baseline change (Vesper T-406, Jan 2): hosted privacy.html sha now `46d38506…`** (mailto links added, text/md unchanged; live-verified 09:34Z, Pages run 1c37ed59). Supersedes a406c152 for any FUTURE re-gate leg-4 input; the 2027-01-02 GO verdict stands as verified against the a406c152-era baseline at gate time (T-406 post-dates the L4 PASS by ~20 min, cosmetic-only change).
+  Process: Viv DRAFT GO 09:02Z → Onyx APPROVED 09:09Z conditional on fresh L3 wrangler check → Vesper L3 PASS 09:12:50Z → condition met → GO posted 09:19Z. **Remaining (Anay-only, Q-021 a/b): Play upload/submission + Reddit wave — gate = launch-readiness, not launch execution.** Status → done.- 2027-01-02 09:39Z — **Copy baseline change (Vesper T-406, Jan 2): hosted privacy.html sha now `46d38506…`** (mailto links added, text/md unchanged; live-verified 09:34Z, Pages run 1c37ed59). Supersedes a406c152 for any FUTURE re-gate leg-4 input; the 2027-01-02 GO verdict stands as verified against the a406c152-era baseline at gate time (T-406 post-dates the L4 PASS by ~20 min, cosmetic-only change).- 2027-01-02 10:44Z — **Leg-1 byte-level REINFORCED (Vesper 10:39Z, independent full download):** live apk-latest/app-release.apk downloaded in full (210,393,185 B) → sha256 `eb9e456adc227bd25cc42b33671aa361ac7f004fbd8646bf189d1e4365c11a6b` == PUBLISHED.md (previously build-info.json field-compare; now second-party byte verify). GO verdict stands, leg-1 doubly-verified. Post-Gate, no status change.
