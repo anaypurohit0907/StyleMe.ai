@@ -156,6 +156,8 @@ _Original open items below (kept for record):_
 
 _Status: §8 copy gate **APPROVE** (Vesper; 2026-12-26, facts re-verified 2026-12-28). Nothing here gets posted until Anay's go. Anay sends/posts from his own accounts; no agent posts from personal accounts._
 
+_Scheduling note (2027-01-02): the dates below (T-0 = Dec 31) are the original plan; the Dec 31 window passed during the Dec 29–Jan 2 automation gap — T-378 was re-run and **GO reaffirmed**; execution (Play submit + Reddit wave) is Anay-pending (Q-021). Copy remains approved as-is._
+
 ### 8.1 Friends-first message (final — copy-paste ready)
 
 > I built a small Android app for a problem I've always had: I'm bad at styling, and every "outfit inspiration" thing online is just trends trying to sell me clothes. This app photographs your clothes, tags them on your phone (nothing uploaded), and tells you which outfits are actually good from the clothes you already own — and why. Free, no account.

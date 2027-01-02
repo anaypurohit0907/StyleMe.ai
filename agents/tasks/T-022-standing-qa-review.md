@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T10:42Z
-updated_at: 2027-01-02T10:42Z
+updated_at: 2027-01-02T10:47Z
+updated_at: 2027-01-02T10:47Z
 ---
 
 ## Goal
@@ -1496,3 +1496,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 10:37 UTC] QA cycle (T-412): fixed §8.2 stale privacy URL conditional; started background full apk-latest digest check.
 - [2027-01-02 10:39 UTC] QA cycle (substantive): fresh full apk-latest download 210,393,185 B sha256 eb9e456a… == PUBLISHED/build-info (independent bit-level leg-1 re-verify post-gap); T-412 §8.2 privacy URL verified wording; temp file removed.
 - [2027-01-02 10:42 UTC] QA cycle (T-413): cleaned last stale T-380/T-385 conditionals in PLAY_STORE §8.0/§8.8.
+- [2027-01-02 10:47 UTC] QA cycle (T-414): MARKETING_PLAN §8 scheduling note (window passed in gap; copy APPROVE; execution pending Q-021).
