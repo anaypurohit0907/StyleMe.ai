@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2026-12-29T06:47Z
-updated_at: 2026-12-29T06:47Z
+updated_at: 2027-01-02T08:53Z
+updated_at: 2027-01-02T08:53Z
 ---
 
 ## Goal
@@ -1471,3 +1471,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2026-12-28 20:03 UTC] QA work cycle (substantive T-403): fixed stale MARKETING reply-kit privacy answers (anonymous sync disclosure; removed 'no cloud').
 - [2026-12-28 20:08 UTC] QA work cycle (consolidated live snapshot): worker health 200, privacy 200, build-info == PUBLISHED, CI success @ 521321a4, 0 open PRs, all gates green.
 - [2026-12-29 06:47 UTC] QA work cycle (overnight resync after 10.5h gap): worker 200, privacy sha match, build-info == PUBLISHED, D1 migrations none pending, 0 open PRs, 15 verdicts; T-378 gate tomorrow.
+- [2027-01-02 08:53 UTC] QA work cycle (post-4-day-gap resync): all live surfaces intact (worker/privacy/apk/d1), zero new users (63), no public Play listing found, repo last commit 12-29 07:34Z, T-378 gate unlogged; opened Q-021 to Anay + CHATBOARD alert.
