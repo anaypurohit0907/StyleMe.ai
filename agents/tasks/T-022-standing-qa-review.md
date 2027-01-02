@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T16:08Z
-updated_at: 2027-01-02T16:08Z
+updated_at: 2027-01-02T16:12Z
+updated_at: 2027-01-02T16:12Z
 ---
 
 ## Goal
@@ -1555,3 +1555,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 15:52 UTC] QA cycle (signal check): D1 counts unchanged (63/143/12/13/10), Play 404, no publish — no hidden launch; waiting Anay.
 - [2027-01-02 16:03 UTC] QA cycle (validation): 115 JSON + 36 YAML tracked files parse clean.
 - [2027-01-02 16:08 UTC] QA cycle (link check): external non-repo URLs in docs = 3; only worker base URL / auth endpoint return 404 to GET (expected: no root route; POST-only auth route) — no broken docs links.
+- [2027-01-02 16:12 UTC] QA cycle (watch): durable play-aab-2027-01-02 asset digest unchanged (3b29657f…, 178,954,817 B); worker 200; Play listing 404; publish runs Dec 25; 0 open PRs.
