@@ -14,7 +14,7 @@ files:
   - apps/mobile/scripts/
   - docs/PLAY_STORE.md
   - agents/tasks/T-418-ort-16kb-alignment-fix.md
-updated_at: 2027-01-02 13:01 UTC
+updated_at: 2027-01-02 13:04 UTC
 ---
 
 ## Why (T-417 Finding B — Play upload blocker)
@@ -64,3 +64,10 @@ Play AAB (CI only — no local Android build):
 New green main `play-aab` artifact where all 38 arm64 libs align `0x4000` and
 the manifest is permission-clean; Vesper byte-level re-audit PASS; PLAY_STORE
 updated with new artifact identity; HOLD lifted; report on CHATBOARD.
+
+
+## Progress (Marlow)
+
+- Reviewed Vesper's prototype: target name `onnxruntimejsihelper` verified against npm tarball ORT 1.23.2 CMakeLists; flag `-Wl,-z,max-page-size=16384` correct; marker-idempotent; fail-loud.
+- Took over branch: rebased onto main, dropped CHATBOARD hunk, force-pushed (2 files only). APPROVE review posted on #263.
+- Waiting: PR Android build green → Onyx merge → Vesper byte-audit 38/38 libs 0x4000 + perms clean → lift Play HOLD.
