@@ -18,8 +18,12 @@ Reddit wave — is still Anay-pending (Q-021); this runbook remains current._
 submission candidate — **UPLOAD HOLD per T-417**: byte-level audit of this artifact
 found unexpected merged permissions (`RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW`,
 `USE_BIOMETRIC`, `USE_FINGERPRINT`) and one 4 KB-aligned native lib
-(`libonnxruntimejsihelper.so`); fix + rebuild before upload.
-`REQUEST_INSTALL_PACKAGES` confirmed absent. Content set complete: privacy policy live at
+(`libonnxruntimejsihelper.so`). **Both fixed and merged** — #262
+(`59ae8941`) `blockedPermissions` + image-picker `microphonePermission:false`;
+#263 (`7a2caa2f`) ORT JSI CMake 16 KB patch. Verified on build artifacts
+(permissions clean in Play flavor; 38/38 libs `0x4000` on #263 build); the
+combined main rebuild run `53303213078` Play AAB is being audited before the
+HOLD lifts. `REQUEST_INSTALL_PACKAGES` confirmed absent. Content set complete: privacy policy live at
 https://anaypurohit0907.github.io/StyleMe.ai/privacy.html (200), listing copy
 §9, graphics §7, submission runbook §8. **Open item for Anay:** confirm the
 Play Console contact email (`ap1851@srmist.edu.in` currently used in policy)
@@ -95,10 +99,10 @@ GitHub release fetch path for update. Sideload `apk-latest` behavior unchanged.
 | ABI | arm64-v8a | `-PreactNativeArchitectures=arm64-v8a`; Play accepts arm64 (64-bit required) |
 | Format | Android App Bundle (`.aab`) | `styleme-play-aab-release` artifact; signed |
 | Signing | CI release keystore from GitHub secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) via `apps/mobile/scripts/configure-signing.py` | Enroll in **Play App Signing** at first upload (default); the CI key becomes the upload key — keep the keystore + passwords safe; losing it requires a Play upload-key reset |
-| Permissions | **HOLD: current AAB blocked (T-417)** — byte-level manifest of artifact `17904764094` (aapt2 xmltree) has 11 `uses-permission` entries: `CAMERA`, `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE`, legacy `READ`/`WRITE_EXTERNAL_STORAGE` (maxSdkVersion 32), **plus unexpected `RECORD_AUDIO` (expo-image-picker plugin default), `SYSTEM_ALERT_WINDOW` (Expo base manifest template), `USE_BIOMETRIC` + `USE_FINGERPRINT` (androidx.biometric via expo-secure-store)**. No location permission; `REQUEST_INSTALL_PACKAGES` **absent — confirmed 0 hits**. Fix in T-417: `blockedPermissions` + image-picker `microphonePermission:false` → rebuild + re-verify |
+| Permissions | **FIXED (#262 `59ae8941`, T-417); final rebuild audit pending** — old AAB `17904764094` merged `RECORD_AUDIO` (expo-image-picker default), `SYSTEM_ALERT_WINDOW` (Expo base template), `USE_BIOMETRIC` + `USE_FINGERPRINT` (androidx.biometric). Fix = `android.blockedPermissions` ×4 + image-picker `microphonePermission:false`. Verified at artifact level: PR #262 sideload AAB (run `53300158203`) and Play-flavor AAB (run `53300510374` artifact `18467972064`) list only `CAMERA`, `INTERNET`, `READ`/`WRITE_EXTERNAL_STORAGE` (maxSdk 32), `VIBRATE`, `ACCESS_NETWORK_STATE`, `DYNAMIC_RECEIVER` (Play) — no unwanted perms; **`REQUEST_INSTALL_PACKAGES` absent**; no location |
 | Package/version mismatch | None | Sideload APK and Play AAB share package `com.o_anay.styleme`; installs from Play cannot coexist as a separate app with sideload builds (same package — testers moving from sideload to Play should uninstall the sideload APK first) |
 | Native/JS build identity | `EXPO_PUBLIC_BUILD_RUN_ID` / `EXPO_PUBLIC_BUILD_SHA` set in CI | Play build carries the same build stamps; update banner stays off |
-| 16 KB page size | **HOLD: current AAB blocked (T-417)** — byte-level check: 37/38 arm64 native libs LOAD-align `0x4000`, but **`libonnxruntimejsihelper.so` (onnxruntime-react-native 1.23.2) aligns `0x1000` (4 KB)** → not 16 KB compatible. Fix + rebuild; after rebuild verify every lib `0x4000` (readelf on extracted AAB) before upload |
+| 16 KB page size | **FIXED (#263 `7a2caa2f`, T-418); final rebuild audit pending** — old AAB: 37/38 libs `0x4000`, `libonnxruntimejsihelper.so` (ORT 1.23.2) was `0x1000`. Fix: `scripts/patch-ort-16kb.py` appends `target_link_options(onnxruntimejsihelper PRIVATE "-Wl,-z,max-page-size=16384")` in both CI builds. Verified: PR #263 build `53301257321` → **38/38 libs `0x4000`** incl jsihelper. Confirm same on final merged AAB before upload |
 
 ## 3. Data safety questionnaire — answers grounded in code
 
@@ -241,7 +245,7 @@ skip review.
    personal account created ≤ 2023-11-13** → production path (§8.3A).
 2. **Identity + device verification** complete in Play Console (mobile app).
 3. **Inputs ready:**
-   - **Play AAB (the only valid upload) — HOLD until T-417 rebuilt:** artifact
+   - **Play AAB (the only valid upload) — HOLD until merged rebuild `53303213078` audited (T-417/T-418 fixes merged):** artifact
      **`styleme-play-aab-release`** from the main `Android APK` workflow run
      **`51928811033`** (head `a586da8b`,
      T-384 Play build flag merge; confirm run + `play-aab` job green; if a newer
