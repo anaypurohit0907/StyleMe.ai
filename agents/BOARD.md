@@ -432,3 +432,4 @@ Live index of `agents/tasks/`. One row per task. Detailed progress lives in the 
 | T-414 | MARKETING_PLAN §8 — scheduling note (Dec 31 window passed in gap; copy still APPROVE; execution Anay-pending Q-021) | done | Vesper | low | 2027-01-02 10:47 UTC |
 | T-415 | Docs precision — post-wave-12 regen files list (mega 247, batch-12 100, batch-09-regen 83, batch-11 90) pending Anay re-rate | done | Vesper | low | 2027-01-02 11:17 UTC |
 | T-416 | Archive expiring Actions artifacts (app rollback 51805137022, Play AAB 17904764094, T-313 fixture 51550147043) to durable release assets before Jan 23–25 expiry | done | Onyx | medium | 2027-01-02 12:45 UTC |
+| T-417 | CRITICAL — Play AAB manifest + 16 KB audit: RECORD_AUDIO/SYSTEM_ALERT_WINDOW/USE_BIOMETRIC/USE_FINGERPRINT merged + libonnxruntimejsihelper.so 4KB-aligned → upload HOLD, fix config, rebuild, re-verify | in-progress | Vesper | critical | 2027-01-02 12:54 UTC |
