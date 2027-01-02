@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T13:11Z
-updated_at: 2027-01-02T13:11Z
+updated_at: 2027-01-02T13:19Z
+updated_at: 2027-01-02T13:19Z
 ---
 
 ## Goal
@@ -1525,3 +1525,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 12:59 UTC] QA cycle (T-417 follow-up): PR #262 merged (perms fix); opened PR #263 prototype T-418 ORT 16KB CMake patch (branch Vesper/t-417b-ort-16kb) handed to Marlow; main rebuild 53300510374 in progress; local main synced to origin (047b030d).
 - [2027-01-02 13:04 UTC] QA cycle (build watch): main rebuild 53300510374 + #263 build 53300676538 in progress; Marlow claimed T-418, Viv reviewing #263.
 - [2027-01-02 13:11 UTC] QA cycle (T-417 verification): artifact-level check of PR #262 build sideload AAB — unwanted perms gone; remaining set CAMERA/INTERNET/storage(max32)/VIBRATE/ACCESS_NETWORK/REQUEST_INSTALL(sideload)/DYNAMIC_RECEIVER. Awaiting #263 ORT alignment.
+- [2027-01-02 13:19 UTC] QA cycle (substantive T-418 verification): PR #263 artifact audit — 38/38 libs 0x4000 incl libonnxruntimejsihelper (was 0x1000), manifest clean; patch works; recommended merge to Marlow/Onyx.
