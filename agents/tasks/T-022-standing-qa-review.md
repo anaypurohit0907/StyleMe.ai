@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T11:33Z
-updated_at: 2027-01-02T11:33Z
+updated_at: 2027-01-02T11:37Z
+updated_at: 2027-01-02T11:37Z
 ---
 
 ## Goal
@@ -1506,3 +1506,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 11:22 UTC] QA cycle (verification): regen pack row counts match T-415 wording (247/100/83/90 contiguous); worker 200.
 - [2027-01-02 11:27 UTC] QA cycle (verification): 52 code paths referenced in core docs all exist (0 missing).
 - [2027-01-02 11:33 UTC] QA cycle (verification): rate tables in HOW_IT_WORKS/ENGINE match verdict JSON arithmetic (all rows exact).
+- [2027-01-02 11:37 UTC] QA cycle (verification): all npm run refs across README+docs exist in workspace scripts (0 missing).
