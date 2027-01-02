@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T11:47Z
-updated_at: 2027-01-02T11:47Z
+updated_at: 2027-01-02T11:52Z
+updated_at: 2027-01-02T11:52Z
 ---
 
 ## Goal
@@ -1509,3 +1509,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 11:37 UTC] QA cycle (verification): all npm run refs across README+docs exist in workspace scripts (0 missing).
 - [2027-01-02 11:42 UTC] QA cycle (verification): update banner summarizeNotes parser verified against live release-page body (sensible 2-bullet summary, 140-cap).
 - [2027-01-02 11:47 UTC] QA cycle (verification): tone.ts 3 banks × 41 keys identical; matches TONE_KEYS.md exactly.
+- [2027-01-02 11:52 UTC] QA cycle (verification): pair-head 1536+bias=1537, register-head 3584+7=3591 — docs exact.
