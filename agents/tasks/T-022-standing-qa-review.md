@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T16:32Z
-updated_at: 2027-01-02T16:32Z
+updated_at: 2027-01-02T16:37Z
+updated_at: 2027-01-02T16:37Z
 ---
 
 ## Goal
@@ -1561,3 +1561,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 16:28 UTC] QA cycle (substantive T-423): privacy policy now discloses sideload GitHub update checker + Play build disabled; md/html mirrored.
 - [2027-01-02 16:30 UTC] QA cycle: T-423 live verified (privacy sha d9ebed81…, App updates section present).
 - [2027-01-02 16:32 UTC] QA cycle: refreshed PLAY_STORE privacy sha refs to d9ebed81 (T-423).
+- [2027-01-02 16:37 UTC] QA cycle: T-416 task file list cleaned (removed nonexistent archive workflow path).

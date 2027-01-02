@@ -7,7 +7,6 @@ priority: medium
 depends_on: []
 branch:
 files:
-  - .github/workflows/archive-artifacts.yml
   - docs/RELEASE.md
   - docs/PLAY_STORE.md
   - agents/tasks/T-313-t284-real-update-e2e-rider.md
