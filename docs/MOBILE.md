@@ -151,6 +151,7 @@ Primitives in `components/ui.tsx` (T-136) + screen-level gaps closed (T-137): la
 
 - Config plugins: `expo-router`, `expo-splash-screen` (dark splash, Pocket Hanger mark), `expo-camera` (permission string states photos stay on-device). Key dependencies: `expo-sqlite`, `expo-secure-store` (auth token), `expo-haptics`, `onnxruntime-react-native` (vision).
 - `apps/mobile/android/` + `ios/` are **generated** (`expo prebuild`) and ignored — configure via `app.json` + plugins only, never by hand.
+- **Permission & 16 KB hygiene (T-417/T-418):** `app.json` `android.blockedPermissions` removes `RECORD_AUDIO`, `SYSTEM_ALERT_WINDOW`, `USE_BIOMETRIC`, `USE_FINGERPRINT`; the `expo-image-picker` plugin sets `microphonePermission:false` (otherwise it adds `RECORD_AUDIO` by default). `app.config.js` strips `REQUEST_INSTALL_PACKAGES` and disables the updater when `EXPO_PUBLIC_PLAY_BUILD=1`; `scripts/patch-ort-16kb.py` appends `-Wl,-z,max-page-size=16384` to the ORT JSI helper CMake target in both CI builds (16 KB page alignment for Play).
 - Node ≥ 20 (24 in dev/CI), npm only, TypeScript strict + `noUncheckedIndexedAccess`.
 
 ---

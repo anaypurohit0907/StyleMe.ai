@@ -6,8 +6,8 @@ owner: Vesper
 priority: high
 depends_on: []
 files: []
-updated_at: 2027-01-02T14:28Z
-updated_at: 2027-01-02T14:28Z
+updated_at: 2027-01-02T14:33Z
+updated_at: 2027-01-02T14:33Z
 ---
 
 ## Goal
@@ -1541,3 +1541,4 @@ GATE DAY (Dec 30) — re-run these, note drift only:
 - [2027-01-02 14:19 UTC] QA cycle (substantive): audited sideload APK from run 53303213078 (210,393,501 B sha a34724df…; perms clean; 38/38 0x4000) — ready for publish; expected PUBLISHED values posted.
 - [2027-01-02 14:23 UTC] QA cycle (T-419): LAUNCH_READINESS sideload republish note added (run 53303213078 APK audited; expected PUBLISHED sha a34724df…).
 - [2027-01-02 14:28 UTC] QA cycle (verification): durable release assets anonymous 200 + exact content-lengths verified; no publish/listing changes yet.
+- [2027-01-02 14:33 UTC] QA cycle (T-420): MOBILE.md §10 build-hygiene documentation (permissions + 16KB).
